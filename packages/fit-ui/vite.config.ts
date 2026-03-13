@@ -5,7 +5,8 @@ import vue from '@vitejs/plugin-vue'
 import vueJsx from '@vitejs/plugin-vue-jsx'
 // import VueSetupExtend from 'vite-plugin-vue-setup-extend'
 import UnoCSS from './config/unocss'
-import dts from 'vite-plugin-dts'
+// import dts from 'vite-plugin-dts'
+import dts from 'unplugin-dts/vite';
 import DefineOptions from 'unplugin-vue-define-options/vite'
 
 type ExportsType = 'default' | 'named' | 'none' | 'auto'
@@ -67,8 +68,11 @@ export const config = defineConfig({
     // VueSetupExtend(),
     UnoCSS(),
     dts({ 
-      rollupTypes: false,
-      cleanVueFileName: true,
+      // rollupTypes: false,
+      // cleanVueFileName: true,
+      tsconfigPath: resolve(__dirname, './tsconfig.json'),
+      bundleTypes: true,
+      // processor: 'vue',
       include: ['src/**/*.ts', 'src/**/*.tsx', 'src/**/*.vue']
     }),
     DefineOptions() as any,

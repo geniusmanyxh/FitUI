@@ -24,7 +24,7 @@
     },
     "types": ["unplugin-vue-define-options/macros-global"]
   },
-  "include": ["./src/**/*", "./utils/**/*", "./enums/**/*", "./ftypes/**/*"],
+  "include": ["./src/**/*","./src/**/*.d.ts","./**/*.type.ts", "./utils/**/*", "./enums/**/*", "./ftypes/**/*"],
   "exclude": ["node_modules","dist","demo"],
   "esModuleInterop": true,
   "allowSyntheticDefaultImports": true
