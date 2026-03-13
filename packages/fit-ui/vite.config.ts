@@ -67,13 +67,25 @@ export const config = defineConfig({
     vueJsx(),
     // VueSetupExtend(),
     UnoCSS(),
-    dts({ 
-      // rollupTypes: false,
-      // cleanVueFileName: true,
+    dts({
+      // 使用本包 tsconfig 作为编译选项来源
       tsconfigPath: resolve(__dirname, './tsconfig.json'),
       bundleTypes: true,
-      // processor: 'vue',
-      include: ['src/**/*.ts', 'src/**/*.tsx', 'src/**/*.vue']
+      // dts 自己会用 include 作为 root files，因此需要把依赖到的 utils/enums/ftypes 以及 shims 一并列出来
+      include: [
+        'src/**/*.ts',
+        'src/**/*.tsx',
+        'src/**/*.vue',
+        'utils/**/*.ts',
+        'enums/**/*.ts',
+        'ftypes/**/*.ts',
+        'shims-vue.d.ts',
+      ],
+      exclude: [
+        'src/**/__tests__/**',
+        'dist/**',
+        'demo/**',
+      ],
     }),
     DefineOptions() as any,
   ],

@@ -2,15 +2,14 @@
   "compilerOptions": {
     "composite": true,
     "resolveJsonModule": true,
-    "declaration": true /* 生成相关的 '.d.ts' 文件。 */,
-    // declarationDir 已被 vite-plugin-dts 接管，生成到 dist/entry.d.ts
-    // "declarationDir": "./dist/types" /* '.d.ts' 文件输出目录 */,
+    "declaration": true,
     "jsx": "preserve",
     "strict": true,
     "target": "ESNext",
     "module": "ESNext",
     "skipLibCheck": true,
     "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
     "moduleResolution": "bundler",
     "lib": ["esnext", "dom"],
     "baseUrl": ".",
@@ -20,12 +19,20 @@
       "@utils/*": ["./utils/*"],
       "@enums/*": ["./enums/*"],
       "@ftypes/*": ["./ftypes/*"],
-      "@fstyles/*": ["./styles/*"],
+      "@fstyles/*": ["./styles/*"]
     },
     "types": ["unplugin-vue-define-options/macros-global"]
   },
-  "include": ["./src/**/*","./src/**/*.d.ts","./**/*.type.ts", "./utils/**/*", "./enums/**/*", "./ftypes/**/*"],
-  "exclude": ["node_modules","dist","demo"],
-  "esModuleInterop": true,
-  "allowSyntheticDefaultImports": true
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "src/**/*.vue",
+    "src/**/*.d.ts",
+    "utils/**/*.ts",
+    "enums/**/*.ts",
+    "ftypes/**/*.ts",
+    "shims-vue.d.ts"
+  ],
+  "exclude": ["node_modules", "dist", "demo"]
 }
+
