@@ -1,38 +1,55 @@
-@mixin button-style($bgColor, $textColor, $hoverColor, $activeColor) {
-  
-  @apply #{$bgColor} #{$textColor};
+// Pure CSS mixins for button variants, no UnoCSS / @apply
+@mixin button-style($bgColor, $hoverBgColor, $textColor: #ffffff) {
+  background-color: $bgColor;
+  color: $textColor;
 
   &:hover {
-    @apply bg-#{$hoverColor}-400 ;
+    background-color: $hoverBgColor;
   }
 
   &:active {
-    @apply bg-#{$activeColor}-800 border border-#{$activeColor}-500 ring-#{$activeColor}-500;
+    background-color: $hoverBgColor;
+    border-color: $bgColor;
+    box-shadow: 0 0 0 1px $bgColor;
   }
 
   &.f-active {
-    @apply bg-#{$hoverColor}-400 ;
+    background-color: $hoverBgColor;
   }
 }
 
-@mixin button-plain($bgColor) {
-  @apply bg-#{$bgColor}-100 text-#{$bgColor}-500 border border-#{$bgColor}-500 ring-#{$bgColor}-500;
+@mixin button-plain($color, $hoverBgColor: null) {
+  background-color: transparent;
+  color: $color;
+  border: 1px solid $color;
 
   &:hover {
-    color: white;
-    @apply bg-#{$bgColor}-500 
+    color: #ffffff;
+    @if $hoverBgColor != null {
+      background-color: $hoverBgColor;
+    } @else {
+      background-color: $color;
+    }
   }
 
   &:active {
-    @apply bg-#{$bgColor}-800;
+    @if $hoverBgColor != null {
+      background-color: $hoverBgColor;
+    } @else {
+      background-color: $color;
+    }
   }
 
   &.f-active {
-    color: white;
-    @apply bg-#{$bgColor}-500 
+    color: #ffffff;
+    @if $hoverBgColor != null {
+      background-color: $hoverBgColor;
+    } @else {
+      background-color: $color;
+    }
   }
 }
 
-@mixin button-round () {
-  @apply rounded-full;
+@mixin button-round() {
+  border-radius: 9999px;
 }

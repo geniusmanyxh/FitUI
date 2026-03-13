@@ -59,6 +59,7 @@ export const config = defineConfig({
       '@ftypes': resolve(__dirname, 'ftypes'),
       '@fstyles': resolve(__dirname, 'styles'),
     },
+    tsconfigPaths: true,
   },
   plugins: [
     vue(),

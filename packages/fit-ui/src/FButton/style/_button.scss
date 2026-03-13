@@ -11,7 +11,11 @@ button {
     border-color var(--f-transition-duration, 0.2s) ease,
     box-shadow var(--f-transition-duration, 0.2s) ease,
     opacity var(--f-transition-duration, 0.2s) ease;
-  @apply m-0 flex justify-center items-center focus:outline-none focus:ring-1;
+
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 
   .f-button__loading,
   .f-button__icon {
@@ -27,6 +31,14 @@ button {
   .f-button__loading + .f-button__text,
   .f-button__icon + .f-button__text {
     margin-left: 4px;
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 2px color-mix(in srgb, currentColor 25%, transparent);
   }
 
   // disabled state
@@ -59,9 +71,12 @@ button {
     border: none !important;
     box-shadow: none !important;
     padding: 2px 0;
+    color: inherit;
+    border-radius: 0;
 
     &:hover {
-      opacity: 0.7;
+      opacity: 0.8;
+      text-decoration: underline;
     }
   }
 
@@ -70,9 +85,15 @@ button {
     background: transparent !important;
     border: none !important;
     box-shadow: none !important;
+    color: inherit;
 
+    // 非常浅的按 type 着色背景
     &:hover {
-      background-color: rgba(0, 0, 0, 0.05) !important;
+      background-color: color-mix(in srgb, currentColor 6%, transparent);
+    }
+
+    &:active {
+      background-color: color-mix(in srgb, currentColor 12%, transparent);
     }
   }
 }
@@ -112,8 +133,12 @@ button {
   }
 }
 
+// size
 .small_but {
-  @apply py-1 px-2 shadow-sn rounded-md text-xs;
+  padding: 4px 8px;
+  font-size: 12px;
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
 
   &.button_round {
     @include button-round;
@@ -121,7 +146,10 @@ button {
 }
 
 .medium_but {
-  @apply px-2 py-1 shadow-md rounded-md text-sm;
+  padding: 6px 12px;
+  font-size: 14px;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.15);
 
   &.button_round {
     @include button-round;
@@ -129,31 +157,37 @@ button {
 }
 
 .large_but {
-  @apply py-2 px-3 shadow-lg rounded-lg text-base;
+  padding: 8px 16px;
+  font-size: 16px;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.18);
 
   &.button_round {
     @include button-round;
   }
 }
 
-// 默认按钮样式
+// default button
 .default_button {
-  @apply bg-gray-200 text-black;
+  background-color: var(--f-bg-secondary);
+  color: var(--f-text-primary);
 
   &:hover {
-    @apply bg-blue-100 text-blue-500;
+    background-color: var(--f-bg);
   }
 
   &:active {
-    @apply bg-blue-200 border border-blue-500 ring-blue-500;
+    background-color: var(--f-bg);
+    border: 1px solid var(--f-primary);
+    box-shadow: 0 0 0 1px var(--f-primary);
   }
 
   &.f-active {
-    @apply bg-blue-100 text-blue-500;
+    background-color: var(--f-bg);
   }
 }
 
-// primary 按钮样式：试点设计 token，便于换肤
+// primary button: uses tokens directly
 .primary_button {
   background-color: var(--f-primary);
   color: white;
@@ -174,42 +208,38 @@ button {
 }
 
 .success_button {
-  @include button-style(
-    $bgColor: "bg-green-500",
-    $textColor: "text-white",
-    $hoverColor: "green",
-    $activeColor: "green"
-  );
+  @include button-style(var(--f-success), var(--f-success-hover));
 }
 
 .info_button {
-  @include button-style($bgColor: "bg-gray-500", $textColor: "text-white", $hoverColor: "gray", $activeColor: "gray");
+  @include button-style(var(--f-info), var(--f-info-hover));
 }
 
 .danger_button {
-  @include button-style($bgColor: "bg-red-500", $textColor: "text-white", $hoverColor: "red", $activeColor: "red");
+  @include button-style(var(--f-danger), var(--f-danger-hover));
 }
 
 .warning_button {
-  @include button-style(
-    $bgColor: "bg-yellow-500",
-    $textColor: "text-white",
-    $hoverColor: "yellow",
-    $activeColor: "yellow"
-  );
+  @include button-style(var(--f-warning), var(--f-warning-hover));
 }
 
 // -------plain------
 
 .default_button_plain {
-  @apply bg-white text-black border ring-black ring-.5;
+  background-color: var(--f-bg);
+  color: var(--f-text-primary);
+  border: 1px solid var(--f-border);
 
   &:hover {
-    @apply text-blue-500 border-blue-500 ring-blue-500;
+    color: var(--f-primary);
+    border-color: var(--f-primary);
   }
 
+  &:active,
   &.f-active {
-    @apply text-blue-500 border-blue-500 ring-blue-500;
+    color: var(--f-primary);
+    border-color: var(--f-primary);
+    box-shadow: 0 0 0 1px var(--f-primary);
   }
 }
 
@@ -234,23 +264,22 @@ button {
 }
 
 .success_button_plain {
-  @include button-plain($bgColor: "green");
+  @include button-plain(var(--f-success), var(--f-success-hover));
 }
 
 .info_button_plain {
-  @include button-plain($bgColor: "gray");
+  @include button-plain(var(--f-info), var(--f-info-hover));
 }
 
 .warning_button_plain {
-  @include button-plain($bgColor: "yellow");
+  @include button-plain(var(--f-warning), var(--f-warning-hover));
 }
 
 .danger_button_plain {
-  @include button-plain($bgColor: "red");
+  @include button-plain(var(--f-danger), var(--f-danger-hover));
 }
 
 .btn_icon {
-  // margin-right: 2px;
   &.white {
     color: white;
   }
@@ -265,5 +294,39 @@ button {
   }
   &.large {
     font-size: 18px;
+  }
+}
+
+// text / link 按钮的 type 颜色映射，统一用 token，但保留类型区分
+.f-button--text,
+.f-button--link {
+  &.default_button,
+  &.default_button_plain {
+    color: var(--f-text-primary);
+  }
+
+  &.primary_button,
+  &.primary_button_plain {
+    color: var(--f-primary);
+  }
+
+  &.success_button,
+  &.success_button_plain {
+    color: var(--f-success);
+  }
+
+  &.info_button,
+  &.info_button_plain {
+    color: var(--f-info);
+  }
+
+  &.warning_button,
+  &.warning_button_plain {
+    color: var(--f-warning);
+  }
+
+  &.danger_button,
+  &.danger_button_plain {
+    color: var(--f-danger);
   }
 }
