@@ -8,9 +8,7 @@
     "**/*.css"
   ],
   "exports": {
-    ".": "./src/index.ts"
-  },
-  "devDependencies": {
-    "vue": "catalog:"
+    ".": "./src/index.ts",
+    "./styles": "./src/styles/index.css"
   }
 }
