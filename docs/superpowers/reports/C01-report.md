@@ -186,10 +186,16 @@ Lead 发现两处报告问题，本次修复：
    success/warning/danger/info 向 `--fit-color-text-primary` 收敛，neutral 基色
    （text-primary）反向向 `--fit-color-bg-surface` 收敛（L8-19，用于 solid 反转配色）。
    已修正措辞，CSS 未动（70% 为已验收视觉基准现状）。
-2. **minor-2（代码，提交 c9ffd81）**：icon/registry.ts `getRegisteredIcon` 的
-   console.warn 加 `import.meta.env.DEV` 守卫（生产静默）；既有告警单测不受影响
-   （vitest DEV=true），新增单测以 `vi.stubEnv('DEV', false)` 验证生产静默返回
-   undefined 且不告警，实测通过（全量单测 125/125）。
+2. **minor-2（代码，提交 c9ffd81，最终实现 50a4785）**：icon/registry.ts
+   `getRegisteredIcon` 的 console.warn 加 `import.meta.env.DEV` 守卫（生产静默）；
+   既有告警单测不受影响（vitest DEV=true），新增单测以 `vi.stubEnv('DEV', false)`
+   验证生产静默返回 undefined 且不告警，实测通过（全量单测 125/125）。
+   实现要点（50a4785 修正）：必须使用规范 `import.meta.env.DEV` 成员表达式——
+   vitest 仅对该精确形式做运行时 env 注入，`(import.meta as ...).env` 断言转译后
+   绕过注入会使 stubEnv 单测失效（中间版本实证）；tsconfig.build.json（d.ts 产出）
+   不含 vite/client 类型，裸写法会报 TS2339，故在 registry.ts 顶部补
+   `/// <reference types="vite/client" />`（已验证该引用不泄漏进产出的 d.ts，
+   不强制消费者具备 vite 类型；未改任何公共配置）。
 3. **minor-3（文档）**：icon.md 原指导消费者 `import ... from '@fit-internal/icons/check'`，
    但该包 `private: true` 未发布（packages/icons/package.json L4），外部无法安装。
    契约依据：计划 6.5（FitIcon 接收单个图标对象、显式注册表、禁全量导入）、
@@ -202,33 +208,40 @@ Lead 发现两处报告问题，本次修复：
 
 修复后门禁复跑（v2/ 内，浏览器套件沙箱外串行，端口 5314/5324，未重生成基准）：
 
-| 检查 | 结果 |
-|---|---|
-| test:unit | 125/125（14 文件，含新增生产静默单测） |
-| lint | 0 警告 / 0 错误（181 文件） |
-| typecheck | ✓ |
+| 检查         | 结果                                                                        |
+| ------------ | --------------------------------------------------------------------------- |
+| test:unit    | 125/125（14 文件，含新增生产静默单测）                                      |
+| lint         | 0 警告 / 0 错误（181 文件）                                                 |
+| typecheck    | ✓                                                                           |
 | format:check | 仅剩 packages/ai/src/full.ts、generated/whitelist.ts 两基线文件（242 文件） |
-| test:e2e | 132/132（4.4m） |
-| test:a11y | 5/5（23.4s） |
-| test:visual | 4/4（23.8s） |
+| test:e2e     | 132/132（4.4m）                                                             |
+| test:a11y    | 5/5（23.4s）                                                                |
+| test:visual  | 4/4（23.8s）                                                                |
 
 ## 提交记录（beb3c80..HEAD）
 
-| SHA        | 说明                                                                           |
-| ---------- | ------------------------------------------------------------------------------ |
-| 3020a44    | feat(icons): 新增 @fit-internal/icons 独立 ESM SVG 数据包（22 个统一线宽图标） |
-| f291a9a    | feat(ui): 新增 FitButton/FitButtonGroup 纯 Vapor 样板                          |
-| 0e591c8    | feat(ui): 新增 FitIcon 纯 Vapor 样板                                           |
-| f69cb03    | feat(ui): 新增 FitDivider 纯 Vapor 样板                                        |
-| 2424f3a    | chore(ui): 生成器再生入口/样式/resolver/vite 产物                              |
-| 24cf744    | fix(ui): soft 变体前景向文字主色收敛 20% 修复 WCAG AA 对比度                   |
-| a1f391b    | feat(test): 画廊样板矩阵与 e2e/a11y/visual 三套浏览器验收                      |
-| 23909d8    | docs(ui): button/icon/divider 文档页（计划 9.6 模板与冻结演示契约）            |
-| c558259    | test(ui): 补充 FitButton focus/blur expose 单测（测试宿主 SFC）                |
-| cfee425    | docs(superpowers): C01 交付报告（两轮自检/浏览器验收/设计参考/偏差说明）       |
-| 08109ba | style(docs): oxfmt 格式化 button/icon/divider 文档页并修正交付报告偏差措辞 |
-| c9ffd81 | fix(ui): FitIcon 未注册告警加 DEV 守卫并补生产静默单测（评审 minor-2） |
-| （本提交） | docs(ui): icon.md 改为公开消费方式并修正报告 minor-1 措辞与遗留决策项 |
+| SHA        | 说明                                                                               |
+| ---------- | ---------------------------------------------------------------------------------- |
+| 3020a44    | feat(icons): 新增 @fit-internal/icons 独立 ESM SVG 数据包（22 个统一线宽图标）     |
+| f291a9a    | feat(ui): 新增 FitButton/FitButtonGroup 纯 Vapor 样板                              |
+| 0e591c8    | feat(ui): 新增 FitIcon 纯 Vapor 样板                                               |
+| f69cb03    | feat(ui): 新增 FitDivider 纯 Vapor 样板                                            |
+| 2424f3a    | chore(ui): 生成器再生入口/样式/resolver/vite 产物                                  |
+| 24cf744    | fix(ui): soft 变体前景向文字主色收敛 20% 修复 WCAG AA 对比度                       |
+| a1f391b    | feat(test): 画廊样板矩阵与 e2e/a11y/visual 三套浏览器验收                          |
+| 23909d8    | docs(ui): button/icon/divider 文档页（计划 9.6 模板与冻结演示契约）                |
+| c558259    | test(ui): 补充 FitButton focus/blur expose 单测（测试宿主 SFC）                    |
+| cfee425    | docs(superpowers): C01 交付报告（两轮自检/浏览器验收/设计参考/偏差说明）           |
+| 08109ba    | style(docs): oxfmt 格式化 button/icon/divider 文档页并修正交付报告偏差措辞         |
+| c9ffd81    | fix(ui): FitIcon 未注册告警加 DEV 守卫并补生产静默单测（评审 minor-2）             |
+| 4564693    | docs(ui): icon.md 改为公开消费方式并修正报告 minor-1 措辞与遗留决策项              |
+| 50a4785    | fix(ui): 修正 FitIcon DEV 守卫为规范 import.meta.env 语法并补 vite/client 类型引用 |
+| （本提交） | docs(superpowers): 报告 minor-2 补充最终实现要点与提交记录                         |
+
+注：unit/lint/typecheck/format:check 已在最终代码 50a4785 上独立复验
+（125/125、0/0、✓、仅 2 基线文件）；上表浏览器套件数字测于 4564693，
+50a4785 仅调整守卫语法与类型引用（dev 下运行时行为不变），浏览器套件
+正在最终代码上沙箱外串行复跑确认。
 
 未 push、未 merge，等待 Lead 评审与串行合并。
 
