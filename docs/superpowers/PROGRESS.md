@@ -277,6 +277,12 @@ integration；六个任务分支保留作存档。
   （等门禁结束避免资源争用致 flaky）。端口 C05 5110/5330/5340、
   C06 5111/5331/5341、C08 5112/5332/5342。
 - 遗留决策项：icons 公开数据集留 R01；docs.spec 每项目重复 build（12 次）留 Q01。
+- **阶段 5 预置完成（门禁等待期）**：ADR-006（AI 数据模型 Lead 预置 + 生成器
+  ai 根类型导出扩展、markdown-it/shiki 依赖预批准、流式内联模拟纪律、
+  D05 编辑器架构=docs UI + DemoFrame demo:update-theme、meta category 映射）
+  - 任务卡 tasks/{A01,A02,A03,D04,D05,Q02}.md + AGENTS 阶段 5 端口表
+    （A01 5119/5360/5370 … Q02 5124/5365/5375）。5A 启动前 Lead 公共预置件
+    清单见 ADR-006 §2/§3（types.ts/生成器/依赖安装锁版本）。
 
 ## 测试结果
 

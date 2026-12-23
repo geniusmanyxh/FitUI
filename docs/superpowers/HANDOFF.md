@@ -254,8 +254,11 @@
      串行 --no-ff 合并（每次合并后重生成幂等 + 接线 sections/c05|c06|c08.vue）→
      基准重生成（先删 PNG）→ 全量门禁 + verify → 回收。
   4. 阶段 4：4A 派发 C07/C09/C10（卡已就绪）→ 4B C11/D03/Q01 →
-     阶段 5 A01-A03+D04/D05+Q02（卡未写，等待期编写）→
-     阶段 6 Q03/Q04/R01 + I06 最终集成/候选 tarball/交付报告。
+     阶段 5 A01-A03+D04/D05+Q02（**卡已写**：ADR-006 + tasks/{A01,A02,A03,
+     D04,D05,Q02}.md，端口表已更新；5A 启动前 Lead 须预置 ai/types.ts +
+     生成器 ai 根类型导出扩展 + 安装 markdown-it/@types/markdown-it/shiki/
+     composables 并 npm view 锁版本补记 ADR-006 §3）→
+     阶段 6 Q03/Q04/R01 + I06 最终集成/候选 tarball/交付报告（卡未写）。
 
 ## 恢复会话时
 
