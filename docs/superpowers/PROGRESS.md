@@ -2,7 +2,7 @@
 
 ## 当前阶段
 
-阶段 2 进行中：C01 开发中；D01 修复完成、复审中；D02 交付完成、独立评审中
+阶段 2 进行中：C01 交付、Lead 核验门禁全过（3 个 md 格式修复中）；D01 待合并；D02 minor 修复验证通过、待合并
 
 ## 任务状态总览
 
@@ -12,9 +12,9 @@
 | P01 | 构建系统、清单、Resolver、Vapor 自动导入、tarball | ACCEPTED（已合并，worktree 已注销） | fit2/p01-build@19cb7d9 |
 | P02 | Tokens、暗色主题、ConfigProvider、useTheme | ACCEPTED（已合并，worktree 已注销） | fit2/p02-theme@f68e3f3 |
 | P03 | Vitest/Vapor 测试宿主/Playwright/视觉 | ACCEPTED（已合并，worktree 已注销） | fit2/p03-testing@2e50893 |
-| C01 | Button/Icon/Divider 样板 | IN_PROGRESS（开发中，tip 23909d8） | fit2/c01-button · .worktrees/c01 |
+| C01 | Button/Icon/Divider 样板 | 交付 cfee425，Lead 复跑全过；md 格式修复中 | fit2/c01-button · .worktrees/c01 |
 | D01 | VitePress 框架与分类隔离 | 复审 ACCEPTED，待合并（tip 27608f0） | fit2/d01-docs-shell · .worktrees/d01 |
-| D02 | Playground/协议/主题基准 | 评审 ACCEPTED→minor 修复中（tip f077979） | fit2/d02-playground · .worktrees/d02 |
+| D02 | Playground/协议/主题基准 | 评审 ACCEPTED+minor 修复验证通过，待合并（tip 1a1ba2d） | fit2/d02-playground · .worktrees/d02 |
 | C02-C11 | 基础组件批次 | BACKLOG | 见任务卡 |
 | A01-A03 | AI 组件 | BACKLOG | 见任务卡 |
 | D03-D05 | 文档总览/AI 文档/主题编辑器 | BACKLOG | 见任务卡 |
@@ -85,8 +85,24 @@
   合并前修复 minor1（parentOrigin 规范化防 * 广播与 SyntaxError）、minor3（嵌入模式
   防闪烁）、minor5（decodeURIComponent URIError 防御），已 resume D02 开发代理；
   minor2 观察项、minor4 已由视觉第三例补证，不处理。
-- C01：开发中（已提交 soft 变体 WCAG AA 对比度修复、画廊矩阵 + e2e/a11y/visual
-  三套浏览器验收、button/icon/divider 三页文档）。
+  minor 修复交付 tip 1a1ba2d（5bf90bc 修复 + 1a1ba2d 报告，8 文件全在 allowed_paths；
+  Lead 核对源码 diff：resolveParentOrigin 仅 http/https 取 .origin、'*'/不可解析置 null；
+  parseRoute 捕获 URIError 回落首页；嵌入模式跳过 localStorage，theme.ts 补充嵌入
+  无 ?theme 时显式 light 不回写）。Lead 复跑（沙箱外 5316/5326）：e2e 21/21
+  （chromium-desktop-1440，playground+smoke）、a11y 4/4、visual 3/3 差异 1296000
+  基准未重生成、lint 0/0、typecheck ✓、playground build 931ms ✓、format:check
+  仅剩 2 基线偏差。**D02 修复验证通过，待合并**。
+- C01：开发交付 tip cfee425（10 提交，73 文件 +2703/-7；merge-base beb3c80 核实）。
+  Lead 复跑全过：unit 124/124、lint 0/0、typecheck ✓、build:ui ✓（4 组件）、
+  test:package 48/48、test:treeshake 8/8、e2e 132/132（3浏览器×4视口，沙箱外
+  5314/5324）、a11y 5/5、visual 4/4。唯一实际发现：format:check 报 C01 自己的
+  3 个 md 页（button/divider/icon.md）格式不符，与报告偏差 2 声明不符 → 已 resume
+  开发代理修复（oxfmt 3 md + 更正报告措辞，禁跑浏览器/单测）。偏差核实：
+  ui/package.json 为 internal/build 管线 exports 同步产物（src/index.ts L204-243，
+  非生成器，报告措辞待更正，build:ui 幂等复跑后工作区干净）；视觉快照落盘
+  tests/visual/__snapshots__/visual-chromium/ 由冻结 snapshotPathTemplate 决定，
+  仅新增 gallery-{light,dark}.png、未触碰 D02 基准，偏差成立。
+  修复完成后 Lead 复跑 format:check，再派新独立两轮评审代理。
 - D01 遗留偏差：apps/docs/vitest.config.ts 本地配置（Lead 合并后考虑并入根 projects）；
   DemoFrame↔真实 Playground 联调留 Lead 合并后验收。
 - 合并预演（Lead，只读 git merge-tree，C01 按当时 tip c558259）：integration×D02、
@@ -97,15 +113,18 @@
 
 ## 当前阻塞
 
-无（D01 已 ACCEPTED 待合并；等待 C01 开发、D02 minor 修复两个后台代理完成通知）
+无（D01/D02 待合并；等待 C01 md 格式修复完成通知 → Lead 复跑 format:check → 派 C01 独立两轮评审）
 
 ## 下一批任务
 
-D02 minor 修复交付核验（diff + 复跑）+ C01 交付核验与独立两轮评审 → 全部 ACCEPTED
-后串行 --no-ff 合并（建议 D02→D01→C01，每次合并后 Lead 重跑生成器）→ Lead 联调验收
-（docs:build 含 C01 三页 + DemoFrame↔Playground + dark≠light 基准 + 全量 verify 14 步）
-→ 冻结 C01 设计参考 → 阶段3启动 ADR（画廊分片接线 + 生成产物规则 + 端口）→ 派发
-C02/C03/C04（任务卡已就绪）。D01 已 ACCEPTED 待合并（27608f0）。
+C01 md 格式修复通知 → Lead 复跑 format:check（应只剩 2 基线文件）→ 派新独立两轮
+评审代理（需求符合性+工程质量，复跑关键门禁，写 reports/C01-review.md）→ C01
+ACCEPTED 后串行 --no-ff 合并 D02（1a1ba2d）→ D01（27608f0）→ C01，每次合并后 Lead
+重跑生成器 → Lead 联调验收（docs:build 含 C01 三页 + DemoFrame↔Playground 真实联调
++ dark≠light 基准 + 全量 verify 14 步；考虑 docs 单测并入根 vitest projects）→
+冻结 C01 设计参考 → 更新 PROGRESS/HANDOFF → 回收 worktree → 阶段3启动 ADR（画廊
+分片接线 + 生成产物规则 + 端口，参照 C01 最终 app.vue 结构）→ 派发 C02/C03/C04
+（任务卡已就绪，端口 5107-5109/5317-5319/5327-5329）。
 
 ## 测试结果
 
