@@ -68,7 +68,40 @@
         "status": "stable"
       }
     ],
-    "form": [],
+    "form": [
+      {
+        "name": "FitCheckbox",
+        "dir": "checkbox",
+        "docs": "components/checkbox",
+        "description": "复选框与复选框组：原生语义、半选、自定义值、组数组 model 与 min/max 截断",
+        "examples": ["basic", "group", "indeterminate"],
+        "status": "stable"
+      },
+      {
+        "name": "FitForm",
+        "dir": "form",
+        "docs": "components/form",
+        "description": "表单与表单项：类型安全上下文、同步/异步校验防过期、快照重置、可访问错误提示",
+        "examples": ["basic", "validate", "async-validate", "reset"],
+        "status": "stable"
+      },
+      {
+        "name": "FitRadio",
+        "dir": "radio",
+        "docs": "components/radio",
+        "description": "单选框与单选框组：原生互斥语义、方向键组内切换、尺寸与校验状态",
+        "examples": ["basic", "group"],
+        "status": "stable"
+      },
+      {
+        "name": "FitSwitch",
+        "dir": "switch",
+        "docs": "components/switch",
+        "description": "开关：role=switch、自定义开关值、loading 与 beforeChange 异步确认",
+        "examples": ["basic", "features"],
+        "status": "stable"
+      }
+    ],
     "data": [
       {
         "name": "FitCard",

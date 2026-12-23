@@ -1,0 +1,119 @@
+/**
+ * FitSwitch 样式。
+ * button role=switch 承载语义与 Space/Enter；轨道高度由控件高度 token 派生。
+ * 颜色一律走语义 tokens；暗色由 data-fit-theme 驱动 token 自动切换。
+ */
+.fit-switch {
+  --_fit-sw-height: calc(var(--fit-control-height-md) - var(--fit-space-16));
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--_fit-sw-height);
+  min-width: calc(var(--_fit-sw-height) * 2);
+  padding: 0;
+  border: var(--fit-border-width) solid transparent;
+  border-radius: calc(var(--_fit-sw-height) / 2);
+  background: var(--fit-color-border-control);
+  font-family: var(--fit-font-family);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--fit-duration-fast) ease;
+}
+.fit-switch.is-checked {
+  background: var(--fit-color-primary);
+}
+.fit-switch:not(.is-disabled):not(.is-readonly):not(.is-loading):hover {
+  background: color-mix(
+    in srgb,
+    var(--fit-color-border-control) 85%,
+    var(--fit-color-text-primary)
+  );
+}
+.fit-switch.is-checked:not(.is-disabled):not(.is-readonly):not(.is-loading):hover {
+  background: var(--fit-color-primary-hover);
+}
+.fit-switch.is-checked:not(.is-disabled):not(.is-readonly):not(.is-loading):active {
+  background: var(--fit-color-primary-active);
+}
+.fit-switch:focus-visible {
+  outline: var(--fit-focus-ring-width) solid var(--fit-color-primary);
+  outline-offset: var(--fit-focus-ring-offset);
+}
+
+/* ---------- 滑块与 spinner ---------- */
+.fit-switch__thumb {
+  position: absolute;
+  top: 50%;
+  left: 2px;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--_fit-sw-height) - 6px);
+  height: calc(var(--_fit-sw-height) - 6px);
+  border-radius: 50%;
+  background: var(--fit-color-bg-surface);
+  color: var(--fit-color-primary);
+  transition: left var(--fit-duration-base) ease;
+}
+.fit-switch.is-checked .fit-switch__thumb {
+  left: calc(100% - var(--_fit-sw-height) + 4px);
+}
+.fit-switch__spinner {
+  width: calc(var(--_fit-sw-height) - 10px);
+  height: calc(var(--_fit-sw-height) - 10px);
+  animation: fit-switch-spin 0.8s linear infinite;
+}
+@keyframes fit-switch-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- 状态文本（为滑块让位） ---------- */
+.fit-switch__text {
+  font-size: var(--fit-font-size-aux);
+  line-height: var(--fit-line-height-aux);
+  color: var(--fit-color-text-primary);
+  padding-left: calc(var(--_fit-sw-height) + 2px);
+  padding-right: var(--fit-space-8);
+}
+.fit-switch.is-checked .fit-switch__text {
+  color: var(--fit-color-on-primary);
+  padding-left: var(--fit-space-8);
+  padding-right: calc(var(--_fit-sw-height) + 2px);
+}
+
+/* ---------- 尺寸 ---------- */
+.fit-switch--sm {
+  --_fit-sw-height: calc(var(--fit-control-height-sm) - var(--fit-space-12));
+}
+.fit-switch--lg {
+  --_fit-sw-height: calc(var(--fit-control-height-lg) - var(--fit-space-20));
+}
+
+/* ---------- 校验状态 ---------- */
+.fit-switch.is-error {
+  border-color: var(--fit-color-danger);
+}
+.fit-switch.is-success {
+  border-color: var(--fit-color-success);
+}
+.fit-switch.is-warning {
+  border-color: var(--fit-color-warning);
+}
+
+/* ---------- 禁用 / 只读 / 加载 ---------- */
+.fit-switch.is-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.fit-switch.is-readonly {
+  cursor: default;
+}
+.fit-switch.is-loading {
+  opacity: 0.7;
+  cursor: default;
+}

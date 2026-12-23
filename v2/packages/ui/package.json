@@ -32,20 +32,28 @@
     "./button/style.css": "./src/button/style/index.css",
     "./card": "./src/card/index.ts",
     "./card/style.css": "./src/card/style/index.css",
+    "./checkbox": "./src/checkbox/index.ts",
+    "./checkbox/style.css": "./src/checkbox/style/index.css",
     "./config-provider": "./src/config-provider/index.ts",
     "./config-provider/style.css": "./src/config-provider/style/index.css",
     "./divider": "./src/divider/index.ts",
     "./divider/style.css": "./src/divider/style/index.css",
     "./empty": "./src/empty/index.ts",
     "./empty/style.css": "./src/empty/style/index.css",
+    "./form": "./src/form/index.ts",
+    "./form/style.css": "./src/form/style/index.css",
     "./icon": "./src/icon/index.ts",
     "./icon/style.css": "./src/icon/style/index.css",
     "./progress": "./src/progress/index.ts",
     "./progress/style.css": "./src/progress/style/index.css",
+    "./radio": "./src/radio/index.ts",
+    "./radio/style.css": "./src/radio/style/index.css",
     "./result": "./src/result/index.ts",
     "./result/style.css": "./src/result/style/index.css",
     "./skeleton": "./src/skeleton/index.ts",
     "./skeleton/style.css": "./src/skeleton/style/index.css",
+    "./switch": "./src/switch/index.ts",
+    "./switch/style.css": "./src/switch/style/index.css",
     "./tag": "./src/tag/index.ts",
     "./tag/style.css": "./src/tag/style/index.css",
     "./package.json": "./package.json"
@@ -90,6 +98,11 @@
         "import": "./dist/card/index.js"
       },
       "./card/style.css": "./dist/card/style.css",
+      "./checkbox": {
+        "types": "./dist/checkbox/index.d.ts",
+        "import": "./dist/checkbox/index.js"
+      },
+      "./checkbox/style.css": "./dist/checkbox/style.css",
       "./config-provider": {
         "types": "./dist/config-provider/index.d.ts",
         "import": "./dist/config-provider/index.js"
@@ -105,6 +118,11 @@
         "import": "./dist/empty/index.js"
       },
       "./empty/style.css": "./dist/empty/style.css",
+      "./form": {
+        "types": "./dist/form/index.d.ts",
+        "import": "./dist/form/index.js"
+      },
+      "./form/style.css": "./dist/form/style.css",
       "./icon": {
         "types": "./dist/icon/index.d.ts",
         "import": "./dist/icon/index.js"
@@ -115,6 +133,11 @@
         "import": "./dist/progress/index.js"
       },
       "./progress/style.css": "./dist/progress/style.css",
+      "./radio": {
+        "types": "./dist/radio/index.d.ts",
+        "import": "./dist/radio/index.js"
+      },
+      "./radio/style.css": "./dist/radio/style.css",
       "./result": {
         "types": "./dist/result/index.d.ts",
         "import": "./dist/result/index.js"
@@ -125,6 +148,11 @@
         "import": "./dist/skeleton/index.js"
       },
       "./skeleton/style.css": "./dist/skeleton/style.css",
+      "./switch": {
+        "types": "./dist/switch/index.d.ts",
+        "import": "./dist/switch/index.js"
+      },
+      "./switch/style.css": "./dist/switch/style.css",
       "./tag": {
         "types": "./dist/tag/index.d.ts",
         "import": "./dist/tag/index.js"
