@@ -10,6 +10,7 @@
   "sideEffects": [
     "**/*.css",
     "./src/*/index.ts",
+    "./src/full.ts",
     "./src/style.ts",
     "./src/theme.ts",
     "./dist/*/index.js",

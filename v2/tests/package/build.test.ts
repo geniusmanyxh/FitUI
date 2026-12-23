@@ -1,8 +1,11 @@
-import { existsSync } from 'node:fs'
-import { resolve } from 'node:path'
+import { existsSync, readdirSync } from 'node:fs'
+import { mkdir, writeFile } from 'node:fs/promises'
+import { relative, resolve } from 'node:path'
+import vue from '@vitejs/plugin-vue'
+import { build } from 'vite'
 import { beforeAll, describe, expect, it } from 'vitest'
 import { validateExports } from '../../internal/build/src/index'
-import { countOccurrences, fixtureRoot, readUtf8, runCli } from './helpers'
+import { countOccurrences, fixtureRoot, readUtf8, runCli, v2Root } from './helpers'
 
 const dist = (p: string) => resolve(fixtureRoot, 'dist', p)
 const src = (p: string) => resolve(fixtureRoot, 'src', p)
@@ -131,6 +134,7 @@ describe('库构建：多入口 + CSS 分割 + d.ts + exports', () => {
     expect(pkg.sideEffects).toEqual([
       '**/*.css',
       './src/*/index.ts',
+      './src/full.ts',
       './src/style.ts',
       './src/theme.ts',
       './dist/*/index.js',
@@ -143,5 +147,52 @@ describe('库构建：多入口 + CSS 分割 + d.ts + exports', () => {
   it('exports 校验通过：目标存在、无内部包泄漏、无绝对路径、无源码别名', async () => {
     expect(await validateExports(fixtureRoot)).toEqual([])
     expect(existsSync(src('generated/manifest.json'))).toBe(true)
+  })
+
+  it('产物不含构建机绝对路径/工作区路径（__file 泄漏回归）', () => {
+    const walk = (dir: string): string[] =>
+      readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+        const full = resolve(dir, e.name)
+        if (e.isDirectory()) return walk(full)
+        return full.endsWith('.js') ? [full] : []
+      })
+    const files = walk(resolve(fixtureRoot, 'dist'))
+    expect(files.length).toBeGreaterThan(0)
+    for (const file of files) {
+      const js = readUtf8(file)
+      expect(js, `${file} 含盘符绝对路径`).not.toMatch(/\b[A-Za-z]:[\\/]/)
+      expect(js, `${file} 含工作区路径`).not.toContain('MyCodeSpace')
+      expect(js, `${file} 含 __file 调试属性`).not.toContain('__file')
+    }
+  })
+
+  it('源码消费 full：sideEffects 白名单保留全量样式（dev exports 回归）', async () => {
+    // dev exports './full' → src/full.ts：消费侧仅用命名导出时，
+    // full.ts 若不在 sideEffects 白名单，其 import './style' 会被摇掉导致全量样式丢失。
+    const tmp = resolve(v2Root, 'node_modules/.cache/p01-src-full')
+    await mkdir(tmp, { recursive: true })
+    const entry = resolve(tmp, 'main.ts')
+    const rel = relative(tmp, src('full.ts')).replaceAll('\\', '/')
+    await writeFile(entry, `import { install } from '${rel}'\nconsole.log(install)\n`, 'utf-8')
+    const output = await build({
+      root: tmp,
+      configFile: false,
+      plugins: [vue()],
+      logLevel: 'silent',
+      build: {
+        write: false,
+        minify: false,
+        lib: { entry, formats: ['es'] },
+        rolldownOptions: { external: ['vue', /^vue\//] },
+      },
+    })
+    const chunks = Array.isArray(output) ? output.flatMap((o) => o.output) : output.output
+    const css = chunks
+      .map((c) => (c.type === 'asset' && c.fileName.endsWith('.css') ? String(c.source) : ''))
+      .join('\n')
+    for (const cls of ['.fit-probe-a', '.fit-probe-b', '.fit-probe-c', '.fit-probe-c__row']) {
+      expect(css).toContain(cls)
+    }
+    expect(countOccurrences(css, '--fit-probe-theme-marker')).toBe(1)
   })
 })

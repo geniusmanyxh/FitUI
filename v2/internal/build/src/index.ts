@@ -119,22 +119,31 @@ export async function buildPackage(options: BuildOptions): Promise<{ components:
   for (const c of components) entry[`${c.dir}/index`] = join(src, c.dir, 'index.ts')
   for (const icon of icons) entry[`icons/${icon}`] = join(src, 'icons', `${icon}.ts`)
 
-  // 1) JS 多入口构建：external vue，CSS 不内联进 JS
-  await build({
-    root,
-    configFile: false,
-    plugins: [vue()],
-    logLevel: 'warn',
-    build: {
-      outDir: 'dist',
-      emptyOutDir: true,
-      minify: false,
-      cssMinify: false,
-      cssCodeSplit: true,
-      lib: { entry, formats: ['es'] },
-      rolldownOptions: { external: ['vue', /^vue\//] },
-    },
-  })
+  // 1) JS 多入口构建：external vue，CSS 不内联进 JS。
+  // Vite 8 以 process.env.NODE_ENV 判定 isProduction；调用环境（如 vitest 的 NODE_ENV=test）
+  // 会使 plugin-vue 走 dev 分支并向产物注入 __file 构建机绝对路径，必须显式固定 production。
+  const prevNodeEnv = process.env.NODE_ENV
+  process.env.NODE_ENV = 'production'
+  try {
+    await build({
+      root,
+      configFile: false,
+      plugins: [vue()],
+      logLevel: 'warn',
+      build: {
+        outDir: 'dist',
+        emptyOutDir: true,
+        minify: false,
+        cssMinify: false,
+        cssCodeSplit: true,
+        lib: { entry, formats: ['es'] },
+        rolldownOptions: { external: ['vue', /^vue\//] },
+      },
+    })
+  } finally {
+    if (prevNodeEnv === undefined) delete process.env.NODE_ENV
+    else process.env.NODE_ENV = prevNodeEnv
+  }
 
   // 2) CSS 确定性产物：theme 单模块（组件 JS 副作用共享引入）、每组件独立 style.css、style.css 汇总全量
   const cssConfig = await resolveConfig({ root, configFile: false }, 'build')
@@ -185,8 +194,11 @@ export async function buildPackage(options: BuildOptions): Promise<{ components:
       timeout: 200_000,
     },
   )
-  if (vueTsc.status !== 0) {
-    throw new Error(`vue-tsc 失败:\n${vueTsc.stdout}\n${vueTsc.stderr}`)
+  if (vueTsc.error || vueTsc.status !== 0) {
+    // .error 覆盖进程未能启动的场景（如 vue-tsc 未安装时 ENOENT），给出可读报错
+    throw new Error(
+      `vue-tsc 失败${vueTsc.error ? `（${vueTsc.error.message}）` : ''}:\n${vueTsc.stdout}\n${vueTsc.stderr}`,
+    )
   }
 
   // 4) exports 同步生成（dev → src，publishConfig → dist）并校验
@@ -234,6 +246,7 @@ export async function buildPackage(options: BuildOptions): Promise<{ components:
   pkg.sideEffects = [
     '**/*.css',
     './src/*/index.ts',
+    './src/full.ts',
     './src/style.ts',
     './src/theme.ts',
     './dist/*/index.js',
