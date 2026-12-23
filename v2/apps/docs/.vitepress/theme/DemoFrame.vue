@@ -1,3 +1,8 @@
+<script lang="ts">
+// 模块级源码缓存：按演示 ID 缓存，跨组件实例复用，同一示例只加载一次。
+const sourceCache = new Map<string, string>()
+</script>
+
 <script setup lang="ts">
 import { useData } from 'vitepress'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
@@ -23,26 +28,24 @@ const props = defineProps<{
   base?: string
 }>()
 
-// 示例源码 raw 导入（构建期内联，供查看源码 / 复制）。
-const uiSources = import.meta.glob('../../../../packages/ui/src/*/examples/*.vue', {
+// 示例源码 raw 动态导入（ADR-003 §2）：eager:false，仅在查看源码 / 复制时按演示 ID 加载。
+const uiSourceLoaders = import.meta.glob('../../../../packages/ui/src/*/examples/*.vue', {
   query: '?raw',
   import: 'default',
-  eager: true,
-}) as Record<string, string>
-const aiSources = import.meta.glob('../../../../packages/ai/src/*/examples/*.vue', {
+}) as Record<string, () => Promise<string>>
+const aiSourceLoaders = import.meta.glob('../../../../packages/ai/src/*/examples/*.vue', {
   query: '?raw',
   import: 'default',
-  eager: true,
-}) as Record<string, string>
+}) as Record<string, () => Promise<string>>
 
-const sources: Record<string, string> = {}
-for (const [path, code] of Object.entries(uiSources)) {
+const sourceLoaders: Record<string, () => Promise<string>> = {}
+for (const [path, loader] of Object.entries(uiSourceLoaders)) {
   const match = path.match(/packages\/ui\/src\/([^/]+)\/examples\/([^/]+)\.vue$/)
-  if (match) sources[`core/${match[1]}/${match[2]}`] = code
+  if (match) sourceLoaders[`core/${match[1]}/${match[2]}`] = loader
 }
-for (const [path, code] of Object.entries(aiSources)) {
+for (const [path, loader] of Object.entries(aiSourceLoaders)) {
   const match = path.match(/packages\/ai\/src\/([^/]+)\/examples\/([^/]+)\.vue$/)
-  if (match) sources[`ai/${match[1]}/${match[2]}`] = code
+  if (match) sourceLoaders[`ai/${match[1]}/${match[2]}`] = loader
 }
 
 const READY_TIMEOUT = 10_000
@@ -59,12 +62,14 @@ const height = ref(DEFAULT_HEIGHT)
 const errorMessage = ref('')
 const showSource = ref(false)
 const copied = ref(false)
+const copyFailed = ref(false)
+const sourceCode = ref('')
+const sourceStatus = ref<'idle' | 'loading' | 'ready' | 'error'>('idle')
 
 let bridge: DemoBridge | null = null
 let readyTimer: ReturnType<typeof setTimeout> | null = null
 let copiedTimer: ReturnType<typeof setTimeout> | null = null
 
-const sourceCode = computed(() => sources[props.demo] ?? '')
 const frameTitle = computed(() => props.title ?? props.demo)
 
 function resolveBase(): string {
@@ -105,17 +110,62 @@ function retry() {
   startLoad()
 }
 
-function toggleSource() {
-  showSource.value = !showSource.value
+// 按演示 ID 加载源码并缓存；返回 null 表示加载失败。
+async function loadSource(): Promise<string | null> {
+  const id = props.demo
+  const cached = sourceCache.get(id)
+  if (cached !== undefined) {
+    sourceCode.value = cached
+    sourceStatus.value = 'ready'
+    return cached
+  }
+  const loader = sourceLoaders[id]
+  if (!loader) {
+    sourceStatus.value = 'error'
+    return null
+  }
+  sourceStatus.value = 'loading'
+  try {
+    const code = await loader()
+    sourceCache.set(id, code)
+    if (props.demo !== id) return code
+    sourceCode.value = code
+    sourceStatus.value = 'ready'
+    return code
+  } catch {
+    if (props.demo === id) sourceStatus.value = 'error'
+    return null
+  }
 }
 
-async function copySource() {
-  await navigator.clipboard.writeText(sourceCode.value)
-  copied.value = true
+function toggleSource() {
+  showSource.value = !showSource.value
+  if (showSource.value && sourceStatus.value !== 'ready') void loadSource()
+}
+
+function flashCopyResult(failed: boolean) {
+  copied.value = !failed
+  copyFailed.value = failed
   if (copiedTimer !== null) clearTimeout(copiedTimer)
   copiedTimer = setTimeout(() => {
     copied.value = false
+    copyFailed.value = false
   }, 1500)
+}
+
+async function copySource() {
+  const code = sourceStatus.value === 'ready' ? sourceCode.value : await loadSource()
+  if (code === null) {
+    flashCopyResult(true)
+    return
+  }
+  try {
+    await navigator.clipboard.writeText(code)
+    flashCopyResult(false)
+  } catch {
+    // clipboard 不可用或权限被拒：按钮短暂显示「复制失败」
+    flashCopyResult(true)
+  }
 }
 
 onMounted(() => {
@@ -167,7 +217,7 @@ onBeforeUnmount(() => {
           {{ showSource ? '收起源码' : '查看源码' }}
         </button>
         <button type="button" class="fit-demo-frame__action" @click="copySource">
-          {{ copied ? '已复制' : '复制' }}
+          {{ copied ? '已复制' : copyFailed ? '复制失败' : '复制' }}
         </button>
         <a
           class="fit-demo-frame__action"
@@ -214,6 +264,32 @@ onBeforeUnmount(() => {
         </button>
       </div>
     </div>
-    <pre v-if="showSource" class="fit-demo-frame__source"><code>{{ sourceCode }}</code></pre>
+    <template v-if="showSource">
+      <div
+        v-if="sourceStatus === 'loading'"
+        class="fit-demo-frame__source-status"
+        data-testid="demo-frame-source-loading"
+      >
+        源码加载中…
+      </div>
+      <div
+        v-else-if="sourceStatus === 'error'"
+        class="fit-demo-frame__source-status"
+        data-testid="demo-frame-source-error"
+      >
+        源码加载失败
+        <button
+          type="button"
+          class="fit-demo-frame__action"
+          data-testid="demo-frame-source-retry"
+          @click="loadSource"
+        >
+          重试
+        </button>
+      </div>
+      <pre v-else-if="sourceStatus === 'ready'" class="fit-demo-frame__source"><code>{{
+        sourceCode
+      }}</code></pre>
+    </template>
   </div>
 </template>

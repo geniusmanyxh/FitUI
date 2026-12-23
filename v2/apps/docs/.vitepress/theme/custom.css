@@ -138,6 +138,18 @@
   line-height: 1.6;
 }
 
+.fit-demo-frame__source-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  border-top: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-3);
+  font-size: 13px;
+}
+
 /* ---------- DemoPanel ---------- */
 
 .fit-demo-panel {
