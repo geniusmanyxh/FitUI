@@ -83,16 +83,20 @@
 
 ## 阶段 2 评审进展（恢复必读）
 
-- 分支 tip：C01=23909d8（开发中）；D01=e5db07d（修复完成，复审中）；D02=d44ae58（评审中）。
+- 分支 tip：C01=23909d8（开发中）；D01=27608f0（复审 ACCEPTED，待合并）；D02=f077979
+  （评审 ACCEPTED，minor1/3/5 修复中）。
+- 评审已完成：D01 ACCEPTED（复审报告 27608f0，dist 懒加载取证 + e2e 10/10）；
+  D02 ACCEPTED（f077979，复跑 e2e 17/17 + visual 3/3 + a11y 4/4）。
+- 收件箱旧通知「阶段2 worktree 创建沙箱失败」为历史残留——4 个 worktree 均已核实健康，
+  无需处理。
   integration=a415a95（含 6ce5e0e 阶段3A任务卡预置 + 生成器空集合格式修复）。
 - 运行中后台代理（勿重复派发，等完成通知）：
   - C01 开发 = 6e93e6af-fa76-4d5e-8f42-1e4aa00503b4
-  - D02 独立评审 = arun_6b2ba597681d77980313b70a（两轮评审 + 沙箱外复跑 e2e/visual/a11y，
-    报告将提交 D02-review.md 到 d02 分支）
-  - D01 复审 = 748d6661-0936-429c-ae5a-a47fc3763953（原评审代理 resume，核验 5 项修复
-    + dist 懒加载检查 + e2e 10/10 复跑，更新 D01-review.md 结论）
-- 如需修复再 resume 的开发代理：D01=28a9a302-da1c-4e75-ab3c-08ce0bb7d226；
-  D02=5ab6b0f8-b1a7-47ca-99f4-d542209d0ec9。
+  - D02 minor 修复 = 5ab6b0f8-b1a7-47ca-99f4-d542209d0ec9（原开发代理 resume，
+    修复 minor1/3/5 + 新增 e2e；评审已完成 ACCEPTED，报告 f077979）
+
+- 代理存档 ID（如需修复/追问再 resume）：D01 开发=28a9a302-da1c-4e75-ab3c-08ce0bb7d226；
+  D01 评审=748d6661-0936-429c-ae5a-a47fc3763953；D02 评审=6db162a8-533e-4605-b4e5-984c758b6ec9。
 - D01 评审详情与 D02 偏差清单见 PROGRESS.md「阶段 2 评审与修复记录」。
 - 本窗口新增陷阱：新文件先 pnpm exec oxfmt（拒绝含 .. 的路径，用绝对路径）；
   同一 worktree 禁并发浏览器测试进程（跨 worktree 端口隔离可并行）；Read 偶发陈旧，

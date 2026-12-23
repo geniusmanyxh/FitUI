@@ -13,8 +13,8 @@
 | P02 | Tokens、暗色主题、ConfigProvider、useTheme | ACCEPTED（已合并，worktree 已注销） | fit2/p02-theme@f68e3f3 |
 | P03 | Vitest/Vapor 测试宿主/Playwright/视觉 | ACCEPTED（已合并，worktree 已注销） | fit2/p03-testing@2e50893 |
 | C01 | Button/Icon/Divider 样板 | IN_PROGRESS（开发中，tip 23909d8） | fit2/c01-button · .worktrees/c01 |
-| D01 | VitePress 框架与分类隔离 | 修复完成→复审中（tip e5db07d） | fit2/d01-docs-shell · .worktrees/d01 |
-| D02 | Playground/协议/主题基准 | 交付完成→评审中（tip d44ae58） | fit2/d02-playground · .worktrees/d02 |
+| D01 | VitePress 框架与分类隔离 | 复审 ACCEPTED，待合并（tip 27608f0） | fit2/d01-docs-shell · .worktrees/d01 |
+| D02 | Playground/协议/主题基准 | 评审 ACCEPTED→minor 修复中（tip f077979） | fit2/d02-playground · .worktrees/d02 |
 | C02-C11 | 基础组件批次 | BACKLOG | 见任务卡 |
 | A01-A03 | AI 组件 | BACKLOG | 见任务卡 |
 | D03-D05 | 文档总览/AI 文档/主题编辑器 | BACKLOG | 见任务卡 |
@@ -71,12 +71,20 @@
   （DemoFrame glob eager:true 全量示例源码进首屏 theme chunk）+ 4 minor（quick-start
   教 createApp、e2e beforeAll 不查退出码、Playground 链接硬编码、copySource 无 catch）。
   修复 3 提交 tip e5db07d（6 文件全在 allowed_paths，Lead 已核对 diff；自报单测 17/17、
-  e2e 10/10 含新增复制失败用例、dist theme chunk 示例文本 0 次、build 10.01s）→ 复审中。
+  e2e 10/10 含新增复制失败用例、dist theme chunk 示例文本 0 次、build 10.01s）
+  → 复审 **ACCEPTED**（27608f0 仅追加报告第六节；复审核验实际 diff、重新 build 9.98s
+  亲验 dist：theme chunk 示例文本 0 次、示例源码入独立懒加载 chunk 且全部 HTML 引用
+  0 处、e2e 10/10 复跑、回归抽查无新问题）。**D01 待合并**。
 - D02：开发交付 tip d44ae58（5 提交，17 文件 +774/-47 全在 allowed_paths；Lead 已核对
   diff + 复跑 lint 0/0、typecheck ✓、playground build 1.13s ✓；自报 e2e 228/228、
   a11y 4/4 修复真实 WCAG 2.5.3 缺陷、dark 基准重生成像素差异 1296000>0）。
   4 条偏差交评审判定：内部包相对导入、错误示例用未知 ID、URL 主题会话级覆盖不回写、
-  ai 组暂无示例。独立两轮评审进行中。
+  ai 组暂无示例。独立两轮评审 **ACCEPTED**（报告 f077979，仅新增 D02-review.md；
+  复跑 e2e 17/17、visual 3/3 差异像素 1296000、a11y 4/4；dark 基准哈希不同于 light，
+  实证历史明暗同图缺陷已修复；4 条偏差均判可接受）。5 minor 无 major：Lead 决定
+  合并前修复 minor1（parentOrigin 规范化防 * 广播与 SyntaxError）、minor3（嵌入模式
+  防闪烁）、minor5（decodeURIComponent URIError 防御），已 resume D02 开发代理；
+  minor2 观察项、minor4 已由视觉第三例补证，不处理。
 - C01：开发中（已提交 soft 变体 WCAG AA 对比度修复、画廊矩阵 + e2e/a11y/visual
   三套浏览器验收、button/icon/divider 三页文档）。
 - D01 遗留偏差：apps/docs/vitest.config.ts 本地配置（Lead 合并后考虑并入根 projects）；
@@ -84,15 +92,15 @@
 
 ## 当前阻塞
 
-无（等待 C01 开发、D02 评审、D01 复审三个后台代理完成通知）
+无（D01 已 ACCEPTED 待合并；等待 C01 开发、D02 minor 修复两个后台代理完成通知）
 
 ## 下一批任务
 
-D01 复审 / D02 评审结论 → 如 NEEDS_FIXES 则 resume 对应开发代理修复再复审 →
-全部 ACCEPTED 后串行 --no-ff 合并（建议 D02→D01→C01，每次合并后 Lead 重跑生成器）→
-Lead 联调验收（docs:build 含 C01 三页 + DemoFrame↔Playground + dark≠light 基准 +
-全量 verify 14 步）→ 冻结 C01 设计参考 → 阶段3启动 ADR（画廊分片接线 + 生成产物规则 +
-端口）→ 派发 C02/C03/C04（任务卡已就绪）。
+D02 minor 修复交付核验（diff + 复跑）+ C01 交付核验与独立两轮评审 → 全部 ACCEPTED
+后串行 --no-ff 合并（建议 D02→D01→C01，每次合并后 Lead 重跑生成器）→ Lead 联调验收
+（docs:build 含 C01 三页 + DemoFrame↔Playground + dark≠light 基准 + 全量 verify 14 步）
+→ 冻结 C01 设计参考 → 阶段3启动 ADR（画廊分片接线 + 生成产物规则 + 端口）→ 派发
+C02/C03/C04（任务卡已就绪）。D01 已 ACCEPTED 待合并（27608f0）。
 
 ## 测试结果
 
