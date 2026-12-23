@@ -3,7 +3,7 @@
  * 纯 CSS + TS，不依赖 vue 与任何业务组件。
  * 样式入口：`@fit-internal/theme/styles`（primitive → semantic → base）。
  */
-export type { FitThemeMode, FitResolvedTheme, FitSize } from './types'
+export type { FitThemeMode, FitResolvedTheme, FitSize, FitColor, FitVariant } from './types'
 export { FIT_THEME_ATTRIBUTE, FIT_THEME_STORAGE_KEY } from './constants'
 export { normalizeHex, contrastRatio, derivePrimaryPalette } from './color'
 export type { FitPrimaryPalette } from './color'
