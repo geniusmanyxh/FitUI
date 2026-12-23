@@ -163,10 +163,10 @@ compositionType(input: HTMLInputElement | HTMLTextAreaElement, text: string): Pr
 ## 5. 风险与阻塞
 
 1. **【基线既有，超出 P03 权限】全仓 `pnpm format:check` 失败（51 个文件）。**
-   - 根因：既有文件以 **CRLF** 行尾提交（Windows），而 oxfmt 0.84.0 要求 **LF**。实测：`tsconfig.json`/`package.json`/`tests/unit/vapor-probe.test.ts` 全 CRLF；P03 新文件全 LF。
+   - 根因（评审后更正）：基线 blob 实为 **LF**（`git ls-files --eol` 显示 `i/lf w/crlf`），**CRLF 仅存在于历史 checkout 的工作区**（Windows 换行转换），并非"以 CRLF 提交"；oxfmt 0.84.0 按工作区内容检查故报失败。Lead 已在集成分支提交 `.gitattributes`（`* text=auto eol=lf`）统一行尾策略，重新 checkout 后该失败即消除。P03 新文件全 LF。
    - 证据：这 51 个文件均未被 P03 修改（`git status` 干净），故其磁盘内容==基线内容，即**基线本身 format:check 失败**；P03 范围 21 文件 `oxfmt --check` 全部通过。
    - 被标记文件绝大多数在 P03 allowed_paths 之外且属禁改项（`apps/*`、`packages/*`、`internal/build|generators|config`、`scripts/*`、`tests/fixtures/*`、`package.json`、`pnpm-workspace.yaml`、`tsconfig.json`、`.oxfmtrc.json` 等）。P03 无法在权限内修复。
-   - 建议（Lead 决策）：由仓库所有者做一次全仓 `oxfmt .` LF 归一化（独立 chore 提交），或配置 `.gitattributes`/oxfmt 统一行尾策略。长期风险：任何 Windows 智能体跑全仓 format:check 都会遇到此基线失败。
+   - 处置进展：Lead 已在集成分支提交 `.gitattributes`（`* text=auto eol=lf`）；合并后各 worktree 重新 checkout 即可获得 LF 工作区，全仓 format:check 失败随之消除，无需逐文件改写 blob。
 2. **暗色视觉基准待 P02 校准**：playground 暂无暗色样式，dark 基准按 `data-fit-theme` 约定先行建立（与 light 像素一致）；P02 暗色令牌落地后需重生成 dark 基准并校准主题机制。
 3. **tests/ 裸导入 `@playwright/test` 不可解析**（pnpm 隔离）：现经 `internal/testing/src/playwright/index.ts` barrel 相对导入规避（已验证）。Lead 按第 3 节接入根 devDeps 后可切换规范裸导入。
 4. **浏览器下载环境**：默认 CDN 在本环境极慢（~20KB/s）；改用 `PLAYWRIGHT_DOWNLOAD_HOST=https://cdn.npmmirror.com/binaries/playwright` 镜像后三浏览器均快速装成功。安装需写入 `%LOCALAPPDATA%\ms-playwright`（沙箱外），该步骤在关闭沙箱下执行。Lead/CI 复现时建议沿用镜像变量。

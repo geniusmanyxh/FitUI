@@ -167,7 +167,8 @@ export function mountVapor(
     async rerender() {
       await nextTick()
     },
-    emitted: () => events,
+    // 返回浅拷贝快照，防止调用方修改返回值污染内部事件记录
+    emitted: () => ({ ...events }),
     unmount() {
       app.unmount()
       container.remove()
