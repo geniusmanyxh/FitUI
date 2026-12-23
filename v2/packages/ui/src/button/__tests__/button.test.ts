@@ -4,6 +4,7 @@ import { CONFIG_CONTEXT_KEY } from '@fit-internal/composables'
 import { mountVapor } from '../../../../../internal/testing/src/mount'
 import FitButton from '../button.vue'
 import FitButtonGroup from '../button-group.vue'
+import ExposeHost from './expose-host.vue'
 import { BUTTON_GROUP_CONTEXT_KEY } from '../context'
 
 function btn(container: HTMLElement): HTMLButtonElement {
@@ -97,6 +98,17 @@ describe('FitButton', () => {
     const el = btn(h.container)
     expect(el.classList.contains('is-block')).toBe(true)
     expect(el.classList.contains('is-dashed')).toBe(true)
+    h.unmount()
+  })
+
+  it('defineExpose：focus/blur 操作原生按钮', () => {
+    const h = mountVapor(ExposeHost)
+    const target = h.container.querySelector('button.fit-button') as HTMLButtonElement
+    expect(document.activeElement).not.toBe(target)
+    ;(h.container.querySelector('.focus-trigger') as HTMLButtonElement).click()
+    expect(document.activeElement).toBe(target)
+    ;(h.container.querySelector('.blur-trigger') as HTMLButtonElement).click()
+    expect(document.activeElement).not.toBe(target)
     h.unmount()
   })
 
