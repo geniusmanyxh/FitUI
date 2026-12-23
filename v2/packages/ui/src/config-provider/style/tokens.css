@@ -1,0 +1,6 @@
+/**
+ * FitConfigProvider 组件级变量：本组件无视觉外观，无自有 tokens。
+ * 主题语义变量由 @fit-internal/theme/styles 提供（data-fit-theme 驱动）；
+ * 品牌色变量（--fit-color-primary / -hover / -active / --fit-color-on-primary）
+ * 由组件按 primaryColor 派生后内联注入包装层与 Teleport 浮层根节点。
+ */
