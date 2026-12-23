@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 import type { FitIconData } from './types'
 
 /**
@@ -14,16 +15,17 @@ export function registerIcons(icons: Record<string, FitIconData>): void {
 }
 
 /**
- * 开发环境标记：tsconfig.build.json（d.ts 产出）不含 vite/client 类型，
- * 故以结构化断言访问 import.meta.env；未注入 env 的打包环境按生产处理（静默）。
- * Vite/Vitest 下 DEV 由构建期 define/运行时注入，生产构建为 false。
+ * 按名取回已注册图标；未注册返回 undefined，开发期告警提示漏注册（生产静默）。
+ * 必须使用规范 `import.meta.env.DEV` 语法：Vite/Vitest 仅对该精确成员表达式做
+ * 构建期 define 替换 / 运行时 env 注入；`(import.meta as ...).env` 断言经转译
+ * 产生括号形式会绕过改写，导致 vi.stubEnv 无法生效（已实证）。
+ * 顶部三斜线引用补充 vite/client 类型：tsconfig.build.json（d.ts 产出）未含
+ * 该 types，裸 import.meta.env 会报 TS2339；此引用不改任何公共配置。
+ * 生产构建 DEV 被替换为 false，告警分支随之死代码消除。
  */
-const metaEnv = (import.meta as ImportMeta & { env?: { DEV?: boolean } }).env
-
-/** 按名取回已注册图标；未注册返回 undefined，开发期告警提示漏注册（生产静默）。 */
 export function getRegisteredIcon(name: string): FitIconData | undefined {
   const data = registry.get(name)
-  if (!data && metaEnv?.DEV) {
+  if (!data && import.meta.env.DEV) {
     console.warn(`[FitIcon] 图标 "${name}" 未注册，请先调用 registerIcons({ ${name}: ... })。`)
   }
   return data
