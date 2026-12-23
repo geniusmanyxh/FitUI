@@ -166,6 +166,43 @@ test('内容高度变化经 ResizeObserver 发送 demo:resize', async ({ page, b
     .toBe(true)
 })
 
+// 评审 minor#1：非法 parentOrigin（'*' 或不可解析串）规范化为 null，等同未声明——
+// 出站静默、入站拒绝，且 postMessage 不得抛 SyntaxError / 形成未处理 Promise 拒绝。
+for (const invalid of ['*', 'abc']) {
+  test(`非法 parentOrigin=${invalid} 等同未声明：出站静默、入站拒绝、错误态无异常`, async ({
+    page,
+  }) => {
+    const pageErrors: Error[] = []
+    page.on('pageerror', (error) => pageErrors.push(error))
+    await page.addInitScript(() => {
+      const w = window as unknown as { __fitRejections: string[] }
+      w.__fitRejections = []
+      window.addEventListener('unhandledrejection', (e) => w.__fitRejections.push(String(e.reason)))
+    })
+    await collectEvents(page)
+    await page.goto(`/demo/${DEMO}?parentOrigin=${encodeURIComponent(invalid)}`)
+    await expect(page.locator('.cp-example').first()).toBeVisible()
+    await flushMessages(page)
+    expect(await getEvents(page)).toHaveLength(0)
+
+    await postCommand(page, { type: 'demo:update-theme', theme: 'dark' })
+    await flushMessages(page)
+    await expect(page.locator('html')).toHaveAttribute('data-fit-theme', 'light')
+
+    // 未知演示 ID：错误态照常渲染，notifyError 不得再抛形成未处理拒绝
+    await page.goto(`/demo/core/missing/basic?parentOrigin=${encodeURIComponent(invalid)}`)
+    await expect(page.getByRole('alert')).toContainText('未找到示例')
+    await flushMessages(page)
+    expect(await getEvents(page)).toHaveLength(0)
+    expect(pageErrors).toHaveLength(0)
+    expect(
+      await page.evaluate(
+        () => (window as unknown as { __fitRejections: string[] }).__fitRejections,
+      ),
+    ).toHaveLength(0)
+  })
+}
+
 test('未知示例发送 demo:error 并展示错误态', async ({ page, baseURL }) => {
   const origin = new URL(baseURL!).origin
   await collectEvents(page)

@@ -7,7 +7,12 @@ const DEMO_PREFIX = '/demo/'
 
 function parseRoute(pathname: string): FitRoute {
   if (pathname.startsWith(DEMO_PREFIX)) {
-    return { name: 'demo', id: decodeURIComponent(pathname.slice(DEMO_PREFIX.length)) }
+    try {
+      return { name: 'demo', id: decodeURIComponent(pathname.slice(DEMO_PREFIX.length)) }
+    } catch {
+      // 畸形百分号转义（如 /demo/%）触发 URIError：回落首页而非白屏
+      return { name: 'home' }
+    }
   }
   return { name: 'home' }
 }

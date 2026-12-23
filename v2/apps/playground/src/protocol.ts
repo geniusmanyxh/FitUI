@@ -8,7 +8,22 @@ import {
 
 // DemoFrame ↔ Playground postMessage 协议（ADR-003 第 1 节）。
 // 仅接受 ?parentOrigin= 声明的父页面来源；先校验 origin/source，再校验结构与演示 ID。
-const parentOrigin = new URLSearchParams(window.location.search).get('parentOrigin')
+
+/** 规范化 parentOrigin：仅接受 http/https 绝对来源；'*' 或不可解析串视为未声明（null）。 */
+function resolveParentOrigin(raw: string | null): string | null {
+  if (!raw) return null
+  try {
+    const url = new URL(raw)
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') return null
+    return url.origin
+  } catch {
+    return null
+  }
+}
+
+const parentOrigin = resolveParentOrigin(
+  new URLSearchParams(window.location.search).get('parentOrigin'),
+)
 
 let currentId = ''
 let ready = false

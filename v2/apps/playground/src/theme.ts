@@ -13,7 +13,9 @@ export const themeContext: ThemeState = createThemeContext({
   persist: !embedded && urlTheme === null,
 })
 
-// createThemeContext 先读持久化记录；URL 主题须显式覆盖（persist=false 保证不回写）
-if (urlTheme && themeContext.theme.value !== urlTheme) {
-  themeContext.setTheme(urlTheme)
+// createThemeContext 无论 persist 与否都会先读持久化记录；须显式覆盖（persist=false 保证不回写）。
+// 嵌入模式无 ?theme 时始终 light（与 index.html 防闪烁脚本一致），忽略宿主页面的持久化选择。
+const initialTheme = urlTheme ?? (embedded ? 'light' : null)
+if (initialTheme && themeContext.theme.value !== initialTheme) {
+  themeContext.setTheme(initialTheme)
 }
