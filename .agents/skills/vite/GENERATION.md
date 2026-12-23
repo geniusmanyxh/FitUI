@@ -1,5 +1,5 @@
 # Generation Info
 
 - **Source:** `sources/vite`
-- **Git SHA:** `b40292ce6a7dbbbbac9c6dae5f126b7f44c3e1b7`
-- **Generated:** 2026-01-28
+- **Git SHA:** `7139ef35cf6c9c0979385a467e8499fc19dfd099`
+- **Generated:** 2026-11-05
