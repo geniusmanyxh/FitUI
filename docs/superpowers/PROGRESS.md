@@ -2,9 +2,11 @@
 
 ## 当前阶段
 
-阶段 3A：三任务已串行合并进 integration（C02 57122bf / C03 bcd34e3 / C04 8f300b3），
-画廊永久接线完成（tip 94435aa），静态门禁全绿（unit 373/373）。
-待办：基准重生成 → 全量浏览器门禁 → verify → 回收 worktree → 3B 派发
+阶段 3A 收尾：三任务已合并（C02 57122bf / C03 bcd34e3 / C04 8f300b3），画廊接线
+94435aa，基准重生成 5fb5a1c（visual 11/11），c02/c03/c04 worktree 已回收，
+阶段 4 任务卡 + 3B worktree 预建完成（tip 09cfc86）。
+进行中：全量 e2e+a11y 后台门禁（预期 864/36）。
+待办：门禁判决 → 全量 verify → 3B install+派发
 
 ## 任务状态总览
 
@@ -17,9 +19,9 @@
 | C01     | Button/Icon/Divider 样板                          | ACCEPTED（已合并 4e84758，设计参考经 ADR-004 冻结；worktree 已回收）                 | fit2/c01-button@a914254                   |
 | D01     | VitePress 框架与分类隔离                          | ACCEPTED（已合并 2ad61d7；全矩阵 e2e 缺陷由 Lead 集成修正 214c6cd；worktree 已回收） | fit2/d01-docs-shell@27608f0               |
 | D02     | Playground/协议/主题基准                          | ACCEPTED（已合并 93bed12；worktree 已回收）                                          | fit2/d02-playground@1a1ba2d               |
-| C02     | Tag/Badge/Avatar/Progress                         | ACCEPTED（已合并 57122bf，复跑全绿；worktree 待回收）                                | fit2/c02-display@c0fd113 · .worktrees/c02 |
-| C03     | Card/Empty/Skeleton/Result                        | ACCEPTED（已合并 bcd34e3，复跑全绿；worktree 待回收）                                | fit2/c03-content@233e80f · .worktrees/c03 |
-| C04     | Checkbox/Radio/Switch/Form                        | ACCEPTED（已合并 8f300b3，复跑全绿；worktree 待回收）                                | fit2/c04-form@b5c9f04 · .worktrees/c04    |
+| C02     | Tag/Badge/Avatar/Progress                         | ACCEPTED（已合并 57122bf，复跑全绿；worktree 已回收）                                | fit2/c02-display@c0fd113 · .worktrees/c02 |
+| C03     | Card/Empty/Skeleton/Result                        | ACCEPTED（已合并 bcd34e3，复跑全绿；worktree 已回收）                                | fit2/c03-content@233e80f · .worktrees/c03 |
+| C04     | Checkbox/Radio/Switch/Form                        | ACCEPTED（已合并 8f300b3，复跑全绿；worktree 已回收）                                | fit2/c04-form@b5c9f04 · .worktrees/c04    |
 | C05-C11 | 其余基础组件批次                                  | BACKLOG                                                                              | 见任务卡                                  |
 | A01-A03 | AI 组件                                           | BACKLOG                                                                              | 见任务卡                                  |
 | D03-D05 | 文档总览/AI 文档/主题编辑器                       | BACKLOG                                                                              | 见任务卡                                  |
@@ -247,11 +249,34 @@ integration；六个任务分支保留作存档。
   计数锁 + scope dispose 自动解锁，单测 7/7；无 meta 不进组件清单）。
 - 合并后静态门禁全绿：lint 0/0、format ✓、typecheck ✓、unit 373/373
   （142+60+59+105+7）、package 48/48、treeshake 8/8、probe/playground/docs 构建 ✓。
-- 待办：①画廊整页 gallery-{light,dark} + playground-{light,dark} 基准重生成
-  （Lead 所有：先删 4 PNG 再 --update-snapshots，diff 图确认仅合法增长、明暗差异>0）；
-  ②全量浏览器门禁（预期 e2e 864=492+84+96+192、a11y 36=7+2+2+25、visual 11=5+2+2+2）；
-  ③verify + 落盘 + 回收 c02/c03/c04；④3B 派发（端口 C05 5110/5330/5340、
-  C06 5111/5331/5341、C08 5112/5332/5342）。
+- ~~待办①基准重生成~~ 已完成（5fb5a1c，见下节）；②全量浏览器门禁运行中；
+  ③verify + 落盘 + ~~回收 c02/c03/c04~~（回收已完成）；④3B worktree 已预建待 install+派发。
+
+## 阶段 3A 收尾记录（Lead）
+
+- **基准重生成判决（5fb5a1c）**：先删过期 PNG 再 `--update-snapshots`
+  （**Playwright 1.66 默认 = missing，只补缺不覆盖，重生成必须先删**）。
+  gallery/playground 明暗 4 张 = 16 组件画廊与示例索引增长，合法内容增长；
+  c04 明暗 2 张 = 合并后 CSS 集合变化致页面高度 1404→1405 的 1px 均匀漂移，
+  diff 图目验实证判合法。重生成后 visual 11/11，画廊明暗差异 2265120。
+- **全量门禁运行中**（后台命令 sckdiccild，沙箱外，integration/v2 默认端口
+  5303/5310）：串行 test:e2e → test:a11y；日志
+  `.worktrees/integration/gate-logs/{3a-e2e.log,3a-a11y.log}`（尾行
+  `E2E_EXIT=` / `A11Y_EXIT=` 标记完成）。预期 e2e 864=492+84+96+192、
+  a11y 36=7+2+2+25。失败须判决根因（flaky 须根因说明）。
+- **verify.mjs 无步骤选择**（固定 14 步串行，失败即停）；全量 verify 含浏览器
+  3 步，须沙箱外后台执行，作为 3A 权威验收。
+- c02/c03/c04 worktree 已回收：干净 + 0 未合并核验 → remove → cmd 脚本
+  `rmdir /s /q "\\?\<路径>"` 清残留。`.worktrees/` 现为 integration + c05/c06/c08。
+- **阶段 4 预置（09cfc86）**：任务卡 tasks/{C07,C09,C10,C11,D03,Q01}.md；
+  ADR-005 §8 补记（预批准：C07 overlay/position.ts 纯函数、C09 benchmark 两场景、
+  Q01 playwright.config.ts 仅 globalSetup 例外、新依赖须 Lead 批准）；
+  TASKS/AGENTS 端口表更新（C07 5113/5333/5343 等）。
+- **3B worktree 预建**（base=09cfc86）：.worktrees/{c05,c06,c08}，分支
+  fit2/{c05-input,c06-overlay,c08-feedback}；**pnpm install 尚未执行**
+  （等门禁结束避免资源争用致 flaky）。端口 C05 5110/5330/5340、
+  C06 5111/5331/5341、C08 5112/5332/5342。
+- 遗留决策项：icons 公开数据集留 R01；docs.spec 每项目重复 build（12 次）留 Q01。
 
 ## 测试结果
 

@@ -220,13 +220,42 @@
   theirs + build:ui 重生成解决），接线 15ae9b9/6fd4a95/94435aa，tip 94435aa；
   静态门禁全绿（unit 373/373、package 48、treeshake 8、lint/format/typecheck/三构建）。
   3B 公共件就绪：ADR-005+任务卡 8af186e、overlay 模块 e97ad8c（单测 7/7）。
-- 下一步：①基准重生成（先删 4 PNG：gallery-{light,dark}/playground-{light,dark}，
-  --update-snapshots，diff 图确认合法增长、明暗差异>0）；②全量浏览器门禁
-  （预期 e2e 864、a11y 36、visual 11；沙箱外；integration 可用默认端口 5303/5310）；
-  ③全量 verify + 落盘 + 回收 c02/c03/c04（已验干净+0 未合并；remove + 残留 cmd 清理）；
-  ④3B：建 c05/c06/c08 worktree（base=当时 tip）+ install → 前台并行派发 3 代理
-  （任务卡 + ADR-001~005 必读 + base SHA + 端口 env 显式注入）。
-- 无运行中后台命令/代理。
+- 上述①③④的静态部分已完成，详见下节「阶段 3A 收尾与 3B 预建」。
+
+## 阶段 3A 收尾与 3B 预建（Lead，恢复必读）
+
+- **基准重生成完成（5fb5a1c）**：gallery/playground 明暗 4 张合法内容增长；
+  c04 明暗 2 张为合并后 CSS 集合变化致 1404→1405 的 1px 均匀漂移（diff 图实证
+  判合法）。visual 11/11、画廊明暗差异 2265120。
+  **陷阱：Playwright 1.66 --update-snapshots 默认 = missing 只补缺不覆盖，
+  重生成必须先删旧 PNG**。
+- **运行中后台命令 sckdiccild**（沙箱外，integration/v2 默认端口）：串行
+  test:e2e → test:a11y；日志 `.worktrees/integration/gate-logs/{3a-e2e.log,
+  3a-a11y.log}`（注意在 integration 下，非 .worktrees/gate-logs）；尾行
+  `E2E_EXIT=` / `A11Y_EXIT=` 标记完成。预期 e2e 864=492+84+96+192、
+  a11y 36=7+2+2+25。日志含 ANSI，用 tr -d 控制字符 + sed 去 ANSI 读取。
+- c02/c03/c04 worktree 已回收（干净+0 未合并 → remove → cmd `\\?\` rmdir 清残留）。
+- **阶段 4 预置（09cfc86 = 当前 integration tip）**：任务卡
+  tasks/{C07,C09,C10,C11,D03,Q01}.md + ADR-005 §8 补记（C07 overlay/position.ts
+  纯函数、C09 benchmark 两场景、Q01 playwright.config.ts 仅 globalSetup 例外、
+  新依赖须 Lead 批准）+ TASKS/AGENTS 端口表（C07 5113/5333/5343 等）。
+- **3B worktree 已预建**（base=09cfc86）：.worktrees/{c05,c06,c08}，分支
+  fit2/{c05-input,c06-overlay,c08-feedback}；**pnpm install 尚未跑**（等门禁结束）。
+- verify.mjs 固定 14 步无步骤选择；全量 verify 须沙箱外后台跑（含浏览器 3 步）。
+- 遗留决策项：icons 公开数据集留 R01；docs.spec 重复 build（12 次）留 Q01。
+- 下一步：
+  1. 门禁日志尾判决 E2E_EXIT/A11Y_EXIT（864/864、36/36；失败判根因修复复跑）。
+  2. 全量 verify（后台、沙箱外）作为 3A 权威验收 → 结果落盘提交。
+  3. 3B：三 worktree pnpm install（frozen）→ **前台并行**派发 3 开发代理
+     （一条消息 3 个 Agent 调用，general-purpose；prompt 含任务卡
+     tasks/C05|C06|C08.md 必读 + ADR-001~005 + base SHA 09cfc86 + worktree
+     绝对路径 + 端口 env + 落盘纪律 + 报告路径 reports/C0X-report.md）→
+     磁盘核验 → 独立两轮评审（全新代理）→ minor 修复（可 resume 开发代理）→
+     串行 --no-ff 合并（每次合并后重生成幂等 + 接线 sections/c05|c06|c08.vue）→
+     基准重生成（先删 PNG）→ 全量门禁 + verify → 回收。
+  4. 阶段 4：4A 派发 C07/C09/C10（卡已就绪）→ 4B C11/D03/Q01 →
+     阶段 5 A01-A03+D04/D05+Q02（卡未写，等待期编写）→
+     阶段 6 Q03/Q04/R01 + I06 最终集成/候选 tarball/交付报告。
 
 ## 恢复会话时
 
