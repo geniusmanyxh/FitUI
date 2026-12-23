@@ -73,6 +73,17 @@ describe('registerIcons / getRegisteredIcon', () => {
     expect(getRegisteredIcon('test-never-registered')).toBeUndefined()
     expect(warn).toHaveBeenCalled()
   })
+
+  it('生产环境（DEV=false）未注册名称静默返回 undefined', () => {
+    vi.stubEnv('DEV', false)
+    try {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+      expect(getRegisteredIcon('test-prod-silent')).toBeUndefined()
+      expect(warn).not.toHaveBeenCalled()
+    } finally {
+      vi.unstubAllEnvs()
+    }
+  })
 })
 
 describe('FitIcon', () => {
