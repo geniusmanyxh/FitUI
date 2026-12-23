@@ -9,9 +9,9 @@
 | P01 | 构建系统、清单生成器、Resolver、Vapor 自动导入、类型声明、tarball | fit2/p01-build | .worktrees/p01（待回收） | I00 | 1 | ACCEPTED |
 | P02 | Design Tokens、明暗主题、FitConfigProvider、useTheme | fit2/p02-theme | .worktrees/p02（待回收） | I00 | 1 | ACCEPTED |
 | P03 | Vitest 项目化、Vapor 测试宿主、Playwright、视觉/无障碍工具 | fit2/p03-testing | .worktrees/p03（待回收） | I00 | 1 | ACCEPTED |
-| C01 | FitButton/FitIcon/FitDivider 设计样板 | fit2/c01-button | .worktrees/c01 | P01,P02,P03 | 2 | READY |
-| D01 | VitePress 首页/导航/主题/分类隔离 | fit2/d01-docs-shell | .worktrees/d01 | P01,P02,P03 | 2 | READY |
-| D02 | Playground/DemoFrame/Props 调试/源码同步 | fit2/d02-playground | .worktrees/d02 | P01,P02,P03 | 2 | READY |
+| C01 | FitButton/FitIcon/FitDivider 设计样板 | fit2/c01-button | .worktrees/c01 | P01,P02,P03 | 2 | IN_PROGRESS |
+| D01 | VitePress 首页/导航/主题/分类隔离 | fit2/d01-docs-shell | .worktrees/d01 | P01,P02,P03 | 2 | IN_PROGRESS |
+| D02 | Playground/DemoFrame/Props 调试/源码同步 | fit2/d02-playground | .worktrees/d02 | P01,P02,P03 | 2 | IN_PROGRESS |
 | C02 | Tag/Badge/Avatar/Progress | fit2/c02-basic | .worktrees/c02 | C01 | 3A | BACKLOG |
 | C03 | Card/Empty/Skeleton/Result | fit2/c03-display | .worktrees/c03 | C01 | 3A | BACKLOG |
 | C04 | Checkbox/Radio/Switch/Form | fit2/c04-form | .worktrees/c04 | C01 | 3A | BACKLOG |

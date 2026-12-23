@@ -10,6 +10,9 @@ import { defineConfig, devices } from '@playwright/test'
 
 const port = Number(process.env.FIT_TEST_PORT ?? 5303)
 const baseURL = `http://localhost:${port}`
+// 组件画廊宿主（C01+ 组件浏览器验收）；画廊侧 spec 用 test.use({ baseURL: galleryURL }) 覆盖。
+const galleryPort = Number(process.env.FIT_GALLERY_TEST_PORT ?? 5310)
+const galleryURL = `http://localhost:${galleryPort}`
 
 /** 任务卡约定的四档视口。 */
 const viewports = [
@@ -65,13 +68,24 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } },
     },
   ],
-  webServer: {
-    command: 'pnpm --filter @fit-apps/playground dev',
-    env: { FIT_PLAYGROUND_PORT: String(port) },
-    url: baseURL,
-    reuseExistingServer: !process.env.CI,
-    timeout: 60_000,
-    stdout: 'ignore',
-    stderr: 'pipe',
-  },
+  webServer: [
+    {
+      command: 'pnpm --filter @fit-apps/playground dev',
+      env: { FIT_PLAYGROUND_PORT: String(port) },
+      url: baseURL,
+      reuseExistingServer: !process.env.CI,
+      timeout: 60_000,
+      stdout: 'ignore',
+      stderr: 'pipe',
+    },
+    {
+      command: 'pnpm --filter @fit-fixtures/component-gallery dev',
+      env: { FIT_GALLERY_PORT: String(galleryPort) },
+      url: galleryURL,
+      reuseExistingServer: !process.env.CI,
+      timeout: 60_000,
+      stdout: 'ignore',
+      stderr: 'pipe',
+    },
+  ],
 })

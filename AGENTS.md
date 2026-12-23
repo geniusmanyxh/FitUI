@@ -67,6 +67,11 @@ axe-core 4.14.1 · @changesets/cli 3.2.0。Node 24 / pnpm 10.27.0。
 环境变量 `FIT_PLAYGROUND_PORT` / `FIT_DOCS_PORT` / `FIT_TEST_PORT`，strictPort。
 开发智能体 Vitest maxWorkers=2、Playwright workers=1；完整浏览器矩阵由 Lead 串行执行。
 
+阶段 2 起按任务卡分配端口（ADR-003 第 5 节）：C01 dev 5104 / 测试 5314+5324；
+D01 dev 5105 / 测试 5315+5325 / docs preview 5335；D02 dev 5106 / 测试 5316+5326。
+Playwright 双 webServer（playground + component-gallery），画廊端口变量
+`FIT_GALLERY_TEST_PORT`（默认 5310）；画廊侧 spec 用 test.use 覆盖 baseURL。
+
 ## 六、TDD 与验收（计划第七、十三章）
 
 每个功能：明确目标行为 → 写失败测试 → 确认因行为缺失而失败 → 实现 → 通过 → 重构 →

@@ -1,0 +1,22 @@
+{
+  "name": "@fit-fixtures/component-gallery",
+  "version": "0.0.0",
+  "private": true,
+  "description": "组件浏览器验收画廊：C01+ 组件样板矩阵的真实浏览器宿主（Lead 骨架，组件智能体填充）",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fit-internal/theme": "workspace:*",
+    "@geniusmanyxh/fit-ui": "workspace:*"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vue": "catalog:"
+  }
+}

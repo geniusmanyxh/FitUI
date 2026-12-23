@@ -2,19 +2,19 @@
 
 ## 当前阶段
 
-阶段 1 集成收尾（P01/P02/P03 已全部合并，Lead 接线与全量验证进行中）→ 待派发阶段 2
+阶段 2 启动：C01/D01/D02 并行派发准备（Lead 公共契约与骨架已就位）
 
 ## 任务状态总览
 
 | 任务 | 内容 | 状态 | 分支/Worktree |
 |---|---|---|---|
 | I00 | 阶段0：骨架/版本锁定/技术验证/规范/任务卡 | ACCEPTED | fit2/integration · .worktrees/integration |
-| P01 | 构建系统、清单、Resolver、Vapor 自动导入、tarball | ACCEPTED（已合并） | fit2/p01-build@19cb7d9 · .worktrees/p01（待回收） |
-| P02 | Tokens、暗色主题、ConfigProvider、useTheme | ACCEPTED（已合并） | fit2/p02-theme@f68e3f3 · .worktrees/p02（待回收） |
-| P03 | Vitest/Vapor 测试宿主/Playwright/视觉 | ACCEPTED（已合并） | fit2/p03-testing@2e50893 · .worktrees/p03（待回收） |
-| C01 | Button/Icon/Divider 样板 | BACKLOG | fit2/c01-button |
-| D01 | VitePress 框架与分类隔离 | BACKLOG | fit2/d01-docs-shell |
-| D02 | Playground/DemoFrame/Props 调试 | BACKLOG | fit2/d02-playground |
+| P01 | 构建系统、清单、Resolver、Vapor 自动导入、tarball | ACCEPTED（已合并，worktree 已注销） | fit2/p01-build@19cb7d9 |
+| P02 | Tokens、暗色主题、ConfigProvider、useTheme | ACCEPTED（已合并，worktree 已注销） | fit2/p02-theme@f68e3f3 |
+| P03 | Vitest/Vapor 测试宿主/Playwright/视觉 | ACCEPTED（已合并，worktree 已注销） | fit2/p03-testing@2e50893 |
+| C01 | Button/Icon/Divider 样板 | READY→IN_PROGRESS | fit2/c01-button · .worktrees/c01 |
+| D01 | VitePress 框架与分类隔离 | READY→IN_PROGRESS | fit2/d01-docs-shell · .worktrees/d01 |
+| D02 | Playground/协议/主题基准 | READY→IN_PROGRESS | fit2/d02-playground · .worktrees/d02 |
 | C02-C11 | 基础组件批次 | BACKLOG | 见任务卡 |
 | A01-A03 | AI 组件 | BACKLOG | 见任务卡 |
 | D03-D05 | 文档总览/AI 文档/主题编辑器 | BACKLOG | 见任务卡 |
@@ -44,7 +44,17 @@
   meta 对齐 FitComponentMeta、scripts 全接线（build/test:package/treeshake/e2e/visual/a11y）。
 - 集成实测：test:unit 86/86、build:ui ✓、build:ai ✓、test:package 48/48、
   test:treeshake 8/8、lint 0 错、format:check ✓、typecheck ✓。
-- e2e/visual/a11y 集成复跑进行中（端口 5303）。
+- 全量 verify 14/14 PASS（阶段1验收提交 9f25824）；e2e 36/36、visual 2/2、a11y 2/2。
+- p01/p02/p03 worktree 已验证干净+0未合并后注销（目录仅剩忽略的 node_modules 缓存残留）。
+
+## 阶段 2 启动记录（Lead）
+
+- ADR-003 冻结：DemoFrame 协议（对齐计划 9.5 事件名）、示例/演示ID 约定、
+  DemoFrame/DemoPanel API、画廊夹具、端口分配、生成产物与视觉基准所有权。
+- Lead 预置公共件：packages/shared/src/demo-protocol.ts、
+  tests/fixtures/component-gallery 骨架（构建✓）、Playwright 双 webServer（冒烟 3/3✓）、
+  任务卡 C01/D01/D02、AGENTS.md 端口表更新。
+- 派发：C01/D01/D02 三个 general-purpose 子代理并行，各自独立分支/worktree。
 
 ## 当前阻塞
 
@@ -52,8 +62,8 @@
 
 ## 下一批任务
 
-阶段 1 验收报告 → 回收 p01/p02/p03 worktree → 派发阶段 2：
-C01（Button/Icon/Divider 样板）/ D01（文档框架）/ D02（Playground）并行。
+C01/D01/D02 交付 → 两轮评审 → 串行合并 → Lead 联调验收（docs:build + DemoFrame↔Playground
++ dark 基准差异 + 全量 verify）→ 冻结 C01 设计参考 → 阶段 3A（C02/C03/C04）。
 
 ## 测试结果
 

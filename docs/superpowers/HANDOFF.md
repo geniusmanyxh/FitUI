@@ -50,7 +50,19 @@
 - **浏览器测试必须在沙箱外运行**（Playwright 浏览器写用户 profile/IME 目录，
   沙箱内会被拦截）；其余命令沙箱内即可。
 - 遗留：dark 视觉基准与 light 像素一致，阶段 2 D02 接 ConfigProvider 后重生成（ADR-002 第6节）。
-- p01/p02/p03 worktree 待回收（阶段 1 验收提交后）。
+- p01/p02/p03 worktree 已注销（验证干净+0未合并后 remove；目录残留仅忽略缓存，无害）。
+- 阶段1验收提交：9f25824（verify 14/14 PASS）。
+
+## 阶段 2 启动（Lead 公共件已提交）
+
+- ADR-003-stage2-contracts.md 冻结全部跨任务契约；任务卡 tasks/{C01,D01,D02}.md。
+- 公共件：shared/demo-protocol.ts（事件名对齐计划9.5）、component-gallery 夹具骨架、
+  Playwright 双 webServer（FIT_GALLERY_TEST_PORT??5310）、AGENTS.md 端口表。
+- 分支：fit2/c01-button、fit2/d01-docs-shell、fit2/d02-playground（自阶段2启动提交）；
+  worktree：.worktrees/{c01,d01,d02}；各 worktree 独立 pnpm install。
+- 端口：C01 5104/5314/5324；D01 5105/5315/5325/preview5335；D02 5106/5316/5326。
+- 合并后 Lead 验收：docs:build（含 C01 三页）、DemoFrame↔Playground 真实联调、
+  dark≠light 基准、全量 verify；随后冻结 C01 设计参考供阶段3+ 引用。
 
 ## 阶段 2 关键约定
 
