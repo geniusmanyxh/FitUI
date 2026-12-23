@@ -8,13 +8,15 @@
 
 ```ts
 import { FitIcon, registerIcons } from '@geniusmanyxh/fit-ui'
-// 按需导入单个图标模块（禁止全量默认导入）
-import { checkIcon } from '@fit-internal/icons/check'
+import type { FitIconData } from '@geniusmanyxh/fit-ui'
 ```
 
-`@fit-internal/icons` 为零依赖纯 SVG 数据模块包（首批 22 个图标，统一 2px 线宽、
-`0 0 24 24` viewBox），构建时随公开产物打包。样式随组件按需自动注入；
-全量引入时使用 `import '@geniusmanyxh/fit-ui/style'`。
+图标数据由使用方自备（计划 6.5：FitIcon 接收单个图标对象，不内置图标集）。
+`FitIconData` 结构为 `{ viewBox: string; body: string }`，可从项目自有 SVG 资源
+整理而来。仓库内的 `@fit-internal/icons` 为 **private 内部数据包，未发布到
+npm**，仅供组件源码与本仓库示例消费，外部项目无法安装；公开图标数据集的
+发布路径属后续决策项，当前请以自备图标对象方式消费。
+样式随组件按需自动注入；全量引入时使用 `import '@geniusmanyxh/fit-ui/style'`。
 
 ## 基础用法
 
@@ -26,7 +28,13 @@ import { checkIcon } from '@fit-internal/icons/check'
 ```vue
 <script setup lang="ts" vapor>
 import { FitIcon } from '@geniusmanyxh/fit-ui'
-import { checkIcon } from '@fit-internal/icons/check'
+import type { FitIconData } from '@geniusmanyxh/fit-ui'
+
+// 自备图标数据：viewBox + 不含 <svg> 外壳的内部标记
+const checkIcon: FitIconData = {
+  viewBox: '0 0 24 24',
+  body: '<path d="M5 12l5 5 9-11" fill="none" stroke="currentColor" stroke-width="2"/>',
+}
 </script>
 
 <template>
@@ -41,7 +49,12 @@ import { checkIcon } from '@fit-internal/icons/check'
 
 ```ts
 import { registerIcons } from '@geniusmanyxh/fit-ui'
-import { searchIcon } from '@fit-internal/icons/search'
+import type { FitIconData } from '@geniusmanyxh/fit-ui'
+
+const searchIcon: FitIconData = {
+  viewBox: '0 0 24 24',
+  body: '<circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2"/>',
+}
 
 registerIcons({ search: searchIcon })
 ```
@@ -50,7 +63,7 @@ registerIcons({ search: searchIcon })
 <FitIcon name="search" label="搜索" />
 ```
 
-未注册的名字会触发开发期告警并渲染空图标，不会静默回退到全量图标集。
+未注册的名字会触发开发期告警（生产构建静默）并渲染空图标，不会静默回退到全量图标集。
 
 ## 实时 Props 调试
 
@@ -88,10 +101,10 @@ registerIcons({ search: searchIcon })
 
 无。辅助函数经包入口导出：
 
-| 函数                      | 说明                                            |
-| ------------------------- | ----------------------------------------------- |
-| `registerIcons(icons)`    | 批量注册：`registerIcons({ check: checkIcon })` |
-| `getRegisteredIcon(name)` | 按名取回；未注册返回 `undefined` 并告警         |
+| 函数                      | 说明                                                     |
+| ------------------------- | -------------------------------------------------------- |
+| `registerIcons(icons)`    | 批量注册：`registerIcons({ check: checkIcon })`          |
+| `getRegisteredIcon(name)` | 按名取回；未注册返回 `undefined`，开发期告警（生产静默） |
 
 ## CSS Variables
 
@@ -121,4 +134,4 @@ registerIcons({ search: searchIcon })
 - 注册表：`v2/packages/ui/src/icon/registry.ts`
 - 类型：`v2/packages/ui/src/icon/types.ts`
 - 样式：`v2/packages/ui/src/icon/style/index.css`
-- 图标数据：`v2/packages/icons/src/icons/`
+- 图标数据：`v2/packages/icons/src/icons/`（内部包源码，未发布）

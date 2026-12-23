@@ -2,14 +2,14 @@
 
 ## 任务信息
 
-| 项 | 值 |
-|---|---|
-| 任务卡 | `docs/superpowers/tasks/C01.md` |
-| 分支 / worktree | `fit2/c01-button` / `.worktrees/c01` |
-| 基准提交 | `beb3c80`（fit2/integration 阶段 2 启动提交） |
-| 最终提交 | 见下文提交记录（HEAD） |
-| 端口 | dev 5104 / test 5314 / gallery_test 5324 |
-| 状态 | **READY_FOR_REVIEW** |
+| 项              | 值                                            |
+| --------------- | --------------------------------------------- |
+| 任务卡          | `docs/superpowers/tasks/C01.md`               |
+| 分支 / worktree | `fit2/c01-button` / `.worktrees/c01`          |
+| 基准提交        | `beb3c80`（fit2/integration 阶段 2 启动提交） |
+| 最终提交        | 见下文提交记录（HEAD）                        |
+| 端口            | dev 5104 / test 5314 / gallery_test 5324      |
+| 状态            | **READY_FOR_REVIEW**                          |
 
 ## 完成内容
 
@@ -73,11 +73,11 @@
 
 ## 浏览器验证结果（真实浏览器，沙箱外，FIT_TEST_PORT=5314 FIT_GALLERY_TEST_PORT=5324）
 
-| 套件 | 结果 | 说明 |
-|---|---|---|
-| `pnpm test:e2e` | **132/132** | 3 浏览器（Chromium/Firefox/WebKit）× 4 视口；含点击计数、键盘 Enter+Space、disabled 阻断、loading aria/spinner/合成 click 阻断、主题切换（属性+真实配色变化）、URL ?theme=dark 初始暗色、图标对象/注册表/label/尺寸、尺寸档位 28/36/44、分组继承、Divider 语义 |
-| `pnpm test:a11y` | **5/5** | 画廊 light+dark axe 零 serious/critical；primary solid 对比度 WCAG AA 通过 |
-| `pnpm test:visual` | **4/4** | gallery-light/gallery-dark 基准（--update-snapshots 生成后复跑验证稳定） |
+| 套件               | 结果        | 说明                                                                                                                                                                                                                                                           |
+| ------------------ | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm test:e2e`    | **132/132** | 3 浏览器（Chromium/Firefox/WebKit）× 4 视口；含点击计数、键盘 Enter+Space、disabled 阻断、loading aria/spinner/合成 click 阻断、主题切换（属性+真实配色变化）、URL ?theme=dark 初始暗色、图标对象/注册表/label/尺寸、尺寸档位 28/36/44、分组继承、Divider 语义 |
+| `pnpm test:a11y`   | **5/5**     | 画廊 light+dark axe 零 serious/critical；primary solid 对比度 WCAG AA 通过                                                                                                                                                                                     |
+| `pnpm test:visual` | **4/4**     | gallery-light/gallery-dark 基准（--update-snapshots 生成后复跑验证稳定）                                                                                                                                                                                       |
 
 **a11y 首轮发现并修复的真实缺陷**：light 主题 soft 变体 success（4.27:1）与
 warning（4.25:1）低于 AA 4.5:1。修复：soft 前景向 `--fit-color-text-primary` 收敛 20%
@@ -85,19 +85,23 @@ warning（4.25:1）低于 AA 4.5:1。修复：soft 前景向 `--fit-color-text-p
 
 ## 设计参考（供后续组件任务引用，验收后由 Lead 冻结）
 
-1. **目录与接线**：标准目录（index/vue/types/meta/style/examples/__tests__）；
+1. **目录与接线**：标准目录（index/vue/types/meta/style/examples/`__tests__`）；
    全局入口一律经生成器再生，禁手写；meta 契约见 ADR-002 与 button/component.meta.ts。
 2. **类名契约**：块 `.fit-<comp>`，修饰 `.fit-<comp>--{color|variant|size|direction|lineStyle}`，
    状态 `is-*`（is-loading/is-block/is-dashed/is-with-text），元素 `__icon/__spinner/__text`。
 3. **尺寸与控件**：`--fit-control-height-sm/md/lg` = 28/36/44；默认 md；
    size 回退链 props > 分组上下文 > ConfigProvider > 默认。
 4. **配色纪律**：只引用语义 token（`--fit-color-*`），禁硬编码；交互态用
-   `color-mix(in srgb, <base> N%, var(--fit-color-text-primary))` 派生（hover 85%/active 75%）；
+   `color-mix` 派生（hover 85%/active 70%）：success/warning/danger/info 向
+   `var(--fit-color-text-primary)` 收敛，neutral 基色（text-primary）反向向
+   `var(--fit-color-bg-surface)` 收敛（用于 solid 反转配色，见
+   button/style/index.css L8-19）；
    浅色底变体（soft 类）前景须向文字主色收敛（本样板 20%）以保证 AA——
    后续组件凡 12% 量级浅色底 + 语义色前景一律套用此规则并用 axe 验证。
 5. **焦点**：`:focus-visible` outline `var(--fit-focus-ring-width)`（2px）+
    offset `var(--fit-focus-ring-offset)`（2px），颜色随语义色。
-6. **图标消费**：`@fit-internal/icons/<name>` 单模块按需导入，命名 `<name>Icon`
+6. **图标消费**：`@fit-internal/icons/<name>` 单模块按需导入（**仅限仓库内部**：
+   该包 private 未发布，外部消费者须自备 `FitIconData` 对象），命名 `<name>Icon`
    小写驼峰 + Icon 后缀；组件源码/examples 不 import icons 包（examples 内联对象）；
    字符串名必须显式 registerIcons。
 7. **Vapor 陷阱（必须遵守）**：
@@ -144,17 +148,17 @@ warning（4.25:1）低于 AA 4.5:1。修复：soft 前景向 `--fit-color-text-p
 
 Lead 已对 tip `cfee425` 完成全部门禁复跑，结果全部通过：
 
-| 检查 | 结果 |
-|---|---|
-| unit | 124/124 |
-| lint（oxlint） | 0 警告 / 0 错误 |
-| typecheck（vue-tsc） | ✓ |
-| build:ui | ✓（4 组件） |
-| test:package | 48/48 |
-| test:treeshake | 8/8 |
+| 检查                    | 结果                         |
+| ----------------------- | ---------------------------- |
+| unit                    | 124/124                      |
+| lint（oxlint）          | 0 警告 / 0 错误              |
+| typecheck（vue-tsc）    | ✓                            |
+| build:ui                | ✓（4 组件）                  |
+| test:package            | 48/48                        |
+| test:treeshake          | 8/8                          |
 | e2e（沙箱外 5314/5324） | 132/132（3 浏览器 × 4 视口） |
-| a11y | 5/5 |
-| visual | 4/4 |
+| a11y                    | 5/5                          |
+| visual                  | 4/4                          |
 
 Lead 发现两处报告问题，本次修复：
 
@@ -173,21 +177,58 @@ Lead 发现两处报告问题，本次修复：
 本次修复仅触碰 3 个 md 文档页与本报告，未运行 playwright/vitest/build 等
 （Lead 已完成全部复跑，md 格式修复不影响其行为），未 push、未 merge、未重生成视觉基准。
 
+## 评审 minor 修复（ACCEPTED 后，评审报告 C01-review.md）
+
+两轮独立评审结论 ACCEPTED（01b3541 + 325eec2），3 项 minor 修复如下：
+
+1. **minor-1（报告措辞）**：设计参考第 4 条原写 "active 75%" 且混合方向表述不完整。
+   经对照 button/style/index.css 核实：hover 85% / active **70%**（L10-19、L51-78）；
+   success/warning/danger/info 向 `--fit-color-text-primary` 收敛，neutral 基色
+   （text-primary）反向向 `--fit-color-bg-surface` 收敛（L8-19，用于 solid 反转配色）。
+   已修正措辞，CSS 未动（70% 为已验收视觉基准现状）。
+2. **minor-2（代码，提交 c9ffd81）**：icon/registry.ts `getRegisteredIcon` 的
+   console.warn 加 `import.meta.env.DEV` 守卫（生产静默）；既有告警单测不受影响
+   （vitest DEV=true），新增单测以 `vi.stubEnv('DEV', false)` 验证生产静默返回
+   undefined 且不告警，实测通过（全量单测 125/125）。
+3. **minor-3（文档）**：icon.md 原指导消费者 `import ... from '@fit-internal/icons/check'`，
+   但该包 `private: true` 未发布（packages/icons/package.json L4），外部无法安装。
+   契约依据：计划 6.5（FitIcon 接收单个图标对象、显式注册表、禁全量导入）、
+   任务卡 C01 第 4 条与 ADR-003 第 7 节（icons 为内部数据包）；各契约均**未定义
+   公开图标数据消费路径**（ui 包 exports 亦无 ./icons 子路径）。文档已改为契约内
+   公开方式：消费者自备 `FitIconData` 对象（`{ viewBox, body }`）经 `icon` prop 或
+   `registerIcons` 消费，并如实说明内部包未发布现状。
+   **遗留决策项（提请 Lead）**：是否发布公开图标数据集（独立公开包或 ui 包
+   ./icons 子路径导出）待后续决策，本任务未自创 API、未改包发布配置。
+
+修复后门禁复跑（v2/ 内，浏览器套件沙箱外串行，端口 5314/5324，未重生成基准）：
+
+| 检查 | 结果 |
+|---|---|
+| test:unit | 125/125（14 文件，含新增生产静默单测） |
+| lint | 0 警告 / 0 错误（181 文件） |
+| typecheck | ✓ |
+| format:check | 仅剩 packages/ai/src/full.ts、generated/whitelist.ts 两基线文件（242 文件） |
+| test:e2e | 132/132（4.4m） |
+| test:a11y | 5/5（23.4s） |
+| test:visual | 4/4（23.8s） |
+
 ## 提交记录（beb3c80..HEAD）
 
-| SHA | 说明 |
-|---|---|
-| 3020a44 | feat(icons): 新增 @fit-internal/icons 独立 ESM SVG 数据包（22 个统一线宽图标） |
-| f291a9a | feat(ui): 新增 FitButton/FitButtonGroup 纯 Vapor 样板 |
-| 0e591c8 | feat(ui): 新增 FitIcon 纯 Vapor 样板 |
-| f69cb03 | feat(ui): 新增 FitDivider 纯 Vapor 样板 |
-| 2424f3a | chore(ui): 生成器再生入口/样式/resolver/vite 产物 |
-| 24cf744 | fix(ui): soft 变体前景向文字主色收敛 20% 修复 WCAG AA 对比度 |
-| a1f391b | feat(test): 画廊样板矩阵与 e2e/a11y/visual 三套浏览器验收 |
-| 23909d8 | docs(ui): button/icon/divider 文档页（计划 9.6 模板与冻结演示契约） |
-| c558259 | test(ui): 补充 FitButton focus/blur expose 单测（测试宿主 SFC） |
-| cfee425 | docs(superpowers): C01 交付报告（两轮自检/浏览器验收/设计参考/偏差说明） |
-| （本提交） | style(docs): oxfmt 格式化 button/icon/divider 文档页并修正交付报告偏差措辞 |
+| SHA        | 说明                                                                           |
+| ---------- | ------------------------------------------------------------------------------ |
+| 3020a44    | feat(icons): 新增 @fit-internal/icons 独立 ESM SVG 数据包（22 个统一线宽图标） |
+| f291a9a    | feat(ui): 新增 FitButton/FitButtonGroup 纯 Vapor 样板                          |
+| 0e591c8    | feat(ui): 新增 FitIcon 纯 Vapor 样板                                           |
+| f69cb03    | feat(ui): 新增 FitDivider 纯 Vapor 样板                                        |
+| 2424f3a    | chore(ui): 生成器再生入口/样式/resolver/vite 产物                              |
+| 24cf744    | fix(ui): soft 变体前景向文字主色收敛 20% 修复 WCAG AA 对比度                   |
+| a1f391b    | feat(test): 画廊样板矩阵与 e2e/a11y/visual 三套浏览器验收                      |
+| 23909d8    | docs(ui): button/icon/divider 文档页（计划 9.6 模板与冻结演示契约）            |
+| c558259    | test(ui): 补充 FitButton focus/blur expose 单测（测试宿主 SFC）                |
+| cfee425    | docs(superpowers): C01 交付报告（两轮自检/浏览器验收/设计参考/偏差说明）       |
+| 08109ba | style(docs): oxfmt 格式化 button/icon/divider 文档页并修正交付报告偏差措辞 |
+| c9ffd81 | fix(ui): FitIcon 未注册告警加 DEV 守卫并补生产静默单测（评审 minor-2） |
+| （本提交） | docs(ui): icon.md 改为公开消费方式并修正报告 minor-1 措辞与遗留决策项 |
 
 未 push、未 merge，等待 Lead 评审与串行合并。
 
