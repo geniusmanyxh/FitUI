@@ -1,0 +1,23 @@
+/**
+ * FitIcon 样式：尺寸档位映射 --fit-icon-size-* tokens，颜色继承 currentColor。
+ */
+.fit-icon {
+  display: inline-block;
+  flex: none;
+  width: var(--fit-icon-size-16);
+  height: var(--fit-icon-size-16);
+  vertical-align: -0.125em;
+  fill: currentColor;
+}
+.fit-icon[data-size='14'] {
+  width: var(--fit-icon-size-14);
+  height: var(--fit-icon-size-14);
+}
+.fit-icon[data-size='20'] {
+  width: var(--fit-icon-size-20);
+  height: var(--fit-icon-size-20);
+}
+.fit-icon[data-size='24'] {
+  width: var(--fit-icon-size-24);
+  height: var(--fit-icon-size-24);
+}
