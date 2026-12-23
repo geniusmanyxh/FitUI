@@ -243,6 +243,12 @@
   fit2/{c05-input,c06-overlay,c08-feedback}；**pnpm install 尚未跑**（等门禁结束）。
 - verify.mjs 固定 14 步无步骤选择；全量 verify 须沙箱外后台跑（含浏览器 3 步）。
 - 遗留决策项：icons 公开数据集留 R01；docs.spec 重复 build（12 次）留 Q01。
+- **阶段 6 任务卡已写（d28eebe）**：tasks/{Q03,Q04,R01}.md + AGENTS 端口续表
+  （Q03 5125/5366/5376、Q04 5126/5367/5377、R01 5127/5368/5378）。预批准/待办：
+  Q03 package.json 仅 test:perf 一行例外；R01 派发前 Lead 预装
+  @changesets/cli@3.2.0（锁文件 Lead 专属）；**fit-ai 版本线差异立案**
+  （骨架 2.0.0-alpha.0 vs 计划 16.2 的 1.0.0 线，R01 提案 Lead 裁决）；
+  Q04 维持 threshold:0 不得放宽、既有视觉基准禁改（ADR-004 §2）。
 - 下一步：
   1. 门禁日志尾判决 E2E_EXIT/A11Y_EXIT（864/864、36/36；失败判根因修复复跑）。
   2. 全量 verify（后台、沙箱外）作为 3A 权威验收 → 结果落盘提交。
@@ -258,7 +264,9 @@
      D04,D05,Q02}.md，端口表已更新；5A 启动前 Lead 须预置 ai/types.ts +
      生成器 ai 根类型导出扩展 + 安装 markdown-it/@types/markdown-it/shiki/
      composables 并 npm view 锁版本补记 ADR-006 §3）→
-     阶段 6 Q03/Q04/R01 + I06 最终集成/候选 tarball/交付报告（卡未写）。
+     阶段 6 Q03/Q04/R01 + I06 最终集成/候选 tarball/交付报告
+     （**卡已写** d28eebe；启动前 Lead 预装 @changesets/cli、裁决 fit-ai
+     版本线与 icons 数据集决策，阶段 6 启动 ADR 待冻结）。
 
 ## 恢复会话时
 

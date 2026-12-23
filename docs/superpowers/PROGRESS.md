@@ -4,7 +4,8 @@
 
 阶段 3A 收尾：三任务已合并（C02 57122bf / C03 bcd34e3 / C04 8f300b3），画廊接线
 94435aa，基准重生成 5fb5a1c（visual 11/11），c02/c03/c04 worktree 已回收，
-阶段 4 任务卡 + 3B worktree 预建完成（tip 09cfc86）。
+阶段 4 任务卡 + 3B worktree 预建完成（09cfc86）；阶段 5 预置（ADR-006 + 六卡，
+33d6c2f）；阶段 6 任务卡 Q03/Q04/R01 + 端口续表（d28eebe）。
 进行中：全量 e2e+a11y 后台门禁（预期 864/36）。
 待办：门禁判决 → 全量 verify → 3B install+派发
 
