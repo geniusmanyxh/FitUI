@@ -1,0 +1,126 @@
+# ADR-005 — 阶段 3B 启动契约（浮层 / 消息队列 / Vapor 指令 / 表单集成）
+
+- 状态：Accepted（Lead，阶段 3A 合并后、3B 派发前发布）
+- 前置：ADR-001（工具链）、ADR-002（阶段 1 契约）、ADR-003（阶段 2 公共件）、
+  ADR-004（阶段 3 通用纪律：设计参考 / 画廊分片 / 生成产物 / 端口 / 协同）
+- 适用：C05（Input/InputNumber/Textarea）、C06（Dialog/Drawer/Loading）、
+  C08（Alert/Message/Notification）；后续浮层类组件（Select/Tooltip/Dropdown 等）沿用第 2/4 节
+
+## 1. 任务与端口分配
+
+| 任务 | 组件                                                  | 迁移基线（inventory 行号） | dev  | test | gallery_test |
+| ---- | ----------------------------------------------------- | -------------------------- | ---- | ---- | ------------ |
+| C05  | FitInput / FitInputNumber / FitTextarea               | 57 = 27+14+16（L31-33）    | 5110 | 5330 | 5340         |
+| C06  | FitDialog / FitDrawer / FitLoading                    | 19 = 3+12+4（L34-36）      | 5111 | 5331 | 5341         |
+| C08  | FitAlert / FitMessage(+Host) / FitNotification(+Host) | 19 = 5+8+6（L40-42）       | 5112 | 5332 | 5342         |
+
+- base = 3A 合并后的 integration tip（实际 SHA 见 Lead 派发消息）。
+- 端口经 env 显式注入：`FIT_PLAYGROUND_PORT` / `FIT_TEST_PORT` / `FIT_GALLERY_TEST_PORT`
+  （ADR-004 第 4 节全部纪律沿用：沙箱外、同 worktree 串行、先查 LISTENING）。
+
+## 2. 公共浮层模块（Lead 预置，接口冻结）
+
+计划 L1526 由 C06「交付公共浮层管理」、L1529 要求 C08 依赖「已冻结的浮层接口」
+并行开发。为解除串行依赖，**Lead 预置最小浮层模块并冻结接口**；C06 负责在
+Dialog/Drawer/Loading 中集成验证（焦点管理、嵌套层级、滚动锁恢复），
+C08 只读消费。冻结后的接口变更须经 Lead 批准并以本 ADR 补记。
+
+位置：`v2/packages/ui/src/overlay/`（**无 component.meta.ts**）。
+已核实生成器 `scanComponents` 跳过无 meta 目录（internal/generators/src/index.ts
+L66-70），故 overlay 不进组件清单、不产生公开导出；组件经相对路径
+`../overlay/index` 内部消费（同 C04 form/context.ts 先例）。
+
+冻结接口（`overlay/index.ts`）：
+
+```ts
+/** 模块级 z-index 分配器：基数 2000（首次分配 2001），每次调用 +1。浮层禁硬编码 z-index。 */
+export function nextZIndex(): number
+
+/** body 滚动锁：模块级计数，归零恢复原 overflow；scope dispose 时自动解锁未释放的锁。 */
+export function useScrollLock(): { lock(): void; unlock(): void }
+```
+
+主题继承规则（强制）：
+
+- 所有 Teleport 浮层**根节点**必须绑定 `useConfig().teleportProps`
+  （`@fit-internal/composables`，含 `data-fit-theme` 与品牌色 style；
+  config-provider.vue L52-57 / config-context.ts L23-24）。
+- 无 Provider 时 useConfig 回落 light（config-context.ts L29-31 注释）——
+  暗色浮层验收必须在 FitConfigProvider 子树内挂载浮层/宿主。
+- overlay 模块**不含 CSS**：遮罩、定位、动画样式归各组件 `style/index.css`
+  （`.fit-` 前缀 + `--fit-` 变量 + 明暗两套语义，ADR-004 第 1 节）。
+- 焦点圈定（focus trap）与关闭后焦点还原属 C06 组件实现，不进 overlay 模块。
+
+## 3. 消息 / 通知队列契约（冻结）
+
+1.x 实证（packages/fit-ui/utils/tsHooks/useMessage.ts）：每条消息
+`createApp + h + mount`（L167-194，禁）、grouping 靠 DOM class 判断（L141-150，禁）。
+2.0 方案（计划 L304「Vapor 消息宿主与响应式队列」）：
+
+- **模块级响应式队列**：`message/queue.ts`、`notification/queue.ts`（C08 所有）。
+  队列项含 id / type / content / duration / showClose / grouping 计数等纯数据。
+- **API**：`useMessage()` 返回 `{ message, success, warning, info, danger, closeAll }`；
+  `message(options)` 入队并返回句柄 `{ close(): void }`。
+  `useNotification()` 同构，另有 `position`（top-right/top-left/bottom-right/bottom-left）。
+- **宿主组件**：`FitMessageHost` / `FitNotificationHost` 渲染队列，
+  Teleport 到 body 且根节点绑定 teleportProps（第 2 节）；计时器（duration）
+  由宿主管理，卸载时全部清理；**宿主必须显式挂载在应用模板中**（破坏性变更，
+  组件文档与 R01 迁移指南必须写明），且置于 FitConfigProvider 子树内。
+- meta：message 目录主组件名 `FitMessage`（单条展示），exports 含
+  `FitMessageHost` / `useMessage`；notification 同构；alert 无宿主。
+
+破坏性变更清单（冻结，R01 迁移指南收录）：
+
+| 1.x                        | 2.0                                      | 理由                              |
+| -------------------------- | ---------------------------------------- | --------------------------------- |
+| 自动 createApp 挂载        | 显式挂载 Host                            | 纯 Vapor、无隐式应用实例          |
+| `dangerouslyUseHTMLString` | 移除（插槽/自定义内容替代）              | XSS 面收敛                        |
+| `duration: 'notime'`       | 移除；`0` = 不自动关闭（默认 showClose） | 类型收敛为 number                 |
+| type `'warn'` / `'error'`  | `'warning'` / `'danger'`                 | 对齐 FitColor 语义                |
+| `msg` 字段                 | `content`                                | 2.0 命名统一                      |
+| `appendTo`                 | 移除（统一 Teleport body）               | 自定义容器暂不支持，遗留 R01 评估 |
+| grouping DOM class 判重    | 队列内 type+content 相等合并（计数递增） | 禁 DOM 状态读取                   |
+
+## 4. Vapor 自定义指令（rc.20 源码实证）
+
+- 签名（runtime-vapor.d.ts L469）：
+  `VaporDirective = (el, value?: () => V, argument?: () => A, modifiers?) => cleanup | void`。
+  **VDOM 对象式指令（mounted/updated/…）在 Vapor 模板中 warn 并跳过**
+  （runtime-vapor.esm-bundler.js L11630-11634），禁止沿用 1.x 写法。
+- 调用时机：setup 期一次性调用（applyDirectivesToElement L11626-11649）；
+  `value` 是 getter，**响应式更新须指令内部自建 `renderEffect`/`watch` 读取 `value()`**；
+  返回的 cleanup 自动经 `onScopeDispose` 注册，须停止自建 effect 并清理 DOM 附加物。
+- compiler-vapor 支持自定义指令（genCustomDirectives），setup 绑定 `vLoading`
+  命名即可在模板用 `v-loading`。
+- C06 Loading 双形态（计划 L305）：`vLoading` 函数指令 + `FitLoading` 组件；
+  指令形态用于任意容器覆盖，组件形态用于独立展示。
+
+## 5. C05 表单集成
+
+- 消费 `FORM_ITEM_CONTEXT_KEY`（`ui/src/form/context.ts`，C04 已合并入 integration）：
+  `errorId / describedBy / status / size / disabled / validate`；
+  消费模式参照 `checkbox`（inject 空安全 + props 优先）。
+- blur/change 按 FormItem `trigger` 触发 validate；错误态绑定
+  `aria-invalid` + `aria-describedby`（errorId/describedBy）。
+- 中文输入法（阶段验收 L1534）：compositionstart/end 期间不更新 model、不触发
+  validate，compositionend 后一次性提交；e2e 须含 IME 用例。
+- InputNumber：稳定 ID（禁实例 UID，计划 L297）、显式输入状态、步进键盘
+  （ArrowUp/Down）、精度与边界 clamp。
+
+## 6. 3A 教训（任务卡强制项）
+
+1. **a11y 用例必须入库** `tests/accessibility/components/c0X.spec.ts`
+   （C02 major：报告 7/7 实为基线数，用例未提交）。
+2. 浏览器自检需临时接线画廊 app.vue 时，**交付前必须 `git checkout` 还原**，
+   app.vue 禁提交（Lead 专属，ADR-004 第 2 节）；sections/c0X.vue 照常交付。
+3. 视觉判决 `threshold: 0`（默认 0.2 掩盖淡色缺陷）；`--update-snapshots`
+   容差内不重写，重生成须先删 PNG 并核 diff。
+4. 新文件先 `pnpm exec oxfmt`（绝对路径）；`import.meta.env.DEV` 须规范成员表达式。
+5. 图标：公开消费路径决策留 R01（ADR-004 第 6 节）；C08 沿用 C03 先例可内联
+   必要图标（报告记录清单）。
+
+## 7. 生成产物与基准纪律
+
+沿用 ADR-004 第 2/3 节，无例外：任务分支只经生成器再生成并提交自己分支结果；
+Lead 每次合并后统一重生成（build:ui/build:ai → 工作区干净）；画廊整页与
+playground 主题基准归 Lead；子代理只新增自己 `visual/components` 基准。
