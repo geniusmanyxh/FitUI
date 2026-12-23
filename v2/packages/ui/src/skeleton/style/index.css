@@ -4,12 +4,17 @@
  * shimmer 动效时长走 tokens，prefers-reduced-motion 下关闭。
  * 组件内部变量以 --_fit-skeleton- 前缀，须在本选择器作用域内解析。
  */
-.fit-skeleton {
+/* 内部变量同时定义在容器与占位元素上：FitSkeletonItem 是公开组件，
+   脱离 FitSkeleton 独立使用时也必须解析出底色/圆角（否则占位块透明不可见）。 */
+.fit-skeleton,
+.fit-skeleton-item {
   --_fit-skeleton-bg: color-mix(in srgb, var(--fit-color-text-primary) 8%, transparent);
   --_fit-skeleton-bg-active: color-mix(in srgb, var(--fit-color-text-primary) 12%, transparent);
   --_fit-skeleton-shimmer: color-mix(in srgb, var(--fit-color-text-primary) 14%, transparent);
   --_fit-skeleton-radius: var(--fit-radius-sm);
+}
 
+.fit-skeleton {
   box-sizing: border-box;
   width: 100%;
 }
