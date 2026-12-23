@@ -1,0 +1,147 @@
+/**
+ * FitTag 样式（遵循 C01 冻结样板）。
+ * 颜色一律走语义 tokens，禁硬编码色值；
+ * 组件内部变量以 --_fit-tag- 前缀，须在本选择器作用域内解析。
+ */
+.fit-tag {
+  /* neutral 基色：文字主色 */
+  --_fit-tag-color: var(--fit-color-text-primary);
+  --_fit-tag-radius: var(--fit-radius-md);
+  --_fit-tag-icon-size: var(--fit-icon-size-14);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fit-space-4);
+  box-sizing: border-box;
+  height: var(--fit-control-height-md);
+  padding: 0 var(--fit-space-12);
+  border: var(--fit-border-width) solid transparent;
+  border-radius: var(--_fit-tag-radius);
+  background: transparent;
+  color: var(--fit-color-text-primary);
+  font-family: var(--fit-font-family);
+  font-size: var(--fit-font-size-aux);
+  line-height: var(--fit-line-height-aux);
+  white-space: nowrap;
+}
+
+/* ---------- 语义色 ---------- */
+.fit-tag--primary {
+  --_fit-tag-color: var(--fit-color-primary);
+}
+.fit-tag--success {
+  --_fit-tag-color: var(--fit-color-success);
+}
+.fit-tag--warning {
+  --_fit-tag-color: var(--fit-color-warning);
+}
+.fit-tag--danger {
+  --_fit-tag-color: var(--fit-color-danger);
+}
+.fit-tag--info {
+  --_fit-tag-color: var(--fit-color-info);
+}
+
+/* ---------- 尺寸（md 即基样式） ---------- */
+.fit-tag--sm {
+  --_fit-tag-radius: var(--fit-radius-sm);
+  --_fit-tag-icon-size: var(--fit-icon-size-14);
+  height: var(--fit-control-height-sm);
+  padding: 0 var(--fit-space-8);
+}
+.fit-tag--lg {
+  --_fit-tag-icon-size: var(--fit-icon-size-16);
+  height: var(--fit-control-height-lg);
+  padding: 0 var(--fit-space-16);
+  font-size: var(--fit-font-size-body);
+  line-height: var(--fit-line-height-body);
+}
+
+/* ---------- 变体 ---------- */
+.fit-tag--solid {
+  background: var(--_fit-tag-color);
+  color: var(--fit-color-on-primary);
+  border-color: var(--_fit-tag-color);
+}
+.fit-tag--outline {
+  background: var(--fit-color-bg-surface);
+  color: var(--_fit-tag-color);
+  border-color: var(--_fit-tag-color);
+}
+/* neutral outline 特例：常态弱边框（与 Button 一致） */
+.fit-tag--neutral.fit-tag--outline {
+  border-color: var(--fit-color-border-control);
+}
+.fit-tag--soft {
+  background: color-mix(in srgb, var(--_fit-tag-color) 12%, transparent);
+  /* 浅色 soft 背景抬升亮度：前景向文字主色收敛 20%，保证 WCAG AA 对比度 */
+  color: color-mix(in srgb, var(--_fit-tag-color) 80%, var(--fit-color-text-primary));
+}
+.fit-tag--ghost {
+  background: transparent;
+  color: var(--_fit-tag-color);
+  border-color: var(--_fit-tag-color);
+}
+.fit-tag--text {
+  background: transparent;
+  color: var(--_fit-tag-color);
+}
+
+/* ---------- 图标插槽 ---------- */
+.fit-tag__icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--_fit-tag-icon-size);
+  height: var(--_fit-tag-icon-size);
+  font-size: var(--_fit-tag-icon-size);
+}
+.fit-tag__icon > svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- 关闭按钮 ---------- */
+.fit-tag__close {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--_fit-tag-icon-size);
+  height: var(--_fit-tag-icon-size);
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color var(--fit-duration-fast) ease;
+}
+.fit-tag__close > svg {
+  width: 100%;
+  height: 100%;
+}
+.fit-tag__close:not(:disabled):hover {
+  background: color-mix(in srgb, currentColor 16%, transparent);
+}
+.fit-tag__close:disabled {
+  cursor: not-allowed;
+}
+.fit-tag__close:focus-visible {
+  outline: var(--fit-focus-ring-width) solid currentColor;
+  outline-offset: var(--fit-focus-ring-offset);
+}
+
+/* ---------- 状态 ---------- */
+.fit-tag.is-round {
+  border-radius: 999px;
+}
+/* 高亮边框：提亮为语义基色（置于变体之后覆盖 neutral outline 弱边框） */
+.fit-tag.is-hit {
+  border-color: var(--_fit-tag-color);
+}
+.fit-tag.is-disabled {
+  opacity: 0.5;
+}
