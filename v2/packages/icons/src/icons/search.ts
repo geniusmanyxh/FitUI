@@ -1,0 +1,7 @@
+import type { FitIconData } from '../types'
+
+/** 搜索：放大镜。 */
+export const searchIcon: FitIconData = {
+  viewBox: '0 0 24 24',
+  body: '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></g>',
+}

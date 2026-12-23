@@ -1,0 +1,235 @@
+/**
+ * FitButton / FitButtonGroup 样式（C01 冻结样板）。
+ * 颜色一律走语义 tokens；success/warning/danger/info 无预置交互态，
+ * 由组件层 color-mix 派生 hover/active（禁硬编码色值）。
+ * 组件内部变量以 --_fit-btn- 前缀，须在本选择器作用域内解析。
+ */
+.fit-button {
+  /* neutral 基色：文字主色；交互态向表面色收敛（用于 solid 反转配色） */
+  --_fit-btn-color: var(--fit-color-text-primary);
+  --_fit-btn-hover: color-mix(
+    in srgb,
+    var(--fit-color-text-primary) 85%,
+    var(--fit-color-bg-surface)
+  );
+  --_fit-btn-active: color-mix(
+    in srgb,
+    var(--fit-color-text-primary) 70%,
+    var(--fit-color-bg-surface)
+  );
+  --_fit-btn-radius: var(--fit-radius-md);
+  --_fit-btn-icon-size: var(--fit-icon-size-16);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--fit-space-8);
+  box-sizing: border-box;
+  height: var(--fit-control-height-md);
+  padding: 0 var(--fit-space-16);
+  border: var(--fit-border-width) solid transparent;
+  border-radius: var(--_fit-btn-radius);
+  background: transparent;
+  color: var(--fit-color-text-primary);
+  font-family: var(--fit-font-family);
+  font-size: var(--fit-font-size-body);
+  line-height: var(--fit-line-height-body);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--fit-duration-fast) ease,
+    border-color var(--fit-duration-fast) ease,
+    color var(--fit-duration-fast) ease;
+}
+
+/* ---------- 语义色 ---------- */
+.fit-button--primary {
+  --_fit-btn-color: var(--fit-color-primary);
+  --_fit-btn-hover: var(--fit-color-primary-hover);
+  --_fit-btn-active: var(--fit-color-primary-active);
+}
+.fit-button--success {
+  --_fit-btn-color: var(--fit-color-success);
+  --_fit-btn-hover: color-mix(in srgb, var(--fit-color-success) 85%, var(--fit-color-text-primary));
+  --_fit-btn-active: color-mix(
+    in srgb,
+    var(--fit-color-success) 70%,
+    var(--fit-color-text-primary)
+  );
+}
+.fit-button--warning {
+  --_fit-btn-color: var(--fit-color-warning);
+  --_fit-btn-hover: color-mix(in srgb, var(--fit-color-warning) 85%, var(--fit-color-text-primary));
+  --_fit-btn-active: color-mix(
+    in srgb,
+    var(--fit-color-warning) 70%,
+    var(--fit-color-text-primary)
+  );
+}
+.fit-button--danger {
+  --_fit-btn-color: var(--fit-color-danger);
+  --_fit-btn-hover: color-mix(in srgb, var(--fit-color-danger) 85%, var(--fit-color-text-primary));
+  --_fit-btn-active: color-mix(in srgb, var(--fit-color-danger) 70%, var(--fit-color-text-primary));
+}
+.fit-button--info {
+  --_fit-btn-color: var(--fit-color-info);
+  --_fit-btn-hover: color-mix(in srgb, var(--fit-color-info) 85%, var(--fit-color-text-primary));
+  --_fit-btn-active: color-mix(in srgb, var(--fit-color-info) 70%, var(--fit-color-text-primary));
+}
+
+/* ---------- 尺寸（md 即基样式） ---------- */
+.fit-button--sm {
+  --_fit-btn-radius: var(--fit-radius-sm);
+  --_fit-btn-icon-size: var(--fit-icon-size-14);
+  height: var(--fit-control-height-sm);
+  padding: 0 var(--fit-space-12);
+  font-size: var(--fit-font-size-aux);
+  line-height: var(--fit-line-height-aux);
+}
+.fit-button--lg {
+  --_fit-btn-icon-size: var(--fit-icon-size-20);
+  height: var(--fit-control-height-lg);
+  padding: 0 var(--fit-space-20);
+}
+
+/* ---------- 变体 ---------- */
+.fit-button--solid {
+  background: var(--_fit-btn-color);
+  color: var(--fit-color-on-primary);
+}
+.fit-button--solid:not(:disabled):not(.is-loading):hover {
+  background: var(--_fit-btn-hover);
+}
+.fit-button--solid:not(:disabled):not(.is-loading):active {
+  background: var(--_fit-btn-active);
+}
+
+.fit-button--outline {
+  background: var(--fit-color-bg-surface);
+  color: var(--_fit-btn-color);
+  border-color: var(--_fit-btn-color);
+}
+.fit-button--outline:not(:disabled):not(.is-loading):hover {
+  color: var(--_fit-btn-hover);
+  border-color: var(--_fit-btn-hover);
+}
+.fit-button--outline:not(:disabled):not(.is-loading):active {
+  color: var(--_fit-btn-active);
+  border-color: var(--_fit-btn-active);
+}
+/* neutral outline 特例：常态弱边框，hover/active 提亮到品牌色 */
+.fit-button--neutral.fit-button--outline {
+  border-color: var(--fit-color-border-control);
+}
+.fit-button--neutral.fit-button--outline:not(:disabled):not(.is-loading):hover {
+  color: var(--fit-color-primary-hover);
+  border-color: var(--fit-color-primary-hover);
+}
+.fit-button--neutral.fit-button--outline:not(:disabled):not(.is-loading):active {
+  color: var(--fit-color-primary-active);
+  border-color: var(--fit-color-primary-active);
+}
+
+.fit-button--soft {
+  background: color-mix(in srgb, var(--_fit-btn-color) 12%, transparent);
+  /* 浅色 soft 背景抬升亮度：前景向文字主色收敛 20%，
+     保证 success/warning 在常态与 hover/active 背景下均满足 WCAG AA 4.5:1 */
+  color: color-mix(in srgb, var(--_fit-btn-color) 80%, var(--fit-color-text-primary));
+}
+.fit-button--soft:not(:disabled):not(.is-loading):hover {
+  background: color-mix(in srgb, var(--_fit-btn-color) 18%, transparent);
+}
+.fit-button--soft:not(:disabled):not(.is-loading):active {
+  background: color-mix(in srgb, var(--_fit-btn-color) 24%, transparent);
+}
+
+.fit-button--ghost {
+  background: transparent;
+  color: var(--_fit-btn-color);
+  border-color: var(--_fit-btn-color);
+}
+.fit-button--ghost:not(:disabled):not(.is-loading):hover {
+  background: color-mix(in srgb, var(--_fit-btn-color) 10%, transparent);
+}
+.fit-button--ghost:not(:disabled):not(.is-loading):active {
+  background: color-mix(in srgb, var(--_fit-btn-color) 16%, transparent);
+}
+
+.fit-button--text {
+  background: transparent;
+  color: var(--_fit-btn-color);
+}
+.fit-button--text:not(:disabled):not(.is-loading):hover {
+  background: color-mix(in srgb, var(--_fit-btn-color) 10%, transparent);
+}
+.fit-button--text:not(:disabled):not(.is-loading):active {
+  background: color-mix(in srgb, var(--_fit-btn-color) 16%, transparent);
+}
+
+/* ---------- 图标与 spinner ---------- */
+.fit-button__icon,
+.fit-button__spinner {
+  flex: none;
+  width: var(--_fit-btn-icon-size);
+  height: var(--_fit-btn-icon-size);
+}
+.fit-button__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--_fit-btn-icon-size);
+}
+.fit-button__icon > svg {
+  width: 100%;
+  height: 100%;
+}
+.fit-button__spinner {
+  animation: fit-button-spin 0.8s linear infinite;
+}
+@keyframes fit-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- 状态 ---------- */
+.fit-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.fit-button.is-loading {
+  opacity: 0.7;
+  cursor: default;
+}
+.fit-button.is-block {
+  display: flex;
+  width: 100%;
+}
+.fit-button.is-dashed {
+  border-style: dashed;
+}
+.fit-button:focus-visible {
+  outline: var(--fit-focus-ring-width) solid var(--_fit-btn-color);
+  outline-offset: var(--fit-focus-ring-offset);
+}
+
+/* ---------- 按钮组 ---------- */
+.fit-button-group {
+  display: inline-flex;
+}
+.fit-button-group .fit-button {
+  border-radius: 0;
+}
+.fit-button-group .fit-button:first-child {
+  border-top-left-radius: var(--_fit-btn-radius);
+  border-bottom-left-radius: var(--_fit-btn-radius);
+}
+.fit-button-group .fit-button:last-child {
+  border-top-right-radius: var(--_fit-btn-radius);
+  border-bottom-right-radius: var(--_fit-btn-radius);
+}
+/* 相邻描边按钮合并 1px 边框，避免双线 */
+.fit-button-group .fit-button--outline + .fit-button--outline,
+.fit-button-group .fit-button--ghost + .fit-button--ghost {
+  margin-left: calc(-1 * var(--fit-border-width));
+}

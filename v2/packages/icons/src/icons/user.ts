@@ -1,0 +1,7 @@
+import type { FitIconData } from '../types'
+
+/** 用户：头像轮廓。 */
+export const userIcon: FitIconData = {
+  viewBox: '0 0 24 24',
+  body: '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></g>',
+}

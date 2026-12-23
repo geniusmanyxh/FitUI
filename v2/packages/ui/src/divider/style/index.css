@@ -1,0 +1,61 @@
+/**
+ * FitDivider 样式：水平用 ::before/::after 画线（文字居中/偏置），
+ * 垂直为 1px 自身边线，行内对齐 1em 高度。颜色走语义 tokens。
+ */
+.fit-divider {
+  box-sizing: border-box;
+  font-family: var(--fit-font-family);
+}
+
+/* ---------- 水平 ---------- */
+.fit-divider--horizontal {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin: var(--fit-space-16) 0;
+}
+.fit-divider--horizontal::before,
+.fit-divider--horizontal::after {
+  content: '';
+  flex: 1;
+  border-top: var(--fit-border-width) solid var(--fit-color-border);
+}
+.fit-divider--horizontal.fit-divider--dashed::before,
+.fit-divider--horizontal.fit-divider--dashed::after {
+  border-top-style: dashed;
+}
+.fit-divider--horizontal.fit-divider--dotted::before,
+.fit-divider--horizontal.fit-divider--dotted::after {
+  border-top-style: dotted;
+}
+
+/* 带文字：文字两侧留白，位置由前后线段比例控制（flex 已垂直居中） */
+.fit-divider--horizontal.fit-divider--text-left::before {
+  flex: 0 0 5%;
+}
+.fit-divider--horizontal.fit-divider--text-right::after {
+  flex: 0 0 5%;
+}
+.fit-divider__text {
+  flex: none;
+  padding: 0 var(--fit-space-16);
+  color: var(--fit-color-text-primary);
+  font-size: var(--fit-font-size-body);
+  line-height: var(--fit-line-height-body);
+}
+
+/* ---------- 垂直 ---------- */
+.fit-divider--vertical {
+  display: inline-block;
+  width: 0;
+  height: 1em;
+  margin: 0 var(--fit-space-8);
+  border-left: var(--fit-border-width) solid var(--fit-color-border);
+  vertical-align: middle;
+}
+.fit-divider--vertical.fit-divider--dashed {
+  border-left-style: dashed;
+}
+.fit-divider--vertical.fit-divider--dotted {
+  border-left-style: dotted;
+}

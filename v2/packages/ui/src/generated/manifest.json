@@ -3,6 +3,16 @@
   "kind": "ui",
   "components": [
     {
+      "name": "FitButton",
+      "dir": "button",
+      "category": "basic",
+      "description": "按钮与按钮组：语义色 × 变体 × 尺寸，loading/disabled/图标插槽与分组上下文",
+      "exports": ["FitButton", "FitButtonGroup"],
+      "docs": "components/button",
+      "examples": ["basic", "variants", "sizes", "loading", "group"],
+      "status": "stable"
+    },
+    {
       "name": "FitConfigProvider",
       "dir": "config-provider",
       "category": "basic",
@@ -10,6 +20,26 @@
       "exports": ["FitConfigProvider"],
       "docs": "components/config-provider",
       "examples": ["basic", "dark"],
+      "status": "stable"
+    },
+    {
+      "name": "FitDivider",
+      "dir": "divider",
+      "category": "basic",
+      "description": "分隔线：水平/垂直方向、solid/dashed/dotted 线型、文字插槽与位置",
+      "exports": ["FitDivider"],
+      "docs": "components/divider",
+      "examples": ["basic"],
+      "status": "stable"
+    },
+    {
+      "name": "FitIcon",
+      "dir": "icon",
+      "category": "basic",
+      "description": "图标：单个图标对象或显式注册名，currentColor 继承，尺寸档位与可访问名称",
+      "exports": ["FitIcon", "registerIcons", "getRegisteredIcon"],
+      "docs": "components/icon",
+      "examples": ["basic"],
       "status": "stable"
     }
   ]
