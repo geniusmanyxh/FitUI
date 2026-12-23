@@ -13,6 +13,16 @@
       "status": "stable"
     },
     {
+      "name": "FitCard",
+      "dir": "card",
+      "category": "data",
+      "description": "卡片容器：标题/额外操作/封面/内容/底部插槽，阴影时机与 hover 抬升态",
+      "exports": ["FitCard"],
+      "docs": "components/card",
+      "examples": ["basic", "slots"],
+      "status": "stable"
+    },
+    {
       "name": "FitConfigProvider",
       "dir": "config-provider",
       "category": "basic",
@@ -33,6 +43,16 @@
       "status": "stable"
     },
     {
+      "name": "FitEmpty",
+      "dir": "empty",
+      "category": "data",
+      "description": "空状态：默认/自定义插图、描述文案与操作区插槽，插图 currentColor 明暗自适配",
+      "exports": ["FitEmpty"],
+      "docs": "components/empty",
+      "examples": ["basic", "custom"],
+      "status": "stable"
+    },
+    {
       "name": "FitIcon",
       "dir": "icon",
       "category": "basic",
@@ -40,6 +60,26 @@
       "exports": ["FitIcon", "registerIcons", "getRegisteredIcon"],
       "docs": "components/icon",
       "examples": ["basic"],
+      "status": "stable"
+    },
+    {
+      "name": "FitResult",
+      "dir": "result",
+      "category": "feedback",
+      "description": "结果反馈：success/warning/danger/info 状态图标、标题/副标题/操作与内容插槽",
+      "exports": ["FitResult"],
+      "docs": "components/result",
+      "examples": ["basic", "actions"],
+      "status": "stable"
+    },
+    {
+      "name": "FitSkeleton",
+      "dir": "skeleton",
+      "category": "feedback",
+      "description": "骨架屏：text/image/custom 形态、行数/头像/动画开关、throttle 防闪烁与内容切换",
+      "exports": ["FitSkeleton", "FitSkeletonItem"],
+      "docs": "components/skeleton",
+      "examples": ["basic", "toggle", "item"],
       "status": "stable"
     }
   ]

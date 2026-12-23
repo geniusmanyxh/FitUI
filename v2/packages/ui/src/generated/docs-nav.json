@@ -37,8 +37,42 @@
       }
     ],
     "form": [],
-    "data": [],
+    "data": [
+      {
+        "name": "FitCard",
+        "dir": "card",
+        "docs": "components/card",
+        "description": "卡片容器：标题/额外操作/封面/内容/底部插槽，阴影时机与 hover 抬升态",
+        "examples": ["basic", "slots"],
+        "status": "stable"
+      },
+      {
+        "name": "FitEmpty",
+        "dir": "empty",
+        "docs": "components/empty",
+        "description": "空状态：默认/自定义插图、描述文案与操作区插槽，插图 currentColor 明暗自适配",
+        "examples": ["basic", "custom"],
+        "status": "stable"
+      }
+    ],
     "nav": [],
-    "feedback": []
+    "feedback": [
+      {
+        "name": "FitResult",
+        "dir": "result",
+        "docs": "components/result",
+        "description": "结果反馈：success/warning/danger/info 状态图标、标题/副标题/操作与内容插槽",
+        "examples": ["basic", "actions"],
+        "status": "stable"
+      },
+      {
+        "name": "FitSkeleton",
+        "dir": "skeleton",
+        "docs": "components/skeleton",
+        "description": "骨架屏：text/image/custom 形态、行数/头像/动画开关、throttle 防闪烁与内容切换",
+        "examples": ["basic", "toggle", "item"],
+        "status": "stable"
+      }
+    ]
   }
 }

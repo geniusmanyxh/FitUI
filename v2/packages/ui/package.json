@@ -26,12 +26,20 @@
     "./theme": "./src/theme.ts",
     "./button": "./src/button/index.ts",
     "./button/style.css": "./src/button/style/index.css",
+    "./card": "./src/card/index.ts",
+    "./card/style.css": "./src/card/style/index.css",
     "./config-provider": "./src/config-provider/index.ts",
     "./config-provider/style.css": "./src/config-provider/style/index.css",
     "./divider": "./src/divider/index.ts",
     "./divider/style.css": "./src/divider/style/index.css",
+    "./empty": "./src/empty/index.ts",
+    "./empty/style.css": "./src/empty/style/index.css",
     "./icon": "./src/icon/index.ts",
     "./icon/style.css": "./src/icon/style/index.css",
+    "./result": "./src/result/index.ts",
+    "./result/style.css": "./src/result/style/index.css",
+    "./skeleton": "./src/skeleton/index.ts",
+    "./skeleton/style.css": "./src/skeleton/style/index.css",
     "./package.json": "./package.json"
   },
   "publishConfig": {
@@ -59,6 +67,11 @@
         "import": "./dist/button/index.js"
       },
       "./button/style.css": "./dist/button/style.css",
+      "./card": {
+        "types": "./dist/card/index.d.ts",
+        "import": "./dist/card/index.js"
+      },
+      "./card/style.css": "./dist/card/style.css",
       "./config-provider": {
         "types": "./dist/config-provider/index.d.ts",
         "import": "./dist/config-provider/index.js"
@@ -69,11 +82,26 @@
         "import": "./dist/divider/index.js"
       },
       "./divider/style.css": "./dist/divider/style.css",
+      "./empty": {
+        "types": "./dist/empty/index.d.ts",
+        "import": "./dist/empty/index.js"
+      },
+      "./empty/style.css": "./dist/empty/style.css",
       "./icon": {
         "types": "./dist/icon/index.d.ts",
         "import": "./dist/icon/index.js"
       },
       "./icon/style.css": "./dist/icon/style.css",
+      "./result": {
+        "types": "./dist/result/index.d.ts",
+        "import": "./dist/result/index.js"
+      },
+      "./result/style.css": "./dist/result/style.css",
+      "./skeleton": {
+        "types": "./dist/skeleton/index.d.ts",
+        "import": "./dist/skeleton/index.js"
+      },
+      "./skeleton/style.css": "./dist/skeleton/style.css",
       "./package.json": "./package.json"
     }
   },
