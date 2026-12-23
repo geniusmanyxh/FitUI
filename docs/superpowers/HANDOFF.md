@@ -83,8 +83,20 @@
 
 ## 阶段 2 评审进展（恢复必读）
 
-- 分支 tip：C01=a914254（评审 ACCEPTED + minor 修复 Lead 复跑全过，待合并）；
-  D01=27608f0（复审 ACCEPTED，待合并）；D02=1a1ba2d（minor 修复验证通过，待合并）。
+- **阶段 2 三任务已串行合并进 integration**：D02（93bed12）→ D01（2ad61d7）→
+  C01（4e84758），均 --no-ff 零冲突；每次合并后重跑生成器，最终 4 组件、工作区干净。
+  任务分支 tip 存档：C01=a914254、D01=27608f0、D02=1a1ba2d。
+- **Lead 全量 verify（合并后）**：前 11 步 PASS（lint/format:check/typecheck/unit/
+  build:ui/build:ai/package/treeshake/probe:build/playground:build/docs:build）；
+  test:e2e FAIL 于 pnpm 层瞬时错误 ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL
+  "playwright not found"（internal/testing），但 playwright 实际跑完：
+  **410 passed + 39 webkit docs.spec 用例 flaky（重试全过），耗时 1.2h（异常偏长）**。
+  事后 pnpm --filter @fit-internal/testing exec playwright --version 正常（1.66.1），
+  .bin/playwright 存在 → 判定瞬时故障，须复跑 e2e；visual/a11y 因 verify 中断未跑。
+  webkit docs 39 用例系统性 flaky 记观察项（疑 preview 冷启动超时），复跑仍现则立案。
+- ADR-004（阶段 3 启动契约）已写：C01 设计参考冻结、画廊 sections/<task>.vue 分片
+  （app.vue Lead 专属接线）、生成产物纪律、端口 env 注入、协同教训、图标消费维持现状、
+  docs 单测并入根 projects 决定。
 - C01 评审：三独立实例结论一致 ACCEPTED（01b3541 主体 + 325eec2 复核补记 +
   9cf17b3 第三实例补记，均仅改 C01-review.md）。
 - C01 三项 minor 已修复（c9ffd81/4564693/50a4785/617c847/a914254）：
@@ -128,11 +140,21 @@
   同一 worktree 禁并发浏览器测试进程（跨 worktree 端口隔离可并行）；Read 偶发陈旧，
   以 git diff 为准；任务分支 format:check 会报 packages/ai/src/full.ts 与
   generated/whitelist.ts 两文件（基线既有，integration a415a95 已修复，不计入子代理问题）。
-- 全部 ACCEPTED 后：串行 --no-ff 合并（建议 D02→D01→C01），每次合并后 Lead 重跑生成器
-  消解产物冲突；Lead 联调验收（docs:build 含 C01 三页、DemoFrame↔真实 Playground、
-  dark≠light 基准、全量 verify 14 步；考虑 docs 单测并入根 vitest projects）；
-  冻结 C01 设计参考 → 回收 worktree → 阶段3启动 ADR（画廊分片接线 + 生成产物规则 +
-  端口，需参照 C01 最终 app.vue 结构）→ 派发 C02/C03/C04（端口 5107-5109/5317-5319/5327-5329）。
+- 下一步（阶段 2 收尾 → 阶段 3A）：
+  1. 复跑 test:e2e（沙箱外、默认端口 5303/5310、无并发；上次 410 passed+39 flaky
+     但 pnpm 瞬时错误 exit 1）→ 串行 test:visual、test:a11y。e2e 若再报 pnpm
+     "playwright not found" 查 .bin shim/回收站干扰；webkit docs 系统性 flaky 复现则立案。
+  2. 画廊分片重构（Lead 专属）：提取 sections/c01.vue（C01 六 section+局部状态），
+     app.vue 改接线层（主题/页头/共享样式保留），像素级等价 → test:visual 4/4 不重生成基准。
+  3. docs 单测并入根 vitest projects（新增 docs-bridge project：root apps/docs、
+     include .vitepress/theme/__tests__、alias @fit-internal/shared→源码、jsdom、
+     无 vue 插件；纯协议模块无 Vue 依赖）；test:unit 总数将增加。
+  4. DemoFrame↔真实 Playground 联调抽查 + dark≠light 基准确认（docs:build 已 PASS）。
+  5. 提交 ADR-004+重构+进度 → 建 c02/c03/c04 worktree（base=当时 integration tip）
+     + pnpm install（frozen）→ 派发 3A 三代理（**前台并行优先**，一条消息三个 Agent
+     调用；任务卡 tasks/C02/C03/C04.md 已就绪；端口 C02 5107/5317/5327、
+     C03 5108/5318/5328、C04 5109/5319/5329，env 显式注入）。
+  6. 回收 c01/d01/d02 worktree（阶段 3 启动后）。
 
 ## 恢复会话时
 

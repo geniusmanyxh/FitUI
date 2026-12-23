@@ -2,7 +2,7 @@
 
 ## 当前阶段
 
-阶段 2 收尾：C01/D01/D02 全部 ACCEPTED 且 Lead 验证通过，开始串行合并 D02→D01→C01
+阶段 2 收尾：三任务已串行合并（integration tip 4e84758）；verify 前 11 步 PASS，e2e 测试本身 410 passed+39 webkit flaky 但 pnpm 瞬时错误 exit 1，待复跑 e2e/visual/a11y + 画廊分片重构 + docs 单测并入 → 阶段 3A
 
 ## 任务状态总览
 
@@ -127,7 +127,7 @@
 
 ## 当前阻塞
 
-无（三任务全部 ACCEPTED；Lead 串行合并 D02→D01→C01 进行中）
+无（合并完成；Lead 复跑 e2e/visual/a11y + 画廊分片重构 + docs 单测并入进行中）
 
 ## 下一批任务
 
