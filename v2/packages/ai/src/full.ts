@@ -3,11 +3,8 @@
 import type { App } from 'vue'
 import './style'
 
-
 export * from './index'
 
-export function install(_app: App): void {
-
-}
+export function install(_app: App): void {}
 
 export default { install }

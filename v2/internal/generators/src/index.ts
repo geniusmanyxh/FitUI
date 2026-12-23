@@ -124,18 +124,19 @@ export async function generatePackage(options: GenerateOptions): Promise<Generat
   const registrations = components
     .flatMap((c) => c.exports.map((name) => `  app.component('${name}', ${name})`))
     .join('\n')
+  // 空集合输出须与 oxfmt 一致（空函数体/空对象折叠为 {}），避免再生成后 format:check 失败
   const full = [
     HEADER,
     "import type { App } from 'vue'",
     // full 语义为全量：JS 注册 + 全量样式（dev 经源码 CSS 导入，dist 由构建注入 style.css）
     "import './style'",
-    fullImports,
+    ...(fullImports ? [fullImports] : []),
     '',
     "export * from './index'",
     '',
-    `export function install(${registrations ? 'app' : '_app'}: App): void {`,
-    registrations,
-    '}',
+    ...(registrations
+      ? ['export function install(app: App): void {', registrations, '}']
+      : ['export function install(_app: App): void {}']),
     '',
     'export default { install }',
     '',
@@ -148,7 +149,9 @@ export async function generatePackage(options: GenerateOptions): Promise<Generat
     .join('\n')
   await writeFile(
     join(src, 'generated/whitelist.ts'),
-    `${HEADER}export const whitelist: Record<string, string> = {\n${whitelistEntries}\n}\n`,
+    `${HEADER}export const whitelist: Record<string, string> = ${
+      whitelistEntries ? `{\n${whitelistEntries}\n}` : '{}'
+    }\n`,
     'utf-8',
   )
 
