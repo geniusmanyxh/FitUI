@@ -32,7 +32,7 @@
   fit2-ci.yml；根 .gitignore 加 .worktrees/
 - 步骤3：AGENTS.md（根）；specs/{architecture,design-system,migration-inventory}.md；
   plans/execution-plan.md；tasks/{TASKS,P01,P02,P03}.md。
-  迁移基线已核实：34 目录/43 导出/332 用例（35 文件，位于 packages/fit-ui/src/F*/__tests__/；
+  迁移基线已核实：34 目录/43 导出/332 用例（35 文件，位于 packages/fit-ui/src/F*/**tests**/；
   packages/fit-test 是演示应用不含测试）
 - 步骤4：阶段0已按 Conventional Commits 中文提交至 fit2/integration
 - 步骤5：p01/p02/p03 worktree 已建，3 个 general-purpose 子代理并行派发
@@ -168,14 +168,14 @@
      C01 合并使首页索引 2→9 条，D02 基准为合并前内容。diff 图实证差异仅列表区，
      页头/开关/背景像素一致＝合法内容增长非回归。Lead 重生成基准后 visual 5/5、
      明暗差异 1296000。规则补入 ADR-004 §2（playground 主题基准归 Lead 维护）。
-  修改文件 lint 0/0、typecheck ✓、format:check 全 clean。
+     修改文件 lint 0/0、typecheck ✓、format:check 全 clean。
 - 下一步：
   1. 最终全量 e2e 复跑确认 492/492（后台）→ 提交 Lead 集成修正 + 进度落盘。
   2. 建 c02/c03/c04 worktree（base=当时 integration tip）+ pnpm install（frozen）
      → **前台并行**派发 3A 三代理（一条消息三个 Agent 调用；任务卡
      tasks/C02/C03/C04.md 已就绪，必读 ADR-004；派发消息含 base SHA + 端口 env +
      落盘纪律；端口 C02 5107/5317/5327、C03 5108/5318/5328、C04 5109/5319/5329）。
-  4. ~~回收 c01/d01/d02 worktree~~ **已完成**（门禁链等待期执行）：三分支
+  3. ~~回收 c01/d01/d02 worktree~~ **已完成**（门禁链等待期执行）：三分支
      0 未合并提交核验后 remove；junction/长路径残留用 `\\?\` 前缀 rmdir 清完；
      p01/p02/p03 同类残留一并清理。`.worktrees/` 现仅剩 integration。
      分支 fit2/{c01-button,d01-docs-shell,d02-playground,p01-build,p02-theme,p03-testing}
@@ -216,10 +216,16 @@
   C04 开发=3a34877e-3a4a-4492-b201-8f71128b8073；
   评审：C02=e3859993-03fb-4870-bf4e-4a56e671e28d、
   C03=fc439993-60f8-48a4-b11e-fb2e4c5240f4、C04=92a36415-4154-4dd6-8d2e-1c0254b3cd0b。
-- 下一步：①Lead 复跑三 worktree 门禁+scoped 浏览器测试（正确端口、沙箱外）；
-  ②串行 --no-ff 合并 C02→C03→C04，每次合并后 build:ui/build:ai 再生成+app.vue
-  接线 section+画廊整页/playground 主题基准重生成（diff 图确认合法增长）+门禁；
-  ③最终全量 verify+落盘+回收 worktree；④3B（C05/C06/C08）任务卡检查/编写→派发。
+- 阶段 3A 合并完成：C02 57122bf → C03 bcd34e3 → C04 8f300b3（生成产物冲突以
+  theirs + build:ui 重生成解决），接线 15ae9b9/6fd4a95/94435aa，tip 94435aa；
+  静态门禁全绿（unit 373/373、package 48、treeshake 8、lint/format/typecheck/三构建）。
+  3B 公共件就绪：ADR-005+任务卡 8af186e、overlay 模块 e97ad8c（单测 7/7）。
+- 下一步：①基准重生成（先删 4 PNG：gallery-{light,dark}/playground-{light,dark}，
+  --update-snapshots，diff 图确认合法增长、明暗差异>0）；②全量浏览器门禁
+  （预期 e2e 864、a11y 36、visual 11；沙箱外；integration 可用默认端口 5303/5310）；
+  ③全量 verify + 落盘 + 回收 c02/c03/c04（已验干净+0 未合并；remove + 残留 cmd 清理）；
+  ④3B：建 c05/c06/c08 worktree（base=当时 tip）+ install → 前台并行派发 3 代理
+  （任务卡 + ADR-001~005 必读 + base SHA + 端口 env 显式注入）。
 - 无运行中后台命令/代理。
 
 ## 恢复会话时

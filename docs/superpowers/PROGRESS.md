@@ -2,29 +2,29 @@
 
 ## 当前阶段
 
-阶段 3A：三任务开发+独立评审+修复全部完成（C02 tip c0fd113 / C03 tip 233e80f /
-C04 tip b5c9f04，修复 diff 已经 Lead 磁盘核验合规、端口无残留监听），
-待 Lead 复跑验证 → 串行 --no-ff 合并 → 接线与基准维护 → 全量门禁 → 3B
+阶段 3A：三任务已串行合并进 integration（C02 57122bf / C03 bcd34e3 / C04 8f300b3），
+画廊永久接线完成（tip 94435aa），静态门禁全绿（unit 373/373）。
+待办：基准重生成 → 全量浏览器门禁 → verify → 回收 worktree → 3B 派发
 
 ## 任务状态总览
 
-| 任务 | 内容 | 状态 | 分支/Worktree |
-|---|---|---|---|
-| I00 | 阶段0：骨架/版本锁定/技术验证/规范/任务卡 | ACCEPTED | fit2/integration · .worktrees/integration |
-| P01 | 构建系统、清单、Resolver、Vapor 自动导入、tarball | ACCEPTED（已合并，worktree 已注销） | fit2/p01-build@19cb7d9 |
-| P02 | Tokens、暗色主题、ConfigProvider、useTheme | ACCEPTED（已合并，worktree 已注销） | fit2/p02-theme@f68e3f3 |
-| P03 | Vitest/Vapor 测试宿主/Playwright/视觉 | ACCEPTED（已合并，worktree 已注销） | fit2/p03-testing@2e50893 |
-| C01 | Button/Icon/Divider 样板 | ACCEPTED（已合并 4e84758，设计参考经 ADR-004 冻结；worktree 已回收） | fit2/c01-button@a914254 |
-| D01 | VitePress 框架与分类隔离 | ACCEPTED（已合并 2ad61d7；全矩阵 e2e 缺陷由 Lead 集成修正 214c6cd；worktree 已回收） | fit2/d01-docs-shell@27608f0 |
-| D02 | Playground/协议/主题基准 | ACCEPTED（已合并 93bed12；worktree 已回收） | fit2/d02-playground@1a1ba2d |
-| C02 | Tag/Badge/Avatar/Progress | 评审 NEEDS_FIXES→修复完成，待 Lead 复跑合并 | fit2/c02-display@c0fd113 · .worktrees/c02 |
-| C03 | Card/Empty/Skeleton/Result | 评审 NEEDS_FIXES→修复完成，待 Lead 复跑合并 | fit2/c03-content@233e80f · .worktrees/c03 |
-| C04 | Checkbox/Radio/Switch/Form | 评审 ACCEPTED+3 minor 修复完成，待 Lead 复跑合并 | fit2/c04-form@b5c9f04 · .worktrees/c04 |
-| C05-C11 | 其余基础组件批次 | BACKLOG | 见任务卡 |
-| A01-A03 | AI 组件 | BACKLOG | 见任务卡 |
-| D03-D05 | 文档总览/AI 文档/主题编辑器 | BACKLOG | 见任务卡 |
-| Q01-Q04 | E2E/性能/无障碍/视觉 | BACKLOG | 见任务卡 |
-| R01 | 迁移指南/发布说明/Changesets | BACKLOG | 见任务卡 |
+| 任务    | 内容                                              | 状态                                                                                 | 分支/Worktree                             |
+| ------- | ------------------------------------------------- | ------------------------------------------------------------------------------------ | ----------------------------------------- |
+| I00     | 阶段0：骨架/版本锁定/技术验证/规范/任务卡         | ACCEPTED                                                                             | fit2/integration · .worktrees/integration |
+| P01     | 构建系统、清单、Resolver、Vapor 自动导入、tarball | ACCEPTED（已合并，worktree 已注销）                                                  | fit2/p01-build@19cb7d9                    |
+| P02     | Tokens、暗色主题、ConfigProvider、useTheme        | ACCEPTED（已合并，worktree 已注销）                                                  | fit2/p02-theme@f68e3f3                    |
+| P03     | Vitest/Vapor 测试宿主/Playwright/视觉             | ACCEPTED（已合并，worktree 已注销）                                                  | fit2/p03-testing@2e50893                  |
+| C01     | Button/Icon/Divider 样板                          | ACCEPTED（已合并 4e84758，设计参考经 ADR-004 冻结；worktree 已回收）                 | fit2/c01-button@a914254                   |
+| D01     | VitePress 框架与分类隔离                          | ACCEPTED（已合并 2ad61d7；全矩阵 e2e 缺陷由 Lead 集成修正 214c6cd；worktree 已回收） | fit2/d01-docs-shell@27608f0               |
+| D02     | Playground/协议/主题基准                          | ACCEPTED（已合并 93bed12；worktree 已回收）                                          | fit2/d02-playground@1a1ba2d               |
+| C02     | Tag/Badge/Avatar/Progress                         | ACCEPTED（已合并 57122bf，复跑全绿；worktree 待回收）                                | fit2/c02-display@c0fd113 · .worktrees/c02 |
+| C03     | Card/Empty/Skeleton/Result                        | ACCEPTED（已合并 bcd34e3，复跑全绿；worktree 待回收）                                | fit2/c03-content@233e80f · .worktrees/c03 |
+| C04     | Checkbox/Radio/Switch/Form                        | ACCEPTED（已合并 8f300b3，复跑全绿；worktree 待回收）                                | fit2/c04-form@b5c9f04 · .worktrees/c04    |
+| C05-C11 | 其余基础组件批次                                  | BACKLOG                                                                              | 见任务卡                                  |
+| A01-A03 | AI 组件                                           | BACKLOG                                                                              | 见任务卡                                  |
+| D03-D05 | 文档总览/AI 文档/主题编辑器                       | BACKLOG                                                                              | 见任务卡                                  |
+| Q01-Q04 | E2E/性能/无障碍/视觉                              | BACKLOG                                                                              | 见任务卡                                  |
+| R01     | 迁移指南/发布说明/Changesets                      | BACKLOG                                                                              | 见任务卡                                  |
 
 ## 已完成
 
@@ -37,7 +37,7 @@ C04 tip b5c9f04，修复 diff 已经 Lead 磁盘核验合规、端口无残留�
 - 阶段0步骤3：AGENTS.md、specs/{architecture,design-system,migration-inventory}.md、
   plans/execution-plan.md、tasks/{TASKS,P01,P02,P03}.md 全部完成
 - 迁移基线核实：34 目录 / 43 导出（components.ts）/ 332 用例（35 个测试文件，
-  实际位于 packages/fit-ui/src/F*/__tests__/，fit-test 是演示应用）
+  实际位于 packages/fit-ui/src/F*/**tests**/，fit-test 是演示应用）
 
 ## 阶段 1 集成记录（Lead）
 
@@ -105,7 +105,7 @@ C04 tip b5c9f04，修复 diff 已经 Lead 磁盘核验合规、端口无残留�
   开发代理修复（oxfmt 3 md + 更正报告措辞，禁跑浏览器/单测）。偏差核实：
   ui/package.json 为 internal/build 管线 exports 同步产物（src/index.ts L204-243，
   非生成器，报告措辞待更正，build:ui 幂等复跑后工作区干净）；视觉快照落盘
-  tests/visual/__snapshots__/visual-chromium/ 由冻结 snapshotPathTemplate 决定，
+  tests/visual/**snapshots**/visual-chromium/ 由冻结 snapshotPathTemplate 决定，
   仅新增 gallery-{light,dark}.png、未触碰 D02 基准，偏差成立。
   修复完成（08109ba）：Lead 核验 diff 仅 3 md + C01-report.md（md 部分 64+/64-
   纯表格对齐，代码块/frontmatter 零改动，git diff --check 通过）；复跑 format:check
@@ -138,7 +138,7 @@ C04 tip b5c9f04，修复 diff 已经 Lead 磁盘核验合规、端口无残留�
      newContext 即抛 `Unknown permission`。D01 自检只跑 chromium-desktop，全矩阵从未绿。
   2. 2 例 = 主题联动用例 `button.VPSwitchAppearance`：chromium-tablet 命中 navbar+汉堡
      菜单两个实例（strict violation）；chromium-mobile navbar 开关隐藏且菜单未展开（超时）。
-- **pnpm "playwright not found"  mystery 已破**：对照实验（exec node -e "process.exit(1)"）
+- **pnpm "playwright not found" mystery 已破**：对照实验（exec node -e "process.exit(1)"）
   证明 pnpm recursive exec 对子进程非零退出统一报 ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL，
   playwright 场景措辞误为 "not found"。两轮报错均为测试失败退出码的误报，bin 从未丢失。
   上轮「410 passed+39 flaky」记录不完整，实为同类确定性失败。
@@ -231,6 +231,27 @@ worktree 回收已完成（门禁链等待期）：c01/d01/d02 验证干净 + 0 
 git 删除被 Windows junction/长路径打断留下部分文件副本，用 `\\?\` 前缀 rmdir
 （cmd 脚本落盘执行）彻底清理；p01/p02/p03 同类残留一并清完。`.worktrees/` 仅剩
 integration；六个任务分支保留作存档。
+
+## 阶段 3A 合并与门禁记录（Lead）
+
+- 三浏览器复跑链全绿：C02 e2e 96/96 + a11y 9/9 + visual 2/2；C03 108/9/2；
+  C04 204/32/2（a11y 32 = 7 基线 + 25 新增）。临时 app.vue 接线已还原，
+  三 worktree 干净、0 未合并提交（回收条件已满足，待最终门禁后执行）。
+- 串行 --no-ff 合并：C02 57122bf（零冲突）→ C03 bcd34e3（6 生成产物冲突）→
+  C04 8f300b3（7 冲突）；冲突均以 checkout --theirs + build:ui 重生成并集解决；
+  每次合并后 build:ui/build:ai 幂等（8→12→16 组件），工作区干净。
+- 画廊永久接线 15ae9b9/6fd4a95/94435aa；docs 侧边栏由生成 docs-nav.json
+  自动驱动，无需手工接线。
+- 3B 公共件已提交：ADR-005 + C05/C06/C08 任务卡 8af186e（z-index 契约精确定义
+  基数 2000 首次分配 2001）；overlay 模块 e97ad8c（nextZIndex + useScrollLock
+  计数锁 + scope dispose 自动解锁，单测 7/7；无 meta 不进组件清单）。
+- 合并后静态门禁全绿：lint 0/0、format ✓、typecheck ✓、unit 373/373
+  （142+60+59+105+7）、package 48/48、treeshake 8/8、probe/playground/docs 构建 ✓。
+- 待办：①画廊整页 gallery-{light,dark} + playground-{light,dark} 基准重生成
+  （Lead 所有：先删 4 PNG 再 --update-snapshots，diff 图确认仅合法增长、明暗差异>0）；
+  ②全量浏览器门禁（预期 e2e 864=492+84+96+192、a11y 36=7+2+2+25、visual 11=5+2+2+2）；
+  ③verify + 落盘 + 回收 c02/c03/c04；④3B 派发（端口 C05 5110/5330/5340、
+  C06 5111/5331/5341、C08 5112/5332/5342）。
 
 ## 测试结果
 
