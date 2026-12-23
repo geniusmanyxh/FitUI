@@ -23,6 +23,7 @@
     }
   },
   "devDependencies": {
+    "vite": "catalog:",
     "vue": "catalog:"
   },
   "peerDependencies": {

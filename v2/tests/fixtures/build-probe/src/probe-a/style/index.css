@@ -1,0 +1,6 @@
+.fit-probe-a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fit-probe-gap);
+  height: var(--fit-probe-height);
+}

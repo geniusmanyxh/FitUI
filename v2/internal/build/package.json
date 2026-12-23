@@ -8,6 +8,8 @@
     ".": "./src/index.ts"
   },
   "devDependencies": {
+    "@fit-internal/generators": "workspace:*",
+    "@types/node": "catalog:",
     "@vitejs/plugin-vue": "catalog:",
     "@vue/compiler-sfc": "catalog:",
     "typescript": "catalog:",

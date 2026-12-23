@@ -1,0 +1,6 @@
+/* 公共主题：所有组件经由同一模块路径引入，构建与消费端必须去重。 */
+:root {
+  --fit-probe-theme-marker: 1;
+  --fit-probe-gap: 8px;
+  --fit-probe-height: 36px;
+}

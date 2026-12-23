@@ -1,0 +1,4 @@
+.fit-probe-b {
+  height: var(--fit-probe-height);
+  padding-inline: var(--fit-probe-gap);
+}

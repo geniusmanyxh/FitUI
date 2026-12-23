@@ -1,0 +1,93 @@
+{
+  "name": "@fit-fixtures/build-probe",
+  "version": "0.0.0",
+  "private": true,
+  "description": "P01 构建管线验证夹具：多入口库构建、CSS 分割、清单生成、Resolver、Vapor 自动导入、tarball 消费",
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "**/*.css",
+    "./src/*/index.ts",
+    "./src/full.ts",
+    "./src/style.ts",
+    "./src/theme.ts",
+    "./dist/*/index.js",
+    "./dist/full.js",
+    "./dist/style.js",
+    "./dist/theme.js"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./full": "./src/full.ts",
+    "./resolver": "./src/resolver/index.ts",
+    "./vite": "./src/vite/index.ts",
+    "./style": "./src/style.ts",
+    "./theme": "./src/theme.ts",
+    "./probe-a": "./src/probe-a/index.ts",
+    "./probe-a/style.css": "./src/probe-a/style/index.css",
+    "./probe-b": "./src/probe-b/index.ts",
+    "./probe-b/style.css": "./src/probe-b/style/index.css",
+    "./probe-c": "./src/probe-c/index.ts",
+    "./probe-c/style.css": "./src/probe-c/style/index.css",
+    "./icons/check": "./src/icons/check.ts",
+    "./icons/close": "./src/icons/close.ts",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      },
+      "./full": {
+        "types": "./dist/full.d.ts",
+        "import": "./dist/full.js"
+      },
+      "./resolver": {
+        "types": "./dist/resolver/index.d.ts",
+        "import": "./dist/resolver.js"
+      },
+      "./vite": {
+        "types": "./dist/vite/index.d.ts",
+        "import": "./dist/vite.js"
+      },
+      "./style": "./dist/style.css",
+      "./theme": "./dist/theme.css",
+      "./probe-a": {
+        "types": "./dist/probe-a/index.d.ts",
+        "import": "./dist/probe-a/index.js"
+      },
+      "./probe-a/style.css": "./dist/probe-a/style.css",
+      "./probe-b": {
+        "types": "./dist/probe-b/index.d.ts",
+        "import": "./dist/probe-b/index.js"
+      },
+      "./probe-b/style.css": "./dist/probe-b/style.css",
+      "./probe-c": {
+        "types": "./dist/probe-c/index.d.ts",
+        "import": "./dist/probe-c/index.js"
+      },
+      "./probe-c/style.css": "./dist/probe-c/style.css",
+      "./icons/check": {
+        "types": "./dist/icons/check.d.ts",
+        "import": "./dist/icons/check.js"
+      },
+      "./icons/close": {
+        "types": "./dist/icons/close.d.ts",
+        "import": "./dist/icons/close.js"
+      },
+      "./package.json": "./package.json"
+    }
+  },
+  "devDependencies": {
+    "@fit-internal/generators": "workspace:*",
+    "@vitejs/plugin-vue": "catalog:",
+    "@vue/compiler-sfc": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vue": "catalog:",
+    "vue-tsc": "catalog:"
+  }
+}
