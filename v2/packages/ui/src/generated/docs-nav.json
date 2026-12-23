@@ -4,11 +4,35 @@
   "categories": {
     "basic": [
       {
+        "name": "FitButton",
+        "dir": "button",
+        "docs": "components/button",
+        "description": "按钮与按钮组：语义色 × 变体 × 尺寸，loading/disabled/图标插槽与分组上下文",
+        "examples": ["basic", "variants", "sizes", "loading", "group"],
+        "status": "stable"
+      },
+      {
         "name": "FitConfigProvider",
         "dir": "config-provider",
         "docs": "components/config-provider",
         "description": "全局配置提供者：主题模式、控件尺寸、品牌主色与语言注入",
         "examples": ["basic", "dark"],
+        "status": "stable"
+      },
+      {
+        "name": "FitDivider",
+        "dir": "divider",
+        "docs": "components/divider",
+        "description": "分隔线：水平/垂直方向、solid/dashed/dotted 线型、文字插槽与位置",
+        "examples": ["basic"],
+        "status": "stable"
+      },
+      {
+        "name": "FitIcon",
+        "dir": "icon",
+        "docs": "components/icon",
+        "description": "图标：单个图标对象或显式注册名，currentColor 继承，尺寸档位与可访问名称",
+        "examples": ["basic"],
         "status": "stable"
       }
     ],
