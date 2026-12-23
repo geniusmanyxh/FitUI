@@ -227,7 +227,7 @@ describe('FitDrawer', () => {
     const b = mountVapor(FitDrawer, { props: { open: true } })
     await nextTick()
     const roots = document.querySelectorAll<HTMLElement>('.fit-drawer')
-    expect(Number(roots[roots.length - 1].style.zIndex)).toBeGreaterThan(z1)
+    expect(Number(roots[roots.length - 1]!.style.zIndex)).toBeGreaterThan(z1)
     b.unmount()
     a.unmount()
   })
@@ -257,8 +257,8 @@ describe('FitDrawer', () => {
     expect(document.activeElement).toBe(panel())
     const buttons = Array.from(panel().querySelectorAll<HTMLButtonElement>('button'))
     expect(buttons.length).toBeGreaterThanOrEqual(2)
-    const first = buttons[0]
-    const last = buttons[buttons.length - 1]
+    const first = buttons[0]!
+    const last = buttons[buttons.length - 1]!
     last.focus()
     last.dispatchEvent(
       new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true }),

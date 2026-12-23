@@ -65,7 +65,7 @@ describe('FitDialog', () => {
     const b = mountVapor(FitDialog, { props: { open: true } })
     await nextTick()
     const roots = document.querySelectorAll<HTMLElement>('.fit-dialog')
-    const z2 = Number(roots[roots.length - 1].style.zIndex)
+    const z2 = Number(roots[roots.length - 1]!.style.zIndex)
     expect(z2).toBeGreaterThan(z1)
     // 重新打开重新分配更高层级
     await a.setProps({ open: false })
@@ -302,8 +302,8 @@ describe('FitDialog', () => {
     await nextTick()
     const buttons = Array.from(panel().querySelectorAll<HTMLButtonElement>('button'))
     expect(buttons.length).toBeGreaterThanOrEqual(2)
-    const first = buttons[0]
-    const last = buttons[buttons.length - 1]
+    const first = buttons[0]!
+    const last = buttons[buttons.length - 1]!
     last.focus()
     last.dispatchEvent(
       new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true }),
@@ -313,6 +313,18 @@ describe('FitDialog', () => {
       new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true, cancelable: true }),
     )
     expect(document.activeElement).toBe(last)
+    h.unmount()
+  })
+
+  it('焦点圈定：无可聚焦元素时 Tab 停留在面板', async () => {
+    const h = mountVapor(FitDialog, {
+      props: { open: true, showHeader: false, showFooter: false },
+    })
+    await nextTick()
+    const event = new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true })
+    panel().dispatchEvent(event)
+    expect(event.defaultPrevented).toBe(true)
+    expect(document.activeElement).toBe(panel())
     h.unmount()
   })
 

@@ -16,7 +16,7 @@ const SPINNER_HTML =
  * 内部自建 effect 读取 value() 响应式挂/卸遮罩；cleanup 停止 effect 并移除附加 DOM。
  * 无 value 时恒激活；fullscreen 修饰符挂 body + nextZIndex + 滚动锁 + teleportProps 主题继承。
  */
-export const vLoading: VaporDirective<HTMLElement, boolean | undefined, 'fullscreen'> = (
+const loadingDirective: VaporDirective<HTMLElement, boolean | undefined, 'fullscreen'> = (
   el,
   value,
   _argument,
@@ -75,3 +75,16 @@ export const vLoading: VaporDirective<HTMLElement, boolean | undefined, 'fullscr
     unmountMask()
   }
 }
+
+/**
+ * 公开导出：VaporDirective 契约与宽松调用签名的交叉类型。
+ * 生成器 full.ts 现对全部命名导出统一 app.component 注册（工具函数先例见 icon registerIcons），
+ * 交叉签名在不改变 Vapor 指令调用契约的前提下通过该注册的类型检查；
+ * 生成器按 v* 前缀走 app.directive 的改进建议见 C06 报告。
+ */
+export const vLoading = loadingDirective as VaporDirective<
+  HTMLElement,
+  boolean | undefined,
+  'fullscreen'
+> &
+  ((...args: unknown[]) => (() => void) | void)
