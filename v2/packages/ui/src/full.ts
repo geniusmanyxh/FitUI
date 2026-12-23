@@ -8,10 +8,13 @@ import { FitButton, FitButtonGroup } from './button/index'
 import { FitCard } from './card/index'
 import { FitCheckbox, FitCheckboxGroup } from './checkbox/index'
 import { FitConfigProvider } from './config-provider/index'
+import { FitDialog } from './dialog/index'
 import { FitDivider } from './divider/index'
+import { FitDrawer } from './drawer/index'
 import { FitEmpty } from './empty/index'
 import { FitForm, FitFormItem } from './form/index'
 import { FitIcon, registerIcons, getRegisteredIcon } from './icon/index'
+import { FitLoading, vLoading } from './loading/index'
 import { FitProgress } from './progress/index'
 import { FitRadio, FitRadioGroup } from './radio/index'
 import { FitResult } from './result/index'
@@ -30,13 +33,17 @@ export function install(app: App): void {
   app.component('FitCheckbox', FitCheckbox)
   app.component('FitCheckboxGroup', FitCheckboxGroup)
   app.component('FitConfigProvider', FitConfigProvider)
+  app.component('FitDialog', FitDialog)
   app.component('FitDivider', FitDivider)
+  app.component('FitDrawer', FitDrawer)
   app.component('FitEmpty', FitEmpty)
   app.component('FitForm', FitForm)
   app.component('FitFormItem', FitFormItem)
   app.component('FitIcon', FitIcon)
   app.component('registerIcons', registerIcons)
   app.component('getRegisteredIcon', getRegisteredIcon)
+  app.component('FitLoading', FitLoading)
+  app.component('vLoading', vLoading)
   app.component('FitProgress', FitProgress)
   app.component('FitRadio', FitRadio)
   app.component('FitRadioGroup', FitRadioGroup)
