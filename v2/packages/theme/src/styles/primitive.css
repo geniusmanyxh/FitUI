@@ -1,0 +1,74 @@
+/**
+ * FitUI 2.0 Primitive Tokens（第一级）
+ * 取值权威依据：docs/superpowers/specs/design-system.md（深海青视觉体系）。
+ * 本层只定义原始值，不含任何语义；组件禁止直接引用 primitive 色值。
+ */
+:root {
+  /* Teal 品牌色板（全 11 阶） */
+  --fit-teal-50: #f0fdfa;
+  --fit-teal-100: #ccfbf1;
+  --fit-teal-200: #99f6e4;
+  --fit-teal-300: #5eead4;
+  --fit-teal-400: #2dd4bf;
+  --fit-teal-500: #14b8a6;
+  --fit-teal-600: #0d9488;
+  --fit-teal-700: #0f766e;
+  --fit-teal-800: #115e59;
+  --fit-teal-900: #134e4a;
+  --fit-teal-950: #042f2e;
+
+  /* 字体栈：覆盖 Windows/macOS/中文，代码用系统等宽 */
+  --fit-font-family:
+    system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  --fit-font-family-code:
+    ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, 'Courier New', monospace;
+
+  /* 间距：基数 4px */
+  --fit-space-4: 4px;
+  --fit-space-8: 8px;
+  --fit-space-12: 12px;
+  --fit-space-16: 16px;
+  --fit-space-20: 20px;
+  --fit-space-24: 24px;
+  --fit-space-32: 32px;
+  --fit-space-40: 40px;
+  --fit-space-48: 48px;
+
+  /* 控件高度：sm/md/lg（md 默认） */
+  --fit-control-height-sm: 28px;
+  --fit-control-height-md: 36px;
+  --fit-control-height-lg: 44px;
+
+  /* 圆角 */
+  --fit-radius-sm: 4px;
+  --fit-radius-md: 6px;
+  --fit-radius-card: 10px;
+  --fit-radius-dialog: 12px;
+
+  /* 边框与焦点轮廓 */
+  --fit-border-width: 1px;
+  --fit-focus-ring-width: 2px;
+  --fit-focus-ring-offset: 2px;
+
+  /* 动效时长：快/默认/浮层 */
+  --fit-duration-fast: 120ms;
+  --fit-duration-base: 180ms;
+  --fit-duration-overlay: 240ms;
+
+  /* 图标尺寸 */
+  --fit-icon-size-14: 14px;
+  --fit-icon-size-16: 16px;
+  --fit-icon-size-20: 20px;
+  --fit-icon-size-24: 24px;
+
+  /* 排版：正文/辅助/组件标题/页面标题 */
+  --fit-font-size-body: 14px;
+  --fit-line-height-body: 22px;
+  --fit-font-size-aux: 12px;
+  --fit-line-height-aux: 18px;
+  --fit-font-size-title: 16px;
+  --fit-line-height-title: 24px;
+  --fit-font-size-page-title: 28px;
+  --fit-line-height-page-title: 36px;
+}

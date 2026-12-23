@@ -1,0 +1,40 @@
+/**
+ * FitUI 2.0 全局基础样式与组件层（第三级）变量约定示例。
+ * 组件层变量必须在组件选择器内解析（而非 :root），保证局部主题覆盖可传递。
+ */
+
+/* 全局焦点轮廓：2px 外偏移 2px，引用语义主色 */
+:where(:focus-visible) {
+  outline: var(--fit-focus-ring-width) solid var(--fit-color-primary);
+  outline-offset: var(--fit-focus-ring-offset);
+}
+
+/*  prefers-reduced-motion 全局降级 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/**
+ * 组件层变量示例：--fit-surface-* 在组件选择器内声明并解析，
+ * 上层容器设置 data-fit-theme 后自动继承对应主题的语义色。
+ */
+.fit-surface {
+  --fit-surface-bg: var(--fit-color-bg-surface);
+  --fit-surface-text: var(--fit-color-text-primary);
+  --fit-surface-border: var(--fit-color-border);
+
+  background: var(--fit-surface-bg);
+  color: var(--fit-surface-text);
+  border: var(--fit-border-width) solid var(--fit-surface-border);
+  border-radius: var(--fit-radius-card);
+  font-family: var(--fit-font-family);
+  font-size: var(--fit-font-size-body);
+  line-height: var(--fit-line-height-body);
+}
