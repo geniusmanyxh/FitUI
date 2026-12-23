@@ -1,12 +1,12 @@
 # D01 独立评审报告 — VitePress 文档壳（需求符合性 + 工程质量两轮）
 
-- 评审对象：分支 `fit2/d01-docs-shell`，基准 `beb3c80` → 评审时 tip `121e0fa`（5 个提交）
+- 评审对象：分支 `fit2/d01-docs-shell`，基准 `beb3c80` → 初审 tip `121e0fa`（5 个提交）→ 复审 tip `e5db07d`（修复提交 `2bbddbc`、`a88d37a` + 报告提交，基于初审报告提交 `54166aa`）
 - worktree：`.worktrees/d01`
-- 评审日期：2026-12-23
+- 评审日期：2026-12-23（初审与复审同日）
 - 评审方式：第一轮需求符合性（任务卡 D01 交付项 1-6 + ADR-003 + 计划第九章逐项比对）；第二轮工程质量（安全 / 清理 / SSR / 类型 / Windows / 编码 / 依赖边界）；并独立复跑 docs e2e（chromium-desktop-1440）与构建产物取证
-- 总结论：**NEEDS_FIXES**（1 major + 4 minor，见第三节）
+- 总结论：**ACCEPTED**（初审 NEEDS_FIXES：1 major + 4 minor，见第三/五节；复审逐项核验全部修复通过，见第六节）
 
-以下行号均以评审时 tip `121e0fa` 的工作区文件为准；路径省略 worktree 前缀。
+第一至五节行号以初审 tip `121e0fa` 的工作区文件为准；第六节行号以复审 tip `e5db07d` 为准；路径省略 worktree 前缀。
 
 ## 一、第一轮：需求符合性
 
@@ -122,10 +122,50 @@ Lead 已验证（引用，未重复执行）：
 - diff 26 文件 +1862 行全部位于 allowed_paths；协议单测 17/17；lint 0 错；typecheck 通过；docs build 7.1s。
 - 基线 format:check 2 文件偏差（`packages/ai/src/full.ts`、`packages/ai/src/generated/whitelist.ts`）为基线既有、非 D01 责任，不计入本评审问题。
 
-## 五、总结论
+## 五、初审总结论（tip 121e0fa，已被第六节复审结论取代）
 
 **NEEDS_FIXES** — 1 major + 4 minor。
 
 - 问题 1（major）违反 ADR-003 / 计划 1092 行 / 任务卡交付项 3 的明确契约，须修复并复核（含构建产物确认源码不再进入首屏 chunk）后再合并。
 - 问题 2-5（minor）建议随问题 1 一并修复，均在 D01 allowed_paths 内、改动面小；其中问题 2 影响用户首次接入的正确性，优先处理。
 - 其余验收点全部 PASS，e2e 复跑 9/9 通过；修复完成后可转 ACCEPTED。
+
+## 六、复审记录（2026-12-23，tip e5db07d）
+
+复审方式：查看实际 diff `54166aa..e5db07d`（6 文件 +221/-39，与 Lead 核对一致：DemoFrame.vue / config.ts / custom.css / quick-start.md / docs.spec.ts / D01-report.md，全在 allowed_paths）；在 v2/ 内重新构建 docs 并亲自检查 dist；复跑全部 e2e；抽查此前 PASS 项无回归。未采信修复报告结论，以下均为本次实测。
+
+### 6.1 逐项修复核验
+
+- **问题 1（major）：已修复，PASS**。`DemoFrame.vue:32-40` 两处 glob 移除 `eager: true`（默认懒加载），类型改为 `Record<string, () => Promise<string>>`；`:3` 模块级 `sourceCache = new Map<string, string>()` 按演示 ID 缓存、跨实例复用；`:67` `sourceStatus`（idle/loading/ready/error）；`:114-139` `loadSource` 缓存命中直返、无 loader 置 error、加载失败置 error，await 后校验 `props.demo` 未变才写状态；`:141-144` 展开源码时按需触发加载；模板提供「源码加载中…」「源码加载失败 + 重试」（`demo-frame-source-loading/error/retry` testid）与 ready 三态；`custom.css:141-152` 配套加载/失败态样式。dist 证据见 6.2。
+- **问题 2（minor）：已修复，PASS**。`quick-start.md:13/17` 改为 `createVaporApp`，并新增说明：组件全部 Vapor 编译、根组件须 `<script setup lang="ts" vapor>`、VDOM 互操作指向 /guide/vapor。与 AGENTS.md:31 一致。
+- **问题 3（minor）：已修复，PASS**。`docs.spec.ts:49-55` beforeAll 先 fetch 探测 5335，被占用直接抛错（防旧产物静默运行）；`:56-65` build 改 `encoding: 'utf-8'` 并检查 `build.status !== 0`，抛错附 stdout/stderr。
+- **问题 4（minor）：已修复，PASS**。`config.ts:108` `process.env.FIT_PLAYGROUND_URL ?? 'http://localhost:5100'`，与建议方案一致。
+- **问题 5（minor）：已修复，PASS**。`DemoFrame.vue:156-170` copySource 先确保源码已加载（未加载则 `loadSource`，失败同样反馈），`writeText` 以 try/catch 包裹；`:146-154` `flashCopyResult` 统一成功/失败反馈，1.5s 后复位 copied 与 copyFailed；按钮文案「复制失败」（`:220`）。新增 e2e 拒绝路径用例 `docs.spec.ts:256-274`：addInitScript 注入 `writeText` 拒绝 → 断言「复制失败」出现 → 1.5s 后恢复「复制」；本次复跑通过（2.5s）。
+
+### 6.2 dist 取证（问题 1 重点复核）
+
+在 v2/ 内重新执行 `pnpm --filter @fit-apps/docs build`：**build complete in 9.98s**。对最新 `v2/apps/docs/.vitepress/dist` 实测：
+
+- theme chunk 更名为 `assets/chunks/theme.DGa_smw7.js`：`script setup lang=` **0 次**、`FitConfigProvider` **0 次**、示例模板标记 `theme="light" size="md"` **0 次**（初审时分别为 2/10/存在）。
+- 示例源码移入独立懒加载 chunk：`assets/chunks/basic.BU4rcLp4.js`（core/config-provider/basic）与 `assets/chunks/dark.C6NPwCf2.js`（AI 示例），均含 `script setup lang=` 源码文本。
+- 全部 dist HTML 对 `basic.BU4rcLp4` / `dark.C6NPwCf2` 的引用 **0 处**（grep 全量 html 无匹配）；`index.html` 与 `guide/introduction.html` 的 modulepreload 仅 framework + theme + 各自页面 lean chunk。示例 chunk 仅被 theme chunk 动态 import 引用。
+- 说明：`guide_quick-start.md.*.js` / `guide_vapor.md.*.js` 中的 `script setup lang=` 为文档页自身代码围栏内容，属正常页面产物，非示例源码内联。
+
+结论：ADR-003:23 / 计划 1092 行 / 任务卡交付项 3 的「按需读取、禁首屏加载全部示例源码」契约已满足。
+
+### 6.3 e2e 复跑
+
+- 命令（v2/ 目录，沙箱外）：`FIT_TEST_PORT=5315 FIT_GALLERY_TEST_PORT=5325 pnpm --filter @fit-internal/testing exec playwright test --config=../../playwright.config.ts --project=chromium-desktop-1440 tests/e2e/docs`
+- 结果：**10 passed（1.0m）**，0 失败 0 跳过。原 9 项全部通过（布局 761ms / 响应式 916ms / 导航隔离 617ms / 分区搜索 1.3s / DemoFrame 源码与独立打开 783ms / DemoPanel 命令 711ms / 主题联动 651ms / error 重试 617ms / 超时错误态 10.6s）+ 新增 clipboard 拒绝用例 2.5s。源码展开/复制/重试功能路径在懒加载改造后完整可用（用例 5 实测含源码展开断言 FitConfigProvider 与复制→已复制）。
+- 跑后端口检查：5335/5315/5325 无 LISTENING 残留；`git status` 干净。
+
+### 6.4 回归抽查（此前 PASS 项）
+
+- 协议桥零改动：`git diff 54166aa..e5db07d` 对 `demo-bridge.ts` / `Layout.vue` / `__tests__/demo-bridge.test.ts` 无任何变更 → 入站校验序 origin→source→结构(version)→id、出站精确 targetOrigin、主题同步均维持原状。
+- 资源清理：`DemoFrame.vue:200-207` onBeforeUnmount 仍清 readyTimer/copiedTimer、注销注册表并 dispose 桥；新增 `flashCopyResult` 复用同一 copiedTimer（`:149-153` 重复触发先 clearTimeout），`loadSource` 无计时器/监听器，无新增未清理资源。模块级 sourceCache 为有意的按需缓存，非泄漏。
+- SSR 守卫：iframe `v-if="mounted && status !== 'error'"`（`:234`）保留；源码加载仅由用户点击触发，SSR 阶段不执行。
+- 布局/导航/搜索：config.ts 仅改 Playground 一行，custom.css 仅追加源码状态样式；e2e 原 9 项复跑通过佐证无回归。
+
+### 6.5 复审结论
+
+**ACCEPTED**。初审 5 项问题（1 major + 4 minor）全部按建议方案修复并经实际 diff、dist 取证与 e2e 复跑（10/10）核验；未发现新问题，此前 PASS 项无回归。D01 可进入 Lead 合并流程（真实 Playground 联调按任务卡归 Lead 合并后验收）。
