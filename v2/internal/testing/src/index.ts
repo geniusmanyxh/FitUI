@@ -1,2 +1,7 @@
-// 测试基础设施入口，由 P03 任务实现。
-export {}
+export { mountVapor } from './mount'
+export type { MountVaporOptions, VaporMountResult, VaporSlotInput } from './mount'
+export { click, compositionType, pressKey, trigger, typeText } from './events'
+export { setTheme } from './theme'
+export type { FitTestThemeMode } from './theme'
+export { contrastRatio, meetsContrast, parseColor, relativeLuminance } from './contrast'
+export type { ContrastLevel, Rgb } from './contrast'
