@@ -1,5 +1,13 @@
 <script setup lang="ts" vapor>
-import { computed, hasInjectionContext, inject, useSlots, useTemplateRef, watch } from 'vue'
+import {
+  computed,
+  hasInjectionContext,
+  inject,
+  onUnmounted,
+  useSlots,
+  useTemplateRef,
+  watch,
+} from 'vue'
 import { CONFIG_CONTEXT_KEY } from '@fit-internal/composables'
 import type { FitSize } from '@fit-internal/theme'
 import { FORM_ITEM_CONTEXT_KEY } from '../form/context'
@@ -71,12 +79,15 @@ const inputRef = useTemplateRef<HTMLInputElement>('input')
 // 真实浏览器中 preventDefault 拦截原生激活（Space/方向键）后的 checked 回滚晚于模型回流
 // （微任务），会把同名组内各原生 input.checked 拨回旧值。受控值变化后于下一任务重新对齐，
 // 保证键盘激活后组内互斥的原生语义与模型一致；视觉圆点由 is-checked 类驱动不受影响。
+let alignTimer: ReturnType<typeof setTimeout> | undefined
 watch(checked, () => {
-  setTimeout(() => {
+  clearTimeout(alignTimer)
+  alignTimer = setTimeout(() => {
     const input = inputRef.value
     if (input) input.checked = checked.value
   }, 0)
 })
+onUnmounted(() => clearTimeout(alignTimer))
 defineExpose({
   /** 聚焦内部原生 input。 */
   focus: () => inputRef.value?.focus(),

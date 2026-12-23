@@ -208,6 +208,23 @@ describe('FitCheckbox', () => {
     h2.unmount()
   })
 
+  it('对齐计时器：连续变化仅保留最新一次，卸载时清理无残留回调', async () => {
+    vi.useFakeTimers()
+    try {
+      const h = mountVapor(FitCheckbox, { props: { modelValue: false } })
+      await h.setProps({ modelValue: true })
+      await h.setProps({ modelValue: false })
+      expect(vi.getTimerCount()).toBe(1)
+      vi.runAllTimers()
+      expect(box(h.container).checked).toBe(false)
+      await h.setProps({ modelValue: true })
+      h.unmount()
+      expect(vi.getTimerCount()).toBe(0)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
   it('defineExpose：focus/blur 操作原生 input', () => {
     const h = mountVapor(ExposeHost)
     const target = box(h.container)

@@ -131,6 +131,23 @@ describe('FitRadio', () => {
     h.unmount()
   })
 
+  it('对齐计时器：连续变化仅保留最新一次，卸载时清理无残留回调', async () => {
+    vi.useFakeTimers()
+    try {
+      const h = mountVapor(FitRadio, { props: { modelValue: 'a', value: 'a' } })
+      await h.setProps({ modelValue: 'b' })
+      await h.setProps({ modelValue: 'a' })
+      expect(vi.getTimerCount()).toBe(1)
+      vi.runAllTimers()
+      expect(input(h.container).checked).toBe(true)
+      await h.setProps({ modelValue: 'b' })
+      h.unmount()
+      expect(vi.getTimerCount()).toBe(0)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
   it('size/status 显式属性生效并继承 ConfigProvider', async () => {
     const h = mountVapor(FitRadio, {
       props: { modelValue: 'a', value: 'a', size: 'lg', status: 'warning' },
