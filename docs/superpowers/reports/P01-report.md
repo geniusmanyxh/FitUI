@@ -104,8 +104,41 @@ tarball 消费链路（tests/package/tarball.test.ts）：`pnpm pack` 应用 `pu
 6. `059875b` test(treeshake): 八场景摇树矩阵（自动导入/子路径/异步/图标/resolver/full/根入口）
 7. 本报告提交（docs(report): P01 交付报告）
 
+评审修复轮（第 8 节）：
+
+8. `39f519d` fix(build): sideEffects 补 full 源码入口并固定 production 构建消除 __file 泄漏
+9. `226a80a` fix(generators): vapor 插件绑定识别精确化与组件命名/导出冲突 fail-fast
+10. `5730e29` test(fixtures): 自动导入 dev 证据（transformRequest 注入且无运行时回退）
+11. 本报告更新提交（docs(report): P01 评审修复记录与复验证据）
+
 ## 7. 未尽事项（移交 Lead）
 
 - 根 `v2/package.json` scripts 接线（第 2 节清单）。
+- **Lead 需更新锁文件**：`packages/ui|ai/package.json` 已补 `vite` devDependency（catalog 引用），本任务禁改 `pnpm-lock.yaml`，集成时需执行 `pnpm install` 同步锁文件。
 - `packages/ui|ai` 真实组件的 `component.meta.ts` 落地与首次 `build:ui`/`build:ai` 全量验证（本任务以 build-probe 夹具验证管线）。
 - 仓库级行尾策略（`.gitattributes`）决策。
+
+## 8. 评审修复记录（CHANGES_REQUESTED 第一轮，2026-12-23）
+
+### 8.1 修复清单
+
+1. **[major] sideEffects 白名单缺 `./src/full.ts`**：dev exports `./full` → `src/full.ts`，消费侧仅用命名导出时 full.ts 的 `import './style'` 被摇掉导致全量样式丢失。已在 `internal/build/src/index.ts` 白名单补 `./src/full.ts`，并新增回归测试「源码消费 full：sideEffects 白名单保留全量样式」（build.test.ts：真实 vite build 以相对路径消费夹具 `src/full.ts`，断言 4 个组件类名齐全、theme marker 恰 1 次）。
+2. **[major] dist 共享 chunk `__file` 泄漏构建机绝对路径**：根因为 Vite 8 以 `process.env.NODE_ENV` 判定 `isProduction`，vitest 环境（`NODE_ENV=test`）使 plugin-vue 走 dev 分支注入 `__file` 全路径。修复为构建期间显式固定 `NODE_ENV=production`（finally 恢复原值），产物不再含 `__file`。新增断言「产物不含构建机绝对路径/工作区路径」（扫描 dist 全部 .js：无盘符绝对路径、无 `MyCodeSpace`、无 `__file`）。夹具 dist 为 gitignore 产物，由测试 beforeAll 每次重建，无需提交。
+3. **vapor-plugin `scriptHasBinding` 三处缺陷**：重写为 `scriptBindingKind`（区分 value/type 绑定）——① `import type` 整句与内联 `{ type X }` 说明符不再算运行时绑定；② 解构声明 `const { FitX } =` / `const [FitX] =` 识别为已有绑定；③ 普通 `<script>` 块顶层 import 同样去重（对模板可见）。**决策**：type-only 同名绑定采取 fail-fast 报错（注入运行时 import 会重复声明；别名注入则模板仍解析到 type 绑定，无法两全），报错信息指引消费方移除该 type import 或改名。新增 8 个分支测试（整句 type / 内联 type / type 别名 / 无关 type / 值别名 / 解构 / 普通 script / data-vapor-*）。
+4. **vapor 标记误判**：`/\bvapor\b/` 会命中 `data-vapor-foo` 等自定义属性，改为精确 attribute 匹配 `/\svapor(?=[\s=/>]|$)/`（template `attrs.vapor` 检查本就精确），补测试。
+5. **generators 校验缺失**：① ui 包组件名必须 `Fit` 前缀且非 `FitAi*`、ai 包必须 `FitAi*`，错误前缀由静默 `continue` 改为 throw；② 跨组件导出名冲突 fail-fast（根入口重复再导出/白名单歧义）。补 4 个测试（坏前缀 / FitAi 混入 ui / 非 FitAi 混入 ai / 导出冲突）。
+6. **build `spawnSync` 未查 `.error`**：vue-tsc 进程未能启动（如未安装 ENOENT）时原报错为空输出，现附 `error.message` 可读报错。
+7. **auto-import-probe 陈旧注释**：app.vue 注释由 unplugin-vue-components 更新为自研 `createVaporAutoImport` 插件。
+8. **dev 证据补齐**：auto-import.test.ts 新增「dev 证据」用例——`vite.createServer`（端口 5301 strictPort，finally 关闭）`transformRequest('/src/app.vue')`，断言产物含注入的 `import ... fit-probe.vue` 且无 `createAssetComponent("FitProbe")` 运行时回退。
+
+### 8.2 修复后复验证据（v2/ 内执行，2026-12-23 16:20–16:22）
+
+| 命令                                                           | 结果                                                 |
+| -------------------------------------------------------------- | ---------------------------------------------------- |
+| `pnpm lint`                                                    | 0 warnings / 0 errors（65 文件）                     |
+| `pnpm run format:check`                                        | All matched files use the correct format（102 文件） |
+| `pnpm run typecheck`                                           | vue-tsc 通过，无输出                                 |
+| `pnpm run test:unit`                                           | 1 文件 / 4 用例通过（17.10s）                        |
+| `pnpm exec vitest run --config tests/package/vitest.config.ts` | 6 文件 / 56 用例通过（87.55s）                       |
+
+56 用例分布：generator 13（+4）、vapor-plugin 18（+8）、build 10（+2）、auto-import 3（+1）、tarball 4、treeshake matrix 8。原 41 用例全部保持通过，新增 15 个回归用例全绿。
