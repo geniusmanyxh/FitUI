@@ -5,7 +5,13 @@ const { isDark, toggleTheme } = useTheme()
 </script>
 
 <template>
-  <button type="button" class="theme-toggle" aria-label="切换主题" @click="toggleTheme">
+  <!-- aria-label 必须包含可见文本（WCAG 2.5.3）；不能用括号包裹，axe 会剔除括号内容 -->
+  <button
+    type="button"
+    class="theme-toggle"
+    :aria-label="`切换主题 当前${isDark ? '暗色' : '亮色'}`"
+    @click="toggleTheme"
+  >
     {{ isDark ? '暗色' : '亮色' }}
   </button>
 </template>
