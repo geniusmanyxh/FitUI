@@ -55,6 +55,10 @@
   tests/fixtures/component-gallery 骨架（构建✓）、Playwright 双 webServer（冒烟 3/3✓）、
   任务卡 C01/D01/D02、AGENTS.md 端口表更新。
 - 派发：C01/D01/D02 三个 general-purpose 子代理并行，各自独立分支/worktree。
+- 等待期预置：阶段3A任务卡 tasks/{C02,C03,C04}.md 已编写（端口 C02 5107/5317/5327、
+  C03 5108/5318/5328、C04 5109/5319/5329；迁移基线 42/34/48 条）。
+  画廊改为 sections/<task>.vue 分片 + Lead 接线共享 app.vue；生成产物冲突由 Lead
+  合并后统一重生成——两项规则在阶段3启动 ADR 冻结后再派发。
 
 ## 当前阻塞
 
