@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN" data-fit-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FitUI 测试宿主</title>
+    <style>
+      :root {
+        --fit-host-bg: #ffffff;
+        --fit-host-fg: #1a1a1a;
+      }
+      html[data-fit-theme='dark'] {
+        --fit-host-bg: #121212;
+        --fit-host-fg: #f5f5f5;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, sans-serif;
+        background: var(--fit-host-bg);
+        color: var(--fit-host-fg);
+      }
+      main {
+        padding: 24px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>FitUI 测试宿主</h1>
+      <button type="button" id="counter">count: 0</button>
+    </main>
+    <script>
+      // 依据 URL 查询参数 ?theme=dark 切换主题，验证 data-fit-theme 约定在真实浏览器中生效。
+      const theme = new URLSearchParams(location.search).get('theme')
+      if (theme === 'dark' || theme === 'light') {
+        document.documentElement.setAttribute('data-fit-theme', theme)
+      }
+      let count = 0
+      const button = document.getElementById('counter')
+      button.addEventListener('click', () => {
+        count += 1
+        button.textContent = 'count: ' + count
+      })
+    </script>
+  </body>
+</html>
