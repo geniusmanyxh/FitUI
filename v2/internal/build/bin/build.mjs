@@ -11,7 +11,7 @@ if (kind !== 'ui' && kind !== 'ai') {
   process.exit(1)
 }
 
-let root = resolve(import.meta.dirname, '../../packages', kind)
+let root = resolve(import.meta.dirname, '../../../packages', kind)
 const rootIndex = rest.indexOf('--root')
 if (rootIndex >= 0) {
   const value = rest[rootIndex + 1]

@@ -2,16 +2,16 @@
 
 ## 当前阶段
 
-阶段 0 收尾完成 → 阶段 1 启动（P01/P02/P03 并行）
+阶段 1 集成收尾（P01/P02/P03 已全部合并，Lead 接线与全量验证进行中）→ 待派发阶段 2
 
 ## 任务状态总览
 
 | 任务 | 内容 | 状态 | 分支/Worktree |
 |---|---|---|---|
 | I00 | 阶段0：骨架/版本锁定/技术验证/规范/任务卡 | ACCEPTED | fit2/integration · .worktrees/integration |
-| P01 | 构建系统、清单、Resolver、Vapor 自动导入、tarball | IN_PROGRESS | fit2/p01-build · .worktrees/p01（Agent A，端口 5101/5201/5301） |
-| P02 | Tokens、暗色主题、ConfigProvider、useTheme | IN_PROGRESS | fit2/p02-theme · .worktrees/p02（Agent B，端口 5102/5202/5302） |
-| P03 | Vitest/Vapor 测试宿主/Playwright/视觉 | IN_PROGRESS | fit2/p03-testing · .worktrees/p03（Agent C，端口 5103/5203/5303） |
+| P01 | 构建系统、清单、Resolver、Vapor 自动导入、tarball | ACCEPTED（已合并） | fit2/p01-build@19cb7d9 · .worktrees/p01（待回收） |
+| P02 | Tokens、暗色主题、ConfigProvider、useTheme | ACCEPTED（已合并） | fit2/p02-theme@f68e3f3 · .worktrees/p02（待回收） |
+| P03 | Vitest/Vapor 测试宿主/Playwright/视觉 | ACCEPTED（已合并） | fit2/p03-testing@2e50893 · .worktrees/p03（待回收） |
 | C01 | Button/Icon/Divider 样板 | BACKLOG | fit2/c01-button |
 | D01 | VitePress 框架与分类隔离 | BACKLOG | fit2/d01-docs-shell |
 | D02 | Playground/DemoFrame/Props 调试 | BACKLOG | fit2/d02-playground |
@@ -34,15 +34,26 @@
 - 迁移基线核实：34 目录 / 43 导出（components.ts）/ 332 用例（35 个测试文件，
   实际位于 packages/fit-ui/src/F*/__tests__/，fit-test 是演示应用）
 
+## 阶段 1 集成记录（Lead）
+
+- 串行 --no-ff 合并：P02（2f36f72）→ P03（64e357e）→ P01，均无冲突。
+- 两轮独立评审完成，结论见 reports/P0{1,2,3}-review.md；冻结契约见 ADR-002。
+- 集成期修正（ADR-002 第 5 节）：vue 全链 alias 沿依赖链解析+版本断言（根治 pnpm
+  隐藏提升命中 vue 3.5 副本）、bin 根路径、空包模块语义、ui/ai 构建 devDeps、
+  ui/ai 样式源 theme.css + tsconfig.build.json、config-provider 改 workspace 导入、
+  meta 对齐 FitComponentMeta、scripts 全接线（build/test:package/treeshake/e2e/visual/a11y）。
+- 集成实测：test:unit 86/86、build:ui ✓、build:ai ✓、test:package 48/48、
+  test:treeshake 8/8、lint 0 错、format:check ✓、typecheck ✓。
+- e2e/visual/a11y 集成复跑进行中（端口 5303）。
+
 ## 当前阻塞
 
 无
 
 ## 下一批任务
 
-P01/P02/P03 并行执行中（3 个 general-purpose 子代理，各自 worktree）。
-完成后 Lead 两轮评审 → 串行 --no-ff 合并（P02 → P03 → P01）→ 阶段1验收 →
-派发 C01/D01/D02。
+阶段 1 验收报告 → 回收 p01/p02/p03 worktree → 派发阶段 2：
+C01（Button/Icon/Divider 样板）/ D01（文档框架）/ D02（Playground）并行。
 
 ## 测试结果
 

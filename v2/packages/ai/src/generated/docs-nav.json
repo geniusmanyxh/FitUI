@@ -1,0 +1,11 @@
+{
+  "package": "@geniusmanyxh/fit-ai",
+  "kind": "ai",
+  "categories": {
+    "basic": [],
+    "form": [],
+    "data": [],
+    "nav": [],
+    "feedback": []
+  }
+}

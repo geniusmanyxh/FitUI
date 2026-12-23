@@ -128,6 +128,12 @@ importers:
 
   internal/build:
     devDependencies:
+      '@fit-internal/generators':
+        specifier: workspace:*
+        version: link:../generators
+      '@types/node':
+        specifier: 'catalog:'
+        version: 24.19.5
       '@vitejs/plugin-vue':
         specifier: 'catalog:'
         version: 6.1.2(vite@8.4.5(@types/node@24.19.5))(vue@3.6.0-rc.20(typescript@5.9.3))
@@ -150,7 +156,17 @@ importers:
         specifier: 'catalog:'
         version: 3.4.4(typescript@5.9.3)
 
-  internal/generators: {}
+  internal/generators:
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 24.19.5
+      vite:
+        specifier: 'catalog:'
+        version: 8.4.5(@types/node@24.19.5)
+      vue:
+        specifier: 'catalog:'
+        version: 3.6.0-rc.20(typescript@5.9.3)
 
   internal/testing:
     devDependencies:
@@ -175,12 +191,33 @@ importers:
 
   packages/ai:
     devDependencies:
+      '@fit-internal/theme':
+        specifier: workspace:*
+        version: link:../theme
+      '@vitejs/plugin-vue':
+        specifier: 'catalog:'
+        version: 6.1.2(vite@8.4.5(@types/node@24.19.5))(vue@3.6.0-rc.20(typescript@5.9.3))
+      '@vue/compiler-sfc':
+        specifier: 'catalog:'
+        version: 3.6.0-rc.20
+      typescript:
+        specifier: 'catalog:'
+        version: 5.9.3
+      vite:
+        specifier: 'catalog:'
+        version: 8.4.5(@types/node@24.19.5)
       vue:
         specifier: 'catalog:'
         version: 3.6.0-rc.20(typescript@5.9.3)
+      vue-tsc:
+        specifier: 'catalog:'
+        version: 3.4.4(typescript@5.9.3)
 
   packages/composables:
-    devDependencies:
+    dependencies:
+      '@fit-internal/theme':
+        specifier: workspace:*
+        version: link:../theme
       vue:
         specifier: 'catalog:'
         version: 3.6.0-rc.20(typescript@5.9.3)
@@ -189,17 +226,58 @@ importers:
 
   packages/shared: {}
 
-  packages/theme:
-    devDependencies:
-      vue:
-        specifier: 'catalog:'
-        version: 3.6.0-rc.20(typescript@5.9.3)
+  packages/theme: {}
 
   packages/ui:
     devDependencies:
+      '@fit-internal/composables':
+        specifier: workspace:*
+        version: link:../composables
+      '@fit-internal/theme':
+        specifier: workspace:*
+        version: link:../theme
+      '@vitejs/plugin-vue':
+        specifier: 'catalog:'
+        version: 6.1.2(vite@8.4.5(@types/node@24.19.5))(vue@3.6.0-rc.20(typescript@5.9.3))
+      '@vue/compiler-sfc':
+        specifier: 'catalog:'
+        version: 3.6.0-rc.20
+      typescript:
+        specifier: 'catalog:'
+        version: 5.9.3
+      vite:
+        specifier: 'catalog:'
+        version: 8.4.5(@types/node@24.19.5)
       vue:
         specifier: 'catalog:'
         version: 3.6.0-rc.20(typescript@5.9.3)
+      vue-tsc:
+        specifier: 'catalog:'
+        version: 3.4.4(typescript@5.9.3)
+
+  tests/fixtures/build-probe:
+    devDependencies:
+      '@fit-internal/generators':
+        specifier: workspace:*
+        version: link:../../../internal/generators
+      '@vitejs/plugin-vue':
+        specifier: 'catalog:'
+        version: 6.1.2(vite@8.4.5(@types/node@24.19.5))(vue@3.6.0-rc.20(typescript@5.9.3))
+      '@vue/compiler-sfc':
+        specifier: 'catalog:'
+        version: 3.6.0-rc.20
+      typescript:
+        specifier: 'catalog:'
+        version: 5.9.3
+      vite:
+        specifier: 'catalog:'
+        version: 8.4.5(@types/node@24.19.5)
+      vue:
+        specifier: 'catalog:'
+        version: 3.6.0-rc.20(typescript@5.9.3)
+      vue-tsc:
+        specifier: 'catalog:'
+        version: 3.4.4(typescript@5.9.3)
 
   tests/fixtures/vapor-probe:
     devDependencies:

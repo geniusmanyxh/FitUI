@@ -49,7 +49,13 @@ export function runInConsumer(
   const result = spawnSync(process.execPath, args, {
     cwd: dir,
     encoding: 'utf-8',
-    env: { ...process.env, LANG: 'en_US.UTF-8', LC_ALL: 'en_US.UTF-8' },
+    env: {
+      ...process.env,
+      // vitest 环境 NODE_ENV=test 会使 plugin-vue 走 dev 分支泄漏 __file 绝对路径
+      NODE_ENV: 'production',
+      LANG: 'en_US.UTF-8',
+      LC_ALL: 'en_US.UTF-8',
+    },
     timeout: 200_000,
   })
   return { status: result.status, output: `${result.stdout ?? ''}${result.stderr ?? ''}` }

@@ -1,4 +1,4 @@
-import type { FitSize, FitThemeMode } from '../../../theme/src/index'
+import type { FitSize, FitThemeMode } from '@fit-internal/theme'
 
 /** FitConfigProvider 属性（均可选，未设置项继承上层 Provider 或全局默认）。 */
 export interface FitConfigProviderProps {

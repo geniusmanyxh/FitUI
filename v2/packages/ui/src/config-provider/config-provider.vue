@@ -8,8 +8,8 @@ import {
   type FitConfigContext,
   type FitTeleportProps,
   type ThemeState,
-} from '../../../composables/src/index'
-import { derivePrimaryPalette, type FitResolvedTheme, type FitSize } from '../../../theme/src/index'
+} from '@fit-internal/composables'
+import { derivePrimaryPalette, type FitResolvedTheme, type FitSize } from '@fit-internal/theme'
 import type { FitConfigProviderProps } from './types'
 
 const props = defineProps<FitConfigProviderProps>()

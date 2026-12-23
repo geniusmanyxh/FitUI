@@ -17,16 +17,37 @@ const vueEsmBundler = fileURLToPath(
 // 显式把 @vue/* 也 alias 到 esm-bundler 构建：该文件名命中 vitest 默认 inline 规则，
 // 保证整条依赖链单一 ESM bundler 构建，与 ADR-001 第 2 条一致。
 const vuePkgDir = dirname(require.resolve('vue/package.json'))
-const vueRuntimePackages = ['runtime-dom', 'runtime-core', 'runtime-vapor', 'shared', 'reactivity']
+const vueVersion = (require(join(vuePkgDir, 'package.json')) as { version: string }).version
+
+// 沿真实依赖链解析（vue → runtime-dom → runtime-core → reactivity）。
+// 不能全部从 vue 目录解析：runtime-core/reactivity 不是 vue 的直接依赖，
+// require.resolve 会回退到 pnpm 隐藏提升目录，可能命中 docs 侧 vue 3.5 的副本，
+// 造成双运行时混用（withTransitionEnabled is not a function）。版本断言 fail-fast。
+function resolveVueRuntime(pkg: string, fromDirs: string[]): { dir: string; file: string } {
+  const pkgJson = require.resolve(`@vue/${pkg}/package.json`, { paths: fromDirs })
+  const version = (require(pkgJson) as { version: string }).version
+  if (version !== vueVersion) {
+    throw new Error(
+      `@vue/${pkg} 解析到 ${version}（期望 ${vueVersion}）：${pkgJson}。` +
+        'vue 全链必须单一版本 esm-bundler 构建（ADR-001 第 2 条）。',
+    )
+  }
+  const dir = dirname(pkgJson)
+  return { dir, file: join(dir, 'dist', `${pkg}.esm-bundler.js`) }
+}
+
+const runtimeDom = resolveVueRuntime('runtime-dom', [vuePkgDir])
+const runtimeCore = resolveVueRuntime('runtime-core', [runtimeDom.dir])
+const runtimeVapor = resolveVueRuntime('runtime-vapor', [vuePkgDir])
+const shared = resolveVueRuntime('shared', [vuePkgDir])
+const reactivity = resolveVueRuntime('reactivity', [runtimeCore.dir])
 const vueAliases = [
   { find: /^vue$/, replacement: vueEsmBundler },
-  ...vueRuntimePackages.map((pkg) => ({
-    find: new RegExp(`^@vue/${pkg}$`),
-    replacement: join(
-      dirname(require.resolve(`@vue/${pkg}/package.json`, { paths: [vuePkgDir] })),
-      'dist',
-      `${pkg}.esm-bundler.js`,
+  ...[runtimeDom, runtimeCore, runtimeVapor, shared, reactivity].map((r, i) => ({
+    find: new RegExp(
+      `^@vue/${['runtime-dom', 'runtime-core', 'runtime-vapor', 'shared', 'reactivity'][i]}$`,
     ),
+    replacement: r.file,
   })),
 ]
 

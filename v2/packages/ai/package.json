@@ -7,10 +7,23 @@
   ],
   "type": "module",
   "sideEffects": [
-    "**/*.css"
+    "**/*.css",
+    "./src/*/index.ts",
+    "./src/full.ts",
+    "./src/style.ts",
+    "./src/theme.ts",
+    "./dist/*/index.js",
+    "./dist/full.js",
+    "./dist/style.js",
+    "./dist/theme.js"
   ],
   "exports": {
     ".": "./src/index.ts",
+    "./full": "./src/full.ts",
+    "./resolver": "./src/resolver/index.ts",
+    "./vite": "./src/vite/index.ts",
+    "./style": "./src/style.ts",
+    "./theme": "./src/theme.ts",
     "./package.json": "./package.json"
   },
   "publishConfig": {
@@ -19,12 +32,31 @@
         "types": "./dist/index.d.ts",
         "import": "./dist/index.js"
       },
+      "./full": {
+        "types": "./dist/full.d.ts",
+        "import": "./dist/full.js"
+      },
+      "./resolver": {
+        "types": "./dist/resolver/index.d.ts",
+        "import": "./dist/resolver.js"
+      },
+      "./vite": {
+        "types": "./dist/vite/index.d.ts",
+        "import": "./dist/vite.js"
+      },
+      "./style": "./dist/style.css",
+      "./theme": "./dist/theme.css",
       "./package.json": "./package.json"
     }
   },
   "devDependencies": {
+    "@fit-internal/theme": "workspace:*",
+    "@vitejs/plugin-vue": "catalog:",
+    "@vue/compiler-sfc": "catalog:",
+    "typescript": "catalog:",
     "vite": "catalog:",
-    "vue": "catalog:"
+    "vue": "catalog:",
+    "vue-tsc": "catalog:"
   },
   "peerDependencies": {
     "vue": "^3.6.0-rc.20"

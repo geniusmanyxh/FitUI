@@ -38,16 +38,27 @@
 - 步骤5：p01/p02/p03 worktree 已建，3 个 general-purpose 子代理并行派发
   （P01=Agent A 端口 5101/5201/5301；P02=Agent B 5102/5202/5302；P03=Agent C 5103/5203/5303）
 
-## 阶段 1 进行中的关键约定
+## 阶段 1 完成（集成与验收）
 
-- 任务卡 tasks/P0{1,2,3}.md 是子代理唯一任务依据（allowed_paths 严格限制）。
-- v2/vitest.config.ts 所有权阶段1移交 P03（ADR-001 第2条 alias/inline 不得回退）。
-- v2/package.json scripts 接线：P01/P03 在交付报告列清单，Lead 集成时接线。
-- P01 用 tests/fixtures/build-probe 夹具验证管线，禁写 packages/ui|ai/src（P02 的
-  config-provider 除外）；component.meta.ts 结构由 P01 定义并公布。
-- P02 主题机制（data-fit-theme 属性约定）写入交付报告，P03 宿主工具与其对齐，集成时校准。
-- 合并顺序 P02 → P03 → P01，--no-ff；每次合并后跑受影响测试，批次结束 pnpm verify。
-- 子代理完成后 Lead 两轮评审（需求符合性/工程质量），必须看实际 diff+复跑关键验证。
+- 串行合并完成：P02（2f36f72）→ P03（64e357e）→ P01；两轮评审 ACCEPTED，
+  结论 reports/P0{1,2,3}-review.md；冻结契约 ADR-002（meta 契约/主题机制/覆盖率豁免/
+  内部包消费规则/集成修正）。
+- Lead 接线完成：scripts（build:ui/ai、test:package/treeshake/e2e/visual/a11y）、
+  verify.mjs 14 步、ui/ai 构建 devDeps 与样式源、config-provider workspace 导入与 meta。
+- 集成实测：unit 86/86、package 48/48、treeshake 8/8、e2e 36/36（3 浏览器×4 视口）、
+  visual 2/2、a11y 2/2、lint/format/typecheck/build:ui/build:ai 全过。
+- **浏览器测试必须在沙箱外运行**（Playwright 浏览器写用户 profile/IME 目录，
+  沙箱内会被拦截）；其余命令沙箱内即可。
+- 遗留：dark 视觉基准与 light 像素一致，阶段 2 D02 接 ConfigProvider 后重生成（ADR-002 第6节）。
+- p01/p02/p03 worktree 待回收（阶段 1 验收提交后）。
+
+## 阶段 2 关键约定
+
+- C01/D01/D02 并行（≤3 开发智能体），任务卡 tasks/C01.md、D01.md、D02.md。
+- C01 样板（Button/Icon/Divider）通过视觉/交互/无障碍/构建验收后冻结组件开发参考；
+  其他组件智能体不得自创视觉规范（design-system.md + C01 样板为准）。
+- D02 必须接 FitConfigProvider 主题并重生成 dark 视觉基准。
+- 基础组件与 AI 组件文档导航/侧边栏/分类强制隔离（D01 验收项）。
 
 ## 恢复会话时
 

@@ -1,6 +1,5 @@
-// FitUI 2.0 串行验证入口（阶段 0 版）。
-// 后续任务按职责扩展命令列表：P01 追加 test:package/test:treeshake，
-// P03 追加 test:e2e/test:visual/test:a11y，Q03 追加 test:perf。
+// FitUI 2.0 串行验证入口（阶段 1 版：P01/P02/P03 已接线）。
+// 后续任务按职责扩展命令列表：Q03 追加 test:perf。
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { dirname, resolve } from 'node:path'
@@ -12,9 +11,16 @@ const steps = [
   'format:check',
   'typecheck',
   'test:unit',
+  'build:ui',
+  'build:ai',
+  'test:package',
+  'test:treeshake',
   'probe:build',
   'playground:build',
   'docs:build',
+  'test:e2e',
+  'test:visual',
+  'test:a11y',
 ]
 
 const env = { ...process.env, LANG: 'en_US.UTF-8', LC_ALL: 'en_US.UTF-8' }

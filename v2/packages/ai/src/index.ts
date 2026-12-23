@@ -1,3 +1,2 @@
-// FitUI 2.0 AI 组件库入口。
-// 组件导出由 A01-A03 任务补充，构建产物入口由 P01 定义。
+// 由 @fit-internal/generators 生成，禁止手改。
 export {}

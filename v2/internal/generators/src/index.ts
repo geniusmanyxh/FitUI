@@ -113,6 +113,8 @@ export async function generatePackage(options: GenerateOptions): Promise<Generat
     `export { ${c.exports.join(', ')} } from './${c.dir}/index'`,
     `export type * from './${c.dir}/types'`,
   ])
+  // 空包（如 AI 库首批组件落地前）须保持 ESM 模块语义，否则 full.ts 再导出报 TS2306
+  if (indexLines.length === 0) indexLines.push('export {}')
   await writeFile(join(src, 'index.ts'), HEADER + indexLines.join('\n') + '\n', 'utf-8')
 
   // full 入口：全量注册独立于根入口
@@ -131,7 +133,7 @@ export async function generatePackage(options: GenerateOptions): Promise<Generat
     '',
     "export * from './index'",
     '',
-    'export function install(app: App): void {',
+    `export function install(${registrations ? 'app' : '_app'}: App): void {`,
     registrations,
     '}',
     '',

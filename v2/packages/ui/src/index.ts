@@ -1,3 +1,3 @@
-// FitUI 2.0 基础组件库入口。
-// 组件导出由 C01-C11 任务逐步补充，构建产物入口由 P01 定义。
-export {}
+// 由 @fit-internal/generators 生成，禁止手改。
+export { FitConfigProvider } from './config-provider/index'
+export type * from './config-provider/types'

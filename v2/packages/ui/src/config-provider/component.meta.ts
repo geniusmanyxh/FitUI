@@ -1,12 +1,11 @@
-/**
- * FitConfigProvider 组件元数据。
- * 占位结构：按 P01 派发前约定编写，集成时与生成器契约对齐。
- */
+/** FitConfigProvider 组件元数据（契约见 @fit-internal/generators FitComponentMeta）。 */
 export default {
   name: 'FitConfigProvider',
   dir: 'config-provider',
-  exports: ['FitConfigProvider'],
   category: 'basic',
+  description: '全局配置提供者：主题模式、控件尺寸、品牌主色与语言注入',
+  exports: ['FitConfigProvider'],
   docs: 'components/config-provider',
   examples: ['basic', 'dark'],
+  status: 'stable',
 }
