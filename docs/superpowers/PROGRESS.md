@@ -2,7 +2,8 @@
 
 ## 当前阶段
 
-阶段 2 门禁验收：首轮全量门禁链 e2e 489/492（仅 tablet-768 主题联动×3 浏览器）+ visual 3/5（playground 主题基准过期）+ a11y 7/7；两项根因均已判决修复（tablet 开关在 VPNavBarExtra flyout；基准差异为 C01 合并后演示索引合法增长），定向复跑全过、visual 5/5；最终全量 e2e 复跑确认中 → 阶段 3A
+阶段 3A 进行中：阶段 2 验收完成（最终全量 e2e **492/492 passed，17.5m，retries=0**，
+门禁全绿）；C02/C03/C04 三代理已前台并行派发（base=a0d54a5，三 worktree 依赖装好）
 
 ## 任务状态总览
 
@@ -15,7 +16,10 @@
 | C01 | Button/Icon/Divider 样板 | ACCEPTED（已合并 4e84758，设计参考经 ADR-004 冻结；worktree 已回收） | fit2/c01-button@a914254 |
 | D01 | VitePress 框架与分类隔离 | ACCEPTED（已合并 2ad61d7；全矩阵 e2e 缺陷由 Lead 集成修正 214c6cd；worktree 已回收） | fit2/d01-docs-shell@27608f0 |
 | D02 | Playground/协议/主题基准 | ACCEPTED（已合并 93bed12；worktree 已回收） | fit2/d02-playground@1a1ba2d |
-| C02-C11 | 基础组件批次 | BACKLOG | 见任务卡 |
+| C02 | Tag/Badge/Avatar/Progress | IN_PROGRESS（3A 已派发） | fit2/c02-display · .worktrees/c02 |
+| C03 | Card/Empty/Skeleton/Result | IN_PROGRESS（3A 已派发） | fit2/c03-content · .worktrees/c03 |
+| C04 | Checkbox/Radio/Switch/Form | IN_PROGRESS（3A 已派发） | fit2/c04-form · .worktrees/c04 |
+| C05-C11 | 其余基础组件批次 | BACKLOG | 见任务卡 |
 | A01-A03 | AI 组件 | BACKLOG | 见任务卡 |
 | D03-D05 | 文档总览/AI 文档/主题编辑器 | BACKLOG | 见任务卡 |
 | Q01-Q04 | E2E/性能/无障碍/视觉 | BACKLOG | 见任务卡 |
@@ -164,18 +168,29 @@
   Lead 重生成基准后 visual 5/5，明暗差异 1296000（主题真实生效）。
   规则补入 ADR-004 §2：playground 主题基准与画廊整页基准同由 Lead 合并后维护。
 - 修改文件 lint 0/0、typecheck ✓、format:check 全 clean。
+- **最终全量 e2e 复跑：492/492 passed（17.5m，retries=0，exit 0）**。阶段 2 门禁全绿，
+  验收完成（修正提交 a0d54a5 + 进度落盘 1c97f99）。
+
+## 阶段 3A 启动记录（Lead）
+
+- worktree：.worktrees/{c02,c03,c04}（base=a0d54a5，分支 fit2/{c02-display,
+  c03-content,c04-form}），三 worktree pnpm install 完成、状态干净已核验。
+- C02/C03/C04 三 general-purpose 代理**前台并行**派发；任务卡 tasks/C0{2,3,4}.md，
+  必读 ADR-001~004；端口 env 显式注入（C02 5107/5317/5327、C03 5108/5318/5328、
+  C04 5109/5319/5329）。
+- DemoFrame↔真实 Playground 联调与 dark≠light 已由 docs.spec 全矩阵 +
+  明暗差异 1296000 覆盖。
 
 ## 当前阻塞
 
-无（最终全量 e2e 复跑确认中；其余门禁已绿）
+无
 
 ## 下一批任务
 
-最终全量 e2e 复跑确认 492/492（后台）→ 提交 Lead 集成修正 + 进度落盘 → 建
-c02/c03/c04 worktree（base=当时 integration tip）+ pnpm install → **前台并行**派发
-3A 三代理（任务卡已就绪，必读 ADR-004；端口 C02 5107/5317/5327、C03 5108/5318/5328、
-C04 5109/5319/5329，env 显式注入）。DemoFrame↔真实 Playground 联调与 dark≠light
-已由 docs.spec 全矩阵 + 明暗差异 1296000 覆盖。
+3A 回收后：磁盘证据核验（git log/diff + 复跑门禁）→ 全新独立代理两轮评审
+（需求符合性 + 工程质量）→ minor 可 resume 原开发代理修复 → 串行 --no-ff 合并
+（每次合并后 Lead 重跑生成器 + 接线 sections + 统一维护画廊整页与 playground
+主题基准 + 全量门禁）→ 3B（C05/C06/C08）。
 
 worktree 回收已完成（门禁链等待期）：c01/d01/d02 验证干净 + 0 未合并后 remove；
 git 删除被 Windows junction/长路径打断留下部分文件副本，用 `\\?\` 前缀 rmdir
