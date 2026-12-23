@@ -5,6 +5,7 @@ import { ref } from 'vue'
 import { FitButton } from '@geniusmanyxh/fit-ui'
 import C01Section from './sections/c01.vue'
 import C02Section from './sections/c02.vue'
+import C03Section from './sections/c03.vue'
 
 // 初始主题读 URL ?theme=（ADR-003 第 2/4 节），供视觉基准与 e2e 驱动
 const initialTheme =
@@ -31,6 +32,7 @@ function toggleTheme() {
 
     <C01Section />
     <C02Section />
+    <C03Section />
   </main>
 </template>
 
