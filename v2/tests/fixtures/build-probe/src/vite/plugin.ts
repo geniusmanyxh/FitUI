@@ -28,16 +28,43 @@ function collectTags(node: TemplateNode, used: Set<string>): void {
   for (const child of node.children ?? []) collectTags(child, used)
 }
 
-/** 仅检查真实绑定（import 子句/局部声明），避免注释或字符串中提及组件名导致漏注入。 */
-function scriptHasBinding(content: string, name: string): boolean {
+/**
+ * 仅检查真实绑定（import 子句/局部声明），避免注释或字符串中提及组件名导致漏注入。
+ * 区分值绑定与 type-only 绑定：import type / 内联 type 说明符不提供运行时值。
+ */
+function scriptBindingKind(content: string, name: string): 'value' | 'type' | null {
   const nameRe = new RegExp(`\\b${name}\\b`)
-  for (const m of content.matchAll(/import\s+(?:type\s+)?([^'"]*?)\s*from\s*['"]/g)) {
-    if (nameRe.test(m[1] ?? '')) return true
+  for (const m of content.matchAll(/import\s+([^'"]*?)\s*from\s*['"]/g)) {
+    const clause = (m[1] ?? '').trim()
+    if (!nameRe.test(clause)) continue
+    const wholeType = /^type\b/.test(clause)
+    const named = clause.match(/\{([^}]*)\}/)?.[1]
+    if (named !== undefined) {
+      for (const spec of named.split(',')) {
+        const pm = spec
+          .trim()
+          .match(/^(type\s+)?([A-Za-z_$][\w$]*)(?:\s+as\s+([A-Za-z_$][\w$]*))?$/)
+        if (!pm) continue
+        const local = pm[3] ?? pm[2]
+        if (local === name) return wholeType || pm[1] ? 'type' : 'value'
+      }
+    }
+    const rest = clause.replace(/^type\b/, '').replace(/\{[^}]*\}/, '')
+    const ns = rest.match(/\*\s+as\s+([A-Za-z_$][\w$]*)/)
+    if (ns?.[1] === name) return wholeType ? 'type' : 'value'
+    const def = rest.match(/(?:^|,)\s*([A-Za-z_$][\w$]*)\s*(?:,|$)/)
+    if (def?.[1] === name) return wholeType ? 'type' : 'value'
   }
-  for (const m of content.matchAll(/(?:const|let|var|function|class)\s+([A-Za-z_$][\w$]*)/g)) {
-    if (m[1] === name) return true
+  // 局部声明：简单标识符与解构模式（const { FitX } = / const [FitX] =）均构成绑定
+  for (const m of content.matchAll(
+    /(?:const|let|var)\s+(\{[^}]*\}|\[[^\]]*\]|[A-Za-z_$][\w$]*)/g,
+  )) {
+    if (nameRe.test(m[1] ?? '')) return 'value'
   }
-  return false
+  for (const m of content.matchAll(/(?:function|class)\s+([A-Za-z_$][\w$]*)/g)) {
+    if (m[1] === name) return 'value'
+  }
+  return null
 }
 
 export function createVaporAutoImport(options: VaporAutoImportOptions): Plugin {
@@ -51,20 +78,39 @@ export function createVaporAutoImport(options: VaporAutoImportOptions): Plugin {
       const { descriptor } = parse(code, { filename: file })
       // compiler-sfc 会丢弃内容为空的 <script setup> 块，vapor 标记须同时检查源码标签
       const scriptTags = code.match(/<script\b[^>]*>/g) ?? []
+      // 精确匹配 attribute 名 vapor，避免 data-vapor-foo 等自定义属性误判
       const isVapor =
         descriptor.template?.attrs.vapor !== undefined ||
-        scriptTags.some((tag) => /\bvapor\b/.test(tag))
+        scriptTags.some((tag) => /\svapor(?=[\s=/>]|$)/.test(tag))
       if (!isVapor || !descriptor.template) return null
 
       const used = new Set<string>()
       collectTags(descriptor.template.ast as unknown as TemplateNode, used)
 
       const setup = descriptor.scriptSetup
+      // 普通 <script> 块的顶层绑定同样对模板可见，须一并去重
+      const blocks = [setup?.content, descriptor.script?.content].filter(
+        (c): c is string => typeof c === 'string',
+      )
       const pending = entries.filter(([name]) => {
         const hit = used.has(name) || [...used].some((tag) => toPascalCase(tag) === name)
         if (!hit) return false
-        // script setup 已存在同名绑定（import/局部定义）时不重复注入
-        return !(setup && scriptHasBinding(setup.content, name))
+        let typeOnly = false
+        for (const content of blocks) {
+          const kind = scriptBindingKind(content, name)
+          // 已存在同名值绑定（import/局部定义）时不重复注入
+          if (kind === 'value') return false
+          if (kind === 'type') typeOnly = true
+        }
+        // 决策：type-only 同名绑定 fail-fast。注入运行时 import 会与其重复声明；
+        // 别名注入则模板仍解析到 type 绑定，无法两全，故报错要求消费方移除/改名。
+        if (typeOnly) {
+          throw new Error(
+            `[fit-vapor-auto-import] ${file}: ${name} 存在 type-only import（import type），` +
+              '无法注入运行时绑定；请移除该 type import 或改用其他名称',
+          )
+        }
+        return true
       })
       if (pending.length === 0) return null
 

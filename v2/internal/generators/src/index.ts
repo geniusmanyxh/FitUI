@@ -60,6 +60,7 @@ async function scanComponents(root: string, kind: 'ui' | 'ai'): Promise<FitCompo
   const srcDir = join(root, 'src')
   const entries = await readdir(srcDir, { withFileTypes: true })
   const metas: FitComponentMeta[] = []
+  const exportOwner = new Map<string, string>()
   for (const entry of entries) {
     if (!entry.isDirectory()) continue
     const metaFile = join(srcDir, entry.name, 'component.meta.ts')
@@ -76,9 +77,21 @@ async function scanComponents(root: string, kind: 'ui' | 'ai'): Promise<FitCompo
     if (!meta.exports.includes(meta.name)) {
       throw new Error(`component.meta.ts exports 必须包含主组件名: ${metaFile}`)
     }
-    // 基础/AI 白名单隔离：ui 包不收 FitAi*，ai 包只收 FitAi*
-    if (kind === 'ui' && meta.name.startsWith('FitAi')) continue
-    if (kind === 'ai' && !meta.name.startsWith('FitAi')) continue
+    // 基础/AI 白名单隔离：ui 只收 Fit*（非 FitAi*），ai 只收 FitAi*；错误前缀 fail-fast
+    if (kind === 'ui' && !/^Fit(?!Ai)/.test(meta.name)) {
+      throw new Error(`ui 包组件名必须以 Fit 前缀且非 FitAi*: ${metaFile}（${meta.name}）`)
+    }
+    if (kind === 'ai' && !meta.name.startsWith('FitAi')) {
+      throw new Error(`ai 包组件名必须以 FitAi 前缀: ${metaFile}（${meta.name}）`)
+    }
+    // 跨组件导出名冲突会导致根入口重复再导出与白名单歧义，fail-fast
+    for (const name of meta.exports) {
+      const owner = exportOwner.get(name)
+      if (owner !== undefined) {
+        throw new Error(`组件导出名冲突: ${name} 同时声明于 ${owner} 与 ${entry.name}`)
+      }
+      exportOwner.set(name, entry.name)
+    }
     metas.push(meta)
   }
   return metas.sort((a, b) => a.dir.localeCompare(b.dir))

@@ -119,4 +119,93 @@ describe('Vapor 自动导入插件：SFC 源码级 transform', () => {
     expect(transform(code, '/proj/src/main.ts')).toBeNull()
     expect(transform(code, '/proj/src/app.vue?vue&type=template')).not.toBeNull()
   })
+
+  it('import type 同名绑定：fail-fast 报错（注入会重复声明，别名无法被模板解析）', () => {
+    const transform = transformOf(components)
+    const code = [
+      '<script setup lang="ts" vapor>',
+      "import type { FitProbeA } from '@fit-fixtures/build-probe/probe-a'",
+      '</script>',
+      '<template><FitProbeA /></template>',
+    ].join('\n')
+    expect(() => transform(code, '/proj/src/app.vue')).toThrow(/type-only import/)
+  })
+
+  it('内联 type 说明符（import { type X }）同样 fail-fast', () => {
+    const transform = transformOf(components)
+    const code = [
+      '<script setup lang="ts" vapor>',
+      "import { type FitProbeA, other } from '@fit-fixtures/build-probe/probe-a'",
+      '</script>',
+      '<template><FitProbeA /></template>',
+    ].join('\n')
+    expect(() => transform(code, '/proj/src/app.vue')).toThrow(/type-only import/)
+  })
+
+  it('type import 别名命中组件名同样 fail-fast', () => {
+    const transform = transformOf(components)
+    const code = [
+      '<script setup lang="ts" vapor>',
+      "import type { Something as FitProbeA } from 'x'",
+      '</script>',
+      '<template><FitProbeA /></template>',
+    ].join('\n')
+    expect(() => transform(code, '/proj/src/app.vue')).toThrow(/type-only import/)
+  })
+
+  it('无关 type import 不构成绑定，仍正常注入', () => {
+    const transform = transformOf(components)
+    const code = [
+      '<script setup lang="ts" vapor>',
+      "import type { Something } from 'x'",
+      '</script>',
+      '<template><FitProbeA /></template>',
+    ].join('\n')
+    const result = transform(code, '/proj/src/app.vue')
+    expect(result!.code).toContain("import { FitProbeA } from '@fit-fixtures/build-probe/probe-a'")
+  })
+
+  it('值 import 别名命中组件名：视为已有绑定，不注入', () => {
+    const transform = transformOf(components)
+    const code = [
+      '<script setup lang="ts" vapor>',
+      "import { Something as FitProbeA } from 'x'",
+      '</script>',
+      '<template><FitProbeA /></template>',
+    ].join('\n')
+    expect(transform(code, '/proj/src/app.vue')).toBeNull()
+  })
+
+  it('解构声明 const { FitProbeA } = 视为已有绑定，不注入', () => {
+    const transform = transformOf(components)
+    const code = [
+      '<script setup lang="ts" vapor>',
+      'const { FitProbeA } = globalThis as Record<string, unknown>',
+      '</script>',
+      '<template><FitProbeA /></template>',
+    ].join('\n')
+    expect(transform(code, '/proj/src/app.vue')).toBeNull()
+  })
+
+  it('普通 <script> 块同名 import 也去重（顶层绑定对模板可见）', () => {
+    const transform = transformOf(components)
+    const code = [
+      '<script lang="ts">',
+      "import { FitProbeA } from '@fit-fixtures/build-probe/probe-a'",
+      'export const extra = 1',
+      '</script>',
+      '<script setup lang="ts" vapor>',
+      'const msg = 1',
+      '</script>',
+      '<template><FitProbeA /></template>',
+    ].join('\n')
+    expect(transform(code, '/proj/src/app.vue')).toBeNull()
+  })
+
+  it('data-vapor-* 自定义属性不构成 vapor 标记（精确匹配 attribute 名）', () => {
+    const transform = transformOf(components)
+    const code =
+      '<script setup lang="ts" data-vapor-foo>\n</script>\n<template><FitProbeA /></template>'
+    expect(transform(code, '/proj/src/app.vue')).toBeNull()
+  })
 })
