@@ -2,8 +2,9 @@
 
 ## 当前阶段
 
-阶段 3A 进行中：阶段 2 验收完成（最终全量 e2e **492/492 passed，17.5m，retries=0**，
-门禁全绿）；C02/C03/C04 三代理已前台并行派发（base=a0d54a5，三 worktree 依赖装好）
+阶段 3A：三任务开发+独立评审+修复全部完成（C02 tip c0fd113 / C03 tip 233e80f /
+C04 tip b5c9f04，修复 diff 已经 Lead 磁盘核验合规、端口无残留监听），
+待 Lead 复跑验证 → 串行 --no-ff 合并 → 接线与基准维护 → 全量门禁 → 3B
 
 ## 任务状态总览
 
@@ -16,9 +17,9 @@
 | C01 | Button/Icon/Divider 样板 | ACCEPTED（已合并 4e84758，设计参考经 ADR-004 冻结；worktree 已回收） | fit2/c01-button@a914254 |
 | D01 | VitePress 框架与分类隔离 | ACCEPTED（已合并 2ad61d7；全矩阵 e2e 缺陷由 Lead 集成修正 214c6cd；worktree 已回收） | fit2/d01-docs-shell@27608f0 |
 | D02 | Playground/协议/主题基准 | ACCEPTED（已合并 93bed12；worktree 已回收） | fit2/d02-playground@1a1ba2d |
-| C02 | Tag/Badge/Avatar/Progress | IN_PROGRESS（3A 已派发） | fit2/c02-display · .worktrees/c02 |
-| C03 | Card/Empty/Skeleton/Result | IN_PROGRESS（3A 已派发） | fit2/c03-content · .worktrees/c03 |
-| C04 | Checkbox/Radio/Switch/Form | IN_PROGRESS（3A 已派发） | fit2/c04-form · .worktrees/c04 |
+| C02 | Tag/Badge/Avatar/Progress | 评审 NEEDS_FIXES→修复完成，待 Lead 复跑合并 | fit2/c02-display@c0fd113 · .worktrees/c02 |
+| C03 | Card/Empty/Skeleton/Result | 评审 NEEDS_FIXES→修复完成，待 Lead 复跑合并 | fit2/c03-content@233e80f · .worktrees/c03 |
+| C04 | Checkbox/Radio/Switch/Form | 评审 ACCEPTED+3 minor 修复完成，待 Lead 复跑合并 | fit2/c04-form@b5c9f04 · .worktrees/c04 |
 | C05-C11 | 其余基础组件批次 | BACKLOG | 见任务卡 |
 | A01-A03 | AI 组件 | BACKLOG | 见任务卡 |
 | D03-D05 | 文档总览/AI 文档/主题编辑器 | BACKLOG | 见任务卡 |
@@ -181,16 +182,50 @@
 - DemoFrame↔真实 Playground 联调与 dark≠light 已由 docs.spec 全矩阵 +
   明暗差异 1296000 覆盖。
 
+## 阶段 3A 评审与修复记录（Lead）
+
+- 派发异常：首轮三代理前台并行时 C03 调用返回无关内容未实际执行（c03 零提交），
+  重派全新代理后完整交付。教训：并行派发后必须逐一以磁盘 git 证据核验。
+- 开发交付：C02 eb2f521（8 提交 58 文件）、C03 3fd9559（5 提交）、C04 0e4daa3
+  （8 提交 68 文件）；三者改动均合规 allowed_paths（快照新增除外，C01 先例）。
+- 独立评审（全新代理，两轮）：C02 NEEDS_FIXES（major：c02 a11y 用例未入库，
+  报告 7/7 实为基线数；minor：破坏性清单缺漏、Tag/Avatar size 未接 ConfigProvider）；
+  C03 NEEDS_FIXES（major：独立 FitSkeletonItem 背景透明不可见，CSS 变量只定义在
+  .fit-skeleton，旧基准固化缺陷——Playwright 默认 threshold 0.2 掩盖 8% 淡灰差异；
+  5 minor）；C04 ACCEPTED（3 minor：计时器无清理、radio 只读 AT 不可感知、
+  报告措辞失实 2 处）。评审提交 376a6d1 / fd62df9 / 57e6485（仅 review.md）。
+- Lead 判决：C03 result/icons.ts 内联 4 图标**可接受**（TS6059 rootDir 约束真实、
+  与 icons 包逐字一致、补同步对照测试防漂移；ADR-004 §6 公开图标路径留阶段 6）；
+  C04 画廊单根 div 包裹不违反分片契约；C04 radio 只读选逐项 aria-disabled
+  （e2e 需 force click 适配 Playwright 对 aria-disabled 的 enabled 检查）。
+- 修复交付（resume 原开发代理）：C02 c0fd113（a11y spec 入库 2 条、size 继承
+  prop>config>md+4 单测、破坏性清单补漏；unit 202、e2e 84、a11y 9、visual 2/2
+  基准零变化）；C03 233e80f（变量下沉共同选择器+可见性单测/e2e、icons 同步测试、
+  BREAKING CHANGE 脚注、精度收紧至 2 全矩阵 96/96、skeleton.md 修正、形态/尺寸
+  偏差披露；**重生成自己的 c03 明暗基准**（旧基准固化缺陷，先删再 --update-snapshots，
+  threshold:0 实测差异 23758px）；unit 201、e2e 96、a11y 2、visual 2/2 新基准）；
+  C04 b5c9f04（计时器句柄+onUnmounted 清理+fake-timer 单测、aria-disabled+单测/e2e、
+  报告措辞修正；unit 247、e2e 192、a11y 25、visual 2/2 基准未动）。
+- **端口事故**：C02 修复轮误用 FIT_GALLERY_TEST_PORT=5328（C03 的端口）启动
+  c02 画廊；C03 发现占用未杀他人进程改用 5338 完成复跑。两者结果内容有效但
+  Lead 复跑必须用正确分配端口（C02 5317/5327、C03 5318/5328、C04 5319/5329）。
+  现 netstat 核验全部分配端口无 LISTENING。
+- 修复 diff Lead 已核验：三任务均无 app.vue/公共配置/锁文件/他人文件改动，
+  工作区干净。
+
 ## 当前阻塞
 
 无
 
 ## 下一批任务
 
-3A 回收后：磁盘证据核验（git log/diff + 复跑门禁）→ 全新独立代理两轮评审
-（需求符合性 + 工程质量）→ minor 可 resume 原开发代理修复 → 串行 --no-ff 合并
-（每次合并后 Lead 重跑生成器 + 接线 sections + 统一维护画廊整页与 playground
-主题基准 + 全量门禁）→ 3B（C05/C06/C08）。
+1. Lead 复跑验证三 worktree（沙箱内门禁 + 沙箱外浏览器 scoped spec，正确端口）。
+2. 串行 --no-ff 合并 C02→C03→C04；每次合并后：build:ui/build:ai 再生成（工作区
+   须干净）→ app.vue 接线新 section → 画廊整页与 playground 主题基准重生成
+   （diff 图确认仅合法内容增长、明暗差异>0）→ 门禁。
+3. 最终全量 verify（含全矩阵 e2e，用例数将超 492）+ 进度/ADR 落盘 + worktree 回收。
+4. 3B（C05/C06/C08）：先查 tasks/ 是否已有任务卡，无则 Lead 编写+端口分配+
+   worktree+install，再前台并行派发。
 
 worktree 回收已完成（门禁链等待期）：c01/d01/d02 验证干净 + 0 未合并后 remove；
 git 删除被 Windows junction/长路径打断留下部分文件副本，用 `\\?\` 前缀 rmdir
