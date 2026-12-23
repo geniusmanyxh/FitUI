@@ -3,10 +3,10 @@ import { useConfig, useTheme } from '../../../packages/composables/src/index'
 import type { ConsumerApi } from './helpers'
 
 const { size, locale, primaryColor, resolvedTheme } = useConfig()
-const { theme, isDark, setTheme, toggleTheme } = useTheme()
+const { theme, isDark, setTheme, toggleTheme, dispose } = useTheme()
 
 const emit = defineEmits<{ ready: [api: ConsumerApi] }>()
-emit('ready', { setTheme, toggleTheme })
+emit('ready', { setTheme, toggleTheme, dispose })
 </script>
 
 <template>

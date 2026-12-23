@@ -19,6 +19,7 @@ interface BasicVm {
   locale: string | undefined
   setTheme(mode: FitThemeMode): void
   toggleTheme(): void
+  dispose(): void
 }
 
 interface NestedVm {
@@ -186,6 +187,7 @@ describe('FitConfigProvider：嵌套覆盖与优先级', () => {
     const [outer, inner] = wrappers(host)
     expect(outer.getAttribute('data-fit-theme')).toBe('dark')
     expect(inner.getAttribute('data-fit-theme')).toBe('dark')
+    expect(text(host, '.inner-slot .consumer-theme')).toBe('dark')
     expect(text(host, '.inner-slot .consumer-size')).toBe('lg')
     expect(text(host, '.inner-slot .consumer-locale')).toBe('en-US')
     expect(text(host, '.inner-slot .consumer-resolved')).toBe('dark')
@@ -312,6 +314,16 @@ describe('FitConfigProvider：持久化、清理与多实例隔离', () => {
   it('嵌套 Provider 复用根状态，仅一个 matchMedia 监听', () => {
     mountHost<NestedVm>(NestedHost)
     expect(mm.listenerCount()).toBe(1)
+  })
+
+  it('消费者调用 dispose 不停掉全局监听（注入上下文为无操作）', async () => {
+    const { vm, host } = mountHost<BasicVm>(BasicHost)
+    vm.dispose()
+    expect(mm.listenerCount()).toBe(1)
+    mm.setMatches(true)
+    await nextTick()
+    expect(wrapperOf(host).getAttribute('data-fit-theme')).toBe('dark')
+    expect(text(host, '.consumer-resolved')).toBe('dark')
   })
 
   it('双应用不同 storageKey 状态与持久化互相隔离', async () => {

@@ -5,6 +5,7 @@ import type { FitThemeMode } from '../../../packages/theme/src/index'
 export interface ConsumerApi {
   setTheme(mode: FitThemeMode): void
   toggleTheme(): void
+  dispose(): void
 }
 
 export interface MountedHost<T> {

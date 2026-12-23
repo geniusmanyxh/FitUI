@@ -31,7 +31,7 @@ export interface ThemeState {
   setTheme(mode: FitThemeMode): void
   /** 基于当前生效主题切换到对立的显式模式。 */
   toggleTheme(): void
-  /** 停止响应式作用域：移除 matchMedia 监听并停止 DOM 同步。 */
+  /** 停止响应式作用域：移除 matchMedia 监听并停止 DOM 同步。Provider 注入的上下文为无操作（根状态由 Provider 生命周期管理）。 */
   dispose(): void
 }
 

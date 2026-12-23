@@ -30,7 +30,7 @@ const resolvedTheme = computed<FitResolvedTheme>(() => {
   if (props.theme === 'system') return state.systemTheme.value
   return parentTheme?.resolvedTheme.value ?? state.resolvedTheme.value
 })
-const theme = computed(() => props.theme ?? state.theme.value)
+const theme = computed(() => props.theme ?? parentTheme?.theme.value ?? state.theme.value)
 const isDark = computed(() => resolvedTheme.value === 'dark')
 const size = computed<FitSize>(() => props.size ?? parentConfig?.size.value ?? 'md')
 const locale = computed(() => props.locale ?? parentConfig?.locale.value ?? 'zh-CN')
@@ -63,7 +63,8 @@ const themeContext: ThemeState = {
   systemTheme: state.systemTheme,
   setTheme: state.setTheme,
   toggleTheme: state.toggleTheme,
-  dispose: state.dispose,
+  // 根状态由 Provider 生命周期管理，注入上下文的 dispose 为无操作，避免消费者停掉全应用监听
+  dispose: () => undefined,
 }
 const configContext: FitConfigContext = { size, locale, primaryColor, resolvedTheme, teleportProps }
 

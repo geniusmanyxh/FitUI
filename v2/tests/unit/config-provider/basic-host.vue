@@ -24,6 +24,7 @@ defineExpose({
   locale,
   setTheme: (mode: FitThemeMode) => api.value!.setTheme(mode),
   toggleTheme: () => api.value!.toggleTheme(),
+  dispose: () => api.value!.dispose(),
 })
 </script>
 

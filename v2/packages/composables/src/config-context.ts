@@ -26,7 +26,9 @@ export interface FitConfigContext {
 
 /**
  * 获取当前全局配置上下文。
- * 无 Provider 时返回默认配置（md / zh-CN / light / 默认品牌色）。
+ * 无 Provider 时返回默认配置（md / zh-CN / light / 默认品牌色）；
+ * 此时 resolvedTheme 恒为 'light'，不跟随 OS 偏好或全局主题设置，
+ * 需要主题能力请用 FitConfigProvider 包裹。
  */
 export function useConfig(): FitConfigContext {
   if (hasInjectionContext()) {
