@@ -72,6 +72,27 @@ export default defineConfig({
           server: vueInlineDeps,
         },
       },
+      {
+        // docs 侧纯协议桥单测（ADR-004 第 7 节）：无 Vue 依赖，无需 vue 插件；
+        // @fit-internal/shared alias 指向源码入口（docs 独立 vue 3.5 边界，禁链 workspace vue）。
+        root: fileURLToPath(new URL('./apps/docs', import.meta.url)),
+        resolve: {
+          alias: [
+            {
+              find: '@fit-internal/shared',
+              replacement: fileURLToPath(
+                new URL('./packages/shared/src/index.ts', import.meta.url),
+              ),
+            },
+          ],
+        },
+        test: {
+          name: 'docs-bridge',
+          environment: 'jsdom',
+          maxWorkers: 2,
+          include: ['.vitepress/theme/__tests__/**/*.test.ts'],
+        },
+      },
     ],
     coverage: {
       provider: 'v8',
