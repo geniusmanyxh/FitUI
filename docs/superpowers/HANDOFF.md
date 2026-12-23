@@ -81,13 +81,36 @@
 - D02 必须接 FitConfigProvider 主题并重生成 dark 视觉基准。
 - 基础组件与 AI 组件文档导航/侧边栏/分类强制隔离（D01 验收项）。
 
+## 阶段 2 评审进展（恢复必读）
+
+- 分支 tip：C01=23909d8（开发中）；D01=e5db07d（修复完成，复审中）；D02=d44ae58（评审中）。
+  integration=a415a95（含 6ce5e0e 阶段3A任务卡预置 + 生成器空集合格式修复）。
+- 运行中后台代理（勿重复派发，等完成通知）：
+  - C01 开发 = 6e93e6af-fa76-4d5e-8f42-1e4aa00503b4
+  - D02 独立评审 = arun_6b2ba597681d77980313b70a（两轮评审 + 沙箱外复跑 e2e/visual/a11y，
+    报告将提交 D02-review.md 到 d02 分支）
+  - D01 复审 = 748d6661-0936-429c-ae5a-a47fc3763953（原评审代理 resume，核验 5 项修复
+    + dist 懒加载检查 + e2e 10/10 复跑，更新 D01-review.md 结论）
+- 如需修复再 resume 的开发代理：D01=28a9a302-da1c-4e75-ab3c-08ce0bb7d226；
+  D02=5ab6b0f8-b1a7-47ca-99f4-d542209d0ec9。
+- D01 评审详情与 D02 偏差清单见 PROGRESS.md「阶段 2 评审与修复记录」。
+- 本窗口新增陷阱：新文件先 pnpm exec oxfmt（拒绝含 .. 的路径，用绝对路径）；
+  同一 worktree 禁并发浏览器测试进程（跨 worktree 端口隔离可并行）；Read 偶发陈旧，
+  以 git diff 为准；任务分支 format:check 会报 packages/ai/src/full.ts 与
+  generated/whitelist.ts 两文件（基线既有，integration a415a95 已修复，不计入子代理问题）。
+- 全部 ACCEPTED 后：串行 --no-ff 合并（建议 D02→D01→C01），每次合并后 Lead 重跑生成器
+  消解产物冲突；Lead 联调验收（docs:build 含 C01 三页、DemoFrame↔真实 Playground、
+  dark≠light 基准、全量 verify 14 步；考虑 docs 单测并入根 vitest projects）；
+  冻结 C01 设计参考 → 回收 worktree → 阶段3启动 ADR（画廊分片接线 + 生成产物规则 +
+  端口，需参照 C01 最终 app.vue 结构）→ 派发 C02/C03/C04（端口 5107-5109/5317-5319/5327-5329）。
+
 ## 恢复会话时
 
 1. 读本文件 + PROGRESS.md + tasks/TASKS.md 状态表
 2. `git worktree list`、各 worktree `git status --short --branch`、`git log --oneline -5`
 3. 若子代理中断：查各 worktree 分支提交与 reports/P0*-report.md，按任务卡续派
    （Agent resume 或新代理带上任务卡+已完成进度）
-4. 阶段1验收后按 plans/execution-plan.md 推进阶段2（C01/D01/D02）
+4. 阶段2进行中：按上方「阶段 2 评审进展」推进评审→合并→联调验收→阶段3A
 
 ## 关键计划章节行号（docs/FitUI 2.0 全面重构与多智能体协同开发计划.md）
 

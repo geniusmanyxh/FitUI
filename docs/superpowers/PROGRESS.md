@@ -2,7 +2,7 @@
 
 ## 当前阶段
 
-阶段 2 启动：C01/D01/D02 并行派发准备（Lead 公共契约与骨架已就位）
+阶段 2 进行中：C01 开发中；D01 修复完成、复审中；D02 交付完成、独立评审中
 
 ## 任务状态总览
 
@@ -12,9 +12,9 @@
 | P01 | 构建系统、清单、Resolver、Vapor 自动导入、tarball | ACCEPTED（已合并，worktree 已注销） | fit2/p01-build@19cb7d9 |
 | P02 | Tokens、暗色主题、ConfigProvider、useTheme | ACCEPTED（已合并，worktree 已注销） | fit2/p02-theme@f68e3f3 |
 | P03 | Vitest/Vapor 测试宿主/Playwright/视觉 | ACCEPTED（已合并，worktree 已注销） | fit2/p03-testing@2e50893 |
-| C01 | Button/Icon/Divider 样板 | READY→IN_PROGRESS | fit2/c01-button · .worktrees/c01 |
-| D01 | VitePress 框架与分类隔离 | READY→IN_PROGRESS | fit2/d01-docs-shell · .worktrees/d01 |
-| D02 | Playground/协议/主题基准 | READY→IN_PROGRESS | fit2/d02-playground · .worktrees/d02 |
+| C01 | Button/Icon/Divider 样板 | IN_PROGRESS（开发中，tip 23909d8） | fit2/c01-button · .worktrees/c01 |
+| D01 | VitePress 框架与分类隔离 | 修复完成→复审中（tip e5db07d） | fit2/d01-docs-shell · .worktrees/d01 |
+| D02 | Playground/协议/主题基准 | 交付完成→评审中（tip d44ae58） | fit2/d02-playground · .worktrees/d02 |
 | C02-C11 | 基础组件批次 | BACKLOG | 见任务卡 |
 | A01-A03 | AI 组件 | BACKLOG | 见任务卡 |
 | D03-D05 | 文档总览/AI 文档/主题编辑器 | BACKLOG | 见任务卡 |
@@ -60,14 +60,39 @@
   画廊改为 sections/<task>.vue 分片 + Lead 接线共享 app.vue；生成产物冲突由 Lead
   合并后统一重生成——两项规则在阶段3启动 ADR 冻结后再派发。
 
+## 阶段 2 评审与修复记录（Lead）
+
+- Lead 预置：阶段3A任务卡 6ce5e0e（画廊 sections/<task>.vue 分片 + Lead 接线共享 app.vue；
+  生成产物冲突由 Lead 合并后统一重生成——两规则待阶段3启动 ADR 冻结后再派发）；
+  a415a95 修复生成器空集合格式。基线 format:check 既有偏差：packages/ai/src/full.ts
+  与 generated/whitelist.ts 两文件（beb3c80 基线既有，integration 已修复；
+  任务分支仍会报，不计入子代理问题）。
+- D01：开发交付 121e0fa → 独立两轮评审 NEEDS_FIXES（报告 54166aa）：1 major
+  （DemoFrame glob eager:true 全量示例源码进首屏 theme chunk）+ 4 minor（quick-start
+  教 createApp、e2e beforeAll 不查退出码、Playground 链接硬编码、copySource 无 catch）。
+  修复 3 提交 tip e5db07d（6 文件全在 allowed_paths，Lead 已核对 diff；自报单测 17/17、
+  e2e 10/10 含新增复制失败用例、dist theme chunk 示例文本 0 次、build 10.01s）→ 复审中。
+- D02：开发交付 tip d44ae58（5 提交，17 文件 +774/-47 全在 allowed_paths；Lead 已核对
+  diff + 复跑 lint 0/0、typecheck ✓、playground build 1.13s ✓；自报 e2e 228/228、
+  a11y 4/4 修复真实 WCAG 2.5.3 缺陷、dark 基准重生成像素差异 1296000>0）。
+  4 条偏差交评审判定：内部包相对导入、错误示例用未知 ID、URL 主题会话级覆盖不回写、
+  ai 组暂无示例。独立两轮评审进行中。
+- C01：开发中（已提交 soft 变体 WCAG AA 对比度修复、画廊矩阵 + e2e/a11y/visual
+  三套浏览器验收、button/icon/divider 三页文档）。
+- D01 遗留偏差：apps/docs/vitest.config.ts 本地配置（Lead 合并后考虑并入根 projects）；
+  DemoFrame↔真实 Playground 联调留 Lead 合并后验收。
+
 ## 当前阻塞
 
-无
+无（等待 C01 开发、D02 评审、D01 复审三个后台代理完成通知）
 
 ## 下一批任务
 
-C01/D01/D02 交付 → 两轮评审 → 串行合并 → Lead 联调验收（docs:build + DemoFrame↔Playground
-+ dark 基准差异 + 全量 verify）→ 冻结 C01 设计参考 → 阶段 3A（C02/C03/C04）。
+D01 复审 / D02 评审结论 → 如 NEEDS_FIXES 则 resume 对应开发代理修复再复审 →
+全部 ACCEPTED 后串行 --no-ff 合并（建议 D02→D01→C01，每次合并后 Lead 重跑生成器）→
+Lead 联调验收（docs:build 含 C01 三页 + DemoFrame↔Playground + dark≠light 基准 +
+全量 verify 14 步）→ 冻结 C01 设计参考 → 阶段3启动 ADR（画廊分片接线 + 生成产物规则 +
+端口）→ 派发 C02/C03/C04（任务卡已就绪）。
 
 ## 测试结果
 
