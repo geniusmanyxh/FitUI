@@ -9,7 +9,7 @@ const repoRoot = fileURLToPath(new URL('../../..', import.meta.url))
 const DOCS_PORT = 5335
 const DOCS_URL = `http://localhost:${DOCS_PORT}`
 
-test.use({ baseURL: DOCS_URL, permissions: ['clipboard-read', 'clipboard-write'] })
+test.use({ baseURL: DOCS_URL })
 
 let previewProcess: ChildProcess | null = null
 
@@ -92,7 +92,19 @@ test.afterAll(() => {
   previewProcess = null
 })
 
-test.beforeEach(async ({ page }) => {
+test.beforeEach(async ({ page, context, browserName }) => {
+  // clipboard 权限授予仅 Chromium 支持（firefox/webkit 会抛 Unknown permission）。
+  // 其余浏览器注入 writeText 决议桩保证复制路径确定性；拒绝用例自身的桩注册在后会覆盖它。
+  if (browserName === 'chromium') {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  } else {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value: { writeText: () => Promise.resolve() },
+      })
+    })
+  }
   await page.route('**/demo/**', (route) => route.fulfill(demoResponse('ready')))
 })
 
@@ -228,7 +240,13 @@ test('主题联动：站点切换暗色同步 data-fit-theme 与 iframe 命令',
   await expect(frameRoot).toHaveAttribute('data-status', 'ready', { timeout: 10_000 })
   await expect(page.locator('html')).toHaveAttribute('data-fit-theme', 'light')
 
-  await page.locator('button.VPSwitchAppearance').click()
+  // 宽视口 DOM 中有 navbar + 汉堡菜单两个开关（取可见者）；
+  // 窄视口 navbar 开关隐藏且菜单未展开时，先打开汉堡菜单。
+  const visibleSwitch = page.locator('button.VPSwitchAppearance:visible')
+  if ((await visibleSwitch.count()) === 0) {
+    await page.locator('button.VPNavBarHamburger').click()
+  }
+  await visibleSwitch.first().click()
   await expect(page.locator('html')).toHaveAttribute('data-fit-theme', 'dark')
 
   const demoHtml = page.frameLocator('[data-testid="demo-frame-iframe"]').locator('html')
