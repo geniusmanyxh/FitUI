@@ -1,0 +1,208 @@
+/* FitUI 2.0 文档壳样式：布局尺寸对齐设计稿，深海青品牌色。 */
+
+:root {
+  /* 侧边栏 248px（默认 17rem）；顶栏保持默认 64px */
+  --vp-sidebar-width: 248px;
+
+  /* 深海青品牌色（正式色板由 D05 主题任务定稿） */
+  --vp-c-brand-1: #0f766e;
+  --vp-c-brand-2: #115e59;
+  --vp-c-brand-3: #14b8a6;
+  --vp-c-brand-soft: rgba(20, 184, 166, 0.14);
+}
+
+.dark {
+  --vp-c-brand-1: #2dd4bf;
+  --vp-c-brand-2: #5eead4;
+  --vp-c-brand-3: #14b8a6;
+  --vp-c-brand-soft: rgba(45, 212, 191, 0.16);
+}
+
+/* 右侧大纲 200px、正文最大 960px（覆盖 VPDoc scoped 样式需提升优先级） */
+.VPDoc .aside-container,
+.VPDoc .aside-curtain {
+  width: 200px !important;
+}
+
+.VPDoc.has-aside .content-container {
+  max-width: 960px !important;
+}
+
+/* ---------- DemoFrame ---------- */
+
+.fit-demo-frame {
+  margin: 16px 0;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.fit-demo-frame__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+}
+
+.fit-demo-frame__title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--vp-c-text-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fit-demo-frame__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.fit-demo-frame__action {
+  padding: 2px 8px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 4px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-2);
+  font-size: 12px;
+  line-height: 20px;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.fit-demo-frame__action:hover {
+  color: var(--vp-c-brand-1);
+  border-color: var(--vp-c-brand-1);
+}
+
+/* 移动端演示区允许内部横向滚动，页面整体禁止横向溢出 */
+.fit-demo-frame__body {
+  position: relative;
+  overflow-x: auto;
+  background: var(--vp-c-bg);
+}
+
+.fit-demo-frame__iframe {
+  display: block;
+  width: 100%;
+  border: none;
+}
+
+.fit-demo-frame__loading {
+  padding: 24px 16px;
+  color: var(--vp-c-text-3);
+  font-size: 13px;
+  text-align: center;
+}
+
+.fit-demo-frame__error {
+  padding: 24px 16px;
+  text-align: center;
+}
+
+.fit-demo-frame__error-message {
+  margin: 0 0 12px;
+  color: var(--vp-c-danger-1);
+  font-size: 13px;
+}
+
+.fit-demo-frame__retry {
+  padding: 4px 16px;
+  border: 1px solid var(--vp-c-brand-1);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--vp-c-brand-1);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.fit-demo-frame__retry:hover {
+  background: var(--vp-c-brand-soft);
+}
+
+.fit-demo-frame__source {
+  margin: 0;
+  padding: 16px;
+  border-top: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.fit-demo-frame__source-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  border-top: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-3);
+  font-size: 13px;
+}
+
+/* ---------- DemoPanel ---------- */
+
+.fit-demo-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin: 16px 0;
+  padding: 12px 16px;
+  border: 1px dashed var(--vp-c-divider);
+  border-radius: 8px;
+  background: var(--vp-c-bg-soft);
+}
+
+.fit-demo-panel__control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fit-demo-panel__label {
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+}
+
+.fit-demo-panel__select,
+.fit-demo-panel__text {
+  padding: 2px 8px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 4px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+  font-size: 13px;
+  line-height: 22px;
+}
+
+.fit-demo-panel__switch {
+  accent-color: var(--vp-c-brand-1);
+}
+
+.fit-demo-panel__reset {
+  margin-left: auto;
+  padding: 2px 12px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 4px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-2);
+  font-size: 12px;
+  line-height: 22px;
+  cursor: pointer;
+}
+
+.fit-demo-panel__reset:hover {
+  color: var(--vp-c-brand-1);
+  border-color: var(--vp-c-brand-1);
+}
