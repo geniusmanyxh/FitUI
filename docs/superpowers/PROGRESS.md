@@ -2,7 +2,7 @@
 
 ## 当前阶段
 
-阶段 2 收尾：e2e 复跑定位 82 确定性失败（clipboard 权限 80 + 主题开关 2）并已修复（214c6cd）；画廊分片重构 + docs 单测并入根 projects 完成（1fb384c，unit 142/142）；全量浏览器门禁链（e2e→visual→a11y）后台运行中 → 阶段 3A
+阶段 2 门禁验收：首轮全量门禁链 e2e 489/492（仅 tablet-768 主题联动×3 浏览器）+ visual 3/5（playground 主题基准过期）+ a11y 7/7；两项根因均已判决修复（tablet 开关在 VPNavBarExtra flyout；基准差异为 C01 合并后演示索引合法增长），定向复跑全过、visual 5/5；最终全量 e2e 复跑确认中 → 阶段 3A
 
 ## 任务状态总览
 
@@ -12,9 +12,9 @@
 | P01 | 构建系统、清单、Resolver、Vapor 自动导入、tarball | ACCEPTED（已合并，worktree 已注销） | fit2/p01-build@19cb7d9 |
 | P02 | Tokens、暗色主题、ConfigProvider、useTheme | ACCEPTED（已合并，worktree 已注销） | fit2/p02-theme@f68e3f3 |
 | P03 | Vitest/Vapor 测试宿主/Playwright/视觉 | ACCEPTED（已合并，worktree 已注销） | fit2/p03-testing@2e50893 |
-| C01 | Button/Icon/Divider 样板 | ACCEPTED（已合并 4e84758，设计参考经 ADR-004 冻结） | fit2/c01-button@a914254 · .worktrees/c01 待回收 |
-| D01 | VitePress 框架与分类隔离 | ACCEPTED（已合并 2ad61d7；全矩阵 e2e 缺陷由 Lead 集成修正 214c6cd） | fit2/d01-docs-shell@27608f0 · .worktrees/d01 待回收 |
-| D02 | Playground/协议/主题基准 | ACCEPTED（已合并 93bed12） | fit2/d02-playground@1a1ba2d · .worktrees/d02 待回收 |
+| C01 | Button/Icon/Divider 样板 | ACCEPTED（已合并 4e84758，设计参考经 ADR-004 冻结；worktree 已回收） | fit2/c01-button@a914254 |
+| D01 | VitePress 框架与分类隔离 | ACCEPTED（已合并 2ad61d7；全矩阵 e2e 缺陷由 Lead 集成修正 214c6cd；worktree 已回收） | fit2/d01-docs-shell@27608f0 |
+| D02 | Playground/协议/主题基准 | ACCEPTED（已合并 93bed12；worktree 已回收） | fit2/d02-playground@1a1ba2d |
 | C02-C11 | 基础组件批次 | BACKLOG | 见任务卡 |
 | A01-A03 | AI 组件 | BACKLOG | 见任务卡 |
 | D03-D05 | 文档总览/AI 文档/主题编辑器 | BACKLOG | 见任务卡 |
@@ -150,17 +150,37 @@
 - 观察项（不立案，留 Q01 评估）：docs.spec 每项目 beforeAll 现场 build docs + 冷启动
   preview（12 次重复构建），是全量 e2e 1.1h 的主因；可改 globalSetup 一次构建。
 
+## 阶段 2 门禁验收记录（Lead）
+
+- 首轮全量门禁链（retries=0，20.7m e2e）：**e2e 489/492、visual 3/5、a11y 7/7**。
+  画廊 visual 2/2 通过且基准未重生成＝**分片像素等价成立**。
+- e2e 3 失败＝同一用例 tablet-768×3 浏览器：768px 恰为 VitePress 断点，汉堡按钮
+  隐藏（<768 才显示）、主题开关收进 VPNavBarExtra「更多」flyout（≥768 显示）。
+  214c6cd 只覆盖了 desktop/mobile 两档。修复：无可见开关时先查可见汉堡按钮，
+  无则点 `.VPNavBarExtra button` 展开 flyout。定向复跑 3/3 过（1.0m）。
+- visual 2 失败＝playground light/dark 基准各 6669px（1%）差异：demos.ts glob 扫描
+  examples，C01 合并使首页索引 2→9 条（button×5/divider/icon），D02 基准为合并前
+  内容。diff 图实证差异仅列表区域，页头/开关/背景像素一致＝合法内容增长非回归。
+  Lead 重生成基准后 visual 5/5，明暗差异 1296000（主题真实生效）。
+  规则补入 ADR-004 §2：playground 主题基准与画廊整页基准同由 Lead 合并后维护。
+- 修改文件 lint 0/0、typecheck ✓、format:check 全 clean。
+
 ## 当前阻塞
 
-无（全量浏览器门禁链后台运行中：e2e→visual→a11y，command begqiaiido）
+无（最终全量 e2e 复跑确认中；其余门禁已绿）
 
 ## 下一批任务
 
-门禁链通知到达 → 核验（e2e 应 492 全过；visual 4/4 且画廊基准不重生成＝分片像素等价；
-a11y 全过）→ DemoFrame↔真实 Playground 联调抽查 + dark≠light 基准确认 → 更新进度提交
-→ 建 c02/c03/c04 worktree（base=当时 integration tip）+ pnpm install → **前台并行**派发
+最终全量 e2e 复跑确认 492/492（后台）→ 提交 Lead 集成修正 + 进度落盘 → 建
+c02/c03/c04 worktree（base=当时 integration tip）+ pnpm install → **前台并行**派发
 3A 三代理（任务卡已就绪，必读 ADR-004；端口 C02 5107/5317/5327、C03 5108/5318/5328、
-C04 5109/5319/5329，env 显式注入）→ 回收 c01/d01/d02 worktree。
+C04 5109/5319/5329，env 显式注入）。DemoFrame↔真实 Playground 联调与 dark≠light
+已由 docs.spec 全矩阵 + 明暗差异 1296000 覆盖。
+
+worktree 回收已完成（门禁链等待期）：c01/d01/d02 验证干净 + 0 未合并后 remove；
+git 删除被 Windows junction/长路径打断留下部分文件副本，用 `\\?\` 前缀 rmdir
+（cmd 脚本落盘执行）彻底清理；p01/p02/p03 同类残留一并清完。`.worktrees/` 仅剩
+integration；六个任务分支保留作存档。
 
 ## 测试结果
 

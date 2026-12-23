@@ -50,7 +50,10 @@
 - **浏览器测试必须在沙箱外运行**（Playwright 浏览器写用户 profile/IME 目录，
   沙箱内会被拦截）；其余命令沙箱内即可。
 - 遗留：dark 视觉基准与 light 像素一致，阶段 2 D02 接 ConfigProvider 后重生成（ADR-002 第6节）。
-- p01/p02/p03 worktree 已注销（验证干净+0未合并后 remove；目录残留仅忽略缓存，无害）。
+- p01/p02/p03 worktree 已注销（验证干净+0未合并后 remove）。
+  **残留目录已彻底清理**（阶段2收尾时）：git worktree remove 在 Windows 被
+  node_modules junction/长路径打断，留下部分已合并文件副本（非仅缓存，上轮记录有误）；
+  用 `rmdir /s /q "\\?\<绝对路径>"`（cmd 脚本落盘执行，bash 内联转义会被吃）清完。
 - 阶段1验收提交：9f25824（verify 14/14 PASS）。
 
 ## 阶段 2 启动（Lead 公共件已提交）
@@ -153,19 +156,30 @@
      接线层；docs-bridge 并入根 vitest projects、删 apps/docs 本地配置。
      unit 142/142、typecheck/lint/format 全过、画廊 build ✓。像素等价待 visual 验证。
   5. 观察项留 Q01：docs.spec 每项目 beforeAll 重复 build docs（12 次）是 1.1h 主因。
-- **运行中后台命令（勿重复启动）**：begqiaiido = `pnpm test:e2e; pnpm test:visual;
-  pnpm test:a11y`（integration/v2，沙箱外，默认端口 5303/5310/5335，retries=0），
-  输出 C:\Users\16245\AppData\Roaming\Trae CN\ModularData\ai-agent\command-execution\
-  ce92ae5bd2e504e1f48b8fa0d48e81ab\output.log，等完成通知。
-- 下一步（门禁通知到达后）：
-  1. 核验：e2e 应 492 全过；visual 4/4 且画廊基准未重生成（＝分片像素等价）；a11y 全过。
-     若 theme-baseline/gallery 视觉失败＝分片不等价，查 DOM 差异修复，禁重生成基准。
-  2. DemoFrame↔真实 Playground 联调抽查 + dark≠light 基准确认。
-  3. 更新 PROGRESS/HANDOFF 并提交 → 建 c02/c03/c04 worktree（base=当时 integration
-     tip）+ pnpm install（frozen）→ **前台并行**派发 3A 三代理（一条消息三个 Agent
-     调用；任务卡 tasks/C02/C03/C04.md 已就绪，必读 ADR-004；派发消息含 base SHA +
-     端口 env + 落盘纪律；端口 C02 5107/5317/5327、C03 5108/5318/5328、C04 5109/5319/5329）。
-  4. 回收 c01/d01/d02 worktree（验证干净+0未合并后 remove）。
+- **门禁链 begqiaiido 已完成**（exit 0 为链尾 a11y；e2e/visual 各自非零，见下）：
+  e2e 489/492（仅 tablet-768 主题联动×3 浏览器）、visual 3/5（playground 主题基准
+  过期）、a11y 7/7。**画廊 visual 2/2 且基准未重生成＝分片像素等价成立**。
+- **两项根因已判决修复（Lead 集成修正，待提交）**：
+  1. e2e tablet-768：768px 恰为 VitePress 断点——汉堡按钮 <768 才显示、主题开关
+     ≥768 收进 VPNavBarExtra「更多」flyout。214c6cd 只覆盖 desktop/mobile。
+     修复 docs.spec.ts：无可见开关时先查可见汉堡，无则点 `.VPNavBarExtra button`。
+     定向复跑 chromium/firefox/webkit-tablet 3/3 过。
+  2. visual playground light/dark 各 6669px(1%)：demos.ts glob 扫描 examples，
+     C01 合并使首页索引 2→9 条，D02 基准为合并前内容。diff 图实证差异仅列表区，
+     页头/开关/背景像素一致＝合法内容增长非回归。Lead 重生成基准后 visual 5/5、
+     明暗差异 1296000。规则补入 ADR-004 §2（playground 主题基准归 Lead 维护）。
+  修改文件 lint 0/0、typecheck ✓、format:check 全 clean。
+- 下一步：
+  1. 最终全量 e2e 复跑确认 492/492（后台）→ 提交 Lead 集成修正 + 进度落盘。
+  2. 建 c02/c03/c04 worktree（base=当时 integration tip）+ pnpm install（frozen）
+     → **前台并行**派发 3A 三代理（一条消息三个 Agent 调用；任务卡
+     tasks/C02/C03/C04.md 已就绪，必读 ADR-004；派发消息含 base SHA + 端口 env +
+     落盘纪律；端口 C02 5107/5317/5327、C03 5108/5318/5328、C04 5109/5319/5329）。
+  4. ~~回收 c01/d01/d02 worktree~~ **已完成**（门禁链等待期执行）：三分支
+     0 未合并提交核验后 remove；junction/长路径残留用 `\\?\` 前缀 rmdir 清完；
+     p01/p02/p03 同类残留一并清理。`.worktrees/` 现仅剩 integration。
+     分支 fit2/{c01-button,d01-docs-shell,d02-playground,p01-build,p02-theme,p03-testing}
+     保留作存档（tip 见上）。
 
 ## 恢复会话时
 

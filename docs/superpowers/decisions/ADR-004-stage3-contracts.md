@@ -33,6 +33,11 @@ C01（Button/Icon/Divider）经两轮独立评审 ACCEPTED + minor 修复 Lead �
   （`../../../../packages/icons/src/icons/<name>`），禁全量导入。
 - 视觉基准：各任务新增自己的 `visual/components` 用例与基准；**禁触碰他人基准**；
   画廊整页基准（gallery-light/dark.png）由 Lead 在每次合并接线后统一维护。
+- **playground 主题基准（playground-light/dark.png）同由 Lead 合并后维护**：
+  playground 首页演示索引经 `demos.ts` glob 扫描 ui/ai examples，组件任务新增示例
+  即改变首页内容（阶段 2 收尾实证：C01 合并后索引 2→9 条，旧基准 6669px 差异，
+  diff 仅列表区域）。子代理禁重生成该基准；Lead 重生成前须取 diff 图确认差异
+  仅为合法内容增长，且明暗差异像素 > 0 用例仍过。
 
 ## 3. 生成产物纪律（沿用 ADR-003 第 7 节，细化）
 

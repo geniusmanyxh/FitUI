@@ -240,11 +240,17 @@ test('主题联动：站点切换暗色同步 data-fit-theme 与 iframe 命令',
   await expect(frameRoot).toHaveAttribute('data-status', 'ready', { timeout: 10_000 })
   await expect(page.locator('html')).toHaveAttribute('data-fit-theme', 'light')
 
-  // 宽视口 DOM 中有 navbar + 汉堡菜单两个开关（取可见者）；
-  // 窄视口 navbar 开关隐藏且菜单未展开时，先打开汉堡菜单。
+  // ≥1280：navbar 开关直接可见（DOM 中另有汉堡菜单内的隐藏实例，取可见者）；
+  // 768–1279：开关收进 VPNavBarExtra「更多」flyout，先点开触发按钮；
+  // <768：Extra 隐藏、汉堡菜单可见，先展开汉堡菜单。
   const visibleSwitch = page.locator('button.VPSwitchAppearance:visible')
   if ((await visibleSwitch.count()) === 0) {
-    await page.locator('button.VPNavBarHamburger').click()
+    const hamburger = page.locator('button.VPNavBarHamburger:visible')
+    if ((await hamburger.count()) > 0) {
+      await hamburger.click()
+    } else {
+      await page.locator('.VPNavBarExtra button').first().click()
+    }
   }
   await visibleSwitch.first().click()
   await expect(page.locator('html')).toHaveAttribute('data-fit-theme', 'dark')
