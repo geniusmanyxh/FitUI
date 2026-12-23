@@ -2,7 +2,7 @@
 
 ## 当前阶段
 
-阶段 2 进行中：C01 交付、Lead 核验门禁全过（3 个 md 格式修复中）；D01 待合并；D02 minor 修复验证通过、待合并
+阶段 2 进行中：C01 md 格式修复完成（08109ba）、独立两轮评审运行中；D01 待合并；D02 minor 修复验证通过、待合并
 
 ## 任务状态总览
 
@@ -12,7 +12,7 @@
 | P01 | 构建系统、清单、Resolver、Vapor 自动导入、tarball | ACCEPTED（已合并，worktree 已注销） | fit2/p01-build@19cb7d9 |
 | P02 | Tokens、暗色主题、ConfigProvider、useTheme | ACCEPTED（已合并，worktree 已注销） | fit2/p02-theme@f68e3f3 |
 | P03 | Vitest/Vapor 测试宿主/Playwright/视觉 | ACCEPTED（已合并，worktree 已注销） | fit2/p03-testing@2e50893 |
-| C01 | Button/Icon/Divider 样板 | 交付 cfee425，Lead 复跑全过；md 格式修复中 | fit2/c01-button · .worktrees/c01 |
+| C01 | Button/Icon/Divider 样板 | tip 08109ba，Lead 核验全过；独立评审运行中 | fit2/c01-button · .worktrees/c01 |
 | D01 | VitePress 框架与分类隔离 | 复审 ACCEPTED，待合并（tip 27608f0） | fit2/d01-docs-shell · .worktrees/d01 |
 | D02 | Playground/协议/主题基准 | 评审 ACCEPTED+minor 修复验证通过，待合并（tip 1a1ba2d） | fit2/d02-playground · .worktrees/d02 |
 | C02-C11 | 基础组件批次 | BACKLOG | 见任务卡 |
@@ -102,7 +102,10 @@
   非生成器，报告措辞待更正，build:ui 幂等复跑后工作区干净）；视觉快照落盘
   tests/visual/__snapshots__/visual-chromium/ 由冻结 snapshotPathTemplate 决定，
   仅新增 gallery-{light,dark}.png、未触碰 D02 基准，偏差成立。
-  修复完成后 Lead 复跑 format:check，再派新独立两轮评审代理。
+  修复完成（08109ba）：Lead 核验 diff 仅 3 md + C01-report.md（md 部分 64+/64-
+  纯表格对齐，代码块/frontmatter 零改动，git diff --check 通过）；复跑 format:check
+  仅剩 2 基线文件（full.ts/whitelist.ts）。已派全新独立两轮评审代理
+  （arun_6b2badde681d77980313b8d1，运行中，写 reports/C01-review.md）。
 - D01 遗留偏差：apps/docs/vitest.config.ts 本地配置（Lead 合并后考虑并入根 projects）；
   DemoFrame↔真实 Playground 联调留 Lead 合并后验收。
 - 合并预演（Lead，只读 git merge-tree，C01 按当时 tip c558259）：integration×D02、
@@ -113,13 +116,12 @@
 
 ## 当前阻塞
 
-无（D01/D02 待合并；等待 C01 md 格式修复完成通知 → Lead 复跑 format:check → 派 C01 独立两轮评审）
+无（D01/D02 待合并；等待 C01 独立两轮评审完成通知 → 核验 → ACCEPTED 后串行合并）
 
 ## 下一批任务
 
-C01 md 格式修复通知 → Lead 复跑 format:check（应只剩 2 基线文件）→ 派新独立两轮
-评审代理（需求符合性+工程质量，复跑关键门禁，写 reports/C01-review.md）→ C01
-ACCEPTED 后串行 --no-ff 合并 D02（1a1ba2d）→ D01（27608f0）→ C01，每次合并后 Lead
+C01 独立评审完成通知 → Lead 核验（diff 仅评审报告、复跑关键门禁抽查）→ C01
+ACCEPTED 后串行 --no-ff 合并 D02（1a1ba2d）→ D01（27608f0）→ C01（08109ba），每次合并后 Lead
 重跑生成器 → Lead 联调验收（docs:build 含 C01 三页 + DemoFrame↔Playground 真实联调
 + dark≠light 基准 + 全量 verify 14 步；考虑 docs 单测并入根 vitest projects）→
 冻结 C01 设计参考 → 更新 PROGRESS/HANDOFF → 回收 worktree → 阶段3启动 ADR（画廊

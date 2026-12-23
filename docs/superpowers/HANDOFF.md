@@ -83,27 +83,29 @@
 
 ## 阶段 2 评审进展（恢复必读）
 
-- 分支 tip：C01=cfee425（交付，Lead 复跑门禁全过，3 个 md 格式修复中）；
+- 分支 tip：C01=08109ba（md 格式修复完成，Lead 核验通过，独立评审运行中）；
   D01=27608f0（复审 ACCEPTED，待合并）；D02=1a1ba2d（minor 修复验证通过，待合并）。
 - 评审已完成：D01 ACCEPTED（复审报告 27608f0，dist 懒加载取证 + e2e 10/10）；
   D02 ACCEPTED（f077979）+ minor 修复 Lead 验证通过（1a1ba2d，复跑 e2e 21/21 +
   a11y 4/4 + visual 3/3 差异 1296000 基准未变）。C01 Lead 核验：unit 124、e2e 132、
-  a11y 5、visual 4、package 48、treeshake 8、lint/typecheck/build:ui 全过；唯一发现
-  format:check 报其自己的 3 个 md 页（修复中）；修复后复跑 format:check 再派新独立
-  两轮评审。
+  a11y 5、visual 4、package 48、treeshake 8、lint/typecheck/build:ui 全过。
+- C01 md 格式修复（08109ba）Lead 已核验：diff 仅 3 md + C01-report.md（md 部分
+  64 insertions/64 deletions 纯表格对齐，代码块/frontmatter 零改动）；复跑
+  format:check 仅剩 2 个基线文件（full.ts/whitelist.ts）；git diff --check 通过。
+- 合并预演已按最新 tip 重跑（只读 merge-tree）：D02/D01/C01 对 2d49116 均零冲突。
 - 收件箱旧通知「阶段2 worktree 创建沙箱失败」为历史残留——4 个 worktree 均已核实健康，
   无需处理。
   integration=650082c（含 a415a95 生成器格式修复、6ce5e0e 阶段3A任务卡、合并预演零冲突结论）。
 - 运行中后台代理（勿重复派发，等完成通知）：
-  - C01 md 格式修复 = 6e93e6af-fa76-4d5e-8f42-1e4aa00503b4（原开发代理 resume；
-    仅 oxfmt button/divider/icon.md + 更正报告偏差措辞（package.json 是 internal/build
-    exports 同步产物非生成器）；禁跑 playwright/vitest/build）
+  - C01 独立两轮评审 = arun_6b2badde681d77980313b8d1（全新 general-purpose 代理；
+    worktree .worktrees/c01；复跑关键门禁（浏览器类沙箱外 5314/5324）；
+    写 reports/C01-review.md 提交至 fit2/c01-button；已告知 Lead 核验数字与三项偏差裁定）。
 
 - 代理存档 ID（如需修复/追问再 resume）：D01 开发=28a9a302-da1c-4e75-ab3c-08ce0bb7d226；
   D01 评审=748d6661-0936-429c-ae5a-a47fc3763953；D02 评审=6db162a8-533e-4605-b4e5-984c758b6ec9；
   D02 开发/修复=5ab6b0f8-b1a7-47ca-99f4-d542209d0ec9（已完成）；
-  C01 开发=6e93e6af-fa76-4d5e-8f42-1e4aa00503b4（md 格式修复运行中）。
-  C01 独立评审须派新代理（两轮：需求符合性+工程质量），不得 resume 开发代理做评审。
+  C01 开发=6e93e6af-fa76-4d5e-8f42-1e4aa00503b4（md 格式修复已完成 08109ba）。
+  C01 评审如 NEEDS_FIXES：resume 开发代理修复后复审。
 - D01 评审详情与 D02 偏差清单见 PROGRESS.md「阶段 2 评审与修复记录」。
 - 本窗口新增陷阱：新文件先 pnpm exec oxfmt（拒绝含 .. 的路径，用绝对路径）；
   同一 worktree 禁并发浏览器测试进程（跨 worktree 端口隔离可并行）；Read 偶发陈旧，
