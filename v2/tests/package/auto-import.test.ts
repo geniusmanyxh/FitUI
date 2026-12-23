@@ -1,6 +1,7 @@
 import { spawnSync } from 'node:child_process'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
+import { createServer } from 'vite'
 import { beforeAll, describe, expect, it } from 'vitest'
 import { v2Root } from './helpers'
 
@@ -51,5 +52,22 @@ describe('Vapor 自动导入验收（ADR-001 第 8 条失败基线转绿）', ()
   it('无 createAssetComponent("FitProbe") 运行时回退', () => {
     const js = collectJs(resolve(probeRoot, 'dist'))
     expect(js).not.toContain('createAssetComponent("FitProbe"')
+  })
+
+  it('dev 证据：transformRequest 注入 import 且无 createAssetComponent 回退', async () => {
+    const server = await createServer({
+      configFile: resolve(probeRoot, 'vite.config.ts'),
+      server: { port: 5301, strictPort: true },
+      logLevel: 'silent',
+    })
+    try {
+      await server.listen()
+      const result = await server.transformRequest('/src/app.vue')
+      expect(result).not.toBeNull()
+      expect(result!.code).toMatch(/import\s+\w+\s+from\s+["'][^"']*fit-probe\.vue/)
+      expect(result!.code).not.toMatch(/createAssetComponent\(["']FitProbe["']/)
+    } finally {
+      await server.close()
+    }
   })
 })
