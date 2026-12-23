@@ -113,8 +113,9 @@ export function useScrollLock(): { lock(): void; unlock(): void }
    （C02 major：报告 7/7 实为基线数，用例未提交）。
 2. 浏览器自检需临时接线画廊 app.vue 时，**交付前必须 `git checkout` 还原**，
    app.vue 禁提交（Lead 专属，ADR-004 第 2 节）；sections/c0X.vue 照常交付。
-3. 视觉判决 `threshold: 0`（默认 0.2 掩盖淡色缺陷）；`--update-snapshots`
-   容差内不重写，重生成须先删 PNG 并核 diff。
+3. 视觉判决 `threshold: 0`（默认 0.2 掩盖淡色缺陷）；**Playwright 1.66
+   `--update-snapshots` 默认模式=missing（只补缺失、不覆盖既有）**——重生成
+   必须先删 PNG 再跑，并核 diff/目验新基准（3A 收尾实证，补记于第 8 节）。
 4. 新文件先 `pnpm exec oxfmt`（绝对路径）；`import.meta.env.DEV` 须规范成员表达式。
 5. 图标：公开消费路径决策留 R01（ADR-004 第 6 节）；C08 沿用 C03 先例可内联
    必要图标（报告记录清单）。
@@ -124,3 +125,23 @@ export function useScrollLock(): { lock(): void; unlock(): void }
 沿用 ADR-004 第 2/3 节，无例外：任务分支只经生成器再生成并提交自己分支结果；
 Lead 每次合并后统一重生成（build:ui/build:ai → 工作区干净）；画廊整页与
 playground 主题基准归 Lead；子代理只新增自己 `visual/components` 基准。
+
+## 8. 补记（3A 收尾与阶段 4 预批准，Lead）
+
+1. **3A 合并后基准重生成判决（提交 5fb5a1c）**：gallery/playground 明暗 4 张为
+   16 组件分片 + 48 条示例索引的合法内容增长（目验新基准）；c04 明暗 2 张为
+   合并后画廊 CSS 集合变化致分片高度 1404→1405 的 **1px 均匀布局漂移**
+   （diff 图实证整块位移、内容零变化），判合法集成漂移由 Lead 重生成。
+   重生成后 `pnpm test:visual` 11/11、明暗差异 2265120>0。
+   **组件分片基准虽归任务所有，集成期漂移经 Lead 判决后可由 Lead 重生成**，
+   判决证据（diff 图/目验）必须入提交信息或报告。
+2. **阶段 4 公共件预批准**（任务卡已载明，评审重点核对越界）：
+   - C07 新增 `ui/src/overlay/position.ts` 纯函数定位工具（computePosition），
+     接口经 Lead 评审冻结后 C11 复用；overlay/index.ts 冻结接口不变。
+   - C09 仅新增 apps/benchmark Table 两场景（13.7），禁改既有场景/公共配置。
+   - Q01 仅允许 playwright.config.ts 新增 globalSetup 字段 + 新增
+     tests/e2e/global-setup.ts（docs 构建一次共享），其余公共配置禁改。
+   - C11/D03 等引入新第三方依赖一律先经 Lead 批准（锁文件 Lead 专属）。
+3. **阶段 4 端口**：C07 5113/5333/5343、C09 5114/5334/5344、C10 5115/5335/5345、
+   C11 5116/5336/5346、D03 5117/5337/5347（preview 5357）、Q01 5118/5338/5348
+   （AGENTS.md 第五节端口表同步）。

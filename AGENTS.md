@@ -52,17 +52,17 @@ axe-core 4.14.1 · @changesets/cli 3.2.0。Node 24 / pnpm 10.27.0。
   `FitVariant`（solid/outline/soft/ghost/text）、`FitThemeMode`（light/dark/system）。
 - 表单组件统一 `disabled/readonly/size/status`；`defineExpose()` 显式公开；公开 API 中文 JSDoc。
 - 组件目录模板见计划 4.1：index.ts / *.vue / types.ts / component.meta.ts / style/{index,tokens}.css /
-  __tests__ / examples。禁止各组件智能体修改全局入口，导出与导航由生成器基于 component.meta.ts 统一生成。
+  **tests** / examples。禁止各组件智能体修改全局入口，导出与导航由生成器基于 component.meta.ts 统一生成。
 - 组件样式只引用 Design Tokens / 语义变量，禁止硬编码颜色（规格见 specs/design-system.md）。
 
 ## 五、端口与测试资源（计划 10.4）
 
-| 角色 | Playground | Docs | 测试服务 |
-|---|---:|---:|---:|
-| Lead | 5100 | 5200 | 5300 |
-| Agent A | 5101 | 5201 | 5301 |
-| Agent B | 5102 | 5202 | 5302 |
-| Agent C | 5103 | 5203 | 5303 |
+| 角色    | Playground | Docs | 测试服务 |
+| ------- | ---------: | ---: | -------: |
+| Lead    |       5100 | 5200 |     5300 |
+| Agent A |       5101 | 5201 |     5301 |
+| Agent B |       5102 | 5202 |     5302 |
+| Agent C |       5103 | 5203 |     5303 |
 
 环境变量 `FIT_PLAYGROUND_PORT` / `FIT_DOCS_PORT` / `FIT_TEST_PORT`，strictPort。
 开发智能体 Vitest maxWorkers=2、Playwright workers=1；完整浏览器矩阵由 Lead 串行执行。
@@ -71,6 +71,23 @@ axe-core 4.14.1 · @changesets/cli 3.2.0。Node 24 / pnpm 10.27.0。
 D01 dev 5105 / 测试 5315+5325 / docs preview 5335；D02 dev 5106 / 测试 5316+5326。
 Playwright 双 webServer（playground + component-gallery），画廊端口变量
 `FIT_GALLERY_TEST_PORT`（默认 5310）；画廊侧 spec 用 test.use 覆盖 baseURL。
+
+阶段 3/4 端口分配（dev / test / gallery_test，ADR-004 第 4 节、ADR-005 第 1 节）：
+
+| 任务 | dev  | test | gallery_test | 备注                         |
+| ---- | ---- | ---- | ------------ | ---------------------------- |
+| C02  | 5107 | 5317 | 5327         | 已回收                       |
+| C03  | 5108 | 5318 | 5328         | 已回收                       |
+| C04  | 5109 | 5319 | 5329         | 已回收                       |
+| C05  | 5110 | 5330 | 5340         |                              |
+| C06  | 5111 | 5331 | 5341         |                              |
+| C08  | 5112 | 5332 | 5342         |                              |
+| C07  | 5113 | 5333 | 5343         |                              |
+| C09  | 5114 | 5334 | 5344         |                              |
+| C10  | 5115 | 5335 | 5345         | 5335 复用 D01 已退役预览端口 |
+| C11  | 5116 | 5336 | 5346         |                              |
+| D03  | 5117 | 5337 | 5347         | docs preview 5357            |
+| Q01  | 5118 | 5338 | 5348         |                              |
 
 ## 六、TDD 与验收（计划第七、十三章）
 
