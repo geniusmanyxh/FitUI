@@ -1,4 +1,7 @@
+import { computed } from 'vue'
 import { describe, expect, it } from 'vitest'
+import { CONFIG_CONTEXT_KEY } from '@fit-internal/composables'
+import type { FitSize } from '@fit-internal/theme'
 import { mountVapor } from '../../../../../internal/testing/src/mount'
 import FitTag from '../tag.vue'
 
@@ -6,6 +9,18 @@ function root(container: HTMLElement): HTMLElement {
   const el = container.querySelector('.fit-tag')
   expect(el).not.toBeNull()
   return el as HTMLElement
+}
+
+function provideConfigSize(size: FitSize) {
+  return {
+    [CONFIG_CONTEXT_KEY]: {
+      size: computed(() => size),
+      locale: computed(() => 'zh-CN'),
+      primaryColor: computed(() => undefined),
+      resolvedTheme: computed(() => 'light' as const),
+      teleportProps: computed(() => ({ 'data-fit-theme': 'light' as const })),
+    },
+  }
 }
 
 describe('FitTag', () => {
@@ -49,6 +64,25 @@ describe('FitTag', () => {
     await h.setProps({ size: 'lg' })
     expect(el.classList.contains('fit-tag--lg')).toBe(true)
     expect(el.classList.contains('fit-tag--sm')).toBe(false)
+    h.unmount()
+  })
+
+  it('尺寸继承 ConfigProvider（无显式 size 时）', () => {
+    const h = mountVapor(FitTag, { props: { label: 'tag' }, provide: provideConfigSize('lg') })
+    const el = root(h.container)
+    expect(el.classList.contains('fit-tag--lg')).toBe(true)
+    expect(el.classList.contains('fit-tag--md')).toBe(false)
+    h.unmount()
+  })
+
+  it('显式 size 优先于 ConfigProvider', () => {
+    const h = mountVapor(FitTag, {
+      props: { label: 'tag', size: 'sm' },
+      provide: provideConfigSize('lg'),
+    })
+    const el = root(h.container)
+    expect(el.classList.contains('fit-tag--sm')).toBe(true)
+    expect(el.classList.contains('fit-tag--lg')).toBe(false)
     h.unmount()
   })
 

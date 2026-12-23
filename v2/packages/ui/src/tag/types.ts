@@ -8,7 +8,7 @@ export interface FitTagProps {
   color?: FitColor
   /** 视觉变体，默认 solid。 */
   variant?: FitVariant
-  /** 尺寸档位（sm 28 / md 36 / lg 44px），默认 md。 */
+  /** 尺寸档位（sm 28 / md 36 / lg 44px）；缺省回退 ConfigProvider size，再默认 md。 */
   size?: FitSize
   /** 可关闭：渲染带可访问名称的原生关闭按钮，点击发出 close。 */
   closable?: boolean

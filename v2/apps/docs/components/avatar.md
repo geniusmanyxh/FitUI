@@ -74,16 +74,16 @@ const userIcon: FitIconData = {
 
 ## Props
 
-| 属性   | 说明                                          | 类型                                                       | 默认值     |
-| ------ | --------------------------------------------- | ---------------------------------------------------------- | ---------- |
-| src    | 图片地址                                      | `string`                                                   | —          |
-| srcSet | 原生 srcset（多分辨率适配）                   | `string`                                                   | —          |
-| alt    | 图片替代文本；有意义时请提供描述              | `string`                                                   | `''`       |
-| size   | 预设档位 sm/md/lg（28/36/44px）或自定义像素数 | `'sm' \| 'md' \| 'lg' \| number`                           | `'md'`     |
-| shape  | 形状                                          | `'circle' \| 'square'`                                     | `'circle'` |
-| icon   | 图标回退（FitIconData 数据对象）              | `FitIconData`                                              | —          |
-| text   | 文字回退                                      | `string`                                                   | —          |
-| fit    | 图片 object-fit                               | `'fill' \| 'contain' \| 'cover' \| 'none' \| 'scale-down'` | `'cover'`  |
+| 属性   | 说明                                                                          | 类型                                                       | 默认值     |
+| ------ | ----------------------------------------------------------------------------- | ---------------------------------------------------------- | ---------- |
+| src    | 图片地址                                                                      | `string`                                                   | —          |
+| srcSet | 原生 srcset（多分辨率适配）                                                   | `string`                                                   | —          |
+| alt    | 图片替代文本；有意义时请提供描述                                              | `string`                                                   | `''`       |
+| size   | 预设档位 sm/md/lg（28/36/44px）或自定义像素数；缺省回退 ConfigProvider `size` | `'sm' \| 'md' \| 'lg' \| number`                           | `'md'`     |
+| shape  | 形状                                                                          | `'circle' \| 'square'`                                     | `'circle'` |
+| icon   | 图标回退（FitIconData 数据对象）                                              | `FitIconData`                                              | —          |
+| text   | 文字回退                                                                      | `string`                                                   | —          |
+| fit    | 图片 object-fit                                                               | `'fill' \| 'contain' \| 'cover' \| 'none' \| 'scale-down'` | `'cover'`  |
 
 ## Events
 

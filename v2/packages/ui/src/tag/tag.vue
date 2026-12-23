@@ -1,12 +1,14 @@
 <script setup lang="ts" vapor>
-import { computed, useSlots } from 'vue'
+import { computed, hasInjectionContext, inject, useSlots } from 'vue'
+import { CONFIG_CONTEXT_KEY } from '@fit-internal/composables'
+import type { FitSize } from '@fit-internal/theme'
 import type { FitTagProps } from './types'
 
 const {
   label,
   color = 'neutral',
   variant = 'solid',
-  size = 'md',
+  size: sizeProp,
   closable = false,
   disabled = false,
   round = false,
@@ -16,11 +18,15 @@ const {
 const emit = defineEmits<{ close: []; click: [event: MouseEvent] }>()
 const slots = useSlots()
 
+const config = hasInjectionContext() ? inject(CONFIG_CONTEXT_KEY, null) : null
+// 生效尺寸优先级：显式 props > ConfigProvider size > 默认 md（C01 设计参考第 3 条）
+const size = computed<FitSize>(() => sizeProp ?? config?.size.value ?? 'md')
+
 const rootClass = computed(() => [
   'fit-tag',
   `fit-tag--${color}`,
   `fit-tag--${variant}`,
-  `fit-tag--${size}`,
+  `fit-tag--${size.value}`,
   {
     'is-disabled': disabled,
     'is-round': round,

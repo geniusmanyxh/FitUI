@@ -9,7 +9,7 @@ export interface FitAvatarProps {
   srcSet?: string
   /** 图片替代文本，默认空串（装饰性头像）；有意义时请提供描述。 */
   alt?: string
-  /** 尺寸：预设档位 sm/md/lg（28/36/44px）或自定义像素数，默认 md。 */
+  /** 尺寸：预设档位 sm/md/lg（28/36/44px）或自定义像素数；缺省回退 ConfigProvider size，再默认 md。 */
   size?: FitSize | number
   /** 形状，默认 circle。 */
   shape?: 'circle' | 'square'

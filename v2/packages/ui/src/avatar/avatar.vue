@@ -1,5 +1,7 @@
 <script setup lang="ts" vapor>
-import { computed, ref, watch } from 'vue'
+import { computed, hasInjectionContext, inject, ref, watch } from 'vue'
+import { CONFIG_CONTEXT_KEY } from '@fit-internal/composables'
+import type { FitSize } from '@fit-internal/theme'
 import { FitIcon } from '../icon'
 import type { FitAvatarProps } from './types'
 
@@ -7,7 +9,7 @@ const {
   src,
   srcSet,
   alt = '',
-  size = 'md',
+  size: sizeProp,
   shape = 'circle',
   icon,
   text,
@@ -24,19 +26,23 @@ watch(
   },
 )
 
+const config = hasInjectionContext() ? inject(CONFIG_CONTEXT_KEY, null) : null
+// 生效尺寸优先级：显式 props（含数字）> ConfigProvider size > 默认 md（C01 设计参考第 3 条）
+const size = computed<FitSize | number>(() => sizeProp ?? config?.size.value ?? 'md')
+
 const showImage = computed(() => !!src && !hasError.value)
-const isPreset = computed(() => typeof size !== 'number')
+const isPreset = computed(() => typeof size.value !== 'number')
 
 const rootClass = computed(() => [
   'fit-avatar',
   `fit-avatar--${shape}`,
-  isPreset.value ? `fit-avatar--${size}` : undefined,
+  isPreset.value ? `fit-avatar--${size.value}` : undefined,
 ])
 
 // 数字尺寸：宽高为像素值，文字随尺寸折半缩放
 const rootStyle = computed(() =>
-  typeof size === 'number'
-    ? { width: `${size}px`, height: `${size}px`, fontSize: `${size / 2}px` }
+  typeof size.value === 'number'
+    ? { width: `${size.value}px`, height: `${size.value}px`, fontSize: `${size.value / 2}px` }
     : undefined,
 )
 

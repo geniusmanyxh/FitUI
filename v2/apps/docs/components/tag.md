@@ -98,7 +98,7 @@ function remove(index: number) {
 | label       | 标签文本（default 插槽优先覆盖）                                           | `string`                                                                 | —           |
 | color       | 语义色                                                                     | `'neutral' \| 'primary' \| 'success' \| 'warning' \| 'danger' \| 'info'` | `'neutral'` |
 | variant     | 视觉变体                                                                   | `'solid' \| 'outline' \| 'soft' \| 'ghost' \| 'text'`                    | `'solid'`   |
-| size        | 尺寸档位（sm 28 / md 36 / lg 44px）                                        | `'sm' \| 'md' \| 'lg'`                                                   | `'md'`      |
+| size        | 尺寸档位（sm 28 / md 36 / lg 44px）；缺省回退 ConfigProvider `size`        | `'sm' \| 'md' \| 'lg'`                                                   | `'md'`      |
 | closable    | 可关闭：渲染带可访问名称的原生关闭按钮                                     | `boolean`                                                                | `false`     |
 | disabled    | 禁用：关闭按钮原生禁用、根节点 aria-disabled；close 不发出，click 仍发出   | `boolean`                                                                | `false`     |
 | round       | 全圆角胶囊形                                                               | `boolean`                                                                | `false`     |

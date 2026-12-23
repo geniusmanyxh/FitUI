@@ -1,4 +1,7 @@
+import { computed } from 'vue'
 import { describe, expect, it } from 'vitest'
+import { CONFIG_CONTEXT_KEY } from '@fit-internal/composables'
+import type { FitSize } from '@fit-internal/theme'
 import { mountVapor } from '../../../../../internal/testing/src/mount'
 import FitAvatar from '../avatar.vue'
 
@@ -8,6 +11,18 @@ function root(container: HTMLElement): HTMLElement {
   const el = container.querySelector('.fit-avatar')
   expect(el).not.toBeNull()
   return el as HTMLElement
+}
+
+function provideConfigSize(size: FitSize) {
+  return {
+    [CONFIG_CONTEXT_KEY]: {
+      size: computed(() => size),
+      locale: computed(() => 'zh-CN'),
+      primaryColor: computed(() => undefined),
+      resolvedTheme: computed(() => 'light' as const),
+      teleportProps: computed(() => ({ 'data-fit-theme': 'light' as const })),
+    },
+  }
 }
 
 describe('FitAvatar', () => {
@@ -128,6 +143,22 @@ describe('FitAvatar', () => {
     await h.setProps({ size: 'lg' })
     expect(el.classList.contains('fit-avatar--lg')).toBe(true)
     await h.setProps({ size: 40 })
+    expect(el.classList.contains('fit-avatar--lg')).toBe(false)
+    expect(el.style.width).toBe('40px')
+    h.unmount()
+  })
+
+  it('尺寸继承 ConfigProvider（无显式 size 时）', () => {
+    const h = mountVapor(FitAvatar, { slots: { default: '占' }, provide: provideConfigSize('lg') })
+    const el = root(h.container)
+    expect(el.classList.contains('fit-avatar--lg')).toBe(true)
+    expect(el.classList.contains('fit-avatar--md')).toBe(false)
+    h.unmount()
+  })
+
+  it('显式数字 size 优先于 ConfigProvider（不加档位类）', () => {
+    const h = mountVapor(FitAvatar, { props: { size: 40 }, provide: provideConfigSize('lg') })
+    const el = root(h.container)
     expect(el.classList.contains('fit-avatar--lg')).toBe(false)
     expect(el.style.width).toBe('40px')
     h.unmount()
