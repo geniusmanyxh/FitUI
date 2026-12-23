@@ -4,6 +4,22 @@
   "categories": {
     "basic": [
       {
+        "name": "FitAvatar",
+        "dir": "avatar",
+        "docs": "components/avatar",
+        "description": "头像：图片/图标/文字回退链、尺寸与形状（circle/square）、加载失败回退",
+        "examples": ["basic", "fallback"],
+        "status": "stable"
+      },
+      {
+        "name": "FitBadge",
+        "dir": "badge",
+        "docs": "components/badge",
+        "description": "徽标：数值/小红点、max 溢出、独立使用与包裹模式、语义色",
+        "examples": ["basic", "dot", "max"],
+        "status": "stable"
+      },
+      {
         "name": "FitButton",
         "dir": "button",
         "docs": "components/button",
@@ -33,6 +49,22 @@
         "docs": "components/icon",
         "description": "图标：单个图标对象或显式注册名，currentColor 继承，尺寸档位与可访问名称",
         "examples": ["basic"],
+        "status": "stable"
+      },
+      {
+        "name": "FitProgress",
+        "dir": "progress",
+        "docs": "components/progress",
+        "description": "进度条：线形/环形/仪表盘、百分比与状态色、自定义格式、不确定态与条纹",
+        "examples": ["basic", "circle", "custom"],
+        "status": "stable"
+      },
+      {
+        "name": "FitTag",
+        "dir": "tag",
+        "docs": "components/tag",
+        "description": "标签：语义色 × 变体 × 尺寸，可关闭、图标插槽、圆角与高亮边框",
+        "examples": ["basic", "variants", "closable"],
         "status": "stable"
       }
     ],

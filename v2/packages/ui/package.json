@@ -24,6 +24,10 @@
     "./vite": "./src/vite/index.ts",
     "./style": "./src/style.ts",
     "./theme": "./src/theme.ts",
+    "./avatar": "./src/avatar/index.ts",
+    "./avatar/style.css": "./src/avatar/style/index.css",
+    "./badge": "./src/badge/index.ts",
+    "./badge/style.css": "./src/badge/style/index.css",
     "./button": "./src/button/index.ts",
     "./button/style.css": "./src/button/style/index.css",
     "./config-provider": "./src/config-provider/index.ts",
@@ -32,6 +36,10 @@
     "./divider/style.css": "./src/divider/style/index.css",
     "./icon": "./src/icon/index.ts",
     "./icon/style.css": "./src/icon/style/index.css",
+    "./progress": "./src/progress/index.ts",
+    "./progress/style.css": "./src/progress/style/index.css",
+    "./tag": "./src/tag/index.ts",
+    "./tag/style.css": "./src/tag/style/index.css",
     "./package.json": "./package.json"
   },
   "publishConfig": {
@@ -54,6 +62,16 @@
       },
       "./style": "./dist/style.css",
       "./theme": "./dist/theme.css",
+      "./avatar": {
+        "types": "./dist/avatar/index.d.ts",
+        "import": "./dist/avatar/index.js"
+      },
+      "./avatar/style.css": "./dist/avatar/style.css",
+      "./badge": {
+        "types": "./dist/badge/index.d.ts",
+        "import": "./dist/badge/index.js"
+      },
+      "./badge/style.css": "./dist/badge/style.css",
       "./button": {
         "types": "./dist/button/index.d.ts",
         "import": "./dist/button/index.js"
@@ -74,6 +92,16 @@
         "import": "./dist/icon/index.js"
       },
       "./icon/style.css": "./dist/icon/style.css",
+      "./progress": {
+        "types": "./dist/progress/index.d.ts",
+        "import": "./dist/progress/index.js"
+      },
+      "./progress/style.css": "./dist/progress/style.css",
+      "./tag": {
+        "types": "./dist/tag/index.d.ts",
+        "import": "./dist/tag/index.js"
+      },
+      "./tag/style.css": "./dist/tag/style.css",
       "./package.json": "./package.json"
     }
   },
