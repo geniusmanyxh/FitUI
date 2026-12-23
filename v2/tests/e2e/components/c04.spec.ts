@@ -91,12 +91,15 @@ test('Radio：点击互斥与同名组方向键切换', async ({ page }) => {
   await expect(page.getByTestId('radio-basic-state')).toHaveText('pro')
   await page.keyboard.press('ArrowLeft')
   await expect(page.getByTestId('radio-basic-state')).toHaveText('free')
-  // readonly 阻断选择但保持可聚焦
+  // readonly 阻断选择但保持可聚焦（只读经 aria-disabled 传达，不设原生 disabled）。
+  // Playwright 视 aria-disabled 控件的 label 为 disabled，force 保留真实指针点击语义
   const readonly = page.getByTestId('radio-readonly')
-  await readonly.click()
+  await readonly.click({ force: true })
   await expect(page.getByTestId('radio-basic-state')).toHaveText('free')
   await expect(readonly).toHaveClass(/is-readonly/)
-  await expect(readonly.locator('input')).toBeEnabled()
+  await expect(readonly.locator('input')).toHaveAttribute('aria-disabled', 'true')
+  await readonly.locator('input').focus()
+  await expect(readonly.locator('input')).toBeFocused()
 })
 
 test('RadioGroup：互斥、方向键与禁用项', async ({ page }) => {

@@ -110,6 +110,7 @@ defineExpose({
       :checked="checked"
       :disabled="disabled"
       :name="name"
+      :aria-disabled="readonly ? 'true' : undefined"
       :aria-invalid="status === 'error' ? 'true' : undefined"
       :aria-describedby="formItem?.describedBy.value"
     />

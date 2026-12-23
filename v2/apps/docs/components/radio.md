@@ -49,16 +49,16 @@ FitRadioGroup 的 `v-model` 承载选中值，组内自动生成唯一原生 `na
 
 ### FitRadio
 
-| 属性       | 说明                                       | 类型                                | 默认值                                   |
-| ---------- | ------------------------------------------ | ----------------------------------- | ---------------------------------------- |
-| modelValue | 选中值（v-model）；组内由组承载            | `string \| number \| boolean`       | —                                        |
-| value      | 本选项的值（必填，与 modelValue 全等比较） | `string \| number \| boolean`       | —                                        |
-| label      | 标签文本（默认插槽优先）                   | `string`                            | —                                        |
-| disabled   | 禁用（原生 disabled，阻断选择）            | `boolean`                           | `false`（可继承组 / FormItem）           |
-| readonly   | 只读（`is-readonly`，阻断选择但可聚焦）    | `boolean`                           | `false`                                  |
-| size       | 尺寸档位                                   | `'sm' \| 'md' \| 'lg'`              | `'md'`（可继承组 / FormItem / 全局配置） |
-| status     | 校验状态（边框着色）                       | `'error' \| 'success' \| 'warning'` | —（可继承 FormItem）                     |
-| name       | 原生 input name；组内自动使用组的唯一 name | `string`                            | —                                        |
+| 属性       | 说明                                                      | 类型                                | 默认值                                   |
+| ---------- | --------------------------------------------------------- | ----------------------------------- | ---------------------------------------- |
+| modelValue | 选中值（v-model）；组内由组承载                           | `string \| number \| boolean`       | —                                        |
+| value      | 本选项的值（必填，与 modelValue 全等比较）                | `string \| number \| boolean`       | —                                        |
+| label      | 标签文本（默认插槽优先）                                  | `string`                            | —                                        |
+| disabled   | 禁用（原生 disabled，阻断选择）                           | `boolean`                           | `false`（可继承组 / FormItem）           |
+| readonly   | 只读（`is-readonly` + `aria-disabled`，阻断选择但可聚焦） | `boolean`                           | `false`                                  |
+| size       | 尺寸档位                                                  | `'sm' \| 'md' \| 'lg'`              | `'md'`（可继承组 / FormItem / 全局配置） |
+| status     | 校验状态（边框着色）                                      | `'error' \| 'success' \| 'warning'` | —（可继承 FormItem）                     |
+| name       | 原生 input name；组内自动使用组的唯一 name                | `string`                            | —                                        |
 
 生效值优先级：显式 props > RadioGroup 上下文 > FormItem 上下文 > FitConfigProvider（仅 size）> 组件默认。
 
@@ -117,7 +117,9 @@ FitRadioGroup：无。
 - 原生 `<input type="radio">` 承载语义与键盘：同名组内方向键切换互斥、Space 选中、Tab 进出组。
 - 组容器 `role="radiogroup"`；组内自动生成唯一 `name`，无需手动管理 roving tabindex。
 - `disabled` 走原生属性；`readonly` 经 `is-readonly` 状态类标识并阻断选择，保持可聚焦。
-  原生 radio 角色不支持 `aria-readonly`（axe aria-allowed-attr），故只读语义不经该属性传达。
+  原生 radio 角色不支持 `aria-readonly`（axe aria-allowed-attr），只读改经
+  `aria-disabled="true"` 传达：辅助技术会播报"不可用"（近似只读语义，属有意取舍）；
+  不设原生 `disabled`，保持可聚焦、值可被读取。
 - `status="error"` 标注 `aria-invalid`；置于 FitFormItem 内时错误提示经 `aria-describedby` 关联。
 - `focus-visible` 显示 2px 焦点环、外偏移 2px；装饰性圆点 `aria-hidden`。
 

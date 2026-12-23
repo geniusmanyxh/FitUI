@@ -120,14 +120,17 @@ describe('FitRadio', () => {
     h.unmount()
   })
 
-  it('readonly：is-readonly、阻断选择但保持可聚焦（radio 不支持 aria-readonly）', () => {
+  it('readonly：is-readonly + aria-disabled，阻断选择但保持可聚焦（radio 不支持 aria-readonly）', async () => {
     const h = mountVapor(FitRadio, { props: { modelValue: 'a', value: 'b', readonly: true } })
     const el = input(h.container)
     expect(root(h.container).classList.contains('is-readonly')).toBe(true)
+    expect(el.getAttribute('aria-disabled')).toBe('true')
     expect(el.hasAttribute('aria-readonly')).toBe(false)
     expect(el.disabled).toBe(false)
     root(h.container).click()
     expect(h.emitted()['update:modelValue']).toBeUndefined()
+    await h.setProps({ readonly: false })
+    expect(el.hasAttribute('aria-disabled')).toBe(false)
     h.unmount()
   })
 
