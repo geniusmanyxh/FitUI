@@ -2,7 +2,7 @@
 
 ## 当前阶段
 
-阶段 2 收尾：三任务已串行合并（integration tip 4e84758）；verify 前 11 步 PASS，e2e 测试本身 410 passed+39 webkit flaky 但 pnpm 瞬时错误 exit 1，待复跑 e2e/visual/a11y + 画廊分片重构 + docs 单测并入 → 阶段 3A
+阶段 2 收尾：e2e 复跑定位 82 确定性失败（clipboard 权限 80 + 主题开关 2）并已修复（214c6cd）；画廊分片重构 + docs 单测并入根 projects 完成（1fb384c，unit 142/142）；全量浏览器门禁链（e2e→visual→a11y）后台运行中 → 阶段 3A
 
 ## 任务状态总览
 
@@ -12,9 +12,9 @@
 | P01 | 构建系统、清单、Resolver、Vapor 自动导入、tarball | ACCEPTED（已合并，worktree 已注销） | fit2/p01-build@19cb7d9 |
 | P02 | Tokens、暗色主题、ConfigProvider、useTheme | ACCEPTED（已合并，worktree 已注销） | fit2/p02-theme@f68e3f3 |
 | P03 | Vitest/Vapor 测试宿主/Playwright/视觉 | ACCEPTED（已合并，worktree 已注销） | fit2/p03-testing@2e50893 |
-| C01 | Button/Icon/Divider 样板 | tip a914254，评审 ACCEPTED + minor 修复 Lead 复跑全过；待合并 | fit2/c01-button · .worktrees/c01 |
-| D01 | VitePress 框架与分类隔离 | 复审 ACCEPTED，待合并（tip 27608f0） | fit2/d01-docs-shell · .worktrees/d01 |
-| D02 | Playground/协议/主题基准 | 评审 ACCEPTED+minor 修复验证通过，待合并（tip 1a1ba2d） | fit2/d02-playground · .worktrees/d02 |
+| C01 | Button/Icon/Divider 样板 | ACCEPTED（已合并 4e84758，设计参考经 ADR-004 冻结） | fit2/c01-button@a914254 · .worktrees/c01 待回收 |
+| D01 | VitePress 框架与分类隔离 | ACCEPTED（已合并 2ad61d7；全矩阵 e2e 缺陷由 Lead 集成修正 214c6cd） | fit2/d01-docs-shell@27608f0 · .worktrees/d01 待回收 |
+| D02 | Playground/协议/主题基准 | ACCEPTED（已合并 93bed12） | fit2/d02-playground@1a1ba2d · .worktrees/d02 待回收 |
 | C02-C11 | 基础组件批次 | BACKLOG | 见任务卡 |
 | A01-A03 | AI 组件 | BACKLOG | 见任务卡 |
 | D03-D05 | 文档总览/AI 文档/主题编辑器 | BACKLOG | 见任务卡 |
@@ -125,18 +125,42 @@
   「每次合并后 Lead 重跑生成器」规则处理。C01/D02 后续新提交不改变此预判的可信度，
   合并时以实际 merge 结果为准。
 
+## 阶段 2 收尾记录（Lead 集成修正）
+
+- **e2e 复跑判决（492 用例）**：410 passed / 82 failed（1.1h），全部确定性失败，非 flaky：
+  1. 80 例 = docs.spec `test.use({ permissions: ['clipboard-*'] })` 作用于全项目，
+     而 clipboard 权限授予仅 Chromium 支持，firefox/webkit 4 视口 × 10 用例在
+     newContext 即抛 `Unknown permission`。D01 自检只跑 chromium-desktop，全矩阵从未绿。
+  2. 2 例 = 主题联动用例 `button.VPSwitchAppearance`：chromium-tablet 命中 navbar+汉堡
+     菜单两个实例（strict violation）；chromium-mobile navbar 开关隐藏且菜单未展开（超时）。
+- **pnpm "playwright not found"  mystery 已破**：对照实验（exec node -e "process.exit(1)"）
+  证明 pnpm recursive exec 对子进程非零退出统一报 ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL，
+  playwright 场景措辞误为 "not found"。两轮报错均为测试失败退出码的误报，bin 从未丢失。
+  上轮「410 passed+39 flaky」记录不完整，实为同类确定性失败。
+- **修复（214c6cd，Lead 集成修正，仅改 tests/e2e/docs/docs.spec.ts）**：
+  clipboard 权限仅 chromium 经 beforeEach grantPermissions；firefox/webkit 注入
+  writeText 决议桩（拒绝用例自身的后注册桩覆盖之，不受影响）；主题开关取
+  `:visible` 实例，无可见实例时先点 `button.VPNavBarHamburger` 展开菜单。
+- **画廊分片重构 + docs 单测并入（1fb384c）**：sections/c01.vue 提取（六 section
+  fragment 根，DOM 与原版一致，图标相对路径五级上溯）；app.vue 改 Lead 接线层
+  （主题/页头/main 外壳/共享 .fit-gallery__* 样式保留）；根 vitest 新增 docs-bridge
+  project（root apps/docs、jsdom、shared alias 源码、无 vue 插件），删 apps/docs
+  本地 vitest.config.ts。**unit 142/142（125+17）**、typecheck 0 错、lint 0/0、
+  format:check 全 clean、画廊 build ✓（fragment 编译通过）。像素级等价待 visual 4/4 验证。
+- 观察项（不立案，留 Q01 评估）：docs.spec 每项目 beforeAll 现场 build docs + 冷启动
+  preview（12 次重复构建），是全量 e2e 1.1h 的主因；可改 globalSetup 一次构建。
+
 ## 当前阻塞
 
-无（合并完成；Lead 复跑 e2e/visual/a11y + 画廊分片重构 + docs 单测并入进行中）
+无（全量浏览器门禁链后台运行中：e2e→visual→a11y，command begqiaiido）
 
 ## 下一批任务
 
-串行 --no-ff 合并 D02（1a1ba2d）→ D01（27608f0）→ C01（a914254），每次合并后 Lead
-重跑生成器 → Lead 联调验收（docs:build 含 C01 三页 + DemoFrame↔Playground 真实联调
-+ dark≠light 基准 + 全量 verify 14 步；考虑 docs 单测并入根 vitest projects）→
-冻结 C01 设计参考 → 更新 PROGRESS/HANDOFF → 回收 worktree → 阶段3启动 ADR（画廊
-分片接线 + 生成产物规则 + 端口，参照 C01 最终 app.vue 结构）→ 派发 C02/C03/C04
-（任务卡已就绪，端口 5107-5109/5317-5319/5327-5329）。
+门禁链通知到达 → 核验（e2e 应 492 全过；visual 4/4 且画廊基准不重生成＝分片像素等价；
+a11y 全过）→ DemoFrame↔真实 Playground 联调抽查 + dark≠light 基准确认 → 更新进度提交
+→ 建 c02/c03/c04 worktree（base=当时 integration tip）+ pnpm install → **前台并行**派发
+3A 三代理（任务卡已就绪，必读 ADR-004；端口 C02 5107/5317/5327、C03 5108/5318/5328、
+C04 5109/5319/5329，env 显式注入）→ 回收 c01/d01/d02 worktree。
 
 ## 测试结果
 

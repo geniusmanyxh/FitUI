@@ -92,8 +92,8 @@
   "playwright not found"（internal/testing），但 playwright 实际跑完：
   **410 passed + 39 webkit docs.spec 用例 flaky（重试全过），耗时 1.2h（异常偏长）**。
   事后 pnpm --filter @fit-internal/testing exec playwright --version 正常（1.66.1），
-  .bin/playwright 存在 → 判定瞬时故障，须复跑 e2e；visual/a11y 因 verify 中断未跑。
-  webkit docs 39 用例系统性 flaky 记观察项（疑 preview 冷启动超时），复跑仍现则立案。
+  .bin/playwright 存在 → 当时判定瞬时故障（**已被推翻**：见下「阶段 2 收尾已完成项」，
+  实为 pnpm 对测试失败退出码的误报 + 82 确定性失败，已修复 214c6cd）。
 - ADR-004（阶段 3 启动契约）已写：C01 设计参考冻结、画廊 sections/<task>.vue 分片
   （app.vue Lead 专属接线）、生成产物纪律、端口 env 注入、协同教训、图标消费维持现状、
   docs 单测并入根 projects 决定。
@@ -140,21 +140,32 @@
   同一 worktree 禁并发浏览器测试进程（跨 worktree 端口隔离可并行）；Read 偶发陈旧，
   以 git diff 为准；任务分支 format:check 会报 packages/ai/src/full.ts 与
   generated/whitelist.ts 两文件（基线既有，integration a415a95 已修复，不计入子代理问题）。
-- 下一步（阶段 2 收尾 → 阶段 3A）：
-  1. 复跑 test:e2e（沙箱外、默认端口 5303/5310、无并发；上次 410 passed+39 flaky
-     但 pnpm 瞬时错误 exit 1）→ 串行 test:visual、test:a11y。e2e 若再报 pnpm
-     "playwright not found" 查 .bin shim/回收站干扰；webkit docs 系统性 flaky 复现则立案。
-  2. 画廊分片重构（Lead 专属）：提取 sections/c01.vue（C01 六 section+局部状态），
-     app.vue 改接线层（主题/页头/共享样式保留），像素级等价 → test:visual 4/4 不重生成基准。
-  3. docs 单测并入根 vitest projects（新增 docs-bridge project：root apps/docs、
-     include .vitepress/theme/__tests__、alias @fit-internal/shared→源码、jsdom、
-     无 vue 插件；纯协议模块无 Vue 依赖）；test:unit 总数将增加。
-  4. DemoFrame↔真实 Playground 联调抽查 + dark≠light 基准确认（docs:build 已 PASS）。
-  5. 提交 ADR-004+重构+进度 → 建 c02/c03/c04 worktree（base=当时 integration tip）
-     + pnpm install（frozen）→ 派发 3A 三代理（**前台并行优先**，一条消息三个 Agent
-     调用；任务卡 tasks/C02/C03/C04.md 已就绪；端口 C02 5107/5317/5327、
-     C03 5108/5318/5328、C04 5109/5319/5329，env 显式注入）。
-  6. 回收 c01/d01/d02 worktree（阶段 3 启动后）。
+- 阶段 2 收尾已完成项（Lead，提交 1fb384c + 214c6cd）：
+  1. **e2e 复跑判决**：492 用例 410 passed / 82 failed，全确定性：80 例 clipboard
+     权限仅 Chromium 支持（firefox/webkit newContext 抛 Unknown permission）+
+     2 例 VPSwitchAppearance 窄视口双实例/隐藏。D01 自检只跑 chromium-desktop 所致。
+  2. **pnpm "playwright not found" 已破**：对照实验证明是 pnpm recursive exec 对子进程
+     非零退出的误报措辞，bin 从未丢失；无需查 shim/回收站。上轮记录不完整。
+  3. **修复 214c6cd**（仅 docs.spec.ts）：clipboard 仅 chromium grantPermissions，
+     firefox/webkit 注入 writeText 决议桩（拒绝用例后注册桩覆盖）；主题开关取
+     :visible 实例，无则先点 button.VPNavBarHamburger。
+  4. **画廊分片 1fb384c**：sections/c01.vue（fragment 根 DOM 等价）+ app.vue Lead
+     接线层；docs-bridge 并入根 vitest projects、删 apps/docs 本地配置。
+     unit 142/142、typecheck/lint/format 全过、画廊 build ✓。像素等价待 visual 验证。
+  5. 观察项留 Q01：docs.spec 每项目 beforeAll 重复 build docs（12 次）是 1.1h 主因。
+- **运行中后台命令（勿重复启动）**：begqiaiido = `pnpm test:e2e; pnpm test:visual;
+  pnpm test:a11y`（integration/v2，沙箱外，默认端口 5303/5310/5335，retries=0），
+  输出 C:\Users\16245\AppData\Roaming\Trae CN\ModularData\ai-agent\command-execution\
+  ce92ae5bd2e504e1f48b8fa0d48e81ab\output.log，等完成通知。
+- 下一步（门禁通知到达后）：
+  1. 核验：e2e 应 492 全过；visual 4/4 且画廊基准未重生成（＝分片像素等价）；a11y 全过。
+     若 theme-baseline/gallery 视觉失败＝分片不等价，查 DOM 差异修复，禁重生成基准。
+  2. DemoFrame↔真实 Playground 联调抽查 + dark≠light 基准确认。
+  3. 更新 PROGRESS/HANDOFF 并提交 → 建 c02/c03/c04 worktree（base=当时 integration
+     tip）+ pnpm install（frozen）→ **前台并行**派发 3A 三代理（一条消息三个 Agent
+     调用；任务卡 tasks/C02/C03/C04.md 已就绪，必读 ADR-004；派发消息含 base SHA +
+     端口 env + 落盘纪律；端口 C02 5107/5317/5327、C03 5108/5318/5328、C04 5109/5319/5329）。
+  4. 回收 c01/d01/d02 worktree（验证干净+0未合并后 remove）。
 
 ## 恢复会话时
 
