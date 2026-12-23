@@ -50,6 +50,38 @@
 4. **ai 分组暂无示例**：首页 ai 分组显示「暂无示例」占位，待后续任务补充 AI 组件演示。
 5. 父级通知的「阶段2 worktree 创建失败」与本任务无关：`.worktrees/d02` 已就绪并全程在其中工作。
 
+## 评审后修复（3 项 minor，TDD 红→绿）
+
+针对独立评审的 minor#1 / #5 / #3（#2 / #4 按任务卡不处理）：
+
+### minor#1：parentOrigin 规范化（`src/protocol.ts`）
+
+- 新增 `resolveParentOrigin(raw)`：`new URL(raw)` 解析，仅接受 `http:`/`https:` 并返回 `url.origin`；`'*'`、不可解析串（如 `abc`）或解析异常一律置 `null`，等同未声明——出站静默、入站拒绝。
+- 修复前实测：`parentOrigin=*` 时 `demo:ready` 照常广播（`postMessage` 通配目标）；`parentOrigin=abc` 时 `postMessage` 抛 `SyntaxError` 导致应用白屏。
+- 新增 e2e 2 例（`protocol.spec.ts`，`'*'`/`'abc'` 各一）：出站事件数 0、入站 `update-theme` 拒绝仍 light、未知 ID 错误态正常渲染且 `pageerror`/未处理 Promise 拒绝均为 0。
+
+### minor#5：畸形转义路径回落首页（`src/router.ts`）
+
+- `parseRoute` 对 `decodeURIComponent` 加 try/catch，URIError 时回落 `{ name: 'home' }`。
+- 测试过程中的发现：整页加载 `/demo/%` 会被 vite dev server 以 404 空响应拒绝（服务器端 URI 解码失败，请求到不了应用），故用例改为先加载首页、再经 `pushState + popstate` 触发客户端路由解析——这才是 `parseRoute` 面对畸形转义的真实触发路径。旧实现下该用例捕获 `[URIError: URI malformed]`（RED 证据），修复后路由回落首页、无 pageerror。
+- 新增 e2e 1 例（`routing.spec.ts`）。
+
+### minor#3：嵌入模式防闪烁不读持久化（`index.html` + `src/theme.ts`）
+
+- `index.html` 防闪烁脚本：`?theme=light|dark` 优先；否则仅在**未声明 `parentOrigin`** 时才走 localStorage（含 `system`）分支，嵌入模式缺省 light。
+- 额外发现（仅改 index.html 不够）：`packages/composables` 的 `createThemeContext` 无论 `persist` 与否都会先读 localStorage（`persist` 只控制回写）。因此 `theme.ts` 同步修复：`initialTheme = urlTheme ?? (embedded ? 'light' : null)`，嵌入且无 `?theme` 时显式覆盖为 light（`persist=false` 不回写存储）。未改动 packages 源码。
+- 新增 e2e 1 例（`theme.spec.ts`）：预置 `fit-theme=dark` 后嵌入访问，断言最终 `data-fit-theme=light` 且 MutationObserver 记录的主题历史为 `['light']`（无暗色闪烁帧）。
+
+### 修复后验证（实际命令与结果）
+
+- RED：新增 4 例全部因行为缺失失败（`'*'` 仍发 ready / `'abc'` SyntaxError 白屏 / URIError pageerror / 嵌入误用持久化 dark），旧 17 例通过。
+- GREEN：`pnpm --filter @fit-internal/testing exec playwright test --config=../../playwright.config.ts --project=chromium-desktop-1440 tests/e2e/playground tests/e2e/smoke.spec.ts` → **21/21 通过**（28.2s）。
+- a11y：同前缀 `--project=a11y-chromium tests/accessibility/playground.spec.ts` → **4/4 通过**（15.1s）。
+- 视觉：`pnpm test:visual` 验证模式 → **3/3 通过**（13.9s），输出 `明暗基准差异像素数: 1296000`，基准 PNG 未重生成、无 git 变更。
+- `pnpm lint`（0 警告 0 错误）/ `pnpm typecheck` / `pnpm --filter @fit-apps/playground build`（952ms，index.js 77.92 kB，gzip 30.03 kB）全部通过。
+- `pnpm exec oxfmt` 已格式化全部改动文件；`pnpm format:check` 仅剩基线既有的 `packages/ai/src/full.ts`、`packages/ai/src/generated/whitelist.ts` 两处偏差（不属本任务范围，未修）。
+- 本轮浏览器测试运行器未误改 packages/ai 文件；测试端口 5316/5326 已确认释放。
+
 ## 阻塞
 
 无。
