@@ -63,6 +63,15 @@
 - 端口：C01 5104/5314/5324；D01 5105/5315/5325/preview5335；D02 5106/5316/5326。
 - 合并后 Lead 验收：docs:build（含 C01 三页）、DemoFrame↔Playground 真实联调、
   dark≠light 基准、全量 verify；随后冻结 C01 设计参考供阶段3+ 引用。
+- 阶段2启动提交：beb3c80。三 worktree 依赖已装好。
+- 已派发并行开发子代理（general-purpose，后台）：
+  C01=6e93e6af-fa76-4d5e-8f42-1e4aa00503b4；
+  D01=28a9a302-da1c-4e75-ab3c-08ce0bb7d226；
+  D02=5ab6b0f8-b1a7-47ca-99f4-d542209d0ec9。
+  完成通知到达后：先核对其报告证据（git log/diff + 复跑关键测试，浏览器测试沙箱外），
+  再派独立评审（两轮：需求符合性+工程质量），修复后串行 --no-ff 合并
+  fit2/integration（顺序建议 D02→D01→C01 或按依赖），Lead 联调验收+全量 verify，
+  更新 PROGRESS/HANDOFF/ADR，回收 worktree，进入阶段3A（C02/C03/C04）。
 
 ## 阶段 2 关键约定
 
