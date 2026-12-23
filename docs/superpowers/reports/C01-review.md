@@ -111,3 +111,31 @@
 2 个 minor（冻结参考数字措辞、告警 dev 守卫）记录在案，建议集成期顺手处理，不阻断验收。
 
 **ACCEPTED**
+
+## 复核补记（第二评审实例，独立门禁复跑佐证与补充发现）
+
+另一评审实例在同一 worktree 对本报告结论做了第二次独立门禁复跑
+（非浏览器套件沙箱内、浏览器套件沙箱外串行，FIT_TEST_PORT=5314 / FIT_GALLERY_TEST_PORT=5324），
+实测数字与上表一致：unit 124/124、lint 0/0（181 文件）、typecheck exit 0、
+build:ui 4 组件且构建后 git status 干净、treeshake 8/8、e2e 132/132（3.6m，本轮无 flaky）、
+a11y 5/5、visual 4/4（未更新基准）、format:check 仅上述 2 个基线文件失败。
+test:package 首跑 46/48（2 失败，日志截断未捕获用例名），随后连续两次完整复跑均 48/48，
+判定偶发（疑 Windows 文件系统时序/临时目录竞争），与上表 48/48 一致，不立案；
+建议集成期留意该套件在 Windows 的稳定性。
+另抽查证实 minor-1：button/style/index.css 交互态 active 混合比例为 70%（L72/L77 等），
+交付报告"active 75%"措辞确与代码不符。
+
+补充发现（不改变 ACCEPTED 结论）：
+
+- **minor-3（文档误导，建议后续任务修正）**：`v2/apps/docs/components/icon.md` L12、L15-17
+  指导消费者 `import { checkIcon } from '@fit-internal/icons/check'`，但该包
+  `private: true` 未发布、ui 包也不依赖它，"构建时随公开产物打包"表述与实际不符。
+  公开图标消费路径（发布独立包 / re-export / 内联对象指引）需在后续任务明确。
+  不阻塞冻结：组件内部与画廊/单测均以相对路径按需消费，行为正确。
+- **观察-3**：button/style/index.css L187 spinner 动画时长 0.8s 硬编码（非色值，
+  不违反配色纪律；theme base.css 有全局 prefers-reduced-motion 降级），后续可 token 化。
+- **观察-4**：各组件 types.ts 仅集中 Props 类型，Emits/Slots/Expose 未集中
+  （计划 4.1 为建议项，非硬性）。
+
+复核结论：维持 **ACCEPTED**，建议 Lead 冻结本样板为设计参考；
+minor-1/2/3 与观察项移交集成期或后续任务处理，不要求本分支返工。
