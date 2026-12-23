@@ -132,7 +132,9 @@
 
 .fit-button--soft {
   background: color-mix(in srgb, var(--_fit-btn-color) 12%, transparent);
-  color: var(--_fit-btn-color);
+  /* 浅色 soft 背景抬升亮度：前景向文字主色收敛 20%，
+     保证 success/warning 在常态与 hover/active 背景下均满足 WCAG AA 4.5:1 */
+  color: color-mix(in srgb, var(--_fit-btn-color) 80%, var(--fit-color-text-primary));
 }
 .fit-button--soft:not(:disabled):not(.is-loading):hover {
   background: color-mix(in srgb, var(--_fit-btn-color) 18%, transparent);
