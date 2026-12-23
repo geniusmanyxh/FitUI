@@ -9,7 +9,7 @@
 | 基准提交        | `a0d54a5`（fit2/integration 阶段 3 启动提交） |
 | 最终提交        | 见下文提交记录（HEAD）                        |
 | 端口            | dev 5109 / test 5319 / gallery_test 5329      |
-| 状态            | **READY_FOR_REVIEW**                          |
+| 状态            | **ACCEPTED，3 项 minor 已修复，待 Lead 合并** |
 
 ## 完成内容
 
@@ -53,29 +53,29 @@
 
 ### FCheckbox（9 条）
 
-| #   | 旧用例                          | 新对应                                                                              | 说明                                                            |
-| --- | ------------------------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------- |
-| 1   | renders checkbox                | checkbox「默认渲染：label 根 + 视觉隐藏原生 input + md 尺寸」                       | 根由 div 改为 label + 原生 input（破坏性变更①）                 |
-| 2   | renders label slot              | checkbox「label 属性与默认插槽渲染标签文本（插槽优先）」                            | 行为保留                                                        |
-| 3   | disabled state                  | checkbox「disabled：is-disabled、aria-disabled、原生 disabled」                     | 类名 f-→fit-，新增原生 disabled                                 |
-| 4   | emits change on click           | checkbox「点击发出 update:modelValue 与 change（受控回流后视觉同步）」              | change 保留，新增 update:modelValue                             |
-| 5   | does not emit when disabled     | checkbox「disabled 点击不发出事件」                                                 | 行为保留                                                        |
-| 6   | keyboard enter                  | checkbox「Enter 键切换（原生 checkbox 不响应 Enter，组件补齐）」                    | 行为保留                                                        |
-| 7   | accessibility role/aria-checked | checkbox「原生语义：input type=checkbox 承载选中态」                                | **破坏性变更①**：role/aria-checked 由根 div 改为原生 input 语义 |
-| 8   | indeterminate                   | checkbox「indeterminate：is-indeterminate、原生 indeterminate、aria-checked=mixed」 | 行为保留 + 原生属性                                             |
-| 9   | border prop                     | checkbox「border：is-bordered 状态类」                                              | 类名 f-→fit-                                                    |
+| #   | 旧用例                          | 新对应                                                                              | 说明                                                              |
+| --- | ------------------------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| 1   | renders checkbox                | checkbox「默认渲染：label 根 + 视觉隐藏原生 input + md 尺寸」                       | ARIA 语义由 label 根移到原生 input（破坏性变更①）                 |
+| 2   | renders label slot              | checkbox「label 属性与默认插槽渲染标签文本（插槽优先）」                            | 行为保留                                                          |
+| 3   | disabled state                  | checkbox「disabled：is-disabled、aria-disabled、原生 disabled」                     | 类名 f-→fit-，新增原生 disabled                                   |
+| 4   | emits change on click           | checkbox「点击发出 update:modelValue 与 change（受控回流后视觉同步）」              | change 保留，新增 update:modelValue                               |
+| 5   | does not emit when disabled     | checkbox「disabled 点击不发出事件」                                                 | 行为保留                                                          |
+| 6   | keyboard enter                  | checkbox「Enter 键切换（原生 checkbox 不响应 Enter，组件补齐）」                    | 行为保留                                                          |
+| 7   | accessibility role/aria-checked | checkbox「原生语义：input type=checkbox 承载选中态」                                | **破坏性变更①**：role/aria-checked 由 label 根移到原生 input 语义 |
+| 8   | indeterminate                   | checkbox「indeterminate：is-indeterminate、原生 indeterminate、aria-checked=mixed」 | 行为保留 + 原生属性                                               |
+| 9   | border prop                     | checkbox「border：is-bordered 状态类」                                              | 类名 f-→fit-                                                      |
 
 ### FRadio（7 条）
 
-| #   | 旧用例                          | 新对应                                                                 | 说明                                            |
-| --- | ------------------------------- | ---------------------------------------------------------------------- | ----------------------------------------------- |
-| 1   | renders radio                   | radio「默认渲染：label 根 + 视觉隐藏原生 radio + md 尺寸」             | 根由 div 改为 label + 原生 input（破坏性变更①） |
-| 2   | renders label slot              | radio「label 属性与默认插槽渲染标签文本（插槽优先）」                  | 行为保留                                        |
-| 3   | disabled state                  | radio「disabled：is-disabled、aria-disabled、原生 disabled」           | 类名 f-→fit-                                    |
-| 4   | emits change on click           | radio「点击发出 update:modelValue 与 change（值为选项 value）」        | change 保留 + update:modelValue                 |
-| 5   | does not emit when disabled     | radio「disabled 点击不发出事件」                                       | 行为保留                                        |
-| 6   | checked state                   | radio「value === modelValue 时选中（is-checked + 原生 checked）」      | 行为保留                                        |
-| 7   | accessibility role/aria-checked | radio「原生语义：input type=radio 承载选中态；已选中再点击不发出事件」 | **破坏性变更①**：原生 radio 语义                |
+| #   | 旧用例                          | 新对应                                                                 | 说明                                              |
+| --- | ------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------- |
+| 1   | renders radio                   | radio「默认渲染：label 根 + 视觉隐藏原生 radio + md 尺寸」             | ARIA 语义由 label 根移到原生 input（破坏性变更①） |
+| 2   | renders label slot              | radio「label 属性与默认插槽渲染标签文本（插槽优先）」                  | 行为保留                                          |
+| 3   | disabled state                  | radio「disabled：is-disabled、aria-disabled、原生 disabled」           | 类名 f-→fit-                                      |
+| 4   | emits change on click           | radio「点击发出 update:modelValue 与 change（值为选项 value）」        | change 保留 + update:modelValue                   |
+| 5   | does not emit when disabled     | radio「disabled 点击不发出事件」                                       | 行为保留                                          |
+| 6   | checked state                   | radio「value === modelValue 时选中（is-checked + 原生 checked）」      | 行为保留                                          |
+| 7   | accessibility role/aria-checked | radio「原生语义：input type=radio 承载选中态；已选中再点击不发出事件」 | **破坏性变更①**：原生 radio 语义                  |
 
 ### FSwitch（9 条）
 
@@ -95,7 +95,7 @@
 
 | #   | 旧用例                         | 新对应                                                                                 | 说明                                              |
 | --- | ------------------------------ | -------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| 1   | FForm mount with default       | form「默认渲染：form 元素 + novalidate + right 标签位」                                | 根由 div 改为 form（破坏性变更③）                 |
+| 1   | FForm mount with default       | form「默认渲染：form 元素 + novalidate + right 标签位」                                | 旧根即 form，仅新增 novalidate（破坏性变更③）     |
 | 2   | FForm label position           | form「labelPosition：left/top 状态类」                                                 | 类名 f-→fit-                                      |
 | 3   | FForm inline mode              | form「inline/disabled 状态类」                                                         | 行为保留                                          |
 | 4   | FForm disabled state           | form「inline/disabled 状态类」                                                         | 行为保留                                          |
@@ -128,14 +128,15 @@
 
 ## 破坏性变更说明
 
-1. **checkbox/radio 根语义**：旧版根 `div` 挂 `role="checkbox|radio"` + `aria-checked`；
-   新版改为原生 `<input>` 承载语义（label 包裹 + 视觉隐藏 input + 自定义视觉），
-   读屏与键盘走原生。替代测试：原生语义单测 + e2e Space/方向键。
+1. **checkbox/radio 根语义**：旧版根即 `label`，其上挂 `role="checkbox|radio"` + `aria-checked`；
+   新版保留 label 根（包裹视觉隐藏原生 `<input>` + 自定义视觉），ARIA 语义由 label 根
+   移到原生 input 承载，读屏与键盘走原生。替代测试：原生语义单测 + e2e Space/方向键。
 2. **switch 根语义与键盘**：旧版根 `div role="switch"` + Enter keydown 单测；
    新版原生 `<button role="switch">`，Space/Enter 由原生按钮语义触发，
    单测改为断言原生语义，真实按键由 e2e 覆盖。
-3. **form 根元素**：旧版 `div.f-form`；新版 `<form novalidate>`（拦截原生 submit，
-   统一走组件校验与可访问错误提示）。
+3. **form 根元素**：旧版根即 `<form>` 且 `@submit.prevent` 拦截原生提交；
+   新版 `<form novalidate>` 同样拦截 submit，实际差异仅新增 `novalidate`
+   （关闭浏览器原生校验气泡，统一走组件校验与可访问错误提示）。
 4. **size 档位**：`small/large` → `sm/lg`（与 C01 设计系统统一），状态类
    `fit-*--sm/lg`。替代测试：size 状态类单测。
 5. **resetFields/resetField 语义**：旧版删除 model 键（`model.x = undefined`）；
@@ -229,22 +230,62 @@ checkbox（role=checkbox 支持 aria-readonly）与 switch（role=switch 支持�
 （见上「真实浏览器缺陷修复」）；② radio aria-readonly 触发 axe aria-allowed-attr
 （见上「无障碍缺陷修复」）。修复后三套复跑全绿。
 
+## 评审修复记录（ACCEPTED 后，合并前修复全部 3 项 minor）
+
+依据 `C04-review.md`（提交 57e6485）判决 ACCEPTED，Lead 要求合并前修复全部 3 项 minor。
+
+1. **minor-1 对齐计时器清理**（checkbox.vue / radio.vue）：`watch(checked)` 的 setTimeout
+   增加句柄 `alignTimer`，连续变化先 `clearTimeout` 旧句柄再排新任务，`onUnmounted` 清理
+   （先例：switch.vue / form-item.vue）。各补 1 条 fake-timer 单测：连续两次受控变化后仅
+   1 个待执行计时器、卸载后 `vi.getTimerCount() === 0`。连续快速按键行为无回归（e2e 全矩阵复跑）。
+2. **minor-2 radio 只读传达**：readonly 时 input 增加 `aria-disabled="true"`（role=radio
+   支持该属性；`aria-readonly` 不被支持）。取舍：辅助技术播报"不可用"近似只读语义；
+   不设原生 `disabled`，保持可聚焦、值可被读取；axe 对 aria-disabled 元素豁免
+   color-contrast，但 `is-readonly` 仅 cursor:default、无降透明/变色，无被掩盖的对比度问题。
+   不采用 group 级方案：radio/basic 示例只读项是独立同名组（非 RadioGroup），组级属性覆盖不到。
+   连带同步：radio 单测（断言 aria-disabled 且解除只读后移除）、e2e（Playwright 视
+   aria-disabled 控件为 disabled，原 `toBeEnabled` 断言改为 aria-disabled 属性 + focus 后
+   `toBeFocused` 保持可聚焦验证；`readonly.click` 需 `force: true`——Playwright 将
+   aria-disabled 控件的 label 也视为 disabled，force 保留真实指针点击语义）、radio.md
+   （Props 表 + 无障碍节取舍说明）。checkbox/switch 的 `aria-readonly` 合法，保持不变。
+3. **minor-3 报告措辞修正**：核对旧源码，FCheckbox/FRadio 根即 `label`（非 div）、
+   FForm 根即 `<form @submit.prevent>`（非 div）；修正破坏性变更①③措辞与迁移对照表
+   3 处「根由 div 改为…」（FForm 行改为「旧根即 form，仅新增 novalidate」）。
+   FSwitch 旧根确为 div，②无需修正。
+
+修复后复跑证据（全部真实执行，端口 5319/5329，沙箱外串行）：
+
+- oxlint **0 警告 0 错误**（247 文件）；`oxfmt --check` **329 文件全过**；typecheck 通过。
+- 单测 **247/247**（21 文件；本任务 105 条：checkbox 25 / radio 19 / switch 16 / form 45，
+  新增 2 条计时器清理单测）。
+- `build:ui` 幂等复跑后工作区干净（无产物漂移）；`test:package` **48/48**；
+  `test:treeshake` **8/8**。
+- e2e **192/192**（16 用例 × 3 浏览器 × 4 视口）。首轮 radio basic 12 失败系 e2e 点击/断言
+  方式未适配 aria-disabled（非组件缺陷），按上述修正后定向 12/12、全矩阵 192/192。
+- a11y **25/25** 零 serious/critical；visual **2/2**（无像素变化，未重生成基准）。
+- 画廊 app.vue 临时接线 C04Section，测毕 `git checkout` 还原，未进入任何提交。
+
 ## 提交记录（a0d54a5..HEAD）
 
-| SHA        | 说明                                                                 |
-| ---------- | -------------------------------------------------------------------- |
-| 77cfa55    | feat(ui): 新增 FitCheckbox/FitCheckboxGroup 纯 Vapor 表单复选组件    |
-| 3f35cf6    | feat(ui): 新增 FitRadio/FitRadioGroup 纯 Vapor 表单单选组件          |
-| 7335feb    | feat(ui): 新增 FitSwitch 纯 Vapor 开关组件                           |
-| 32e3c8f    | feat(ui): 新增 FitForm/FitFormItem 类型安全表单上下文与校验          |
-| e19a569    | chore(ui): 生成器再生入口/样式/清单产物并同步包 exports              |
-| 82e7e83    | feat(test): C04 画廊分片与 e2e/visual/a11y 浏览器验收                |
-| 82b52fa    | docs(ui): checkbox/radio/switch/form 文档页（计划 9.6 模板）         |
-| （本提交） | docs(superpowers): C04 交付报告（迁移对照/两轮自检/浏览器验收/偏差） |
+| SHA        | 说明                                                                     |
+| ---------- | ------------------------------------------------------------------------ |
+| 77cfa55    | feat(ui): 新增 FitCheckbox/FitCheckboxGroup 纯 Vapor 表单复选组件        |
+| 3f35cf6    | feat(ui): 新增 FitRadio/FitRadioGroup 纯 Vapor 表单单选组件              |
+| 7335feb    | feat(ui): 新增 FitSwitch 纯 Vapor 开关组件                               |
+| 32e3c8f    | feat(ui): 新增 FitForm/FitFormItem 类型安全表单上下文与校验              |
+| e19a569    | chore(ui): 生成器再生入口/样式/清单产物并同步包 exports                  |
+| 82e7e83    | feat(test): C04 画廊分片与 e2e/visual/a11y 浏览器验收                    |
+| 82b52fa    | docs(ui): checkbox/radio/switch/form 文档页（计划 9.6 模板）             |
+| 0e4daa3    | docs(superpowers): C04 交付报告（迁移对照/两轮自检/浏览器验收/偏差）     |
+| 57e6485    | docs(superpowers): C04 独立评审报告——两轮评审与判决                      |
+| 27c55f4    | fix(ui): checkbox/radio 受控对齐计时器句柄清理，卸载与连续变化不残留回调 |
+| 8ff5d12    | fix(ui): radio 只读经 aria-disabled 传达，同步单测/e2e 与文档取舍说明    |
+| （本提交） | docs(superpowers): C04 报告评审修复记录与破坏性变更措辞修正              |
 
 **需 Lead 接线**：画廊 `app.vue` 正式 import/渲染 `C04Section`（本阶段临时接线已
 `git checkout` 还原，未提交改动）；文档站侧边栏纳入四个新组件页。
 
-未 push、未 merge，等待 Lead 评审与串行合并。
+未 push、未 merge。评审判决 ACCEPTED（`C04-review.md`），3 项 minor 已全部修复并复跑全门禁
+（见「评审修复记录」），等待 Lead 串行合并。
 
-**READY_FOR_REVIEW**
+**READY_FOR_MERGE**
