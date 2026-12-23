@@ -45,11 +45,24 @@ const demoResponse = (mode: 'ready' | 'error') => ({
 })
 
 test.beforeAll(async () => {
-  spawnSync('pnpm', ['--filter', '@fit-apps/docs', 'build'], {
+  // 5335 已被占用时直接失败，避免在残留旧服务 / 旧产物上静默运行。
+  const occupied = await fetch(DOCS_URL).then(
+    () => true,
+    () => false,
+  )
+  if (occupied) {
+    throw new Error(`docs preview 端口 ${DOCS_PORT} 已被占用，请先清理残留服务再运行`)
+  }
+  const build = spawnSync('pnpm', ['--filter', '@fit-apps/docs', 'build'], {
     cwd: repoRoot,
     shell: true,
-    stdio: 'ignore',
+    encoding: 'utf-8',
   })
+  if (build.status !== 0) {
+    throw new Error(
+      `docs build 失败（exit ${build.status}）：\n${build.stdout ?? ''}\n${build.stderr ?? ''}`,
+    )
+  }
   previewProcess = spawn(
     'pnpm',
     ['--filter', '@fit-apps/docs', 'exec', 'vitepress', 'preview', '--port', String(DOCS_PORT)],
@@ -237,6 +250,26 @@ test('DemoFrame：demo:error 进入错误态并可重试恢复', async ({ page }
   await page.getByTestId('demo-frame-retry').click()
   await expect(page.locator('.fit-demo-frame')).toHaveAttribute('data-status', 'ready', {
     timeout: 10_000,
+  })
+})
+
+test('DemoFrame：clipboard 拒绝时复制按钮短暂显示「复制失败」', async ({ page }) => {
+  // 注入 writeText 拒绝，模拟权限被拒 / 非安全上下文
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: () => Promise.reject(new Error('clipboard denied (test)')) },
+    })
+  })
+  await page.goto('/components/')
+  const frameRoot = page.locator('.fit-demo-frame[data-demo="core/config-provider/basic"]')
+  await expect(frameRoot).toHaveAttribute('data-status', 'ready', { timeout: 10_000 })
+
+  await frameRoot.getByRole('button', { name: '复制', exact: true }).click()
+  await expect(frameRoot.getByRole('button', { name: '复制失败', exact: true })).toBeVisible()
+  // 1.5s 后恢复为「复制」
+  await expect(frameRoot.getByRole('button', { name: '复制', exact: true })).toBeVisible({
+    timeout: 5_000,
   })
 })
 

@@ -10,12 +10,16 @@ pnpm add @geniusmanyxh/fit-ui
 
 ```ts
 // main.ts
-import { createApp } from 'vue'
+import { createVaporApp } from 'vue'
 import '@geniusmanyxh/fit-ui/theme'
 import App from './App.vue'
 
-createApp(App).mount('#app')
+createVaporApp(App).mount('#app')
 ```
+
+FitUI 组件全部为 Vapor 模式编译，应用入口须使用 `createVaporApp()`，
+根组件 `App.vue` 同样使用 `<script setup lang="ts" vapor>`。
+与既有 VDOM 应用的互操作方式见 [Vapor 渲染](/guide/vapor)。
 
 ## 3. 使用组件
 

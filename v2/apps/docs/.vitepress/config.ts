@@ -104,7 +104,8 @@ export default defineConfig({
       { text: '基础组件', link: '/components/', activeMatch: '/components/' },
       { text: 'AI 组件', link: '/ai/', activeMatch: '/ai/' },
       { text: '主题设计', link: '/theme/colors', activeMatch: '/theme/' },
-      { text: 'Playground', link: 'http://localhost:5100' },
+      // Playground 地址：构建期环境变量覆盖，缺省本地 Lead 端口。
+      { text: 'Playground', link: process.env.FIT_PLAYGROUND_URL ?? 'http://localhost:5100' },
       { text: '更新日志', link: '/changelog/', activeMatch: '/changelog/' },
     ],
     sidebar: {
