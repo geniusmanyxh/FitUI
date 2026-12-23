@@ -67,9 +67,11 @@
 
 ### 第二轮（浏览器验收与终检，本阶段）
 
-- 单测全量：**198/198 通过**（19 文件；含 progress 环形 stroke-width 迁移补强断言，
+- 单测全量：**202/202 通过**（19 文件；含 progress 环形 stroke-width 迁移补强断言，
   及 a11y 缺陷修复新增 3 条回归：disabled aria-disabled 输出、customColor 前景自适应、
-  非 hex 自定义色回归；tag 单测 13→16，第一轮历史数字保留见上）。
+  非 hex 自定义色回归；tag 单测 13→16，第一轮历史数字保留见上。评审修复阶段再增
+  size 继承 4 条：tag 16→18、avatar 13→15，第二轮交付时历史数字为 198/198，
+  见「评审修复记录」）。
 - 门禁：`pnpm lint`、`pnpm format:check`、`pnpm typecheck`（vue-tsc）全部 exit 0。
 - 全局 `pnpm test:coverage` 阈值失败系既有基线（resolver/vite 插件 0%，由 test:package
   集成覆盖），非本任务引入，详见偏差 2。
@@ -171,23 +173,31 @@ e2e：`v2/tests/e2e/components/c02.spec.ts`。
 
 1. **FitTag**：`type`→`color`（`default`→`neutral`）；`mode`（dark/light/plain）→`variant`
    （solid/soft/outline，另增 ghost/text）；尺寸 mini/small/medium/large → sm/md/lg
-   （mini/small 并入 sm）；自定义色 `color` 字符串→`customColor`；`label` 插槽→`default` 插槽。
+   （mini/small 并入 sm）；自定义色 `color` 字符串→`customColor`；`label` 插槽→`default` 插槽；
+   移除 `bgColor`/`textColor`/`borderColor` 三个任意样式注入 prop（底色走 `customColor`
+   或语义 tokens，文字/边框色不再单独开放）；移除 `close` 插槽（关闭图标固定内置，
+   经原生关闭按钮渲染，不再可替换）。
 2. **FitBadge**：`type`→`color`（FitColor）；移除 `offset`/`badgeClass`/`badgeStyle`
    （定位与配色统一走语义 tokens，不再开放任意样式注入）；移除 `showZero`（0 恒显示，
-   即旧默认行为）；默认色 danger。
+   即旧默认行为）；默认色 danger；移除旧自定义底色 `color` prop（该名字改为 FitColor
+   语义色，任意底色注入不再支持）；数值字符串不再参与 max 溢出——旧版对 value 做
+   `Number(value)` 强转后比较，新版仅 `typeof value === 'number'` 时应用 max
+   （字符串 value 原样显示，不做溢出截断）。
 3. **FitAvatar**：`icon` 由字符串图标名改为 `FitIconData` 对象（与 FitIcon 契约一致，
    字符串名须显式 registerIcons 的注册表机制不适用于头像回退）；移除 `gap`；
    旧版无 AvatarGroup，未引入组展示。
 4. **FitProgress**：dashboard 形态简化为 270° 弧（无刻度/指针），替代测试按 0.75 周长
    断言 dasharray/dashoffset；`backgroundColor` 默认值由硬编码 `#e5e7eb` 改为
-   `var(--fit-color-border)`（明暗主题自适应）；`status=exception` 保留并映射 danger。
+   `var(--fit-color-border)`（明暗主题自适应）；`status=exception` 保留并映射 danger；
+   `textInside` 现受 `showText` 约束（旧版 textInside 独立生效，新版须
+   `showText && textInside` 才内嵌文本）。
 
 ## 偏差与说明
 
 1. **视觉基准落盘路径**：冻结的 playwright 配置 snapshotPathTemplate 将基准落于
    `v2/tests/visual/__snapshots__/visual-chromium/c02-*.png`（8 张），在 allowed_paths
    所列 `tests/visual/components/` 之外；仅新增文件，未触碰既有基准（与 C01 偏差 4 同性质）。
-2. **全局 `pnpm test:coverage` 阈值失败**：198/198 测试全过；本任务四组件覆盖率见上。
+2. **全局 `pnpm test:coverage` 阈值失败**：202/202 测试全过；本任务四组件覆盖率见上。
    全局数字被禁改的生成产物/resolver/vite 插件（0%，由 test:package 集成覆盖）拉低，
    属基线遗留，非本任务引入。
 3. **`v2/packages/ui/package.json` 变更**：build:ui 构建管线的 exports 同步产物
@@ -202,6 +212,56 @@ e2e：`v2/tests/e2e/components/c02.spec.ts`。
 7. **DemoPanel 实时调试联调**：页面按 ADR-003 冻结契约编写，渲染联调由 Lead 合并后验收
    （同 C01 偏差 6）。
 
+## 评审修复记录（判决 NEEDS_FIXES → 修复复验）
+
+依据 `reports/C02-review.md`（评审 tip `eb2f521`，判决 NEEDS_FIXES：major-1 + 两 minor），
+按 Lead 决定逐项修复如下。
+
+### major-1：c02 a11y 用例入库（阻断项）
+
+- 新增 `v2/tests/accessibility/components/c02.spec.ts`（提交 `239f8d0`）：light/dark 各
+  1 条 axe 用例，`expectAccessible` 以 include 限定四个 c02 section
+  （`gallery-c02-section-{tag,badge,avatar,progress}`），不依赖整页其余分片。
+- 用例前置断言四 section 存在性——显式声明对 Lead 接线 app.vue 的依赖，未接线时
+  失败而非静默跳过；另含确定性等待（成功头像 img 渲染完成、两个 404 头像回退完成
+  img 消失），避免 axe 扫到加载中间态。
+- 本地验证按既有流程临时接线 app.vue（import/渲染 C02Section），测毕
+  `git checkout --` 还原，提交不含 app.vue。
+
+### minor-1：破坏性变更清单补漏
+
+「破坏性变更说明」已补记评审指出的三处缺漏：FTag `bgColor/textColor/borderColor`
+三 prop 与 `close` 插槽移除；FBadge 旧自定义底色 `color` prop 移除、数值字符串不再
+参与 max 溢出（旧 `Number(value)` 强转 → 新仅 typeof number）；FProgress `textInside`
+现受 `showText` 约束。
+
+### minor-2：Tag/Avatar size 接入 ConfigProvider 回退链
+
+- `tag.vue`/`avatar.vue` 参照 button 实现：`hasInjectionContext` +
+  `inject(CONFIG_CONTEXT_KEY)`（`@fit-internal/composables`），size 回退链
+  **prop > config.size > 'md'**（提交 `b441ae5`）。
+- TDD 先红后绿：新增 4 条继承单测（tag 16→18、avatar 13→15，各含「继承 config.size」
+  与「显式 prop 优先于 config」），先确认 2 条继承用例红，实现后全绿。
+- `types.ts` JSDoc 与 `tag.md`/`avatar.md` Props 表 size 行已注明回退链。
+- 画廊 c02 分片所有 tag/avatar 均显式 size 且无 ConfigProvider 包裹，预期零像素
+  变化——visual 复跑比对既有 8 张基准通过证实，**未重生成任何基准**
+  （gallery-_/playground-_ 基准未触碰）。
+
+### 修复后复跑证据（最终代码，沙箱外，FIT_TEST_PORT=5317 FIT_GALLERY_TEST_PORT=5328，串行）
+
+| 套件/门禁                       | 结果        | 说明                                                                          |
+| ------------------------------- | ----------- | ----------------------------------------------------------------------------- |
+| `pnpm test:a11y`（接线态）      | **9/9**     | 既有画廊 3 + playground 4 + 新增 c02 light/dark 2 条，axe 零 serious/critical |
+| c02 e2e 全矩阵                  | **84/84**   | `pnpm test:e2e c02.spec.ts`，7 用例 × 3 浏览器 × 4 视口                       |
+| c02 visual                      | **2/2**     | `pnpm test:visual c02.spec.ts`，比对既有 8 张基准零像素差异，未重生成         |
+| `pnpm test:unit`                | **202/202** | 19 文件（tag 18 / badge 11 / avatar 15 / progress 16 等）                     |
+| lint / format:check / typecheck | exit 0      | 含 oxfmt 格式化本次全部改动文件（9 文件）                                     |
+| `pnpm build:ui`                 | 成功        | 8 组件入口；复跑后 `git status` 无额外改动                                    |
+| `pnpm test:package`             | **48/48**   | 5 文件                                                                        |
+| `pnpm test:treeshake`           | **8/8**     | 1 文件                                                                        |
+
+浏览器验证后 app.vue 已还原，入库树不含该文件；a11y 新用例在 Lead 接线后即可复跑。
+
 ## Lead 接线与后续事项
 
 1. `app.vue`：import `./sections/c02.vue` 并在 `<C01Section />` 后渲染 `<C02Section />`。
@@ -211,7 +271,7 @@ e2e：`v2/tests/e2e/components/c02.spec.ts`。
 
 ## 提交记录
 
-基线 `a0d54a5`，按主题共 8 个提交（Conventional Commits，pre-commit/commitlint hooks 全过）：
+基线 `a0d54a5`，按主题共 12 个提交（Conventional Commits，pre-commit/commitlint hooks 全过）：
 
 | #   | SHA       | 主题                                                                                    |
 | --- | --------- | --------------------------------------------------------------------------------------- |
@@ -222,4 +282,8 @@ e2e：`v2/tests/e2e/components/c02.spec.ts`。
 | 5   | `adfa318` | build(ui): 生成器再生 C02 四组件入口与产物                                              |
 | 6   | `3f1b090` | feat(tests): C02 画廊分片与 e2e/visual 浏览器验收（含 8 张 section 基准）               |
 | 7   | `d872b3f` | docs(ui): C02 四组件文档页（tag/badge/avatar/progress）                                 |
-| 8   | 本提交    | docs(superpowers): C02 交付报告（分支 tip）                                             |
+| 8   | `eb2f521` | docs(superpowers): C02 交付报告——两轮自检、a11y 缺陷修复与迁移对照 42 条                |
+| 9   | `376a6d1` | docs(superpowers): C02 独立评审报告——两轮评审与判决 NEEDS_FIXES                         |
+| 10  | `b441ae5` | fix(ui): Tag/Avatar size 接入 ConfigProvider 回退链（prop > config.size > md）          |
+| 11  | `239f8d0` | test(tests): C02 专属 axe 用例入库（light/dark 定向扫描四个 c02 section）               |
+| 12  | 本提交    | docs(superpowers): C02 评审修复记录（分支 tip）                                         |
