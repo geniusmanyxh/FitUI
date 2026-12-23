@@ -6,8 +6,11 @@
 94435aa，基准重生成 5fb5a1c（visual 11/11），c02/c03/c04 worktree 已回收，
 阶段 4 任务卡 + 3B worktree 预建完成（09cfc86）；阶段 5 预置（ADR-006 + 六卡，
 33d6c2f）；阶段 6 任务卡 Q03/Q04/R01 + 端口续表（d28eebe）。
-进行中：全量 e2e+a11y 后台门禁（预期 864/36）。
-待办：门禁判决 → 全量 verify → 3B install+派发
+**3A 门禁全绿**：e2e 864/864（30.6m）+ a11y 36/36，双 EXIT=0
+（gate-logs/3a-{e2e,a11y}.log）。
+进行中：全量 verify 后台（oujtjajayu，gate-logs/3a-verify.log）+
+3B 三 worktree pnpm install 后台（c05/c06/c08）。
+待办：verify 判决落盘 → 3B 前台并行派发 C05/C06/C08
 
 ## 任务状态总览
 

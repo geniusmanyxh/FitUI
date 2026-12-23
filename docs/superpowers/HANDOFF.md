@@ -229,11 +229,14 @@
   判合法）。visual 11/11、画廊明暗差异 2265120。
   **陷阱：Playwright 1.66 --update-snapshots 默认 = missing 只补缺不覆盖，
   重生成必须先删旧 PNG**。
-- **运行中后台命令 sckdiccild**（沙箱外，integration/v2 默认端口）：串行
-  test:e2e → test:a11y；日志 `.worktrees/integration/gate-logs/{3a-e2e.log,
-  3a-a11y.log}`（注意在 integration 下，非 .worktrees/gate-logs）；尾行
-  `E2E_EXIT=` / `A11Y_EXIT=` 标记完成。预期 e2e 864=492+84+96+192、
-  a11y 36=7+2+2+25。日志含 ANSI，用 tr -d 控制字符 + sed 去 ANSI 读取。
+- **3A 门禁已完成全绿**（sckdiccild）：e2e 864/864（30.6m）+ a11y 36/36，
+  E2E_EXIT=0 / A11Y_EXIT=0；日志 `.worktrees/integration/gate-logs/
+  {3a-e2e.log,3a-a11y.log}`（在 integration 下）。日志含 ANSI，用 tr -d
+  控制字符 + sed 去 ANSI 读取。通知面板曾报 sandbox 字体警告为日志头部
+  历史残留，非本次失败。
+- **运行中后台命令 oujtjajayu**（沙箱外，integration/v2）：全量 verify 14 步，
+  日志 gate-logs/3a-verify.log（尾行 VERIFY_EXIT=）；3B 三 worktree
+  pnpm install 并行后台（bejiyixtuq/tbbqchwhtu/nuyjtwialo）。
 - c02/c03/c04 worktree 已回收（干净+0 未合并 → remove → cmd `\\?\` rmdir 清残留）。
 - **阶段 4 预置（09cfc86 = 当前 integration tip）**：任务卡
   tasks/{C07,C09,C10,C11,D03,Q01}.md + ADR-005 §8 补记（C07 overlay/position.ts
