@@ -26,12 +26,20 @@
     "./theme": "./src/theme.ts",
     "./button": "./src/button/index.ts",
     "./button/style.css": "./src/button/style/index.css",
+    "./checkbox": "./src/checkbox/index.ts",
+    "./checkbox/style.css": "./src/checkbox/style/index.css",
     "./config-provider": "./src/config-provider/index.ts",
     "./config-provider/style.css": "./src/config-provider/style/index.css",
     "./divider": "./src/divider/index.ts",
     "./divider/style.css": "./src/divider/style/index.css",
+    "./form": "./src/form/index.ts",
+    "./form/style.css": "./src/form/style/index.css",
     "./icon": "./src/icon/index.ts",
     "./icon/style.css": "./src/icon/style/index.css",
+    "./radio": "./src/radio/index.ts",
+    "./radio/style.css": "./src/radio/style/index.css",
+    "./switch": "./src/switch/index.ts",
+    "./switch/style.css": "./src/switch/style/index.css",
     "./package.json": "./package.json"
   },
   "publishConfig": {
@@ -59,6 +67,11 @@
         "import": "./dist/button/index.js"
       },
       "./button/style.css": "./dist/button/style.css",
+      "./checkbox": {
+        "types": "./dist/checkbox/index.d.ts",
+        "import": "./dist/checkbox/index.js"
+      },
+      "./checkbox/style.css": "./dist/checkbox/style.css",
       "./config-provider": {
         "types": "./dist/config-provider/index.d.ts",
         "import": "./dist/config-provider/index.js"
@@ -69,11 +82,26 @@
         "import": "./dist/divider/index.js"
       },
       "./divider/style.css": "./dist/divider/style.css",
+      "./form": {
+        "types": "./dist/form/index.d.ts",
+        "import": "./dist/form/index.js"
+      },
+      "./form/style.css": "./dist/form/style.css",
       "./icon": {
         "types": "./dist/icon/index.d.ts",
         "import": "./dist/icon/index.js"
       },
       "./icon/style.css": "./dist/icon/style.css",
+      "./radio": {
+        "types": "./dist/radio/index.d.ts",
+        "import": "./dist/radio/index.js"
+      },
+      "./radio/style.css": "./dist/radio/style.css",
+      "./switch": {
+        "types": "./dist/switch/index.d.ts",
+        "import": "./dist/switch/index.js"
+      },
+      "./switch/style.css": "./dist/switch/style.css",
       "./package.json": "./package.json"
     }
   },

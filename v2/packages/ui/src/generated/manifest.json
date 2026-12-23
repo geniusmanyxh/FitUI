@@ -13,6 +13,16 @@
       "status": "stable"
     },
     {
+      "name": "FitCheckbox",
+      "dir": "checkbox",
+      "category": "form",
+      "description": "复选框与复选框组：原生语义、半选、自定义值、组数组 model 与 min/max 截断",
+      "exports": ["FitCheckbox", "FitCheckboxGroup"],
+      "docs": "components/checkbox",
+      "examples": ["basic", "group", "indeterminate"],
+      "status": "stable"
+    },
+    {
       "name": "FitConfigProvider",
       "dir": "config-provider",
       "category": "basic",
@@ -33,6 +43,16 @@
       "status": "stable"
     },
     {
+      "name": "FitForm",
+      "dir": "form",
+      "category": "form",
+      "description": "表单与表单项：类型安全上下文、同步/异步校验防过期、快照重置、可访问错误提示",
+      "exports": ["FitForm", "FitFormItem"],
+      "docs": "components/form",
+      "examples": ["basic", "validate", "async-validate", "reset"],
+      "status": "stable"
+    },
+    {
       "name": "FitIcon",
       "dir": "icon",
       "category": "basic",
@@ -40,6 +60,26 @@
       "exports": ["FitIcon", "registerIcons", "getRegisteredIcon"],
       "docs": "components/icon",
       "examples": ["basic"],
+      "status": "stable"
+    },
+    {
+      "name": "FitRadio",
+      "dir": "radio",
+      "category": "form",
+      "description": "单选框与单选框组：原生互斥语义、方向键组内切换、尺寸与校验状态",
+      "exports": ["FitRadio", "FitRadioGroup"],
+      "docs": "components/radio",
+      "examples": ["basic", "group"],
+      "status": "stable"
+    },
+    {
+      "name": "FitSwitch",
+      "dir": "switch",
+      "category": "form",
+      "description": "开关：role=switch、自定义开关值、loading 与 beforeChange 异步确认",
+      "exports": ["FitSwitch"],
+      "docs": "components/switch",
+      "examples": ["basic", "features"],
       "status": "stable"
     }
   ]
