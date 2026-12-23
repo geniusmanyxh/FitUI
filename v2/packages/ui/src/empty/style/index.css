@@ -1,0 +1,51 @@
+/**
+ * FitEmpty 样式。
+ * 插图 stroke currentColor，颜色由语义 token 驱动，明暗两套自动切换（禁硬编码色值）。
+ * 组件内部变量以 --_fit-empty- 前缀，须在本选择器作用域内解析。
+ */
+.fit-empty {
+  --_fit-empty-image-size: 96px;
+  --_fit-empty-illustration-color: var(--fit-color-border-control);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: var(--fit-space-32) var(--fit-space-16);
+  color: var(--fit-color-text-secondary);
+  font-family: var(--fit-font-family);
+  font-size: var(--fit-font-size-body);
+  line-height: var(--fit-line-height-body);
+  text-align: center;
+}
+
+.fit-empty__image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--_fit-empty-image-size);
+  height: var(--_fit-empty-image-size);
+  margin-bottom: var(--fit-space-12);
+}
+.fit-empty__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.fit-empty__illustration {
+  width: 100%;
+  height: 100%;
+  color: var(--_fit-empty-illustration-color);
+}
+
+.fit-empty__description {
+  color: var(--fit-color-text-secondary);
+}
+.fit-empty__description p {
+  margin: 0;
+}
+
+.fit-empty__default {
+  margin-top: var(--fit-space-16);
+}
