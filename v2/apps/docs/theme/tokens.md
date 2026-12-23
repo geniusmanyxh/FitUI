@@ -12,18 +12,18 @@
 
 ## 常见语义令牌
 
-| 令牌 | 用途 |
-| --- | --- |
-| `--fit-color-bg-page` / `--fit-color-bg-surface` | 页面 / 表面背景 |
-| `--fit-color-text-primary` / `--fit-color-text-secondary` | 文字层级 |
-| `--fit-color-primary` / `--fit-color-primary-hover` / `--fit-color-primary-active` | 品牌色及状态 |
-| `--fit-color-on-primary` | 品牌色上的内容色 |
-| `--fit-space-*` | 间距刻度 |
-| `--fit-radius-*` | 圆角刻度 |
-| `--fit-control-height-*` | 控件高度（sm / md / lg） |
-| `--fit-font-size-*` / `--fit-line-height-*` | 字体刻度 |
-| `--fit-duration-fast` | 动效时长 |
-| `--fit-focus-ring-width` / `--fit-focus-ring-offset` | 焦点环 |
+| 令牌                                                                               | 用途                     |
+| ---------------------------------------------------------------------------------- | ------------------------ |
+| `--fit-color-bg-page` / `--fit-color-bg-surface`                                   | 页面 / 表面背景          |
+| `--fit-color-text-primary` / `--fit-color-text-secondary`                          | 文字层级                 |
+| `--fit-color-primary` / `--fit-color-primary-hover` / `--fit-color-primary-active` | 品牌色及状态             |
+| `--fit-color-on-primary`                                                           | 品牌色上的内容色         |
+| `--fit-space-*`                                                                    | 间距刻度                 |
+| `--fit-radius-*`                                                                   | 圆角刻度                 |
+| `--fit-control-height-*`                                                           | 控件高度（sm / md / lg） |
+| `--fit-font-size-*` / `--fit-line-height-*`                                        | 字体刻度                 |
+| `--fit-duration-fast`                                                              | 动效时长                 |
+| `--fit-focus-ring-width` / `--fit-focus-ring-offset`                               | 焦点环                   |
 
 ## 覆盖方式
 

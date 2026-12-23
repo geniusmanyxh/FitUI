@@ -16,14 +16,14 @@ FitUI 2.0 采用**深海青**作为品牌主色，品牌色派生 hover / active
 
 组件不直接引用色板值，只消费语义变量，例如：
 
-| 语义变量 | 用途 |
-| --- | --- |
-| `--fit-color-bg-page` | 页面背景 |
-| `--fit-color-bg-surface` | 卡片 / 表面背景 |
-| `--fit-color-text-primary` | 主要文字 |
-| `--fit-color-text-secondary` | 次要文字 |
-| `--fit-color-border` | 边框 |
-| `--fit-color-primary` | 品牌主色 |
+| 语义变量                     | 用途            |
+| ---------------------------- | --------------- |
+| `--fit-color-bg-page`        | 页面背景        |
+| `--fit-color-bg-surface`     | 卡片 / 表面背景 |
+| `--fit-color-text-primary`   | 主要文字        |
+| `--fit-color-text-secondary` | 次要文字        |
+| `--fit-color-border`         | 边框            |
+| `--fit-color-primary`        | 品牌主色        |
 
 ## 自定义品牌色
 

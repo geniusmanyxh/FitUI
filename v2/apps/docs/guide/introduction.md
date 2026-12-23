@@ -2,10 +2,10 @@
 
 FitUI 2.0 是基于 **Vue Vapor** 与 **Vite 8** 的组件库，采用深海青设计系统，双包独立发布：
 
-| 包名 | 说明 | 文档分区 |
-| --- | --- | --- |
-| `@geniusmanyxh/fit-ui` | 基础组件库（Vue Vapor） | [基础组件](/components/) |
-| `@geniusmanyxh/fit-ai` | AI 组件库（Vue Vapor，独立于基础组件库） | [AI 组件](/ai/) |
+| 包名                   | 说明                                     | 文档分区                 |
+| ---------------------- | ---------------------------------------- | ------------------------ |
+| `@geniusmanyxh/fit-ui` | 基础组件库（Vue Vapor）                  | [基础组件](/components/) |
+| `@geniusmanyxh/fit-ai` | AI 组件库（Vue Vapor，独立于基础组件库） | [AI 组件](/ai/)          |
 
 ## 特性
 
