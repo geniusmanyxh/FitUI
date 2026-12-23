@@ -1,0 +1,15 @@
+{
+  "categories": {
+    "correctness": "error"
+  },
+  "ignorePatterns": [
+    "**/dist/**",
+    "**/coverage/**",
+    "**/node_modules/**",
+    "**/*.d.ts",
+    "**/.vitepress/cache/**",
+    "**/.vitepress/dist/**",
+    "test-results/**",
+    "playwright-report/**"
+  ]
+}

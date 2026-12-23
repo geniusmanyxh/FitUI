@@ -1,0 +1,47 @@
+{
+  "name": "fitui-v2-workspace",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --filter @fit-apps/playground dev",
+    "docs:dev": "pnpm --filter @fit-apps/docs dev",
+    "build": "pnpm build:ui && pnpm build:ai",
+    "build:ui": "node scripts/pending.mjs P01 build:ui",
+    "build:ai": "node scripts/pending.mjs P01 build:ai",
+    "docs:build": "pnpm --filter @fit-apps/docs build",
+    "lint": "oxlint .",
+    "format:check": "oxfmt --check .",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json",
+    "test:unit": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "node scripts/pending.mjs P03 test:e2e",
+    "test:visual": "node scripts/pending.mjs P03 test:visual",
+    "test:a11y": "node scripts/pending.mjs P03 test:a11y",
+    "test:package": "node scripts/pending.mjs P01 test:package",
+    "test:treeshake": "node scripts/pending.mjs P01 test:treeshake",
+    "test:perf": "node scripts/pending.mjs Q03 test:perf",
+    "probe:build": "pnpm --filter @fit-fixtures/vapor-probe build",
+    "playground:build": "pnpm --filter @fit-apps/playground build",
+    "verify": "node scripts/verify.mjs"
+  },
+  "devDependencies": {
+    "@fit-fixtures/vapor-probe": "workspace:*",
+    "@types/node": "catalog:",
+    "@vitejs/plugin-vue": "catalog:",
+    "@vitest/coverage-v8": "catalog:",
+    "@vue/compiler-sfc": "catalog:",
+    "jsdom": "catalog:",
+    "oxfmt": "catalog:",
+    "oxlint": "catalog:",
+    "typescript": "catalog:",
+    "unplugin-vue-components": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:",
+    "vue": "catalog:",
+    "vue-tsc": "catalog:"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@10.27.0"
+}

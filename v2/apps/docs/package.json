@@ -1,0 +1,15 @@
+{
+  "name": "@fit-apps/docs",
+  "version": "0.0.0",
+  "private": true,
+  "description": "VitePress 2 交互式文档（基础组件与 AI 组件导航强制隔离）",
+  "type": "module",
+  "scripts": {
+    "dev": "vitepress dev",
+    "build": "vitepress build",
+    "preview": "vitepress preview"
+  },
+  "devDependencies": {
+    "vitepress": "catalog:"
+  }
+}

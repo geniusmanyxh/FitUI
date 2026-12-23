@@ -1,0 +1,9 @@
+.fit-probe {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fit-probe__btn {
+  height: 36px;
+}

@@ -1,0 +1,31 @@
+{
+  "name": "@geniusmanyxh/fit-ai",
+  "version": "2.0.0-alpha.0",
+  "description": "FitUI 2.0 AI 组件库（Vue Vapor，独立于基础组件库）",
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      },
+      "./package.json": "./package.json"
+    }
+  },
+  "devDependencies": {
+    "vue": "catalog:"
+  },
+  "peerDependencies": {
+    "vue": "^3.6.0-rc.20"
+  }
+}

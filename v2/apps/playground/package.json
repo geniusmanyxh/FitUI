@@ -1,0 +1,20 @@
+{
+  "name": "@fit-apps/playground",
+  "version": "0.0.0",
+  "private": true,
+  "description": "独立 Vapor Playground（纯 Vapor 应用，不依赖 VitePress）",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@geniusmanyxh/fit-ui": "workspace:*"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "catalog:",
+    "vite": "catalog:",
+    "vue": "catalog:"
+  }
+}
