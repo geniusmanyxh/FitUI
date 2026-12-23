@@ -3,8 +3,8 @@
 - 角色：D01（文档工程师）
 - 分支：`fit2/d01-docs-shell`
 - 基准 SHA：`beb3c80`
-- 实现 tip SHA：`0ec91cb`（本报告提交后为分支 tip，见 `git log`）
-- 状态：**READY_FOR_REVIEW**（附 2 项基线既有偏差说明，见「偏差与阻塞」，均非 D01 引入、超出 D01 权限）
+- 实现 tip SHA：评审修复后见「7. 评审修复」提交清单（本报告提交后为分支 tip，见 `git log`）
+- 状态：**READY_FOR_REVIEW**（独立评审 NEEDS_FIXES 的 1 major + 4 minor 已全部修复并复跑验证，见「7. 评审修复」；另附 2 项基线既有偏差说明，见「偏差与阻塞」，均非 D01 引入、超出 D01 权限）
 
 ---
 
@@ -39,19 +39,19 @@
 
 `DemoFrame`（全局注册，md 内直用）：
 
-| Prop | 类型 | 说明 |
-| --- | --- | --- |
-| `demo` | `string`（必填） | 演示 ID：基础 `core/<dir>/<name>`，AI `ai/<dir>/<name>` |
-| `title` | `string?` | 工具条标题，缺省显示 demo id |
-| `base` | `string?` | Playground 基址，优先级 `prop > window.__FIT_DEMO_BASE__ > http://localhost:5100` |
+| Prop    | 类型             | 说明                                                                              |
+| ------- | ---------------- | --------------------------------------------------------------------------------- |
+| `demo`  | `string`（必填） | 演示 ID：基础 `core/<dir>/<name>`，AI `ai/<dir>/<name>`                           |
+| `title` | `string?`        | 工具条标题，缺省显示 demo id                                                      |
+| `base`  | `string?`        | Playground 基址，优先级 `prop > window.__FIT_DEMO_BASE__ > http://localhost:5100` |
 
-行为：仅客户端挂 iframe；src 携带 `parentOrigin` 与初始 `theme`；`demo:ready/resize` 驱动高度；`demo:error` 或 10s 无 ready 进入错误态（重试按钮重建 iframe 并重启计时）；站点明暗切换只发 `demo:update-theme` 命令不重载 iframe；卸载时 dispose + 注销 + 清计时器。工具条：查看源码 / 复制（`import.meta.glob` raw 内联示例源码）/ 独立打开。测试锚点：`demo-frame-iframe/error/retry/loading`，根节点 `data-demo` / `data-status`。
+行为：仅客户端挂 iframe；src 携带 `parentOrigin` 与初始 `theme`；`demo:ready/resize` 驱动高度；`demo:error` 或 10s 无 ready 进入错误态（重试按钮重建 iframe 并重启计时）；站点明暗切换只发 `demo:update-theme` 命令不重载 iframe；卸载时 dispose + 注销 + 清计时器。工具条：查看源码 / 复制（`import.meta.glob` raw **按需动态加载**示例源码，见「7. 评审修复」问题 1）/ 独立打开。测试锚点：`demo-frame-iframe/error/retry/loading`，根节点 `data-demo` / `data-status`。
 
 `DemoPanel`：
 
-| Prop | 类型 | 说明 |
-| --- | --- | --- |
-| `demo` | `string`（必填） | 目标演示 ID |
+| Prop       | 类型                    | 说明                                                                   |
+| ---------- | ----------------------- | ---------------------------------------------------------------------- |
+| `demo`     | `string`（必填）        | 目标演示 ID                                                            |
 | `controls` | `DemoControl[]`（必填） | `{ key, label, type: 'select'\|'switch'\|'text', options?, default? }` |
 
 行为：控件变更广播 `demo:update-props`（全量当前值）；重置按钮恢复默认值并广播 `demo:reset`。锚点：`demo-panel` / `demo-panel-reset`。
@@ -115,12 +115,12 @@
 
 ## 4. 提交清单（Conventional Commits，未 push / merge）
 
-| SHA | 说明 |
-| --- | --- |
-| `15d3447` | feat(docs): DemoFrame 协议桥接与注册表（TDD，17 项协议校验单测） |
-| `3ebdb79` | feat(docs): 文档壳配置、主题与页面（导航隔离/分区搜索/DemoFrame·DemoPanel） |
+| SHA       | 说明                                                                                     |
+| --------- | ---------------------------------------------------------------------------------------- |
+| `15d3447` | feat(docs): DemoFrame 协议桥接与注册表（TDD，17 项协议校验单测）                         |
+| `3ebdb79` | feat(docs): 文档壳配置、主题与页面（导航隔离/分区搜索/DemoFrame·DemoPanel）              |
 | `182662e` | test(docs): 文档壳 e2e 验收（布局尺寸/导航隔离/分区搜索/演示协议/响应式，chromium 9 项） |
-| `0ec91cb` | style(docs): oxfmt 格式化指南与主题页 Markdown 表格 |
+| `0ec91cb` | style(docs): oxfmt 格式化指南与主题页 Markdown 表格                                      |
 
 ## 5. 偏差与阻塞
 
@@ -134,3 +134,59 @@
 - C 系列组件页：在 `apps/docs/components/<dir>.md` 落盘后死链容忍自动消失；页内直接用 `<DemoFrame demo="core/<dir>/<example>" />` 与 `<DemoPanel demo="..." :controls="[...]" />`。
 - A 系列同理：`apps/docs/ai/<dir>.md` + `demo="ai/<dir>/<example>"`；侧边栏与总览列表由生成的 docs-nav.json 自动驱动。
 - D05：覆盖 `custom.css` 中 `--vp-c-brand-*` 临时值即可接入正式色板；`theme/editor.md` 为占位。
+
+## 7. 评审修复（2026-12-23，针对 D01-review.md 第三节 1 major + 4 minor）
+
+评审报告：`docs/superpowers/reports/D01-review.md`（tip `54166aa` 提交）。以下逐项：问题 → 修复方式 → 验证证据。所有命令在 `H:\MyCodeSpace\FitUI\.worktrees\d01\v2` 实际执行。
+
+### 7.1 问题 1 [major] 示例源码 eager 全量内联 → 按需动态加载
+
+- 修复（`DemoFrame.vue`）：两处 `import.meta.glob` 去掉 `eager: true`，映射为 `Record<string, () => Promise<string>>` 加载器表；新增模块级 `sourceCache = new Map<string, string>()`（普通 `<script>` 块，跨实例按演示 ID 缓存，同一示例只加载一次）。「查看源码」展开或「复制」点击时才调用 `loadSource()`；`sourceCode` 由同步 computed 改为 `ref` + `sourceStatus: 'idle'|'loading'|'ready'|'error'` 异步状态，模板新增加载中（`demo-frame-source-loading`）/ 失败 + 重试（`demo-frame-source-error` / `demo-frame-source-retry`）分支，样式补 `.fit-demo-frame__source-status`（`custom.css`）。
+- dist 产物证据（修复后重新 `pnpm --filter @fit-apps/docs build`，`build complete in 10.01s.`，退出码 0）：
+  - `grep -c 'script setup lang=' dist/assets/chunks/theme.DGa_smw7.js` → **0**；`grep -c 'FitConfigProvider' 同文件` → **0**（评审时旧 theme chunk 分别为 ×2 / ×10）。
+  - 示例源码移入独立懒加载 chunk：`grep -rl 'script setup lang=' dist/assets/` 命中 `assets/chunks/basic.BU4rcLp4.js`（ui 示例，含 `FitConfigProvider` ×5）、`assets/chunks/dark.C6NPwCf2.js`（ai 示例）及 guide 两个页面自身 chunk（文档正文代码块，按页加载，非共享资源）。
+  - `index.html` / `guide/introduction.html` / `components/index.html` 的 modulepreload 均仅 `framework.*.js` + `theme.*.js` + 本页 md chunk，**不含** basic/dark 示例 chunk；全 dist HTML 无任何对 basic chunk 的引用（grep 空结果）。
+  - 行为证据：e2e「DemoFrame：ready 定高、resize 跟随、源码与独立打开」通过——点击「查看源码」后动态加载并展示含 `FitConfigProvider` 的源码，复制成功。
+
+### 7.2 问题 2 [minor] quick-start 入口 createApp → createVaporApp
+
+- 修复（`guide/quick-start.md`）：入口示例改 `import { createVaporApp } from 'vue'` + `createVaporApp(App).mount('#app')`，并补充说明：根组件 `App.vue` 须 `<script setup lang="ts" vapor>`，VDOM 互操作指向 /guide/vapor。
+- 证据：docs build 通过；e2e 全绿（页面正常渲染）。
+
+### 7.3 问题 3 [minor] e2e beforeAll 构建不查退出码
+
+- 修复（`tests/e2e/docs/docs.spec.ts` beforeAll）：①启动前 `fetch(DOCS_URL)` 探测，5335 已被占用直接抛错「端口已被占用，请先清理残留服务」；②`spawnSync` 改 `encoding: 'utf-8'` 捕获输出，`status !== 0` 立即抛错并附 stdout/stderr。
+- 证据：本次 e2e 复跑 beforeAll 在端口空闲 + 构建成功路径下正常通过（10/10）；跑前/跑后 netstat 均确认 5335/5315/5325 无 LISTENING。
+
+### 7.4 问题 4 [minor] Playground 链接硬编码 → 构建期环境变量
+
+- 修复（`.vitepress/config.ts`）：顶栏 Playground `link: process.env.FIT_PLAYGROUND_URL ?? 'http://localhost:5100'`。
+- 证据：缺省路径下 docs build 通过、e2e 全绿；typecheck 通过。
+
+### 7.5 问题 5 [minor] copySource 无 try/catch → 失败反馈 + 失败路径测试
+
+- 修复（`DemoFrame.vue`）：`copySource` 以 try/catch 包裹 `navigator.clipboard.writeText`；源码加载失败或 clipboard 拒绝时经 `flashCopyResult(true)` 令按钮短暂（1.5s）显示「复制失败」后恢复，计时器复用 `copiedTimer` 并在卸载时清理。
+- 测试（`docs.spec.ts` 新增第 9 项）：`page.addInitScript` 注入 `writeText: () => Promise.reject(...)` 模拟拒绝，断言点击后按钮显示「复制失败」（exact 匹配）且 1.5s 后恢复「复制」。
+- 证据：`ok 9 DemoFrame：clipboard 拒绝时复制按钮短暂显示「复制失败」 (2.4s)`；成功路径 `ok 5` 仍通过（已复制）。
+
+### 7.6 修复后全量复跑记录
+
+| 命令（v2/ 内）                                                                                                                                                                                        | 结果                                                                                                                                                                            |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm exec vitest run --config apps/docs/vitest.config.ts`                                                                                                                                            | **17 passed (17)**，退出码 0                                                                                                                                                    |
+| `pnpm lint`                                                                                                                                                                                           | `Found 0 warnings and 0 errors.`（135 文件）                                                                                                                                    |
+| `pnpm format:check`                                                                                                                                                                                   | 仅剩基线既有 2 文件（`packages/ai/src/full.ts`、`packages/ai/src/generated/whitelist.ts`，禁改，见偏差 2）；本次 5 个改动文件先经 `pnpm exec oxfmt <绝对路径>` 格式化后全部合规 |
+| `pnpm typecheck`（vue-tsc）                                                                                                                                                                           | 退出码 0                                                                                                                                                                        |
+| `pnpm --filter @fit-apps/docs build`                                                                                                                                                                  | `build complete in 10.01s.`，退出码 0                                                                                                                                           |
+| `FIT_TEST_PORT=5315 FIT_GALLERY_TEST_PORT=5325 pnpm --filter @fit-internal/testing exec playwright test --config=../../playwright.config.ts --project=chromium-desktop-1440 tests/e2e/docs`（沙箱外） | **10 passed (59.8s)**，0 失败 0 跳过（原 9 项 + 新增复制失败项）                                                                                                                |
+| 跑后 `netstat -ano` 过滤 5335/5315/5325                                                                                                                                                               | 无 LISTENING 残留                                                                                                                                                               |
+
+改动文件（5 个，均在 allowed_paths 内）：`v2/apps/docs/.vitepress/theme/DemoFrame.vue`、`v2/apps/docs/.vitepress/theme/custom.css`、`v2/apps/docs/.vitepress/config.ts`、`v2/apps/docs/guide/quick-start.md`、`v2/tests/e2e/docs/docs.spec.ts`；另本报告。未触碰公共配置 / 锁文件 / shared / playwright 配置。
+
+### 7.7 修复提交清单
+
+| SHA            | 说明                                                                           |
+| -------------- | ------------------------------------------------------------------------------ |
+| `2bbddbc`      | fix(docs): DemoFrame 示例源码按需动态加载与 clipboard 拒绝反馈                 |
+| `a88d37a`      | fix(docs): quick-start Vapor 入口、Playground 环境变量与 e2e 健壮性            |
+| （本报告提交） | docs(reports): D01 评审修复章节（逐项修复与验证证据，状态回 READY_FOR_REVIEW） |
