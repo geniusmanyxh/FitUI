@@ -1,0 +1,35 @@
+{
+  "package": "@fit-fixtures/build-probe",
+  "kind": "ui",
+  "categories": {
+    "basic": [
+      {
+        "name": "FitProbeA",
+        "dir": "probe-a",
+        "docs": "/components/probe-a",
+        "description": "构建管线验证组件 A（基础类）",
+        "examples": ["basic"]
+      }
+    ],
+    "form": [
+      {
+        "name": "FitProbeB",
+        "dir": "probe-b",
+        "docs": "/components/probe-b",
+        "description": "构建管线验证组件 B（表单类，v-model）",
+        "examples": ["basic", "v-model"]
+      }
+    ],
+    "data": [
+      {
+        "name": "FitProbeC",
+        "dir": "probe-c",
+        "docs": "/components/probe-c",
+        "description": "构建管线验证组件 C（数据类，含子组件，异步导入场景）",
+        "examples": ["basic", "async"]
+      }
+    ],
+    "nav": [],
+    "feedback": []
+  }
+}
