@@ -56,15 +56,32 @@ test('Skeleton image 形态与头像占位', async ({ page }) => {
 
 test('SkeletonItem 变体修饰类与数字尺寸', async ({ page }) => {
   const sized = page.getByTestId('c03-item-sized')
-  // Firefox 亚像素舍入会产出 120.0001 之类的值，尺寸断言容忍 ±0.5px。
+  // Firefox 亚像素舍入会产出 120.0001 之类的值，尺寸断言容忍 ±0.005px（精度 2）。
   const box = await sized.boundingBox()
-  expect(box?.width).toBeCloseTo(120, 0)
-  expect(box?.height).toBeCloseTo(40, 0)
+  expect(box?.width).toBeCloseTo(120, 2)
+  expect(box?.height).toBeCloseTo(40, 2)
   await expect(page.getByTestId('c03-item-circle')).toHaveClass(/fit-skeleton-item--circle/)
   await expect(page.getByTestId('c03-item-button')).toHaveClass(/fit-skeleton-item--button/)
   const circle = await page.getByTestId('c03-item-circle').boundingBox()
-  expect(circle?.width).toBeCloseTo(40, 0)
-  expect(circle?.height).toBeCloseTo(40, 0)
+  expect(circle?.width).toBeCloseTo(40, 2)
+  expect(circle?.height).toBeCloseTo(40, 2)
+})
+
+// MAJOR-1 回归：脱离 FitSkeleton 独立使用的 SkeletonItem 必须真实可见（底色非透明）。
+test('SkeletonItem 独立使用底色可见（明暗两套）', async ({ page }) => {
+  for (const theme of ['light', 'dark'] as const) {
+    await page.goto(`/?theme=${theme}`)
+    for (const variant of ['text', 'h1', 'button', 'circle', 'rect'] as const) {
+      const item = page.getByTestId(`c03-item-${variant}`)
+      const style = await item.evaluate((el) => {
+        const cs = getComputedStyle(el)
+        return { background: cs.backgroundColor, radius: cs.borderTopLeftRadius }
+      })
+      expect(style.background, `${theme} / ${variant} 底色`).not.toBe('rgba(0, 0, 0, 0)')
+      expect(style.background, `${theme} / ${variant} 底色`).not.toBe('transparent')
+      expect(Number.parseFloat(style.radius), `${theme} / ${variant} 圆角`).toBeGreaterThan(0)
+    }
+  }
 })
 
 test('Result 四状态图标与自定义 icon/操作/内容插槽', async ({ page }) => {
@@ -90,8 +107,8 @@ test('Empty 默认插图 / 自定义尺寸 / 插槽替换', async ({ page }) => 
   const sized = page.getByTestId('c03-empty-custom-size')
   await expect(sized.locator('.fit-empty__description p')).toHaveText('没有找到相关内容')
   const imageBox = await sized.locator('.fit-empty__image').boundingBox()
-  expect(imageBox?.width).toBeCloseTo(72, 0)
-  expect(imageBox?.height).toBeCloseTo(72, 0)
+  expect(imageBox?.width).toBeCloseTo(72, 2)
+  expect(imageBox?.height).toBeCloseTo(72, 2)
 
   const slots = page.getByTestId('c03-empty-slots')
   await expect(slots.locator('svg.fit-empty__illustration')).toHaveCount(0)
