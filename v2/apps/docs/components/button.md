@@ -80,68 +80,68 @@ FitButtonGroup 的 `size` / `color` / `variant` / `disabled` 作为子按钮默�
 
 ### FitButton
 
-| 属性 | 说明 | 类型 | 默认值 |
-|---|---|---|---|
-| color | 语义色 | `'primary' \| 'neutral' \| 'success' \| 'warning' \| 'danger' \| 'info'` | `'neutral'` |
-| variant | 视觉变体 | `'solid' \| 'outline' \| 'soft' \| 'ghost' \| 'text'` | `'outline'` |
-| size | 尺寸档位（28/36/44px） | `'sm' \| 'md' \| 'lg'` | `'md'`（可继承分组与全局配置） |
-| type | 原生 button 类型 | `'button' \| 'submit' \| 'reset'` | `'button'` |
-| disabled | 禁用（原生 disabled，阻断点击） | `boolean` | `false`（可继承分组） |
-| loading | 加载中（阻断点击，spinner 替换图标） | `boolean` | `false` |
-| block | 块级，占满父容器宽度 | `boolean` | `false` |
-| dashed | 虚线边框（配合 outline/ghost） | `boolean` | `false` |
+| 属性     | 说明                                 | 类型                                                                     | 默认值                         |
+| -------- | ------------------------------------ | ------------------------------------------------------------------------ | ------------------------------ |
+| color    | 语义色                               | `'primary' \| 'neutral' \| 'success' \| 'warning' \| 'danger' \| 'info'` | `'neutral'`                    |
+| variant  | 视觉变体                             | `'solid' \| 'outline' \| 'soft' \| 'ghost' \| 'text'`                    | `'outline'`                    |
+| size     | 尺寸档位（28/36/44px）               | `'sm' \| 'md' \| 'lg'`                                                   | `'md'`（可继承分组与全局配置） |
+| type     | 原生 button 类型                     | `'button' \| 'submit' \| 'reset'`                                        | `'button'`                     |
+| disabled | 禁用（原生 disabled，阻断点击）      | `boolean`                                                                | `false`（可继承分组）          |
+| loading  | 加载中（阻断点击，spinner 替换图标） | `boolean`                                                                | `false`                        |
+| block    | 块级，占满父容器宽度                 | `boolean`                                                                | `false`                        |
+| dashed   | 虚线边框（配合 outline/ghost）       | `boolean`                                                                | `false`                        |
 
 生效值优先级：显式 props > ButtonGroup 上下文 > FitConfigProvider（仅 size）> 组件默认。
 
 ### FitButtonGroup
 
-| 属性 | 说明 | 类型 | 默认值 |
-|---|---|---|---|
-| size | 子按钮默认尺寸 | `'sm' \| 'md' \| 'lg'` | — |
-| color | 子按钮默认语义色 | `FitColor` | — |
-| variant | 子按钮默认变体 | `FitVariant` | — |
-| disabled | 整组禁用 | `boolean` | — |
+| 属性     | 说明             | 类型                   | 默认值 |
+| -------- | ---------------- | ---------------------- | ------ |
+| size     | 子按钮默认尺寸   | `'sm' \| 'md' \| 'lg'` | —      |
+| color    | 子按钮默认语义色 | `FitColor`             | —      |
+| variant  | 子按钮默认变体   | `FitVariant`           | —      |
+| disabled | 整组禁用         | `boolean`              | —      |
 
 ## Events
 
-| 事件 | 说明 | 回调参数 |
-|---|---|---|
+| 事件  | 说明                                | 回调参数              |
+| ----- | ----------------------------------- | --------------------- |
 | click | 点击触发；disabled/loading 时不触发 | `(event: MouseEvent)` |
 
 FitButtonGroup：无。
 
 ## Slots
 
-| 插槽 | 说明 |
-|---|---|
-| default | 按钮内容 |
-| icon | 图标插槽（`aria-hidden`，loading 时被 spinner 替换） |
+| 插槽    | 说明                                                 |
+| ------- | ---------------------------------------------------- |
+| default | 按钮内容                                             |
+| icon    | 图标插槽（`aria-hidden`，loading 时被 spinner 替换） |
 
 FitButtonGroup：仅 `default`。
 
 ## Exposes
 
-| 方法 | 说明 |
-|---|---|
+| 方法    | 说明         |
+| ------- | ------------ |
 | focus() | 聚焦原生按钮 |
-| blur() | 失焦原生按钮 |
+| blur()  | 失焦原生按钮 |
 
 FitButtonGroup：无。
 
 ## CSS Variables
 
-| 变量 | 用途 |
-|---|---|
-| `--fit-control-height-sm` / `-md` / `-lg` | 三档高度 28 / 36 / 44px |
-| `--fit-radius-sm` / `--fit-radius-md` | 圆角（sm 档 / md、lg 档） |
-| `--fit-icon-size-14` / `-16` / `-20` | 图标插槽尺寸（随尺寸档位） |
-| `--fit-color-primary` / `-hover` / `-active` | 品牌色及交互态 |
-| `--fit-color-success` / `warning` / `danger` / `info` | 语义色（交互态由 color-mix 派生） |
-| `--fit-color-text-primary` | neutral 基色与 soft 前景收敛目标 |
-| `--fit-color-bg-surface` / `--fit-color-border-control` | outline 背景 / neutral 弱边框 |
-| `--fit-color-on-primary` | solid 前景 |
-| `--fit-focus-ring-width` / `--fit-focus-ring-offset` | 焦点环 2px / 外偏移 2px |
-| `--fit-border-width` / `--fit-space-*` / `--fit-duration-fast` | 边框、间距与过渡时长 |
+| 变量                                                           | 用途                              |
+| -------------------------------------------------------------- | --------------------------------- |
+| `--fit-control-height-sm` / `-md` / `-lg`                      | 三档高度 28 / 36 / 44px           |
+| `--fit-radius-sm` / `--fit-radius-md`                          | 圆角（sm 档 / md、lg 档）         |
+| `--fit-icon-size-14` / `-16` / `-20`                           | 图标插槽尺寸（随尺寸档位）        |
+| `--fit-color-primary` / `-hover` / `-active`                   | 品牌色及交互态                    |
+| `--fit-color-success` / `warning` / `danger` / `info`          | 语义色（交互态由 color-mix 派生） |
+| `--fit-color-text-primary`                                     | neutral 基色与 soft 前景收敛目标  |
+| `--fit-color-bg-surface` / `--fit-color-border-control`        | outline 背景 / neutral 弱边框     |
+| `--fit-color-on-primary`                                       | solid 前景                        |
+| `--fit-focus-ring-width` / `--fit-focus-ring-offset`           | 焦点环 2px / 外偏移 2px           |
+| `--fit-border-width` / `--fit-space-*` / `--fit-duration-fast` | 边框、间距与过渡时长              |
 
 组件内部变量 `--_fit-btn-*` 为实现细节，不属于公开 API。
 

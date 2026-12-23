@@ -116,10 +116,17 @@ warning（4.25:1）低于 AA 4.5:1。修复：soft 前景向 `--fit-color-text-p
 ## 偏差与说明
 
 1. **`v2/packages/ui/package.json` 出现在提交 2424f3a**：不在 allowed_paths 字面清单，
-   但它是生成器 exports 同步产物（任务卡第 9 条要求再生 ui 产物），非手写修改。
+   但它是 **internal/build 构建管线的 exports 同步产物**（`v2/internal/build/src/index.ts`
+   第 204-243 行：`build:ui` 时写入 dev→src / publishConfig→dist 并校验），生成器本身
+   不写 package.json；非手写修改，build:ui 幂等复跑后工作区干净。
+   （初版报告误写为"生成器产物"，经 Lead 核实后更正措辞。）
 2. **`pnpm format:check` 全仓失败**：基线遗留 `packages/ai/src/full.ts` 与
-   `packages/ai/src/generated/whitelist.ts` 格式不符（禁改路径）。本任务以
-   `pnpm exec oxfmt --check <本任务目录>` 验证，全部通过。
+   `packages/ai/src/generated/whitelist.ts` 格式不符（禁改路径，integration 分支
+   a415a95 已修复，合并后自然消解）。初版交付时另有本任务 3 个文档页
+   （apps/docs/components/{button,icon,divider}.md）格式不符——当时仅对组件/测试目录
+   跑了 `oxfmt --check`，未覆盖文档页，报告"本任务目录全过"声明不准确；
+   经 Lead 复跑发现后，已用 `pnpm exec oxfmt` 写入模式修复（仅 Markdown 表格
+   对齐填充，无语义变化），现 format:check 只剩上述 2 个基线文件失败。
 3. **`pnpm test:coverage` 全局阈值失败**：124/124 测试全过；本任务四组件行/函数/语句
    覆盖 100%（button 分支 92.59%）。全局数字被禁改的 packages/ai（0%）、D01 进行中的
    shared/demo-protocol（0%）、生成产物与 vite 插件（由 test:package 集成覆盖）及
@@ -132,6 +139,39 @@ warning（4.25:1）低于 AA 4.5:1。修复：soft 前景向 `--fit-color-text-p
    禁止全量导入约束。
 6. **DemoPanel 实时调试待联调**：页面按 ADR-003 冻结契约编写；playground 侧
    `demo:update-props` 由 D01/D02 并行实现中，渲染联调按任务卡约定由 Lead 合并后验收。
+
+## Lead 核验与修复
+
+Lead 已对 tip `cfee425` 完成全部门禁复跑，结果全部通过：
+
+| 检查 | 结果 |
+|---|---|
+| unit | 124/124 |
+| lint（oxlint） | 0 警告 / 0 错误 |
+| typecheck（vue-tsc） | ✓ |
+| build:ui | ✓（4 组件） |
+| test:package | 48/48 |
+| test:treeshake | 8/8 |
+| e2e（沙箱外 5314/5324） | 132/132（3 浏览器 × 4 视口） |
+| a11y | 5/5 |
+| visual | 4/4 |
+
+Lead 发现两处报告问题，本次修复：
+
+1. **3 个文档页格式不符**：`pnpm format:check` 实报 5 个文件（2 个基线 + 3 个本任务
+   md 页），与初版偏差 2 声明不符。已在 v2/ 内运行
+   `pnpm exec oxfmt apps/docs/components/button.md apps/docs/components/divider.md apps/docs/components/icon.md`
+   写入修复；逐一检查 diff（64 insertions / 64 deletions，完全对称），改动全部为
+   Markdown 表格列宽对齐填充，DemoFrame/DemoPanel 代码块、props 表格内容、
+   计划 9.6 章节结构均完整保留，无任何语义变化。
+   修复后 format:check 输出摘要：`Format issues found in above 2 files`
+   （仅 packages/ai/src/full.ts、packages/ai/src/generated/whitelist.ts，
+   242 文件检查，170ms），只剩禁改基线文件。
+2. **偏差 1 措辞更正**：ui/package.json 的 exports 同步来自 internal/build 构建管线
+   （internal/build/src/index.ts 第 204-243 行），非生成器；偏差实质不变。
+
+本次修复仅触碰 3 个 md 文档页与本报告，未运行 playwright/vitest/build 等
+（Lead 已完成全部复跑，md 格式修复不影响其行为），未 push、未 merge、未重生成视觉基准。
 
 ## 提交记录（beb3c80..HEAD）
 
@@ -146,7 +186,8 @@ warning（4.25:1）低于 AA 4.5:1。修复：soft 前景向 `--fit-color-text-p
 | a1f391b | feat(test): 画廊样板矩阵与 e2e/a11y/visual 三套浏览器验收 |
 | 23909d8 | docs(ui): button/icon/divider 文档页（计划 9.6 模板与冻结演示契约） |
 | c558259 | test(ui): 补充 FitButton focus/blur expose 单测（测试宿主 SFC） |
-| （本提交） | docs(superpowers): C01 交付报告 |
+| cfee425 | docs(superpowers): C01 交付报告（两轮自检/浏览器验收/设计参考/偏差说明） |
+| （本提交） | style(docs): oxfmt 格式化 button/icon/divider 文档页并修正交付报告偏差措辞 |
 
 未 push、未 merge，等待 Lead 评审与串行合并。
 

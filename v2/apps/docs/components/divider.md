@@ -54,11 +54,11 @@ import { FitDivider } from '@geniusmanyxh/fit-ui'
 
 ## Props
 
-| 属性 | 说明 | 类型 | 默认值 |
-|---|---|---|---|
-| direction | 方向 | `'horizontal' \| 'vertical'` | `'horizontal'` |
-| lineStyle | 线型 | `'solid' \| 'dashed' \| 'dotted'` | `'solid'` |
-| contentPosition | 文字位置（仅水平带文字时生效） | `'left' \| 'center' \| 'right'` | `'center'` |
+| 属性            | 说明                           | 类型                              | 默认值         |
+| --------------- | ------------------------------ | --------------------------------- | -------------- |
+| direction       | 方向                           | `'horizontal' \| 'vertical'`      | `'horizontal'` |
+| lineStyle       | 线型                           | `'solid' \| 'dashed' \| 'dotted'` | `'solid'`      |
+| contentPosition | 文字位置（仅水平带文字时生效） | `'left' \| 'center' \| 'right'`   | `'center'`     |
 
 ## Events
 
@@ -66,8 +66,8 @@ import { FitDivider } from '@geniusmanyxh/fit-ui'
 
 ## Slots
 
-| 插槽 | 说明 |
-|---|---|
+| 插槽    | 说明                                       |
+| ------- | ------------------------------------------ |
 | default | 分隔线文字（仅水平方向渲染；垂直方向忽略） |
 
 ## Exposes
@@ -76,14 +76,14 @@ import { FitDivider } from '@geniusmanyxh/fit-ui'
 
 ## CSS Variables
 
-| 变量 | 用途 |
-|---|---|
-| `--fit-color-border` | 线色（明暗两套语义自动切换） |
-| `--fit-border-width` | 线宽 1px |
-| `--fit-space-16` | 水平上下间距 / 文字两侧留白 |
-| `--fit-space-8` | 垂直左右间距 |
-| `--fit-font-family` / `--fit-font-size-body` / `--fit-line-height-body` | 文字排版 |
-| `--fit-color-text-primary` | 文字颜色 |
+| 变量                                                                    | 用途                         |
+| ----------------------------------------------------------------------- | ---------------------------- |
+| `--fit-color-border`                                                    | 线色（明暗两套语义自动切换） |
+| `--fit-border-width`                                                    | 线宽 1px                     |
+| `--fit-space-16`                                                        | 水平上下间距 / 文字两侧留白  |
+| `--fit-space-8`                                                         | 垂直左右间距                 |
+| `--fit-font-family` / `--fit-font-size-body` / `--fit-line-height-body` | 文字排版                     |
+| `--fit-color-text-primary`                                              | 文字颜色                     |
 
 ## 无障碍
 

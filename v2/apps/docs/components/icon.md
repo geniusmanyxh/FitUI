@@ -66,12 +66,12 @@ registerIcons({ search: searchIcon })
 
 ## Props
 
-| 属性 | 说明 | 类型 | 默认值 |
-|---|---|---|---|
-| icon | 图标数据对象（优先于 name） | `FitIconData` | — |
-| name | 已注册图标名（须先 `registerIcons`） | `string` | — |
-| size | 尺寸档位 | `14 \| 16 \| 20 \| 24` | `16` |
-| label | 可访问名称；缺省视为装饰性 | `string` | — |
+| 属性  | 说明                                 | 类型                   | 默认值 |
+| ----- | ------------------------------------ | ---------------------- | ------ |
+| icon  | 图标数据对象（优先于 name）          | `FitIconData`          | —      |
+| name  | 已注册图标名（须先 `registerIcons`） | `string`               | —      |
+| size  | 尺寸档位                             | `14 \| 16 \| 20 \| 24` | `16`   |
+| label | 可访问名称；缺省视为装饰性           | `string`               | —      |
 
 `FitIconData` 结构：`{ viewBox: string; body: string }`，`body` 为不含 `<svg>`
 外壳的内部标记，渲染前经白名单清洗（仅保留安全 SVG 标签与属性）。
@@ -88,15 +88,15 @@ registerIcons({ search: searchIcon })
 
 无。辅助函数经包入口导出：
 
-| 函数 | 说明 |
-|---|---|
-| `registerIcons(icons)` | 批量注册：`registerIcons({ check: checkIcon })` |
-| `getRegisteredIcon(name)` | 按名取回；未注册返回 `undefined` 并告警 |
+| 函数                      | 说明                                            |
+| ------------------------- | ----------------------------------------------- |
+| `registerIcons(icons)`    | 批量注册：`registerIcons({ check: checkIcon })` |
+| `getRegisteredIcon(name)` | 按名取回；未注册返回 `undefined` 并告警         |
 
 ## CSS Variables
 
-| 变量 | 用途 |
-|---|---|
+| 变量                                         | 用途                            |
+| -------------------------------------------- | ------------------------------- |
 | `--fit-icon-size-14` / `-16` / `-20` / `-24` | 四档尺寸（经 `data-size` 映射） |
 
 颜色不设组件变量，直接继承 `currentColor`。
