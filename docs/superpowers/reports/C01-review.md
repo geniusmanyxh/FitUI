@@ -139,3 +139,37 @@ test:package 首跑 46/48（2 失败，日志截断未捕获用例名），随�
 
 复核结论：维持 **ACCEPTED**，建议 Lead 冻结本样板为设计参考；
 minor-1/2/3 与观察项移交集成期或后续任务处理，不要求本分支返工。
+
+## 第三评审实例复跑补记（独立佐证与端口事故记录）
+
+第三评审实例在同一 worktree（评审基线 08109ba）完成第三次独立门禁复跑，
+实测数字与上表一致：unit **124/124**（14 文件，exit 0）、lint **0 警告/0 错误**
+（181 文件/96 规则）、typecheck exit 0、build:ui **4 组件**且构建后 `git status`
+干净（幂等再次成立）、test:package **48/48**（5 文件，本轮首跑即全绿）、
+test:treeshake **8/8**、e2e **132/132**（3.6m，3 浏览器 × 4 视口，本轮零 flaky）、
+a11y **5/5**、visual **4/4**（未更新基准）、format:check 仅
+`packages/ai/src/full.ts` 与 `packages/ai/src/generated/whitelist.ts` 两个禁改基线
+文件失败（242 文件检查）。浏览器套件沙箱外串行，
+FIT_TEST_PORT=5314 / FIT_GALLERY_TEST_PORT=5324。
+
+问题清单交叉核对：本实例独立发现与上文一致——icon.md 私有包导入指引（即 minor-3）、
+registry.ts 告警无 dev 守卫（即 minor-2）、spinner 0.8s 硬编码（即观察-3）；
+minor-1 经直接比对 `button/style/index.css`（success/warning/danger/info 的 active
+混合比例均为 70%）与交付报告"active 75%"措辞，确认属实。
+另补充两项不立案观察：组件目录无独立 `style/tokens.css`（计划 4.1 模板建议项，
+组件变量以 `--_fit-btn-*` 内联于 index.css，任务卡仅要求 index.css，不违约）；
+solid 变体全语义色共用 `--fit-color-on-primary` 前景（axe 明暗两主题已验证达标）。
+
+**端口事故记录（供 Lead 集成期参考）**：本实例首次 e2e 启动即报
+`http://localhost:5314 is already used`。排查确认 5314/5324 被**孤儿 vite dev
+server** 占用：其命令行为 playwright webServer 命令（`pnpm --filter … dev`），
+启动者父进程已消亡，进程虽 LISTENING 但对 IPv4/IPv6 回环均 ECONNREFUSED
+（疑 stderr 管道随父进程消亡后阻塞）——系此前某次 playwright 运行在 Windows 上
+未清理 cmd.exe→pnpm→vite 进程树所致。本实例未杀死任何进程（尝试清理时孤儿已自行
+消亡）；随后端口被并行评审实例的新一轮 e2e 合法占用，本实例按纪律等待其结束并
+静默 60 秒后才启动自己的套件。两点建议：① 环境 `CI=true` 使
+`reuseExistingServer: !process.env.CI` 为 false，端口被残留进程占用时套件会立即
+失败，集成期跑浏览器门禁前建议先确认 5314/5324 空闲；② Windows 上 playwright
+webServer 清理可能残留 vite 孤儿进程，属测试基建问题，非 C01 交付缺陷，不立案。
+
+复核结论：三次独立复跑数字一致，维持 **ACCEPTED**。
