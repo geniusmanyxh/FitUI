@@ -1,0 +1,118 @@
+/**
+ * FitSkeleton / FitSkeletonItem 样式。
+ * 占位底色由 text-primary color-mix 派生（禁硬编码色值），明暗两套自动切换；
+ * shimmer 动效时长走 tokens，prefers-reduced-motion 下关闭。
+ * 组件内部变量以 --_fit-skeleton- 前缀，须在本选择器作用域内解析。
+ */
+/* 内部变量同时定义在容器与占位元素上：FitSkeletonItem 是公开组件，
+   脱离 FitSkeleton 独立使用时也必须解析出底色/圆角（否则占位块透明不可见）。 */
+.fit-skeleton,
+.fit-skeleton-item {
+  --_fit-skeleton-bg: color-mix(in srgb, var(--fit-color-text-primary) 8%, transparent);
+  --_fit-skeleton-bg-active: color-mix(in srgb, var(--fit-color-text-primary) 12%, transparent);
+  --_fit-skeleton-shimmer: color-mix(in srgb, var(--fit-color-text-primary) 14%, transparent);
+  --_fit-skeleton-radius: var(--fit-radius-sm);
+}
+
+.fit-skeleton {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* ---------- 占位元素 ---------- */
+.fit-skeleton-item {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  height: var(--fit-space-16);
+  border-radius: var(--_fit-skeleton-radius);
+  background: var(--_fit-skeleton-bg);
+}
+.fit-skeleton.is-active .fit-skeleton-item {
+  background: var(--_fit-skeleton-bg-active);
+}
+
+.fit-skeleton-item--h1 {
+  height: var(--fit-space-24);
+}
+.fit-skeleton-item--h3 {
+  height: var(--fit-space-20);
+}
+.fit-skeleton-item--caption {
+  height: var(--fit-space-12);
+}
+.fit-skeleton-item--button {
+  width: var(--fit-space-48);
+  height: var(--fit-control-height-md);
+  border-radius: var(--fit-radius-md);
+}
+.fit-skeleton-item--rect {
+  height: 128px;
+  border-radius: var(--fit-radius-md);
+}
+.fit-skeleton-item--circle {
+  width: var(--fit-space-40);
+  height: var(--fit-space-40);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.fit-skeleton-item--image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--fit-radius-md);
+  color: color-mix(in srgb, var(--fit-color-text-primary) 24%, transparent);
+}
+.fit-skeleton-item__placeholder {
+  width: var(--fit-space-48);
+  height: var(--fit-space-48);
+}
+
+/* ---------- 结构 ---------- */
+.fit-skeleton__title {
+  margin-bottom: var(--fit-space-16);
+}
+.fit-skeleton__paragraph-item + .fit-skeleton__paragraph-item {
+  margin-top: var(--fit-space-12);
+}
+.fit-skeleton__paragraph-item:last-child {
+  width: 60%;
+}
+.fit-skeleton--image {
+  display: flex;
+  gap: var(--fit-space-16);
+  align-items: flex-start;
+}
+.fit-skeleton__image-content {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------- shimmer 动画 ---------- */
+.fit-skeleton--animated .fit-skeleton-item {
+  background-image: linear-gradient(
+    90deg,
+    transparent 25%,
+    var(--_fit-skeleton-shimmer) 37%,
+    transparent 63%
+  );
+  background-size: 400% 100%;
+  animation: fit-skeleton-shimmer calc(var(--fit-duration-base) * 8) ease infinite;
+}
+@keyframes fit-skeleton-shimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fit-skeleton--animated .fit-skeleton-item {
+    animation: none;
+    background-image: none;
+  }
+}

@@ -1,0 +1,71 @@
+/**
+ * FitResult 样式。
+ * 状态色走语义 tokens；图标浅底由状态色 color-mix 派生（禁硬编码色值）。
+ * 组件内部变量以 --_fit-result- 前缀，须在本选择器作用域内解析。
+ */
+.fit-result {
+  --_fit-result-color: var(--fit-color-info);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  padding: var(--fit-space-32) var(--fit-space-24);
+  color: var(--fit-color-text-primary);
+  font-family: var(--fit-font-family);
+  font-size: var(--fit-font-size-body);
+  line-height: var(--fit-line-height-body);
+  text-align: center;
+}
+
+/* ---------- 状态色 ---------- */
+.fit-result--success {
+  --_fit-result-color: var(--fit-color-success);
+}
+.fit-result--warning {
+  --_fit-result-color: var(--fit-color-warning);
+}
+.fit-result--danger {
+  --_fit-result-color: var(--fit-color-danger);
+}
+.fit-result--info {
+  --_fit-result-color: var(--fit-color-info);
+}
+
+/* ---------- 结构 ---------- */
+.fit-result__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--fit-space-48) * 1.5);
+  height: calc(var(--fit-space-48) * 1.5);
+  margin-bottom: var(--fit-space-16);
+  border-radius: 50%;
+  /* 浅底 12% + 前景向文字主色收敛 20%，保证明暗两套对比度 */
+  background: color-mix(in srgb, var(--_fit-result-color) 12%, transparent);
+  color: color-mix(in srgb, var(--_fit-result-color) 80%, var(--fit-color-text-primary));
+}
+/* 覆写 FitIcon 尺寸档位（specificity 高于 .fit-icon[data-size]，与加载顺序无关） */
+.fit-result .fit-result__icon .fit-icon {
+  width: var(--fit-space-48);
+  height: var(--fit-space-48);
+}
+.fit-result__title {
+  font-size: var(--fit-font-size-title);
+  line-height: var(--fit-line-height-title);
+  font-weight: 600;
+}
+.fit-result__subtitle {
+  margin-top: var(--fit-space-8);
+  color: var(--fit-color-text-secondary);
+}
+.fit-result__extra {
+  margin-top: var(--fit-space-20);
+}
+.fit-result__content {
+  margin-top: var(--fit-space-20);
+  padding: var(--fit-space-16) var(--fit-space-20);
+  border-radius: var(--fit-radius-md);
+  background: var(--fit-color-bg-page);
+  text-align: left;
+}
