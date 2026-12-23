@@ -89,6 +89,11 @@
   三套浏览器验收、button/icon/divider 三页文档）。
 - D01 遗留偏差：apps/docs/vitest.config.ts 本地配置（Lead 合并后考虑并入根 projects）；
   DemoFrame↔真实 Playground 联调留 Lead 合并后验收。
+- 合并预演（Lead，只读 git merge-tree，C01 按当时 tip c558259）：integration×D02、
+  integration×D01、D02×D01、integration×C01、D01×C01、D02×C01 全部零冲突。
+  串行 --no-ff 合并 D02→D01→C01 预计无 git 级冲突；生成产物语义重叠仍按
+  「每次合并后 Lead 重跑生成器」规则处理。C01/D02 后续新提交不改变此预判的可信度，
+  合并时以实际 merge 结果为准。
 
 ## 当前阻塞
 
