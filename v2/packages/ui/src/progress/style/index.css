@@ -1,0 +1,133 @@
+/**
+ * FitProgress 样式（遵循 C01 冻结样板）。
+ * 颜色一律走语义 tokens；内部变量 --_fit-progress- 须在本选择器作用域内解析。
+ * 条纹高光由 on-primary 透明混合派生，明暗自适应。
+ */
+.fit-progress {
+  --_fit-progress-color: var(--fit-color-primary);
+
+  font-family: var(--fit-font-family);
+  font-size: var(--fit-font-size-aux);
+  line-height: var(--fit-line-height-aux);
+  color: var(--fit-color-text-primary);
+}
+.fit-progress--line {
+  display: block;
+  width: 100%;
+}
+
+/* ---------- 状态色（exception 映射 danger） ---------- */
+.fit-progress--success {
+  --_fit-progress-color: var(--fit-color-success);
+}
+.fit-progress--warning {
+  --_fit-progress-color: var(--fit-color-warning);
+}
+.fit-progress--exception {
+  --_fit-progress-color: var(--fit-color-danger);
+}
+
+/* ---------- 线形 ---------- */
+.fit-progress__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--fit-space-8);
+  width: 100%;
+}
+.fit-progress__outer {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--fit-color-border);
+  overflow: hidden;
+}
+.fit-progress__inner {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--_fit-progress-color);
+  transition: width 0.3s ease;
+}
+.fit-progress__text {
+  flex: none;
+  color: var(--fit-color-text-primary);
+}
+.fit-progress__text-inner {
+  padding: 0 var(--fit-space-4);
+  color: var(--fit-color-on-primary);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* ---------- 条纹 ---------- */
+.fit-progress__inner.is-striped {
+  background-image: linear-gradient(
+    45deg,
+    color-mix(in srgb, var(--fit-color-on-primary) 25%, transparent) 25%,
+    transparent 25%,
+    transparent 50%,
+    color-mix(in srgb, var(--fit-color-on-primary) 25%, transparent) 50%,
+    color-mix(in srgb, var(--fit-color-on-primary) 25%, transparent) 75%,
+    transparent 75%,
+    transparent
+  );
+  background-size: var(--fit-space-16) var(--fit-space-16);
+}
+.fit-progress__inner.is-striped-flow {
+  animation: fit-progress-striped-flow 1s linear infinite;
+}
+@keyframes fit-progress-striped-flow {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: var(--fit-space-16) 0;
+  }
+}
+
+/* ---------- 不确定态（线形：往返滑动） ---------- */
+.fit-progress__inner.is-indeterminate {
+  width: 40%;
+  animation: fit-progress-indeterminate 1.5s linear infinite;
+}
+@keyframes fit-progress-indeterminate {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+/* ---------- 环形 / 仪表盘 ---------- */
+.fit-progress__circle {
+  position: relative;
+  display: inline-flex;
+}
+.fit-progress__circle > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.fit-progress__path {
+  transition: stroke-dashoffset 0.3s ease;
+}
+.fit-progress__circle .fit-progress__text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* 不确定态（环形：固定四分之一弧旋转） */
+.fit-progress__path.is-indeterminate {
+  transform-origin: 50% 50%;
+  animation: fit-progress-rotate 1.5s linear infinite;
+}
+@keyframes fit-progress-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
