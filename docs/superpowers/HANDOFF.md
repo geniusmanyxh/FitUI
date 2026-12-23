@@ -181,6 +181,28 @@
      分支 fit2/{c01-button,d01-docs-shell,d02-playground,p01-build,p02-theme,p03-testing}
      保留作存档（tip 见上）。
 
+## 阶段 3A 启动记录（Lead）
+
+- 门禁修正提交 **a0d54a5**（docs.spec tablet flyout + playground 基准重生成 +
+  ADR-004 §2 基准所有权 + 进度落盘）。
+- worktree 已建（base=a0d54a5）：.worktrees/{c02,c03,c04}，分支
+  fit2/{c02-display,c03-content,c04-form}；c02/c03 pnpm install 完成，
+  c04 install 后台进行中（command vjfhzcjzql，输出 dd9ea986166f7185199917086f133648）。
+- **运行中后台命令（勿重复启动）**：
+  1. qzqqbvyfsr = 最终全量 e2e（integration/v2，沙箱外，默认端口，retries=0），
+     输出 1da310b1fb56b2f7778b40b93c38f068/output.log，尾标 ===E2E_FINAL_EXIT===。
+     预期 492/492；若失败先判决再派发 3A。
+  2. vjfhzcjzql = c04 pnpm install（沙箱内）。
+- 两通知到达后：核验 e2e 492 + c04 install 成功 → **前台并行**派发 3A 三代理
+  （一条消息三个 Agent 调用，general-purpose；派发消息含 base SHA a0d54a5 +
+  worktree 路径 + 任务卡路径 + 必读 ADR-001~004 + 端口 env 显式注入 +
+  落盘纪律 + 禁改 app.vue/公共配置/锁文件 + 报告路径 reports/C0X-report.md）。
+  端口 env：FIT_TEST_PORT / FIT_GALLERY_TEST_PORT（C02 5317/5327、C03 5318/5328、
+  C04 5319/5329；dev 5107/5108/5109 经 FIT_PLAYGROUND_PORT）。
+- 3A 回收后流程：独立评审（全新代理两轮）→ minor 可 resume 原开发代理 →
+  串行 --no-ff 合并（每次合并后 Lead 重跑生成器 + 接线 sections + 统一维护
+  画廊整页与 playground 主题基准）→ 3B（C05/C06/C08）。
+
 ## 恢复会话时
 
 1. 读本文件 + PROGRESS.md + tasks/TASKS.md 状态表
