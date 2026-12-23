@@ -105,8 +105,42 @@
 新增行为测试（超出旧基线）：card 语义化结构/cover+footer 按需/仅 extra 也渲染头部/
 hoverable 开关，empty imageSize/装饰性 aria/暗色容器，skeleton aria-busy↔aria-live/
 throttle 延迟与取消/卸载清理定时器，skeleton-item 全 9 变体/尺寸透传/缺省不输出内联，
-result 四状态内置图标/无标题不渲染区域。合计新单测 **53 条**（card 12 + empty 10 +
-skeleton 14 + skeleton-item 4 + result 13）。
+result 四状态内置图标/无标题不渲染区域。首轮合计新单测 **53 条**（card 12 + empty 10 +
+skeleton 14 + skeleton-item 4 + result 13）；评审修复后追加 6 条 → **59 条**（见修复记录）。
+
+### 补充披露：形态构成变化与 Item 尺寸偏差（评审 minor-5）
+
+上表按「旧用例 → 新用例」映射，但同名 prop 下的**渲染构成与尺寸并非等价迁移**，据实披露：
+
+**A. `type` 形态构成变化（`FitSkeleton`）**
+
+| 形态     | 旧实现（`FSkeleton/index.vue`）                                                 | 新实现（`skeleton.vue`）                                                                             |
+| -------- | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `text`   | `__content` 内纯 div：`__title` + rows 个 `__paragraph-item`                    | `__title` 内 `FitSkeletonItem variant="h3" width="40%"`；段落用 `variant="p"` 的 Item                |
+| `custom` | **与 text 同分支**：仍渲染 title + 段落占位，**不渲染默认插槽**                 | 渲染 `__content` 包裹**默认插槽**（自定义骨架内容），不再输出 title/段落                             |
+| `image`  | `__avatar` 占位 + `__image-content` 内含 title + rows 段落占位                  | `__avatar` 内 circle Item + `__image-content` 内**单个 `variant="image"` 图片占位**（无 title/段落） |
+| 兜底     | `loading=false` 且无默认插槽时另有 `<template v-else><slot/></template>` 空分支 | 无该兜底分支（同为空输出，DOM 等价）                                                                 |
+
+即：`type="custom"` 语义由「text 别名」变为「自定义骨架容器」，`type="image"` 由「头像+文本骨架」
+变为「头像+图片骨架」。使用方若依赖旧构成需调整（属行为破坏性变更，已列入 BREAKING CHANGE 汇总）。
+
+**B. `FitSkeletonItem` 变体尺寸偏差（旧硬编码 → 新 tokens）**
+
+| variant   | 旧尺寸 / 圆角     | 新尺寸 / 圆角                                                                     | 是否等价   |
+| --------- | ----------------- | --------------------------------------------------------------------------------- | ---------- |
+| `text`    | 100% × 16px / 4px | 100% × `--fit-space-16`(16px) / `--fit-radius-sm`(4px)                            | 等价       |
+| `p`       | 100% × 14px       | 100% × 16px（无 p 专属高度，落回基础高度）                                        | **不等价** |
+| `h1`      | 60% × 24px        | 100% × `--fit-space-24`(24px)                                                     | 宽度不等价 |
+| `h3`      | 50% × 18px        | 100% × `--fit-space-20`(20px)                                                     | **不等价** |
+| `caption` | 40% × 12px        | 100% × `--fit-space-12`(12px)                                                     | 宽度不等价 |
+| `button`  | 80 × 32px / 4px   | `--fit-space-48`(48px) × `--fit-control-height-md`(36px) / `--fit-radius-md`(6px) | **不等价** |
+| `circle`  | 40 × 40px / 50%   | `--fit-space-40`(40px) 同径 / 50%                                                 | 等价       |
+| `rect`    | 100% × 80px / 0   | 100% × 128px / `--fit-radius-md`(6px)                                             | **不等价** |
+| `image`   | 100 × 100px / 0   | 100% 宽、`aspect-ratio: 16/9`、内含 48px 图片占位 SVG / 6px                       | **不等价** |
+
+底色亦由旧硬编码 `#f2f2f2` 改为 `color-mix(text-primary 8%)`（激活态 12%），明暗自动适配。
+宽度百分比取消是有意收敛（宽度交由使用方 `width` prop / 外层容器控制），
+高度改走间距 tokens 是 P03 零硬编码要求所致；如需旧像素值，使用方可显式传 `width`/`height`。
 
 ## 测试证据（两轮自检）
 
@@ -156,7 +190,8 @@ skeleton 14 + skeleton-item 4 + result 13）。
    单测仍经相对路径消费 `searchIcon`（测试文件不进 build rootDir，与 C01 同策略）。
    **请 Lead 按 ADR-004§6 协调公开图标消费路径**（声明依赖或生成器注入），届时替换内联。
 2. **覆盖率全局阈值**：四组件目录 100%，全局未达为基线遗留（见第二轮自检），不属本任务回归。
-3. **Firefox 亚像素断言容差**：e2e 尺寸断言统一 `toBeCloseTo(x, 0)`，跨引擎稳定。
+3. **Firefox 亚像素断言容差**：首轮统一 `toBeCloseTo(x, 0)`；评审 minor-3 后**收紧为精度 2
+   （±0.005px）**，全矩阵 96/96 复跑通过，Firefox/WebKit 均未超差（见修复记录）。
 
 ## Lead 接线项
 
@@ -166,12 +201,106 @@ skeleton 14 + skeleton-item 4 + result 13）。
 3. docs 侧边栏导航接入 4 个新文档页（docs-nav.json 已随生成器更新）。
 4. 公开图标消费路径协调（偏差 1），落地后 result/icons.ts 内联可替换为 icons 包消费。
 
+## 评审修复记录（评审报告 C03-review.md @ fd62df9，判决 NEEDS_FIXES）
+
+### MAJOR-1：独立使用的 FitSkeletonItem 背景透明不可见（已修）
+
+- **根因**：`skeleton/style/index.css` 把 `--_fit-skeleton-bg` / `-bg-active` / `-shimmer` /
+  `-radius` 四个内部变量只定义在 `.fit-skeleton` 上，而 `.fit-skeleton-item` 直接消费这些变量。
+  FitSkeletonItem 是**公开导出组件**，脱离 FitSkeleton 使用时变量未定义 → `background` 与
+  `border-radius` 在计算值阶段失效 → 占位块完全透明。
+- **修复**：变量下沉到共同选择器 `.fit-skeleton, .fit-skeleton-item`（同一份 tokens 派生值），
+  `.fit-skeleton` 仅保留 `box-sizing`/`width`。嵌套用法计算值不变（同名变量、同值、同 tokens 来源），
+  已由单测「嵌套激活态底色 12% > 独立非激活态 8%」与视觉基准结构区零差异佐证。
+- **TDD 证据**：先加测试后修 CSS。修复前 `skeleton-item.test.ts` 新用例失败，实测
+  `alphaOf(getComputedStyle(item).backgroundColor) === 0`；修复后转绿。
+- **新增测试**：
+  - 单测 2 条（`skeleton-item.test.ts`）：注入真实 `primitive.css` + `semantic.css` + 组件 CSS
+    （`readFileSync(..., 'utf-8')`），断言独立 item 明暗两套**计算背景 alpha > 0、圆角 > 0**；
+    并断言嵌套激活态底色深于独立非激活态（保证嵌套像素不变）。jsdom 31.3 已支持 `var()` 与
+    `color-mix()` 计算（实测返回 `color(srgb 0 0 0 / 0.08)`），故为真实计算样式断言而非源码字符串匹配。
+  - e2e 1 条（`tests/e2e/components/c03.spec.ts`）：`SkeletonItem 独立使用底色可见（明暗两套）`，
+    对 text/h1/button/circle/rect 五个独立 item 断言 `getComputedStyle` 背景非
+    `rgba(0, 0, 0, 0)`/`transparent` 且圆角 > 0，明暗各一轮 → 12 项目共 12 次执行。
+
+### 视觉基准重生成说明（缺陷曾固化入基准）
+
+- **旧基准确已固化缺陷**：`c03-light.png` 的「SkeletonItem 变体与尺寸」整段为空白（已肉眼核验）。
+- **为何原基准比对还能通过**：Playwright 默认 per-pixel `threshold: 0.2`，而 8% 淡灰底与白底的
+  色差低于该阈值 → 被判为同色像素。实测把 `threshold` 与 `maxDiffPixelRatio` 临时设为 0 后比对，
+  报 **23758 像素不同（占全图 1%）**，即修复前后的真实差异量化值（临时参数已还原为约定 0.002）。
+- **重生成方式**：Playwright 1.66 的 `--update-snapshots` 在容差内通过时**不重写**基准，
+  故先删除本任务自己的 `c03-light.png` / `c03-dark.png`（git 跟踪，可回溯），再以
+  `--update-snapshots` 重新写入（日志 `A snapshot doesn't exist ..., writing actual`）。
+  新基准：light 78492 B（原 77219 B）、dark 79115 B（原 77824 B）；重生成后无更新复跑 **2/2 通过**。
+- **范围**：`git status` 仅这两张 PNG 变更，`gallery-*` / `playground-*` 及他人基准零触碰。
+- **防线结论**：淡色差异对默认视觉阈值不敏感，故可见性主防线交由上述单测 + e2e 计算样式断言，
+  视觉基准仅作整体回归；未改动全仓统一的 0.002 容差约定（避免单任务引入跨引擎抖动风险）。
+
+### minor-1：内联图标同步对照测试（已补）
+
+新增 `packages/ui/src/result/__tests__/icons.test.ts`（4 条）：经相对路径按需导入 icons 包的
+`check` / `warning` / `danger` / `info` 单图标模块，与 `result/icons.ts` 内联数据逐项比对
+（`viewBox`、`body` 及整体 `toEqual`），防 DRY 漂移。测试文件不进 build rootDir，不触发 TS6059。
+内联方案本身按 Lead 判定维持现状。
+
+### minor-2：BREAKING CHANGE 脚注（已补）
+
+不改写历史；在修复提交 `fix(ui)` 的信息正文补 `BREAKING CHANGE:` 脚注，汇总
+result `error`→`danger`（含 404/500 移除）、result `icon` 字符串→`FitIconData`、
+skeleton `f-skeleton--active`→`is-active`，并追加本次披露的 `type=custom`/`image` 构成变化。
+
+### minor-3：e2e 尺寸断言精度收紧（已修）
+
+三处 `toBeCloseTo(x, 0)` → `toBeCloseTo(x, 2)`（±0.005px）。全矩阵复跑 **96/96 通过**，
+Firefox 亚像素（如 72.0001220703125）在精度 2 下仍成立，无需放宽。
+
+### minor-4：skeleton.md 无障碍描述与实现对齐（已修，选择「以实际实现为准修正文档」）
+
+原文称「占位元素均为纯装饰 div / SVG（`aria-hidden="true"`）」，但实现中只有
+`skeleton-item.vue` 内层图片占位 SVG 带 `aria-hidden`/`focusable`，外层 item `div` 无该属性。
+选择改文档而非给 div 补属性：item div 无文本、不可聚焦，读屏本无内容可读，补属性无实质收益，
+且会改动 DOM 契约与既有 a11y/视觉基线。现描述为「无文本内容的纯装饰 div（不可聚焦、不进入 Tab
+序列）；`variant="image"` 内层 SVG 显式 `aria-hidden="true"` + `focusable="false"`」。
+
+### minor-5：迁移披露补充（已补）
+
+见上文「补充披露：形态构成变化与 Item 尺寸偏差」两张表。
+
+### 修复后复跑证据（还原 app.vue 后的最终树）
+
+| 门禁 / 套件              | 结果                                            |
+| ------------------------ | ----------------------------------------------- |
+| `pnpm lint`              | 0 警告 0 错误（234 文件）                       |
+| `pnpm format:check`      | 全过（316 文件，新文件先经 oxfmt）              |
+| `pnpm typecheck`         | vue-tsc exit 0                                  |
+| `pnpm test:unit`         | **201/201（21 文件）** = 原 195 + 新增 6        |
+| `pnpm build:ui`          | 成功（8 组件入口），构建后工作区无生成产物漂移  |
+| `pnpm test:package`      | **48/48**                                       |
+| `pnpm test:treeshake`    | **8/8**                                         |
+| c03 e2e（3 引擎×4 视口） | **96/96**（8 用例 × 12 项目，含新增可见性用例） |
+| c03 visual               | **2/2**（重生成后的新基准，无更新复跑）         |
+| c03 a11y                 | **2/2**（明暗零 serious/critical）              |
+
+### 修复期端口偏差（须知）
+
+任务卡分配 `FIT_GALLERY_TEST_PORT=5328`，但复跑前 netstat 发现 **5328 已被另一 worktree
+（`.worktrees/c02/...` 的 gallery vite，PID 15396）占用**。不杀他人进程；若沿用 5328，
+Playwright `reuseExistingServer` 会复用 c02 的画廊（无 C03 分片）导致验收失真。
+故本轮改用空闲端口 **`FIT_TEST_PORT=5318 FIT_GALLERY_TEST_PORT=5338`** 串行复跑，
+基准内容与端口无关，不影响基准有效性。建议 Lead 复核各 worktree 端口分配是否串号。
+
 ## 提交记录（中文 Conventional Commits，base a0d54a5）
 
-| SHA       | 提交                                                                                       |
-| --------- | ------------------------------------------------------------------------------------------ |
-| `1ed01df` | feat(ui): C03 内容容器组件——FitCard/FitEmpty/FitSkeleton(+Item)/FitResult 源码与 53 条单测 |
-| `ba50e59` | build(ui): 生成器再生 C03 四组件入口、样式与生成产物（8 组件）                             |
-| `2056ecb` | test(fixtures): C03 画廊分片与 e2e/visual/a11y 三套验收 spec 及明暗视觉基准                |
-| `05c4736` | docs(docs): FitCard/FitEmpty/FitSkeleton/FitResult 四组件文档页                            |
-| 分支 tip  | docs(superpowers): C03 交付报告（本文件）                                                  |
+| SHA       | 提交                                                                                              |
+| --------- | ------------------------------------------------------------------------------------------------- |
+| `1ed01df` | feat(ui): C03 内容容器组件——FitCard/FitEmpty/FitSkeleton(+Item)/FitResult 源码与 53 条单测        |
+| `ba50e59` | build(ui): 生成器再生 C03 四组件入口、样式与生成产物（8 组件）                                    |
+| `2056ecb` | test(fixtures): C03 画廊分片与 e2e/visual/a11y 三套验收 spec 及明暗视觉基准                       |
+| `05c4736` | docs(docs): FitCard/FitEmpty/FitSkeleton/FitResult 四组件文档页                                   |
+| `3fd9559` | docs(superpowers): C03 交付报告——34 条迁移对照、两轮自检证据与偏差记录                            |
+| `fd62df9` | 评审报告 C03-review.md（独立评审代理提交，非本任务改动）                                          |
+| 修复提交  | fix(ui): 修复独立 FitSkeletonItem 占位不可见 + 图标同步/可见性回归测试（含 BREAKING CHANGE 脚注） |
+| 修复提交  | test(fixtures): c03 e2e 尺寸精度收紧与独立 item 可见性用例，重生成 c03 明暗基准                   |
+| 修复提交  | docs(docs): skeleton 无障碍描述与实现对齐                                                         |
+| 分支 tip  | docs(superpowers): C03 报告补评审修复记录与迁移披露                                               |
