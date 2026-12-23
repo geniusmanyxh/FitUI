@@ -112,7 +112,8 @@ FitSkeletonItem 无事件。
 ## 无障碍
 
 - 加载中根节点 `aria-busy="true"`；加载完成渲染内容时切换为 `aria-live="polite"`，通知读屏内容就绪。
-- 占位元素均为纯装饰 div / SVG（`aria-hidden="true"`），不进入 Tab 序列。
+- 占位元素为无文本内容的纯装饰 `div`（不可聚焦，不进入 Tab 序列，读屏无内容可读）；
+  `variant="image"` 内层的图片占位 SVG 显式标注 `aria-hidden="true"` 与 `focusable="false"`。
 - `prefers-reduced-motion: reduce` 下 shimmer 动画自动关闭。
 
 ## Vue 3.6 Vapor 使用说明
