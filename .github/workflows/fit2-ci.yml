@@ -1,0 +1,29 @@
+# FitUI 2.0 CI（阶段 0 版，Lead 所有）。
+# 浏览器/视觉/无障碍/性能测试由 P03、Q03 任务扩展。
+name: fit2-ci
+
+on:
+  push:
+    branches: ['fit2/**']
+    paths: ['v2/**', '.github/workflows/fit2-ci.yml']
+  pull_request:
+    paths: ['v2/**', '.github/workflows/fit2-ci.yml']
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: v2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.27.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: v2/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm verify
