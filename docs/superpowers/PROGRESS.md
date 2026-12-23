@@ -2,7 +2,7 @@
 
 ## 当前阶段
 
-阶段 2 进行中：C01 md 格式修复完成（08109ba）、独立两轮评审运行中；D01 待合并；D02 minor 修复验证通过、待合并
+阶段 2 收尾：C01/D01/D02 全部 ACCEPTED 且 Lead 验证通过，开始串行合并 D02→D01→C01
 
 ## 任务状态总览
 
@@ -12,7 +12,7 @@
 | P01 | 构建系统、清单、Resolver、Vapor 自动导入、tarball | ACCEPTED（已合并，worktree 已注销） | fit2/p01-build@19cb7d9 |
 | P02 | Tokens、暗色主题、ConfigProvider、useTheme | ACCEPTED（已合并，worktree 已注销） | fit2/p02-theme@f68e3f3 |
 | P03 | Vitest/Vapor 测试宿主/Playwright/视觉 | ACCEPTED（已合并，worktree 已注销） | fit2/p03-testing@2e50893 |
-| C01 | Button/Icon/Divider 样板 | tip 08109ba，Lead 核验全过；独立评审运行中 | fit2/c01-button · .worktrees/c01 |
+| C01 | Button/Icon/Divider 样板 | tip a914254，评审 ACCEPTED + minor 修复 Lead 复跑全过；待合并 | fit2/c01-button · .worktrees/c01 |
 | D01 | VitePress 框架与分类隔离 | 复审 ACCEPTED，待合并（tip 27608f0） | fit2/d01-docs-shell · .worktrees/d01 |
 | D02 | Playground/协议/主题基准 | 评审 ACCEPTED+minor 修复验证通过，待合并（tip 1a1ba2d） | fit2/d02-playground · .worktrees/d02 |
 | C02-C11 | 基础组件批次 | BACKLOG | 见任务卡 |
@@ -104,8 +104,19 @@
   仅新增 gallery-{light,dark}.png、未触碰 D02 基准，偏差成立。
   修复完成（08109ba）：Lead 核验 diff 仅 3 md + C01-report.md（md 部分 64+/64-
   纯表格对齐，代码块/frontmatter 零改动，git diff --check 通过）；复跑 format:check
-  仅剩 2 基线文件（full.ts/whitelist.ts）。已派全新独立两轮评审代理
-  （arun_6b2badde681d77980313b8d1，运行中，写 reports/C01-review.md）。
+  仅剩 2 基线文件（full.ts/whitelist.ts）。
+- C01 评审与 minor 修复（最终 tip a914254）：三独立评审实例一致 ACCEPTED
+  （01b3541+325eec2+9cf17b3，仅 C01-review.md）。三项 minor 修复：报告 active
+  75%→70%（CSS 未动）；registry warn 加规范 import.meta.env.DEV 守卫 + vite/client
+  三斜线引用 + 生产静默单测（断言写法会绕过 vitest env 注入，必须规范成员表达式）；
+  icon.md 改契约内公开消费方式（遗留决策项：是否发布公开图标数据集）。
+  Lead 最终复跑全过：unit 125/125、lint 0/0、typecheck ✓、build:ui ✓ 干净、
+  package 48/48（偶发失败复跑过）、treeshake 8/8、e2e 132/132、a11y 5/5、
+  visual 4/4 基准未变、format:check 仅 2 基线。**C01 验证通过待合并**。
+- 端口事实更正：FIT_TEST_PORT 默认 5303 / FIT_GALLERY_TEST_PORT 默认 5310
+  （internal/testing config L11/L14），各 worktree 分配值须 env 显式注入。
+- 代理教训：后台代理曾虚报中间 SHA 且同 worktree 多实例并发覆盖（最终收敛）；
+  修复/评审优先前台派发，后台须等完成通知后以磁盘 git 证据核验。
 - D01 遗留偏差：apps/docs/vitest.config.ts 本地配置（Lead 合并后考虑并入根 projects）；
   DemoFrame↔真实 Playground 联调留 Lead 合并后验收。
 - 合并预演（Lead，只读 git merge-tree，C01 按当时 tip c558259）：integration×D02、
@@ -116,12 +127,11 @@
 
 ## 当前阻塞
 
-无（D01/D02 待合并；等待 C01 独立两轮评审完成通知 → 核验 → ACCEPTED 后串行合并）
+无（三任务全部 ACCEPTED；Lead 串行合并 D02→D01→C01 进行中）
 
 ## 下一批任务
 
-C01 独立评审完成通知 → Lead 核验（diff 仅评审报告、复跑关键门禁抽查）→ C01
-ACCEPTED 后串行 --no-ff 合并 D02（1a1ba2d）→ D01（27608f0）→ C01（08109ba），每次合并后 Lead
+串行 --no-ff 合并 D02（1a1ba2d）→ D01（27608f0）→ C01（a914254），每次合并后 Lead
 重跑生成器 → Lead 联调验收（docs:build 含 C01 三页 + DemoFrame↔Playground 真实联调
 + dark≠light 基准 + 全量 verify 14 步；考虑 docs 单测并入根 vitest projects）→
 冻结 C01 设计参考 → 更新 PROGRESS/HANDOFF → 回收 worktree → 阶段3启动 ADR（画廊

@@ -83,8 +83,28 @@
 
 ## 阶段 2 评审进展（恢复必读）
 
-- 分支 tip：C01=08109ba（md 格式修复完成，Lead 核验通过，独立评审运行中）；
+- 分支 tip：C01=a914254（评审 ACCEPTED + minor 修复 Lead 复跑全过，待合并）；
   D01=27608f0（复审 ACCEPTED，待合并）；D02=1a1ba2d（minor 修复验证通过，待合并）。
+- C01 评审：三独立实例结论一致 ACCEPTED（01b3541 主体 + 325eec2 复核补记 +
+  9cf17b3 第三实例补记，均仅改 C01-review.md）。
+- C01 三项 minor 已修复（c9ffd81/4564693/50a4785/617c847/a914254）：
+  1. 报告 active 75%→70%、neutral 向 bg-surface 混合（CSS 未动）。
+  2. registry.ts warn 加 import.meta.env.DEV 守卫（必须规范成员表达式，断言写法
+     绕过 vitest env 注入使 stubEnv 失效）+ 顶部三斜线 vite/client 引用 + 生产静默单测。
+  3. icon.md 改契约内公开消费方式（自备 FitIconData 经 icon prop/registerIcons）；
+     遗留决策项：是否发布公开图标数据集（待 Lead 阶段3+ 决策）。
+- Lead 最终复跑（a914254）：unit 125/125、lint 0/0、typecheck ✓、build:ui ✓ 干净、
+  package 48/48（首跑偶发失败复跑过）、treeshake 8/8、e2e 132/132（4.8m）、
+  a11y 5/5、visual 4/4 基准未变、format:check 仅 2 基线。**C01 验证通过待合并**。
+- 端口事实更正：playwright 端口由 env 注入——FIT_TEST_PORT 默认 5303、
+  FIT_GALLERY_TEST_PORT 默认 5310（internal/testing/src/playwright/config.ts L11/L14）。
+  各 worktree 分配值须以 env 显式传入（C01=5314/5324）；不传则全 worktree 共用默认端口会冲突。
+- 观察项（不立案）：test:package Windows 偶发失败（复跑即过，疑并发资源争用）；
+  e2e firefox-tablet fixture-host 偶发 flaky；spinner 0.8s 硬编码；types.ts 未集中 Emits/Slots/Expose。
+- 代理基础设施教训（本窗口实证）：后台 Agent 可能 launch 报 5300002 却实际执行、
+  或虚报中间 SHA（d493a54/9137b56 对象库无）；同 worktree 曾出现多实例并发覆盖战
+  （最终收敛一致）。规则：修复/评审优先前台派发；后台代理须等完成通知后以磁盘
+  git log/cat-file 核验，勿信中间声明；派发前确认无同 worktree 活跃实例。
 - 评审已完成：D01 ACCEPTED（复审报告 27608f0，dist 懒加载取证 + e2e 10/10）；
   D02 ACCEPTED（f077979）+ minor 修复 Lead 验证通过（1a1ba2d，复跑 e2e 21/21 +
   a11y 4/4 + visual 3/3 差异 1296000 基准未变）。C01 Lead 核验：unit 124、e2e 132、
@@ -96,16 +116,13 @@
 - 收件箱旧通知「阶段2 worktree 创建沙箱失败」为历史残留——4 个 worktree 均已核实健康，
   无需处理。
   integration=650082c（含 a415a95 生成器格式修复、6ce5e0e 阶段3A任务卡、合并预演零冲突结论）。
-- 运行中后台代理（勿重复派发，等完成通知）：
-  - C01 独立两轮评审 = arun_6b2badde681d77980313b8d1（全新 general-purpose 代理；
-    worktree .worktrees/c01；复跑关键门禁（浏览器类沙箱外 5314/5324）；
-    写 reports/C01-review.md 提交至 fit2/c01-button；已告知 Lead 核验数字与三项偏差裁定）。
-
+- 运行中后台代理：无（全部已完成并核验）。
 - 代理存档 ID（如需修复/追问再 resume）：D01 开发=28a9a302-da1c-4e75-ab3c-08ce0bb7d226；
   D01 评审=748d6661-0936-429c-ae5a-a47fc3763953；D02 评审=6db162a8-533e-4605-b4e5-984c758b6ec9；
   D02 开发/修复=5ab6b0f8-b1a7-47ca-99f4-d542209d0ec9（已完成）；
-  C01 开发=6e93e6af-fa76-4d5e-8f42-1e4aa00503b4（md 格式修复已完成 08109ba）。
-  C01 评审如 NEEDS_FIXES：resume 开发代理修复后复审。
+  C01 开发/修复=6e93e6af-fa76-4d5e-8f42-1e4aa00503b4（已完成 a914254）；
+  C01 评审实例=116b9f5d-576f-4020-ae49-db195697c1b8 / 9492994d-af70-41d3-9c1f-e2563c3993e6 /
+  821fdf4d-01e3-4507-ab07-4e3981b02c3a（均已完成）。
 - D01 评审详情与 D02 偏差清单见 PROGRESS.md「阶段 2 评审与修复记录」。
 - 本窗口新增陷阱：新文件先 pnpm exec oxfmt（拒绝含 .. 的路径，用绝对路径）；
   同一 worktree 禁并发浏览器测试进程（跨 worktree 端口隔离可并行）；Read 偶发陈旧，
