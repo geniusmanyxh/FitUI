@@ -43,6 +43,7 @@ function darkConfig(): Record<string | symbol, unknown> {
 
 afterEach(() => {
   vi.useRealTimers()
+  vi.restoreAllMocks()
   document.querySelectorAll('.fit-tooltip__popper').forEach((el) => el.remove())
 })
 
@@ -258,6 +259,40 @@ describe('FitTooltip', () => {
     h.unmount()
     expect(document.querySelector('.fit-tooltip__popper')).toBeNull()
     expect(() => pressEscape()).not.toThrow()
+  })
+
+  it('teleport=false 锚在折叠线下方：inline 相对坐标保持小量（不受视口夹取，浮层紧贴锚）', async () => {
+    // 复现整页画廊缺陷：视口 1440x900，锚 top=9081 远超视口高；
+    // 修复前 computePosition 先把 y 夹进视口再减锚原点，得到巨大负 top（浮层飞页顶）。
+    vi.spyOn(window, 'innerWidth', 'get').mockReturnValue(1440)
+    vi.spyOn(window, 'innerHeight', 'get').mockReturnValue(900)
+    const h = mountVapor(FitTooltip, {
+      props: { open: true, content: '提示', teleport: false, placement: 'top', offset: 4 },
+    })
+    await nextTick()
+    const trigger = wrapper(h)
+    const tip = popper()
+    vi.spyOn(trigger, 'getBoundingClientRect').mockReturnValue({
+      left: 100,
+      top: 9081,
+      width: 60,
+      height: 28,
+      right: 160,
+      bottom: 9109,
+      x: 100,
+      y: 9081,
+      toJSON: () => ({}),
+    } as DOMRect)
+    Object.defineProperty(tip, 'offsetWidth', { value: 40, configurable: true })
+    Object.defineProperty(tip, 'offsetHeight', { value: 30, configurable: true })
+    // 打开态已挂 resize 监听，派发事件触发重算
+    window.dispatchEvent(new Event('resize'))
+    await nextTick()
+    // top 方位：相对 top = -(浮层高 + offset) = -34；left 居中 = (60 - 40) / 2 = 10
+    expect(tip.style.top).toBe('-34px')
+    expect(tip.style.left).toBe('10px')
+    expect(tip.getAttribute('data-placement')).toBe('top')
+    h.unmount()
   })
 
   it('focus 模式不响应 mouseleave；焦点移到 wrapper 内子元素不关闭', async () => {

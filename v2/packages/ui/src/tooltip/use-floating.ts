@@ -40,6 +40,9 @@ export function useFloating(options: UseFloatingOptions): UseFloatingResult {
       placement(),
       { width: window.innerWidth, height: window.innerHeight },
       offset(),
+      // inline 浮层处于文档流、相对锚定位，不受视口夹取（锚在折叠线下方时仍紧贴触发器）；
+      // teleport(fixed) 模式保持视口适配（flip + clamp）不变。
+      { clampToViewport: teleport() },
     )
     actualPlacement.value = result.placement
     coords.value = teleport()
