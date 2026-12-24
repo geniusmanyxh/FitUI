@@ -11,10 +11,13 @@
 **3B 三任务已交付**（base 09cfc86）：C05 tip 269872a（5 提交 46 文件 +4142）、
 C06 tip 9469485（10 提交 47 文件 +3848）、C08 tip 91e18d3（7 提交 52 文件 +3355），
 三 worktree 工作区干净、app.vue 零差异、无临时脚本。
-进行中：Lead 复跑（临时接线 app.vue，跑完须 git checkout 还原）——
-C05/C08 第一轮非画廊用例全绿（168/108），画廊用例未接线失败属预期（3A 先例），
-第二轮补跑中（lkkrplgrry/bfxtzwewxy）；C06 全链复跑中（ptyxqzfosp）。
-待办：复跑判决 → 还原接线 → 独立两轮评审（全新代理）→ minor 修复 →
+**3B Lead 复跑判决：三任务全部通过**——C05 画廊 24/24 + a11y 55/55；
+C08 画廊 12/12 + a11y 52/52；C06 全链 unit 428/428、lint 0/0、typecheck ✓、
+build:ui ✓、package 48/48、treeshake 8/8、e2e 132/132、a11y 57/57。
+各自 visual 明暗 2/2 与他人回归全过；各 worktree 4 个整页画廊/playground
+明暗失败均为临时接线的预期内容增长（基准归 Lead 合并后统一重生成，3A 先例）。
+三 app.vue 临时接线已 git checkout 还原，工作区干净（tips 不变）。
+待办：独立两轮评审（全新代理）→ minor 修复 →
 串行 --no-ff 合并（每次合并后重生成幂等 + 永久接线）→ 基准重生成 → 全量门禁 + verify
 
 ## 任务状态总览
@@ -307,7 +310,7 @@ integration；六个任务分支保留作存档。
   e2e 120/120、a11y 16/16、visual 2/2。
 - Lead 复跑第一轮（未接线）：C05/C08 非画廊用例全绿（168/108），画廊用例失败
   = app.vue 未接线的预期状态（3A 先例 L228-244：Lead 临时接线复跑后还原）；
-  e2e 失败后 && 短路致 a11y/visual 未跑。第二轮临时接线补跑中。
+  e2e 失败后 && 短路致 a11y/visual 未跑。第二轮临时接线补跑已完成（见下判决）。
 - **待评审判定的偏差**：
   1. C05：InputNumber 空值省略 aria-valuenow（axe 对空值 spinbutton 报
      aria-required-attr），a11y 验收页均以非空值渲染——是否真实缺陷须评审判决。
@@ -322,9 +325,15 @@ integration；六个任务分支保留作存档。
      首轮基准污染事故已闭环还原（4 个他人整页 PNG checkout 无残留）。
   5. C08：12 枚内联图标待 icons 公开消费路径决策（ADR-004 §6 留 R01）；
      宿主显式挂载破坏性变更文档已显著标注。
-- 复跑命令 ID：C05 第二轮 lkkrplgrry（recheck2.log）、C08 第二轮 bfxtzwewxy
-  （recheck2.log）、C06 全链 ptyxqzfosp（recheck.log）。**三 worktree app.vue
-  现为 Lead 临时接线状态（未提交），复跑判决后必须 git checkout 还原**。
+- *_复跑判决（日志在各 worktree 根 recheck_.log）**：
+  C05 非画廊 168 + 画廊 24/24 + a11y 55/55；C08 非画廊 108 + 画廊 12/12 +
+  a11y 52/52；C06 全链 unit 428/428、lint 0/0、typecheck ✓、build:ui ✓、
+  package 48/48、treeshake 8/8、e2e c06.spec 132/132、a11y 57/57。
+  visual：各自明暗 2/2、他人组件回归与明暗差异用例全过；各 4 个失败一致
+  = 整页画廊 + playground 明暗基准（C05 高度 5925→7919 / 1573→1829、
+  C08 5925→7155 / 1573→1765、C06 同模式）= 临时接线合法内容增长，非回归，
+  Lead 合并后统一重生成（3A 先例）。三 app.vue 已还原、工作区干净、tips 不变
+  （C05 269872a / C06 9469485 / C08 91e18d3）。
 
 ## 测试结果
 
