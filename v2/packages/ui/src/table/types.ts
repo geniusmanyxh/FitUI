@@ -127,7 +127,13 @@ export interface FitTableEmits {
   /** 表头点击。 */
   (e: 'header-click', column: FitTableColumn, event: MouseEvent): void
   /** 单元格点击。 */
-  (e: 'cell-click', row: FitTableRow, column: FitTableColumn, value: unknown, event: MouseEvent): void
+  (
+    e: 'cell-click',
+    row: FitTableRow,
+    column: FitTableColumn,
+    value: unknown,
+    event: MouseEvent,
+  ): void
 }
 
 /** FitTable 暴露方法。 */
