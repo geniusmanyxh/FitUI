@@ -4,28 +4,40 @@ import { expect, test } from '../../../internal/testing/src/playwright/index'
 // 覆盖排序循环（asc→desc→取消）、选择列（单选/多选/全选半选）、Table+Pagination
 // 受控组合、空态、合并单元格与合计行、jumper 钳制与键盘可达（计划 13.4 场景 8）。
 
-test('Table：排序循环 desc→取消→asc→desc 与 aria-sort', async ({ page }) => {
+test('Table：th 整格排序循环 desc→取消→asc→desc 与 aria-sort，按钮路径不双发', async ({ page }) => {
   await page.goto('/demo/core/table/advanced?theme=light')
   const table = page.getByTestId('table-advanced-sort')
   const th = table.locator('th[aria-sort]')
   const trigger = table.locator('.fit-table__sort-trigger')
   const firstRow = table.locator('tbody tr').first()
+  const events = page.getByTestId('table-advanced-events')
 
   // defaultSort=descending：95 分赵一鸣居首
   await expect(th).toHaveAttribute('aria-sort', 'descending')
   await expect(firstRow).toContainText('赵一鸣')
-  // 第一次点击：取消排序（回到源数据顺序，不 emit sort）
-  await trigger.click()
+  await expect(events).toHaveText('sort ×0 · header-click ×0')
+  // 点击表头文字区域（非按钮，旧 T09 触发区域）：取消排序（回到源数据顺序，不 emit sort）
+  await th.click({ position: { x: 8, y: 8 } })
   await expect(th).toHaveAttribute('aria-sort', 'none')
   await expect(firstRow).toContainText('陈立')
-  // 第二次点击：升序，81 分苏晴居首
-  await trigger.click()
+  await expect(events).toHaveText('sort ×0 · header-click ×1')
+  // 第二次点击表头：升序，81 分苏晴居首
+  await th.click({ position: { x: 8, y: 8 } })
   await expect(th).toHaveAttribute('aria-sort', 'ascending')
   await expect(firstRow).toContainText('苏晴')
-  // 第三次点击：降序
-  await trigger.click()
+  await expect(events).toHaveText('sort ×1 · header-click ×2')
+  // 第三次点击表头：降序
+  await th.click({ position: { x: 8, y: 8 } })
   await expect(th).toHaveAttribute('aria-sort', 'descending')
   await expect(firstRow).toContainText('赵一鸣')
+  await expect(events).toHaveText('sort ×2 · header-click ×3')
+  // 内部按钮路径（键盘/读屏可达）：单次点击仅一次 header-click，取消不 emit sort（不双发）
+  await trigger.click()
+  await expect(th).toHaveAttribute('aria-sort', 'none')
+  await expect(events).toHaveText('sort ×2 · header-click ×4')
+  await trigger.click()
+  await expect(th).toHaveAttribute('aria-sort', 'ascending')
+  await expect(events).toHaveText('sort ×3 · header-click ×5')
 })
 
 test('Table：多选/全选半选/不可选行与单选替换', async ({ page }) => {
@@ -119,27 +131,32 @@ test('Pagination：页码/prev/next 边界与键盘可达', async ({ page }) => 
   await expect(nav.locator('[aria-current="page"]')).toHaveText('9')
 })
 
-test('Pagination：jumper 钳制/Enter 提交与 sizes 联动页数', async ({ page }) => {
+test('Pagination：jumper 钳制/Enter 单次提交与 sizes 联动页数', async ({ page }) => {
   await page.goto('/demo/core/pagination/full?theme=light')
   const nav = page.getByTestId('pagination-full')
   const state = page.getByTestId('pagination-full-state')
+  const ccCount = page.getByTestId('pagination-full-cc-count')
   const jumper = nav.getByRole('spinbutton', { name: '前往页码' })
 
-  // 越界输入钳制到末页（402/20 → 21 页）
+  // 越界输入钳制到末页（402/20 → 21 页）；单次 Enter 只 emit 一次 current-change（不双发）
   await jumper.fill('99')
   await jumper.press('Enter')
   await expect(state).toHaveText('第 21 页 / 每页 20 条')
   await expect(nav.locator('[aria-current="page"]')).toHaveText('21')
+  await expect(ccCount).toHaveText('current-change ×1')
   // 下界钳制
   await jumper.fill('0')
   await jumper.press('Enter')
   await expect(state).toHaveText('第 1 页 / 每页 20 条')
-  // sizes 切换不重置页码，页数按新条数重算（402/50 → 9 页，越界跳转钳制到 9）
+  await expect(ccCount).toHaveText('current-change ×2')
+  // sizes 切换不重置页码、不 emit current-change，页数按新条数重算（402/50 → 9 页）
   await nav.locator('select').selectOption('50')
   await expect(state).toHaveText('第 1 页 / 每页 50 条')
+  await expect(ccCount).toHaveText('current-change ×2')
   await jumper.fill('99')
   await jumper.press('Enter')
   await expect(state).toHaveText('第 9 页 / 每页 50 条')
+  await expect(ccCount).toHaveText('current-change ×3')
   await expect(nav.getByRole('button', { name: '第 10 页' })).toHaveCount(0)
 })
 
