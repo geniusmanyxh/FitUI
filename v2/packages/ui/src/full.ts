@@ -12,6 +12,7 @@ import { FitConfigProvider } from './config-provider/index'
 import { FitDialog } from './dialog/index'
 import { FitDivider } from './divider/index'
 import { FitDrawer } from './drawer/index'
+import { FitDropdown, FitDropdownMenu, FitDropdownItem } from './dropdown/index'
 import { FitEmpty } from './empty/index'
 import { FitForm, FitFormItem } from './form/index'
 import { FitIcon, registerIcons, getRegisteredIcon } from './icon/index'
@@ -20,6 +21,7 @@ import { FitInputNumber } from './input-number/index'
 import { FitLoading, vLoading } from './loading/index'
 import { FitMessage, FitMessageHost, useMessage } from './message/index'
 import { FitNotification, FitNotificationHost, useNotification } from './notification/index'
+import { FitPopover } from './popover/index'
 import { FitProgress } from './progress/index'
 import { FitRadio, FitRadioGroup } from './radio/index'
 import { FitResult } from './result/index'
@@ -27,6 +29,7 @@ import { FitSkeleton, FitSkeletonItem } from './skeleton/index'
 import { FitSwitch } from './switch/index'
 import { FitTag } from './tag/index'
 import { FitTextarea } from './textarea/index'
+import { FitTooltip } from './tooltip/index'
 
 export * from './index'
 
@@ -43,6 +46,9 @@ export function install(app: App): void {
   app.component('FitDialog', FitDialog)
   app.component('FitDivider', FitDivider)
   app.component('FitDrawer', FitDrawer)
+  app.component('FitDropdown', FitDropdown)
+  app.component('FitDropdownMenu', FitDropdownMenu)
+  app.component('FitDropdownItem', FitDropdownItem)
   app.component('FitEmpty', FitEmpty)
   app.component('FitForm', FitForm)
   app.component('FitFormItem', FitFormItem)
@@ -59,6 +65,7 @@ export function install(app: App): void {
   app.component('FitNotification', FitNotification)
   app.component('FitNotificationHost', FitNotificationHost)
   app.component('useNotification', useNotification)
+  app.component('FitPopover', FitPopover)
   app.component('FitProgress', FitProgress)
   app.component('FitRadio', FitRadio)
   app.component('FitRadioGroup', FitRadioGroup)
@@ -68,6 +75,7 @@ export function install(app: App): void {
   app.component('FitSwitch', FitSwitch)
   app.component('FitTag', FitTag)
   app.component('FitTextarea', FitTextarea)
+  app.component('FitTooltip', FitTooltip)
 }
 
 export default { install }

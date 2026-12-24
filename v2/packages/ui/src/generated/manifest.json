@@ -103,6 +103,16 @@
       "status": "stable"
     },
     {
+      "name": "FitDropdown",
+      "dir": "dropdown",
+      "category": "nav",
+      "description": "下拉菜单：Menu/Item 子组件、command 事件、键盘导航、外部点击与 ESC 关闭、焦点还原",
+      "exports": ["FitDropdown", "FitDropdownMenu", "FitDropdownItem"],
+      "docs": "components/dropdown",
+      "examples": ["basic", "keyboard", "hover"],
+      "status": "stable"
+    },
+    {
       "name": "FitEmpty",
       "dir": "empty",
       "category": "data",
@@ -183,6 +193,16 @@
       "status": "stable"
     },
     {
+      "name": "FitPopover",
+      "dir": "popover",
+      "category": "feedback",
+      "description": "气泡卡片：click/hover/focus 触发、标题/内容插槽、外部点击与 ESC 关闭、焦点还原",
+      "exports": ["FitPopover"],
+      "docs": "components/popover",
+      "examples": ["basic", "trigger", "nested"],
+      "status": "stable"
+    },
+    {
       "name": "FitProgress",
       "dir": "progress",
       "category": "basic",
@@ -250,6 +270,16 @@
       "exports": ["FitTextarea"],
       "docs": "components/textarea",
       "examples": ["basic", "autosize", "form"],
+      "status": "stable"
+    },
+    {
+      "name": "FitTooltip",
+      "dir": "tooltip",
+      "category": "feedback",
+      "description": "文字提示：hover/focus 触发、12 方位自动 flip/shift、非模态、ESC 关闭与主题继承",
+      "exports": ["FitTooltip"],
+      "docs": "components/tooltip",
+      "examples": ["basic", "placement", "edge"],
       "status": "stable"
     }
   ]

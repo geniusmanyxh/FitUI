@@ -1,0 +1,134 @@
+/**
+ * FitPopover 样式：语义 token（bg-elevated 面板 + border）明暗自适应；
+ * 箭头为旋转 45° 方块，按实际方位贴边并只保留朝外两条边框；
+ * 禁硬编码色值与 z-index（层级经 nextZIndex 内联）。
+ */
+.fit-popover-wrapper {
+  position: relative;
+  display: inline-flex;
+}
+.fit-popover__trigger {
+  display: inline-flex;
+}
+
+.fit-popover {
+  font-family: var(--fit-font-family);
+  --fit-popover-shadow: color-mix(in srgb, var(--fit-color-text-primary) 12%, transparent);
+  animation: fit-popover-fade var(--fit-duration-fast) ease;
+}
+[data-fit-theme='dark'] .fit-popover,
+.fit-popover[data-fit-theme='dark'] {
+  --fit-popover-shadow: color-mix(in srgb, var(--fit-color-bg-page) 60%, transparent);
+}
+
+.fit-popover__content {
+  box-sizing: border-box;
+  padding: var(--fit-space-12);
+  background: var(--fit-color-bg-elevated);
+  color: var(--fit-color-text-primary);
+  border: var(--fit-border-width) solid var(--fit-color-border);
+  border-radius: var(--fit-radius-md);
+  box-shadow: 0 4px 12px var(--fit-popover-shadow);
+}
+.fit-popover__title {
+  margin: 0 0 var(--fit-space-8);
+  font-size: var(--fit-font-size-body);
+  line-height: var(--fit-line-height-body);
+  font-weight: 600;
+  color: var(--fit-color-text-primary);
+}
+.fit-popover__body {
+  font-size: var(--fit-font-size-aux);
+  line-height: var(--fit-line-height-aux);
+  color: var(--fit-color-text-secondary);
+}
+
+.fit-popover__arrow {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: var(--fit-color-bg-elevated);
+  border: var(--fit-border-width) solid var(--fit-color-border);
+  transform: rotate(45deg);
+}
+/* 主侧贴边：箭头半露出面板，仅保留朝外两条边框（rotate 45° 后的外沿） */
+.fit-popover[data-placement^='top'] .fit-popover__arrow {
+  bottom: -5px;
+  left: 50%;
+  margin-left: -4px;
+  border-top: none;
+  border-left: none;
+}
+.fit-popover[data-placement='top-start'] .fit-popover__arrow {
+  left: var(--fit-space-12);
+  margin-left: 0;
+}
+.fit-popover[data-placement='top-end'] .fit-popover__arrow {
+  right: var(--fit-space-12);
+  left: auto;
+  margin-left: 0;
+}
+.fit-popover[data-placement^='bottom'] .fit-popover__arrow {
+  top: -5px;
+  left: 50%;
+  margin-left: -4px;
+  border-right: none;
+  border-bottom: none;
+}
+.fit-popover[data-placement='bottom-start'] .fit-popover__arrow {
+  left: var(--fit-space-12);
+  margin-left: 0;
+}
+.fit-popover[data-placement='bottom-end'] .fit-popover__arrow {
+  right: var(--fit-space-12);
+  left: auto;
+  margin-left: 0;
+}
+.fit-popover[data-placement^='left'] .fit-popover__arrow {
+  right: -5px;
+  top: 50%;
+  margin-top: -4px;
+  border-bottom: none;
+  border-left: none;
+}
+.fit-popover[data-placement='left-start'] .fit-popover__arrow {
+  top: var(--fit-space-12);
+  margin-top: 0;
+}
+.fit-popover[data-placement='left-end'] .fit-popover__arrow {
+  bottom: var(--fit-space-12);
+  top: auto;
+  margin-top: 0;
+}
+.fit-popover[data-placement^='right'] .fit-popover__arrow {
+  left: -5px;
+  top: 50%;
+  margin-top: -4px;
+  border-top: none;
+  border-right: none;
+}
+.fit-popover[data-placement='right-start'] .fit-popover__arrow {
+  top: var(--fit-space-12);
+  margin-top: 0;
+}
+.fit-popover[data-placement='right-end'] .fit-popover__arrow {
+  bottom: var(--fit-space-12);
+  top: auto;
+  margin-top: 0;
+}
+
+/* 内联静态展示无“入场”语义：关闭动画，避免画廊/文档截图扫到半透明中间帧 */
+.fit-popover.is-inline {
+  animation: none;
+}
+
+@keyframes fit-popover-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fit-popover {
+    animation: none;
+  }
+}
