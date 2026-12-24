@@ -1,0 +1,155 @@
+/**
+ * FitInput 样式。
+ * 颜色一律走语义 tokens；暗色由 data-fit-theme 驱动 token 自动切换。
+ */
+.fit-input {
+  --_fit-input-height: var(--fit-control-height-md);
+  --_fit-input-font-size: var(--fit-font-size-body);
+  --_fit-input-padding: var(--fit-space-12);
+
+  display: inline-flex;
+  align-items: stretch;
+  width: 100%;
+  height: var(--_fit-input-height);
+  color: var(--fit-color-text-primary);
+  font-family: var(--fit-font-family);
+  font-size: var(--_fit-input-font-size);
+  line-height: var(--fit-line-height-body);
+}
+
+.fit-input__wrapper {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fit-space-8);
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 0 var(--_fit-input-padding);
+  border: var(--fit-border-width) solid var(--fit-color-border-control);
+  border-radius: var(--fit-radius-md);
+  background: var(--fit-color-bg-surface);
+  cursor: text;
+  transition: border-color var(--fit-duration-fast) ease;
+}
+.fit-input:not(.is-disabled):not(.is-readonly) .fit-input__wrapper:hover {
+  border-color: var(--fit-color-primary-hover);
+}
+.fit-input__wrapper:focus-within {
+  border-color: var(--fit-color-primary);
+  outline: var(--fit-focus-ring-width) solid var(--fit-color-primary);
+  outline-offset: var(--fit-focus-ring-offset);
+}
+
+.fit-input__inner {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  outline: none;
+}
+.fit-input__inner::placeholder {
+  color: var(--fit-color-text-secondary);
+}
+
+/* ---------- 前后缀与内置按钮 ---------- */
+.fit-input__prefix,
+.fit-input__suffix {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fit-space-8);
+  color: var(--fit-color-text-secondary);
+}
+.fit-input__prefix svg,
+.fit-input__suffix svg {
+  width: var(--fit-icon-size-16);
+  height: var(--fit-icon-size-16);
+}
+.fit-input__clear,
+.fit-input__password {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--fit-color-text-secondary);
+  cursor: pointer;
+}
+.fit-input__clear:hover,
+.fit-input__password:hover {
+  color: var(--fit-color-text-primary);
+}
+.fit-input__count {
+  color: var(--fit-color-text-secondary);
+  font-size: var(--fit-font-size-aux);
+  line-height: var(--fit-line-height-aux);
+  white-space: nowrap;
+}
+
+/* ---------- 前后置拼接段 ---------- */
+.fit-input__prepend,
+.fit-input__append {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 0 var(--_fit-input-padding);
+  border: var(--fit-border-width) solid var(--fit-color-border-control);
+  background: var(--fit-color-bg-page);
+  color: var(--fit-color-text-secondary);
+  white-space: nowrap;
+}
+.fit-input__prepend {
+  border-right: 0;
+  border-radius: var(--fit-radius-md) 0 0 var(--fit-radius-md);
+}
+.fit-input__append {
+  border-left: 0;
+  border-radius: 0 var(--fit-radius-md) var(--fit-radius-md) 0;
+}
+.fit-input--prepend .fit-input__wrapper {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+.fit-input--append .fit-input__wrapper {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+/* ---------- 尺寸（md 即基样式） ---------- */
+.fit-input--sm {
+  --_fit-input-height: var(--fit-control-height-sm);
+  --_fit-input-font-size: var(--fit-font-size-aux);
+  --_fit-input-padding: var(--fit-space-8);
+}
+.fit-input--lg {
+  --_fit-input-height: var(--fit-control-height-lg);
+  --_fit-input-padding: var(--fit-space-16);
+}
+
+/* ---------- 校验状态 ---------- */
+.fit-input.is-error .fit-input__wrapper {
+  border-color: var(--fit-color-danger);
+}
+.fit-input.is-success .fit-input__wrapper {
+  border-color: var(--fit-color-success);
+}
+.fit-input.is-warning .fit-input__wrapper {
+  border-color: var(--fit-color-warning);
+}
+
+/* ---------- 禁用 / 只读 ---------- */
+.fit-input.is-disabled {
+  opacity: 0.5;
+}
+.fit-input.is-disabled .fit-input__wrapper,
+.fit-input.is-disabled .fit-input__inner {
+  cursor: not-allowed;
+}
+.fit-input.is-readonly .fit-input__inner {
+  cursor: default;
+}

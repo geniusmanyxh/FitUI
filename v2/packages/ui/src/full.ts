@@ -12,12 +12,15 @@ import { FitDivider } from './divider/index'
 import { FitEmpty } from './empty/index'
 import { FitForm, FitFormItem } from './form/index'
 import { FitIcon, registerIcons, getRegisteredIcon } from './icon/index'
+import { FitInput } from './input/index'
+import { FitInputNumber } from './input-number/index'
 import { FitProgress } from './progress/index'
 import { FitRadio, FitRadioGroup } from './radio/index'
 import { FitResult } from './result/index'
 import { FitSkeleton, FitSkeletonItem } from './skeleton/index'
 import { FitSwitch } from './switch/index'
 import { FitTag } from './tag/index'
+import { FitTextarea } from './textarea/index'
 
 export * from './index'
 
@@ -37,6 +40,8 @@ export function install(app: App): void {
   app.component('FitIcon', FitIcon)
   app.component('registerIcons', registerIcons)
   app.component('getRegisteredIcon', getRegisteredIcon)
+  app.component('FitInput', FitInput)
+  app.component('FitInputNumber', FitInputNumber)
   app.component('FitProgress', FitProgress)
   app.component('FitRadio', FitRadio)
   app.component('FitRadioGroup', FitRadioGroup)
@@ -45,6 +50,7 @@ export function install(app: App): void {
   app.component('FitSkeletonItem', FitSkeletonItem)
   app.component('FitSwitch', FitSwitch)
   app.component('FitTag', FitTag)
+  app.component('FitTextarea', FitTextarea)
 }
 
 export default { install }
