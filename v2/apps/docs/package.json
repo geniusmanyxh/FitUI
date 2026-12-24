@@ -7,7 +7,9 @@
   "scripts": {
     "dev": "vitepress dev",
     "build": "vitepress build",
-    "preview": "vitepress preview"
+    "preview": "vitepress preview",
+    "check:api": "node scripts/check-api.mjs",
+    "check:coverage": "node scripts/check-coverage.mjs"
   },
   "devDependencies": {
     "vitepress": "catalog:"
