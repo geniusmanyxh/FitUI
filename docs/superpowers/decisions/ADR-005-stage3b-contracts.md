@@ -145,3 +145,14 @@ playground 主题基准归 Lead；子代理只新增自己 `visual/components` �
 3. **阶段 4 端口**：C07 5113/5333/5343、C09 5114/5334/5344、C10 5115/5335/5345、
    C11 5116/5336/5346、D03 5117/5337/5347（preview 5357）、Q01 5118/5338/5348
    （AGENTS.md 第五节端口表同步）。
+4. **computePosition 契约扩展（4A 收尾，C07 inline 缺陷修复 f9251df，Lead 合并
+   1540a1e）**：`computePosition` 新增可选第 6 参 `options: FitPositionOptions = {}`，
+   唯一字段 `clampToViewport?: boolean` **默认 true**——原 5 参调用行为逐位不变，
+   teleport 浮层路径不受影响。inline（teleport=false）文档流定位**必须传
+   `clampToViewport: false`**：跳过 flip 与视口夹取，浮层相对锚定位、随文档滚动。
+   背景：Lead 整页画廊验收发现锚在折叠线下方（c07 锚 y≈9081 > 视口 900）时，
+   先夹取进视口再减锚原点得巨大负 top（实测 -8074.95px），浮层飞整页页顶；
+   组件自身 locator 截图先滚入视口掩盖了缺陷（整页 fullPage 不滚动才暴露）。
+   回归测试修复前 FAIL（top=-8215px）→ 修复后 PASS（top=-34px），unit 770。
+   **C11 Select 等复用方遵循同一契约**：teleport 形态用默认值，inline 形态传
+   false；评审按本条核对。
