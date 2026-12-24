@@ -22,9 +22,9 @@ export interface FitTextareaProps {
   disabled?: boolean
   /** 只读：原生 readonly，保持可聚焦。 */
   readonly?: boolean
-  /** 最大输入长度（超出标记 is-invalid）。 */
+  /** 最大输入长度（原生 maxlength 硬限制；超出如程序化赋值标记 is-invalid）。 */
   maxlength?: number
-  /** 最小输入长度（不足标记 is-invalid）。 */
+  /** 最小输入长度（原生 minlength；不足标记 is-invalid）。 */
   minlength?: number
   /** 字数统计：需配合 maxlength。 */
   showWordLimit?: boolean

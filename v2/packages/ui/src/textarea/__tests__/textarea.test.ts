@@ -98,6 +98,20 @@ describe('FitTextarea', () => {
     h.unmount()
   })
 
+  it('maxlength/minlength 绑定原生 textarea（与旧版硬限制语义一致）', () => {
+    const h = mountVapor(FitTextarea, { props: { modelValue: '', maxlength: 10, minlength: 2 } })
+    const el = inner(h.container)
+    expect(el.getAttribute('maxlength')).toBe('10')
+    expect(el.getAttribute('minlength')).toBe('2')
+    expect(el.maxLength).toBe(10)
+    expect(el.minLength).toBe(2)
+    h.unmount()
+    const h2 = mountVapor(FitTextarea, { props: { modelValue: '' } })
+    expect(inner(h2.container).getAttribute('maxlength')).toBeNull()
+    expect(inner(h2.container).getAttribute('minlength')).toBeNull()
+    h2.unmount()
+  })
+
   it('超长/不足：is-invalid + aria-invalid', async () => {
     const h = mountVapor(FitTextarea, { props: { modelValue: 'abcdef', maxlength: 5 } })
     expect(root(h.container).classList.contains('is-invalid')).toBe(true)
