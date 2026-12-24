@@ -158,7 +158,7 @@ import '@geniusmanyxh/fit-ui/style'
   `aria-required`/`aria-invalid`；`describedBy` 与 FormItem 错误 id 合并输出
   `aria-describedby`。
 - 清空/标签关闭为原生 `<button type="button">`，中文 `aria-label`
-  （清空/移除 <label>），`tabindex="-1"` 不进入 Tab 序列。
+  （「清空」/「移除 {label}」），`tabindex="-1"` 不进入 Tab 序列。
 - IME 组合期间不过滤不提交，`compositionend` 一次性生效。
 
 ## Vue 3.6 Vapor 使用说明
