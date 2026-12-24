@@ -236,3 +236,48 @@ previous 因而不是触发按钮。chromium/firefox 鼠标点击会聚焦按钮
 | 本提交  | docs(superpowers): C06 交付报告                                                |
 
 未 push、未 merge，等待 Lead 评审与串行合并。
+
+## 修复记录（评审 ACCEPTED 后，Lead 裁决修复 minor-1/2/5）
+
+依据：`docs/superpowers/reports/C06-review.md`（b978e64，ACCEPTED，0 major / 5 minor）。
+
+### 修复项与提交
+
+| 项      | 修复内容                                                                                                                                                                                               | 提交    |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------- |
+| minor-1 | `drawer/types.ts:4` 注释更正：旧 FDrawer 方向值本就是 left/right/top/bottom，属值保留而非替换（原「替代旧 rtl/ltr/ttb/btt」失实）                                                                      | fae35be |
+| minor-2 | `dialog.vue` / `drawer.vue` requestClose 加 try/catch/finally：beforeClose reject 视为取消关闭（与库内 FitSwitch beforeChange 既有惯例一致），closing 必复位，不再产生未处理 rejection、不中断后续开关 | fae35be |
+| minor-5 | `loading.vue` 覆盖容器形态补 `:aria-busy="loading ? 'true' : undefined"`，与 vLoading 指令形态对齐                                                                                                     | fae35be |
+| 单测    | dialog/drawer 各补 1 条「beforeClose reject 视为取消、closing 复位后可再次正常关闭」；loading 覆盖容器用例补 aria-busy true/移除断言                                                                   | 6d9431a |
+
+TDD 证据：先写测试定向复跑旧实现——3 文件 12 failed + 2 个 Unhandled Rejection
+（正是 minor-2 的运行时实证）；修复后同命令 51/51 绿（dialog 22 / drawer 21 / loading 8）。
+
+### 延后项（Lead 裁决延后，本轮不改）
+
+- **minor-3**：焦点圈定 FOCUSABLE_SELECTOR 未过滤 display:none / visibility:hidden
+  可聚焦元素（常规浮层内容无此场景，边缘缺口）——Lead 裁决延后。
+- **minor-4**：vLoading fullscreen 遮罩主题仅创建时绑定一次，激活期间主题切换不响应，
+  与组件形态不一致（边缘场景）——Lead 裁决延后。
+
+### 复跑证据（修复后全部在 `.worktrees/c06/v2` 实际执行）
+
+| 套件        | 命令                                                           | 结果                                                                           |
+| ----------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| 单测        | `pnpm test:unit`                                               | **430/430**（36 文件；较评审时 428 新增 2 条 reject 用例）                     |
+| Lint        | `pnpm lint`                                                    | 0 warnings / 0 errors（352 文件）                                              |
+| 类型        | `pnpm typecheck`                                               | vue-tsc exit 0                                                                 |
+| 格式        | `pnpm format:check`                                            | 全部通过（456 文件；改动文件已先 `pnpm exec oxfmt <绝对路径>`）                |
+| 构建        | `pnpm build:ui`                                                | 19 组件构建成功；随后 git status 仅本任务 7 个改动文件，生成产物零漂移（幂等） |
+| e2e 定向    | playwright `e2e/components/c06.spec.ts`，chromium-desktop-1440 | **11/11**（30.1s）                                                             |
+| a11y        | `pnpm test:a11y`（a11y-chromium 全项目）                       | **57/57**（57.7s，含他人 30 条与 c06 21 条）                                   |
+| visual 全量 | `pnpm test:visual`（visual-chromium 全项目）                   | **9 过 + 4 败**：4 败恰为画廊/playground 明暗整页基准（已知预期漂移，不立案）  |
+| visual 定向 | playwright `components/c06.spec.ts`，visual-chromium           | **c06 明暗 2/2**（17.5s）——三项修复零像素影响，未重生成任何基准                |
+
+浏览器环境：沙箱外，`FIT_PLAYGROUND_PORT=5111 FIT_TEST_PORT=5331 FIT_GALLERY_TEST_PORT=5341`
+（执行前后 netstat 确认无 LISTENING），三套件串行（workers=1），同 worktree 无并发浏览器进程。
+a11y/visual 所需画廊接线为临时在 `component-gallery/src/app.vue` import 并渲染 C06Section，
+测毕已 `git checkout --` 还原（未提交该文件）。全程未使用 `--update-snapshots`，基准 PNG 零改动。
+visual 全量收尾的 pnpm `Command "playwright" not found` 为结果输出后的非零退出误报（已知现象）。
+
+修复提交：fae35be（fix）→ 6d9431a（test）→ 本提交（docs）。未 push，等待 Lead 合并。
