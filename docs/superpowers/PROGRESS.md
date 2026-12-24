@@ -2,27 +2,15 @@
 
 ## 当前阶段
 
-阶段 3A 收尾：三任务已合并（C02 57122bf / C03 bcd34e3 / C04 8f300b3），画廊接线
-94435aa，基准重生成 5fb5a1c（visual 11/11），c02/c03/c04 worktree 已回收，
-阶段 4 任务卡 + 3B worktree 预建完成（09cfc86）；阶段 5 预置（ADR-006 + 六卡，
-33d6c2f）；阶段 6 任务卡 Q03/Q04/R01 + 端口续表（d28eebe）。
-**3A 权威验收通过**：门禁 e2e 864/864 + a11y 36/36；全量 verify 14/14 PASS
-（VERIFY_EXIT=0，gate-logs/3a-verify.log）。
-**3B 三任务已交付**（base 09cfc86）：C05 tip 269872a（5 提交 46 文件 +4142）、
-C06 tip 9469485（10 提交 47 文件 +3848）、C08 tip 91e18d3（7 提交 52 文件 +3355），
-三 worktree 工作区干净、app.vue 零差异、无临时脚本。
-**3B Lead 复跑判决：三任务全部通过**——C05 画廊 24/24 + a11y 55/55；
-C08 画廊 12/12 + a11y 52/52；C06 全链 unit 428/428、lint 0/0、typecheck ✓、
-build:ui ✓、package 48/48、treeshake 8/8、e2e 132/132、a11y 57/57。
-各自 visual 明暗 2/2 与他人回归全过；各 worktree 4 个整页画廊/playground
-明暗失败均为临时接线的预期内容增长（基准归 Lead 合并后统一重生成，3A 先例）。
-三 app.vue 临时接线已 git checkout 还原，工作区干净。
-**独立评审+修复已完成**：C05 NEEDS_FIXES→修复后 tip 9caf22e；
-C06 ACCEPTED→minor 修复后 tip 75a1081；C08 ACCEPTED→minor 修复后 tip 0a28293。
-Lead 已核验 diff 范围+复跑静态门禁全绿。
-待办：串行 --no-ff 合并 C05→C06→C08（每次合并后重生成幂等 + 永久接线）→
-c03 a11y 动画竞态集成修正 → 基准重生成（先删 4 张整页 PNG）→ 全量门禁 + verify →
-回收 worktree → 3B 验收落盘
+**阶段 3B 权威验收通过**：三任务串行 --no-ff 合并（C05 67a95ac / C06 1c10cf6 /
+C08 9bfb392），画廊永久接线（1ef2c52 / d2c4222 / 1ecf3d7），a11y 动画竞态集成修正
+7cefdb6，基准重生成 30c33dd（visual 17/17）。
+**门禁 e2e 1320/1320（41.9m）+ a11y 92/92 + visual 17/17；全量 verify 14/14 PASS**
+（VERIFY_EXIT=0，gate-logs/3b-verify.log；gate-logs 被 gitignore，判决以本文件为准）。
+unit 562/562（373 基线 + C05 79 + C06 57 + C08 53）；lint 0/0、typecheck ✓、format ✓。
+c05/c06/c08 worktree 已回收。阶段 4A 启动：c07/c09/c10 worktree 预建 + 三代理并行派发。
+历史：3A 验收 e2e 864/864 + a11y 36/36、verify 14/14（gate-logs/3a-verify.log）；
+3B 交付 base 09cfc86，评审修复后 tip C05=9caf22e / C06=75a1081 / C08=0a28293。
 
 ## 任务状态总览
 
@@ -38,14 +26,37 @@ c03 a11y 动画竞态集成修正 → 基准重生成（先删 4 张整页 PNG�
 | C02         | Tag/Badge/Avatar/Progress                         | ACCEPTED（已合并 57122bf，复跑全绿；worktree 已回收）                                | fit2/c02-display@c0fd113 · .worktrees/c02 |
 | C03         | Card/Empty/Skeleton/Result                        | ACCEPTED（已合并 bcd34e3，复跑全绿；worktree 已回收）                                | fit2/c03-content@233e80f · .worktrees/c03 |
 | C04         | Checkbox/Radio/Switch/Form                        | ACCEPTED（已合并 8f300b3，复跑全绿；worktree 已回收）                                | fit2/c04-form@b5c9f04 · .worktrees/c04    |
-| C05         | Input/InputNumber/Textarea                        | 评审修复完成待合并（tip 9caf22e）                                                    | fit2/c05-input · .worktrees/c05           |
-| C06         | Dialog/Drawer/Loading+vLoading                    | 评审修复完成待合并（tip 75a1081）                                                    | fit2/c06-overlay · .worktrees/c06         |
-| C08         | Alert/Message/Notification+Host                   | 评审修复完成待合并（tip 0a28293）                                                    | fit2/c08-feedback · .worktrees/c08        |
+| C05         | Input/InputNumber/Textarea                        | ACCEPTED（已合并 67a95ac，verify 14/14；worktree 已回收）                            | fit2/c05-input@9caf22e                    |
+| C06         | Dialog/Drawer/Loading+vLoading                    | ACCEPTED（已合并 1c10cf6，verify 14/14；worktree 已回收）                            | fit2/c06-overlay@75a1081                  |
+| C08         | Alert/Message/Notification+Host                   | ACCEPTED（已合并 9bfb392，verify 14/14；worktree 已回收）                            | fit2/c08-feedback@0a28293                 |
 | C07/C09-C11 | 其余基础组件批次                                  | BACKLOG                                                                              | 见任务卡                                  |
 | A01-A03     | AI 组件                                           | BACKLOG                                                                              | 见任务卡                                  |
 | D03-D05     | 文档总览/AI 文档/主题编辑器                       | BACKLOG                                                                              | 见任务卡                                  |
 | Q01-Q04     | E2E/性能/无障碍/视觉                              | BACKLOG                                                                              | 见任务卡                                  |
 | R01         | 迁移指南/发布说明/Changesets                      | BACKLOG                                                                              | 见任务卡                                  |
+
+## 阶段 3B 集成与验收记录（Lead）
+
+- 串行 --no-ff 合并：C05（67a95ac，零冲突）→ C06（1c10cf6，6 生成产物冲突）→
+  C08（9bfb392，7 生成产物冲突）。冲突解法统一：checkout --theirs + build:ui/build:ai
+  重生成并集；增量核验 +69（C05 条目）/+188（C05+C06 条目）恰为缺省项，无丢失。
+- 每次合并后永久接线 sections/c05|c06|c08.vue 入 app.vue（1ef2c52/d2c4222/1ecf3d7），
+  接线后 unit 452→509→562 全过；画廊夹具 build ✓（gzip 53.17kB）。
+- **a11y 动画竞态集成修正 7cefdb6**：C08 接线后画廊整页含静态 FitNotification
+  240ms 入场动画，axe 中途采样混合色致对比度误报（3.79<4.5）。c03/c05/c08/gallery
+  四处整页扫描统一 `disableAnimations(page)`（c06 spec 先例，注入 !important 关动画，
+  跨浏览器确定性强于 reducedMotion）。修正后 a11y 92/92。
+- **基准重生成判决 30c33dd**：先删 gallery/playground 明暗 4 张整页 PNG 再
+  --update-snapshots（1.66 默认 missing 只补缺）。像素级比对（playwright-core
+  内置 PNG 解码，临时脚本在 Temp/fitui-3b-diff）：gallery 明暗差异仅旧页底
+  y=5909..5924 共 16 行（追加内容边界），其上旧内容零差异；playground 明暗差异仅
+  y=172..1564 列表区（页头/标题/开关像素一致），目验新基准含全部新分片与示例索引。
+  判合法内容增长，无回归。分片与他人基准零触碰（git status 仅 4 PNG）。
+- 门禁：e2e 1320/1320（41.9m，3 浏览器×4 视口）、a11y 92/92、visual 17/17；
+  全量 verify 14/14 PASS（VERIFY_EXIT=0）。gate-logs/3b-{e2e,a11y,visual-regen,verify}.log
+  在磁盘（gitignore 不入库）。
+- c05/c06/c08 worktree 回收：干净 + 0 未合并核验后 remove + cmd `rmdir /s /q "\\?\<路径>"`
+  清残留（Windows junction/长路径先例）。
 
 ## 已完成
 

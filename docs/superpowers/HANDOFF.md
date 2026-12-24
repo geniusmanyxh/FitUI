@@ -1,5 +1,30 @@
 # HANDOFF — FitUI 2.0 会话交接
 
+## 阶段 3B 验收完成（恢复必读，最新状态）
+
+- **3B 已合并验收**：C05 67a95ac / C06 1c10cf6 / C08 9bfb392（--no-ff 串行），
+  接线 1ef2c52/d2c4222/1ecf3d7，a11y 竞态修正 7cefdb6，基准重生成 30c33dd。
+  门禁 e2e 1320/1320 + a11y 92/92 + visual 17/17；verify 14/14 PASS；unit 562。
+  判决细节见 PROGRESS「阶段 3B 集成与验收记录」。c05/c06/c08 worktree 已回收。
+- **下一步=阶段 4A**：建 c07/c09/c10 worktree（base=3B 验收提交）+ pnpm install
+  （frozen）→ 前台并行派 3 个 general-purpose 开发代理（一条消息三 Agent 调用）。
+  任务卡 tasks/{C07,C09,C10}.md 就绪；必读 ADR-004 + ADR-005（§2 浮层契约/§6 纪律/
+  §8 预批准：C07 overlay/position.ts、C09 benchmark 两场景）。
+  端口：C07 5113/5333/5343、C09 5114/5334/5344、C10 5115/5335/5345（env 显式注入）。
+  派发消息须含：base SHA、worktree 路径、端口 env、app.vue 禁改/临时接线还原、
+  生成产物只提交自己分支、a11y 用例入库、visual threshold:0 禁触他人基准、
+  浏览器测试沙箱外（dangerouslyDisableSandbox）、同 worktree 串行、UTF-8、
+  Conventional Commits 中文、交付报告两轮自检+迁移对照表（C07 17/C09 37/C10 20 条）。
+- 4A 完成后：Lead 复跑核验→独立评审（全新代理）→修复→串行合并（theirs+重生成并集）
+  →接线→整页基准重生成（先删 4 PNG+像素判决）→门禁+verify→回收→4B（C11/D03/Q01）。
+- 代理存档 ID（3B，如需追问）：开发 C05=6094f8cd-a77c-4895-a4b6-7a7958d97a42、
+  C06=45c9cccf-4279-4f11-8086-46f5ef0471c7、C08=14b0d14f-0cfd-4abb-acf2-86d11ff97829；
+  评审 C05=3796f788-564d-4ed9-90ca-96ffa900af9d、C06=d2f2e710-4d0d-4daa-b8f5-3a7b956188cd、
+  C08=a2bada2f-153f-47c7-9ec4-c901a55acfed。
+- 3B 新增教训：整页 a11y 扫描必须 disableAnimations（入场动画对比度误报）；
+  基准合法增长判决可用 playwright-core/lib/utilsBundle.js 的 PNG 做像素级
+  新旧比对（重叠区差异 y 范围定位），脚本放 Temp 不入工作区。
+
 ## 基准与分支
 
 - 原始基线（1.x 对照）：`f50d02d44229`；实际开发起点：`a1b194cd20a6966fc7174b55131b8cfe1498c46e`（dev-vite8 HEAD）
