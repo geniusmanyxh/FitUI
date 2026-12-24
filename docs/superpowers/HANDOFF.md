@@ -1,30 +1,43 @@
 # HANDOFF — FitUI 2.0 会话交接
 
-## 阶段 4A 收尾 + 4B 预备（恢复必读，最新状态）
+## 阶段 4A 已完结，4B 待派发（恢复必读，最新状态）
 
-- **实时进展以 PROGRESS「阶段 4A 进展」为准**。概要：4A 三任务已全部合并+接线+
-  基准重生成判决通过；**ADR-005 契约扩展已补记（8e66a7d，第 8 节第 4 条
-  computePosition options.clampToViewport）**。integration tip **8e66a7d**。
-  合并链：C07 cbe4f88→接线 7d1c934；C09 6c5a55a→接线 499ac63；C10 14bc595→
-  接线 06c0059；C07 inline 缺陷修复 f9251df→合并 1540a1e；基准重生成 073acad。
-- **全量 verify 14 步后台运行中**（command_id=xujosztugd，04:08 启动，沙箱外）：
-  **日志实际在 `v2/gate-logs/4a-verify.log`**（命令 cwd=v2，相对路径重定向；
-  不在 integration/gate-logs/）。结尾追加 VERIFY_EXIT=n。前 3 步已绿
-  （lint 0/0、format ✓、typecheck ✓）。等完成通知后 Read 判决，勿 poll。
-- **c07/c09/c10 回收条件已核验**：三 worktree 干净 + 0 未合并提交
-  （tip f9251df/deb24ff/ddfc754 全在 integration）。待 verify 判决后 remove
-  （残留用 cmd rmdir /s /q "\\?\<路径>" 沙箱外；c08 inert 壳勿再清）。
-- **4B 预备已完成**：worktree .worktrees/{c11,d03,q01} 已建，分支
-  fit2/c11-select / fit2/d03-docs-core / fit2/q01-e2e，base=8e66a7d；
-  依赖后台串行安装中（command_id=bsogegdisq，日志 output.log，结尾
-  INSTALL_ALL_OK）。任务卡 tasks/{C11,D03,Q01}.md 就绪；AGENTS.md 端口表已含
-  4B（C11 5116/5336/5346、D03 5117/5337/5347 preview5357、Q01 5118/5338/5348）。
-- **4B 派发协调要点（Lead 已定）**：Q01 预批准 playwright.config.ts 仅加
-  globalSetup + tests/e2e/global-setup.ts；**C11 并行未合并**——Q01 矩阵
-  Select/CodeBlock 17 条先按旧源码+计划审计标「待 C11 合并复核」，
-  Form+Input+Select 场景 Select 部分留待 Lead 合并 C11 后 resume 补完；
-  D03 覆盖率脚本以 inventory 34 目录为准，select/code-block 开发期标 pending，
-  Lead 合并 C11 后复跑须 100%。派发在 verify 判决+回收后，前台一条消息 3 Agent。
+- **4A 验收通过**：verify 14/14 PASS（VERIFY_EXIT=0）——unit 770/770（54 文件）、
+  package 48、treeshake 8、**e2e 1692/1692（59.7m 零 flaky）**、visual 23、
+  a11y 153。日志 `v2/gate-logs/4a-verify.log`。合并链与基准判决见 PROGRESS
+  「阶段 4A 进展」；ADR-005 契约扩展已补记（8e66a7d 第 8 节第 4 条）。
+- **c07/c09/c10 worktree 已注销**（git worktree remove 管理条目已删；残留目录
+  用 Temp/fitui-4a-cleanup.cmd 沙箱外清理，后台命令 b5c1e9e7d3d10e0105103ddf4afb7a83，
+  完成通知后核验 .worktrees/ 下 c07/c09/c10 消失 + git worktree prune）。
+  分支存档：fit2/c07-popup@f9251df、fit2/c09-table@deb24ff、fit2/c10-nav@ddfc754。
+  c08 inert 空壳勿再清。
+- **4B 就绪待派发（下一步唯一动作）**：worktree .worktrees/{c11,d03,q01}，分支
+  fit2/c11-select / fit2/d03-docs-core / fit2/q01-e2e，base=**8e66a7d**，依赖已装
+  （INSTALL_ALL_OK）。任务卡 tasks/{C11,D03,Q01}.md；端口 C11 5116/5336/5346、
+  D03 5117/5337/5347 preview5357、Q01 5118/5338/5348（AGENTS.md 已同步）。
+- **派发方式**：前台一条消息 3 个 general-purpose Agent 并行。prompt 必含：
+  worktree 绝对路径（git 在根、pnpm 在 v2/）、分支/base SHA、任务卡路径必读、
+  AGENTS.md+ADR-001~005+design-system.md 必读、端口 env 显式注入、TDD 九步、
+  Conventional Commits 中文、两轮自检报告（reports/<ID>-report.md）。
+- **4B 协调要点（Lead 已定，写进 prompt）**：
+  - Q01 预批准：playwright.config.ts 仅加 globalSetup 字段 + 新增
+    tests/e2e/global-setup.ts；internal/testing 禁改；禁批量更新快照/放宽断言。
+  - **C11 并行未合并**：Q01 矩阵 Select/CodeBlock 17 条先按旧源码+计划审计标
+    「待 C11 合并复核」；Form+Input+Select 场景 Select 部分留待 Lead 合并 C11
+    后 resume 补完（报告写明）。其余 315 条本轮闭环。
+  - D03 覆盖率脚本以 inventory 34 目录为准；select/code-block 开发期标 pending
+    （C11 并行），Lead 合并 C11 后复跑须 100%；禁改组件源码，实现侧缺陷只报告。
+  - C11 CodeBlock 高亮：新第三方依赖须 Lead 批准（锁文件 Lead 专属），优先
+    轻量自研 tokenizer；treeshake 须证明高亮 chunk 异步分离。
+  - 通用教训写进 prompt：浏览器测试/pnpm install 沙箱外
+    （dangerouslyDisableSandbox:true）、同 worktree 串行先查端口 LISTENING、
+    oxfmt 绝对路径从 v2 执行、app.vue 临时接线交付前 git checkout 还原禁提交、
+    生成产物只经生成器再生成提交自己分支、禁触碰他人视觉基准（threshold:0）、
+    a11y 用例必须入库、pnpm test:e2e 位置参数过滤不生效须 --filter exec playwright。
+- **4B 合并顺序（Lead）**：C11→D03→Q01（后两者依赖 C11 产物）；C11 合并后
+  resume Q01/D03 补 Select 相关缺口再合并；每次合并后接线 sections/c11.vue、
+  重生成、整页基准判决、门禁 verify；随后阶段 5（Lead 预置 ai/types.ts+
+  markdown-it/shiki 等依赖+ADR-006）。
 - **基准重生成教训**：裸 --update-snapshots 会改写非目标基准（首跑误改 16 张组件
   分片，已还原）；重生成必须显式 =missing 且先删目标 PNG。整页 fullPage 不滚动会
   暴露 locator 截图掩盖的 inline 定位缺陷。像素判决脚本 Temp/fitui-4a-diff/{diff,diff2,crop,probe}.cjs。

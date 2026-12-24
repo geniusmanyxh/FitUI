@@ -2,10 +2,12 @@
 
 ## 当前阶段
 
-**阶段 4A 合并+接线+基准重生成完成，全量 verify 进行中**：C07/C09/C10 已全部
-串行 --no-ff 合并并接线（unit 768→770）；C07 inline 视口夹取缺陷修复 f9251df
-已合并（1540a1e）；6 张基准重生成判决通过（073acad）；ADR-005 契约扩展已补记
-（8e66a7d）。4B worktree/分支/依赖预备中。待：verify 判决→回收→4B 派发。
+**阶段 4A 验收通过（verify 14/14 PASS，VERIFY_EXIT=0）**：unit 770/770（54 文件）、
+package 48、treeshake 8、**e2e 1692/1692（59.7m，零 flaky）**、visual 23/23、
+a11y 153/153；lint/format/typecheck/build:ui/build:ai/probe/playground/docs 全绿。
+日志 v2/gate-logs/4a-verify.log。C07/C09/C10 合并+接线+inline 缺陷修复+基准
+重生成+ADR-005 补记（8e66a7d）全部完成；c07/c09/c10 worktree 已注销（残留
+目录后台清理中）。**4B 已就绪待派发**（worktree/分支/依赖齐备）。
 历史：3B 权威验收通过（C05 67a95ac / C06 1c10cf6 / C08 9bfb392，接线
 1ef2c52/d2c4222/1ecf3d7，a11y 竞态修正 7cefdb6，基准重生成 30c33dd；
 门禁 e2e 1320/1320 + a11y 92/92 + visual 17/17；verify 14/14 PASS；unit 562）。
@@ -122,10 +124,10 @@
 | C05     | Input/InputNumber/Textarea                        | ACCEPTED（已合并 67a95ac，verify 14/14；worktree 已回收）                            | fit2/c05-input@9caf22e                    |
 | C06     | Dialog/Drawer/Loading+vLoading                    | ACCEPTED（已合并 1c10cf6，verify 14/14；worktree 已回收）                            | fit2/c06-overlay@75a1081                  |
 | C08     | Alert/Message/Notification+Host                   | ACCEPTED（已合并 9bfb392，verify 14/14；worktree 已回收）                            | fit2/c08-feedback@0a28293                 |
-| C07     | Tooltip/Popover/Dropdown+Menu/Item                | ACCEPTED+minor+inline 缺陷修复（tip f9251df，已合并 1540a1e，基准重生成 073acad）    | fit2/c07-popup@f9251df · .worktrees/c07   |
-| C09     | Table/Pagination+benchmark                        | ACCEPTED（评审 1 major/7 minor 已修复，tip deb24ff，已合并 6c5a55a+接线 499ac63）    | fit2/c09-table@deb24ff · .worktrees/c09   |
-| C10     | Menu/Tabs+TabPane/Breadcrumb+Item                 | ACCEPTED+minor 修复（tip ddfc754，已合并 14bc595+接线 06c0059，unit 768）            | fit2/c10-nav@ddfc754 · .worktrees/c10     |
-| C11     | 其余基础组件批次                                  | BACKLOG                                                                              | 见任务卡                                  |
+| C07     | Tooltip/Popover/Dropdown+Menu/Item                | ACCEPTED（tip f9251df，合并 1540a1e，4A verify 14/14；worktree 已回收）              | fit2/c07-popup@f9251df                    |
+| C09     | Table/Pagination+benchmark                        | ACCEPTED（tip deb24ff，合并 6c5a55a+接线 499ac63，4A verify 14/14；worktree 已回收） | fit2/c09-table@deb24ff                    |
+| C10     | Menu/Tabs+TabPane/Breadcrumb+Item                 | ACCEPTED（tip ddfc754，合并 14bc595+接线 06c0059，4A verify 14/14；worktree 已回收） | fit2/c10-nav@ddfc754                      |
+| C11     | Select/CodeBlock                                  | READY（worktree/依赖就绪，待派发）                                                   | fit2/c11-select@8e66a7d · .worktrees/c11  |
 | A01-A03 | AI 组件                                           | BACKLOG                                                                              | 见任务卡                                  |
 | D03-D05 | 文档总览/AI 文档/主题编辑器                       | BACKLOG                                                                              | 见任务卡                                  |
 | Q01-Q04 | E2E/性能/无障碍/视觉                              | BACKLOG                                                                              | 见任务卡                                  |
