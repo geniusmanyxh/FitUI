@@ -5,8 +5,9 @@ import type { FitDropdownItemProps } from './types'
 
 const { disabled = false, divided = false, command } = defineProps<FitDropdownItemProps>()
 
-const ctx = inject(DROPDOWN_CONTEXT_KEY, null)
-if (!ctx) throw new Error('[FitDropdownItem] 必须置于 FitDropdownMenu 内使用')
+const injected = inject(DROPDOWN_CONTEXT_KEY, null)
+if (!injected) throw new Error('[FitDropdownItem] 必须置于 FitDropdownMenu 内使用')
+const ctx = injected
 
 const rootRef = useTemplateRef<HTMLButtonElement>('root')
 
