@@ -147,6 +147,30 @@
     "nav": [],
     "feedback": [
       {
+        "name": "FitDialog",
+        "dir": "dialog",
+        "docs": "components/dialog",
+        "description": "模态对话框：焦点圈定/还原、ESC 顶层栈、滚动锁、Teleport 主题继承与嵌套层级",
+        "examples": ["basic", "nested", "custom"],
+        "status": "stable"
+      },
+      {
+        "name": "FitDrawer",
+        "dir": "drawer",
+        "docs": "components/drawer",
+        "description": "滑出式抽屉：四方向贴边、焦点圈定/还原、ESC 顶层栈、滚动锁与嵌套层级",
+        "examples": ["basic", "directions"],
+        "status": "stable"
+      },
+      {
+        "name": "FitLoading",
+        "dir": "loading",
+        "docs": "components/loading",
+        "description": "加载指示：spin/pulse/dots 三形态，组件覆盖容器/全屏与 vLoading 函数指令双形态",
+        "examples": ["basic", "directive"],
+        "status": "stable"
+      },
+      {
         "name": "FitResult",
         "dir": "result",
         "docs": "components/result",

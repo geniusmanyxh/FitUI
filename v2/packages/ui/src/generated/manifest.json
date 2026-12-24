@@ -63,6 +63,16 @@
       "status": "stable"
     },
     {
+      "name": "FitDialog",
+      "dir": "dialog",
+      "category": "feedback",
+      "description": "模态对话框：焦点圈定/还原、ESC 顶层栈、滚动锁、Teleport 主题继承与嵌套层级",
+      "exports": ["FitDialog"],
+      "docs": "components/dialog",
+      "examples": ["basic", "nested", "custom"],
+      "status": "stable"
+    },
+    {
       "name": "FitDivider",
       "dir": "divider",
       "category": "basic",
@@ -70,6 +80,16 @@
       "exports": ["FitDivider"],
       "docs": "components/divider",
       "examples": ["basic"],
+      "status": "stable"
+    },
+    {
+      "name": "FitDrawer",
+      "dir": "drawer",
+      "category": "feedback",
+      "description": "滑出式抽屉：四方向贴边、焦点圈定/还原、ESC 顶层栈、滚动锁与嵌套层级",
+      "exports": ["FitDrawer"],
+      "docs": "components/drawer",
+      "examples": ["basic", "directions"],
       "status": "stable"
     },
     {
@@ -120,6 +140,16 @@
       "exports": ["FitInputNumber"],
       "docs": "components/input-number",
       "examples": ["basic", "form"],
+      "status": "stable"
+    },
+    {
+      "name": "FitLoading",
+      "dir": "loading",
+      "category": "feedback",
+      "description": "加载指示：spin/pulse/dots 三形态，组件覆盖容器/全屏与 vLoading 函数指令双形态",
+      "exports": ["FitLoading", "vLoading"],
+      "docs": "components/loading",
+      "examples": ["basic", "directive"],
       "status": "stable"
     },
     {

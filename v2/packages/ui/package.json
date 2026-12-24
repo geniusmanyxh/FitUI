@@ -36,8 +36,12 @@
     "./checkbox/style.css": "./src/checkbox/style/index.css",
     "./config-provider": "./src/config-provider/index.ts",
     "./config-provider/style.css": "./src/config-provider/style/index.css",
+    "./dialog": "./src/dialog/index.ts",
+    "./dialog/style.css": "./src/dialog/style/index.css",
     "./divider": "./src/divider/index.ts",
     "./divider/style.css": "./src/divider/style/index.css",
+    "./drawer": "./src/drawer/index.ts",
+    "./drawer/style.css": "./src/drawer/style/index.css",
     "./empty": "./src/empty/index.ts",
     "./empty/style.css": "./src/empty/style/index.css",
     "./form": "./src/form/index.ts",
@@ -48,6 +52,8 @@
     "./input/style.css": "./src/input/style/index.css",
     "./input-number": "./src/input-number/index.ts",
     "./input-number/style.css": "./src/input-number/style/index.css",
+    "./loading": "./src/loading/index.ts",
+    "./loading/style.css": "./src/loading/style/index.css",
     "./progress": "./src/progress/index.ts",
     "./progress/style.css": "./src/progress/style/index.css",
     "./radio": "./src/radio/index.ts",
@@ -114,11 +120,21 @@
         "import": "./dist/config-provider/index.js"
       },
       "./config-provider/style.css": "./dist/config-provider/style.css",
+      "./dialog": {
+        "types": "./dist/dialog/index.d.ts",
+        "import": "./dist/dialog/index.js"
+      },
+      "./dialog/style.css": "./dist/dialog/style.css",
       "./divider": {
         "types": "./dist/divider/index.d.ts",
         "import": "./dist/divider/index.js"
       },
       "./divider/style.css": "./dist/divider/style.css",
+      "./drawer": {
+        "types": "./dist/drawer/index.d.ts",
+        "import": "./dist/drawer/index.js"
+      },
+      "./drawer/style.css": "./dist/drawer/style.css",
       "./empty": {
         "types": "./dist/empty/index.d.ts",
         "import": "./dist/empty/index.js"
@@ -144,6 +160,11 @@
         "import": "./dist/input-number/index.js"
       },
       "./input-number/style.css": "./dist/input-number/style.css",
+      "./loading": {
+        "types": "./dist/loading/index.d.ts",
+        "import": "./dist/loading/index.js"
+      },
+      "./loading/style.css": "./dist/loading/style.css",
       "./progress": {
         "types": "./dist/progress/index.d.ts",
         "import": "./dist/progress/index.js"

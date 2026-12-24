@@ -1,0 +1,174 @@
+/**
+ * FitDrawer 样式：遮罩/贴边定位/滑入动画归本组件（overlay 模块不含 CSS，ADR-005 第 2 节）。
+ * 遮罩色由语义 token 派生，明暗两套；禁硬编码色值与 z-index（层级经 nextZIndex 内联）。
+ */
+.fit-drawer {
+  position: fixed;
+  inset: 0;
+  --fit-drawer-mask: color-mix(in srgb, var(--fit-color-text-primary) 45%, transparent);
+  --fit-drawer-shadow: color-mix(in srgb, var(--fit-color-text-primary) 16%, transparent);
+}
+[data-fit-theme='dark'] .fit-drawer,
+.fit-drawer[data-fit-theme='dark'] {
+  --fit-drawer-mask: color-mix(in srgb, var(--fit-color-bg-page) 72%, transparent);
+  --fit-drawer-shadow: color-mix(in srgb, var(--fit-color-bg-page) 60%, transparent);
+}
+.fit-drawer.is-inline {
+  position: absolute;
+  overflow: hidden;
+}
+.fit-drawer.is-maskless {
+  pointer-events: none;
+}
+.fit-drawer.is-maskless .fit-drawer__panel {
+  pointer-events: auto;
+}
+
+.fit-drawer__mask {
+  position: fixed;
+  inset: 0;
+  background: var(--fit-drawer-mask);
+  animation: fit-drawer-fade var(--fit-duration-overlay) ease;
+}
+.fit-drawer.is-inline .fit-drawer__mask {
+  position: absolute;
+  animation: none;
+}
+/* 内联静态展示无“入场”语义：关闭动画，避免画廊/文档截图与 axe 扫到半透明中间帧 */
+.fit-drawer.is-inline .fit-drawer__panel {
+  animation: none;
+}
+
+.fit-drawer__panel {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  max-width: 100%;
+  max-height: 100%;
+  background: var(--fit-color-bg-elevated);
+  color: var(--fit-color-text-primary);
+  box-shadow: 0 12px 32px var(--fit-drawer-shadow);
+  font-family: var(--fit-font-family);
+  font-size: var(--fit-font-size-body);
+  line-height: var(--fit-line-height-body);
+}
+.fit-drawer__panel:focus {
+  outline: none;
+}
+.fit-drawer.is-right .fit-drawer__panel {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  border-left: var(--fit-border-width) solid var(--fit-color-border);
+  animation: fit-drawer-slide-right var(--fit-duration-overlay) ease;
+}
+.fit-drawer.is-left .fit-drawer__panel {
+  top: 0;
+  left: 0;
+  bottom: 0;
+  border-right: var(--fit-border-width) solid var(--fit-color-border);
+  animation: fit-drawer-slide-left var(--fit-duration-overlay) ease;
+}
+.fit-drawer.is-top .fit-drawer__panel {
+  top: 0;
+  left: 0;
+  right: 0;
+  border-bottom: var(--fit-border-width) solid var(--fit-color-border);
+  animation: fit-drawer-slide-top var(--fit-duration-overlay) ease;
+}
+.fit-drawer.is-bottom .fit-drawer__panel {
+  bottom: 0;
+  left: 0;
+  right: 0;
+  border-top: var(--fit-border-width) solid var(--fit-color-border);
+  animation: fit-drawer-slide-bottom var(--fit-duration-overlay) ease;
+}
+
+.fit-drawer__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--fit-space-12);
+  padding: var(--fit-space-16) var(--fit-space-20);
+  border-bottom: var(--fit-border-width) solid var(--fit-color-border);
+}
+.fit-drawer__title {
+  margin: 0;
+  font-size: var(--fit-font-size-title);
+  line-height: var(--fit-line-height-title);
+  font-weight: 600;
+}
+.fit-drawer__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--fit-control-height-sm);
+  height: var(--fit-control-height-sm);
+  padding: 0;
+  border: none;
+  border-radius: var(--fit-radius-sm);
+  background: transparent;
+  color: var(--fit-color-text-secondary);
+  cursor: pointer;
+}
+.fit-drawer__close:hover {
+  background: color-mix(in srgb, var(--fit-color-text-primary) 8%, transparent);
+  color: var(--fit-color-text-primary);
+}
+.fit-drawer__close:focus-visible {
+  outline: var(--fit-focus-ring-width) solid var(--fit-color-primary);
+  outline-offset: var(--fit-focus-ring-offset);
+}
+.fit-drawer__close svg {
+  width: var(--fit-icon-size-16);
+  height: var(--fit-icon-size-16);
+}
+
+.fit-drawer__body {
+  flex: 1;
+  overflow: auto;
+  padding: var(--fit-space-20);
+}
+
+.fit-drawer__footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--fit-space-12);
+  padding: var(--fit-space-16) var(--fit-space-20);
+  border-top: var(--fit-border-width) solid var(--fit-color-border);
+}
+
+@keyframes fit-drawer-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fit-drawer-slide-right {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes fit-drawer-slide-left {
+  from {
+    transform: translateX(-100%);
+  }
+}
+@keyframes fit-drawer-slide-top {
+  from {
+    transform: translateY(-100%);
+  }
+}
+@keyframes fit-drawer-slide-bottom {
+  from {
+    transform: translateY(100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fit-drawer__mask,
+  .fit-drawer__panel {
+    animation: none;
+  }
+}
