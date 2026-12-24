@@ -11,12 +11,16 @@ const items: FitBreadcrumbItemData[] = [
 
 // 路由集成经可选注入 prop（禁全局 Router 访问）
 const pushed = ref('')
+function display(to: string | Record<string, unknown>): string {
+  if (typeof to === 'string') return to
+  return typeof to.path === 'string' ? to.path : JSON.stringify(to)
+}
 const router: FitBreadcrumbRouter = {
   push: (to) => {
-    pushed.value = typeof to === 'string' ? to : JSON.stringify(to)
+    pushed.value = display(to)
   },
   replace: (to) => {
-    pushed.value = typeof to === 'string' ? to : JSON.stringify(to)
+    pushed.value = display(to)
   },
 }
 const routed: FitBreadcrumbItemData[] = [

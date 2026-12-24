@@ -3,7 +3,14 @@ import { computed, hasInjectionContext, inject, onUnmounted, ref, watch } from '
 import { TABS_CONTEXT_KEY, type FitTabPaneEntry } from './context'
 import type { FitTabPaneProps } from './types'
 
-const { label, name, disabled = false, closable, lazy = false } = defineProps<FitTabPaneProps>()
+// closable 显式默认 undefined：禁用 boolean prop 缺省铸造 false，保留"undefined 继承 FitTabs"契约
+const {
+  label,
+  name,
+  disabled = false,
+  closable = undefined,
+  lazy = false,
+} = defineProps<FitTabPaneProps>()
 
 const tabs = hasInjectionContext() ? inject(TABS_CONTEXT_KEY, null) : null
 

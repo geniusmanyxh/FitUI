@@ -1,7 +1,9 @@
 import { describe, expect, it, vi } from 'vitest'
 import { mountVapor } from '../../../../../internal/testing/src/mount'
 import FitTabs from '../tabs.vue'
+import FitTabPane from '../tab-pane.vue'
 import TabsHost from './tabs-host.vue'
+import TabsEditableHost from './tabs-editable-host.vue'
 import type { FitTabItem } from '../types'
 
 const twoTabs: FitTabItem[] = [
@@ -184,6 +186,19 @@ describe('FitTabs 数据驱动模式（tabs prop + 具名插槽）', () => {
     h.unmount()
   })
 
+  it('Delete/Backspace 对非 closable 标签不移除；Backspace 移除可关闭标签；其余按键忽略', async () => {
+    const h = mountVapor(FitTabs, { props: { tabs: twoTabs } })
+    key(tabs(h.container)[0]!, 'Delete')
+    key(tabs(h.container)[0]!, 'Backspace')
+    key(tabs(h.container)[0]!, 'a')
+    expect(h.emitted()['tab-remove']).toBeUndefined()
+    expect(h.emitted()['tab-click']).toBeUndefined()
+    await h.setProps({ closable: true })
+    key(tabs(h.container)[0]!, 'Backspace')
+    expect(h.emitted()['tab-remove']?.[0]).toEqual(['tab1'])
+    h.unmount()
+  })
+
   it('beforeLeave 返回 false 阻断切换，true 放行；pending 期间忽略再次切换', async () => {
     let resolveGuard: ((v: boolean) => void) | undefined
     const guard = vi.fn(
@@ -276,6 +291,28 @@ describe('FitTabs + FitTabPane 注册模式（provide/inject，禁 VNode 解析�
     h.unmount()
   })
 
+  it('注册模式编辑态：新增激活后 Delete 移除、关闭图标移除（e2e 回归）', async () => {
+    const h = mountVapor(TabsEditableHost)
+    await h.rerender()
+    expect(h.container.querySelector('.count')?.textContent).toBe('2')
+    const add = h.container.querySelector('.fit-tabs__add') as HTMLButtonElement
+    add.click()
+    await h.rerender()
+    expect(h.container.querySelector('.count')?.textContent).toBe('3')
+    expect(h.container.querySelector('.active-state')?.textContent).toBe('t3')
+    expect(tabs(h.container)[2]!.getAttribute('aria-selected')).toBe('true')
+    // Delete 移除激活的可关闭标签
+    key(tabs(h.container)[2]!, 'Delete')
+    await h.rerender()
+    expect(h.container.querySelector('.count')?.textContent).toBe('2')
+    // 关闭图标移除（不触发切换）
+    const close = tabs(h.container)[0]!.querySelector('.fit-tabs__close') as HTMLElement
+    close.click()
+    await h.rerender()
+    expect(h.container.querySelector('.count')?.textContent).toBe('1')
+    h.unmount()
+  })
+
   it('pane 的 ARIA 关联与注册序一致', async () => {
     const h = mountVapor(TabsHost)
     await h.rerender()
@@ -283,6 +320,32 @@ describe('FitTabs + FitTabPane 注册模式（provide/inject，禁 VNode 解析�
     const p1 = panes(h.container)[0]!
     expect(t1.getAttribute('aria-controls')).toBe(p1.id)
     expect(p1.getAttribute('aria-labelledby')).toBe(t1.id)
+    h.unmount()
+  })
+})
+
+describe('FitTabPane 独立挂载（无 FitTabs 上下文）', () => {
+  it('无上下文时不设置 id/aria-labelledby；name 缺省取 label', () => {
+    const h = mountVapor(FitTabPane, {
+      props: { label: '独立' },
+      slots: { default: '独立内容' },
+    })
+    const pane = h.container.querySelector('.fit-tabs__pane') as HTMLElement
+    expect(pane).not.toBeNull()
+    expect(pane.textContent).toBe('独立内容')
+    expect(pane.hasAttribute('id')).toBe(false)
+    expect(pane.hasAttribute('aria-labelledby')).toBe(false)
+    expect(pane.classList.contains('is-active')).toBe(false)
+    h.unmount()
+    // 显式 name 优先于 label
+    const h2 = mountVapor(FitTabPane, { props: { label: '文字', name: 'n1' } })
+    expect(h2.container.querySelector('.fit-tabs__pane')).not.toBeNull()
+    h2.unmount()
+  })
+
+  it('独立挂载 lazy：未激活不渲染', () => {
+    const h = mountVapor(FitTabPane, { props: { label: '懒', lazy: true } })
+    expect(h.container.querySelector('.fit-tabs__pane')).toBeNull()
     h.unmount()
   })
 })

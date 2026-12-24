@@ -35,6 +35,13 @@ function onClick(event: MouseEvent) {
   emit('click', event)
   breadcrumb?.onItemClick({ label, to, href, replace, disabled }, index.value)
 }
+
+// 无 href 链接（对象 to 无 path）的键盘激活：合成 click 保持 click(event) 契约
+function onEnter(event: KeyboardEvent) {
+  if (disabled || hrefAttr.value) return
+  event.preventDefault()
+  ;(event.currentTarget as HTMLElement).click()
+}
 </script>
 
 <template>
@@ -45,8 +52,10 @@ function onClick(event: MouseEvent) {
       :href="hrefAttr"
       :aria-current="isLast ? 'page' : undefined"
       :aria-disabled="disabled ? 'true' : undefined"
-      :tabindex="disabled ? -1 : undefined"
+      :role="hrefAttr ? undefined : 'link'"
+      :tabindex="disabled ? -1 : hrefAttr ? undefined : 0"
       @click="onClick"
+      @keydown.enter="onEnter"
     >
       <slot>{{ label }}</slot>
     </a>

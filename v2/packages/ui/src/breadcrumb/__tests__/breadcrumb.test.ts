@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { toRaw } from 'vue'
+import { createComponent, toRaw } from 'vue'
 import { mountVapor } from '../../../../../internal/testing/src/mount'
 import FitBreadcrumb from '../breadcrumb.vue'
 import FitBreadcrumbItem from '../breadcrumb-item.vue'
@@ -111,7 +111,8 @@ describe('FitBreadcrumb 数据驱动模式', () => {
     const h = mountVapor(FitBreadcrumb, { props: { items: routed, router } })
     const as = links(h.container)
     expect(as).toHaveLength(3)
-    expect(as[0]!.hasAttribute('href')).toBe(false)
+    // 对象 to 含字符串 path：派生 href 保证原生 link 语义与键盘可达
+    expect(as[0]!.getAttribute('href')).toBe('/a')
     const event = new MouseEvent('click', { bubbles: true, cancelable: true })
     as[0]!.dispatchEvent(event)
     expect(event.defaultPrevented).toBe(true)
@@ -123,6 +124,68 @@ describe('FitBreadcrumb 数据驱动模式', () => {
     expect(router.push).toHaveBeenCalledWith('/c')
     expect(h.emitted().click).toHaveLength(3)
     h.unmount()
+  })
+
+  it('router 注入：无 path 的对象 to 无 href，role=link + tabindex=0，Enter 激活', () => {
+    const router = { push: vi.fn(), replace: vi.fn() }
+    const h = mountVapor(FitBreadcrumb, {
+      props: { items: [{ label: '命名', to: { name: 'guide' } }], router },
+    })
+    const a = links(h.container)[0]!
+    expect(a.hasAttribute('href')).toBe(false)
+    expect(a.getAttribute('role')).toBe('link')
+    expect(a.getAttribute('tabindex')).toBe('0')
+    a.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }))
+    expect(router.push).toHaveBeenCalledWith({ name: 'guide' })
+    expect(h.emitted().click).toHaveLength(1)
+    h.unmount()
+  })
+
+  it('to 与 href 并存时 href 优先，不经 router 导航', () => {
+    const router = { push: vi.fn(), replace: vi.fn() }
+    const mixed: FitBreadcrumbItemData[] = [
+      { label: '外链', to: '/a', href: 'https://example.com' },
+    ]
+    const h = mountVapor(FitBreadcrumb, { props: { items: mixed, router } })
+    const a = links(h.container)[0]!
+    expect(a.getAttribute('href')).toBe('https://example.com')
+    const event = new MouseEvent('click', { bubbles: true, cancelable: true })
+    a.dispatchEvent(event)
+    expect(event.defaultPrevented).toBe(false)
+    expect(router.push).not.toHaveBeenCalled()
+    expect(router.replace).not.toHaveBeenCalled()
+    expect(h.emitted().click).toHaveLength(1)
+    h.unmount()
+  })
+
+  it('数据模式：disabled 或有 href 项 Enter 不合成 click（守卫早退）', () => {
+    const guarded: FitBreadcrumbItemData[] = [
+      { label: '首页', to: '/', disabled: true },
+      { label: '外链', href: 'https://example.com' },
+    ]
+    const h = mountVapor(FitBreadcrumb, { props: { items: guarded } })
+    for (const a of links(h.container)) {
+      const event = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })
+      a.dispatchEvent(event)
+      expect(event.defaultPrevented).toBe(false)
+    }
+    expect(h.emitted().click).toBeUndefined()
+    h.unmount()
+  })
+
+  it('数据模式：纯文本 span 的 aria-disabled 与末项 aria-current；separator 插槽生效', async () => {
+    const plain: FitBreadcrumbItemData[] = [{ label: '禁用', disabled: true }, { label: '当前' }]
+    const h = mountVapor(FitBreadcrumb, { props: { items: plain } })
+    const spans = [...h.container.querySelectorAll<HTMLElement>('.fit-breadcrumb__text')]
+    expect(spans[0]!.getAttribute('aria-disabled')).toBe('true')
+    expect(spans[0]!.getAttribute('aria-current')).toBeNull()
+    expect(spans[1]!.getAttribute('aria-current')).toBe('page')
+    h.unmount()
+    const h2 = mountVapor(BreadcrumbHost)
+    await h2.rerender()
+    const host = h2.container.querySelector('[data-testid="host-breadcrumb"]') as HTMLElement
+    expect(host.querySelectorAll('.sep-data')).toHaveLength(2)
+    h2.unmount()
   })
 
   it('无 router 时 to 对象降级为 span，点击不导航仅发出 click', () => {
@@ -188,5 +251,138 @@ describe('FitBreadcrumb + FitBreadcrumbItem 注册模式（provide/inject）', (
     a.click()
     expect(h.emitted().click?.[0]?.[0]).toBeInstanceOf(MouseEvent)
     h.unmount()
+  })
+
+  it('组件模式默认文本分隔符 "/"（无 separator 插槽）', async () => {
+    const h = mountVapor(FitBreadcrumb, {
+      slots: {
+        default: () => [
+          createComponent(FitBreadcrumbItem, { label: () => '甲', to: () => '/a' }, null, true),
+          createComponent(FitBreadcrumbItem, { label: () => '乙' }, null, true),
+        ],
+      },
+    })
+    await h.rerender()
+    const seps = h.container.querySelectorAll('.fit-breadcrumb__separator')
+    expect(seps).toHaveLength(1)
+    expect(seps[0]!.textContent).toBe('/')
+    h.unmount()
+  })
+
+  it('组件模式 replace 项走 router.replace，非 replace 项走 push', async () => {
+    const router = { push: vi.fn(), replace: vi.fn() }
+    const h = mountVapor(FitBreadcrumb, {
+      props: { router },
+      slots: {
+        default: () => [
+          createComponent(
+            FitBreadcrumbItem,
+            { label: () => '甲', to: () => ({ path: '/a' }), replace: () => true },
+            null,
+            true,
+          ),
+          createComponent(
+            FitBreadcrumbItem,
+            { label: () => '乙', to: () => ({ path: '/b' }) },
+            null,
+            true,
+          ),
+        ],
+      },
+    })
+    await h.rerender()
+    const as = links(h.container)
+    as[0]!.click()
+    expect(router.replace).toHaveBeenCalledWith({ path: '/a' })
+    expect(router.push).not.toHaveBeenCalled()
+    as[1]!.click()
+    expect(router.push).toHaveBeenCalledWith({ path: '/b' })
+    h.unmount()
+  })
+
+  it('组件模式：无 path 对象 to 补 role=link + tabindex=0，Enter 走 router.push 并上抛 click', async () => {
+    const router = { push: vi.fn(), replace: vi.fn() }
+    const h = mountVapor(FitBreadcrumb, {
+      props: { router },
+      slots: {
+        default: () => [
+          createComponent(
+            FitBreadcrumbItem,
+            { label: () => '命名', to: () => ({ name: 'guide' }) },
+            null,
+            true,
+          ),
+        ],
+      },
+    })
+    await h.rerender()
+    const a = links(h.container)[0]!
+    expect(a.hasAttribute('href')).toBe(false)
+    expect(a.getAttribute('role')).toBe('link')
+    expect(a.getAttribute('tabindex')).toBe('0')
+    const event = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })
+    a.dispatchEvent(event)
+    expect(event.defaultPrevented).toBe(true)
+    expect(router.push).toHaveBeenCalledWith({ name: 'guide' })
+    expect(h.emitted().click).toHaveLength(1)
+    h.unmount()
+  })
+
+  it('组件模式：有 href 或 disabled 项 Enter 不合成 click（守卫早退）', async () => {
+    const router = { push: vi.fn(), replace: vi.fn() }
+    const h = mountVapor(FitBreadcrumb, {
+      props: { router },
+      slots: {
+        default: () => [
+          createComponent(FitBreadcrumbItem, { label: () => '甲', to: () => '/a' }, null, true),
+          createComponent(
+            FitBreadcrumbItem,
+            { label: () => '禁', to: () => ({ name: 'x' }), disabled: () => true },
+            null,
+            true,
+          ),
+        ],
+      },
+    })
+    await h.rerender()
+    for (const a of links(h.container)) {
+      const event = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })
+      a.dispatchEvent(event)
+      expect(event.defaultPrevented).toBe(false)
+    }
+    expect(router.push).not.toHaveBeenCalled()
+    expect(h.emitted().click).toBeUndefined()
+    h.unmount()
+  })
+
+  it('FitBreadcrumbItem 独立挂载：disabled 链接点击阻断且不发出', () => {
+    const h = mountVapor(FitBreadcrumbItem, {
+      props: { label: '禁用', href: '/x', disabled: true },
+    })
+    const a = h.container.querySelector('a.fit-breadcrumb__link') as HTMLAnchorElement
+    expect(a.getAttribute('tabindex')).toBe('-1')
+    expect(a.getAttribute('aria-disabled')).toBe('true')
+    const event = new MouseEvent('click', { bubbles: true, cancelable: true })
+    a.dispatchEvent(event)
+    expect(event.defaultPrevented).toBe(true)
+    expect(h.emitted().click).toBeUndefined()
+    h.unmount()
+  })
+
+  it('FitBreadcrumbItem 独立挂载：to 字符串无上下文不导航仅发出；纯文本渲染 span', () => {
+    const h = mountVapor(FitBreadcrumbItem, {
+      props: { label: '链接', to: '/y', replace: true },
+    })
+    const a = h.container.querySelector('a.fit-breadcrumb__link') as HTMLAnchorElement
+    expect(a.getAttribute('href')).toBe('/y')
+    a.click()
+    expect(h.emitted().click).toHaveLength(1)
+    h.unmount()
+    const h2 = mountVapor(FitBreadcrumbItem, { props: { label: '纯文本' } })
+    const span = h2.container.querySelector('.fit-breadcrumb__text') as HTMLElement
+    expect(span.getAttribute('aria-current')).toBe('page')
+    span.click()
+    expect(h2.emitted().click?.[0]?.[0]).toBeInstanceOf(MouseEvent)
+    h2.unmount()
   })
 })

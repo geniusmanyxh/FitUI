@@ -42,6 +42,11 @@ function select(index: string) {
   localActive.value = index
   emit('update:modelValue', index)
   emit('select', index)
+  // horizontal：选中后收起全部已展开子菜单，避免下拉残留遮挡后续内容
+  if (mode === 'horizontal') {
+    // close() 以 filter 重赋值 opened，不改被迭代数组，直接迭代安全
+    for (const key of opened.value) close(key)
+  }
 }
 
 function close(index: string) {

@@ -25,6 +25,7 @@ function onClick(item: FitBreadcrumbItemData, index: number) {
 <template>
   <FitBreadcrumb :items="items" data-testid="host-breadcrumb" @click="onClick">
     <template #item="{ item }"><span class="custom">{{ item.label }}</span></template>
+    <template #separator><i class="sep-data">›</i></template>
   </FitBreadcrumb>
   <FitBreadcrumb class="comp-mode" :router="router" @click="onClick">
     <template #separator><i class="sep-icon">→</i></template>

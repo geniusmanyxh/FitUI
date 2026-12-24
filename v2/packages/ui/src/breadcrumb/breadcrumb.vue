@@ -34,6 +34,13 @@ function navigate(event: MouseEvent, item: FitBreadcrumbItemData) {
   }
 }
 
+// 无 href 链接（对象 to 无 path）的键盘激活：合成 click 保持 click(item, index) 契约
+function onDataEnter(event: KeyboardEvent, item: FitBreadcrumbItemData) {
+  if (item.disabled || breadcrumbHref(item)) return
+  event.preventDefault()
+  ;(event.currentTarget as HTMLElement).click()
+}
+
 // 数据模式：emit 携带原 item 对象
 function onDataClick(event: MouseEvent, item: FitBreadcrumbItemData, index: number) {
   if (item.disabled) {
@@ -77,8 +84,10 @@ provide(BREADCRUMB_CONTEXT_KEY, context)
             :href="breadcrumbHref(item)"
             :aria-current="index === items.length - 1 ? 'page' : undefined"
             :aria-disabled="item.disabled ? 'true' : undefined"
-            :tabindex="item.disabled ? -1 : undefined"
+            :role="breadcrumbHref(item) ? undefined : 'link'"
+            :tabindex="item.disabled ? -1 : breadcrumbHref(item) ? undefined : 0"
             @click="onDataClick($event, item, index)"
+            @keydown.enter="onDataEnter($event, item)"
           >
             <slot name="item" :item="item" :index="index">{{ item.label }}</slot>
           </a>

@@ -26,9 +26,13 @@ export function isBreadcrumbLink(
   return !!item.href || typeof item.to === 'string' || (!!item.to && !!router)
 }
 
-/** href 属性：href 优先，其次 to 字符串；其余无 href。 */
+/** href 属性：href 优先，其次 to 字符串，再次 to 对象的字符串 path；其余无 href。 */
 export function breadcrumbHref(
   item: Pick<FitBreadcrumbItemData, 'to' | 'href'>,
 ): string | undefined {
-  return item.href ?? (typeof item.to === 'string' ? item.to : undefined)
+  if (item.href) return item.href
+  if (typeof item.to === 'string') return item.to
+  // 对象 to 含字符串 path 时派生 href，保证原生 link 语义与键盘可达
+  if (item.to && typeof item.to.path === 'string') return item.to.path
+  return undefined
 }

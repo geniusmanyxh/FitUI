@@ -1,7 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { createComponent, createTextNode, defineVaporComponent, inject } from 'vue'
 import { mountVapor } from '../../../../../internal/testing/src/mount'
 import FitMenu from '../menu.vue'
+import FitMenuItem from '../menu-item.vue'
+import FitSubMenu from '../sub-menu.vue'
 import MenuHost from './menu-host.vue'
+import { MENU_CONTEXT_KEY } from '../context'
+import { menuArrowIcon } from '../icons'
 import type { FitMenuItemData } from '../types'
 
 const items: FitMenuItemData[] = [
@@ -68,6 +73,7 @@ describe('FitMenu 数据驱动模式（items 递归注册）', () => {
     const root = h.container.querySelector('.fit-menu') as HTMLElement
     expect(root.classList.contains('is-collapsed')).toBe(true)
     expect(byText(h.container, '首页').getAttribute('title')).toBe('首页')
+    expect(byText(h.container, '系统设置').getAttribute('title')).toBe('系统设置')
     await h.setProps({ collapse: false })
     expect(root.classList.contains('is-collapsed')).toBe(false)
     expect(byText(h.container, '首页').getAttribute('title')).toBeNull()
@@ -117,6 +123,17 @@ describe('FitMenu 数据驱动模式（items 递归注册）', () => {
     h.unmount()
   })
 
+  it('select disabled 守卫：绕过原生 disabled 派发 click 也不发出 select', () => {
+    const disabledItems: FitMenuItemData[] = [{ key: '1', label: '首页', disabled: true }]
+    const h = mountVapor(FitMenu, { props: { items: disabledItems } })
+    byText(h.container, '首页').dispatchEvent(
+      new MouseEvent('click', { bubbles: true, cancelable: true }),
+    )
+    expect(h.emitted().select).toBeUndefined()
+    expect(h.emitted()['update:modelValue']).toBeUndefined()
+    h.unmount()
+  })
+
   it('modelValue 受控 active：点击发出 update:modelValue，setProps 回流后切换', async () => {
     const h = mountVapor(FitMenu, { props: { items, modelValue: '2' } })
     expect(byText(h.container, '用户管理').classList.contains('is-active')).toBe(true)
@@ -134,6 +151,72 @@ describe('FitMenu 数据驱动模式（items 递归注册）', () => {
     expect(title.getAttribute('aria-expanded')).toBe('true')
     byText(h.container, '安全设置').click()
     expect(h.emitted().select?.[0]).toEqual(['3-2'])
+    h.unmount()
+  })
+
+  it('defaultOpeneds 变化响应式重置展开状态', async () => {
+    const h = mountVapor(FitMenu, { props: { items, defaultOpeneds: ['3'] } })
+    const title = byText(h.container, '系统设置')
+    expect(title.getAttribute('aria-expanded')).toBe('true')
+    await h.setProps({ defaultOpeneds: [] })
+    expect(title.getAttribute('aria-expanded')).toBe('false')
+    await h.setProps({ defaultOpeneds: ['3'] })
+    expect(title.getAttribute('aria-expanded')).toBe('true')
+    h.unmount()
+  })
+
+  it('上下文守卫：open/close 幂等，disabled 子菜单不展开、disabled 项不选中', async () => {
+    // 探针组件注入上下文直接调用守卫路径（原生 disabled 阻断点击，无法经 UI 触达）
+    const Probe = defineVaporComponent(() => {
+      const menu = inject(MENU_CONTEXT_KEY)!
+      menu.open('3')
+      menu.open('3') // 已展开：幂等
+      menu.close('absent') // 未展开：幂等
+      menu.open('dis') // disabled 子菜单不展开
+      menu.select('dis') // disabled 守卫拦截
+      menu.select('absent') // 未注册 key：无 disabled 条目，放行
+      return createTextNode('')
+    })
+    const h = mountVapor(FitMenu, {
+      slots: {
+        default: () => [
+          createComponent(
+            FitSubMenu,
+            { index: () => 'dis', label: () => '禁用子菜单', disabled: () => true },
+            null,
+            true,
+          ),
+          createComponent(FitSubMenu, { index: () => '3', label: () => '系统' }, null, true),
+          createComponent(Probe, null, null, true),
+        ],
+      },
+    })
+    await h.rerender()
+    expect(h.emitted().open).toEqual([['3']])
+    expect(h.emitted().close).toBeUndefined()
+    expect(h.emitted().select).toEqual([['absent']])
+    h.unmount()
+  })
+
+  it('键盘边界：全禁用空列表与未知按键忽略；普通项展开/收起键不响应；未聚焦时移到首项', () => {
+    const allDisabled: FitMenuItemData[] = [{ key: '1', label: '禁用', disabled: true }]
+    const h0 = mountVapor(FitMenu, { props: { items: allDisabled } })
+    key(h0.container.querySelector('.fit-menu') as HTMLElement, 'ArrowDown')
+    expect(document.activeElement).not.toBe(byText(h0.container, '禁用'))
+    h0.unmount()
+
+    const h = mountVapor(FitMenu, { props: { items } })
+    const nav = h.container.querySelector('.fit-menu') as HTMLElement
+    key(nav, 'a') // 未知按键忽略
+    key(nav, 'ArrowDown') // 焦点不在菜单项上 → 移到首项
+    expect(document.activeElement).toBe(byText(h.container, '首页'))
+    const first = byText(h.container, '首页')
+    key(first, 'ArrowRight') // 普通项不展开
+    key(first, 'ArrowLeft') // 顶级普通项不收起
+    expect(h.emitted().open).toBeUndefined()
+    expect(h.emitted().close).toBeUndefined()
+    ;(document.activeElement as HTMLElement).blur()
+    key(nav, 'ArrowLeft') // 焦点不在条目上 → 忽略
     h.unmount()
   })
 
@@ -243,6 +326,19 @@ describe('FitMenu 数据驱动模式（items 递归注册）', () => {
     h.unmount()
   })
 
+  it('horizontal：选中子项后收起全部已展开子菜单（下拉不残留，e2e 回归）', async () => {
+    const h = mountVapor(FitMenu, {
+      props: { items, mode: 'horizontal', defaultOpeneds: ['3'] },
+    })
+    byText(h.container, '基本设置').click()
+    await h.rerender()
+    expect(h.emitted().select?.[0]).toEqual(['3-1'])
+    expect(h.emitted().close?.[0]).toEqual(['3'])
+    const list = h.container.querySelector('.fit-menu__submenu-list') as HTMLElement
+    expect(list.style.display).toBe('none')
+    h.unmount()
+  })
+
   it('horizontal + hover：mouseenter 立即展开，mouseleave 300ms 延迟收起；卸载清理定时器', async () => {
     vi.useFakeTimers()
     const h = mountVapor(FitMenu, { props: { items, mode: 'horizontal', menuTrigger: 'hover' } })
@@ -341,6 +437,60 @@ describe('FitMenu + FitMenuItem/FitSubMenu 注册模式（provide/inject）', ()
     await h.rerender()
     expect(h.container.querySelector('.fit-menu__item .custom-label')).not.toBeNull()
     expect(h.container.querySelector('.fit-menu__icon .custom-icon')).not.toBeNull()
+    h.unmount()
+  })
+
+  it('子菜单 icon/title 插槽与 icon prop 渲染', async () => {
+    const h = mountVapor(MenuHost)
+    await h.rerender()
+    expect(h.container.querySelector('.fit-menu__submenu-title .custom-sub-icon')).not.toBeNull()
+    expect(byText(h.container, '安全').querySelector('.fit-menu__icon')).not.toBeNull()
+    h.unmount()
+  })
+
+  it('v-if 注销子菜单：移除后不再渲染且不参与键盘导航', async () => {
+    const h = mountVapor(MenuHost)
+    await h.rerender()
+    ;(h.container.querySelector('.toggle-sys') as HTMLButtonElement).click()
+    await h.rerender()
+    expect(buttons(h.container).some((b) => b.textContent?.includes('系统'))).toBe(false)
+    const first = byText(h.container, '首页')
+    first.focus()
+    key(first, 'ArrowDown')
+    expect(document.activeElement).toBe(byText(h.container, '消息'))
+    h.unmount()
+  })
+})
+
+describe('FitSubMenu 独立挂载（无 FitMenu 上下文）', () => {
+  it('无上下文可渲染；点击与 hover 均安全无操作', () => {
+    const h = mountVapor(FitSubMenu, {
+      props: { index: 's', label: '独立子菜单' },
+      slots: { default: '子内容' },
+    })
+    const title = h.container.querySelector('.fit-menu__submenu-title') as HTMLButtonElement
+    expect(title.getAttribute('aria-expanded')).toBe('false')
+    title.click()
+    const li = h.container.querySelector('.fit-menu__submenu') as HTMLElement
+    mouse(li, 'mouseenter')
+    mouse(li, 'mouseleave')
+    expect(title.getAttribute('aria-expanded')).toBe('false')
+    h.unmount()
+  })
+})
+
+describe('FitMenuItem 独立挂载（无 FitMenu 上下文）', () => {
+  it('无上下文可渲染，点击安全；icon prop 渲染图标；无 title/缩进样式', () => {
+    const h = mountVapor(FitMenuItem, {
+      props: { index: 'x', label: '独立', icon: menuArrowIcon },
+    })
+    const btn = h.container.querySelector('button.fit-menu__item') as HTMLButtonElement
+    expect(btn.textContent).toContain('独立')
+    expect(btn.querySelector('.fit-menu__icon')).not.toBeNull()
+    expect(btn.hasAttribute('title')).toBe(false)
+    expect(btn.hasAttribute('style')).toBe(false)
+    btn.click()
+    expect(btn.hasAttribute('aria-current')).toBe(false)
     h.unmount()
   })
 })
