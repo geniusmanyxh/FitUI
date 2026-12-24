@@ -52,7 +52,8 @@ import '@geniusmanyxh/fit-ui/style'
 置于 FitFormItem 内时，选中/清空触发 `change` 校验、失焦触发 `blur` 校验
 （`validateEvent=false` 可关闭）；错误状态经上下文传导为 `status="error"`，
 错误提示 id 自动并入 `aria-describedby`。`name` 渲染 hidden input 参与原生
-表单提交（多选值以逗号拼接）。
+表单提交（多选值以逗号拼接）。组合框为非原生控件，可访问名称经 `label` prop
+（aria-label）提供，建议与 FormItem 的 `label` 文案一致。
 
 ## 实时 Props 调试
 

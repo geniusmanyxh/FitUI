@@ -1,8 +1,12 @@
 <script setup lang="ts" vapor>
 // C11 分片：Select 单选/多选/过滤 × 尺寸 × 明暗 + CodeBlock 多语言 × 明暗。
 // 主题由外层 app.vue 驱动；全部为静态摆拍（受控固定值、浮层默认关闭、无计时器），保证视觉基准稳定。
+import { ref } from 'vue'
 import { FitCodeBlock, FitSelect } from '@geniusmanyxh/fit-ui'
 import type { FitSelectOption } from '@geniusmanyxh/fit-ui'
+
+// md 档受控初始值（e2e 交互用）；初始摆拍值固定，视觉基准不受影响
+const mdValue = ref('sh')
 
 const cities: FitSelectOption[] = [
   { value: 'bj', label: '北京' },
@@ -68,7 +72,7 @@ const x = 1`
         <span class="fit-gallery__label">md</span>
         <div class="c11-select-cell">
           <FitSelect
-            model-value="sh"
+            v-model="mdValue"
             :options="cities"
             size="md"
             clearable

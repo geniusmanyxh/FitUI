@@ -23,6 +23,7 @@ const rules: Record<string, FitFormRule[]> = {
         :options="cities"
         name="city"
         clearable
+        label="城市"
         placeholder="请选择城市"
         data-testid="select-form-city"
       />
