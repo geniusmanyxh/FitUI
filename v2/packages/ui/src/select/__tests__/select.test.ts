@@ -1,0 +1,588 @@
+import { computed, nextTick } from 'vue'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { CONFIG_CONTEXT_KEY } from '@fit-internal/composables'
+import { mountVapor } from '../../../../../internal/testing/src/mount'
+import { FORM_ITEM_CONTEXT_KEY } from '../../form/context'
+import FitSelect from '../select.vue'
+import type { FitSelectOption } from '../types'
+
+const options: FitSelectOption[] = [
+  { value: '1', label: '选项1' },
+  { value: '2', label: '选项2' },
+  { value: '3', label: '选项3' },
+]
+
+function combobox(h: { container: HTMLElement }): HTMLElement {
+  const el = h.container.querySelector<HTMLElement>('[role="combobox"]')
+  expect(el).not.toBeNull()
+  return el!
+}
+
+function dropdown(): HTMLElement {
+  const el = document.querySelector<HTMLElement>('.fit-select__dropdown')
+  expect(el).not.toBeNull()
+  return el!
+}
+
+function isOpen(): boolean {
+  return dropdown().style.display !== 'none'
+}
+
+function optionEls(): HTMLElement[] {
+  return Array.from(document.querySelectorAll<HTMLElement>('.fit-select__option'))
+}
+
+function click(el: HTMLElement): void {
+  el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }))
+}
+
+function key(el: HTMLElement | Document, k: string): KeyboardEvent {
+  const event = new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true })
+  el.dispatchEvent(event)
+  return event
+}
+
+function type(input: HTMLInputElement, value: string): void {
+  input.value = value
+  input.dispatchEvent(new Event('input', { bubbles: true }))
+}
+
+function darkConfig(): Record<string | symbol, unknown> {
+  return {
+    [CONFIG_CONTEXT_KEY]: {
+      size: computed(() => 'md' as const),
+      teleportProps: computed(() => ({
+        'data-fit-theme': 'dark' as const,
+        style: { '--fit-color-primary': '#123456' },
+      })),
+    },
+  }
+}
+
+function formItemContext(overrides: Record<string, unknown> = {}) {
+  return {
+    errorId: 'fit-form-item-error-test',
+    describedBy: computed(() => 'fit-form-item-error-test'),
+    status: computed(() => 'error' as const),
+    size: computed(() => 'lg' as const),
+    disabled: computed(() => false),
+    validate: vi.fn(),
+    ...overrides,
+  }
+}
+
+afterEach(() => {
+  document.querySelectorAll('.fit-select__dropdown').forEach((el) => el.remove())
+})
+
+describe('FitSelect', () => {
+  it('默认渲染：根节点 + md 尺寸档（旧用例1 对照，medium→md）', () => {
+    const h = mountVapor(FitSelect, { props: { modelValue: '', options } })
+    const root = h.container.querySelector('.fit-select')
+    expect(root).not.toBeNull()
+    expect(root!.classList.contains('fit-select--md')).toBe(true)
+    // 占位文本默认「请选择」
+    expect(h.container.querySelector('.fit-select__label')!.textContent).toBe('请选择')
+    h.unmount()
+  })
+
+  it('单选 v-model：点击选项发出 update:modelValue 与 change 并关闭（旧用例2 对照）', async () => {
+    const h = mountVapor(FitSelect, { props: { modelValue: '', options } })
+    click(combobox(h))
+    await nextTick()
+    expect(isOpen()).toBe(true)
+    click(optionEls()[0]!)
+    expect(h.emitted()['update:modelValue']).toEqual([['1']])
+    expect(h.emitted().change).toEqual([['1']])
+    expect(h.emitted()['visible-change']).toEqual([[true], [false]])
+    await nextTick()
+    expect(isOpen()).toBe(false)
+    // 受控回流后展示选中 label
+    await h.setProps({ modelValue: '1' })
+    expect(h.container.querySelector('.fit-select__label')!.textContent).toBe('选项1')
+    h.unmount()
+  })
+
+  it('多选 v-model：逐次追加且浮层保持打开（旧用例3 对照）', async () => {
+    const h = mountVapor(FitSelect, { props: { modelValue: [], options, multiple: true } })
+    click(combobox(h))
+    await nextTick()
+    click(optionEls()[0]!)
+    expect(h.emitted()['update:modelValue']).toEqual([[['1']]])
+    await h.setProps({ modelValue: ['1'] })
+    click(optionEls()[1]!)
+    expect(h.emitted()['update:modelValue']![1]).toEqual([['1', '2']])
+    await nextTick()
+    expect(isOpen()).toBe(true)
+    h.unmount()
+  })
+
+  it('多选：再次点击已选选项取消选中', async () => {
+    const h = mountVapor(FitSelect, { props: { modelValue: ['1', '2'], options, multiple: true } })
+    click(combobox(h))
+    await nextTick()
+    click(optionEls()[0]!)
+    expect(h.emitted()['update:modelValue']).toEqual([[['2']]])
+    expect(h.emitted().change).toEqual([[['2']]])
+    h.unmount()
+  })
+
+  it('尺寸类：sm/lg（旧用例4 对照，small/large→sm/lg）', () => {
+    const sm = mountVapor(FitSelect, { props: { modelValue: '', options, size: 'sm' } })
+    expect(sm.container.querySelector('.fit-select--sm')).not.toBeNull()
+    sm.unmount()
+    const lg = mountVapor(FitSelect, { props: { modelValue: '', options, size: 'lg' } })
+    expect(lg.container.querySelector('.fit-select--lg')).not.toBeNull()
+    lg.unmount()
+  })
+
+  it('禁用：is-disabled 类且点击不展开（旧用例5 对照）', async () => {
+    const h = mountVapor(FitSelect, { props: { modelValue: '', options, disabled: true } })
+    expect(h.container.querySelector('.fit-select.is-disabled')).not.toBeNull()
+    expect(combobox(h).getAttribute('aria-disabled')).toBe('true')
+    click(combobox(h))
+    await nextTick()
+    expect(isOpen()).toBe(false)
+    h.unmount()
+  })
+
+  it('可清空：悬停显示清空按钮，点击发出 clear 并置空（旧用例6 对照）', async () => {
+    const h = mountVapor(FitSelect, { props: { modelValue: '1', options, clearable: true } })
+    const root = h.container.querySelector<HTMLElement>('.fit-select')!
+    expect(root.querySelector('.fit-select__clear')).toBeNull()
+    root.dispatchEvent(new MouseEvent('mouseenter'))
+    await nextTick()
+    const clearBtn = root.querySelector<HTMLElement>('.fit-select__clear')
+    expect(clearBtn).not.toBeNull()
+    expect(clearBtn!.getAttribute('aria-label')).toBe('清空')
+    click(clearBtn!)
+    expect(h.emitted().clear).toEqual([[]])
+    expect(h.emitted()['update:modelValue']).toEqual([['']])
+    expect(h.emitted().change).toEqual([['']])
+    h.unmount()
+  })
+
+  it('多选清空：置为空数组', async () => {
+    const h = mountVapor(FitSelect, {
+      props: { modelValue: ['1'], options, multiple: true, clearable: true },
+    })
+    const root = h.container.querySelector<HTMLElement>('.fit-select')!
+    root.dispatchEvent(new MouseEvent('mouseenter'))
+    await nextTick()
+    click(root.querySelector<HTMLElement>('.fit-select__clear')!)
+    expect(h.emitted()['update:modelValue']).toEqual([[[]]])
+    h.unmount()
+  })
+
+  it('可搜索：内嵌输入框存在，输入按 label 过滤（旧用例7 对照）', async () => {
+    const h = mountVapor(FitSelect, { props: { modelValue: '', options, filterable: true } })
+    const input = h.container.querySelector<HTMLInputElement>('input.fit-select__input')
+    expect(input).not.toBeNull()
+    expect(input!.getAttribute('role')).toBe('combobox')
+    expect(input!.getAttribute('aria-autocomplete')).toBe('list')
+    click(combobox(h))
+    await nextTick()
+    expect(optionEls()).toHaveLength(3)
+    type(input!, '选项2')
+    await nextTick()
+    expect(optionEls()).toHaveLength(1)
+    expect(optionEls()[0]!.textContent).toBe('选项2')
+    // 无匹配提示
+    type(input!, 'zzz')
+    await nextTick()
+    expect(optionEls()).toHaveLength(0)
+    expect(document.querySelector('.fit-select__empty')!.textContent).toBe('无匹配数据')
+    h.unmount()
+  })
+
+  it('无数据提示：options 为空展示 noDataText', async () => {
+    const h = mountVapor(FitSelect, { props: { modelValue: '', options: [] } })
+    click(combobox(h))
+    await nextTick()
+    expect(document.querySelector('.fit-select__empty')!.textContent).toBe('暂无数据')
+    h.unmount()
+  })
+
+  it('自定义 filterMethod 优先于默认过滤', async () => {
+    const h = mountVapor(FitSelect, {
+      props: {
+        modelValue: '',
+        options,
+        filterable: true,
+        filterMethod: (query: string, option: FitSelectOption) => option.value === query,
+      },
+    })
+    click(combobox(h))
+    await nextTick()
+    type(h.container.querySelector<HTMLInputElement>('.fit-select__input')!, '3')
+    await nextTick()
+    expect(optionEls()).toHaveLength(1)
+    expect(optionEls()[0]!.textContent).toBe('选项3')
+    h.unmount()
+  })
+
+  it('IME：composition 期间不过滤，compositionend 一次性提交', async () => {
+    const h = mountVapor(FitSelect, { props: { modelValue: '', options, filterable: true } })
+    click(combobox(h))
+    await nextTick()
+    const input = h.container.querySelector<HTMLInputElement>('.fit-select__input')!
+    input.dispatchEvent(new CompositionEvent('compositionstart'))
+    type(input, 'xuan')
+    await nextTick()
+    expect(optionEls()).toHaveLength(3)
+    type(input, '选项1')
+    await nextTick()
+    expect(optionEls()).toHaveLength(3)
+    input.dispatchEvent(new CompositionEvent('compositionend'))
+    await nextTick()
+    expect(optionEls()).toHaveLength(1)
+    expect(optionEls()[0]!.textContent).toBe('选项1')
+    h.unmount()
+  })
+
+  it('移除标签：点击标签关闭按钮发出 update 与 remove-tag（旧用例8 对照）', async () => {
+    const h = mountVapor(FitSelect, {
+      props: { modelValue: ['1', '2'], options, multiple: true },
+    })
+    const tags = h.container.querySelectorAll('.fit-select__tag')
+    expect(tags).toHaveLength(2)
+    const close = tags[0]!.querySelector<HTMLElement>('.fit-select__tag-close')!
+    expect(close.getAttribute('aria-label')).toBe('移除 选项1')
+    click(close)
+    expect(h.emitted()['update:modelValue']).toEqual([[['2']]])
+    expect(h.emitted()['remove-tag']).toEqual([['1']])
+    h.unmount()
+  })
+
+  it('multipleLimit：超限不截断已选值，且阻止继续新增（旧用例9 对照）', async () => {
+    const h = mountVapor(FitSelect, {
+      props: { modelValue: ['1', '2', '3'], options, multiple: true, multipleLimit: 2 },
+    })
+    expect(h.container.querySelectorAll('.fit-select__tag')).toHaveLength(3)
+    h.unmount()
+
+    const h2 = mountVapor(FitSelect, {
+      props: { modelValue: ['1', '2'], options, multiple: true, multipleLimit: 2 },
+    })
+    click(combobox(h2))
+    await nextTick()
+    click(optionEls()[2]!)
+    expect(h2.emitted()['update:modelValue']).toBeUndefined()
+    // 已选项仍可取消
+    click(optionEls()[0]!)
+    expect(h2.emitted()['update:modelValue']).toEqual([[['2']]])
+    h2.unmount()
+  })
+
+  it('禁用选项：点击不更新值且 aria-disabled 标注（旧用例10 对照）', async () => {
+    const disabledOptions: FitSelectOption[] = [
+      { value: '1', label: '选项1' },
+      { value: '2', label: '选项2', disabled: true },
+    ]
+    const h = mountVapor(FitSelect, { props: { modelValue: '', options: disabledOptions } })
+    click(combobox(h))
+    await nextTick()
+    expect(optionEls()[1]!.getAttribute('aria-disabled')).toBe('true')
+    click(optionEls()[1]!)
+    expect(h.emitted()['update:modelValue']).toBeUndefined()
+    h.unmount()
+  })
+
+  it('分组选项：分组标题不可选，子选项正常选中（旧用例11 对照）', async () => {
+    const grouped: FitSelectOption[] = [
+      {
+        value: 'group-1',
+        label: '分组1',
+        children: [
+          { value: '1', label: '选项1' },
+          { value: '2', label: '选项2' },
+        ],
+      },
+      { value: 'group-2', label: '分组2', children: [{ value: '3', label: '选项3' }] },
+    ]
+    const h = mountVapor(FitSelect, { props: { modelValue: '', options: grouped } })
+    click(combobox(h))
+    await nextTick()
+    const groups = document.querySelectorAll('.fit-select__group')
+    expect(groups).toHaveLength(2)
+    expect(groups[0]!.getAttribute('role')).toBe('group')
+    expect(groups[0]!.querySelector('.fit-select__group-title')!.textContent).toBe('分组1')
+    expect(optionEls()).toHaveLength(3)
+    click(optionEls()[2]!)
+    expect(h.emitted()['update:modelValue']).toEqual([['3']])
+    h.unmount()
+  })
+
+  it('分组过滤：仅保留命中子选项的分组', async () => {
+    const grouped: FitSelectOption[] = [
+      { value: 'g1', label: '分组1', children: [{ value: '1', label: '苹果' }] },
+      { value: 'g2', label: '分组2', children: [{ value: '2', label: '香蕉' }] },
+    ]
+    const h = mountVapor(FitSelect, {
+      props: { modelValue: '', options: grouped, filterable: true },
+    })
+    click(combobox(h))
+    await nextTick()
+    type(h.container.querySelector<HTMLInputElement>('.fit-select__input')!, '香蕉')
+    await nextTick()
+    expect(document.querySelectorAll('.fit-select__group')).toHaveLength(1)
+    expect(optionEls()).toHaveLength(1)
+    expect(optionEls()[0]!.textContent).toBe('香蕉')
+    h.unmount()
+  })
+
+  it('键盘：ArrowDown 展开并移动 active、Enter 选中、Esc 关闭（旧用例12 对照）', async () => {
+    const h = mountVapor(FitSelect, { props: { modelValue: '', options } })
+    const cb = combobox(h)
+    key(cb, 'ArrowDown')
+    await nextTick()
+    expect(isOpen()).toBe(true)
+    // 展开即高亮首个可用选项
+    expect(cb.getAttribute('aria-activedescendant')).toBe(optionEls()[0]!.id)
+    key(cb, 'ArrowDown')
+    await nextTick()
+    expect(cb.getAttribute('aria-activedescendant')).toBe(optionEls()[1]!.id)
+    key(cb, 'Enter')
+    expect(h.emitted()['update:modelValue']).toEqual([['2']])
+    await nextTick()
+    expect(isOpen()).toBe(false)
+    // Esc 关闭
+    key(cb, 'ArrowDown')
+    await nextTick()
+    expect(isOpen()).toBe(true)
+    key(document, 'Escape')
+    await nextTick()
+    expect(isOpen()).toBe(false)
+    h.unmount()
+  })
+
+  it('键盘：ArrowUp/Home/End 循环并跳过禁用项', async () => {
+    const opts: FitSelectOption[] = [
+      { value: '1', label: '选项1' },
+      { value: '2', label: '选项2', disabled: true },
+      { value: '3', label: '选项3' },
+    ]
+    const h = mountVapor(FitSelect, { props: { modelValue: '', options: opts } })
+    const cb = combobox(h)
+    key(cb, 'ArrowDown')
+    await nextTick()
+    // 首个 → 跳过禁用 → 末项
+    key(cb, 'ArrowDown')
+    await nextTick()
+    expect(cb.getAttribute('aria-activedescendant')).toBe(optionEls()[2]!.id)
+    // 循环回首个
+    key(cb, 'ArrowDown')
+    await nextTick()
+    expect(cb.getAttribute('aria-activedescendant')).toBe(optionEls()[0]!.id)
+    key(cb, 'ArrowUp')
+    await nextTick()
+    expect(cb.getAttribute('aria-activedescendant')).toBe(optionEls()[2]!.id)
+    key(cb, 'Home')
+    await nextTick()
+    expect(cb.getAttribute('aria-activedescendant')).toBe(optionEls()[0]!.id)
+    key(cb, 'End')
+    await nextTick()
+    expect(cb.getAttribute('aria-activedescendant')).toBe(optionEls()[2]!.id)
+    h.unmount()
+  })
+
+  it('键盘：展开时 active 初始定位到已选项', async () => {
+    const h = mountVapor(FitSelect, { props: { modelValue: '3', options } })
+    const cb = combobox(h)
+    key(cb, 'ArrowDown')
+    await nextTick()
+    expect(cb.getAttribute('aria-activedescendant')).toBe(optionEls()[2]!.id)
+    h.unmount()
+  })
+
+  it('focus/blur 事件（旧用例13 对照）', async () => {
+    const h = mountVapor(FitSelect, { props: { modelValue: '', options, filterable: true } })
+    const input = h.container.querySelector<HTMLInputElement>('.fit-select__input')!
+    input.dispatchEvent(new FocusEvent('focus'))
+    expect(h.emitted().focus).toHaveLength(1)
+    input.dispatchEvent(new FocusEvent('blur'))
+    expect(h.emitted().blur).toHaveLength(1)
+    h.unmount()
+  })
+
+  it('ARIA：combobox/listbox/option 语义与 aria-expanded/controls/selected', async () => {
+    const h = mountVapor(FitSelect, { props: { modelValue: '1', options } })
+    const cb = combobox(h)
+    expect(cb.getAttribute('aria-haspopup')).toBe('listbox')
+    expect(cb.getAttribute('aria-expanded')).toBe('false')
+    const listboxId = cb.getAttribute('aria-controls')!
+    expect(listboxId).toMatch(/^fit-select-listbox-\d+$/)
+    click(cb)
+    await nextTick()
+    expect(cb.getAttribute('aria-expanded')).toBe('true')
+    const listbox = document.getElementById(listboxId)!
+    expect(listbox.getAttribute('role')).toBe('listbox')
+    const opts = optionEls()
+    expect(opts[0]!.getAttribute('role')).toBe('option')
+    expect(opts[0]!.getAttribute('aria-selected')).toBe('true')
+    expect(opts[1]!.getAttribute('aria-selected')).toBe('false')
+    h.unmount()
+  })
+
+  it('ARIA：多选 listbox 标注 aria-multiselectable', async () => {
+    const h = mountVapor(FitSelect, { props: { modelValue: [], options, multiple: true } })
+    click(combobox(h))
+    await nextTick()
+    const listbox = document.querySelector('[role="listbox"]')!
+    expect(listbox.getAttribute('aria-multiselectable')).toBe('true')
+    h.unmount()
+  })
+
+  it('外部点击关闭；Tab 关闭', async () => {
+    const h = mountVapor(FitSelect, { props: { modelValue: '', options } })
+    const cb = combobox(h)
+    click(cb)
+    await nextTick()
+    expect(isOpen()).toBe(true)
+    click(document.body)
+    await nextTick()
+    expect(isOpen()).toBe(false)
+    // Tab 关闭
+    key(cb, 'ArrowDown')
+    await nextTick()
+    expect(isOpen()).toBe(true)
+    key(cb, 'Tab')
+    await nextTick()
+    expect(isOpen()).toBe(false)
+    h.unmount()
+  })
+
+  it('关闭后焦点还原：焦点回落 body 时还原到组合框；焦点在他处时不抢占', async () => {
+    const h = mountVapor(FitSelect, { props: { modelValue: '', options } })
+    const cb = combobox(h)
+    cb.focus()
+    click(cb)
+    await nextTick()
+    cb.blur()
+    expect(document.activeElement).toBe(document.body)
+    key(document, 'Escape')
+    await nextTick()
+    expect(document.activeElement).toBe(cb)
+    // 焦点在外部输入框时外部点击关闭不抢占
+    const foreign = document.createElement('input')
+    document.body.appendChild(foreign)
+    click(cb)
+    await nextTick()
+    foreign.focus()
+    click(document.body)
+    await nextTick()
+    expect(document.activeElement).toBe(foreign)
+    foreign.remove()
+    h.unmount()
+  })
+
+  it('单选重复选择同值：不重复发出 change，仅关闭', async () => {
+    const h = mountVapor(FitSelect, { props: { modelValue: '1', options } })
+    click(combobox(h))
+    await nextTick()
+    click(optionEls()[0]!)
+    expect(h.emitted()['update:modelValue']).toBeUndefined()
+    expect(h.emitted().change).toBeUndefined()
+    await nextTick()
+    expect(isOpen()).toBe(false)
+    h.unmount()
+  })
+
+  it('Teleport 浮层继承局部主题（teleportProps + 定位样式合并）', async () => {
+    const h = mountVapor(FitSelect, {
+      props: { modelValue: '', options },
+      provide: darkConfig(),
+    })
+    click(combobox(h))
+    await nextTick()
+    const panel = dropdown()
+    expect(panel.getAttribute('data-fit-theme')).toBe('dark')
+    expect(panel.style.getPropertyValue('--fit-color-primary')).toBe('#123456')
+    expect(panel.style.position).toBe('fixed')
+    h.unmount()
+  })
+
+  it('teleport=false 内联渲染：absolute 定位且不绑主题属性', async () => {
+    const h = mountVapor(FitSelect, {
+      props: { modelValue: '', options, teleport: false },
+      provide: darkConfig(),
+    })
+    click(combobox(h))
+    await nextTick()
+    const panel = h.container.querySelector<HTMLElement>('.fit-select__dropdown')!
+    expect(panel.style.position).toBe('absolute')
+    expect(panel.classList.contains('is-inline')).toBe(true)
+    expect(panel.getAttribute('data-fit-theme')).toBeNull()
+    h.unmount()
+  })
+
+  it('表单上下文：size/status/disabled 继承与 aria-invalid/describedby 合并', async () => {
+    const ctx = formItemContext()
+    const h = mountVapor(FitSelect, {
+      props: { modelValue: '', options, describedBy: 'hint-1' },
+      provide: { [FORM_ITEM_CONTEXT_KEY]: ctx },
+    })
+    expect(h.container.querySelector('.fit-select--lg.is-error')).not.toBeNull()
+    const cb = combobox(h)
+    expect(cb.getAttribute('aria-invalid')).toBe('true')
+    expect(cb.getAttribute('aria-describedby')).toBe('hint-1 fit-form-item-error-test')
+    // 显式 props 优先于上下文
+    await h.setProps({ size: 'sm' })
+    expect(h.container.querySelector('.fit-select--sm')).not.toBeNull()
+    h.unmount()
+
+    const disabledCtx = formItemContext({ disabled: computed(() => true) })
+    const h2 = mountVapor(FitSelect, {
+      props: { modelValue: '', options },
+      provide: { [FORM_ITEM_CONTEXT_KEY]: disabledCtx },
+    })
+    expect(h2.container.querySelector('.fit-select.is-disabled')).not.toBeNull()
+    h2.unmount()
+  })
+
+  it('表单校验：选择回报 change、失焦回报 blur；validateEvent=false 关闭', async () => {
+    const ctx = formItemContext()
+    const h = mountVapor(FitSelect, {
+      props: { modelValue: '', options, filterable: true },
+      provide: { [FORM_ITEM_CONTEXT_KEY]: ctx },
+    })
+    click(combobox(h))
+    await nextTick()
+    click(optionEls()[0]!)
+    expect(ctx.validate).toHaveBeenCalledWith('change')
+    h.container
+      .querySelector<HTMLInputElement>('.fit-select__input')!
+      .dispatchEvent(new FocusEvent('blur'))
+    expect(ctx.validate).toHaveBeenCalledWith('blur')
+    h.unmount()
+
+    const ctx2 = formItemContext()
+    const h2 = mountVapor(FitSelect, {
+      props: { modelValue: '', options, validateEvent: false },
+      provide: { [FORM_ITEM_CONTEXT_KEY]: ctx2 },
+    })
+    click(combobox(h2))
+    await nextTick()
+    click(optionEls()[0]!)
+    expect(ctx2.validate).not.toHaveBeenCalled()
+    h2.unmount()
+  })
+
+  it('name 渲染 hidden input 承载表单值', () => {
+    const h = mountVapor(FitSelect, { props: { modelValue: '1', options, name: 'city' } })
+    const hidden = h.container.querySelector<HTMLInputElement>('input[type="hidden"]')!
+    expect(hidden.name).toBe('city')
+    expect(hidden.value).toBe('1')
+    h.unmount()
+  })
+
+  it('禁用中途置真：浮层随之关闭', async () => {
+    const h = mountVapor(FitSelect, { props: { modelValue: '', options, disabled: false } })
+    click(combobox(h))
+    await nextTick()
+    expect(isOpen()).toBe(true)
+    await h.setProps({ disabled: true })
+    expect(isOpen()).toBe(false)
+    h.unmount()
+  })
+})
