@@ -1,4 +1,9 @@
-import { expect, expectAccessible, test } from '../../../internal/testing/src/playwright/index'
+import {
+  disableAnimations,
+  expect,
+  expectAccessible,
+  test,
+} from '../../../internal/testing/src/playwright/index'
 
 // C08 无障碍验收：playground 各示例明暗两主题 axe 零 serious/critical 违规。
 const demos = [
@@ -47,6 +52,7 @@ test.describe('画廊 C08 分片', () => {
   for (const theme of ['light', 'dark'] as const) {
     test(`画廊 ${theme} 无 serious/critical 无障碍违规`, async ({ page }) => {
       await page.goto(`/?theme=${theme}`)
+      await disableAnimations(page)
       await expect(page.getByTestId('gallery-c08')).toBeVisible()
       await expectAccessible(page)
     })
