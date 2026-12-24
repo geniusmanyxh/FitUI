@@ -28,6 +28,7 @@ export const whitelist: Record<string, string> = {
   FitNotification: 'notification',
   FitNotificationHost: 'notification',
   useNotification: 'notification',
+  FitPagination: 'pagination',
   FitProgress: 'progress',
   FitRadio: 'radio',
   FitRadioGroup: 'radio',
@@ -35,6 +36,7 @@ export const whitelist: Record<string, string> = {
   FitSkeleton: 'skeleton',
   FitSkeletonItem: 'skeleton',
   FitSwitch: 'switch',
+  FitTable: 'table',
   FitTag: 'tag',
   FitTextarea: 'textarea',
 }

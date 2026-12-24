@@ -142,6 +142,22 @@
         "description": "空状态：默认/自定义插图、描述文案与操作区插槽，插图 currentColor 明暗自适配",
         "examples": ["basic", "custom"],
         "status": "stable"
+      },
+      {
+        "name": "FitPagination",
+        "dir": "pagination",
+        "docs": "components/pagination",
+        "description": "分页：滑窗页码、每页条数切换、跳页输入，nav 语义与受控页码模型",
+        "examples": ["basic", "full"],
+        "status": "stable"
+      },
+      {
+        "name": "FitTable",
+        "dir": "table",
+        "docs": "components/table",
+        "description": "数据表格：稳定 rowKey、单列排序、选择列、合并单元格、合计行与空态/加载态",
+        "examples": ["basic", "selection", "advanced", "composition"],
+        "status": "stable"
       }
     ],
     "nav": [],
