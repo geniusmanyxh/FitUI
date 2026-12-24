@@ -1,0 +1,168 @@
+/**
+ * FitTabs / FitTabPane 样式（视觉规范：specs/design-system.md + C01 样板）。
+ * 颜色一律走语义 tokens；内部变量 --_fit-tabs- 前缀，须在本选择器作用域内解析。
+ * line 激活指示器为 per-tab ::after，transform 过渡动画明暗两套通用。
+ */
+.fit-tabs {
+  --_fit-tabs-indicator: var(--fit-color-primary);
+  --_fit-tabs-gap: var(--fit-space-16);
+
+  display: flex;
+  flex-direction: column;
+  font-family: var(--fit-font-family);
+  font-size: var(--fit-font-size-body);
+  line-height: var(--fit-line-height-body);
+  color: var(--fit-color-text-primary);
+}
+
+.fit-tabs__header {
+  display: flex;
+  align-items: stretch;
+  gap: var(--fit-space-8);
+}
+
+.fit-tabs__nav {
+  display: flex;
+  align-items: stretch;
+  gap: var(--_fit-tabs-gap);
+  min-width: 0;
+}
+.fit-tabs__nav.is-scrollable {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.fit-tabs__tab {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--fit-space-8);
+  box-sizing: border-box;
+  height: var(--fit-control-height-md);
+  padding: 0 var(--fit-space-4);
+  border: var(--fit-border-width) solid transparent;
+  background: transparent;
+  color: var(--fit-color-text-primary);
+  font: inherit;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  transition: color var(--fit-duration-fast) ease;
+}
+.fit-tabs.is-stretch .fit-tabs__tab {
+  flex: 1 1 0;
+  justify-content: center;
+}
+.fit-tabs__tab:hover:not(:disabled) {
+  color: var(--fit-color-primary-hover);
+}
+.fit-tabs__tab.is-active {
+  color: var(--fit-color-primary);
+}
+.fit-tabs__tab:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.fit-tabs__tab:focus-visible {
+  outline: var(--fit-focus-ring-width) solid var(--fit-color-primary);
+  outline-offset: var(--fit-focus-ring-offset);
+}
+
+/* ---------- line 型：底边 + per-tab 指示器过渡 ---------- */
+.fit-tabs--line .fit-tabs__header {
+  border-bottom: var(--fit-border-width) solid var(--fit-color-border);
+}
+.fit-tabs--line .fit-tabs__tab::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: calc(-1 * var(--fit-border-width));
+  left: 0;
+  height: 2px;
+  background: var(--_fit-tabs-indicator);
+  transform: scaleX(0);
+  transition: transform var(--fit-duration-base) ease;
+}
+.fit-tabs--line .fit-tabs__tab.is-active::after {
+  transform: scaleX(1);
+}
+
+/* ---------- card 型：卡片标签 + 内容描边 ---------- */
+.fit-tabs--card .fit-tabs__nav {
+  gap: var(--fit-space-4);
+}
+.fit-tabs--card .fit-tabs__header {
+  border-bottom: var(--fit-border-width) solid var(--fit-color-border);
+}
+.fit-tabs--card .fit-tabs__tab {
+  padding: 0 var(--fit-space-16);
+  border-color: var(--fit-color-border);
+  border-bottom-color: transparent;
+  border-radius: var(--fit-radius-sm) var(--fit-radius-sm) 0 0;
+  background: var(--fit-color-bg-page);
+}
+.fit-tabs--card .fit-tabs__tab.is-active {
+  background: var(--fit-color-bg-surface);
+  border-color: var(--fit-color-border);
+  border-bottom-color: var(--fit-color-bg-surface);
+  margin-bottom: calc(-1 * var(--fit-border-width));
+}
+.fit-tabs--card .fit-tabs__content {
+  border: var(--fit-border-width) solid var(--fit-color-border);
+  border-top: none;
+  border-radius: 0 0 var(--fit-radius-md) var(--fit-radius-md);
+}
+
+/* ---------- 关闭图标 / 新增按钮 ---------- */
+.fit-tabs__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--fit-icon-size-16);
+  height: var(--fit-icon-size-16);
+  border-radius: var(--fit-radius-sm);
+  color: var(--fit-color-text-secondary);
+  transition:
+    background-color var(--fit-duration-fast) ease,
+    color var(--fit-duration-fast) ease;
+}
+.fit-tabs__close:hover {
+  background: color-mix(in srgb, var(--fit-color-text-primary) 10%, transparent);
+  color: var(--fit-color-text-primary);
+}
+.fit-tabs__add {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--fit-control-height-sm);
+  height: var(--fit-control-height-sm);
+  align-self: center;
+  border: var(--fit-border-width) solid var(--fit-color-border);
+  border-radius: var(--fit-radius-sm);
+  background: transparent;
+  color: var(--fit-color-text-secondary);
+  cursor: pointer;
+  transition:
+    color var(--fit-duration-fast) ease,
+    border-color var(--fit-duration-fast) ease;
+}
+.fit-tabs__add:hover {
+  color: var(--fit-color-primary-hover);
+  border-color: var(--fit-color-primary-hover);
+}
+.fit-tabs__add:focus-visible {
+  outline: var(--fit-focus-ring-width) solid var(--fit-color-primary);
+  outline-offset: var(--fit-focus-ring-offset);
+}
+
+/* ---------- 面板 ---------- */
+.fit-tabs__content {
+  padding: var(--fit-space-16);
+}
+.fit-tabs__pane:focus-visible {
+  outline: var(--fit-focus-ring-width) solid var(--fit-color-primary);
+  outline-offset: var(--fit-focus-ring-offset);
+}

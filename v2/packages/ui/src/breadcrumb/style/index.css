@@ -1,0 +1,72 @@
+/**
+ * FitBreadcrumb / FitBreadcrumbItem 样式（视觉规范：specs/design-system.md + C01 样板）。
+ * 颜色一律走语义 tokens，明暗两套由容器 data-fit-theme 决定。
+ */
+.fit-breadcrumb {
+  font-family: var(--fit-font-family);
+  font-size: var(--fit-font-size-body);
+  line-height: var(--fit-line-height-body);
+  color: var(--fit-color-text-secondary);
+}
+
+.fit-breadcrumb__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fit-breadcrumb__item {
+  display: inline-flex;
+  align-items: center;
+}
+
+.fit-breadcrumb__link,
+.fit-breadcrumb__text {
+  display: inline-flex;
+  align-items: center;
+  color: var(--fit-color-text-secondary);
+  text-decoration: none;
+  transition: color var(--fit-duration-fast) ease;
+}
+.fit-breadcrumb__link {
+  cursor: pointer;
+}
+.fit-breadcrumb__link:hover {
+  color: var(--fit-color-primary-hover);
+}
+.fit-breadcrumb__link:focus-visible {
+  outline: var(--fit-focus-ring-width) solid var(--fit-color-primary);
+  outline-offset: var(--fit-focus-ring-offset);
+  border-radius: var(--fit-radius-sm);
+}
+
+/* 末项：当前页语义加重 */
+.fit-breadcrumb__item.is-last .fit-breadcrumb__link,
+.fit-breadcrumb__item.is-last .fit-breadcrumb__text {
+  color: var(--fit-color-text-primary);
+  font-weight: 500;
+}
+.fit-breadcrumb__item.is-last .fit-breadcrumb__link {
+  cursor: default;
+}
+
+/* 禁用项 */
+.fit-breadcrumb__item.is-disabled .fit-breadcrumb__link,
+.fit-breadcrumb__item.is-disabled .fit-breadcrumb__text {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.fit-breadcrumb__item.is-disabled .fit-breadcrumb__link:hover {
+  color: var(--fit-color-text-secondary);
+}
+
+.fit-breadcrumb__separator {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 var(--fit-space-8);
+  color: var(--fit-color-text-secondary);
+  user-select: none;
+}
