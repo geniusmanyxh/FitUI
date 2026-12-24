@@ -1,33 +1,30 @@
 # HANDOFF — FitUI 2.0 会话交接
 
-## 阶段 3B 验收完成（恢复必读，最新状态）
+## 阶段 4A 进行中（恢复必读，最新状态）
 
-- **3B 已合并验收**：C05 67a95ac / C06 1c10cf6 / C08 9bfb392（--no-ff 串行），
-  接线 1ef2c52/d2c4222/1ecf3d7，a11y 竞态修正 7cefdb6，基准重生成 30c33dd。
-  门禁 e2e 1320/1320 + a11y 92/92 + visual 17/17；verify 14/14 PASS；unit 562。
-  判决细节见 PROGRESS「阶段 3B 集成与验收记录」。c05/c06/c08 worktree 元数据已注销；
-  c05/c06 目录清尽，c08 留 inert 空目录壳（ACL EPERM 保护壳，takeown 无效，已放弃强清，
-  不影响开发；勿再尝试清理）。
-- **4A worktree 已建**（base 6236839）：.worktrees/{c07,c09,c10}，分支
-  fit2/{c07-popup,c09-table,c10-nav}；pnpm install 串行进行中/完成（见各 v2/node_modules）。
-- **下一步=阶段 4A**：建 c07/c09/c10 worktree（base=3B 验收提交）+ pnpm install
-  （frozen）→ 前台并行派 3 个 general-purpose 开发代理（一条消息三 Agent 调用）。
-  任务卡 tasks/{C07,C09,C10}.md 就绪；必读 ADR-004 + ADR-005（§2 浮层契约/§6 纪律/
-  §8 预批准：C07 overlay/position.ts、C09 benchmark 两场景）。
-  端口：C07 5113/5333/5343、C09 5114/5334/5344、C10 5115/5335/5345（env 显式注入）。
-  派发消息须含：base SHA、worktree 路径、端口 env、app.vue 禁改/临时接线还原、
-  生成产物只提交自己分支、a11y 用例入库、visual threshold:0 禁触他人基准、
-  浏览器测试沙箱外（dangerouslyDisableSandbox）、同 worktree 串行、UTF-8、
-  Conventional Commits 中文、交付报告两轮自检+迁移对照表（C07 17/C09 37/C10 20 条）。
-- 4A 完成后：Lead 复跑核验→独立评审（全新代理）→修复→串行合并（theirs+重生成并集）
-  →接线→整页基准重生成（先删 4 PNG+像素判决）→门禁+verify→回收→4B（C11/D03/Q01）。
-- 代理存档 ID（3B，如需追问）：开发 C05=6094f8cd-a77c-4895-a4b6-7a7958d97a42、
-  C06=45c9cccf-4279-4f11-8086-46f5ef0471c7、C08=14b0d14f-0cfd-4abb-acf2-86d11ff97829；
-  评审 C05=3796f788-564d-4ed9-90ca-96ffa900af9d、C06=d2f2e710-4d0d-4daa-b8f5-3a7b956188cd、
-  C08=a2bada2f-153f-47c7-9ec4-c901a55acfed。
-- 3B 新增教训：整页 a11y 扫描必须 disableAnimations（入场动画对比度误报）；
-  基准合法增长判决可用 playwright-core/lib/utilsBundle.js 的 PNG 做像素级
-  新旧比对（重叠区差异 y 范围定位），脚本放 Temp 不入工作区。
+- **实时进展以 PROGRESS「阶段 4A 进展」为准**（含三任务 tip/门禁实测/代理 ID）。
+  概要：C07 ACCEPTED+minor 修复 tip 84e1030 待合并（Lead 全量复跑全绿：
+  unit 616、e2e 132、a11y 27、visual 2）；C09 tip 62fa5ac Lead 静态全绿
+  （unit 630），浏览器复跑进行中；C10 开发中（重派代理 launch 报 5300002
+  但实际执行，已有 3 提交，禁重派防并发覆盖战）。
+- **4A 剩余流程**：C09 浏览器判决→C09 独立评审（全新代理）→C10 完成核验+评审
+  →修复→串行 --no-ff 合并 C07→C09→C10（生成产物冲突 checkout --theirs +
+  build:ui/ai 重生成并集，增量核验条目数）→接线 sections/c0X.vue 入 app.vue
+  （Lead 专属）→整页基准重生成（先删 gallery/playground 明暗 4 PNG 再
+  --update-snapshots，1.66 默认 missing 只补缺；像素判决用 playwright-core
+  内置 PNG，脚本放 Temp）→门禁+verify→回收 worktree→4B（C11/D03/Q01，
+  任务卡就绪；Q01 预批准 playwright globalSetup；端口 C11 5116/5336/5346、
+  D03 5117/5337/5347 preview5357、Q01 5118/5338/5348）。
+- **3B 已验收存档**：C05 67a95ac / C06 1c10cf6 / C08 9bfb392，门禁 e2e 1320 +
+  a11y 92 + visual 17、verify 14/14、unit 562。c08 留 inert 空目录壳
+  （ACL EPERM，勿再尝试清理）。3B 代理 ID 见 PROGRESS 历史节。
+- **本窗口新增教训**：①前台代理可能提前收工留下"后台复跑中"声明——进程随代理
+  终止消失，必须磁盘核验（git log+进程/端口扫描）+resume 补完；②Agent launch
+  报 5300002 可能实际在执行，重派前必查 worktree 磁盘提交；③pnpm test:e2e
+  位置参数过滤不生效，定向过滤用 pnpm --filter @fit-internal/testing exec
+  playwright test --config=../../playwright.config.ts --project=<p> c0X.spec。
+- 沿用教训：整页 a11y 扫描必须 disableAnimations；浏览器测试沙箱外+同 worktree
+  串行+先查端口；跨 worktree 端口隔离可并行；oxfmt 绝对路径；git 在 worktree 根。
 
 ## 基准与分支
 
