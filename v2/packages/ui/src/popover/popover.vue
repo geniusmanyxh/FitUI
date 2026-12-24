@@ -152,8 +152,12 @@ watch(
     if (isOpen) {
       clearTimers()
       rememberFocus()
-      escape.push()
-      outside.push()
+      // manual 仅受 v-model:open 控制：不入外部点击/ESC 栈，避免外部 toggle 打开的
+      // 同一次 click 冒泡到 document 被误判为“外部”而立即关闭。
+      if (trigger !== 'manual') {
+        escape.push()
+        outside.push()
+      }
       emit('open')
     } else {
       escape.pop()

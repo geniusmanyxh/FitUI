@@ -204,6 +204,14 @@ describe('FitPopover', () => {
     expect(h.emitted()['update:open']).toBeUndefined()
     await h.setProps({ open: true })
     expect(root().style.display).not.toBe('none')
+    // manual 豁免外部点击 / ESC 自动关闭：外部 toggle 打开的同一次 click 不得立即关闭
+    document.body.click()
+    pressEscape()
+    await nextTick()
+    expect(root().style.display).not.toBe('none')
+    expect(h.emitted().close).toBeUndefined()
+    await h.setProps({ open: false })
+    expect(root().style.display).toBe('none')
     h.unmount()
   })
 
@@ -248,5 +256,47 @@ describe('FitPopover', () => {
     expect(document.querySelector('.fit-popover')).toBeNull()
     expect(() => pressEscape()).not.toThrow()
     expect(() => document.body.click()).not.toThrow()
+  })
+
+  it('hover delay 延迟打开：未到点不显示，提前离开取消计时，再到点开', async () => {
+    vi.useFakeTimers()
+    const h = mountVapor(FitPopover, { props: { content: '内容', trigger: 'hover', delay: 300 } })
+    mouse(trigger(h), 'mouseenter')
+    vi.advanceTimersByTime(299)
+    await nextTick()
+    expect(root().style.display).toBe('none')
+    mouse(trigger(h), 'mouseleave')
+    vi.advanceTimersByTime(300)
+    await nextTick()
+    expect(root().style.display).toBe('none')
+    mouse(trigger(h), 'mouseenter')
+    vi.advanceTimersByTime(300)
+    await nextTick()
+    expect(root().style.display).not.toBe('none')
+    h.unmount()
+  })
+
+  it('焦点在浮层内时 Esc 还原触发器；click 模式浮层 mouseenter/leave 无副作用', async () => {
+    const h = mountVapor(FitPopover, {
+      props: { content: '内容' },
+      slots: { default: FitButton, content: FitButton },
+    })
+    const triggerBtn = trigger(h).querySelector('button')!
+    triggerBtn.focus()
+    trigger(h).click()
+    await nextTick()
+    // click 模式：浮层 mouseenter/mouseleave 不改变显隐
+    mouse(root(), 'mouseenter')
+    mouse(root(), 'mouseleave')
+    await nextTick()
+    expect(root().style.display).not.toBe('none')
+    // 焦点移入浮层内按钮，Esc 关闭后还原到触发按钮（root.contains(active) 分支）
+    const panelBtn = content().querySelector('button')!
+    panelBtn.focus()
+    pressEscape()
+    await nextTick()
+    expect(root().style.display).toBe('none')
+    expect(document.activeElement).toBe(triggerBtn)
+    h.unmount()
   })
 })
