@@ -199,9 +199,11 @@ test('Menu：collapse 折叠仅图标 + title 提示、子级隐藏', async ({ p
   await expect(menu.locator('.fit-menu__label').first()).toBeHidden()
   await menu.getByRole('button', { name: '系统设置' }).click()
   await expect(menu.locator('.fit-menu__submenu-list')).toBeHidden()
-  // 还原展开
+  // 还原展开：折叠态点击不记录展开意图（不 emit open），列表保持收起，需再次点击才展开
   await page.getByTestId('menu-collapse-toggle').click()
   await expect(menu).not.toHaveClass(/is-collapsed/)
+  await expect(menu.locator('.fit-menu__submenu-list')).toBeHidden()
+  await menu.getByRole('button', { name: '系统设置' }).click()
   await expect(menu.locator('.fit-menu__submenu-list')).toBeVisible()
 })
 
