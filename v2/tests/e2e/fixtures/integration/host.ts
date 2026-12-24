@@ -9,6 +9,10 @@ const scenes: Record<string, () => Promise<{ default: Component }>> = {
   'form-input': () => import('./scenes/form-input.vue'),
   'overlay-form': () => import('./scenes/overlay-form.vue'),
   'dropdown-overlay': () => import('./scenes/dropdown-overlay.vue'),
+  'table-pagination': () => import('./scenes/table-pagination.vue'),
+  'tabs-keyboard': () => import('./scenes/tabs-keyboard.vue'),
+  'message-lifecycle': () => import('./scenes/message-lifecycle.vue'),
+  'theme-nested': () => import('./scenes/theme-nested.vue'),
 }
 
 const params = new URLSearchParams(window.location.search)
