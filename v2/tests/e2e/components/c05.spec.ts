@@ -133,6 +133,30 @@ test('InputNumber：输入 blur 提交、clamp、非法值与清空策略', asyn
   await expect(input).toHaveValue('')
 })
 
+test('InputNumber：空值 textbox 语义，提交/清空切换 spinbutton', async ({ page }) => {
+  await page.goto('/demo/core/input-number/basic?theme=light')
+  const input = page.getByTestId('in-empty').locator('input')
+  // 空值：textbox 且省略 value 系列 aria 属性
+  await expect(input).toHaveAttribute('role', 'textbox')
+  await expect(input).not.toHaveAttribute('aria-valuenow', /.*/)
+  await expect(input).not.toHaveAttribute('aria-valuemin', /.*/)
+  await expect(input).not.toHaveAttribute('aria-valuemax', /.*/)
+  // 提交非空：恢复 spinbutton + aria-valuenow/valuemin/valuemax
+  await input.fill('5')
+  await input.blur()
+  await expect(page.getByTestId('in-empty-state')).toHaveText('5')
+  await expect(input).toHaveAttribute('role', 'spinbutton')
+  await expect(input).toHaveAttribute('aria-valuenow', '5')
+  await expect(input).toHaveAttribute('aria-valuemin', '0')
+  await expect(input).toHaveAttribute('aria-valuemax', '10')
+  // 再次清空：降级 textbox
+  await input.fill('')
+  await input.blur()
+  await expect(page.getByTestId('in-empty-state')).toHaveText('空')
+  await expect(input).toHaveAttribute('role', 'textbox')
+  await expect(input).not.toHaveAttribute('aria-valuenow', /.*/)
+})
+
 test('InputNumber：右侧双按钮、无按钮与严格步进', async ({ page }) => {
   await page.goto('/demo/core/input-number/basic?theme=light')
   const right = page.getByTestId('in-right')
@@ -176,6 +200,12 @@ test('Textarea：v-model 同步、rows 与禁用/只读', async ({ page }) => {
   await expect(page.getByTestId('ta-readonly').locator('textarea')).toHaveAttribute('readonly', '')
   // 字数统计旧格式无空格
   await expect(page.getByTestId('ta-limit').locator('.fit-textarea__count')).toHaveText('4/100')
+  // 原生 maxlength 硬限制：键入超过 100 字符被浏览器截断（与旧版语义一致）
+  const limit = page.getByTestId('ta-limit').locator('textarea')
+  await expect(limit).toHaveAttribute('maxlength', '100')
+  await limit.fill('')
+  await limit.pressSequentially('a'.repeat(105))
+  expect((await limit.inputValue()).length).toBe(100)
 })
 
 test('Textarea：autosize 随内容增高并按 maxRows 截断', async ({ page }) => {

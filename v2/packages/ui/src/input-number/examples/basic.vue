@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import { FitInputNumber } from '../index'
 
 const value = ref<number | null>(1)
+const empty = ref<number | null>(null)
 const right = ref<number | null>(5)
 const strict = ref<number | null>(3)
 </script>
@@ -11,6 +12,8 @@ const strict = ref<number | null>(3)
   <div class="in-example">
     <FitInputNumber v-model="value" :min="0" :max="10" label="基础计数" data-testid="in-basic" />
     <span data-testid="in-basic-state">{{ value ?? '空' }}</span>
+    <FitInputNumber v-model="empty" :min="0" :max="10" label="空值" data-testid="in-empty" />
+    <span data-testid="in-empty-state">{{ empty ?? '空' }}</span>
     <FitInputNumber
       v-model="right"
       controls-position="right"
