@@ -103,6 +103,26 @@
       "status": "stable"
     },
     {
+      "name": "FitInput",
+      "dir": "input",
+      "category": "form",
+      "description": "输入框：受控 v-model、IME 保护、清空、密码切换、字数统计与格式化/解析",
+      "exports": ["FitInput"],
+      "docs": "components/input",
+      "examples": ["basic", "features", "form"],
+      "status": "stable"
+    },
+    {
+      "name": "FitInputNumber",
+      "dir": "input-number",
+      "category": "form",
+      "description": "数字输入框：步进、边界截断、严格步进、精度与清空策略",
+      "exports": ["FitInputNumber"],
+      "docs": "components/input-number",
+      "examples": ["basic", "form"],
+      "status": "stable"
+    },
+    {
       "name": "FitProgress",
       "dir": "progress",
       "category": "basic",
@@ -160,6 +180,16 @@
       "exports": ["FitTag"],
       "docs": "components/tag",
       "examples": ["basic", "variants", "closable"],
+      "status": "stable"
+    },
+    {
+      "name": "FitTextarea",
+      "dir": "textarea",
+      "category": "form",
+      "description": "文本域：受控 v-model、IME 保护、字数统计、手动缩放与自适应高度",
+      "exports": ["FitTextarea"],
+      "docs": "components/textarea",
+      "examples": ["basic", "autosize", "form"],
       "status": "stable"
     }
   ]

@@ -15,6 +15,8 @@ export const whitelist: Record<string, string> = {
   FitIcon: 'icon',
   registerIcons: 'icon',
   getRegisteredIcon: 'icon',
+  FitInput: 'input',
+  FitInputNumber: 'input-number',
   FitProgress: 'progress',
   FitRadio: 'radio',
   FitRadioGroup: 'radio',
@@ -23,4 +25,5 @@ export const whitelist: Record<string, string> = {
   FitSkeletonItem: 'skeleton',
   FitSwitch: 'switch',
   FitTag: 'tag',
+  FitTextarea: 'textarea',
 }
