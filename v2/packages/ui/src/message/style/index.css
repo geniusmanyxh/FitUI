@@ -1,0 +1,126 @@
+/**
+ * FitMessage / FitMessageHost 样式。
+ * 颜色一律走语义 tokens（禁硬编码色值）；内部变量以 --_fit-message- 前缀。
+ * 宿主 fixed 顶部居中，容器不拦截指针，单条消息恢复 pointer-events。
+ */
+.fit-message-host {
+  position: fixed;
+  top: var(--fit-space-20);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--fit-space-12);
+  pointer-events: none;
+}
+
+.fit-message {
+  --_fit-message-color: var(--fit-color-info);
+  --_fit-message-icon-size: var(--fit-icon-size-16);
+  --_fit-message-first-line: var(--fit-line-height-body);
+
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--fit-space-8);
+  box-sizing: border-box;
+  max-width: calc(100vw - 2 * var(--fit-space-20));
+  padding: var(--fit-space-8) var(--fit-space-12);
+  border: var(--fit-border-width) solid var(--fit-color-border);
+  border-radius: var(--fit-radius-md);
+  background: var(--fit-color-bg-elevated);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--fit-color-text-primary) 8%, transparent);
+  color: var(--fit-color-text-primary);
+  font-family: var(--fit-font-family);
+  font-size: var(--fit-font-size-body);
+  line-height: var(--fit-line-height-body);
+  pointer-events: auto;
+  animation: fit-message-in var(--fit-duration-overlay) ease;
+}
+
+/* ---------- 语义色 ---------- */
+.fit-message--success {
+  --_fit-message-color: var(--fit-color-success);
+}
+.fit-message--warning {
+  --_fit-message-color: var(--fit-color-warning);
+}
+.fit-message--danger {
+  --_fit-message-color: var(--fit-color-danger);
+}
+.fit-message--info {
+  --_fit-message-color: var(--fit-color-info);
+}
+
+/* ---------- 结构 ---------- */
+.fit-message__icon {
+  margin-top: calc((var(--_fit-message-first-line) - var(--_fit-message-icon-size)) / 2);
+  /* 前景向文字主色收敛 20%，保证明暗两套对比度（alert/result 先例） */
+  color: color-mix(in srgb, var(--_fit-message-color) 80%, var(--fit-color-text-primary));
+}
+.fit-message__content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* grouping 计数徽标：状态色底 + elevated 前景，明暗对比均 ≥5:1 */
+.fit-message__count {
+  flex: none;
+  box-sizing: border-box;
+  min-width: var(--fit-line-height-aux);
+  margin-top: calc((var(--_fit-message-first-line) - var(--fit-line-height-aux)) / 2);
+  padding: 0 var(--fit-space-4);
+  border-radius: 999px;
+  background: var(--_fit-message-color);
+  color: var(--fit-color-bg-elevated);
+  font-size: var(--fit-font-size-aux);
+  line-height: var(--fit-line-height-aux);
+  text-align: center;
+}
+
+/* ---------- 关闭按钮（沿 tag/alert __close 先例） ---------- */
+.fit-message__close {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--fit-icon-size-14);
+  height: var(--fit-icon-size-14);
+  margin-top: calc((var(--_fit-message-first-line) - var(--fit-icon-size-14)) / 2);
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color var(--fit-duration-fast) ease;
+}
+.fit-message__close > svg {
+  width: 100%;
+  height: 100%;
+}
+.fit-message__close:hover {
+  background: color-mix(in srgb, currentColor 16%, transparent);
+}
+.fit-message__close:focus-visible {
+  outline: var(--fit-focus-ring-width) solid currentColor;
+  outline-offset: var(--fit-focus-ring-offset);
+}
+
+/* ---------- 入场动画（尊重系统减弱动效偏好） ---------- */
+@keyframes fit-message-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fit-message {
+    animation: none;
+  }
+}
