@@ -44,6 +44,16 @@ export interface FitPositionResult {
   placement: FitPlacement
 }
 
+/** 定位可选配置。 */
+export interface FitPositionOptions {
+  /**
+   * 是否按视口适配（主侧溢出 flip + 坐标夹取进视口 padding 4），默认 true（保持原契约）。
+   * inline（teleport=false）文档流定位传 false：浮层相对锚定位、随文档滚动，与视口无关，
+   * 跳过 flip 与夹取，保证锚在折叠线下方时相对坐标仍为小量（浮层紧贴触发器）且不随滚动抖动。
+   */
+  clampToViewport?: boolean
+}
+
 type Side = 'top' | 'bottom' | 'left' | 'right'
 type Align = '' | '-start' | '-end'
 
@@ -108,6 +118,7 @@ function clamp(value: number, min: number, max: number): number {
 /**
  * 计算浮层视口坐标：默认 offset 8；主侧溢出且对侧空间更大时翻转主侧（保留对齐），
  * 随后把坐标夹取进视口（padding 4）。返回实际生效 placement。
+ * options.clampToViewport=false 跳过视口适配（不 flip、不夹取），供 inline 文档流相对锚定位。
  */
 export function computePosition(
   anchorRect: FitAnchorRect,
@@ -115,22 +126,26 @@ export function computePosition(
   placement: FitPlacement,
   viewport: FitViewport,
   offset = 8,
+  options: FitPositionOptions = {},
 ): FitPositionResult {
+  const { clampToViewport = true } = options
   const [rawSide, alignSuffix] = placement.split('-') as [Side, string?]
   let side = rawSide
   const align = (alignSuffix ? `-${alignSuffix}` : '') as Align
 
   const horizontal = side === 'top' || side === 'bottom'
-  const mainSize = horizontal ? floatingSize.height : floatingSize.width
-  const viewportSize = horizontal ? viewport.height : viewport.width
-  const main = mainAxis(side, anchorRect, floatingSize, offset)
-  const overflows = main < 0 || main + mainSize > viewportSize
-  if (
-    overflows &&
-    availableSpace(OPPOSITE[side], anchorRect, viewport, offset) >
-      availableSpace(side, anchorRect, viewport, offset)
-  ) {
-    side = OPPOSITE[side]
+  if (clampToViewport) {
+    const mainSize = horizontal ? floatingSize.height : floatingSize.width
+    const viewportSize = horizontal ? viewport.height : viewport.width
+    const main = mainAxis(side, anchorRect, floatingSize, offset)
+    const overflows = main < 0 || main + mainSize > viewportSize
+    if (
+      overflows &&
+      availableSpace(OPPOSITE[side], anchorRect, viewport, offset) >
+        availableSpace(side, anchorRect, viewport, offset)
+    ) {
+      side = OPPOSITE[side]
+    }
   }
 
   const mainCoord = mainAxis(side, anchorRect, floatingSize, offset)
@@ -138,8 +153,12 @@ export function computePosition(
   const x = horizontal ? crossCoord : mainCoord
   const y = horizontal ? mainCoord : crossCoord
   return {
-    x: clamp(x, VIEWPORT_PADDING, viewport.width - floatingSize.width - VIEWPORT_PADDING),
-    y: clamp(y, VIEWPORT_PADDING, viewport.height - floatingSize.height - VIEWPORT_PADDING),
+    x: clampToViewport
+      ? clamp(x, VIEWPORT_PADDING, viewport.width - floatingSize.width - VIEWPORT_PADDING)
+      : x,
+    y: clampToViewport
+      ? clamp(y, VIEWPORT_PADDING, viewport.height - floatingSize.height - VIEWPORT_PADDING)
+      : y,
     placement: `${side}${align}` as FitPlacement,
   }
 }

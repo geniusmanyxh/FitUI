@@ -104,6 +104,30 @@ describe('computePosition', () => {
     })
   })
 
+  it('clampToViewport=false：跳过 flip 与视口夹取（inline 文档流定位，坐标不受视口约束）', () => {
+    // 整页画廊缺陷场景：锚在折叠线下方（top 9081 远超视口高 900）
+    const belowFold: FitAnchorRect = { left: 400, top: 9081, width: 100, height: 50 }
+    const smallViewport: FitViewport = { width: 1440, height: 900 }
+    // bottom 不因视口溢出 flip 回 top：y 保持锚下方原始坐标
+    expect(
+      computePosition(belowFold, floating, 'bottom', smallViewport, 8, { clampToViewport: false }),
+    ).toEqual({ x: 390, y: 9139, placement: 'bottom' })
+    // top 不被夹取进视口：y 保持锚上方原始坐标
+    expect(
+      computePosition(belowFold, floating, 'top', smallViewport, 8, { clampToViewport: false }),
+    ).toEqual({ x: 390, y: 9033, placement: 'top' })
+    // 贴边锚也不 shift：交叉轴保持原始对齐坐标（可为负）
+    const atEdge: FitAnchorRect = { left: 0, top: 9081, width: 50, height: 50 }
+    expect(
+      computePosition(atEdge, floating, 'top', smallViewport, 8, { clampToViewport: false }),
+    ).toEqual({ x: -35, y: 9033, placement: 'top' })
+    // 显式 true 与默认契约一致：仍 flip + 夹取
+    const nearTop: FitAnchorRect = { left: 400, top: 10, width: 100, height: 50 }
+    expect(
+      computePosition(nearTop, floating, 'top', viewport, 8, { clampToViewport: true }),
+    ).toEqual(computePosition(nearTop, floating, 'top', viewport))
+  })
+
   it('交叉轴溢出：shift 夹取进视口（padding 4），主侧不变', () => {
     const atLeft: FitAnchorRect = { left: 0, top: 300, width: 50, height: 50 }
     expect(computePosition(atLeft, floating, 'top', viewport)).toEqual({
