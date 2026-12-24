@@ -135,7 +135,6 @@ defineExpose({ handlePrev, handleNext })
           :disabled="disabled"
           aria-label="前往页码"
           @change="onJumperCommit"
-          @keydown.enter="onJumperCommit"
         />
         页
       </span>

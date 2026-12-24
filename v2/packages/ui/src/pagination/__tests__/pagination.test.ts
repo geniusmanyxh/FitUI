@@ -265,7 +265,7 @@ describe('FitPagination', () => {
     h.unmount()
   })
 
-  it('jumper 钳制与 Enter 提交：越界收敛、非法输入回退、同页仍 emit（旧版契约）', async () => {
+  it('jumper 钳制与提交：越界收敛、非法输入回退、同页仍 emit（旧版契约）', async () => {
     const h = mountVapor(FitPagination, { props: { total: 100, currentPage: 3 } })
     const input = h.container.querySelector<HTMLInputElement>('.fit-pagination__input')!
     input.value = '999'
@@ -278,9 +278,23 @@ describe('FitPagination', () => {
     await h.rerender()
     expect(h.emitted()['current-change']?.at(-1)).toEqual([1]!)
     input.value = '3'
-    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
+    change(input)
     await h.rerender()
     expect(h.emitted()['current-change']?.at(-1)).toEqual([3]!)
+    h.unmount()
+  })
+
+  it('jumper Enter 不双发：keydown 不直接 emit，仅原生 change 提交一次', async () => {
+    const h = mountVapor(FitPagination, { props: { total: 100, currentPage: 3 } })
+    const input = h.container.querySelector<HTMLInputElement>('.fit-pagination__input')!
+    input.value = '5'
+    // 真实浏览器 Enter 由原生 change 提交；组件不再绑定 keydown.enter，避免双发
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
+    await h.rerender()
+    expect(h.emitted()['current-change']).toBeUndefined()
+    change(input)
+    await h.rerender()
+    expect(h.emitted()['current-change']).toEqual([[5]])
     h.unmount()
   })
 
