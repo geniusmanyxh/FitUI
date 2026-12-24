@@ -54,8 +54,14 @@ C07 已 ACCEPTED + minor 修复完毕待合并；C09 Lead 核验进行中；C10 
   （折叠态 open 守卫、下拉层级经 nextZIndex、注销风格统一、报告披露补全
   defaultActive/ellipsis/icon 三项、tabs#8 定性不适用）。自报 unit 642、
   e2e 定向 26/26、a11y 20、visual 2 基准零改动。Lead 范围核验 7 文件全在
-  allowed_paths。**Lead 全量复跑后台进行中**（gate-logs/lead-c10.log，
-  5335/5345，临时接线跑完自动还原）。
+  allowed_paths。**Lead 全量复跑亲验全绿**：lint/format/typecheck 0 错、
+  unit 642/642（47 文件）、build:ui 幂等、package 48、treeshake 8、docs:build ✓、
+  e2e 156/156（4.4m 全矩阵）、a11y 20/20、visual 2/2（基准零改动）。
+  app.vue 已还原、工作区干净。gate-logs/lead-c10.log。
+- **4A 串行合并进行中**：C07 已合并 **cbe4f88**（--no-ff 零冲突，53 文件
+  +4833 行；integration 自 6236839 后仅 docs 提交故无生成产物冲突）。
+  待：接线 c07 → 合并 C09（预期生成产物冲突，theirs+重生成）→ 接线 c09 →
+  合并 C10 → 接线 c10 → 整页基准重生成判决 → 门禁+verify → 回收。
 - 代理 ID 补记：C09 评审=f32bae51-b479-4584-8ee3-38149e9a6807、
   C10 接管开发=68982776-e775-4000-85b2-ca59f1910b5f、
   C10 评审=1e11b1fd-16d0-4aad-9eca-b8ddfd82f1a3。
