@@ -1,0 +1,147 @@
+/**
+ * FitMenu / FitMenuItem / FitSubMenu 样式（视觉规范：specs/design-system.md + C01 样板）。
+ * 颜色一律走语义 tokens（明暗由容器 data-fit-theme 决定，组件不设 theme prop）；
+ * 内部变量 --_fit-menu- 前缀，须在本选择器作用域内解析。
+ */
+.fit-menu {
+  --_fit-menu-indent: var(--fit-space-16);
+  --_fit-menu-hover-bg: color-mix(in srgb, var(--fit-color-text-primary) 6%, transparent);
+  --_fit-menu-active-bg: color-mix(in srgb, var(--fit-color-primary) 10%, transparent);
+  --_fit-menu-dropdown-shadow: 0 4px 16px
+    color-mix(in srgb, var(--fit-color-text-primary) 14%, transparent);
+
+  font-family: var(--fit-font-family);
+  font-size: var(--fit-font-size-body);
+  line-height: var(--fit-line-height-body);
+  color: var(--fit-color-text-primary);
+  background: var(--fit-color-bg-surface);
+}
+
+.fit-menu__list,
+.fit-menu__submenu-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fit-menu__li {
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- 菜单项 / 子菜单标题（共用按钮基座） ---------- */
+.fit-menu__item {
+  display: flex;
+  align-items: center;
+  gap: var(--fit-space-8);
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--fit-control-height-lg);
+  padding: 0 var(--fit-space-16);
+  padding-inline-start: calc(
+    var(--fit-space-16) + var(--_fit-menu-level, 0) * var(--_fit-menu-indent)
+  );
+  border: none;
+  background: transparent;
+  color: var(--fit-color-text-primary);
+  font: inherit;
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    color var(--fit-duration-fast) ease,
+    background-color var(--fit-duration-fast) ease;
+}
+.fit-menu__item:hover:not(:disabled) {
+  color: var(--fit-color-primary-hover);
+  background: var(--_fit-menu-hover-bg);
+}
+.fit-menu__item.is-active {
+  color: var(--fit-color-primary);
+  background: var(--_fit-menu-active-bg);
+}
+.fit-menu__item:disabled,
+.fit-menu__item.is-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.fit-menu__item:focus-visible {
+  outline: var(--fit-focus-ring-width) solid var(--fit-color-primary);
+  outline-offset: calc(-1 * var(--fit-focus-ring-width));
+}
+
+.fit-menu__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--fit-icon-size-16);
+  height: var(--fit-icon-size-16);
+}
+.fit-menu__label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fit-menu__arrow {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  color: var(--fit-color-text-secondary);
+  transition: transform var(--fit-duration-fast) ease;
+}
+.fit-menu--vertical .fit-menu__submenu-title.is-opened .fit-menu__arrow {
+  transform: rotate(90deg);
+}
+
+/* ---------- vertical：纵向列表 + 层级缩进 ---------- */
+.fit-menu--vertical .fit-menu__list {
+  display: flex;
+  flex-direction: column;
+  width: calc(var(--fit-space-48) * 5);
+  padding: var(--fit-space-4) 0;
+  border-inline-end: var(--fit-border-width) solid var(--fit-color-border);
+}
+
+/* ---------- horizontal：横向条 + 顶级子菜单下拉浮层 ---------- */
+.fit-menu--horizontal .fit-menu__list {
+  display: flex;
+  align-items: stretch;
+  border-bottom: var(--fit-border-width) solid var(--fit-color-border);
+}
+.fit-menu--horizontal .fit-menu__item {
+  width: auto;
+  padding-inline-start: var(--fit-space-16);
+}
+.fit-menu--horizontal .fit-menu__arrow {
+  transform: rotate(90deg);
+}
+.fit-menu--horizontal .fit-menu__list > .fit-menu__submenu {
+  position: relative;
+}
+.fit-menu--horizontal .fit-menu__list > .fit-menu__submenu > .fit-menu__submenu-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 10;
+  min-width: calc(var(--fit-space-48) * 3);
+  padding: var(--fit-space-4) 0;
+  border: var(--fit-border-width) solid var(--fit-color-border);
+  border-radius: var(--fit-radius-md);
+  background: var(--fit-color-bg-elevated);
+  box-shadow: var(--_fit-menu-dropdown-shadow);
+}
+
+/* ---------- collapse：仅图标 + 原生 title 提示（子级内容由 v-show 隐藏） ---------- */
+.fit-menu.is-collapsed .fit-menu__list {
+  width: var(--fit-space-48);
+}
+.fit-menu.is-collapsed .fit-menu__label,
+.fit-menu.is-collapsed .fit-menu__arrow {
+  display: none;
+}
+.fit-menu.is-collapsed .fit-menu__item {
+  justify-content: center;
+  padding: 0;
+}
