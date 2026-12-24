@@ -7,9 +7,35 @@
   position: relative;
   display: inline-flex;
 }
+/* 触发器即菜单按钮本体（role=button + tabindex=0）：插槽内容须为非交互文本/图标，
+   避免交互控件嵌套（axe nested-interactive）。外观对齐 C01 neutral-outline-md 按钮。 */
 .fit-dropdown__trigger {
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: var(--fit-control-height-md);
+  padding: 0 var(--fit-space-16);
+  border: var(--fit-border-width) solid var(--fit-color-border-control);
+  border-radius: var(--fit-radius-md);
+  background: var(--fit-color-bg-surface);
+  color: var(--fit-color-text-primary);
+  font-family: var(--fit-font-family);
+  font-size: var(--fit-font-size-body);
+  line-height: var(--fit-line-height-body);
   cursor: pointer;
+  user-select: none;
+  transition:
+    border-color var(--fit-duration-fast) ease,
+    color var(--fit-duration-fast) ease;
+}
+.fit-dropdown__trigger:hover:not([aria-disabled='true']) {
+  color: var(--fit-color-primary-hover);
+  border-color: var(--fit-color-primary-hover);
+}
+.fit-dropdown__trigger:active:not([aria-disabled='true']) {
+  color: var(--fit-color-primary-active);
+  border-color: var(--fit-color-primary-active);
 }
 .fit-dropdown__trigger:focus-visible {
   outline: var(--fit-focus-ring-width) solid var(--fit-color-primary);

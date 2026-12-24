@@ -92,7 +92,7 @@ const tipPlacements: FitPlacement[] = [
               data-testid="gallery-dd-basic"
             >
               <template #trigger>
-                <FitButton size="sm">操作</FitButton>
+                <span>操作</span>
               </template>
               <template #menu>
                 <FitDropdownMenu>
@@ -114,7 +114,7 @@ const tipPlacements: FitPlacement[] = [
               data-testid="gallery-dd-right"
             >
               <template #trigger>
-                <FitButton size="sm">更多</FitButton>
+                <span>更多</span>
               </template>
               <template #menu>
                 <FitDropdownMenu>
@@ -139,7 +139,7 @@ const tipPlacements: FitPlacement[] = [
         </FitPopover>
         <FitDropdown :teleport="false" data-testid="gallery-dd-click">
           <template #trigger>
-            <FitButton size="sm" data-testid="gallery-dd-click-trigger">click 菜单</FitButton>
+            <span data-testid="gallery-dd-click-trigger">click 菜单</span>
           </template>
           <template #menu>
             <FitDropdownMenu>
@@ -150,7 +150,7 @@ const tipPlacements: FitPlacement[] = [
         </FitDropdown>
         <FitDropdown :teleport="false" trigger="hover" data-testid="gallery-dd-hover">
           <template #trigger>
-            <FitButton size="sm" data-testid="gallery-dd-hover-trigger">hover 菜单</FitButton>
+            <span data-testid="gallery-dd-hover-trigger">hover 菜单</span>
           </template>
           <template #menu>
             <FitDropdownMenu>

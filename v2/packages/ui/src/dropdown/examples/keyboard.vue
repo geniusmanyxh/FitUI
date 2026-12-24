@@ -1,6 +1,5 @@
 <script setup lang="ts" vapor>
 import { FitConfigProvider } from '../../config-provider'
-import { FitButton } from '../../button'
 import { FitDropdown, FitDropdownMenu, FitDropdownItem } from '../index'
 </script>
 
@@ -9,7 +8,7 @@ import { FitDropdown, FitDropdownMenu, FitDropdownItem } from '../index'
     <div class="dropdown-keyboard-example">
       <FitDropdown placement="bottom-start" data-testid="dd-keyboard">
         <template #trigger>
-          <FitButton data-testid="dd-keyboard-trigger">键盘可达（Enter / 方向键）</FitButton>
+          <span data-testid="dd-keyboard-trigger">键盘可达（Enter / 方向键）</span>
         </template>
         <template #menu>
           <FitDropdownMenu>
@@ -21,7 +20,7 @@ import { FitDropdown, FitDropdownMenu, FitDropdownItem } from '../index'
       </FitDropdown>
       <FitDropdown :hide-on-click="false" data-testid="dd-keep-open">
         <template #trigger>
-          <FitButton data-testid="dd-keep-open-trigger">点选不关闭</FitButton>
+          <span data-testid="dd-keep-open-trigger">点选不关闭</span>
         </template>
         <template #menu>
           <FitDropdownMenu>

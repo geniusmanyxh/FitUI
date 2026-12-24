@@ -1,6 +1,5 @@
 <script setup lang="ts" vapor>
 import { FitConfigProvider } from '../../config-provider'
-import { FitButton } from '../../button'
 import { FitDropdown, FitDropdownMenu, FitDropdownItem } from '../index'
 </script>
 
@@ -9,7 +8,7 @@ import { FitDropdown, FitDropdownMenu, FitDropdownItem } from '../index'
     <div class="dropdown-hover-example">
       <FitDropdown trigger="hover" placement="top-end" data-testid="dd-hover">
         <template #trigger>
-          <FitButton data-testid="dd-hover-trigger">悬停展开</FitButton>
+          <span data-testid="dd-hover-trigger">悬停展开</span>
         </template>
         <template #menu>
           <FitDropdownMenu>
