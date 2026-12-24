@@ -1,6 +1,7 @@
 # FitInputNumber 数字输入框
 
-数字输入框用于承载数值输入。FitInputNumber 以 `role="spinbutton"` 的文本输入承载键盘输入，
+数字输入框用于承载数值输入。FitInputNumber 以文本输入承载键盘输入（非空值
+`role="spinbutton"`，空值降级 `role="textbox"`），
 两侧（或右侧竖排）步进按钮与 ArrowUp/ArrowDown 键盘步进；提交时按 min/max 截断、
 严格步进取整与精度四舍五入。相对旧版 FInputNumber：`change` 仅在值实际变化时触发且
 `oldValue` 修正为真实旧值；`controlsPosition="right"` 渲染上下双按钮（旧版仅渲染增加按钮）。
@@ -116,8 +117,10 @@ import '@geniusmanyxh/fit-ui/style'
 
 ## 无障碍
 
-- 输入框 `role="spinbutton"`、`inputmode="decimal"`；有限 min/max 输出
-  `aria-valuemin` / `aria-valuemax`，当前值输出 `aria-valuenow`。
+- 输入框 `inputmode="decimal"`；非空值 `role="spinbutton"`，有限 min/max 输出
+  `aria-valuemin` / `aria-valuemax`，当前值输出 `aria-valuenow`。空值（null）降级
+  `role="textbox"` 并省略上述 value 属性（spinbutton 必需 `aria-valuenow`，
+  textbox 不允许 value 系列 aria 属性）。
 - `label` prop 输出 `aria-label`；`status="error"` 标注 `aria-invalid="true"`；
   FormItem 错误提示 id 经 `aria-describedby` 关联。
 - ArrowUp / ArrowDown 键盘步进（阻止页面滚动）；步进按钮 `tabindex="-1"`

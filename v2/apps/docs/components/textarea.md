@@ -3,8 +3,8 @@
 文本域用于承载多行文本输入。FitTextarea 基于原生 `<textarea>` 语义，受控 `v-model` 回流，
 内置中文输入法（IME）组合保护、字数统计、手动缩放与 autosize 自适应高度。
 相对旧版 FTextarea：尺寸命名改为 sm/md/lg，状态类统一 `is-*`，新增 `label` / `status` /
-`describedBy` 与 FormItem / ConfigProvider 集成；不绑定原生 maxlength/minlength，
-超长/不足标记 `is-invalid` 并输出 `aria-invalid`。
+`describedBy` 与 FormItem / ConfigProvider 集成；maxlength/minlength 绑定原生属性
+（与旧版一致的浏览器硬限制），超长/不足（如程序化赋值）标记 `is-invalid` 并输出 `aria-invalid`。
 
 ## 安装及导入
 
@@ -66,8 +66,8 @@ import '@geniusmanyxh/fit-ui/style'
 | placeholder   | 占位文本                                            | `string`                                            | —                                    |
 | disabled      | 禁用（原生 disabled）                               | `boolean`                                           | `false`（可继承 FormItem）           |
 | readonly      | 只读（原生 readonly，保持可聚焦）                   | `boolean`                                           | `false`                              |
-| maxlength     | 最大输入长度（超出标记 is-invalid，不绑定原生属性） | `number`                                            | —                                    |
-| minlength     | 最小输入长度（不足标记 is-invalid）                 | `number`                                            | —                                    |
+| maxlength     | 最大输入长度（原生 maxlength 硬限制）               | `number`                                            | —                                    |
+| minlength     | 最小输入长度（原生 minlength；不足标记 is-invalid） | `number`                                            | —                                    |
 | showWordLimit | 字数统计（需 maxlength）                            | `boolean`                                           | `false`                              |
 | resize        | 手动缩放方向                                        | `'none' \| 'both' \| 'horizontal' \| 'vertical'`    | `'none'`                             |
 | autosize      | 自适应高度                                          | `boolean \| { minRows?: number; maxRows?: number }` | `false`                              |
