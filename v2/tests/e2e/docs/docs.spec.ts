@@ -45,24 +45,21 @@ const demoResponse = (mode: 'ready' | 'error') => ({
 })
 
 test.beforeAll(async () => {
-  // 5335 已被占用时直接失败，避免在残留旧服务 / 旧产物上静默运行。
-  const occupied = await fetch(DOCS_URL).then(
-    () => true,
-    () => false,
-  )
-  if (occupied) {
-    throw new Error(`docs preview 端口 ${DOCS_PORT} 已被占用，请先清理残留服务再运行`)
-  }
-  const build = spawnSync('pnpm', ['--filter', '@fit-apps/docs', 'build'], {
-    cwd: repoRoot,
-    shell: true,
-    encoding: 'utf-8',
-  })
-  if (build.status !== 0) {
-    throw new Error(
-      `docs build 失败（exit ${build.status}）：\n${build.stdout ?? ''}\n${build.stderr ?? ''}`,
+  // 等待 5335 空闲：同 worker 内相邻 spec 的 afterAll 释放端口可能有短暂延迟。
+  // 超时仍被占用则判为残留旧服务，直接失败，避免在旧服务 / 旧产物上静默运行。
+  const freeDeadline = Date.now() + 15_000
+  for (;;) {
+    const occupied = await fetch(DOCS_URL).then(
+      () => true,
+      () => false,
     )
+    if (!occupied) break
+    if (Date.now() > freeDeadline) {
+      throw new Error(`docs preview 端口 ${DOCS_PORT} 已被占用，请先清理残留服务再运行`)
+    }
+    await new Promise((resolve) => setTimeout(resolve, 300))
   }
+  // docs 产物由 global-setup.ts 一次性构建（Q01），此处仅启动 preview。
   previewProcess = spawn(
     'pnpm',
     ['--filter', '@fit-apps/docs', 'exec', 'vitepress', 'preview', '--port', String(DOCS_PORT)],
