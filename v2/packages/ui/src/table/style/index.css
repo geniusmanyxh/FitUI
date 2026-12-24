@@ -1,0 +1,158 @@
+/**
+ * FitTable 样式。
+ * 颜色一律走语义 tokens；暗色由 data-fit-theme 驱动 token 自动切换。
+ * 根容器 overflow:auto + sticky 表头承担固定高度滚动。
+ */
+.fit-table {
+  position: relative;
+  overflow: auto;
+  color: var(--fit-color-text-primary);
+  font-family: var(--fit-font-family);
+  font-size: var(--fit-font-size-body);
+  line-height: var(--fit-line-height-body);
+  background: var(--fit-color-bg-surface);
+}
+
+.fit-table__table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.fit-table__table.is-fit {
+  table-layout: fixed;
+}
+
+/* ---------- 单元格 ---------- */
+.fit-table__cell,
+.fit-table__header-cell {
+  box-sizing: border-box;
+  padding: var(--fit-space-12) var(--fit-space-16);
+  border-bottom: var(--fit-border-width) solid var(--fit-color-border);
+  text-align: left;
+  overflow-wrap: break-word;
+}
+.fit-table__cell--left {
+  text-align: left;
+}
+.fit-table__cell--center {
+  text-align: center;
+}
+.fit-table__cell--right {
+  text-align: right;
+}
+
+.fit-table__header-cell {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--fit-color-bg-page);
+  color: var(--fit-color-text-secondary);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---------- 行交互 ---------- */
+.fit-table__row {
+  transition: background-color var(--fit-duration-fast) ease;
+}
+.fit-table__row:hover > .fit-table__cell {
+  background: var(--fit-color-bg-page);
+}
+.fit-table__row.is-current > .fit-table__cell {
+  background: var(--fit-color-bg-page);
+}
+.fit-table.is-striped .fit-table__row:nth-child(even) > .fit-table__cell {
+  background: var(--fit-color-bg-page);
+}
+
+/* ---------- 边框 ---------- */
+.fit-table.is-bordered {
+  border: var(--fit-border-width) solid var(--fit-color-border);
+  border-radius: var(--fit-radius-md);
+}
+.fit-table.is-bordered .fit-table__cell,
+.fit-table.is-bordered .fit-table__header-cell {
+  border-right: var(--fit-border-width) solid var(--fit-color-border);
+}
+.fit-table.is-bordered .fit-table__cell:last-child,
+.fit-table.is-bordered .fit-table__header-cell:last-child {
+  border-right: 0;
+}
+
+/* ---------- 排序 ---------- */
+/* 可排序表头整格可点（旧版契约）：cursor/hover 对照旧 f-table__header-cell--sortable */
+.fit-table__header-cell.is-sortable {
+  cursor: pointer;
+  user-select: none;
+}
+.fit-table__header-cell.is-sortable:hover {
+  background: color-mix(in srgb, var(--fit-color-text-primary) 5%, var(--fit-color-bg-page));
+}
+.fit-table__sort-trigger {
+  display: inline-flex;
+  align-items: center;
+  margin-left: var(--fit-space-4);
+  padding: var(--fit-space-4);
+  border: 0;
+  background: none;
+  color: var(--fit-color-text-secondary);
+  cursor: pointer;
+  vertical-align: middle;
+}
+.fit-table__sort-trigger:focus-visible {
+  outline: var(--fit-focus-ring-width) solid var(--fit-color-primary);
+  outline-offset: var(--fit-focus-ring-offset);
+}
+.fit-table__sort-icon {
+  display: inline-flex;
+  width: var(--fit-icon-size-14);
+  height: var(--fit-icon-size-14);
+}
+.fit-table__sort-icon > svg {
+  width: 100%;
+  height: 100%;
+}
+.fit-table__sort-icon path {
+  opacity: 0.4;
+}
+.fit-table__sort-icon.is-asc path:first-child,
+.fit-table__sort-icon.is-desc path:last-child {
+  opacity: 1;
+  fill: var(--fit-color-primary);
+}
+
+/* ---------- 空态 / 合计 ---------- */
+.fit-table__empty {
+  padding: var(--fit-space-24) var(--fit-space-16);
+  text-align: center;
+}
+.fit-table__summary-row > .fit-table__cell {
+  background: var(--fit-color-bg-page);
+  font-weight: 600;
+  border-bottom: 0;
+}
+
+/* ---------- 尺寸（md 即基样式） ---------- */
+.fit-table--sm .fit-table__cell,
+.fit-table--sm .fit-table__header-cell {
+  padding: var(--fit-space-4) var(--fit-space-8);
+  font-size: var(--fit-font-size-aux);
+  line-height: var(--fit-line-height-aux);
+}
+.fit-table--lg .fit-table__cell,
+.fit-table--lg .fit-table__header-cell {
+  padding: var(--fit-space-16) var(--fit-space-20);
+}
+
+/* ---------- 无障碍辅助 ---------- */
+.fit-table__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}

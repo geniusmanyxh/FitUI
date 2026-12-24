@@ -62,6 +62,8 @@
     "./message/style.css": "./src/message/style/index.css",
     "./notification": "./src/notification/index.ts",
     "./notification/style.css": "./src/notification/style/index.css",
+    "./pagination": "./src/pagination/index.ts",
+    "./pagination/style.css": "./src/pagination/style/index.css",
     "./popover": "./src/popover/index.ts",
     "./popover/style.css": "./src/popover/style/index.css",
     "./progress": "./src/progress/index.ts",
@@ -74,6 +76,8 @@
     "./skeleton/style.css": "./src/skeleton/style/index.css",
     "./switch": "./src/switch/index.ts",
     "./switch/style.css": "./src/switch/style/index.css",
+    "./table": "./src/table/index.ts",
+    "./table/style.css": "./src/table/style/index.css",
     "./tag": "./src/tag/index.ts",
     "./tag/style.css": "./src/tag/style/index.css",
     "./textarea": "./src/textarea/index.ts",
@@ -197,6 +201,11 @@
         "import": "./dist/notification/index.js"
       },
       "./notification/style.css": "./dist/notification/style.css",
+      "./pagination": {
+        "types": "./dist/pagination/index.d.ts",
+        "import": "./dist/pagination/index.js"
+      },
+      "./pagination/style.css": "./dist/pagination/style.css",
       "./popover": {
         "types": "./dist/popover/index.d.ts",
         "import": "./dist/popover/index.js"
@@ -227,6 +236,11 @@
         "import": "./dist/switch/index.js"
       },
       "./switch/style.css": "./dist/switch/style.css",
+      "./table": {
+        "types": "./dist/table/index.d.ts",
+        "import": "./dist/table/index.js"
+      },
+      "./table/style.css": "./dist/table/style.css",
       "./tag": {
         "types": "./dist/tag/index.d.ts",
         "import": "./dist/tag/index.js"

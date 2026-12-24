@@ -21,12 +21,14 @@ import { FitInputNumber } from './input-number/index'
 import { FitLoading, vLoading } from './loading/index'
 import { FitMessage, FitMessageHost, useMessage } from './message/index'
 import { FitNotification, FitNotificationHost, useNotification } from './notification/index'
+import { FitPagination } from './pagination/index'
 import { FitPopover } from './popover/index'
 import { FitProgress } from './progress/index'
 import { FitRadio, FitRadioGroup } from './radio/index'
 import { FitResult } from './result/index'
 import { FitSkeleton, FitSkeletonItem } from './skeleton/index'
 import { FitSwitch } from './switch/index'
+import { FitTable } from './table/index'
 import { FitTag } from './tag/index'
 import { FitTextarea } from './textarea/index'
 import { FitTooltip } from './tooltip/index'
@@ -65,6 +67,7 @@ export function install(app: App): void {
   app.component('FitNotification', FitNotification)
   app.component('FitNotificationHost', FitNotificationHost)
   app.component('useNotification', useNotification)
+  app.component('FitPagination', FitPagination)
   app.component('FitPopover', FitPopover)
   app.component('FitProgress', FitProgress)
   app.component('FitRadio', FitRadio)
@@ -73,6 +76,7 @@ export function install(app: App): void {
   app.component('FitSkeleton', FitSkeleton)
   app.component('FitSkeletonItem', FitSkeletonItem)
   app.component('FitSwitch', FitSwitch)
+  app.component('FitTable', FitTable)
   app.component('FitTag', FitTag)
   app.component('FitTextarea', FitTextarea)
   app.component('FitTooltip', FitTooltip)

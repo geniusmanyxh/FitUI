@@ -193,6 +193,16 @@
       "status": "stable"
     },
     {
+      "name": "FitPagination",
+      "dir": "pagination",
+      "category": "data",
+      "description": "分页：滑窗页码、每页条数切换、跳页输入，nav 语义与受控页码模型",
+      "exports": ["FitPagination"],
+      "docs": "components/pagination",
+      "examples": ["basic", "full"],
+      "status": "stable"
+    },
+    {
       "name": "FitPopover",
       "dir": "popover",
       "category": "feedback",
@@ -250,6 +260,16 @@
       "exports": ["FitSwitch"],
       "docs": "components/switch",
       "examples": ["basic", "features"],
+      "status": "stable"
+    },
+    {
+      "name": "FitTable",
+      "dir": "table",
+      "category": "data",
+      "description": "数据表格：稳定 rowKey、单列排序、选择列、合并单元格、合计行与空态/加载态",
+      "exports": ["FitTable"],
+      "docs": "components/table",
+      "examples": ["basic", "selection", "advanced", "composition"],
       "status": "stable"
     },
     {
