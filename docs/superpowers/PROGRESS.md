@@ -30,10 +30,24 @@ C07 已 ACCEPTED + minor 修复完毕待合并；C09 Lead 核验进行中；C10 
   偏差披露：全局 Branch 82.39%<85 为基线遗留（C09 目录达标）；benchmark sort
   P95 离群疑 GC（中位数稳定 ~79-82ms）；pnpm test:e2e 位置参数过滤不生效须
   --filter exec playwright 过滤（教训入库）。
-- **C10（fit2/c10-nav）开发中**：首派代理 a780d439 上下文污染（返回安装/4B 内容
-  与任务无关）零产出弃用；重派 launch 报 5300002 但**实际在执行**（磁盘核验
-  已有 3 提交：Tabs e25f322 / Menu c2f8b39 / Breadcrumb 1f48cd6，测试/文档阶段
-  进行中）。等完成通知，禁重派（防同 worktree 并发覆盖战）。
+- **C09 评审与修复（完结，ACCEPTED 待合并）**：独立评审（全新代理
+  f32bae51）NEEDS_FIXES 1 major/7 minor（报告 3b90f59）：major=排序仅按钮触发
+  破坏旧 th 整格契约且未披露。resume 原开发代理修复 5 提交 tip **deb24ff**
+  （th 整格排序恢复+按钮 stop 防双发、jumper Enter 双发修复、index 列插槽恢复、
+  reactive 源断言、spanMethod 每格一次、报告勘误 4 处）。Lead 全量复跑亲验全绿：
+  lint/format/typecheck 0 错、unit 634/634、build:ui 幂等、package 48、treeshake 8、
+  docs:build ✓、e2e 84/84、a11y 14/14、visual 2/2（基准未变）。
+  gate-logs/lead-c09-fix.log。范围核验 11 文件全在 allowed_paths。
+  新教训：test:package 与 treeshake 并行会竞争 build-probe 产物，须串行。
+- **C10（fit2/c10-nav）开发完成，评审中**：首派 a780d439 污染弃用；重派
+  launch 5300002 实际执行但**中途死亡**（磁盘 18:40 后 5h 无活动、无 playwright
+  进程、无完成通知、ID 未知无法 resume）——接管代理 68982776 从磁盘现状续做
+  完成：8 提交 tip **08c5f7e**（3 功能 + 50c54d3 三缺陷修复 + cfedbf3 浏览器
+  验证 + 文档 + 报告两轮）。自报 unit 640、e2e 156/156、a11y 20/20、visual 2/2、
+  package 48、treeshake 8；20 条迁移对照 11 等价/9 破坏性+4 全局披露。
+  Lead 范围核验：57 文件全在 allowed_paths、app.vue 零提交、工作区干净。
+  新教训：后台代理可能中途死亡且无通知——长时间无磁盘活动+无进程即判死，
+  派接管代理从磁盘续做（禁盲目重跑覆盖）。
 - 代理 ID：C07 开发=96fa249e-5450-485f-919f-bb9e538f6214、
   C07 评审=96554cec-c218-4240-ad42-b3db0dc3d294、
   C09 开发=53c18033-3e6d-420d-8602-0058f67602a8、
@@ -62,8 +76,8 @@ C07 已 ACCEPTED + minor 修复完毕待合并；C09 Lead 核验进行中；C10 
 | C06     | Dialog/Drawer/Loading+vLoading                    | ACCEPTED（已合并 1c10cf6，verify 14/14；worktree 已回收）                            | fit2/c06-overlay@75a1081                  |
 | C08     | Alert/Message/Notification+Host                   | ACCEPTED（已合并 9bfb392，verify 14/14；worktree 已回收）                            | fit2/c08-feedback@0a28293                 |
 | C07     | Tooltip/Popover/Dropdown+Menu/Item                | ACCEPTED+minor 修复（tip 84e1030，Lead 全量复跑全绿，待合并）                        | fit2/c07-popup@84e1030 · .worktrees/c07   |
-| C09     | Table/Pagination+benchmark                        | Lead 全量复跑全绿（unit 630/e2e 84/a11y 14/visual 2），独立评审派发中                | fit2/c09-table@62fa5ac · .worktrees/c09   |
-| C10     | Menu/Tabs+TabPane/Breadcrumb+Item                 | 开发中（3 提交，重派代理实际执行）                                                   | fit2/c10-nav · .worktrees/c10             |
+| C09     | Table/Pagination+benchmark                        | ACCEPTED（评审 1 major/7 minor 已修复，tip deb24ff，Lead 复跑全绿 unit 634，待合并） | fit2/c09-table@deb24ff · .worktrees/c09   |
+| C10     | Menu/Tabs+TabPane/Breadcrumb+Item                 | 开发完成（接管续做 tip 08c5f7e），Lead 范围核验过，独立评审派发中                    | fit2/c10-nav@08c5f7e · .worktrees/c10     |
 | C11     | 其余基础组件批次                                  | BACKLOG                                                                              | 见任务卡                                  |
 | A01-A03 | AI 组件                                           | BACKLOG                                                                              | 见任务卡                                  |
 | D03-D05 | 文档总览/AI 文档/主题编辑器                       | BACKLOG                                                                              | 见任务卡                                  |
