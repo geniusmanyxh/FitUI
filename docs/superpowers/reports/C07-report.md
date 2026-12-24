@@ -9,14 +9,16 @@
 | 基准提交        | `6236839`（fit2/integration 阶段 3B 启动提交）                     |
 | 最终提交        | 见下文提交记录（HEAD）                                             |
 | 端口            | dev 5113 / test 5333 / gallery_test 5343                           |
-| 状态            | **评审 ACCEPTED（0 major / 2 minor），minor 已修复，待 Lead 合并** |
+| 状态            | **评审 ACCEPTED（0 major / 2 minor），minor 已修复；集成验收 inline 视口夹取缺陷已修复（见「集成验收缺陷修复」），待 Lead 合并** |
 
 ## 完成内容
 
 1. **共享纯函数定位**（`v2/packages/ui/src/overlay/position.ts`，新增）
-   - `computePosition(anchorRect, floatingSize, placement, viewport, offset?)` 返回坐标 +
+   - `computePosition(anchorRect, floatingSize, placement, viewport, offset?, options?)` 返回坐标 +
      实际 placement（视口溢出自动 flip/shift），无副作用、不读 DOM；6 条单测覆盖四主侧、
      四角侧、flip/shift 与 offset。三组件经 `tooltip/use-floating.ts` 统一接线复用。
+     集成验收修复追加可选 `options.clampToViewport`（默认 true 保持原契约；inline 传 false
+     跳过视口适配，见「集成验收缺陷修复」）。
 2. **FitTooltip**（`v2/packages/ui/src/tooltip/`，FToolTip 迁移）
    - hover/focus 触发、placement（默认 top）、delay、disabled；`role="tooltip"` +
      `aria-describedby` 关联（稳定 ID 经 `nextOverlayId`，禁实例 UID）；
@@ -242,6 +244,59 @@ e2e 焦点定位改 wrapper。修复后 a11y **27/27 绿**。
 | ea706f4 | docs(ui): 新增 Tooltip/Popover/Dropdown 组件文档页                                                          |
 | 2eb3534 | docs(superpowers): C07 交付报告                                                                             |
 | 3a3a5b7 | docs(superpowers): C07 独立评审报告（ACCEPTED，0 major / 2 minor）                                          |
-| 本提交  | docs(ui): 补齐三文档 Exposes 节与 dropdown 触发器约束警示（评审 minor 修复）                                |
+| 84e1030 | docs(ui): 补齐三文档 Exposes 节与 dropdown 触发器约束警示（评审 minor 修复）                                |
+| 74ad7c8 | fix(ui): inline 浮层跳过视口夹取，修复折叠线下方浮层飞页顶（含回归测试）                                    |
+| 本提交  | docs(superpowers): C07 报告勘误披露 inline 视口夹取缺陷与修复证据                                           |
 
-未 push、未 merge；独立评审 ACCEPTED（0 major / 2 minor），minor 已修复，等待 Lead 串行合并。
+未 push、未 merge；独立评审 ACCEPTED（0 major / 2 minor），minor 已修复；集成验收 inline 视口夹取缺陷已按 TDD 修复（74ad7c8），等待 Lead 串行合并。
+
+## 集成验收缺陷修复（inline 视口夹取，TDD 勘误）
+
+Lead 集成分支整页视觉验收发现 C07 内联浮层真实缺陷，本节修复已按 TDD 完成并复跑门禁。
+
+### 缺陷与根因
+
+- 现象：整页画廊（fullPage、未滚动）中 c07 inline（teleport=false）打开态浮层飞到整页页顶而非 c07 分片内。Lead 探针（chromium 1440x900）：wrapper.y=9081、popper.y=1006、popper style.top=-8074.95px、position=absolute、offsetParent=`fit-tooltip is-inline`。
+- 根因：`tooltip/use-floating.ts` 的 `update()` 先调 `computePosition`（`overlay/position.ts`，内含 flip + 夹取进视口 padding4），inline 分支再减锚原点转相对坐标。视口夹取只对标 teleport(fixed) 有意义；inline 锚在折叠线下方（top≈9081 > 视口高 900）时 y 先被夹到 ≈[4,869] 再减 rect.top → 巨大负 top。
+- 自身基准未暴露原因：locator 截图先 scrollIntoView 触发 scroll 重算使锚进入视口；fullPage 不滚动故暴露。（勘误补充：locator 对高于视口的分片居中滚动时首行触发器仍会越视口顶，旧 clamp 对其生效——见下文 visual 漂移。）
+
+### 修复方案（方案A，向后兼容）
+
+- `computePosition` 新增可选第 6 参 `options: FitPositionOptions`（`{ clampToViewport?: boolean }`，默认 true 保持原契约，既有 position.test.ts 全绿）。
+- `clampToViewport=false` 跳过视口适配（不 flip、不夹取），返回相对锚的原始方位坐标。
+- `use-floating.ts` 传 `{ clampToViewport: teleport() }`：inline=false 跳过、teleport=true 完全不变。
+- flip 一并跳过的理由：inline 浮层处于文档流、随文档滚动、与视口无关；保留 flip 会使画廊 bottom-start 面板误翻到 top 并被 c07-stage `overflow:hidden` 裁切，且使 inline 坐标随滚动抖动。跳过后相对坐标恒为小量且滚动不变。
+- ADR-005 契约扩展由 Lead 补记（本任务不改 ADR）。
+
+### 回归测试（TDD：修复前 FAIL → 修复后 PASS）
+
+- `overlay/__tests__/position.test.ts` › 「clampToViewport=false：跳过 flip 与视口夹取（inline 文档流定位，坐标不受视口约束）」：修复前 FAIL（bottom 被 flip+clamp 成 top/y856，期望 bottom/y9139）；修复后 PASS；并断言显式 true 与默认契约一致。
+- `tooltip/__tests__/tooltip.test.ts` › 「teleport=false 锚在折叠线下方：inline 相对坐标保持小量（不受视口夹取，浮层紧贴锚）」：mock 视口 1440x900、锚 top=9081、浮层 40x30；修复前 FAIL style.top=-8215px（期望 -34px）；修复后 PASS top=-34px / left=10px / data-placement=top。
+- 红→绿：修复前两文件 2 failed → 修复后 21/21 绿；全量 unit 618/618。
+
+### 浏览器证据（chromium 1440x900，整页画廊未滚动 scrollY=0）
+
+- 修复后探针：c07 分片 pageY=8972.95（高 1136）；tipWrapper pageY=9080.95（与 Lead ≈9081 一致）；tipPopper pageY=9050.95、style.top=-30px、position=absolute、offsetParent=`fit-tooltip is-inline` → 紧贴触发器、落在分片内（修复前 Lead 实测 popper.y=1006 / top=-8074.95px 飞页顶）。
+- popover 面板 pageY=9452.95 / top=40px、dropdown 菜单 pageY=9780.95 / top=40px，均在分片内；verdict 三项全 true。
+- 整页截图与探针 JSON 存系统临时目录 c07-evidence/（不入库）；临时接线 app.vue 验证后已 git checkout 还原，无残留服务进程。
+
+### 门禁复跑（修复时）
+
+| 门禁 | 结果 |
+| --- | --- |
+| lint | ✅ 0 warning / 0 error（454 文件） |
+| format:check | ✅ 576 文件全过 |
+| typecheck | ✅ exit 0 |
+| test:unit（全量） | ✅ 618/618（49 文件；616 基线 + 2 回归） |
+| build:ui（幂等） | ✅ 28 组件；生成产物零漂移 |
+| test:package / test:treeshake（串行） | ✅ 48/48 · 8/8 |
+| e2e c07 定向（3 浏览器 × 4 视口） | ✅ 132/132（含贴边 flip，teleport 零回归） |
+| a11y c07 定向 | ✅ 27/27 |
+| visual c07 定向 | ⚠️ 2 失败＝预期漂移（见下，非回归） |
+
+### visual c07 漂移披露（基准再生交由 Lead）
+
+- 修复后 visual c07 2 失败（71277 / 65151 像素）。对照实验：暂存修复两文件以旧代码复跑 → 2/2 绿，确证漂移 100% 由「移除 inline clamp」引起，非接线/滚动差异。
+- 机制：locator 截图把高于视口（900）的分片（1136）居中滚动，首行触发器越视口顶；旧代码把越顶 inline 浮层夹回视口（与触发器重叠＝旧基准编码的 clamp 伪影）；新代码按语义不再夹取，浮层回自然方位。diff 集中于首行 top/left/right/top-start/top-end，bottom 方位不变。
+- 新渲染经探针与 actual 截图目验正确（各方位紧贴触发器、无重叠）。
+- c07 基准 PNG 位于 `tests/visual/__snapshots__/visual-chromium/`，在本修复任务 allowed_paths 之外，不擅自重生成；**交由 Lead 合并后再生 c07 基准**（限定 c07 过滤，禁全量 -u）。属修复的预期视觉变化，非回归。
