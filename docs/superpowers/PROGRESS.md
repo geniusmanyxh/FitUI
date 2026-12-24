@@ -48,6 +48,17 @@ C07 已 ACCEPTED + minor 修复完毕待合并；C09 Lead 核验进行中；C10 
   Lead 范围核验：57 文件全在 allowed_paths、app.vue 零提交、工作区干净。
   新教训：后台代理可能中途死亡且无通知——长时间无磁盘活动+无进程即判死，
   派接管代理从磁盘续做（禁盲目重跑覆盖）。
+- **C10 评审与修复（完结，待 Lead 终验）**：独立评审（全新代理 1e11b1fd）
+  ACCEPTED 0 major/6 minor（报告 b5b45fd，抽查 unit 78/e2e 13/a11y 20/visual 2
+  全绿，20 条对照逐条实证无假等价）。resume 接管代理修复 3 提交 tip **ddfc754**
+  （折叠态 open 守卫、下拉层级经 nextZIndex、注销风格统一、报告披露补全
+  defaultActive/ellipsis/icon 三项、tabs#8 定性不适用）。自报 unit 642、
+  e2e 定向 26/26、a11y 20、visual 2 基准零改动。Lead 范围核验 7 文件全在
+  allowed_paths。**Lead 全量复跑后台进行中**（gate-logs/lead-c10.log，
+  5335/5345，临时接线跑完自动还原）。
+- 代理 ID 补记：C09 评审=f32bae51-b479-4584-8ee3-38149e9a6807、
+  C10 接管开发=68982776-e775-4000-85b2-ca59f1910b5f、
+  C10 评审=1e11b1fd-16d0-4aad-9eca-b8ddfd82f1a3。
 - 代理 ID：C07 开发=96fa249e-5450-485f-919f-bb9e538f6214、
   C07 评审=96554cec-c218-4240-ad42-b3db0dc3d294、
   C09 开发=53c18033-3e6d-420d-8602-0058f67602a8、
@@ -77,7 +88,7 @@ C07 已 ACCEPTED + minor 修复完毕待合并；C09 Lead 核验进行中；C10 
 | C08     | Alert/Message/Notification+Host                   | ACCEPTED（已合并 9bfb392，verify 14/14；worktree 已回收）                            | fit2/c08-feedback@0a28293                 |
 | C07     | Tooltip/Popover/Dropdown+Menu/Item                | ACCEPTED+minor 修复（tip 84e1030，Lead 全量复跑全绿，待合并）                        | fit2/c07-popup@84e1030 · .worktrees/c07   |
 | C09     | Table/Pagination+benchmark                        | ACCEPTED（评审 1 major/7 minor 已修复，tip deb24ff，Lead 复跑全绿 unit 634，待合并） | fit2/c09-table@deb24ff · .worktrees/c09   |
-| C10     | Menu/Tabs+TabPane/Breadcrumb+Item                 | 开发完成（接管续做 tip 08c5f7e），Lead 范围核验过，独立评审派发中                    | fit2/c10-nav@08c5f7e · .worktrees/c10     |
+| C10     | Menu/Tabs+TabPane/Breadcrumb+Item                 | ACCEPTED+minor 修复（tip ddfc754），Lead 全量复跑进行中                              | fit2/c10-nav@ddfc754 · .worktrees/c10     |
 | C11     | 其余基础组件批次                                  | BACKLOG                                                                              | 见任务卡                                  |
 | A01-A03 | AI 组件                                           | BACKLOG                                                                              | 见任务卡                                  |
 | D03-D05 | 文档总览/AI 文档/主题编辑器                       | BACKLOG                                                                              | 见任务卡                                  |

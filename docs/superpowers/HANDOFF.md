@@ -3,18 +3,25 @@
 ## 阶段 4A 进行中（恢复必读，最新状态）
 
 - **实时进展以 PROGRESS「阶段 4A 进展」为准**（含三任务 tip/门禁实测/代理 ID）。
-  概要：C07 ACCEPTED+minor 修复 tip 84e1030 待合并（Lead 全量复跑全绿：
-  unit 616、e2e 132、a11y 27、visual 2）；C09 tip 62fa5ac Lead 静态全绿
-  （unit 630），浏览器复跑进行中；C10 开发中（重派代理 launch 报 5300002
-  但实际执行，已有 3 提交，禁重派防并发覆盖战）。
-- **4A 剩余流程**：C09 浏览器判决→C09 独立评审（全新代理）→C10 完成核验+评审
-  →修复→串行 --no-ff 合并 C07→C09→C10（生成产物冲突 checkout --theirs +
-  build:ui/ai 重生成并集，增量核验条目数）→接线 sections/c0X.vue 入 app.vue
+  概要：三任务评审全部完结——C07 ACCEPTED tip 84e1030（Lead 全量复跑全绿
+  unit 616/e2e 132/a11y 27/visual 2）；C09 ACCEPTED tip deb24ff（评审 1 major/
+  7 minor 已修复，Lead 全量复跑全绿 unit 634/e2e 84/a11y 14/visual 2）；
+  C10 ACCEPTED+minor 修复 tip ddfc754（评审 0 major/6 minor 已修复，自报
+  unit 642/e2e 156/a11y 20/visual 2，**Lead 全量复跑后台进行中**，日志
+  .worktrees/c10/gate-logs/lead-c10.log，判决看 EXIT 全 0+LEAD_C10_DONE+
+  app.vue 还原+工作区干净）。
+- **4A 剩余流程**：C10 Lead 复跑判决→串行 --no-ff 合并 C07→C09→C10（生成产物
+  冲突 checkout --theirs + build:ui/ai 重生成并集，增量核验条目数；合并预演
+  C07/C09 对 62d219b 零冲突）→接线 sections/c07|c09|c10.vue 入 app.vue
   （Lead 专属）→整页基准重生成（先删 gallery/playground 明暗 4 PNG 再
   --update-snapshots，1.66 默认 missing 只补缺；像素判决用 playwright-core
   内置 PNG，脚本放 Temp）→门禁+verify→回收 worktree→4B（C11/D03/Q01，
   任务卡就绪；Q01 预批准 playwright globalSetup；端口 C11 5116/5336/5346、
   D03 5117/5337/5347 preview5357、Q01 5118/5338/5348）。
+- **4A 新教训**：①后台代理可能中途死亡且无通知（C10 二派 5h 无磁盘活动+无
+  进程判死，ID 未知无法 resume）——派接管代理从磁盘现状续做；②test:package
+  与 treeshake 禁并行（共享 build-probe 产物竞争）；③复跑脚本 trap 还原
+  app.vue 须先 cd 回 worktree 根（相对路径陷阱，C09 首跑踩坑已手动还原）。
 - **3B 已验收存档**：C05 67a95ac / C06 1c10cf6 / C08 9bfb392，门禁 e2e 1320 +
   a11y 92 + visual 17、verify 14/14、unit 562。c08 留 inert 空目录壳
   （ACL EPERM，勿再尝试清理）。3B 代理 ID 见 PROGRESS 历史节。
