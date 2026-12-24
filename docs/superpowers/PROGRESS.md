@@ -4,7 +4,8 @@
 
 **阶段 4A 合并+接线+基准重生成完成，全量 verify 进行中**：C07/C09/C10 已全部
 串行 --no-ff 合并并接线（unit 768→770）；C07 inline 视口夹取缺陷修复 f9251df
-已合并（1540a1e）；6 张基准重生成判决通过（073acad）。待：verify 14 步→回收→4B。
+已合并（1540a1e）；6 张基准重生成判决通过（073acad）；ADR-005 契约扩展已补记
+（8e66a7d）。4B worktree/分支/依赖预备中。待：verify 判决→回收→4B 派发。
 历史：3B 权威验收通过（C05 67a95ac / C06 1c10cf6 / C08 9bfb392，接线
 1ef2c52/d2c4222/1ecf3d7，a11y 竞态修正 7cefdb6，基准重生成 30c33dd；
 门禁 e2e 1320/1320 + a11y 92/92 + visual 17/17；verify 14/14 PASS；unit 562）。
@@ -83,7 +84,8 @@
   f9251df（74ad7c8 修复+回归测试、f9251df 报告勘误）：computePosition 增可选第 6 参
   options.clampToViewport（默认 true 保契约），inline 传 false 跳过 flip+夹取；
   teleport 不变。回归测试修复前 FAIL（top=-8215px）→PASS（top=-34px）；unit 618（c07
-  worktree）/770（integration）。Lead 合并 1540a1e 零冲突。**ADR-005 契约扩展待补记**。
+  worktree）/770（integration）。Lead 合并 1540a1e 零冲突。
+  **ADR-005 契约扩展已补记（8e66a7d，第 8 节第 4 条）**。
 - **基准重生成判决 073acad**：先删 c07 明暗+整页 4 共 6 PNG，--update-snapshots=missing
   只补缺（23 passed，仅 6 变更，组件分片基准未动=匹配）。像素判决：整页 gallery 顶部
   飞页顶伪影消除；重叠区差异仅中部 11px（c05 textarea 边框/缩放手柄亚像素漂移，目视
@@ -92,9 +94,16 @@
 - **教训**：裸 --update-snapshots 会改写非目标基准（首跑误改 16 张组件分片），重生成
   必须显式 =missing 且先删目标 PNG；整页 fullPage 截图不滚动，会暴露 locator 截图
   （先滚入视口）掩盖的 inline 定位缺陷。
-- 后续：全量 verify 14 步（浏览器沙箱外后台）→回收 c07/c09/c10 worktree→4B
+- 后续：全量 verify 14 步（浏览器沙箱外后台，**日志在 v2/gate-logs/4a-verify.log**，
+  cwd=v2 相对重定向所致）→回收 c07/c09/c10 worktree（已核验干净+0 未合并）→4B
   （C11/D03/Q01，端口 C11 5116/5336/5346、D03 5117/5337/5347 preview5357、
   Q01 5118/5338/5348；Q01 预批准 globalSetup）。
+- **4B 预备（Lead）**：worktree .worktrees/{c11,d03,q01} 已建（分支
+  fit2/c11-select、fit2/d03-docs-core、fit2/q01-e2e，base=8e66a7d），依赖后台
+  串行安装。协调要点：C11 并行未合并——Q01 矩阵 Select/CodeBlock 17 条先按
+  旧源码审计标「待 C11 合并复核」、Form+Input+Select 场景 Select 部分留待
+  resume 补完；D03 覆盖率以 inventory 34 目录为准，select/code-block 开发期
+  标 pending，Lead 合并 C11 后复跑须 100%。
 
 ## 任务状态总览
 

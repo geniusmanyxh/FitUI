@@ -1,19 +1,30 @@
 # HANDOFF — FitUI 2.0 会话交接
 
-## 阶段 4A 进行中（恢复必读，最新状态）
+## 阶段 4A 收尾 + 4B 预备（恢复必读，最新状态）
 
 - **实时进展以 PROGRESS「阶段 4A 进展」为准**。概要：4A 三任务已全部合并+接线+
-  基准重生成判决通过。integration tip **073acad**（unit 770/770）。
+  基准重生成判决通过；**ADR-005 契约扩展已补记（8e66a7d，第 8 节第 4 条
+  computePosition options.clampToViewport）**。integration tip **8e66a7d**。
   合并链：C07 cbe4f88→接线 7d1c934；C09 6c5a55a→接线 499ac63；C10 14bc595→
   接线 06c0059；C07 inline 缺陷修复 f9251df→合并 1540a1e；基准重生成 073acad。
-- **C07 inline 视口夹取缺陷已修复**（Lead 整页验收发现）：computePosition 增
-  options.clampToViewport（默认 true），inline 传 false；回归测试 FAIL→PASS；
-  **ADR-005 契约扩展待 Lead 补记**。修复代理 ID a8124e93-ae5a-4bda-84b3-f9f724527aba。
-- **4A 剩余流程**：⑤全量 verify 14 步（浏览器沙箱外后台；e2e 全矩阵/a11y/visual
-  含组件分片基准匹配核查）→⑥回收 c07/c09/c10 worktree（干净+0 未合并核验，残留用
-  cmd rmdir /s /q "\\?\<路径>" 沙箱外；c08 inert 壳勿再清）→⑦4B 派发（C11/D03/Q01，
-  任务卡就绪；Q01 预批准 playwright globalSetup+tests/e2e/global-setup.ts；
-  端口 C11 5116/5336/5346、D03 5117/5337/5347 preview5357、Q01 5118/5338/5348）。
+- **全量 verify 14 步后台运行中**（command_id=xujosztugd，04:08 启动，沙箱外）：
+  **日志实际在 `v2/gate-logs/4a-verify.log`**（命令 cwd=v2，相对路径重定向；
+  不在 integration/gate-logs/）。结尾追加 VERIFY_EXIT=n。前 3 步已绿
+  （lint 0/0、format ✓、typecheck ✓）。等完成通知后 Read 判决，勿 poll。
+- **c07/c09/c10 回收条件已核验**：三 worktree 干净 + 0 未合并提交
+  （tip f9251df/deb24ff/ddfc754 全在 integration）。待 verify 判决后 remove
+  （残留用 cmd rmdir /s /q "\\?\<路径>" 沙箱外；c08 inert 壳勿再清）。
+- **4B 预备已完成**：worktree .worktrees/{c11,d03,q01} 已建，分支
+  fit2/c11-select / fit2/d03-docs-core / fit2/q01-e2e，base=8e66a7d；
+  依赖后台串行安装中（command_id=bsogegdisq，日志 output.log，结尾
+  INSTALL_ALL_OK）。任务卡 tasks/{C11,D03,Q01}.md 就绪；AGENTS.md 端口表已含
+  4B（C11 5116/5336/5346、D03 5117/5337/5347 preview5357、Q01 5118/5338/5348）。
+- **4B 派发协调要点（Lead 已定）**：Q01 预批准 playwright.config.ts 仅加
+  globalSetup + tests/e2e/global-setup.ts；**C11 并行未合并**——Q01 矩阵
+  Select/CodeBlock 17 条先按旧源码+计划审计标「待 C11 合并复核」，
+  Form+Input+Select 场景 Select 部分留待 Lead 合并 C11 后 resume 补完；
+  D03 覆盖率脚本以 inventory 34 目录为准，select/code-block 开发期标 pending，
+  Lead 合并 C11 后复跑须 100%。派发在 verify 判决+回收后，前台一条消息 3 Agent。
 - **基准重生成教训**：裸 --update-snapshots 会改写非目标基准（首跑误改 16 张组件
   分片，已还原）；重生成必须显式 =missing 且先删目标 PNG。整页 fullPage 不滚动会
   暴露 locator 截图掩盖的 inline 定位缺陷。像素判决脚本 Temp/fitui-4a-diff/{diff,diff2,crop,probe}.cjs。
