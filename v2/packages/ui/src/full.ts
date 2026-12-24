@@ -9,6 +9,7 @@ import { FitBreadcrumb, FitBreadcrumbItem } from './breadcrumb/index'
 import { FitButton, FitButtonGroup } from './button/index'
 import { FitCard } from './card/index'
 import { FitCheckbox, FitCheckboxGroup } from './checkbox/index'
+import { FitCodeBlock } from './code-block/index'
 import { FitConfigProvider } from './config-provider/index'
 import { FitDialog } from './dialog/index'
 import { FitDivider } from './divider/index'
@@ -28,6 +29,7 @@ import { FitPopover } from './popover/index'
 import { FitProgress } from './progress/index'
 import { FitRadio, FitRadioGroup } from './radio/index'
 import { FitResult } from './result/index'
+import { FitSelect } from './select/index'
 import { FitSkeleton, FitSkeletonItem } from './skeleton/index'
 import { FitSwitch } from './switch/index'
 import { FitTable } from './table/index'
@@ -49,6 +51,7 @@ export function install(app: App): void {
   app.component('FitCard', FitCard)
   app.component('FitCheckbox', FitCheckbox)
   app.component('FitCheckboxGroup', FitCheckboxGroup)
+  app.component('FitCodeBlock', FitCodeBlock)
   app.component('FitConfigProvider', FitConfigProvider)
   app.component('FitDialog', FitDialog)
   app.component('FitDivider', FitDivider)
@@ -81,6 +84,7 @@ export function install(app: App): void {
   app.component('FitRadio', FitRadio)
   app.component('FitRadioGroup', FitRadioGroup)
   app.component('FitResult', FitResult)
+  app.component('FitSelect', FitSelect)
   app.component('FitSkeleton', FitSkeleton)
   app.component('FitSkeletonItem', FitSkeletonItem)
   app.component('FitSwitch', FitSwitch)

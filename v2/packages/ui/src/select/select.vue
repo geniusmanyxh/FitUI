@@ -431,15 +431,15 @@ const describedByValue = computed(
 
 const comboboxAttrs = computed(() => ({
   id: comboboxId,
-  role: 'combobox',
-  'aria-haspopup': 'listbox',
-  'aria-expanded': open.value ? 'true' : 'false',
+  role: 'combobox' as const,
+  'aria-haspopup': 'listbox' as const,
+  'aria-expanded': open.value ? ('true' as const) : ('false' as const),
   'aria-controls': listboxId,
   'aria-activedescendant': open.value ? activeId.value : undefined,
-  'aria-disabled': disabled.value ? 'true' : undefined,
-  'aria-invalid': status.value === 'error' ? 'true' : undefined,
+  'aria-disabled': disabled.value ? ('true' as const) : undefined,
+  'aria-invalid': status.value === 'error' ? ('true' as const) : undefined,
   'aria-describedby': describedByValue.value,
-  'aria-required': required ? 'true' : undefined,
+  'aria-required': required ? ('true' as const) : undefined,
   'aria-label': label,
 }))
 // filterable 时 combobox 语义由内嵌 input 承载，外层 wrapper 仅作容器
