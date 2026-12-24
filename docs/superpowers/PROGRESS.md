@@ -16,29 +16,36 @@ C08 画廊 12/12 + a11y 52/52；C06 全链 unit 428/428、lint 0/0、typecheck �
 build:ui ✓、package 48/48、treeshake 8/8、e2e 132/132、a11y 57/57。
 各自 visual 明暗 2/2 与他人回归全过；各 worktree 4 个整页画廊/playground
 明暗失败均为临时接线的预期内容增长（基准归 Lead 合并后统一重生成，3A 先例）。
-三 app.vue 临时接线已 git checkout 还原，工作区干净（tips 不变）。
-待办：独立两轮评审（全新代理）→ minor 修复 →
-串行 --no-ff 合并（每次合并后重生成幂等 + 永久接线）→ 基准重生成 → 全量门禁 + verify
+三 app.vue 临时接线已 git checkout 还原，工作区干净。
+**独立评审+修复已完成**：C05 NEEDS_FIXES→修复后 tip 9caf22e；
+C06 ACCEPTED→minor 修复后 tip 75a1081；C08 ACCEPTED→minor 修复后 tip 0a28293。
+Lead 已核验 diff 范围+复跑静态门禁全绿。
+待办：串行 --no-ff 合并 C05→C06→C08（每次合并后重生成幂等 + 永久接线）→
+c03 a11y 动画竞态集成修正 → 基准重生成（先删 4 张整页 PNG）→ 全量门禁 + verify →
+回收 worktree → 3B 验收落盘
 
 ## 任务状态总览
 
-| 任务    | 内容                                              | 状态                                                                                 | 分支/Worktree                             |
-| ------- | ------------------------------------------------- | ------------------------------------------------------------------------------------ | ----------------------------------------- |
-| I00     | 阶段0：骨架/版本锁定/技术验证/规范/任务卡         | ACCEPTED                                                                             | fit2/integration · .worktrees/integration |
-| P01     | 构建系统、清单、Resolver、Vapor 自动导入、tarball | ACCEPTED（已合并，worktree 已注销）                                                  | fit2/p01-build@19cb7d9                    |
-| P02     | Tokens、暗色主题、ConfigProvider、useTheme        | ACCEPTED（已合并，worktree 已注销）                                                  | fit2/p02-theme@f68e3f3                    |
-| P03     | Vitest/Vapor 测试宿主/Playwright/视觉             | ACCEPTED（已合并，worktree 已注销）                                                  | fit2/p03-testing@2e50893                  |
-| C01     | Button/Icon/Divider 样板                          | ACCEPTED（已合并 4e84758，设计参考经 ADR-004 冻结；worktree 已回收）                 | fit2/c01-button@a914254                   |
-| D01     | VitePress 框架与分类隔离                          | ACCEPTED（已合并 2ad61d7；全矩阵 e2e 缺陷由 Lead 集成修正 214c6cd；worktree 已回收） | fit2/d01-docs-shell@27608f0               |
-| D02     | Playground/协议/主题基准                          | ACCEPTED（已合并 93bed12；worktree 已回收）                                          | fit2/d02-playground@1a1ba2d               |
-| C02     | Tag/Badge/Avatar/Progress                         | ACCEPTED（已合并 57122bf，复跑全绿；worktree 已回收）                                | fit2/c02-display@c0fd113 · .worktrees/c02 |
-| C03     | Card/Empty/Skeleton/Result                        | ACCEPTED（已合并 bcd34e3，复跑全绿；worktree 已回收）                                | fit2/c03-content@233e80f · .worktrees/c03 |
-| C04     | Checkbox/Radio/Switch/Form                        | ACCEPTED（已合并 8f300b3，复跑全绿；worktree 已回收）                                | fit2/c04-form@b5c9f04 · .worktrees/c04    |
-| C05-C11 | 其余基础组件批次                                  | BACKLOG                                                                              | 见任务卡                                  |
-| A01-A03 | AI 组件                                           | BACKLOG                                                                              | 见任务卡                                  |
-| D03-D05 | 文档总览/AI 文档/主题编辑器                       | BACKLOG                                                                              | 见任务卡                                  |
-| Q01-Q04 | E2E/性能/无障碍/视觉                              | BACKLOG                                                                              | 见任务卡                                  |
-| R01     | 迁移指南/发布说明/Changesets                      | BACKLOG                                                                              | 见任务卡                                  |
+| 任务        | 内容                                              | 状态                                                                                 | 分支/Worktree                             |
+| ----------- | ------------------------------------------------- | ------------------------------------------------------------------------------------ | ----------------------------------------- |
+| I00         | 阶段0：骨架/版本锁定/技术验证/规范/任务卡         | ACCEPTED                                                                             | fit2/integration · .worktrees/integration |
+| P01         | 构建系统、清单、Resolver、Vapor 自动导入、tarball | ACCEPTED（已合并，worktree 已注销）                                                  | fit2/p01-build@19cb7d9                    |
+| P02         | Tokens、暗色主题、ConfigProvider、useTheme        | ACCEPTED（已合并，worktree 已注销）                                                  | fit2/p02-theme@f68e3f3                    |
+| P03         | Vitest/Vapor 测试宿主/Playwright/视觉             | ACCEPTED（已合并，worktree 已注销）                                                  | fit2/p03-testing@2e50893                  |
+| C01         | Button/Icon/Divider 样板                          | ACCEPTED（已合并 4e84758，设计参考经 ADR-004 冻结；worktree 已回收）                 | fit2/c01-button@a914254                   |
+| D01         | VitePress 框架与分类隔离                          | ACCEPTED（已合并 2ad61d7；全矩阵 e2e 缺陷由 Lead 集成修正 214c6cd；worktree 已回收） | fit2/d01-docs-shell@27608f0               |
+| D02         | Playground/协议/主题基准                          | ACCEPTED（已合并 93bed12；worktree 已回收）                                          | fit2/d02-playground@1a1ba2d               |
+| C02         | Tag/Badge/Avatar/Progress                         | ACCEPTED（已合并 57122bf，复跑全绿；worktree 已回收）                                | fit2/c02-display@c0fd113 · .worktrees/c02 |
+| C03         | Card/Empty/Skeleton/Result                        | ACCEPTED（已合并 bcd34e3，复跑全绿；worktree 已回收）                                | fit2/c03-content@233e80f · .worktrees/c03 |
+| C04         | Checkbox/Radio/Switch/Form                        | ACCEPTED（已合并 8f300b3，复跑全绿；worktree 已回收）                                | fit2/c04-form@b5c9f04 · .worktrees/c04    |
+| C05         | Input/InputNumber/Textarea                        | 评审修复完成待合并（tip 9caf22e）                                                    | fit2/c05-input · .worktrees/c05           |
+| C06         | Dialog/Drawer/Loading+vLoading                    | 评审修复完成待合并（tip 75a1081）                                                    | fit2/c06-overlay · .worktrees/c06         |
+| C08         | Alert/Message/Notification+Host                   | 评审修复完成待合并（tip 0a28293）                                                    | fit2/c08-feedback · .worktrees/c08        |
+| C07/C09-C11 | 其余基础组件批次                                  | BACKLOG                                                                              | 见任务卡                                  |
+| A01-A03     | AI 组件                                           | BACKLOG                                                                              | 见任务卡                                  |
+| D03-D05     | 文档总览/AI 文档/主题编辑器                       | BACKLOG                                                                              | 见任务卡                                  |
+| Q01-Q04     | E2E/性能/无障碍/视觉                              | BACKLOG                                                                              | 见任务卡                                  |
+| R01         | 迁移指南/发布说明/Changesets                      | BACKLOG                                                                              | 见任务卡                                  |
 
 ## 已完成
 
@@ -333,7 +340,33 @@ integration；六个任务分支保留作存档。
   = 整页画廊 + playground 明暗基准（C05 高度 5925→7919 / 1573→1829、
   C08 5925→7155 / 1573→1765、C06 同模式）= 临时接线合法内容增长，非回归，
   Lead 合并后统一重生成（3A 先例）。三 app.vue 已还原、工作区干净、tips 不变
-  （C05 269872a / C06 9469485 / C08 91e18d3）。
+  （C05 269872a / C06 9469485 / C08 91e18d3）。判决落盘 6b9faf2。
+- **独立两轮评审（全新代理，报告在各分支）**：C05 NEEDS_FIXES（1 major：
+  InputNumber 空值 spinbutton 缺 aria-valuenow；4 minor）30ace0a；
+  C06 ACCEPTED（0 major/5 minor）b978e64；C08 ACCEPTED（0 major/2 minor）99a3edb。
+  偏差判决：C05 trigger:blur 记录项可接受；C06 快照路径/覆盖率基线/生成器建议
+  均可接受（full.ts vLoading 注册改进留阶段4+）；C08 阈值 0.002 可接受（建议
+  任务卡改引用常量）、内联图标留 R01、宿主破坏性标注充分。
+- **Lead 裁决修复（resume 原开发代理，已完成并磁盘核验）**：
+  C05 修 major-1（空值 role 降级 textbox+aria value 系列清理）+ minor-A
+  （Textarea 恢复原生 maxlength/minlength）+ 报告更正，5 提交 tip **9caf22e**
+  （670d35b/ea495b5/48f1a92/5a57a01/9caf22e；e2e 16→17 条、unit 77→79）；
+  C06 修 minor-1/2/5（注释更正/requestClose try-catch-finally 防 closing 卡死/
+  覆盖容器 aria-busy），minor-3/4 延后记录，3 提交 tip **75a1081**
+  （fae35be/6d9431a/75a1081；unit 55→57）；C08 修 minor-2（动态入队 2 用例
+  reducedMotion reduce），minor-1 延后 Q04，2 提交 tip **0a28293**（776448b/0a28293）。
+  Lead 核验：diff 全在 allowed_paths、工作区干净；复跑 C05 unit 452/452+lint 0/0+
+  typecheck ✓、C06 unit 430/430+lint 0/0+typecheck ✓、C08 lint 0/0+typecheck ✓。
+  修复代理自报浏览器证据：C05 e2e 17/17+a11y 55/55+visual 自身 2/2（PNG 未动）；
+  C06 e2e 11/11+a11y 57/57+visual 自身 2/2 零像素影响；C08 a11y 两遍 16/16 零 flaky。
+- **集成期待办（C08 代理观察，Lead 须处理）**：c03.spec.ts（a11y）扫描画廊整页
+  无等待，C08 永久接线后其静态 FitNotification 240ms 入场动画会致 axe 中途采样
+  对比度误报（3.79<4.5，首跑败重试过）。修正方向：c03 spec 启用 reducedMotion
+  或画廊静态摆拍禁动画（参照 c08 spec 修复先例）。
+- **合并后预期计数**：unit 562=373+79+57+53；e2e 1320=864+204+132+120
+  （C05 修复后 17 条×12）；a11y 92=36+19+21+16；visual 17=11+2×3。
+  基准重生成仅 4 张整页（画廊明暗+playground 明暗，先删再 --update-snapshots）；
+  c05/c06/c08 分片 PNG 与他人基准不动。
 
 ## 测试结果
 
