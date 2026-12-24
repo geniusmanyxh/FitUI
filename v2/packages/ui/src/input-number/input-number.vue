@@ -232,21 +232,22 @@ let inputNumberSeed = 0
         <path d="M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
       </svg>
     </button>
+    <!-- 空值降级 textbox：spinbutton 必需 aria-valuenow，且 textbox 不允许 value 系列 aria 属性 -->
     <input
       ref="input"
       class="fit-input-number__inner"
       :id="inputId"
       type="text"
       inputmode="decimal"
-      role="spinbutton"
+      :role="currentValue !== null ? 'spinbutton' : 'textbox'"
       :value="displayValue"
       :disabled="disabled"
       :readonly="readonly"
       :name="name"
       :placeholder="placeholder"
       :aria-label="label"
-      :aria-valuemin="Number.isFinite(min) ? String(min) : undefined"
-      :aria-valuemax="Number.isFinite(max) ? String(max) : undefined"
+      :aria-valuemin="currentValue !== null && Number.isFinite(min) ? String(min) : undefined"
+      :aria-valuemax="currentValue !== null && Number.isFinite(max) ? String(max) : undefined"
       :aria-valuenow="currentValue !== null ? String(currentValue) : undefined"
       :aria-invalid="status === 'error' ? 'true' : undefined"
       :aria-describedby="describedByValue"

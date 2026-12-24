@@ -46,16 +46,39 @@ function formItemContext(overrides: Partial<FitFormItemContext> = {}): FitFormIt
 }
 
 describe('FitInputNumber', () => {
-  it('默认渲染：md 尺寸 + spinbutton 语义 + 空值展示空串', () => {
+  it('默认渲染：md 尺寸 + 空值 textbox 语义 + 空值展示空串', () => {
     const h = mountVapor(FitInputNumber, { props: { modelValue: null, label: '数量' } })
     expect(root(h.container).classList.contains('fit-input-number--md')).toBe(true)
     const el = input(h.container)
-    expect(el.getAttribute('role')).toBe('spinbutton')
+    expect(el.getAttribute('role')).toBe('textbox')
     expect(el.getAttribute('inputmode')).toBe('decimal')
     expect(el.getAttribute('aria-label')).toBe('数量')
     expect(el.getAttribute('aria-valuenow')).toBeNull()
     expect(el.value).toBe('')
     expect(el.id).toMatch(/^fit-input-number-\d+$/)
+    h.unmount()
+  })
+
+  it('aria：空值 textbox 省略 value 属性，空→非空→空切换恢复/降级 spinbutton', async () => {
+    const h = mountVapor(FitInputNumber, { props: { modelValue: null, min: 0, max: 10 } })
+    const el = input(h.container)
+    // 空值：textbox 不允许 aria-valuenow/valuemin/valuemax（axe aria-required-attr / aria-allowed-attr）
+    expect(el.getAttribute('role')).toBe('textbox')
+    expect(el.getAttribute('aria-valuenow')).toBeNull()
+    expect(el.getAttribute('aria-valuemin')).toBeNull()
+    expect(el.getAttribute('aria-valuemax')).toBeNull()
+    // 非空：恢复 spinbutton + 完整 value 属性
+    await h.setProps({ modelValue: 2 })
+    expect(el.getAttribute('role')).toBe('spinbutton')
+    expect(el.getAttribute('aria-valuenow')).toBe('2')
+    expect(el.getAttribute('aria-valuemin')).toBe('0')
+    expect(el.getAttribute('aria-valuemax')).toBe('10')
+    // 再次清空：降级 textbox 并省略 value 属性
+    await h.setProps({ modelValue: null })
+    expect(el.getAttribute('role')).toBe('textbox')
+    expect(el.getAttribute('aria-valuenow')).toBeNull()
+    expect(el.getAttribute('aria-valuemin')).toBeNull()
+    expect(el.getAttribute('aria-valuemax')).toBeNull()
     h.unmount()
   })
 
