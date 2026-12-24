@@ -5,7 +5,11 @@
 - **3B 已合并验收**：C05 67a95ac / C06 1c10cf6 / C08 9bfb392（--no-ff 串行），
   接线 1ef2c52/d2c4222/1ecf3d7，a11y 竞态修正 7cefdb6，基准重生成 30c33dd。
   门禁 e2e 1320/1320 + a11y 92/92 + visual 17/17；verify 14/14 PASS；unit 562。
-  判决细节见 PROGRESS「阶段 3B 集成与验收记录」。c05/c06/c08 worktree 已回收。
+  判决细节见 PROGRESS「阶段 3B 集成与验收记录」。c05/c06/c08 worktree 元数据已注销；
+  c05/c06 目录清尽，c08 留 inert 空目录壳（ACL EPERM 保护壳，takeown 无效，已放弃强清，
+  不影响开发；勿再尝试清理）。
+- **4A worktree 已建**（base 6236839）：.worktrees/{c07,c09,c10}，分支
+  fit2/{c07-popup,c09-table,c10-nav}；pnpm install 串行进行中/完成（见各 v2/node_modules）。
 - **下一步=阶段 4A**：建 c07/c09/c10 worktree（base=3B 验收提交）+ pnpm install
   （frozen）→ 前台并行派 3 个 general-purpose 开发代理（一条消息三 Agent 调用）。
   任务卡 tasks/{C07,C09,C10}.md 就绪；必读 ADR-004 + ADR-005（§2 浮层契约/§6 纪律/

@@ -56,7 +56,10 @@ c05/c06/c08 worktree 已回收。阶段 4A 启动：c07/c09/c10 worktree 预建 
   全量 verify 14/14 PASS（VERIFY_EXIT=0）。gate-logs/3b-{e2e,a11y,visual-regen,verify}.log
   在磁盘（gitignore 不入库）。
 - c05/c06/c08 worktree 回收：干净 + 0 未合并核验后 remove + cmd `rmdir /s /q "\\?\<路径>"`
-  清残留（Windows junction/长路径先例）。
+  清残留（Windows junction/长路径先例）。c05/c06 目录已彻底清除；**c08 遗留 inert
+  空目录壳**（v2/packages/ui/src/*/style 与 src/vite，ACL EPERM、takeown/icacls 无效，
+  疑回收站保护壳）：git 元数据已注销、.worktrees/ 被 gitignore，不影响任何开发/门禁，
+  不再强清（禁暴力重试规则）。
 
 ## 已完成
 
