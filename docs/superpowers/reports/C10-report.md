@@ -9,7 +9,7 @@
 | 组件 | 源码 | 单测 | 示例 | 文档 |
 | --- | --- | --- | --- | --- |
 | FitTabs + FitTabPane | `v2/packages/ui/src/tabs/`（tabs.vue / tab-pane.vue / context.ts / icons.ts / types.ts / style / meta） | `__tests__/tabs.test.ts` 24 例 | basic / card / features | `apps/docs/components/tabs.md` |
-| FitMenu + FitMenuItem + FitSubMenu | `v2/packages/ui/src/menu/`（menu.vue / menu-item.vue / sub-menu.vue / menu-items.vue / context.ts / icons.ts / types.ts / style / meta） | `__tests__/menu.test.ts` 31 例 | basic / horizontal / collapse | `apps/docs/components/menu.md` |
+| FitMenu + FitMenuItem + FitSubMenu | `v2/packages/ui/src/menu/`（menu.vue / menu-item.vue / sub-menu.vue / menu-items.vue / context.ts / icons.ts / types.ts / style / meta） | `__tests__/menu.test.ts` 33 例 | basic / horizontal / collapse | `apps/docs/components/menu.md` |
 | FitBreadcrumb + FitBreadcrumbItem | `v2/packages/ui/src/breadcrumb/`（breadcrumb.vue / breadcrumb-item.vue / context.ts / types.ts / style / meta） | `__tests__/breadcrumb.test.ts` 23 例 | basic / custom | `apps/docs/components/breadcrumb.md` |
 
 - 画廊分片：`v2/tests/fixtures/component-gallery/src/sections/c10.vue`
@@ -56,6 +56,11 @@
 - hover 触发仅 horizontal 生效：mouseenter 立即展开、mouseleave 300ms 延迟收起。
 - horizontal 模式选中菜单项后自动收起全部已展开子菜单（浏览器验证发现下拉残留
   会遮挡后续内容并拦截 hover，修复于 select()；vertical 不受影响）。
+- horizontal 顶级下拉为页内绝对定位浮层：层级经冻结 overlay 模块 `nextZIndex()`
+  每次展开分配并内联（与 dialog/drawer/loading 先例一致，禁硬编码 z-index，
+  ADR-005§2；页内更高 stacking 内容不再遮挡下拉）。
+- 折叠态（collapse=true）open() 直接守卫返回：展开键/点击/hover 均不展开、
+  不 emit open，事件与视觉状态一致（评审 minor-4 修复，附回归单测）。
 - collapse：仅图标窄条 + 原生 `title` 提示（任务卡"折叠 tooltip 提示可选"，
   采用零依赖原生 title 方案），子菜单内容整体隐藏。
 
@@ -94,6 +99,18 @@
 - **旧 Menu `uniqueOpened` 语义收窄**：旧版展开时关闭**所有**已展开子菜单（跨层级），
   新版仅关闭**同级**（同 parent）其他子菜单（对齐 Element Plus 语义）。
   替代测试："uniqueOpened 展开时关闭同级其他子菜单"。
+- **旧 Menu `defaultActive` prop 更名 `modelValue`**（旧 FMenu/index.vue L62，初始激活项）：
+  2.0 统一 v-model 契约（`modelValue ?? localActive`），受控回流替代测试
+  "modelValue 受控激活"（menu.test.ts）。
+- **旧 Menu `ellipsis` prop 移除**（旧 L73）：新版 `.fit-menu__label` 恒省略号
+  （menu/style/index.css），无开关；长标签截断行为由样式恒定保证。
+- **旧 Menu `icon` 字符串图标名改结构化 `FitIconData`**（旧 `icon: 'home'` 字符串注册名）：
+  2.0 禁运行时 require/字符串图标注册表，图标为静态内联结构化数据（menu/icons.ts，
+  ADR-004§6），使用方经 `icon` prop / `#icon` 插槽传入 `FitIconData`。
+- **Tabs 单项 closable 语义增强**：旧版关闭图标需全局 `closable=true` 且单项
+  `closable !== false`（旧 FTabs/index.vue L41）；新版 `tab.closable ?? (closable || editable)`
+  允许单项 `closable: true` 在全局 false 时独立启用（增强型差异，非等价；
+  文档 tabs.md 已同步说明）。
 
 ### FMenu（7 条）
 
@@ -118,7 +135,7 @@
 | tabs#5 | should emit tabClick event when tab is clicked | 点击发出 tab-click；重复点击不重复 change | **破坏**：`tabClick` 更名 `tab-click`（kebab-case 统一） |
 | tabs#6 | should render scrollable tabs when scrollable prop is true | scrollable 渲染滚动容器类 | 行为保留（`is-scrollable` 类 + overflow-x） |
 | tabs#7 | should handle keydown events correctly | ArrowRight/ArrowLeft 循环切换，跳过 disabled | 行为保留并扩展 Home/End/Delete |
-| tabs#8 | should handle tabs without keys correctly | 无 key 的 tabs 数据正常渲染（新 API 仅 name 标识） | **破坏**：`default` 型更名 `line`；`border-card` 型与 `tabPosition` 移除（2.0 视觉规范仅 line/card 两型，替代测试覆盖两型渲染） |
+| tabs#8 | should handle tabs without keys correctly | 无 key 场景在新 API 下不适用（name 必填，key 移除由 tabs#3 覆盖）；保留渲染冒烟测试 | **破坏**：`default` 型更名 `line`；`border-card` 型与 `tabPosition` 移除（2.0 视觉规范仅 line/card 两型，两型渲染由"type=card 与 stretch 样式类"专测覆盖） |
 
 ### FBreadcrumb（5 条）
 
@@ -171,6 +188,21 @@
 | a11y `c10.spec.ts` | **20/20 通过**（29.5s） |
 | visual `c10.spec.ts` | **2/2 通过**（threshold: 0，16.2s，基准零改动，未触碰他人基准） |
 
+### 评审修复后复跑（6 条 minor 处置后，最终代码）
+
+| 门禁 | 结果 |
+| --- | --- |
+| `pnpm lint` | 0 warnings / 0 errors（459 文件） |
+| `pnpm typecheck`（vue-tsc） | 0 错误 |
+| `pnpm format:check` | 通过 |
+| `pnpm test:unit` 全量 | 47 测试文件 / **642/642 通过**（menu 33 / tabs 24 / breadcrumb 23 = 80，较修复前 +2 回归例） |
+| `pnpm build:ui` | 再生成后生成产物零 diff（幂等） |
+| `pnpm test:package` | 48/48 通过 |
+| `pnpm test:treeshake` | 8/8 通过 |
+| e2e `c10.spec.ts`（chromium-desktop-1440 + firefox-desktop-1440） | **26/26 通过**（1.3m）。首跑 collapse 用例失败：原断言依赖"折叠态点击仍记录展开意图"的旧行为，与 minor-4 修复语义冲突；更新断言为"折叠态点击不展开、还原后需再次点击"后复跑通过 |
+| a11y `c10.spec.ts`（a11y-chromium 全量） | **20/20 通过**（29.8s） |
+| visual `c10.spec.ts`（visual-chromium 全量） | **2/2 通过**（17.0s，未加 --update-snapshots，入库基准直接命中，零基准改动；下拉层级变更不影响静态摆拍） |
+
 ## 5. 偏差与遗留
 
 ### 5.1 浏览器验证发现并修复的 3 个真实 bug（均附回归单测）
@@ -200,3 +232,16 @@
 - 旧 API 破坏性变更（theme/router/activeKey/separatorIcon 等移除或更名）
   已在 §3 逐条说明并给出替代测试，无假等价。
 - `app.vue` 仅临时接线自检，交付前已 `git checkout` 还原，未提交。
+
+### 5.3 独立评审（ACCEPTED，0 major / 6 minor，C10-review.md @ b5b45fd）修复记录
+
+| minor | 处置 |
+| --- | --- |
+| minor-1 迁移披露缺口 | §3 全局破坏性清单补 3 项：`defaultActive`→`modelValue`、`ellipsis` 移除、`icon` 字符串→结构化 `FitIconData`（均附替代路径说明） |
+| minor-2 Tabs 单项 closable 语义差异 | §3 全局清单补增强型差异说明；docs/components/tabs.md 同步补一句（保留新语义：增强行为已有测试，回退旧语义成本高且倒退） |
+| minor-3 下拉硬编码 z-index:10 | 改用冻结 overlay `nextZIndex()` 每次展开分配并内联（对照 dialog/drawer/loading 先例）；CSS 移除硬编码并注释；补单测断言 ≥2001 且重开递增、vertical 不内联 |
+| minor-4 折叠态仍 emit open | menu.vue open() 增加 collapse 守卫；补单测（折叠态展开键/点击不 emit，解除折叠恢复） |
+| minor-5 tabs#8 替代测试断言弱 | 采纳评审建议：§3 对照表该行改为"场景在新 API 下不适用，key 移除由 tabs#3 覆盖"，两型渲染由专测覆盖（不改测试） |
+| minor-6 sub-menu 注销风格不一致 | 统一为 `if (menu)` 内成对注册/注销（与 menu-item/breadcrumb-item/tab-pane 一致），timer 清理独立 onUnmounted，功能不变 |
+
+修复后复跑证据见 §4"评审修复后复跑"。

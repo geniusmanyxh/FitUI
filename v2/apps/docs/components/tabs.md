@@ -38,6 +38,8 @@ import '@geniusmanyxh/fit-ui/style'
 
 - `closable` 显示关闭图标（可被单项 `closable` 覆盖），`addable` 显示新增按钮，
   `editable` 同时启用两者；组件只发 `tab-remove` / `tab-add` 事件，增删数据由使用方维护。
+  单项 `closable: true` 可在全局 `closable: false` 时独立启用该项关闭图标
+  （旧版需全局开启才生效，2.0 为增强型语义差异）。
 - `lazy` 面板首次激活才渲染，之后保持挂载（`v-show` 切换，不销毁）；
   未激活过的 lazy 面板不设置 `aria-controls` 关联。
 - `beforeLeave(newName, oldName)` 返回 `false`（或 resolve `false`）可阻断切换，支持异步。
