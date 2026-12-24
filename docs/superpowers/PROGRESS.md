@@ -22,8 +22,10 @@ C07 已 ACCEPTED + minor 修复完毕待合并；C09 Lead 核验进行中；C10 
   迁移对照/10 条破坏性变更/benchmark 三轮实测）。开发代理首轮提前收工（报告草稿
   未提交、声称的后台二轮进程已消失），resume 后补完二轮并.commit。
   Lead 静态复跑全绿：lint 0/0、format ✓、typecheck ✓、unit 630/630（46 文件）、
-  build:ui 幂等、package 48/48、treeshake 8/8、docs:build ✓。浏览器复跑进行中
-  （临时接线 C09Section，5334/5344）。范围核验：benchmark 全部新增文件
+  build:ui 幂等、package 48/48、treeshake 8/8、docs:build ✓。浏览器复跑全绿：
+  e2e 84/84（3.1m）、a11y 14/14、visual 2/2（5334/5344，临时接线已还原，
+  工作区干净，gate-logs/lead-c09-browser.log）。范围核验：43 文件全在
+  allowed_paths；benchmark 全部新增文件
   （run-table.mjs/table.html/table-entry.ts/scenarios 三件）、基准仅 c09 两张。
   偏差披露：全局 Branch 82.39%<85 为基线遗留（C09 目录达标）；benchmark sort
   P95 离群疑 GC（中位数稳定 ~79-82ms）；pnpm test:e2e 位置参数过滤不生效须
@@ -60,7 +62,7 @@ C07 已 ACCEPTED + minor 修复完毕待合并；C09 Lead 核验进行中；C10 
 | C06     | Dialog/Drawer/Loading+vLoading                    | ACCEPTED（已合并 1c10cf6，verify 14/14；worktree 已回收）                            | fit2/c06-overlay@75a1081                  |
 | C08     | Alert/Message/Notification+Host                   | ACCEPTED（已合并 9bfb392，verify 14/14；worktree 已回收）                            | fit2/c08-feedback@0a28293                 |
 | C07     | Tooltip/Popover/Dropdown+Menu/Item                | ACCEPTED+minor 修复（tip 84e1030，Lead 全量复跑全绿，待合并）                        | fit2/c07-popup@84e1030 · .worktrees/c07   |
-| C09     | Table/Pagination+benchmark                        | 开发完成（tip 62fa5ac），Lead 静态复跑全绿，浏览器核验中                             | fit2/c09-table@62fa5ac · .worktrees/c09   |
+| C09     | Table/Pagination+benchmark                        | Lead 全量复跑全绿（unit 630/e2e 84/a11y 14/visual 2），独立评审派发中                | fit2/c09-table@62fa5ac · .worktrees/c09   |
 | C10     | Menu/Tabs+TabPane/Breadcrumb+Item                 | 开发中（3 提交，重派代理实际执行）                                                   | fit2/c10-nav · .worktrees/c10             |
 | C11     | 其余基础组件批次                                  | BACKLOG                                                                              | 见任务卡                                  |
 | A01-A03 | AI 组件                                           | BACKLOG                                                                              | 见任务卡                                  |
