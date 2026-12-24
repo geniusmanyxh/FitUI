@@ -5,6 +5,7 @@ import './style'
 import { FitAlert } from './alert/index'
 import { FitAvatar } from './avatar/index'
 import { FitBadge } from './badge/index'
+import { FitBreadcrumb, FitBreadcrumbItem } from './breadcrumb/index'
 import { FitButton, FitButtonGroup } from './button/index'
 import { FitCard } from './card/index'
 import { FitCheckbox, FitCheckboxGroup } from './checkbox/index'
@@ -18,6 +19,7 @@ import { FitIcon, registerIcons, getRegisteredIcon } from './icon/index'
 import { FitInput } from './input/index'
 import { FitInputNumber } from './input-number/index'
 import { FitLoading, vLoading } from './loading/index'
+import { FitMenu, FitMenuItem, FitSubMenu } from './menu/index'
 import { FitMessage, FitMessageHost, useMessage } from './message/index'
 import { FitNotification, FitNotificationHost, useNotification } from './notification/index'
 import { FitProgress } from './progress/index'
@@ -25,6 +27,7 @@ import { FitRadio, FitRadioGroup } from './radio/index'
 import { FitResult } from './result/index'
 import { FitSkeleton, FitSkeletonItem } from './skeleton/index'
 import { FitSwitch } from './switch/index'
+import { FitTabs, FitTabPane } from './tabs/index'
 import { FitTag } from './tag/index'
 import { FitTextarea } from './textarea/index'
 
@@ -34,6 +37,8 @@ export function install(app: App): void {
   app.component('FitAlert', FitAlert)
   app.component('FitAvatar', FitAvatar)
   app.component('FitBadge', FitBadge)
+  app.component('FitBreadcrumb', FitBreadcrumb)
+  app.component('FitBreadcrumbItem', FitBreadcrumbItem)
   app.component('FitButton', FitButton)
   app.component('FitButtonGroup', FitButtonGroup)
   app.component('FitCard', FitCard)
@@ -53,6 +58,9 @@ export function install(app: App): void {
   app.component('FitInputNumber', FitInputNumber)
   app.component('FitLoading', FitLoading)
   app.component('vLoading', vLoading)
+  app.component('FitMenu', FitMenu)
+  app.component('FitMenuItem', FitMenuItem)
+  app.component('FitSubMenu', FitSubMenu)
   app.component('FitMessage', FitMessage)
   app.component('FitMessageHost', FitMessageHost)
   app.component('useMessage', useMessage)
@@ -66,6 +74,8 @@ export function install(app: App): void {
   app.component('FitSkeleton', FitSkeleton)
   app.component('FitSkeletonItem', FitSkeletonItem)
   app.component('FitSwitch', FitSwitch)
+  app.component('FitTabs', FitTabs)
+  app.component('FitTabPane', FitTabPane)
   app.component('FitTag', FitTag)
   app.component('FitTextarea', FitTextarea)
 }

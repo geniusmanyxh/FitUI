@@ -33,6 +33,16 @@
       "status": "stable"
     },
     {
+      "name": "FitBreadcrumb",
+      "dir": "breadcrumb",
+      "category": "nav",
+      "description": "面包屑：separator prop/插槽、to/href 链接、可选 router 注入与末项当前页语义",
+      "exports": ["FitBreadcrumb", "FitBreadcrumbItem"],
+      "docs": "components/breadcrumb",
+      "examples": ["basic", "custom"],
+      "status": "stable"
+    },
+    {
       "name": "FitButton",
       "dir": "button",
       "category": "basic",
@@ -163,6 +173,16 @@
       "status": "stable"
     },
     {
+      "name": "FitMenu",
+      "dir": "menu",
+      "category": "nav",
+      "description": "导航菜单：vertical/horizontal、折叠、递归子菜单（uniqueOpened/hover）、v-model 激活跟踪与键盘导航",
+      "exports": ["FitMenu", "FitMenuItem", "FitSubMenu"],
+      "docs": "components/menu",
+      "examples": ["basic", "horizontal", "collapse"],
+      "status": "stable"
+    },
+    {
       "name": "FitMessage",
       "dir": "message",
       "category": "feedback",
@@ -230,6 +250,16 @@
       "exports": ["FitSwitch"],
       "docs": "components/switch",
       "examples": ["basic", "features"],
+      "status": "stable"
+    },
+    {
+      "name": "FitTabs",
+      "dir": "tabs",
+      "category": "nav",
+      "description": "标签页：数据驱动与 FitTabPane 注册双模式、line/card 两型、键盘循环切换、lazy 渲染与切换守卫",
+      "exports": ["FitTabs", "FitTabPane"],
+      "docs": "components/tabs",
+      "examples": ["basic", "card", "features"],
       "status": "stable"
     },
     {

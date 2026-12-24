@@ -144,7 +144,32 @@
         "status": "stable"
       }
     ],
-    "nav": [],
+    "nav": [
+      {
+        "name": "FitBreadcrumb",
+        "dir": "breadcrumb",
+        "docs": "components/breadcrumb",
+        "description": "面包屑：separator prop/插槽、to/href 链接、可选 router 注入与末项当前页语义",
+        "examples": ["basic", "custom"],
+        "status": "stable"
+      },
+      {
+        "name": "FitMenu",
+        "dir": "menu",
+        "docs": "components/menu",
+        "description": "导航菜单：vertical/horizontal、折叠、递归子菜单（uniqueOpened/hover）、v-model 激活跟踪与键盘导航",
+        "examples": ["basic", "horizontal", "collapse"],
+        "status": "stable"
+      },
+      {
+        "name": "FitTabs",
+        "dir": "tabs",
+        "docs": "components/tabs",
+        "description": "标签页：数据驱动与 FitTabPane 注册双模式、line/card 两型、键盘循环切换、lazy 渲染与切换守卫",
+        "examples": ["basic", "card", "features"],
+        "status": "stable"
+      }
+    ],
     "feedback": [
       {
         "name": "FitAlert",

@@ -30,6 +30,8 @@
     "./avatar/style.css": "./src/avatar/style/index.css",
     "./badge": "./src/badge/index.ts",
     "./badge/style.css": "./src/badge/style/index.css",
+    "./breadcrumb": "./src/breadcrumb/index.ts",
+    "./breadcrumb/style.css": "./src/breadcrumb/style/index.css",
     "./button": "./src/button/index.ts",
     "./button/style.css": "./src/button/style/index.css",
     "./card": "./src/card/index.ts",
@@ -56,6 +58,8 @@
     "./input-number/style.css": "./src/input-number/style/index.css",
     "./loading": "./src/loading/index.ts",
     "./loading/style.css": "./src/loading/style/index.css",
+    "./menu": "./src/menu/index.ts",
+    "./menu/style.css": "./src/menu/style/index.css",
     "./message": "./src/message/index.ts",
     "./message/style.css": "./src/message/style/index.css",
     "./notification": "./src/notification/index.ts",
@@ -70,6 +74,8 @@
     "./skeleton/style.css": "./src/skeleton/style/index.css",
     "./switch": "./src/switch/index.ts",
     "./switch/style.css": "./src/switch/style/index.css",
+    "./tabs": "./src/tabs/index.ts",
+    "./tabs/style.css": "./src/tabs/style/index.css",
     "./tag": "./src/tag/index.ts",
     "./tag/style.css": "./src/tag/style/index.css",
     "./textarea": "./src/textarea/index.ts",
@@ -111,6 +117,11 @@
         "import": "./dist/badge/index.js"
       },
       "./badge/style.css": "./dist/badge/style.css",
+      "./breadcrumb": {
+        "types": "./dist/breadcrumb/index.d.ts",
+        "import": "./dist/breadcrumb/index.js"
+      },
+      "./breadcrumb/style.css": "./dist/breadcrumb/style.css",
       "./button": {
         "types": "./dist/button/index.d.ts",
         "import": "./dist/button/index.js"
@@ -176,6 +187,11 @@
         "import": "./dist/loading/index.js"
       },
       "./loading/style.css": "./dist/loading/style.css",
+      "./menu": {
+        "types": "./dist/menu/index.d.ts",
+        "import": "./dist/menu/index.js"
+      },
+      "./menu/style.css": "./dist/menu/style.css",
       "./message": {
         "types": "./dist/message/index.d.ts",
         "import": "./dist/message/index.js"
@@ -211,6 +227,11 @@
         "import": "./dist/switch/index.js"
       },
       "./switch/style.css": "./dist/switch/style.css",
+      "./tabs": {
+        "types": "./dist/tabs/index.d.ts",
+        "import": "./dist/tabs/index.js"
+      },
+      "./tabs/style.css": "./dist/tabs/style.css",
       "./tag": {
         "types": "./dist/tag/index.d.ts",
         "import": "./dist/tag/index.js"
