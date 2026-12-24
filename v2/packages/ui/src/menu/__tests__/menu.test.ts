@@ -261,6 +261,44 @@ describe('FitMenu 数据驱动模式（items 递归注册）', () => {
     h.unmount()
   })
 
+  it('collapse 时展开键与点击均不展开、不 emit open（事件与视觉一致，minor-4 回归）', async () => {
+    const h = mountVapor(FitMenu, { props: { items, collapse: true } })
+    const title = byText(h.container, '系统设置')
+    title.focus()
+    key(title, 'ArrowRight')
+    title.click()
+    await h.rerender()
+    expect(h.emitted().open).toBeUndefined()
+    const list = h.container.querySelector('.fit-menu__submenu-list') as HTMLElement
+    expect(list.style.display).toBe('none')
+    // 解除折叠后恢复正常展开
+    await h.setProps({ collapse: false })
+    byText(h.container, '系统设置').click()
+    await h.rerender()
+    expect(h.emitted().open?.[0]).toEqual(['3'])
+    h.unmount()
+  })
+
+  it('horizontal 顶级下拉层级经 nextZIndex 分配（≥2001），重开递增；vertical 不内联', async () => {
+    const h = mountVapor(FitMenu, {
+      props: { items, mode: 'horizontal', defaultOpeneds: ['3'] },
+    })
+    const list = h.container.querySelector('.fit-menu__submenu-list') as HTMLElement
+    const first = Number(list.style.zIndex)
+    expect(first).toBeGreaterThanOrEqual(2001)
+    const title = byText(h.container, '系统设置')
+    title.click()
+    await h.rerender()
+    title.click()
+    await h.rerender()
+    expect(Number(list.style.zIndex)).toBeGreaterThan(first)
+    h.unmount()
+    const v = mountVapor(FitMenu, { props: { items, defaultOpeneds: ['3'] } })
+    const vList = v.container.querySelector('.fit-menu__submenu-list') as HTMLElement
+    expect(vList.style.zIndex).toBe('')
+    v.unmount()
+  })
+
   it('键盘 vertical：ArrowDown/ArrowUp 循环移动焦点，跳过 disabled 与隐藏项；Home/End 首尾', async () => {
     const withDisabled: FitMenuItemData[] = [
       { key: '1', label: '首页' },

@@ -1,6 +1,7 @@
 /**
  * FitMenu / FitMenuItem / FitSubMenu 样式（视觉规范：specs/design-system.md + C01 样板）。
  * 颜色一律走语义 tokens（明暗由容器 data-fit-theme 决定，组件不设 theme prop）；
+ * 禁硬编码色值与 z-index（horizontal 下拉层级经 nextZIndex 内联）；
  * 内部变量 --_fit-menu- 前缀，须在本选择器作用域内解析。
  */
 .fit-menu {
@@ -124,7 +125,7 @@
   position: absolute;
   top: 100%;
   left: 0;
-  z-index: 10;
+  /* 层级禁硬编码：horizontal 顶级下拉每次展开经 overlay nextZIndex 内联（ADR-005 第 2 节） */
   min-width: calc(var(--fit-space-48) * 3);
   padding: var(--fit-space-4) 0;
   border: var(--fit-border-width) solid var(--fit-color-border);

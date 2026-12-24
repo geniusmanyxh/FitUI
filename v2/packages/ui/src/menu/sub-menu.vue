@@ -5,10 +5,13 @@ import {
   inject,
   onUnmounted,
   provide,
+  ref,
   useSlots,
   useTemplateRef,
+  watch,
 } from 'vue'
 import { FitIcon } from '../icon'
+import { nextZIndex } from '../overlay/index'
 import {
   MENU_CONTEXT_KEY,
   SUB_MENU_CONTEXT_KEY,
@@ -45,6 +48,7 @@ const entry: FitMenuEntry = {
 }
 if (menu) {
   menu.register(entry)
+  onUnmounted(() => menu.unregister(entry))
 }
 
 const subContext: FitSubMenuContext = { index, level, visible: contentVisible }
@@ -74,8 +78,18 @@ function onMouseleave() {
 
 onUnmounted(() => {
   if (timer) clearTimeout(timer)
-  menu?.unregister(entry)
 })
+
+// horizontal 顶级下拉为页内浮层：每次展开经 overlay nextZIndex 分配层级（禁硬编码 z-index）
+const dropdown = computed(() => menu?.mode.value === 'horizontal' && !parent)
+const zIndex = ref<number | undefined>(undefined)
+watch(
+  contentVisible,
+  (visible) => {
+    if (visible && dropdown.value) zIndex.value = nextZIndex()
+  },
+  { immediate: true },
+)
 </script>
 
 <template>
@@ -100,7 +114,13 @@ onUnmounted(() => {
         <FitIcon :icon="menuArrowIcon" :size="14" />
       </span>
     </button>
-    <ul v-show="contentVisible" :id="listId" class="fit-menu__submenu-list" role="list">
+    <ul
+      v-show="contentVisible"
+      :id="listId"
+      class="fit-menu__submenu-list"
+      role="list"
+      :style="zIndex !== undefined ? `z-index: ${zIndex}` : undefined"
+    >
       <slot />
     </ul>
   </li>

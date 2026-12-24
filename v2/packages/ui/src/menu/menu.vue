@@ -56,6 +56,8 @@ function close(index: string) {
 }
 
 function open(index: string) {
+  // 折叠态子菜单内容恒隐藏：不展开、不 emit open（事件与视觉状态一致）
+  if (collapse) return
   if (opened.value.includes(index)) return
   const entry = entries.value.find((item) => item.index === index)
   if (entry?.disabled.value) return
