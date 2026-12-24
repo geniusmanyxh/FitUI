@@ -259,4 +259,27 @@ describe('FitTooltip', () => {
     expect(document.querySelector('.fit-tooltip__popper')).toBeNull()
     expect(() => pressEscape()).not.toThrow()
   })
+
+  it('focus 模式不响应 mouseleave；焦点移到 wrapper 内子元素不关闭', async () => {
+    const h = mountVapor(FitTooltip, {
+      props: { content: '提示', trigger: 'focus', hideDelay: 0 },
+      slots: { default: FitButton },
+    })
+    const trigger = wrapper(h)
+    const btn = trigger.querySelector('button')!
+    btn.focus()
+    await nextTick()
+    expect(popper().style.display).not.toBe('none')
+    // focus 模式：mouseleave 不触发关闭
+    mouse(trigger, 'mouseleave')
+    await nextTick()
+    expect(popper().style.display).not.toBe('none')
+    // 焦点在 wrapper 内子元素间移动：focusout 的 relatedTarget 仍在 wrapper 内 → 不关闭
+    const second = document.createElement('button')
+    trigger.appendChild(second)
+    second.focus()
+    await nextTick()
+    expect(popper().style.display).not.toBe('none')
+    h.unmount()
+  })
 })

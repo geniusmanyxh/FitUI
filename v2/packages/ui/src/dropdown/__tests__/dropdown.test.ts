@@ -389,4 +389,50 @@ describe('FitDropdown', () => {
     expect(() => mountVapor(FitDropdownMenu)).toThrow()
     expect(() => mountVapor(FitDropdownItem)).toThrow()
   })
+
+  it('click 模式 trigger/menu 的 mouseenter/mouseleave 不改变显隐', async () => {
+    const h = mountVapor(FitDropdown, { slots: { trigger: '触发', menu: menuSlot() } })
+    mouse(trigger(h), 'mouseenter')
+    mouse(trigger(h), 'mouseleave')
+    await nextTick()
+    expect(menu().style.display).toBe('none')
+    await h.setProps({ open: true })
+    mouse(menu(), 'mouseenter')
+    mouse(menu(), 'mouseleave')
+    await nextTick()
+    expect(menu().style.display).not.toBe('none')
+    h.unmount()
+  })
+
+  it('焦点不在项上方向键定位首/末；全禁用不定位；Space 打开聚焦首项', async () => {
+    // 焦点不在项上（moveFocus current<0）：ArrowDown→首项、ArrowUp→末项
+    const h2 = mountVapor(FitDropdown, {
+      props: { open: true },
+      slots: { trigger: '触发', menu: menuSlot() },
+    })
+    await nextTick()
+    trigger(h2).focus()
+    key(menu(), 'ArrowDown')
+    expect(document.activeElement).toBe(itemEls()[0])
+    trigger(h2).focus()
+    key(menu(), 'ArrowUp')
+    expect(document.activeElement).toBe(itemEls()[2])
+    h2.unmount()
+    // 全禁用：enabled 为空，方向键不定位
+    const h3 = mountVapor(FitDropdown, {
+      props: { open: true },
+      slots: { trigger: '触发', menu: menuSlot([{ command: 'a', disabled: true }]) },
+    })
+    await nextTick()
+    key(menu(), 'ArrowDown')
+    expect(document.activeElement).not.toBe(itemEls()[0])
+    h3.unmount()
+    // Space 打开并聚焦首项
+    const h4 = mountVapor(FitDropdown, { slots: { trigger: '触发', menu: menuSlot() } })
+    key(trigger(h4), ' ')
+    await nextTick()
+    expect(menu().style.display).not.toBe('none')
+    expect(document.activeElement).toBe(itemEls()[0])
+    h4.unmount()
+  })
 })
