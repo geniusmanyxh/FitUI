@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { isReactive } from 'vue'
+import { isReactive, reactive, toRaw } from 'vue'
 import type { Block } from 'vue'
 import { mountVapor } from '../../../../../internal/testing/src/mount'
 import FitTable from '../table.vue'
@@ -106,7 +106,7 @@ describe('FitTable', () => {
     plain.unmount()
   })
 
-  it('迁移 T09 sortable column：asc → desc → 取消循环，取消不 emit sort（旧契约）', async () => {
+  it('迁移 T09 sortable column：点击 th 整格 asc → desc → 取消循环，取消不 emit sort（旧契约）', async () => {
     const sortable: FitTableColumn[] = [
       { key: 'name', label: '姓名', sortable: true },
       { key: 'age', label: '年龄', sortable: true },
@@ -116,14 +116,15 @@ describe('FitTable', () => {
     expect(headers[1]!.classList.contains('is-sortable')).toBe(true)
     expect(headers[1]!.getAttribute('aria-sort')).toBe('none')
 
-    const trigger = headers[1]!.querySelector('.fit-table__sort-trigger')
-    click(trigger)
+    // 旧 T09 点击 .f-table__header-cell（th 整格）触发排序，新版恢复同一触发区域
+    const th = headers[1]!
+    click(th)
     await h.rerender()
     expect(h.emitted().sort).toEqual([['age', 'ascending']])
     expect(headers[1]!.getAttribute('aria-sort')).toBe('ascending')
     expect(rowsOf(h.container).map((r) => cellsOf(r)[1]!.textContent)).toEqual(['25', '28', '30'])
 
-    click(trigger)
+    click(th)
     await h.rerender()
     expect(h.emitted().sort).toEqual([
       ['age', 'ascending'],
@@ -132,7 +133,7 @@ describe('FitTable', () => {
     expect(headers[1]!.getAttribute('aria-sort')).toBe('descending')
     expect(rowsOf(h.container).map((r) => cellsOf(r)[1]!.textContent)).toEqual(['30', '28', '25'])
 
-    click(trigger)
+    click(th)
     await h.rerender()
     expect(h.emitted().sort).toHaveLength(2)
     expect(headers[1]!.getAttribute('aria-sort')).toBe('none')
@@ -144,6 +145,36 @@ describe('FitTable', () => {
     const plain = mountVapor(FitTable, { props: { data, columns } })
     expect(plain.container.querySelector('th')?.hasAttribute('aria-sort')).toBe(false)
     plain.unmount()
+  })
+
+  it('排序触发：th 整格与内部按钮均可触发，单次点击 header-click/sort 各一次（不双发）', async () => {
+    const sortable: FitTableColumn[] = [{ key: 'age', label: '年龄', sortable: true }]
+    const h = mountVapor(FitTable, { props: { data, columns: sortable } })
+    const th = h.container.querySelector<HTMLElement>('.fit-table__header-cell')!
+    const trigger = th.querySelector<HTMLElement>('.fit-table__sort-trigger')!
+
+    // 按钮路径（键盘/读屏可达）：stopPropagation 后 th 不再重复触发
+    click(trigger)
+    await h.rerender()
+    expect(h.emitted().sort).toEqual([['age', 'ascending']])
+    expect(h.emitted()['header-click']).toHaveLength(1)
+
+    // th 文字区域路径
+    click(th)
+    await h.rerender()
+    expect(h.emitted().sort).toEqual([
+      ['age', 'ascending'],
+      ['age', 'descending'],
+    ])
+    expect(h.emitted()['header-click']).toHaveLength(2)
+
+    // 取消排序：不 emit sort，但 header-click 仍单次广播
+    click(trigger)
+    await h.rerender()
+    expect(h.emitted().sort).toHaveLength(2)
+    expect(h.emitted()['header-click']).toHaveLength(3)
+    expect(th.getAttribute('aria-sort')).toBe('none')
+    h.unmount()
   })
 
   it('迁移 T10 cell align：left/center/right 对齐类', () => {
@@ -403,19 +434,15 @@ describe('FitTable', () => {
     }
   })
 
-  it('spanMethod：rowspan/colspan 合并，0 跨单元格隐藏（较旧版改进）', () => {
-    const spanMethod = ({
-      rowIndex,
-      columnIndex,
-    }: {
-      rowIndex: number
-      columnIndex: number
-    }): FitTableSpan => {
-      if (columnIndex === 0) return rowIndex === 0 ? [2, 1] : rowIndex === 1 ? [0, 0] : [1, 1]
-      if (rowIndex === 0 && columnIndex === 1) return { rowspan: 1, colspan: 2 }
-      if (rowIndex === 0 && columnIndex === 2) return [0, 0]
-      return [1, 1]
-    }
+  it('spanMethod：rowspan/colspan 合并，0 跨单元格隐藏，每单元格只求值一次（按行缓存）', async () => {
+    const spanMethod = vi.fn(
+      ({ rowIndex, columnIndex }: { rowIndex: number; columnIndex: number }): FitTableSpan => {
+        if (columnIndex === 0) return rowIndex === 0 ? [2, 1] : rowIndex === 1 ? [0, 0] : [1, 1]
+        if (rowIndex === 0 && columnIndex === 1) return { rowspan: 1, colspan: 2 }
+        if (rowIndex === 0 && columnIndex === 2) return [0, 0]
+        return [1, 1]
+      },
+    )
     const h = mountVapor(FitTable, { props: { data, columns, spanMethod } })
     const rows = rowsOf(h.container)
     expect(cellsOf(rows[0]!)).toHaveLength(2)
@@ -423,6 +450,10 @@ describe('FitTable', () => {
     expect(cellsOf(rows[0]!)[1]!.getAttribute('colspan')).toBe('2')
     expect(cellsOf(rows[1]!)).toHaveLength(2)
     expect(cellsOf(rows[2]!)).toHaveLength(3)
+    // 3 行 × 3 列 = 9 次（每单元格一次），而非旧模板每单元格 4 次调用
+    expect(spanMethod).toHaveBeenCalledTimes(9)
+    await h.rerender()
+    expect(spanMethod).toHaveBeenCalledTimes(9)
     h.unmount()
   })
 
@@ -483,6 +514,28 @@ describe('FitTable', () => {
     const fn = make((i) => (i + 1) * 2)
     expect(rowsOf(fn.container).map((r) => cellsOf(r)[0]!.textContent)).toEqual(['2', '4', '6'])
     fn.unmount()
+  })
+
+  it('index 列可经 default 插槽覆盖（恢复旧 cell 插槽契约），fallback 仍为序号', () => {
+    const cols: FitTableColumn[] = [{ key: 'no', type: 'index' }, ...columns]
+    const h = mountVapor(FitTable, {
+      props: { data, columns: cols },
+      slots: {
+        default: (p?: unknown) => {
+          const { row, column, index } = p as {
+            row: FitTableRow
+            column: FitTableColumn
+            index: number
+          }
+          return column.type === 'index'
+            ? el('b', `No.${index + 1}`)
+            : el('span', String(row[column.key] ?? ''))
+        },
+      },
+    })
+    expect(cellsOf(rowsOf(h.container)[0]!)[0]!.querySelector('b')?.textContent).toBe('No.1')
+    expect(cellsOf(rowsOf(h.container)[2]!)[0]!.querySelector('b')?.textContent).toBe('No.3')
+    h.unmount()
   })
 
   it('defaultSort：初始排序生效，prop 变化同步应用', async () => {
@@ -596,6 +649,33 @@ describe('FitTable', () => {
     expect(isReactive(row)).toBe(false)
     expect(row).toBe(data[0]!)
     expect(isReactive(data[0]!)).toBe(false)
+    h.unmount()
+  })
+
+  it('浅响应式纪律（reactive 源）：toRaw 剥代理，行/列载荷为原始引用而非深层转换', async () => {
+    const rawData: FitTableRow[] = [
+      { id: 1, name: '张三', age: 25 },
+      { id: 2, name: '李四', age: 30 },
+    ]
+    const rawColumns: FitTableColumn[] = [{ key: 'name', label: '姓名' }]
+    const source = reactive(rawData)
+    const sourceColumns = reactive(rawColumns)
+    const h = mountVapor(FitTable, {
+      props: { data: source, columns: sourceColumns, rowKey: 'id' },
+    })
+    click(rowsOf(h.container)[0]!)
+    await h.rerender()
+    const row = h.emitted()['row-click']?.[0]?.[0] as FitTableRow
+    expect(row).toBe(toRaw(source[0]!))
+    expect(row).toBe(rawData[0]!)
+    expect(isReactive(row)).toBe(false)
+
+    click(cellsOf(rowsOf(h.container)[0]!)[0]!)
+    await h.rerender()
+    const column = h.emitted()['cell-click']?.[0]?.[1] as FitTableColumn
+    expect(column).toBe(toRaw(sourceColumns[0]!))
+    expect(column).toBe(rawColumns[0]!)
+    expect(isReactive(column)).toBe(false)
     h.unmount()
   })
 

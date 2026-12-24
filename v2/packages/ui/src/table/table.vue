@@ -162,6 +162,20 @@ function spanOf(row: FitTableRow, column: FitTableColumn, rowIndex: number, colu
   return { rowspan, colspan }
 }
 
+/** spanMethod 每单元格只求值一次：按行预计算 span 并过滤 0 跨隐藏单元格，模板直接复用。 */
+const bodyRows = computed(() =>
+  displayData.value.map((row, rowIndex) => ({
+    row,
+    rowIndex,
+    cells: cols.value
+      .map((column, columnIndex) => ({
+        column,
+        span: spanOf(row, column, rowIndex, columnIndex),
+      }))
+      .filter(({ span }) => span.rowspan !== 0 && span.colspan !== 0),
+  })),
+)
+
 const summaryValues = computed<(string | number)[]>(
   () => summaryMethod?.({ columns: cols.value, data: displayData.value }) ?? [],
 )
@@ -178,6 +192,12 @@ function onSort(column: FitTableColumn) {
         : null
   sortState.value = next
   if (next) emit('sort', next.prop, next.order)
+}
+
+/** th 整格可点（旧版契约）：先广播 header-click，可排序列随即循环排序。 */
+function onHeaderClick(column: FitTableColumn, event: MouseEvent) {
+  emit('header-click', column, event)
+  onSort(column)
 }
 
 /* ---------- 选择（rowKey 匹配，选中集合 shallowRef 整体替换） ---------- */
@@ -277,7 +297,7 @@ defineExpose({
               scope="col"
               :class="headerClass(column)"
               :aria-sort="ariaSort(column)"
-              @click="emit('header-click', column, $event)"
+              @click="onHeaderClick(column, $event)"
             >
               <FitCheckbox
                 v-if="column.type === 'selection' && column.multiple !== false"
@@ -296,7 +316,7 @@ defineExpose({
                   type="button"
                   class="fit-table__sort-trigger"
                   :aria-label="`按${column.label ?? column.key}排序`"
-                  @click="onSort(column)"
+                  @click.stop="onHeaderClick(column, $event)"
                 >
                   <span
                     class="fit-table__sort-icon"
@@ -315,41 +335,38 @@ defineExpose({
         </thead>
         <tbody>
           <tr
-            v-for="(row, rowIndex) in displayData"
-            :key="rowKeyOf(row)"
-            :class="rowClass(row, rowIndex)"
-            :style="rowStyleOf(row, rowIndex)"
-            @click="onRowClick(row, rowIndex)"
-            @dblclick="emit('row-dblclick', row, rowIndex)"
+            v-for="item in bodyRows"
+            :key="rowKeyOf(item.row)"
+            :class="rowClass(item.row, item.rowIndex)"
+            :style="rowStyleOf(item.row, item.rowIndex)"
+            @click="onRowClick(item.row, item.rowIndex)"
+            @dblclick="emit('row-dblclick', item.row, item.rowIndex)"
           >
-            <template v-for="(column, columnIndex) in cols" :key="column.key">
-              <td
-                v-if="
-                  spanOf(row, column, rowIndex, columnIndex).rowspan !== 0 &&
-                  spanOf(row, column, rowIndex, columnIndex).colspan !== 0
+            <td
+              v-for="cell in item.cells"
+              :key="cell.column.key"
+              :class="cellClass(cell.column)"
+              :rowspan="cell.span.rowspan"
+              :colspan="cell.span.colspan"
+              @click="emit('cell-click', item.row, cell.column, item.row[cell.column.key], $event)"
+              @contextmenu="emit('row-contextmenu', item.row, cell.column, $event)"
+            >
+              <FitCheckbox
+                v-if="cell.column.type === 'selection'"
+                :model-value="isSelected(item.row)"
+                :disabled="!isRowSelectable(item.row, item.rowIndex)"
+                @update:model-value="
+                  (value: unknown) => toggleRowSelection(item.row, Boolean(value))
                 "
-                :class="cellClass(column)"
-                :rowspan="spanOf(row, column, rowIndex, columnIndex).rowspan"
-                :colspan="spanOf(row, column, rowIndex, columnIndex).colspan"
-                @click="emit('cell-click', row, column, row[column.key], $event)"
-                @contextmenu="emit('row-contextmenu', row, column, $event)"
               >
-                <FitCheckbox
-                  v-if="column.type === 'selection'"
-                  :model-value="isSelected(row)"
-                  :disabled="!isRowSelectable(row, rowIndex)"
-                  @update:model-value="(value: unknown) => toggleRowSelection(row, Boolean(value))"
-                >
-                  <span class="fit-table__sr-only">选择第 {{ rowIndex + 1 }} 行</span>
-                </FitCheckbox>
-                <template v-else-if="column.type === 'index'">{{
-                  indexText(column, rowIndex)
-                }}</template>
-                <slot v-else :row="row" :column="column" :index="rowIndex">{{
-                  textOf(row, column)
-                }}</slot>
-              </td>
-            </template>
+                <span class="fit-table__sr-only">选择第 {{ item.rowIndex + 1 }} 行</span>
+              </FitCheckbox>
+              <slot v-else :row="item.row" :column="cell.column" :index="item.rowIndex">{{
+                cell.column.type === 'index'
+                  ? indexText(cell.column, item.rowIndex)
+                  : textOf(item.row, cell.column)
+              }}</slot>
+            </td>
           </tr>
           <tr v-if="displayData.length === 0" class="fit-table__empty-row">
             <td class="fit-table__empty" :colspan="cols.length">

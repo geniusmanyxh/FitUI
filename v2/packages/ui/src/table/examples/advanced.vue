@@ -1,6 +1,11 @@
 <script setup lang="ts" vapor>
+import { shallowRef } from 'vue'
 import { FitTable } from '../index'
 import type { FitTableColumn, FitTableRow, FitTableSpan } from '../types'
+
+// 排序/表头点击计数：供 e2e 断言 th 整格与内部按钮均单次触发（不双发）
+const sortCount = shallowRef(0)
+const headerClickCount = shallowRef(0)
 
 const sortColumns: FitTableColumn[] = [
   { key: 'name', label: '姓名', minWidth: 110 },
@@ -39,7 +44,12 @@ function summaryMethod({ data: rows }: { data: FitTableRow[] }) {
       row-key="id"
       :default-sort="{ prop: 'score', order: 'descending' }"
       data-testid="table-advanced-sort"
+      @sort="sortCount++"
+      @header-click="headerClickCount++"
     />
+    <span data-testid="table-advanced-events"
+      >sort ×{{ sortCount }} · header-click ×{{ headerClickCount }}</span
+    >
     <FitTable
       :data="data"
       :columns="mergeColumns"

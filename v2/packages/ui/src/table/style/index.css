@@ -80,6 +80,14 @@
 }
 
 /* ---------- 排序 ---------- */
+/* 可排序表头整格可点（旧版契约）：cursor/hover 对照旧 f-table__header-cell--sortable */
+.fit-table__header-cell.is-sortable {
+  cursor: pointer;
+  user-select: none;
+}
+.fit-table__header-cell.is-sortable:hover {
+  background: color-mix(in srgb, var(--fit-color-text-primary) 5%, var(--fit-color-bg-page));
+}
 .fit-table__sort-trigger {
   display: inline-flex;
   align-items: center;
