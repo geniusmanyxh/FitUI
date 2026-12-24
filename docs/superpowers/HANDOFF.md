@@ -252,16 +252,20 @@
   @changesets/cli@3.2.0（锁文件 Lead 专属）；**fit-ai 版本线差异立案**
   （骨架 2.0.0-alpha.0 vs 计划 16.2 的 1.0.0 线，R01 提案 Lead 裁决）；
   Q04 维持 threshold:0 不得放宽、既有视觉基准禁改（ADR-004 §2）。
+- **3A 权威验收通过**：verify 14/14 PASS（VERIFY_EXIT=0，gate-logs/3a-verify.log）。
+- **3B 已交付**（base 09cfc86）：C05=269872a、C06=9469485、C08=91e18d3；
+  三 worktree 干净。开发代理 ID 与待评审偏差清单见 PROGRESS「阶段 3B 交付与复跑记录」。
+- **运行中后台命令**：C05 补跑 lkkrplgrry、C08 补跑 bfxtzwewxy、C06 全链 ptyxqzfosp
+  （均沙箱外；日志在各 worktree recheck2.log/recheck.log，尾行 RECHECK*_EXIT=）。
+  **三 worktree app.vue 现为 Lead 临时接线（未提交），复跑判决后必须还原**。
 - 下一步：
-  1. 门禁日志尾判决 E2E_EXIT/A11Y_EXIT（864/864、36/36；失败判根因修复复跑）。
-  2. 全量 verify（后台、沙箱外）作为 3A 权威验收 → 结果落盘提交。
-  3. 3B：三 worktree pnpm install（frozen）→ **前台并行**派发 3 开发代理
-     （一条消息 3 个 Agent 调用，general-purpose；prompt 含任务卡
-     tasks/C05|C06|C08.md 必读 + ADR-001~005 + base SHA 09cfc86 + worktree
-     绝对路径 + 端口 env + 落盘纪律 + 报告路径 reports/C0X-report.md）→
-     磁盘核验 → 独立两轮评审（全新代理）→ minor 修复（可 resume 开发代理）→
-     串行 --no-ff 合并（每次合并后重生成幂等 + 接线 sections/c05|c06|c08.vue）→
-     基准重生成（先删 PNG）→ 全量门禁 + verify → 回收。
+  1. 复跑判决（C05 画廊 24 例 + a11y 55 + visual 13；C08 画廊 12 + a11y + visual；
+     C06 全链 unit 428/e2e 132/a11y/visual）→ git checkout 还原三 app.vue → 落盘。
+  2. 独立两轮评审（全新代理，禁 resume 开发代理；一条消息 ≤3 并行；
+     评审须看实际 diff + 复跑关键验证；偏差清单交评审判决）。
+  3. minor 修复（可 resume 开发代理）→ Lead 核验 → 串行 --no-ff 合并
+     （每次合并后重生成幂等 + 永久接线 sections/c05|c06|c08.vue）→
+     基准重生成（先删 PNG）→ 全量门禁 + verify → 回收 worktree。
   4. 阶段 4：4A 派发 C07/C09/C10（卡已就绪）→ 4B C11/D03/Q01 →
      阶段 5 A01-A03+D04/D05+Q02（**卡已写**：ADR-006 + tasks/{A01,A02,A03,
      D04,D05,Q02}.md，端口表已更新；5A 启动前 Lead 须预置 ai/types.ts +

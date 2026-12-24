@@ -6,11 +6,16 @@
 94435aa，基准重生成 5fb5a1c（visual 11/11），c02/c03/c04 worktree 已回收，
 阶段 4 任务卡 + 3B worktree 预建完成（09cfc86）；阶段 5 预置（ADR-006 + 六卡，
 33d6c2f）；阶段 6 任务卡 Q03/Q04/R01 + 端口续表（d28eebe）。
-**3A 门禁全绿**：e2e 864/864（30.6m）+ a11y 36/36，双 EXIT=0
-（gate-logs/3a-{e2e,a11y}.log）。
-进行中：全量 verify 后台（oujtjajayu，gate-logs/3a-verify.log）+
-3B 三 worktree pnpm install 后台（c05/c06/c08）。
-待办：verify 判决落盘 → 3B 前台并行派发 C05/C06/C08
+**3A 权威验收通过**：门禁 e2e 864/864 + a11y 36/36；全量 verify 14/14 PASS
+（VERIFY_EXIT=0，gate-logs/3a-verify.log）。
+**3B 三任务已交付**（base 09cfc86）：C05 tip 269872a（5 提交 46 文件 +4142）、
+C06 tip 9469485（10 提交 47 文件 +3848）、C08 tip 91e18d3（7 提交 52 文件 +3355），
+三 worktree 工作区干净、app.vue 零差异、无临时脚本。
+进行中：Lead 复跑（临时接线 app.vue，跑完须 git checkout 还原）——
+C05/C08 第一轮非画廊用例全绿（168/108），画廊用例未接线失败属预期（3A 先例），
+第二轮补跑中（lkkrplgrry/bfxtzwewxy）；C06 全链复跑中（ptyxqzfosp）。
+待办：复跑判决 → 还原接线 → 独立两轮评审（全新代理）→ minor 修复 →
+串行 --no-ff 合并（每次合并后重生成幂等 + 永久接线）→ 基准重生成 → 全量门禁 + verify
 
 ## 任务状态总览
 
@@ -287,6 +292,39 @@ integration；六个任务分支保留作存档。
   - 任务卡 tasks/{A01,A02,A03,D04,D05,Q02}.md + AGENTS 阶段 5 端口表
     （A01 5119/5360/5370 … Q02 5124/5365/5375）。5A 启动前 Lead 公共预置件
     清单见 ADR-006 §2/§3（types.ts/生成器/依赖安装锁版本）。
+
+## 阶段 3B 交付与复跑记录（Lead）
+
+- 派发：前台并行 3 开发代理（base 09cfc86）。C06 首回合在浏览器套件运行中结束，
+  已 resume 续派完成收尾。开发代理存档 ID（minor 修复可 resume）：
+  C05=6094f8cd-a77c-4895-a4b6-7a7958d97a42；
+  C06=45c9cccf-4279-4f11-8086-46f5ef0471c7；
+  C08=14b0d14f-0cfd-4abb-acf2-86d11ff97829。
+- 自报证据：C05 unit 450/450（本任务 77）、e2e 192/192、a11y 19/19、visual 2/2、
+  package 48/48、treeshake 8/8；C06 unit 428/428（本任务 55）、e2e 132/132、
+  a11y 21/21、visual 2/2、他人 a11y 回归 30/30、覆盖率 dialog 96.02/86.25/100/100、
+  drawer 98.92/92.3/100/100、loading 99.02/93.1/100/100；C08 unit 426/426（本任务 53）、
+  e2e 120/120、a11y 16/16、visual 2/2。
+- Lead 复跑第一轮（未接线）：C05/C08 非画廊用例全绿（168/108），画廊用例失败
+  = app.vue 未接线的预期状态（3A 先例 L228-244：Lead 临时接线复跑后还原）；
+  e2e 失败后 && 短路致 a11y/visual 未跑。第二轮临时接线补跑中。
+- **待评审判定的偏差**：
+  1. C05：InputNumber 空值省略 aria-valuenow（axe 对空值 spinbutton 报
+     aria-required-attr），a11y 验收页均以非空值渲染——是否真实缺陷须评审判决。
+  2. C05：input-number 表单示例规则不带 trigger:blur 时 validate('blur') 清空
+     change 错误（C04 FormItem 既有契约）——记录项。
+  3. C08：visual 阈值沿用冻结 helper 常量 0.002（c04 先例，计划 13.5 允许 0.2%），
+     任务卡字面 threshold:0 与 helper 现状不一致——评审判决并澄清契约表述。
+  4. C06：视觉基准落盘 tests/visual/**snapshots**/visual-chromium/（allowed_paths
+     字面外，冻结 snapshotPathTemplate 决定，C01 先例判可接受）；覆盖率全局阈值
+     未达=基线遗留（ai 0%/生成产物/CSS 计入，ADR-002 豁免规则）；生成器 full.ts
+     把 vLoading/工具函数注册为组件的改进建议（未改生成器，Lead 阶段4+ 决策）；
+     首轮基准污染事故已闭环还原（4 个他人整页 PNG checkout 无残留）。
+  5. C08：12 枚内联图标待 icons 公开消费路径决策（ADR-004 §6 留 R01）；
+     宿主显式挂载破坏性变更文档已显著标注。
+- 复跑命令 ID：C05 第二轮 lkkrplgrry（recheck2.log）、C08 第二轮 bfxtzwewxy
+  （recheck2.log）、C06 全链 ptyxqzfosp（recheck.log）。**三 worktree app.vue
+  现为 Lead 临时接线状态（未提交），复跑判决后必须 git checkout 还原**。
 
 ## 测试结果
 
