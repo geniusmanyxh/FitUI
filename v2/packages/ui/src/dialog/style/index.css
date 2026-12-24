@@ -35,6 +35,11 @@
 }
 .fit-dialog.is-inline .fit-dialog__mask {
   position: absolute;
+  animation: none;
+}
+/* 内联静态展示无“入场”语义：关闭动画，避免画廊/文档截图与 axe 扫到半透明中间帧 */
+.fit-dialog.is-inline .fit-dialog__panel {
+  animation: none;
 }
 
 .fit-dialog__panel {

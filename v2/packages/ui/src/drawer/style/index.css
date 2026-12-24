@@ -32,6 +32,11 @@
 }
 .fit-drawer.is-inline .fit-drawer__mask {
   position: absolute;
+  animation: none;
+}
+/* 内联静态展示无“入场”语义：关闭动画，避免画廊/文档截图与 axe 扫到半透明中间帧 */
+.fit-drawer.is-inline .fit-drawer__panel {
+  animation: none;
 }
 
 .fit-drawer__panel {
