@@ -2,26 +2,21 @@
 
 ## 阶段 4A 进行中（恢复必读，最新状态）
 
-- **实时进展以 PROGRESS「阶段 4A 进展」为准**（含三任务 tip/门禁实测/代理 ID）。
-  概要：三任务评审全部完结——C07 ACCEPTED tip 84e1030（Lead 全量复跑全绿
-  unit 616/e2e 132/a11y 27/visual 2）；C09 ACCEPTED tip deb24ff（评审 1 major/
-  7 minor 已修复，Lead 全量复跑全绿 unit 634/e2e 84/a11y 14/visual 2）；
-  C10 ACCEPTED+minor 修复 tip ddfc754（评审 0 major/6 minor 已修复，
-  **Lead 全量复跑亲验全绿**：unit 642/e2e 156/a11y 20/visual 2/package 48/
-  treeshake 8/幂等，app.vue 已还原工作区干净，gate-logs/lead-c10.log）。
-- **4A 串行合并进行中**：C07 已合并 **cbe4f88**（零冲突）。剩余：
-  ①接线 sections/c07.vue 入 app.vue（Lead 专属，参照 3B 1ef2c52 先例：
-  import + <C07Section /> 按任务序插入，接线后跑 unit 全量应 616+ 增量）→
-  ②合并 C09 fit2/c09-table@deb24ff（预期生成产物冲突：checkout --theirs +
-  build:ui 重生成并集，增量核验 manifest 条目）→接线 c09 →
-  ③合并 C10 fit2/c10-nav@ddfc754 同法→接线 c10 →
-  ④整页基准重生成（先删 gallery/playground 明暗 4 PNG 再 --update-snapshots，
-  1.66 默认 missing 只补缺；像素判决用 playwright-core 内置 PNG，脚本放 Temp；
-  判合法内容增长无回归）→⑤全量门禁（e2e 全矩阵/a11y/visual）+verify 14 步
-  （浏览器步骤沙箱外后台）→⑥回收 c07/c09/c10 worktree（干净+0 未合并核验，
-  残留用 cmd rmdir /s /q "\\?\<路径>" 沙箱外）→⑦4B 派发（C11/D03/Q01，
+- **实时进展以 PROGRESS「阶段 4A 进展」为准**。概要：4A 三任务已全部合并+接线+
+  基准重生成判决通过。integration tip **073acad**（unit 770/770）。
+  合并链：C07 cbe4f88→接线 7d1c934；C09 6c5a55a→接线 499ac63；C10 14bc595→
+  接线 06c0059；C07 inline 缺陷修复 f9251df→合并 1540a1e；基准重生成 073acad。
+- **C07 inline 视口夹取缺陷已修复**（Lead 整页验收发现）：computePosition 增
+  options.clampToViewport（默认 true），inline 传 false；回归测试 FAIL→PASS；
+  **ADR-005 契约扩展待 Lead 补记**。修复代理 ID a8124e93-ae5a-4bda-84b3-f9f724527aba。
+- **4A 剩余流程**：⑤全量 verify 14 步（浏览器沙箱外后台；e2e 全矩阵/a11y/visual
+  含组件分片基准匹配核查）→⑥回收 c07/c09/c10 worktree（干净+0 未合并核验，残留用
+  cmd rmdir /s /q "\\?\<路径>" 沙箱外；c08 inert 壳勿再清）→⑦4B 派发（C11/D03/Q01，
   任务卡就绪；Q01 预批准 playwright globalSetup+tests/e2e/global-setup.ts；
   端口 C11 5116/5336/5346、D03 5117/5337/5347 preview5357、Q01 5118/5338/5348）。
+- **基准重生成教训**：裸 --update-snapshots 会改写非目标基准（首跑误改 16 张组件
+  分片，已还原）；重生成必须显式 =missing 且先删目标 PNG。整页 fullPage 不滚动会
+  暴露 locator 截图掩盖的 inline 定位缺陷。像素判决脚本 Temp/fitui-4a-diff/{diff,diff2,crop,probe}.cjs。
 - **4A 新教训**：①后台代理可能中途死亡且无通知（C10 二派 5h 无磁盘活动+无
   进程判死，ID 未知无法 resume）——派接管代理从磁盘现状续做；②test:package
   与 treeshake 禁并行（共享 build-probe 产物竞争）；③复跑脚本 trap 还原

@@ -2,8 +2,9 @@
 
 ## 当前阶段
 
-**阶段 4A 进行中**：C07/C09/C10 三开发代理并行（base 6236839）。
-C07 已 ACCEPTED + minor 修复完毕待合并；C09 Lead 核验进行中；C10 开发中。
+**阶段 4A 合并+接线+基准重生成完成，全量 verify 进行中**：C07/C09/C10 已全部
+串行 --no-ff 合并并接线（unit 768→770）；C07 inline 视口夹取缺陷修复 f9251df
+已合并（1540a1e）；6 张基准重生成判决通过（073acad）。待：verify 14 步→回收→4B。
 历史：3B 权威验收通过（C05 67a95ac / C06 1c10cf6 / C08 9bfb392，接线
 1ef2c52/d2c4222/1ecf3d7，a11y 竞态修正 7cefdb6，基准重生成 30c33dd；
 门禁 e2e 1320/1320 + a11y 92/92 + visual 17/17；verify 14/14 PASS；unit 562）。
@@ -71,9 +72,29 @@ C07 已 ACCEPTED + minor 修复完毕待合并；C09 Lead 核验进行中；C10 
   C10 首派（弃用）=a780d439-8760-430b-b858-aae064f06072。
 - 本窗口教训：①前台代理可能提前收工留下"后台复跑中"声明——进程随代理终止消失，
   必须磁盘核验+resume 补完；②launch 5300002 可能实际执行，重派前必查磁盘提交。
-- 后续：C09 浏览器判决→C09 独立评审→C10 完成核验评审→串行 --no-ff 合并
-  （C07→C09→C10，生成产物冲突 theirs+重生成并集）→接线→整页基准重生成
-  （先删 4 PNG+像素判决）→门禁+verify→回收→4B（C11/D03/Q01）。
+- **4A 串行合并+接线+基准重生成完成（Lead）**：C07 cbe4f88→接线 7d1c934（unit 616）；
+  C09 6c5a55a（6 生成产物冲突 theirs+build:ui 重生成，增量恰 FitPagination/FitTable
+  2 条目零丢失）→接线 499ac63（unit 688）；C10 14bc595（7 冲突同法，增量恰
+  FitBreadcrumb/FitMenu/FitTabs 3 条目，33 组件）→接线 06c0059（unit 768）。
+- **C07 inline 视口夹取缺陷（Lead 整页验收发现，真实组件缺陷）**：use-floating 对
+  inline(teleport=false) 误用 computePosition 视口夹取——锚在折叠线下方（整页画廊
+  c07 锚 y≈9081>视口 900）时先夹取再减锚原点得巨大负 top（实测 -8074.95px），浮层飞
+  整页页顶。C07 自身基准因 locator 截图先滚入视口掩盖。resume C07 开发代理 TDD 修复
+  f9251df（74ad7c8 修复+回归测试、f9251df 报告勘误）：computePosition 增可选第 6 参
+  options.clampToViewport（默认 true 保契约），inline 传 false 跳过 flip+夹取；
+  teleport 不变。回归测试修复前 FAIL（top=-8215px）→PASS（top=-34px）；unit 618（c07
+  worktree）/770（integration）。Lead 合并 1540a1e 零冲突。**ADR-005 契约扩展待补记**。
+- **基准重生成判决 073acad**：先删 c07 明暗+整页 4 共 6 PNG，--update-snapshots=missing
+  只补缺（23 passed，仅 6 变更，组件分片基准未动=匹配）。像素判决：整页 gallery 顶部
+  飞页顶伪影消除；重叠区差异仅中部 11px（c05 textarea 边框/缩放手柄亚像素漂移，目视
+  不可见）+底部 c07 插入边界/c08 下移（合法增长）；playground 差异仅列表区（新增示例
+  索引下移）。判合法内容增长+亚像素漂移，无功能回归。坏基准副本存 Temp/fitui-4a-diff/bad。
+- **教训**：裸 --update-snapshots 会改写非目标基准（首跑误改 16 张组件分片），重生成
+  必须显式 =missing 且先删目标 PNG；整页 fullPage 截图不滚动，会暴露 locator 截图
+  （先滚入视口）掩盖的 inline 定位缺陷。
+- 后续：全量 verify 14 步（浏览器沙箱外后台）→回收 c07/c09/c10 worktree→4B
+  （C11/D03/Q01，端口 C11 5116/5336/5346、D03 5117/5337/5347 preview5357、
+  Q01 5118/5338/5348；Q01 预批准 globalSetup）。
 
 ## 任务状态总览
 
@@ -92,9 +113,9 @@ C07 已 ACCEPTED + minor 修复完毕待合并；C09 Lead 核验进行中；C10 
 | C05     | Input/InputNumber/Textarea                        | ACCEPTED（已合并 67a95ac，verify 14/14；worktree 已回收）                            | fit2/c05-input@9caf22e                    |
 | C06     | Dialog/Drawer/Loading+vLoading                    | ACCEPTED（已合并 1c10cf6，verify 14/14；worktree 已回收）                            | fit2/c06-overlay@75a1081                  |
 | C08     | Alert/Message/Notification+Host                   | ACCEPTED（已合并 9bfb392，verify 14/14；worktree 已回收）                            | fit2/c08-feedback@0a28293                 |
-| C07     | Tooltip/Popover/Dropdown+Menu/Item                | ACCEPTED+minor 修复（tip 84e1030，Lead 全量复跑全绿，待合并）                        | fit2/c07-popup@84e1030 · .worktrees/c07   |
-| C09     | Table/Pagination+benchmark                        | ACCEPTED（评审 1 major/7 minor 已修复，tip deb24ff，Lead 复跑全绿 unit 634，待合并） | fit2/c09-table@deb24ff · .worktrees/c09   |
-| C10     | Menu/Tabs+TabPane/Breadcrumb+Item                 | ACCEPTED+minor 修复（tip ddfc754），Lead 全量复跑进行中                              | fit2/c10-nav@ddfc754 · .worktrees/c10     |
+| C07     | Tooltip/Popover/Dropdown+Menu/Item                | ACCEPTED+minor+inline 缺陷修复（tip f9251df，已合并 1540a1e，基准重生成 073acad）    | fit2/c07-popup@f9251df · .worktrees/c07   |
+| C09     | Table/Pagination+benchmark                        | ACCEPTED（评审 1 major/7 minor 已修复，tip deb24ff，已合并 6c5a55a+接线 499ac63）    | fit2/c09-table@deb24ff · .worktrees/c09   |
+| C10     | Menu/Tabs+TabPane/Breadcrumb+Item                 | ACCEPTED+minor 修复（tip ddfc754，已合并 14bc595+接线 06c0059，unit 768）            | fit2/c10-nav@ddfc754 · .worktrees/c10     |
 | C11     | 其余基础组件批次                                  | BACKLOG                                                                              | 见任务卡                                  |
 | A01-A03 | AI 组件                                           | BACKLOG                                                                              | 见任务卡                                  |
 | D03-D05 | 文档总览/AI 文档/主题编辑器                       | BACKLOG                                                                              | 见任务卡                                  |
