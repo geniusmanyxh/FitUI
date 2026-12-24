@@ -31,7 +31,8 @@ import '@geniusmanyxh/fit-ui/style'
 `layout` 数组按给定顺序渲染 `total` / `sizes` / `prev` / `pager` / `next` / `jumper`
 （旧版仅控制显隐、顺序固定，新版按数组顺序渲染）。`sizes` 切换每页条数发出
 `size-change(currentPage, pageSize)`，不重置页码（旧版契约）；`jumper` 输入经
-floor + 钳制 `[1, pageCount]` 后提交（Enter 或 change 触发，同页仍发出 `current-change`）。
+floor + 钳制 `[1, max(1, pageCount)]`、非法输入回退当前页后提交（Enter 经原生 change
+触发，单次提交只发出一次 `current-change`，同页仍发出）。
 页码超过 `pagerCount`（默认 7）时滑窗折叠，无省略号按钮。
 
 ## 实时 Props 调试

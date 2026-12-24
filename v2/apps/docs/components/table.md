@@ -38,8 +38,9 @@ indeterminate 半选）；`multiple: false` 为单选（选中替换，表头无
 
 <DemoFrame demo="core/table/advanced" title="排序 / span-method / summary / 空态" />
 
-- 排序：列 `sortable: true` 渲染排序按钮，点击按 升序 → 降序 → 取消 循环（单列排序，
-  取消不发出 `sort` 事件，旧版契约）；`defaultSort` 提供初始状态；表头标注 `aria-sort`。
+- 排序：列 `sortable: true` 时表头整格可点（旧版契约），格内另渲染排序按钮供键盘/读屏
+  触发；点击按 升序 → 降序 → 取消 循环（单列排序，取消不发出 `sort` 事件，旧版契约）；
+  `defaultSort` 提供初始状态；表头标注 `aria-sort`。
 - 合并：`spanMethod({ row, column, rowIndex, columnIndex })` 返回 `[rowspan, colspan]`
   元组或 `{ rowspan, colspan }` 对象；返回 0 值的单元格整体隐藏。
 - 合计：`showSummary` 渲染 tfoot 合计行；`summaryMethod` 返回按列索引取值的数组，
@@ -125,12 +126,12 @@ FitPagination 经 `v-model:current-page` / `v-model:page-size` 受控。
 
 ## Slots
 
-| 插槽    | 说明                                               | 作用域参数                  |
-| ------- | -------------------------------------------------- | --------------------------- |
-| header  | 表头内容（优先于 label）                           | `{ column, index }`         |
-| default | 数据单元格内容（旧版 `cell` 插槽改名，破坏性变更） | `{ row, column, index }`    |
-| empty   | 空态内容（优先于 FitEmpty + emptyText）            | 无                          |
-| summary | 合计行单元格内容（逐列覆盖，含首列）               | `{ column, columns, data }` |
+| 插槽    | 说明                                                            | 作用域参数                  |
+| ------- | --------------------------------------------------------------- | --------------------------- |
+| header  | 表头内容（优先于 label）                                        | `{ column, index }`         |
+| default | 数据单元格内容（含 index 列；旧版 `cell` 插槽改名，破坏性变更） | `{ row, column, index }`    |
+| empty   | 空态内容（优先于 FitEmpty + emptyText）                         | 无                          |
+| summary | 合计行单元格内容（逐列覆盖，含首列）                            | `{ column, columns, data }` |
 
 ## Exposes
 
