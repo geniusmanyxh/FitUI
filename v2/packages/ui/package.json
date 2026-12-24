@@ -44,6 +44,8 @@
     "./divider/style.css": "./src/divider/style/index.css",
     "./drawer": "./src/drawer/index.ts",
     "./drawer/style.css": "./src/drawer/style/index.css",
+    "./dropdown": "./src/dropdown/index.ts",
+    "./dropdown/style.css": "./src/dropdown/style/index.css",
     "./empty": "./src/empty/index.ts",
     "./empty/style.css": "./src/empty/style/index.css",
     "./form": "./src/form/index.ts",
@@ -60,6 +62,8 @@
     "./message/style.css": "./src/message/style/index.css",
     "./notification": "./src/notification/index.ts",
     "./notification/style.css": "./src/notification/style/index.css",
+    "./popover": "./src/popover/index.ts",
+    "./popover/style.css": "./src/popover/style/index.css",
     "./progress": "./src/progress/index.ts",
     "./progress/style.css": "./src/progress/style/index.css",
     "./radio": "./src/radio/index.ts",
@@ -74,6 +78,8 @@
     "./tag/style.css": "./src/tag/style/index.css",
     "./textarea": "./src/textarea/index.ts",
     "./textarea/style.css": "./src/textarea/style/index.css",
+    "./tooltip": "./src/tooltip/index.ts",
+    "./tooltip/style.css": "./src/tooltip/style/index.css",
     "./package.json": "./package.json"
   },
   "publishConfig": {
@@ -146,6 +152,11 @@
         "import": "./dist/drawer/index.js"
       },
       "./drawer/style.css": "./dist/drawer/style.css",
+      "./dropdown": {
+        "types": "./dist/dropdown/index.d.ts",
+        "import": "./dist/dropdown/index.js"
+      },
+      "./dropdown/style.css": "./dist/dropdown/style.css",
       "./empty": {
         "types": "./dist/empty/index.d.ts",
         "import": "./dist/empty/index.js"
@@ -186,6 +197,11 @@
         "import": "./dist/notification/index.js"
       },
       "./notification/style.css": "./dist/notification/style.css",
+      "./popover": {
+        "types": "./dist/popover/index.d.ts",
+        "import": "./dist/popover/index.js"
+      },
+      "./popover/style.css": "./dist/popover/style.css",
       "./progress": {
         "types": "./dist/progress/index.d.ts",
         "import": "./dist/progress/index.js"
@@ -221,6 +237,11 @@
         "import": "./dist/textarea/index.js"
       },
       "./textarea/style.css": "./dist/textarea/style.css",
+      "./tooltip": {
+        "types": "./dist/tooltip/index.d.ts",
+        "import": "./dist/tooltip/index.js"
+      },
+      "./tooltip/style.css": "./dist/tooltip/style.css",
       "./package.json": "./package.json"
     }
   },
