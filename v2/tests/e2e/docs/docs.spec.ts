@@ -45,6 +45,9 @@ const demoResponse = (mode: 'ready' | 'error') => ({
 })
 
 test.beforeAll(async () => {
+  // build + preview 需要比默认 30s 更长的钩子预算（同机多任务并行时 build 变慢；
+  // 钩子超时还会遗留 preview 进程导致下一项目撞端口）。D03 基建修复，不改断言。
+  test.setTimeout(240_000)
   // 5335 已被占用时直接失败，避免在残留旧服务 / 旧产物上静默运行。
   const occupied = await fetch(DOCS_URL).then(
     () => true,
