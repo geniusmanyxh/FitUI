@@ -1,0 +1,154 @@
+/**
+ * FitInputNumber 样式。
+ * grid 布局承载两侧/右侧步进按钮；颜色一律走语义 tokens，暗色由 data-fit-theme 自动切换。
+ */
+.fit-input-number {
+  --_fit-in-height: var(--fit-control-height-md);
+  --_fit-in-btn: var(--fit-control-height-md);
+  --_fit-in-font-size: var(--fit-font-size-body);
+
+  display: inline-grid;
+  grid-template-areas: 'dec input inc';
+  grid-template-columns: var(--_fit-in-btn) minmax(0, 1fr) var(--_fit-in-btn);
+  width: 150px;
+  height: var(--_fit-in-height);
+  border-radius: var(--fit-radius-md);
+  color: var(--fit-color-text-primary);
+  font-family: var(--fit-font-family);
+  font-size: var(--_fit-in-font-size);
+  line-height: var(--fit-line-height-body);
+}
+.fit-input-number:focus-within {
+  outline: var(--fit-focus-ring-width) solid var(--fit-color-primary);
+  outline-offset: var(--fit-focus-ring-offset);
+}
+
+.fit-input-number__inner {
+  grid-area: input;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0 var(--fit-space-8);
+  border: var(--fit-border-width) solid var(--fit-color-border-control);
+  border-left: 0;
+  border-right: 0;
+  background: var(--fit-color-bg-surface);
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  outline: none;
+}
+.fit-input-number__inner::placeholder {
+  color: var(--fit-color-text-secondary);
+}
+
+.fit-input-number__decrease,
+.fit-input-number__increase {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 0;
+  border: var(--fit-border-width) solid var(--fit-color-border-control);
+  background: var(--fit-color-bg-page);
+  color: var(--fit-color-text-secondary);
+  cursor: pointer;
+  transition: color var(--fit-duration-fast) ease;
+}
+.fit-input-number__decrease {
+  grid-area: dec;
+  border-right: 0;
+  border-radius: var(--fit-radius-md) 0 0 var(--fit-radius-md);
+}
+.fit-input-number__increase {
+  grid-area: inc;
+  border-left: 0;
+  border-radius: 0 var(--fit-radius-md) var(--fit-radius-md) 0;
+}
+.fit-input-number__decrease:not(:disabled):hover,
+.fit-input-number__increase:not(:disabled):hover {
+  color: var(--fit-color-primary);
+}
+.fit-input-number__decrease:disabled,
+.fit-input-number__increase:disabled {
+  color: var(--fit-color-border);
+  cursor: not-allowed;
+}
+.fit-input-number__decrease svg,
+.fit-input-number__increase svg {
+  width: var(--fit-icon-size-14);
+  height: var(--fit-icon-size-14);
+}
+
+/* ---------- 无按钮 ---------- */
+.fit-input-number.is-without-controls {
+  grid-template-areas: 'input';
+  grid-template-columns: minmax(0, 1fr);
+}
+.fit-input-number.is-without-controls .fit-input-number__inner {
+  border: var(--fit-border-width) solid var(--fit-color-border-control);
+  border-radius: var(--fit-radius-md);
+}
+
+/* ---------- 右侧竖排（上加下减） ---------- */
+.fit-input-number.is-controls-right {
+  grid-template-areas:
+    'input inc'
+    'input dec';
+  grid-template-columns: minmax(0, 1fr) var(--fit-space-24);
+  grid-template-rows: 1fr 1fr;
+}
+.fit-input-number.is-controls-right .fit-input-number__inner {
+  border-left: var(--fit-border-width) solid var(--fit-color-border-control);
+  border-radius: var(--fit-radius-md) 0 0 var(--fit-radius-md);
+}
+.fit-input-number.is-controls-right .fit-input-number__increase {
+  border-left: 0;
+  border-bottom: 0;
+  border-radius: 0 var(--fit-radius-md) 0 0;
+}
+.fit-input-number.is-controls-right .fit-input-number__decrease {
+  border-left: 0;
+  border-right: var(--fit-border-width) solid var(--fit-color-border-control);
+  border-radius: 0 0 var(--fit-radius-md) 0;
+}
+
+/* ---------- 尺寸（md 即基样式） ---------- */
+.fit-input-number--sm {
+  --_fit-in-height: var(--fit-control-height-sm);
+  --_fit-in-btn: var(--fit-control-height-sm);
+  --_fit-in-font-size: var(--fit-font-size-aux);
+}
+.fit-input-number--lg {
+  --_fit-in-height: var(--fit-control-height-lg);
+  --_fit-in-btn: var(--fit-control-height-lg);
+}
+
+/* ---------- 校验状态 ---------- */
+.fit-input-number.is-error .fit-input-number__inner,
+.fit-input-number.is-error .fit-input-number__decrease,
+.fit-input-number.is-error .fit-input-number__increase {
+  border-color: var(--fit-color-danger);
+}
+.fit-input-number.is-success .fit-input-number__inner,
+.fit-input-number.is-success .fit-input-number__decrease,
+.fit-input-number.is-success .fit-input-number__increase {
+  border-color: var(--fit-color-success);
+}
+.fit-input-number.is-warning .fit-input-number__inner,
+.fit-input-number.is-warning .fit-input-number__decrease,
+.fit-input-number.is-warning .fit-input-number__increase {
+  border-color: var(--fit-color-warning);
+}
+
+/* ---------- 禁用 / 只读 ---------- */
+.fit-input-number.is-disabled {
+  opacity: 0.5;
+}
+.fit-input-number.is-disabled .fit-input-number__inner {
+  cursor: not-allowed;
+}
+.fit-input-number.is-readonly .fit-input-number__inner {
+  cursor: default;
+}
