@@ -153,6 +153,24 @@
 | a11y `c10.spec.ts` | **20/20 通过**（axe 明暗零 serious/critical，24.3s） |
 | visual `c10.spec.ts` | 首跑 `--update-snapshots` 仅生成 `c10-light.png` / `c10-dark.png`（未触碰他人基准），复跑 **2/2 通过**（threshold: 0，13.3s） |
 
+### 第二轮（全部提交落定后复跑）
+
+| 门禁 | 结果 |
+| --- | --- |
+| `pnpm lint` | 0 warnings / 0 errors |
+| `pnpm typecheck`（vue-tsc） | 0 错误 |
+| `pnpm format:check` | 全部通过 |
+| `pnpm test:coverage` | 47 测试文件 / **640/640 通过** |
+| 覆盖率（Stmts/Branch/Funcs/Lines） | 全局 91.21 / 84.04 / 95.94 / 91.17；breadcrumb 100 / 94.79 / 100 / 100；menu 100 / 94.89 / 100 / 100；tabs 98.75 / 92.4 / 100 / 100（与第一轮一致） |
+| 覆盖率阈值 | 全局 Branch 84.04% < 85%，退出码 1（同第一轮，基线噪音披露见 §5.2） |
+| `pnpm build:ui` | 再生成后生成产物零 diff（幂等） |
+| `pnpm test:package` | 48/48 通过 |
+| `pnpm test:treeshake` | 8/8 通过 |
+| `pnpm docs:build` | 通过（9.31s） |
+| e2e `c10.spec.ts` | **156/156 通过**（5.2m） |
+| a11y `c10.spec.ts` | **20/20 通过**（29.5s） |
+| visual `c10.spec.ts` | **2/2 通过**（threshold: 0，16.2s，基准零改动，未触碰他人基准） |
+
 ## 5. 偏差与遗留
 
 ### 5.1 浏览器验证发现并修复的 3 个真实 bug（均附回归单测）
