@@ -1,0 +1,89 @@
+/**
+ * FitDropdown 样式：语义 token（bg-elevated 菜单 + border）明暗自适应；
+ * 菜单项为全宽左对齐按钮，hover 用 bg-surface、disabled 弱化、divided 上边框分隔；
+ * 禁硬编码色值与 z-index（层级经 nextZIndex 内联）。
+ */
+.fit-dropdown {
+  position: relative;
+  display: inline-flex;
+}
+.fit-dropdown__trigger {
+  display: inline-flex;
+  cursor: pointer;
+}
+.fit-dropdown__trigger:focus-visible {
+  outline: var(--fit-focus-ring-width) solid var(--fit-color-primary);
+  outline-offset: var(--fit-focus-ring-offset);
+}
+.fit-dropdown__trigger[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.fit-dropdown__menu {
+  box-sizing: border-box;
+  min-width: 120px;
+  padding: var(--fit-space-4);
+  background: var(--fit-color-bg-elevated);
+  border: var(--fit-border-width) solid var(--fit-color-border);
+  border-radius: var(--fit-radius-md);
+  --fit-dropdown-shadow: color-mix(in srgb, var(--fit-color-text-primary) 12%, transparent);
+  box-shadow: 0 4px 12px var(--fit-dropdown-shadow);
+  font-family: var(--fit-font-family);
+  animation: fit-dropdown-fade var(--fit-duration-fast) ease;
+}
+[data-fit-theme='dark'] .fit-dropdown__menu,
+.fit-dropdown__menu[data-fit-theme='dark'] {
+  --fit-dropdown-shadow: color-mix(in srgb, var(--fit-color-bg-page) 60%, transparent);
+}
+
+.fit-dropdown__item {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--fit-space-4) var(--fit-space-12);
+  border: none;
+  border-radius: var(--fit-radius-sm);
+  background: transparent;
+  color: var(--fit-color-text-primary);
+  font-family: inherit;
+  font-size: var(--fit-font-size-body);
+  line-height: var(--fit-line-height-body);
+  text-align: left;
+  cursor: pointer;
+}
+.fit-dropdown__item:hover:not(:disabled),
+.fit-dropdown__item:focus-visible {
+  background: var(--fit-color-bg-surface);
+}
+.fit-dropdown__item:focus-visible {
+  outline: var(--fit-focus-ring-width) solid var(--fit-color-primary);
+  outline-offset: calc(-1 * var(--fit-focus-ring-width));
+}
+.fit-dropdown__item:disabled {
+  color: var(--fit-color-text-secondary);
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.fit-dropdown__item.is-divided {
+  margin-top: var(--fit-space-4);
+  border-top: var(--fit-border-width) solid var(--fit-color-border);
+  border-radius: 0 0 var(--fit-radius-sm) var(--fit-radius-sm);
+  padding-top: var(--fit-space-8);
+}
+
+/* 内联静态展示无“入场”语义：关闭动画，避免画廊/文档截图扫到半透明中间帧 */
+.fit-dropdown__menu.is-inline {
+  animation: none;
+}
+
+@keyframes fit-dropdown-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fit-dropdown__menu {
+    animation: none;
+  }
+}
