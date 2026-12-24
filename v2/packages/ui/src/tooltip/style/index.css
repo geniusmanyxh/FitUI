@@ -1,0 +1,42 @@
+/**
+ * FitTooltip 样式：反演语义 token（bg=text-primary / color=bg-page）明暗自适应，
+ * 替代旧 mode dark/light/custom；禁硬编码色值与 z-index（层级经 nextZIndex 内联）。
+ */
+.fit-tooltip {
+  position: relative;
+  display: inline-flex;
+}
+
+.fit-tooltip__popper {
+  box-sizing: border-box;
+  max-width: 320px;
+  padding: var(--fit-space-4) var(--fit-space-8);
+  background: var(--fit-color-text-primary);
+  color: var(--fit-color-bg-page);
+  border-radius: var(--fit-radius-sm);
+  font-family: var(--fit-font-family);
+  font-size: var(--fit-font-size-aux);
+  line-height: var(--fit-line-height-aux);
+  --fit-tooltip-shadow: color-mix(in srgb, var(--fit-color-text-primary) 16%, transparent);
+  box-shadow: 0 4px 12px var(--fit-tooltip-shadow);
+  animation: fit-tooltip-fade var(--fit-duration-fast) ease;
+}
+[data-fit-theme='dark'] .fit-tooltip__popper,
+.fit-tooltip__popper[data-fit-theme='dark'] {
+  --fit-tooltip-shadow: color-mix(in srgb, var(--fit-color-bg-page) 60%, transparent);
+}
+/* 内联静态展示无“入场”语义：关闭动画，避免画廊/文档截图扫到半透明中间帧 */
+.fit-tooltip.is-inline .fit-tooltip__popper {
+  animation: none;
+}
+
+@keyframes fit-tooltip-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fit-tooltip__popper {
+    animation: none;
+  }
+}
