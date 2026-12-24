@@ -1,0 +1,618 @@
+# Q01 迁移对照矩阵 — 332 条旧用例 / 43 公开导出全覆盖审计
+
+审计基线：`specs/migration-inventory.md`（34 目录 / 43 导出 / 332 条，2026-12-23 实测）。
+旧用例名取自主工作区 `packages/fit-ui/src/F*/__tests__/*.test.ts`（**逐字原文**）；
+新单测定位 `v2/packages/ui/src/<comp>/__tests__/<file>:L<行号>`（行号为当前 HEAD 实测，
+用例名取首段，完整名见各 C 报告对照表）；e2e 定位 `v2/tests/e2e/…:L<行号>`。
+
+结论标记：
+
+- **等价**：行为保留（含 `f-*`→`fit-*`、状态类归 `is-*` 的纯类名改名）。
+- **改名**：prop/事件/插槽改名，行为保留，有替代测试。
+- **破坏替代**：破坏性变更（移除/语义改变），有替代测试或明确移除说明。
+- **待 C11**：Select/CodeBlock 尚未合并，17 条留待 Lead 合并后复核（不计缺口）。
+
+统计：332 条 = **315 闭环**（等价/改名/破坏替代）+ **17 待 C11**。
+43 导出 = 41 已映射入 `ui/src/index.ts` + 2（FitSelect/FitCodeBlock）待 C11。
+
+---
+
+## 一、43 公开导出覆盖核对表
+
+旧导出取 `packages/fit-ui/src/components.ts`（43 个）；新导出取 `v2/packages/ui/src/index.ts`。
+
+| #   | 旧导出          | 新导出            | 新入口       | 状态          |
+| --- | --------------- | ----------------- | ------------ | ------------- |
+| 1   | FButton         | FitButton         | index.ts:L10 | ✓             |
+| 2   | FButtonGroup    | FitButtonGroup    | index.ts:L10 | ✓             |
+| 3   | FIcon           | FitIcon           | index.ts:L30 | ✓             |
+| 4   | FTag            | FitTag            | index.ts:L62 | ✓             |
+| 5   | FBadge          | FitBadge          | index.ts:L6  | ✓             |
+| 6   | FAvatar         | FitAvatar         | index.ts:L4  | ✓             |
+| 7   | FDivider        | FitDivider        | index.ts:L20 | ✓             |
+| 8   | FProgress       | FitProgress       | index.ts:L48 | ✓             |
+| 9   | FInput          | FitInput          | index.ts:L32 | ✓             |
+| 10  | FInputNumber    | FitInputNumber    | index.ts:L34 | ✓             |
+| 11  | FTextarea       | FitTextarea       | index.ts:L64 | ✓             |
+| 12  | FSelect         | FitSelect         | —            | 待 C11        |
+| 13  | FCheckbox       | FitCheckbox       | index.ts:L14 | ✓             |
+| 14  | FCheckboxGroup  | FitCheckboxGroup  | index.ts:L14 | ✓             |
+| 15  | FRadio          | FitRadio          | index.ts:L50 | ✓             |
+| 16  | FRadioGroup     | FitRadioGroup     | index.ts:L50 | ✓             |
+| 17  | FSwitch         | FitSwitch         | index.ts:L56 | ✓             |
+| 18  | FForm           | FitForm           | index.ts:L28 | ✓             |
+| 19  | FFormItem       | FitFormItem       | index.ts:L28 | ✓             |
+| 20  | FTable          | FitTable          | index.ts:L58 | ✓             |
+| 21  | FCard           | FitCard           | index.ts:L12 | ✓             |
+| 22  | FPagination     | FitPagination     | index.ts:L44 | ✓             |
+| 23  | FEmpty          | FitEmpty          | index.ts:L26 | ✓             |
+| 24  | FSkeleton       | FitSkeleton       | index.ts:L54 | ✓             |
+| 25  | FSkeletonItem   | FitSkeletonItem   | index.ts:L54 | ✓             |
+| 26  | FCodeBlock      | FitCodeBlock      | —            | 待 C11        |
+| 27  | FMenu           | FitMenu           | index.ts:L38 | ✓             |
+| 28  | FTabs           | FitTabs           | index.ts:L60 | ✓             |
+| 29  | FTabPane        | FitTabPane        | index.ts:L60 | ✓             |
+| 30  | FBreadcrumb     | FitBreadcrumb     | index.ts:L8  | ✓             |
+| 31  | FBreadcrumbItem | FitBreadcrumbItem | index.ts:L8  | ✓             |
+| 32  | FDropdown       | FitDropdown       | index.ts:L24 | ✓             |
+| 33  | FDropdownMenu   | FitDropdownMenu   | index.ts:L24 | ✓             |
+| 34  | FDropdownItem   | FitDropdownItem   | index.ts:L24 | ✓             |
+| 35  | FAlert          | FitAlert          | index.ts:L2  | ✓             |
+| 36  | FMessage        | FitMessage        | index.ts:L40 | ✓             |
+| 37  | FNotification   | FitNotification   | index.ts:L42 | ✓             |
+| 38  | FLoading        | FitLoading        | index.ts:L36 | ✓             |
+| 39  | FModal          | FitDialog         | index.ts:L18 | ✓（特例改名） |
+| 40  | FDrawer         | FitDrawer         | index.ts:L22 | ✓             |
+| 41  | FPopover        | FitPopover        | index.ts:L46 | ✓             |
+| 42  | FToolTip        | FitTooltip        | index.ts:L66 | ✓（特例改名） |
+| 43  | FResult         | FitResult         | index.ts:L52 | ✓             |
+
+新增导出（旧版无，不在 43 基线内）：FitConfigProvider、FitMenuItem、FitSubMenu、
+FitMessageHost、useMessage、FitNotificationHost、useNotification、vLoading、
+registerIcons、getRegisteredIcon；另有 6 个 FitAi*（`packages/ai`，无旧对照）。
+
+---
+
+## 二、332 条逐条迁移矩阵
+
+### 1. FIcon → icon（3 条，C01，Q01 自建映射）
+
+| #   | 旧用例（原文）              | 新定位 / 替代                                                        | 结论                                                                |
+| --- | --------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| 1   | renders icon class          | icon.test.ts:L90「icon 对象渲染 svg」+ L123「name 经注册表解析渲染」 | 破坏替代：字符串图标名→FitIconData 对象/显式注册表，`<i>`→`<svg>`   |
+| 2   | color prop sets color style | e2e gallery.spec.ts:L73「fill 解析为当前文字色」（Q01 补）           | 破坏替代：color prop 移除，currentColor 继承（style/index.css:L10） |
+| 3   | spin prop adds spin class   | 无（能力移除）                                                       | 破坏替代：spin 移除，加载动画统一走 FitLoading/按钮 spinner         |
+
+### 2. FButton → button（14 条，C01，Q01 自建映射）
+
+| #   | 旧用例（原文）               | 新定位 / 替代                                                               | 结论                                                                    |
+| --- | ---------------------------- | --------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| 1   | mount @vue/test-utils        | button.test.ts:L17「渲染原生 button：默认 type=button、neutral/outline/md」 | 等价（默认色 neutral/outline）                                          |
+| 2   | type prop                    | button.test.ts:L29「color/variant/size/type 显式属性生效」                  | 改名：type="primary"→color="primary"                                    |
+| 3   | disabled prop                | button.test.ts:L54「disabled：原生 disabled、不发出 click」                 | 等价                                                                    |
+| 4   | loading prop                 | button.test.ts:L63「loading：aria…spinner」+ L83「spinner 替换 icon」       | 等价（aria 增强）                                                       |
+| 5   | circle prop                  | 无（能力移除）                                                              | 破坏替代：circle 移除，圆角走 tokens；纯图标按钮经 icon 插槽+aria-label |
+| 6   | link prop                    | button.test.ts:L38「variant=text」                                          | 破坏替代：link 移除，链接态走 variant="text"/"ghost"                    |
+| 7   | text prop                    | button.test.ts:L38「variant=text」                                          | 改名：text→variant="text"                                               |
+| 8   | nativeType prop              | button.test.ts:L17（默认 button）+ L34（type=submit）                       | 改名：nativeType→type                                                   |
+| 9   | click event                  | button.test.ts:L45「点击发出 click 事件并携带原生事件对象」                 | 等价                                                                    |
+| 10  | disabled click does not emit | button.test.ts:L54                                                          | 等价                                                                    |
+| 11  | loading click does not emit  | button.test.ts:L63                                                          | 等价                                                                    |
+| 12  | size prop                    | button.test.ts:L29 + e2e gallery.spec.ts:L83「尺寸档位与分组继承」          | 改名：large→lg                                                          |
+| 13  | round prop                   | 无（能力移除）                                                              | 破坏替代：round 移除，圆角走 tokens                                     |
+| 14  | plain prop                   | button.test.ts:L17（默认 outline）                                          | 改名：plain→variant="outline"                                           |
+
+### 3. FDivider → divider（5 条，C01，Q01 自建映射）
+
+| #   | 旧用例（原文）     | 新定位 / 替代                                                    | 结论                                          |
+| --- | ------------------ | ---------------------------------------------------------------- | --------------------------------------------- |
+| 1   | mount with default | divider.test.ts:L12「默认渲染 role=separator：horizontal/solid」 | 等价（类名 f-→fit-）                          |
+| 2   | direction          | divider.test.ts:L23「direction=vertical…aria-orientation」       | 等价                                          |
+| 3   | content position   | divider.test.ts:L44「文字插槽…contentPosition 类」               | 破坏替代：content prop 移除，文字仅经默认插槽 |
+| 4   | border style       | divider.test.ts:L34「lineStyle dashed/dotted 类切换」            | 改名：borderStyle→lineStyle                   |
+| 5   | content slot       | divider.test.ts:L44                                              | 等价                                          |
+
+### 4. FTag → tag（10 条，C02）
+
+| #   | 旧用例（原文）                 | 新定位 / 替代                                                 | 结论                                             |
+| --- | ------------------------------ | ------------------------------------------------------------- | ------------------------------------------------ |
+| 1   | mount with default props       | tag.test.ts:L27「默认渲染：span…neutral/solid/md」            | 等价                                             |
+| 2   | renders different types        | tag.test.ts:L38「语义色全集」                                 | 改名：type→color（default→neutral）              |
+| 3   | renders different sizes        | tag.test.ts:L60「尺寸档位 sm/md/lg」+ e2e c02.spec.ts:L40     | 改名：mini/small/medium/large→sm/md/lg           |
+| 4   | closable tag emits close event | tag.test.ts:L89「closable…close 且不冒泡 click」+ e2e c02:L12 | 等价                                             |
+| 5   | disabled tag cannot be closed  | tag.test.ts:L103 + L116「disabled 守卫」+ e2e c02:L12         | 等价                                             |
+| 6   | round prop adds round class    | tag.test.ts:L125「round 添加 is-round 类」                    | 等价                                             |
+| 7   | click event                    | tag.test.ts:L140 + e2e c02:L31                                | 等价                                             |
+| 8   | hit prop adds hit class        | tag.test.ts:L134「hit 添加 is-hit 类」                        | 等价                                             |
+| 9   | color prop sets custom color   | tag.test.ts:L149「customColor 设置自定义背景与边框色」        | 改名：自定义色 color→customColor；color 改语义色 |
+| 10  | renders with slot content      | tag.test.ts:L190「default 插槽覆盖 label」                    | 改名：label 插槽→default 插槽                    |
+
+### 5. FBadge → badge（8 条，C02）
+
+| #   | 旧用例（原文）     | 新定位 / 替代                                          | 结论             |
+| --- | ------------------ | ------------------------------------------------------ | ---------------- |
+| 1   | mount with default | badge.test.ts:L16「独立模式：默认 danger…role=status」 | 等价             |
+| 2   | value display      | badge.test.ts:L16 + L104「数值响应式更新」             | 等价             |
+| 3   | max value          | badge.test.ts:L28「max 溢出」+ e2e c02:L50             | 等价             |
+| 4   | dot mode           | badge.test.ts:L50「isDot」+ e2e c02:L61                | 改名：dot→isDot  |
+| 5   | hidden state       | badge.test.ts:L61「hidden：不渲染徽标内容」            | 等价             |
+| 6   | type variants      | badge.test.ts:L84「语义色全集类切换」                  | 改名：type→color |
+| 7   | click event        | badge.test.ts:L95                                      | 等价             |
+| 8   | slot content       | badge.test.ts:L75「包裹模式：default 插槽…is-fixed」   | 等价             |
+
+### 6. FAvatar → avatar（11 条，C02）
+
+| #   | 旧用例（原文）     | 新定位 / 替代                                                  | 结论                                    |
+| --- | ------------------ | -------------------------------------------------------------- | --------------------------------------- |
+| 1   | mount with default | avatar.test.ts:L29「默认渲染：span…circle/md」                 | 等价                                    |
+| 2   | size classes       | avatar.test.ts:L139「预设尺寸档位 sm/lg」                      | 改名：small/large→sm/lg                 |
+| 3   | custom size        | avatar.test.ts:L130「数字 size：width/height 像素值」          | 等价                                    |
+| 4   | shape variants     | avatar.test.ts:L29 + L121「shape square 类切换」               | 等价                                    |
+| 5   | image source       | avatar.test.ts:L39「src 渲染 img」+ L49「srcSet/alt/fit 透传」 | 等价                                    |
+| 6   | icon               | avatar.test.ts:L97「icon 直接渲染」+ L87「回退到 icon」        | 破坏替代：字符串图标名→FitIconData 对象 |
+| 7   | text               | avatar.test.ts:L115「text 回退渲染文字」                       | 等价                                    |
+| 8   | fit mode           | avatar.test.ts:L49「srcSet/alt/fit 透传」                      | 等价                                    |
+| 9   | error event        | avatar.test.ts:L76 + L87 + e2e c02:L68                         | 等价                                    |
+| 10  | click event        | avatar.test.ts:L167                                            | 等价                                    |
+| 11  | default slot       | avatar.test.ts:L29 + L65「回退链优先级」                       | 等价                                    |
+
+### 7. FProgress → progress（13 条，C02）
+
+| #   | 旧用例（原文）          | 新定位 / 替代                                                  | 结论                                           |
+| --- | ----------------------- | -------------------------------------------------------------- | ---------------------------------------------- |
+| 1   | mount with default      | progress.test.ts:L12「默认线形：progressbar 语义」             | 等价                                           |
+| 2   | percentage display      | progress.test.ts:L28 + e2e c02:L85                             | 等价                                           |
+| 3   | type variants           | progress.test.ts:L124「环形」+ L146「仪表盘」                  | 破坏替代：dashboard 简化无刻度指针             |
+| 4   | status variants         | progress.test.ts:L84「status 类切换」                          | 等价（exception 保留）                         |
+| 5   | stroke width            | progress.test.ts:L139-142「strokeWidth=10→track stroke-width」 | 等价                                           |
+| 6   | text inside             | progress.test.ts:L75「textInside」                             | 等价                                           |
+| 7   | show text               | progress.test.ts:L50「showText=false 隐藏文本」                | 等价                                           |
+| 8   | custom color            | progress.test.ts:L95「color 字符串」                           | 等价                                           |
+| 9   | gradient colors         | progress.test.ts:L102「color 数组按百分比取段」                | 等价（旧即按段取色）                           |
+| 10  | custom background color | progress.test.ts:L114「backgroundColor」                       | 破坏替代：默认 #e5e7eb→var(--fit-color-border) |
+| 11  | circle width            | progress.test.ts:L124「环形…宽度」                             | 等价                                           |
+| 12  | default slot            | progress.test.ts:L64「default 插槽覆盖显示文本」               | 等价                                           |
+| 13  | click event             | progress.test.ts:L178                                          | 等价                                           |
+
+### 8. FCard → card（6 条，C03）
+
+| #   | 旧用例（原文）       | 新定位 / 替代                                   | 结论 |
+| --- | -------------------- | ----------------------------------------------- | ---- |
+| 1   | mount with default   | card.test.ts:L12「默认渲染…always 阴影」        | 等价 |
+| 2   | header slot          | card.test.ts:L19 + L62「header 插槽覆盖…extra」 | 等价 |
+| 3   | body content         | card.test.ts:L26「默认插槽内容渲染在 body 内」  | 等价 |
+| 4   | shadow variants      | card.test.ts:L33「shadow 变体：hover/never」    | 等价 |
+| 5   | body style and class | card.test.ts:L43「bodyStyle/bodyClass 透传」    | 等价 |
+| 6   | click event          | card.test.ts:L53                                | 等价 |
+
+### 9. FEmpty → empty（7 条，C03）
+
+| #   | 旧用例（原文）     | 新定位 / 替代     | 结论 |
+| --- | ------------------ | ----------------- | ---- |
+| 1   | mount with default | empty.test.ts:L6  | 等价 |
+| 2   | custom description | empty.test.ts:L13 | 等价 |
+| 3   | custom image       | empty.test.ts:L21 | 等价 |
+| 4   | image slot         | empty.test.ts:L30 | 等价 |
+| 5   | description slot   | empty.test.ts:L39 | 等价 |
+| 6   | default slot       | empty.test.ts:L47 | 等价 |
+| 7   | click event        | empty.test.ts:L57 | 等价 |
+
+### 10. FSkeleton → skeleton（11 条，C03）
+
+| #   | 旧用例（原文）            | 新定位 / 替代                                     | 结论                               |
+| --- | ------------------------- | ------------------------------------------------- | ---------------------------------- |
+| 1   | mount with default        | skeleton.test.ts:L10                              | 等价                               |
+| 2   | loading prop              | skeleton.test.ts:L18                              | 等价                               |
+| 3   | type variants             | skeleton.test.ts:L24                              | 等价                               |
+| 4   | rows prop                 | skeleton.test.ts:L34                              | 等价                               |
+| 5   | animated prop             | skeleton.test.ts:L40                              | 等价                               |
+| 6   | avatar prop               | skeleton.test.ts:L49                              | 等价                               |
+| 7   | title and paragraph props | skeleton.test.ts:L56                              | 等价                               |
+| 8   | active prop               | skeleton.test.ts:L63「active 开关控制 is-active」 | 改名：f-skeleton--active→is-active |
+| 9   | default slot              | skeleton.test.ts:L72                              | 等价                               |
+| 10  | template slot             | skeleton.test.ts:L83                              | 等价                               |
+| 11  | click event               | skeleton.test.ts:L91                              | 等价                               |
+
+### 11. FResult → result（10 条，C03）
+
+| #   | 旧用例（原文）     | 新定位 / 替代                                        | 结论                                   |
+| --- | ------------------ | ---------------------------------------------------- | -------------------------------------- |
+| 1   | mount with default | result.test.ts:L15                                   | 等价                                   |
+| 2   | status variants    | result.test.ts:L21 + L31                             | 破坏替代：error→danger（404/500 移除） |
+| 3   | title and subtitle | result.test.ts:L40                                   | 等价                                   |
+| 4   | custom icon        | result.test.ts:L54「icon 属性接收 FitIconData 对象」 | 破坏替代：字符串图标名→FitIconData     |
+| 5   | icon slot          | result.test.ts:L81                                   | 等价                                   |
+| 6   | title slot         | result.test.ts:L89                                   | 等价                                   |
+| 7   | subTitle slot      | result.test.ts:L100                                  | 等价                                   |
+| 8   | extra slot         | result.test.ts:L111                                  | 等价                                   |
+| 9   | default slot       | result.test.ts:L121                                  | 等价                                   |
+| 10  | click event        | result.test.ts:L131                                  | 等价                                   |
+
+### 12. FCheckbox → checkbox（9 条，C04）
+
+| #   | 旧用例（原文）                                   | 新定位 / 替代                                                 | 结论                                         |
+| --- | ------------------------------------------------ | ------------------------------------------------------------- | -------------------------------------------- |
+| 1   | should render correctly                          | checkbox.test.ts:L47「默认渲染：label 根+视觉隐藏原生 input」 | 破坏替代：ARIA 语义由 label 根移到原生 input |
+| 2   | should render with label slot                    | checkbox.test.ts:L58                                          | 等价                                         |
+| 3   | should be disabled when disabled prop is true    | checkbox.test.ts:L71                                          | 等价                                         |
+| 4   | should emit update:modelValue event when clicked | checkbox.test.ts:L79                                          | 等价                                         |
+| 5   | should not emit event when disabled              | checkbox.test.ts:L92                                          | 等价                                         |
+| 6   | should respond to keyboard events                | checkbox.test.ts:L100「Enter 键切换」+ e2e c04:L7（Space）    | 等价                                         |
+| 7   | should have correct aria attributes              | checkbox.test.ts:L109「原生语义」                             | 破坏替代：role/aria-checked 移到原生 input   |
+| 8   | should support indeterminate                     | checkbox.test.ts:L120                                         | 等价                                         |
+| 9   | should support border prop                       | checkbox.test.ts:L132                                         | 等价                                         |
+
+### 13. FRadio → radio（7 条，C04）
+
+| #   | 旧用例（原文）                                       | 新定位 / 替代                                         | 结论                              |
+| --- | ---------------------------------------------------- | ----------------------------------------------------- | --------------------------------- |
+| 1   | should render correctly                              | radio.test.ts:L46                                     | 破坏替代：ARIA 语义移到原生 input |
+| 2   | should render with label slot                        | radio.test.ts:L56                                     | 等价                              |
+| 3   | should be disabled when disabled prop is true        | radio.test.ts:L68                                     | 等价                              |
+| 4   | should emit update:modelValue event when clicked     | radio.test.ts:L76                                     | 等价                              |
+| 5   | should not emit event when disabled                  | radio.test.ts:L86                                     | 等价                              |
+| 6   | should show as checked when value matches modelValue | radio.test.ts:L93                                     | 等价                              |
+| 7   | should have correct aria attributes                  | radio.test.ts:L103「原生语义」+ e2e c04:L82（方向键） | 破坏替代：原生 radio 语义         |
+
+### 14. FSwitch → switch（9 条，C04）
+
+| #   | 旧用例（原文）                                   | 新定位 / 替代                                         | 结论                                     |
+| --- | ------------------------------------------------ | ----------------------------------------------------- | ---------------------------------------- |
+| 1   | should render correctly                          | switch.test.ts:L33「button role=switch」              | 破坏替代：根 div→原生 button             |
+| 2   | should render with activeText/inactiveText       | switch.test.ts:L43                                    | 等价                                     |
+| 3   | should be disabled when disabled prop is true    | switch.test.ts:L54                                    | 等价                                     |
+| 4   | should emit update:modelValue event when clicked | switch.test.ts:L63                                    | 等价                                     |
+| 5   | should not emit event when disabled              | switch.test.ts:L76                                    | 等价                                     |
+| 6   | should respond to keyboard events                | switch.test.ts:L83 + e2e c04:L124（真实 Space/Enter） | 破坏替代：Enter keydown→原生 button 语义 |
+| 7   | should have correct aria attributes              | switch.test.ts:L33 + L95                              | 等价（role=switch 保留）                 |
+| 8   | should show loading state                        | switch.test.ts:L101                                   | 等价                                     |
+| 9   | should support custom activeValue/inactiveValue  | switch.test.ts:L118                                   | 等价                                     |
+
+### 15. FForm → form（form.test.ts 18 条 + form-item.test.ts 5 条，C04）
+
+form.test.ts（FForm 9 + FFormItem 9）：
+
+| #   | 旧用例（原文）                   | 新定位 / 替代                             | 结论                                  |
+| --- | -------------------------------- | ----------------------------------------- | ------------------------------------- |
+| 1   | mount with default               | form.test.ts:L22「form+novalidate+right」 | 等价（新增 novalidate）               |
+| 2   | label position                   | form.test.ts:L32                          | 等价                                  |
+| 3   | inline mode                      | form.test.ts:L40                          | 等价                                  |
+| 4   | disabled state                   | form.test.ts:L40                          | 等价                                  |
+| 5   | size classes                     | form.test.ts:L48                          | 改名：small/large→sm/lg               |
+| 6   | validate method                  | form.test.ts:L73                          | 等价（+validate 事件）                |
+| 7   | resetFields method               | form.test.ts:L109                         | 破坏替代：恢复快照而非删除 model 键   |
+| 8   | clearValidate method             | form.test.ts:L127                         | 等价                                  |
+| 9   | validateField method             | form.test.ts:L140                         | 等价（+数组）                         |
+| 10  | mount with default（FormItem）   | form-item.test.ts:L38                     | 破坏替代：label for 仅显式 for 才渲染 |
+| 11  | required asterisk（FormItem）    | form-item.test.ts:L56                     | 等价                                  |
+| 12  | error state（FormItem）          | form-item.test.ts:L104                    | 等价（+role=alert）                   |
+| 13  | label width（FormItem）          | form-item.test.ts:L121                    | 等价                                  |
+| 14  | size classes（FormItem）         | form-item.test.ts:L157                    | 改名：small/large→sm/lg               |
+| 15  | validate method（FormItem）      | form-item.test.ts:L200                    | 等价                                  |
+| 16  | clearValidate method（FormItem） | form-item.test.ts:L224                    | 等价                                  |
+| 17  | resetField method（FormItem）    | form-item.test.ts:L236                    | 破坏替代：恢复快照而非删除 model 键   |
+| 18  | label suffix（FormItem）         | form-item.test.ts:L121                    | 等价                                  |
+
+form-item.test.ts（5 条）：
+
+| #   | 旧用例（原文）    | 新定位 / 替代               | 结论               |
+| --- | ----------------- | --------------------------- | ------------------ |
+| 1   | required asterisk | form-item.test.ts:L56 + L80 | 等价               |
+| 2   | error state       | form-item.test.ts:L104      | 等价               |
+| 3   | validate method   | form-item.test.ts:L200      | 等价               |
+| 4   | resetField method | form-item.test.ts:L236      | 破坏替代：恢复快照 |
+| 5   | label suffix      | form-item.test.ts:L121      | 等价               |
+
+### 16. FInput → input（27 条，C05）
+
+| #   | 旧用例（原文）                           | 新定位 / 替代                            | 结论                                       |
+| --- | ---------------------------------------- | ---------------------------------------- | ------------------------------------------ |
+| 1   | 基础渲染                                 | input.test.ts:L45                        | 等价                                       |
+| 2   | v-model 双向绑定                         | input.test.ts:L54                        | 等价                                       |
+| 3   | password 和 number 类型                  | input.test.ts:L64                        | 等价                                       |
+| 4   | textarea 类型                            | textarea.test.ts:L39 + L47               | 破坏替代：textarea 类型移除→FitTextarea    |
+| 5   | textarea rows 属性                       | textarea.test.ts:L165 + L39              | 改名：迁移至 FitTextarea                   |
+| 6   | size 样式类                              | input.test.ts:L73                        | 改名：small/large→sm/lg                    |
+| 7   | disabled 状态                            | input.test.ts:L82                        | 等价                                       |
+| 8   | readonly 状态                            | input.test.ts:L89                        | 等价                                       |
+| 9   | invalid 状态                             | input.test.ts:L98「status…aria-invalid」 | 改名：invalid→status                       |
+| 10  | clearable - 有值且 hover 时显示清除按钮  | input.test.ts:L110                       | 等价                                       |
+| 11  | clearable - 禁用时不显示                 | input.test.ts:L130                       | 等价                                       |
+| 12  | showPassword - 切换密码可见性            | input.test.ts:L151 + L166                | 等价                                       |
+| 13  | showWordLimit - 字数统计                 | input.test.ts:L177                       | 等价                                       |
+| 14  | showWordLimit - textarea 模式字数统计    | textarea.test.ts:L90                     | 改名：迁移至 FitTextarea                   |
+| 15  | showWordLimit - 不显示（没有 maxlength） | input.test.ts:L185                       | 等价                                       |
+| 16  | prefix 插槽                              | input.test.ts:L201                       | 等价                                       |
+| 17  | suffix 插槽                              | input.test.ts:L201                       | 等价                                       |
+| 18  | prepend 插槽                             | input.test.ts:L201                       | 等价                                       |
+| 19  | append 插槽                              | input.test.ts:L201                       | 等价                                       |
+| 20  | focus 和 blur 事件                       | input.test.ts:L234                       | 等价                                       |
+| 21  | change 事件                              | input.test.ts:L245                       | 等价                                       |
+| 22  | keydown 事件                             | input.test.ts:L254                       | 等价                                       |
+| 23  | aria-required 和 id                      | input.test.ts:L263                       | 等价（id 改稳定计数器）                    |
+| 24  | aria-describedby                         | input.test.ts:L285 + L359                | 改名：describedby→describedBy（camelCase） |
+| 25  | expose focus / blur / select / clear     | input.test.ts:L410                       | 等价                                       |
+| 26  | maxlength 属性传递到 input               | input.test.ts:L291                       | 等价                                       |
+| 27  | placeholder 属性                         | input.test.ts:L291                       | 等价                                       |
+
+### 17. FInputNumber → input-number（14 条，C05）
+
+| #   | 旧用例（原文）               | 新定位 / 替代                    | 结论                                         |
+| --- | ---------------------------- | -------------------------------- | -------------------------------------------- |
+| 1   | mount with default           | input-number.test.ts:L49         | 改名：medium→md                              |
+| 2   | v-model updates              | input-number.test.ts:L85         | 等价                                         |
+| 3   | min and max constraints      | input-number.test.ts:L99         | 等价（显式输入状态）                         |
+| 4   | step control                 | input-number.test.ts:L115        | 等价                                         |
+| 5   | precision control            | input-number.test.ts:L122 + L140 | 等价                                         |
+| 6   | size classes                 | input-number.test.ts:L147        | 改名：small/large→sm/lg                      |
+| 7   | disabled state               | input-number.test.ts:L156        | 等价                                         |
+| 8   | controls position            | input-number.test.ts:L176        | 破坏替代：right 渲染上下双按钮（修正旧缺陷） |
+| 9   | without controls             | input-number.test.ts:L186        | 等价                                         |
+| 10  | keyboard navigation          | input-number.test.ts:L194        | 等价                                         |
+| 11  | focus and blur events        | input-number.test.ts:L212        | 等价                                         |
+| 12  | step strictly                | input-number.test.ts:L222        | 等价                                         |
+| 13  | min disabled when at minimum | input-number.test.ts:L230        | 等价                                         |
+| 14  | max disabled when at maximum | input-number.test.ts:L230        | 等价                                         |
+
+### 18. FTextarea → textarea（16 条，C05）
+
+| #   | 旧用例（原文）                    | 新定位 / 替代                   | 结论                    |
+| --- | --------------------------------- | ------------------------------- | ----------------------- |
+| 1   | mount with default                | textarea.test.ts:L39            | 改名：medium→md         |
+| 2   | v-model updates                   | textarea.test.ts:L47            | 等价                    |
+| 3   | change event                      | textarea.test.ts:L56            | 等价                    |
+| 4   | size classes                      | textarea.test.ts:L65            | 改名：small/large→sm/lg |
+| 5   | disabled state                    | textarea.test.ts:L74            | 等价（is-* 类名）       |
+| 6   | readonly state                    | textarea.test.ts:L82            | 等价                    |
+| 7   | maxlength and word limit          | textarea.test.ts:L90            | 等价                    |
+| 8   | minlength                         | textarea.test.ts:L115           | 等价                    |
+| 9   | resize prop                       | textarea.test.ts:L127           | 等价                    |
+| 10  | autosize                          | textarea.test.ts:L135           | 等价                    |
+| 11  | rows prop                         | textarea.test.ts:L165           | 等价                    |
+| 12  | placeholder                       | textarea.test.ts:L171           | 等价                    |
+| 13  | focus and blur events             | textarea.test.ts:L189           | 等价                    |
+| 14  | aria attributes                   | textarea.test.ts:L199 + L74/L82 | 等价                    |
+| 15  | expose methods                    | textarea.test.ts:L290           | 等价                    |
+| 16  | autosize with minRows and maxRows | textarea.test.ts:L146           | 等价                    |
+
+### 19. FModal → dialog（3 条，C06）
+
+| #   | 旧用例（原文）                                                   | 新定位 / 替代       | 结论                                             |
+| --- | ---------------------------------------------------------------- | ------------------- | ------------------------------------------------ |
+| 1   | should emit update:modelValue event when close button is clicked | dialog.test.ts:L78  | 破坏替代：modelValue→v-model:open（+close 事件） |
+| 2   | should emit confirm event when confirm button is clicked         | dialog.test.ts:L89  | 等价（+update:open）                             |
+| 3   | should emit cancel event when cancel button is clicked           | dialog.test.ts:L101 | 等价（+update:open）                             |
+
+### 20. FDrawer → drawer（12 条，C06）
+
+| #   | 旧用例（原文）     | 新定位 / 替代       | 结论                           |
+| --- | ------------------ | ------------------- | ------------------------------ |
+| 1   | mount with default | drawer.test.ts:L38  | 破坏替代：visible→v-model:open |
+| 2   | position variants  | drawer.test.ts:L52  | 等价                           |
+| 3   | size variants      | drawer.test.ts:L73  | 改名：small/large→sm/lg        |
+| 4   | custom size        | drawer.test.ts:L90  | 等价                           |
+| 5   | title              | drawer.test.ts:L97  | 等价                           |
+| 6   | closable           | drawer.test.ts:L106 | 等价                           |
+| 7   | mask               | drawer.test.ts:L122 | 等价                           |
+| 8   | mask closable      | drawer.test.ts:L134 | 等价（+close 事件）            |
+| 9   | show footer        | drawer.test.ts:L149 | 等价                           |
+| 10  | close event        | drawer.test.ts:L165 | 等价                           |
+| 11  | header slot        | drawer.test.ts:L174 | 等价                           |
+| 12  | footer slot        | drawer.test.ts:L185 | 等价                           |
+
+### 21. FLoading → loading（4 条，C06）
+
+| #   | 旧用例（原文）                     | 新定位 / 替代       | 结论                              |
+| --- | ---------------------------------- | ------------------- | --------------------------------- |
+| 1   | should render correctly            | loading.test.ts:L20 | 等价（+role=status）              |
+| 2   | should render with different sizes | loading.test.ts:L30 | 改名：small/medium/large→sm/md/lg |
+| 3   | should render with different types | loading.test.ts:L45 | 等价                              |
+| 4   | should render without text         | loading.test.ts:L60 | 等价（+aria-label）               |
+
+### 22. FToolTip → tooltip（5 条，C07）
+
+| #   | 旧用例（原文）              | 新定位 / 替代                   | 结论                                      |
+| --- | --------------------------- | ------------------------------- | ----------------------------------------- |
+| 1   | mount with content          | tooltip.test.ts:L51             | 等价（+role/aria/Teleport）               |
+| 2   | renders different positions | tooltip.test.ts:L93             | 改名：position→placement（默认 left→top） |
+| 3   | renders different modes     | tooltip.test.ts:L51「主题继承」 | 破坏替代：mode 移除，暗色经 teleportProps |
+| 4   | applies custom zIndex       | tooltip.test.ts:L73             | 破坏替代：zIndex prop 移除→nextZIndex     |
+| 5   | renders with slot content   | tooltip.test.ts:L102            | 等价                                      |
+
+### 23. FPopover → popover（9 条，C07）
+
+| #   | 旧用例（原文）     | 新定位 / 替代                              | 结论                           |
+| --- | ------------------ | ------------------------------------------ | ------------------------------ |
+| 1   | mount with default | popover.test.ts:L52                        | 破坏替代：visible→v-model:open |
+| 2   | visible prop       | popover.test.ts:L52                        | 破坏替代：visible→v-model:open |
+| 3   | trigger variants   | popover.test.ts:L106 + L143/L165/L185/L199 | 等价                           |
+| 4   | placement variants | popover.test.ts:L90                        | 等价                           |
+| 5   | width prop         | popover.test.ts:L79                        | 等价                           |
+| 6   | show arrow         | popover.test.ts:L97                        | 等价                           |
+| 7   | disabled state     | popover.test.ts:L127                       | 等价                           |
+| 8   | default slot       | popover.test.ts:L106                       | 等价                           |
+| 9   | content slot       | popover.test.ts:L116                       | 等价                           |
+
+### 24. FDropdown → dropdown（3 条，C07）
+
+| #   | 旧用例（原文）                             | 新定位 / 替代        | 结论                                             |
+| --- | ------------------------------------------ | -------------------- | ------------------------------------------------ |
+| 1   | should render correctly with default props | dropdown.test.ts:L87 | 破坏替代：default 插槽→menu 插槽+FitDropdownItem |
+| 2   | should have trigger element                | dropdown.test.ts:L87 | 改名：.dropdown_trigger→.fit-dropdown__trigger   |
+| 3   | should have correct aria attributes        | dropdown.test.ts:L87 | 破坏替代：aria-haspopup listbox→menu             |
+
+### 25. FAlert → alert（5 条，C08）
+
+| #   | 旧用例（原文）                                       | 新定位 / 替代     | 结论               |
+| --- | ---------------------------------------------------- | ----------------- | ------------------ |
+| 1   | should render correctly                              | alert.test.ts:L14 | 等价               |
+| 2   | should render with different types                   | alert.test.ts:L27 | 改名：error→danger |
+| 3   | should emit close event when close button is clicked | alert.test.ts:L40 | 等价               |
+| 4   | should not show close button when closable is false  | alert.test.ts:L51 | 等价               |
+| 5   | should render without title                          | alert.test.ts:L57 | 等价               |
+
+### 26. FMessage → message（8 条，C08）
+
+| #   | 旧用例（原文）                                | 新定位 / 替代                            | 结论                                           |
+| --- | --------------------------------------------- | ---------------------------------------- | ---------------------------------------------- |
+| 1   | mount with default message                    | message.test.ts:L17 + queue.test.ts:L10  | 改名：msg→content（default→info）              |
+| 2   | renders different message types               | message.test.ts:L26                      | 改名：default→info、warn→warning、error→danger |
+| 3   | shows close button when showClose is true     | message.test.ts:L37                      | 等价                                           |
+| 4   | emits close event when close button clicked   | message.test.ts:L37 + L176               | 等价                                           |
+| 5   | auto closes after duration                    | message.test.ts:L99                      | 等价                                           |
+| 6   | does not auto close when duration is 'notime' | message.test.ts:L114 + queue.test.ts:L24 | 破坏替代：'notime'→duration=0                  |
+| 7   | applies custom zIndex                         | message.test.ts:L88                      | 破坏替代：zIndex 移除→nextZIndex               |
+| 8   | renders with slot content                     | message.test.ts:L49                      | 等价                                           |
+
+### 27. FNotification → notification（6 条，C08）
+
+| #   | 旧用例（原文）     | 新定位 / 替代                                | 结论                       |
+| --- | ------------------ | -------------------------------------------- | -------------------------- |
+| 1   | mount with default | notification.test.ts:L23 + queue.test.ts:L15 | 等价                       |
+| 2   | type variants      | notification.test.ts:L32                     | 改名：error→danger         |
+| 3   | title and message  | notification.test.ts:L23                     | 改名：message 字段→content |
+| 4   | position variants  | notification.test.ts:L111                    | 等价（四象限独立堆叠）     |
+| 5   | show close button  | notification.test.ts:L45                     | 等价                       |
+| 6   | close event        | notification.test.ts:L55                     | 等价                       |
+
+### 28. FTable → table（21 条，C09）
+
+| #   | 旧用例（原文）        | 新定位 / 替代                   | 结论                                      |
+| --- | --------------------- | ------------------------------- | ----------------------------------------- |
+| 1   | mount with default    | table.test.ts:L44               | 等价                                      |
+| 2   | render data           | table.test.ts:L52               | 等价                                      |
+| 3   | render columns        | table.test.ts:L58               | 等价                                      |
+| 4   | size classes          | table.test.ts:L68               | 改名：small/large→sm/lg                   |
+| 5   | stripe mode           | table.test.ts:L77               | 改名：f-table--stripe→is-striped          |
+| 6   | border mode           | table.test.ts:L83               | 改名：f-table--border→is-bordered         |
+| 7   | fit mode              | table.test.ts:L89               | 改名：f-table--fit→is-fit                 |
+| 8   | highlight current row | table.test.ts:L95               | 等价                                      |
+| 9   | sortable column       | table.test.ts:L109 + e2e c09:L7 | 等价（+aria-sort）                        |
+| 10  | cell align            | table.test.ts:L180              | 等价                                      |
+| 11  | empty data            | table.test.ts:L194              | 等价                                      |
+| 12  | custom empty text     | table.test.ts:L204              | 等价                                      |
+| 13  | hide header           | table.test.ts:L210              | 等价                                      |
+| 14  | maxHeight             | table.test.ts:L216              | 等价（+height）                           |
+| 15  | row click event       | table.test.ts:L224              | 等价                                      |
+| 16  | row dblclick event    | table.test.ts:L235              | 等价                                      |
+| 17  | cell click event      | table.test.ts:L246              | 等价                                      |
+| 18  | header click event    | table.test.ts:L259              | 等价                                      |
+| 19  | custom cell slot      | table.test.ts:L270              | 改名：cell 插槽→default 插槽              |
+| 20  | custom header slot    | table.test.ts:L289              | 等价                                      |
+| 21  | expose methods        | table.test.ts:L304              | 破坏替代：expose sort 不 emit（行为取舍） |
+
+### 29. FPagination → pagination（16 条，C09）
+
+| #   | 旧用例（原文）         | 新定位 / 替代           | 结论                                         |
+| --- | ---------------------- | ----------------------- | -------------------------------------------- |
+| 1   | mount with default     | pagination.test.ts:L22  | 改名：medium→md                              |
+| 2   | total display          | pagination.test.ts:L30  | 等价                                         |
+| 3   | page count calculation | pagination.test.ts:L38  | 等价                                         |
+| 4   | current page           | pagination.test.ts:L46  | 改名：__item--active→is-active               |
+| 5   | prev button            | pagination.test.ts:L54  | 等价                                         |
+| 6   | next button            | pagination.test.ts:L64  | 等价                                         |
+| 7   | page click             | pagination.test.ts:L74  | 等价                                         |
+| 8   | size classes           | pagination.test.ts:L85  | 改名：small/large→sm/lg                      |
+| 9   | disabled state         | pagination.test.ts:L94  | 改名：f-pagination--disabled→is-disabled     |
+| 10  | background mode        | pagination.test.ts:L112 | 改名：f-pagination--background→is-background |
+| 11  | page size options      | pagination.test.ts:L118 | 等价                                         |
+| 12  | jumper                 | pagination.test.ts:L138 | 等价                                         |
+| 13  | custom prev/next slots | pagination.test.ts:L152 | 等价                                         |
+| 14  | hide on single page    | pagination.test.ts:L162 | 等价                                         |
+| 15  | pager count            | pagination.test.ts:L173 | 等价                                         |
+| 16  | expose methods         | pagination.test.ts:L179 | 等价                                         |
+
+### 30. FMenu → menu（7 条，C10）
+
+| #   | 旧用例（原文）     | 新定位 / 替代     | 结论                                         |
+| --- | ------------------ | ----------------- | -------------------------------------------- |
+| 1   | mount with default | menu.test.ts:L45  | 破坏替代：theme="light" 默认主题类移除       |
+| 2   | mode variants      | menu.test.ts:L57  | 等价                                         |
+| 3   | theme variants     | menu.test.ts:L63  | 破坏替代：theme prop 移除，明暗由容器决定    |
+| 4   | collapse mode      | menu.test.ts:L71  | 等价（+原生 title；collapseTransition 移除） |
+| 5   | menu item click    | menu.test.ts:L83  | 破坏替代：select 由 (key,item)→仅 (key)      |
+| 6   | submenu toggle     | menu.test.ts:L97  | 等价                                         |
+| 7   | disabled item      | menu.test.ts:L115 | 等价（+原生 disabled）                       |
+
+### 31. FTabs → tabs（8 条，C10）
+
+| #   | 旧用例（原文）                                               | 新定位 / 替代                  | 结论                                                                       |
+| --- | ------------------------------------------------------------ | ------------------------------ | -------------------------------------------------------------------------- |
+| 1   | should render correctly with default props                   | tabs.test.ts:L25               | 等价                                                                       |
+| 2   | should activate the first tab by default                     | tabs.test.ts:L37               | 等价                                                                       |
+| 3   | should activate the specified tab when activeKey is provided | tabs.test.ts:L49               | 改名：activeKey→modelValue（key→name）                                     |
+| 4   | should emit update:activeKey event when tab is clicked       | tabs.test.ts:L61               | 改名：update:activeKey→update:modelValue                                   |
+| 5   | should emit tabClick event when tab is clicked               | tabs.test.ts:L76               | 改名：tabClick→tab-click                                                   |
+| 6   | should render scrollable tabs when scrollable prop is true   | tabs.test.ts:L86               | 等价                                                                       |
+| 7   | should handle keydown events correctly                       | tabs.test.ts:L92 + e2e c10:L32 | 等价（扩展 Home/End/Delete）                                               |
+| 8   | should handle tabs without keys correctly                    | tabs.test.ts:L110              | 破坏替代：key 移除以 name 标识；default→line、border-card/tabPosition 移除 |
+
+### 32. FBreadcrumb → breadcrumb（5 条，C10）
+
+| #   | 旧用例（原文）     | 新定位 / 替代          | 结论                                        |
+| --- | ------------------ | ---------------------- | ------------------------------------------- |
+| 1   | mount with default | breadcrumb.test.ts:L23 | 等价                                        |
+| 2   | custom separator   | breadcrumb.test.ts:L34 | 等价                                        |
+| 3   | item click         | breadcrumb.test.ts:L46 | 等价                                        |
+| 4   | disabled item      | breadcrumb.test.ts:L57 | 等价                                        |
+| 5   | item slot          | breadcrumb.test.ts:L72 | 破坏替代：separatorIcon 移除→separator 插槽 |
+
+### 33. FSelect → select（13 条，C11，待合并复核）
+
+| #   | 旧用例（原文）             | 新定位 / 替代   | 结论   |
+| --- | -------------------------- | --------------- | ------ |
+| 1   | mount with default         | 待 C11 合并复核 | 待 C11 |
+| 2   | v-model updates (single)   | 待 C11 合并复核 | 待 C11 |
+| 3   | v-model updates (multiple) | 待 C11 合并复核 | 待 C11 |
+| 4   | size classes               | 待 C11 合并复核 | 待 C11 |
+| 5   | disabled state             | 待 C11 合并复核 | 待 C11 |
+| 6   | clearable                  | 待 C11 合并复核 | 待 C11 |
+| 7   | filterable                 | 待 C11 合并复核 | 待 C11 |
+| 8   | remove tag (multiple)      | 待 C11 合并复核 | 待 C11 |
+| 9   | multiple limit             | 待 C11 合并复核 | 待 C11 |
+| 10  | disabled option            | 待 C11 合并复核 | 待 C11 |
+| 11  | grouped options            | 待 C11 合并复核 | 待 C11 |
+| 12  | keyboard navigation        | 待 C11 合并复核 | 待 C11 |
+| 13  | focus and blur events      | 待 C11 合并复核 | 待 C11 |
+
+### 34. FCodeBlock → code-block（4 条，C11，待合并复核）
+
+| #   | 旧用例（原文）                     | 新定位 / 替代   | 结论   |
+| --- | ---------------------------------- | --------------- | ------ |
+| 1   | mount 能渲染默认标题与语言         | 待 C11 合并复核 | 待 C11 |
+| 2   | 接受 title、lang、theme 并正确渲染 | 待 C11 合并复核 | 待 C11 |
+| 3   | 语言切换不报错                     | 待 C11 合并复核 | 待 C11 |
+| 4   | 主题切换不报错                     | 待 C11 合并复核 | 待 C11 |
+
+---
+
+## 三、与任务报告不一致处（差异清单）
+
+1. **C01 无迁移对照表**：C01-report.md 未提供逐条对照表，且未记录 button
+   `circle`/`round`/`link` 与 icon `color`/`spin` 的破坏性移除。Q01 自建 22 条映射
+   （§二.1-3）并补记移除说明；icon currentColor 继承原无替代测试，Q01 已在
+   e2e gallery.spec.ts:L73 补断言闭环。
+2. **C04 旧用例名为转述非原文**：如 FCheckbox#1 报告写「renders checkbox」，
+   实为「should render correctly」；#4「emits change on click」实为
+   「should emit update:modelValue event when clicked」；#6「keyboard enter」实为
+   「should respond to keyboard events」；#7「accessibility role/aria-checked」实为
+   「should have correct aria attributes」。语义一致、无覆盖缺口，本矩阵以原文为准。
+3. **C11 无报告**：Select 13 + CodeBlock 4 = 17 条无对照表，标「待 C11 合并复核」，
+   不计缺口；Form+Input+Select 集成场景的 Select 部分留待 Lead 合并后接线。
+4. **核验为实（非差异）**：C05 input#24 旧 prop 确为小写 `describedby`
+   （旧 input.test.ts:L247）；C02 progress#5 strokeWidth 断言真实存在
+   （progress.test.ts:L139-142）。
+
+## 四、缺口与破坏性变更汇总（供 R01 消费）
+
+- **G-1（已闭环）**：FitIcon currentColor 继承无替代测试 → Q01 补 e2e 断言
+  （gallery.spec.ts:L73）。
+- **G-2（文档级，纯移除）**：button `circle`/`round`/`link`、icon `spin`、
+  divider `content` prop 为纯能力移除，无替代 API（圆角走 tokens、链接/文字态走
+  variant、加载动画走 FitLoading、分隔文字走默认插槽）。C01/C03 报告未完整记录，
+  本矩阵已补；建议 R01 在迁移指南集中披露。
+- **O-1（实现观察项，立案交 Lead，不自修）**：form-item.vue `validate(trigger)`
+  在无匹配 trigger 规则时把 `internalMessage` 置空，导致 change 触发的错误在 blur
+  时被清除并引发布局位移（预存 C04 行为）。form-input.spec 以 `nameInput.blur()`
+  规避；建议 Lead 评估是否保留跨 trigger 错误。
+- **待 C11**：Select/CodeBlock 17 条 + 对应集成场景 Select 部分，合并后复核。

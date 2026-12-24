@@ -71,6 +71,13 @@ test('图标真实渲染：对象/注册表/可访问名称/尺寸', async ({ pa
   expect((await icon16.boundingBox())?.width).toBe(16)
   expect((await page.getByTestId('gallery-icon-24').boundingBox())?.width).toBe(24)
 
+  // 迁移 icon#2 替代：旧 color prop 移除，颜色经 currentColor 继承（fill 解析为当前文字色）
+  const iconColor = await icon16.evaluate((el) => {
+    const cs = getComputedStyle(el)
+    return { fill: cs.fill, color: cs.color }
+  })
+  expect(iconColor.fill).toBe(iconColor.color)
+
   const labeled = page.getByTestId('gallery-icon-labeled')
   await expect(labeled).toHaveAttribute('role', 'img')
   await expect(labeled).toHaveAttribute('aria-label', '搜索')
