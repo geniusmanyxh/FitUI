@@ -3,6 +3,16 @@
   "kind": "ui",
   "components": [
     {
+      "name": "FitAlert",
+      "dir": "alert",
+      "category": "feedback",
+      "description": "提示：success/warning/danger/info 语义色、标题/描述、可关闭与状态图标",
+      "exports": ["FitAlert"],
+      "docs": "components/alert",
+      "examples": ["basic", "custom"],
+      "status": "stable"
+    },
+    {
       "name": "FitAvatar",
       "dir": "avatar",
       "category": "basic",
@@ -150,6 +160,26 @@
       "exports": ["FitLoading", "vLoading"],
       "docs": "components/loading",
       "examples": ["basic", "directive"],
+      "status": "stable"
+    },
+    {
+      "name": "FitMessage",
+      "dir": "message",
+      "category": "feedback",
+      "description": "消息：响应式队列 + useMessage()，显式宿主 Teleport 顶部居中，grouping 合并计数",
+      "exports": ["FitMessage", "FitMessageHost", "useMessage"],
+      "docs": "components/message",
+      "examples": ["basic", "options"],
+      "status": "stable"
+    },
+    {
+      "name": "FitNotification",
+      "dir": "notification",
+      "category": "feedback",
+      "description": "通知：响应式队列 + useNotification()，显式宿主四象限独立堆叠，title/onClick/grouping",
+      "exports": ["FitNotification", "FitNotificationHost", "useNotification"],
+      "docs": "components/notification",
+      "examples": ["basic", "position"],
       "status": "stable"
     },
     {

@@ -1,5 +1,6 @@
 // 由 @fit-internal/generators 生成，禁止手改。
 export const whitelist: Record<string, string> = {
+  FitAlert: 'alert',
   FitAvatar: 'avatar',
   FitBadge: 'badge',
   FitButton: 'button',
@@ -21,6 +22,12 @@ export const whitelist: Record<string, string> = {
   FitInputNumber: 'input-number',
   FitLoading: 'loading',
   vLoading: 'loading',
+  FitMessage: 'message',
+  FitMessageHost: 'message',
+  useMessage: 'message',
+  FitNotification: 'notification',
+  FitNotificationHost: 'notification',
+  useNotification: 'notification',
   FitProgress: 'progress',
   FitRadio: 'radio',
   FitRadioGroup: 'radio',

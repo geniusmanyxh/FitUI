@@ -1,6 +1,7 @@
 // 由 @fit-internal/generators 生成，禁止手改。
 
 import './style/theme.css'
+import './alert/style/index.css'
 import './avatar/style/index.css'
 import './badge/style/index.css'
 import './button/style/index.css'
@@ -16,6 +17,8 @@ import './icon/style/index.css'
 import './input/style/index.css'
 import './input-number/style/index.css'
 import './loading/style/index.css'
+import './message/style/index.css'
+import './notification/style/index.css'
 import './progress/style/index.css'
 import './radio/style/index.css'
 import './result/style/index.css'

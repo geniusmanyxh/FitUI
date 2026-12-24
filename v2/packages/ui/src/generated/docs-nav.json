@@ -147,6 +147,14 @@
     "nav": [],
     "feedback": [
       {
+        "name": "FitAlert",
+        "dir": "alert",
+        "docs": "components/alert",
+        "description": "提示：success/warning/danger/info 语义色、标题/描述、可关闭与状态图标",
+        "examples": ["basic", "custom"],
+        "status": "stable"
+      },
+      {
         "name": "FitDialog",
         "dir": "dialog",
         "docs": "components/dialog",
@@ -168,6 +176,22 @@
         "docs": "components/loading",
         "description": "加载指示：spin/pulse/dots 三形态，组件覆盖容器/全屏与 vLoading 函数指令双形态",
         "examples": ["basic", "directive"],
+        "status": "stable"
+      },
+      {
+        "name": "FitMessage",
+        "dir": "message",
+        "docs": "components/message",
+        "description": "消息：响应式队列 + useMessage()，显式宿主 Teleport 顶部居中，grouping 合并计数",
+        "examples": ["basic", "options"],
+        "status": "stable"
+      },
+      {
+        "name": "FitNotification",
+        "dir": "notification",
+        "docs": "components/notification",
+        "description": "通知：响应式队列 + useNotification()，显式宿主四象限独立堆叠，title/onClick/grouping",
+        "examples": ["basic", "position"],
         "status": "stable"
       },
       {
