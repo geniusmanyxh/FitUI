@@ -38,7 +38,7 @@ function spanMethod({ rowIndex, columnIndex }: { rowIndex: number; columnIndex: 
   return span
 }
 function summaryMethod({ data }: { data: FitTableRow[] }) {
-  return ['', '合计', data.reduce((sum, row) => sum + Number(row.score ?? 0), 0)]
+  return ['', '', data.reduce((sum, row) => sum + Number(row.score ?? 0), 0)]
 }
 
 const page = shallowRef(3)
