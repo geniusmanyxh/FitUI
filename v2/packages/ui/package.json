@@ -24,6 +24,8 @@
     "./vite": "./src/vite/index.ts",
     "./style": "./src/style.ts",
     "./theme": "./src/theme.ts",
+    "./alert": "./src/alert/index.ts",
+    "./alert/style.css": "./src/alert/style/index.css",
     "./avatar": "./src/avatar/index.ts",
     "./avatar/style.css": "./src/avatar/style/index.css",
     "./badge": "./src/badge/index.ts",
@@ -44,6 +46,10 @@
     "./form/style.css": "./src/form/style/index.css",
     "./icon": "./src/icon/index.ts",
     "./icon/style.css": "./src/icon/style/index.css",
+    "./message": "./src/message/index.ts",
+    "./message/style.css": "./src/message/style/index.css",
+    "./notification": "./src/notification/index.ts",
+    "./notification/style.css": "./src/notification/style/index.css",
     "./progress": "./src/progress/index.ts",
     "./progress/style.css": "./src/progress/style/index.css",
     "./radio": "./src/radio/index.ts",
@@ -78,6 +84,11 @@
       },
       "./style": "./dist/style.css",
       "./theme": "./dist/theme.css",
+      "./alert": {
+        "types": "./dist/alert/index.d.ts",
+        "import": "./dist/alert/index.js"
+      },
+      "./alert/style.css": "./dist/alert/style.css",
       "./avatar": {
         "types": "./dist/avatar/index.d.ts",
         "import": "./dist/avatar/index.js"
@@ -128,6 +139,16 @@
         "import": "./dist/icon/index.js"
       },
       "./icon/style.css": "./dist/icon/style.css",
+      "./message": {
+        "types": "./dist/message/index.d.ts",
+        "import": "./dist/message/index.js"
+      },
+      "./message/style.css": "./dist/message/style.css",
+      "./notification": {
+        "types": "./dist/notification/index.d.ts",
+        "import": "./dist/notification/index.js"
+      },
+      "./notification/style.css": "./dist/notification/style.css",
       "./progress": {
         "types": "./dist/progress/index.d.ts",
         "import": "./dist/progress/index.js"
