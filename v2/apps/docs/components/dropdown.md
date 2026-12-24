@@ -27,6 +27,16 @@ import '@geniusmanyxh/fit-ui/style'
 （默认 true）关闭；外部点击、ESC 也可关闭。`FitDropdownItem` 的 `command` 为命令标识，
 `disabled` 禁用（导航跳过）、`divided` 在本项上方显示分隔线。`v-model:open` 可受控。
 
+::: warning 触发器插槽必须放非交互元素
+触发器 wrapper 自身是 `role="button"` 的交互容器，`#trigger` 插槽内**不得嵌可聚焦后代**
+（如 `FitButton`、原生 `<button>`、`<a href>`），否则违反 ARIA 嵌套交互约束，触发
+axe `nested-interactive`（serious）。给内层元素加 `tabindex="-1"` 或 `aria-hidden`
+**无法消除**该违规（负 tabindex 仍可被辅助技术聚焦）。
+正确用法：插槽放非交互元素（如 `<span>操作</span>`）——wrapper 已自带按钮样式
+（高度 / 边框 / 圆角 / 明暗 hover-active / focus-visible 焦点环 / 禁用半透明）与全部
+键盘交互，无需也不应再包一层按钮。
+:::
+
 ## 键盘导航
 
 <DemoFrame demo="core/dropdown/keyboard" title="键盘可达 / hideOnClick=false" />
@@ -121,6 +131,11 @@ Enter / Space 选中，Tab 移出关闭（不抢焦点），ESC 关闭并还原�
 | --------------- | ------- | ---------- |
 | FitDropdownMenu | default | 菜单项列表 |
 | FitDropdownItem | default | 菜单项内容 |
+
+## Exposes
+
+无（FitDropdown / FitDropdownMenu / FitDropdownItem 三件套均不暴露实例方法）。
+显隐经 `v-model:open` 受控读写，菜单项命令经 `command` 事件回传。
 
 ## CSS Variables
 

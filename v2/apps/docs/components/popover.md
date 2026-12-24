@@ -109,6 +109,10 @@ Popover 可嵌套：z-index 经 `nextZIndex()` 单调递增；ESC 与外部点�
 | title   | 标题内容（优先于 title prop）   |
 | content | 正文内容（优先于 content prop） |
 
+## Exposes
+
+无。显隐经 `v-model:open` 受控读写，不提供实例方法。
+
 ## CSS Variables
 
 | 变量                                        | 用途            |

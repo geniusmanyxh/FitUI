@@ -101,6 +101,10 @@ bottom→top、left→right），随后 shift 平移保证浮层完整落在视�
 | ------- | ---------- |
 | default | 触发器元素 |
 
+## Exposes
+
+无。显隐经 `v-model:open` 受控读写，不提供实例方法。
+
 ## CSS Variables
 
 | 变量                                     | 用途             |
