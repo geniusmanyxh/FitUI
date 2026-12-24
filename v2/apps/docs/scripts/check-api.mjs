@@ -185,7 +185,7 @@ export function parseMdApi(md, componentNames) {
   }
 
   for (const line of md.split(/\r?\n/)) {
-    if (/^```/.test(line)) {
+    if (line.startsWith('```')) {
       flushTable()
       inFence = !inFence
       continue
@@ -215,7 +215,7 @@ export function parseMdApi(md, componentNames) {
       current = (line.match(/Fit[A-Za-z]+/g) ?? []).filter((name) => known.has(name))
       continue
     }
-    if (/^\|/.test(line)) {
+    if (line.startsWith('|')) {
       tableBuffer.push(line)
       continue
     }
@@ -245,7 +245,7 @@ export function parseMdApi(md, componentNames) {
       api[match[1]][kind] = [...sectionTableNames]
       continue
     }
-    if (/^无/.test(line)) {
+    if (line.startsWith('无')) {
       // 仅清除当前节归属组件；正文提及的其他组件（如「经父级 FitX 回传」）不受影响
       const tokens = (line.match(/Fit[A-Za-z]+/g) ?? []).filter((name) => current.includes(name))
       const comps = tokens.length > 0 ? tokens : current
@@ -311,7 +311,8 @@ export function parseEmitsInterface(source, name) {
   const match = re.exec(source)
   if (!match) return null
   const body = extractBalanced(source, match.index + match[0].length - 1)
-  return [...body.matchAll(/\(e:\s*'([^']+)'/g)].map((m) => m[1])
+  // 调用签名可能换行书写（如 FitTableEmits 的 cell-click 多行参数），( 与 e: 间允许空白。
+  return [...body.matchAll(/\(\s*e:\s*'([^']+)'/g)].map((m) => m[1])
 }
 
 /** 解析 SFC：defineProps 解构默认值 / defineModel / defineEmits / defineExpose / 插槽。 */

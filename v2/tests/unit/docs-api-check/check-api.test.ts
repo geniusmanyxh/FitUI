@@ -344,6 +344,22 @@ describe('parseEmitsInterface', () => {
     ])
     expect(parseEmitsInterface(typesSource, 'FitMissingEmits')).toBeNull()
   })
+
+  it('调用签名换行书写（多行参数）也能解析事件名', () => {
+    const src = `export interface FitWideEmits {
+  /** 行点击。 */
+  (e: 'row-click', row: unknown): void
+  /** 单元格点击（多行参数）。 */
+  (
+    e: 'cell-click',
+    row: unknown,
+    column: unknown,
+    value: unknown,
+    event: MouseEvent,
+  ): void
+}`
+    expect(parseEmitsInterface(src, 'FitWideEmits')!.sort()).toEqual(['cell-click', 'row-click'])
+  })
 })
 
 const sfcSource = `<script setup lang="ts" vapor>
