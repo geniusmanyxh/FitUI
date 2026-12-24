@@ -6,6 +6,7 @@ import '../../../../packages/ui/src/style.ts'
 
 const scenes: Record<string, () => Promise<{ default: Component }>> = {
   'button-group': () => import('./scenes/button-group.vue'),
+  'form-input': () => import('./scenes/form-input.vue'),
 }
 
 const params = new URLSearchParams(window.location.search)
