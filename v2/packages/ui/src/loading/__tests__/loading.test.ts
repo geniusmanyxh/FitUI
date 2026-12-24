@@ -96,9 +96,12 @@ describe('FitLoading', () => {
     expect(container!.textContent).toContain('业务内容')
     expect(container!.querySelector('.fit-loading--cover')).not.toBeNull()
     expect(container!.querySelector('.fit-loading__text')?.textContent).toBe('加载中…')
+    // 覆盖容器忙碌态与指令形态对齐（aria-busy）
+    expect(container!.getAttribute('aria-busy')).toBe('true')
     await h.setProps({ loading: false })
     expect(container!.textContent).toContain('业务内容')
     expect(container!.querySelector('.fit-loading--cover')).toBeNull()
+    expect(container!.hasAttribute('aria-busy')).toBe(false)
     h.unmount()
   })
 

@@ -228,6 +228,29 @@ describe('FitDialog', () => {
     h3.unmount()
   })
 
+  it('beforeClose reject 视为取消关闭，closing 复位后可再次正常关闭', async () => {
+    const beforeClose = vi
+      .fn<() => Promise<boolean>>()
+      .mockRejectedValueOnce(new Error('校验失败'))
+      .mockResolvedValue(true)
+    const h = mountVapor(FitDialog, { props: { open: true, beforeClose } })
+    await nextTick()
+    document.querySelector<HTMLButtonElement>('.fit-dialog__close')!.click()
+    await nextTick()
+    await nextTick()
+    expect(beforeClose).toHaveBeenCalledTimes(1)
+    expect(h.emitted()['update:open']).toBeUndefined()
+    expect(h.emitted().close).toBeUndefined()
+    // closing 已复位：再次触发关闭不被卡死，正常放行
+    document.querySelector<HTMLButtonElement>('.fit-dialog__close')!.click()
+    await nextTick()
+    await nextTick()
+    expect(beforeClose).toHaveBeenCalledTimes(2)
+    expect(h.emitted()['update:open']).toEqual([[false]])
+    expect(h.emitted().close).toEqual([['close-button']])
+    h.unmount()
+  })
+
   it('destroyOnClose：关闭销毁正文，默认保留', async () => {
     const h = mountVapor(FitDialog, {
       props: { open: true, destroyOnClose: true },
