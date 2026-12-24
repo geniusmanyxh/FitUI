@@ -53,7 +53,12 @@ watch(
       <Spinner :type="type" :size="size" :text="text" />
     </div>
   </Teleport>
-  <div v-else-if="hasContent" class="fit-loading-container" v-bind="attrs">
+  <div
+    v-else-if="hasContent"
+    class="fit-loading-container"
+    v-bind="attrs"
+    :aria-busy="loading ? 'true' : undefined"
+  >
     <slot />
     <div v-if="loading" class="fit-loading fit-loading--cover">
       <Spinner :type="type" :size="size" :text="text" />

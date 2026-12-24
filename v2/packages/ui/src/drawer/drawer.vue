@@ -56,15 +56,21 @@ const panelStyle = computed(() => {
   return position === 'left' || position === 'right' ? { width: `${px}px` } : { height: `${px}px` }
 })
 
-// beforeClose 异步期间防重复触发
+// beforeClose 异步期间防重复触发；reject 视为取消关闭（与 FitSwitch beforeChange 惯例一致）
 let closing = false
 async function requestClose(reason: FitDrawerCloseReason): Promise<void> {
   if (closing) return
   if (beforeClose) {
     closing = true
-    const allowed = await beforeClose()
-    closing = false
-    if (allowed === false) return
+    try {
+      const allowed = await beforeClose()
+      if (allowed === false) return
+    } catch {
+      // reject 视为取消关闭，不中断后续开关
+      return
+    } finally {
+      closing = false
+    }
   }
   open.value = false
   emit('close', reason)

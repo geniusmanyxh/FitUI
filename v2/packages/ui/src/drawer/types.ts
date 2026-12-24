@@ -1,7 +1,7 @@
 /** 关闭来源：关闭按钮（含默认 footer 关闭钮）/ 遮罩 / ESC。 */
 export type FitDrawerCloseReason = 'close-button' | 'overlay' | 'escape'
 
-/** 滑出方向：右（默认）/ 左 / 上 / 下（替代旧 rtl/ltr/ttb/btt）。 */
+/** 滑出方向：右（默认）/ 左 / 上 / 下（与旧 FDrawer 方向值一致，保留不变）。 */
 export type FitDrawerPosition = 'left' | 'right' | 'top' | 'bottom'
 
 /** 尺寸档位：sm=300 / md=500 / lg=700（替代旧 small/medium/large），数字为自定义 px。 */
