@@ -79,15 +79,15 @@ f66a602 feat(ai): 新增 FitAiBubble——角色方位 × 状态呈现的消息�
 
 ### 第一轮自检（发现→修复）
 
-| 问题 | 修复 |
-| --- | --- |
-| build tsconfig `noUncheckedIndexedAccess` 报 parse.ts 索引/attrGet 类型错 | 索引访问显式收敛（as Token / String()） |
-| 单测 `p:last-of-type` 跨块误匹配 | 改为取最后一个 p |
-| e2e 冒烟 8/9：断言取错气泡（bold 在 user 消息） | 修正断言目标并补 ul 断言 |
-| oxlint `no-control-regex`（协议白名单控制字符正则） | 改为 codePointAt 逐字符过滤（语义不变） |
-| oxlint `no-this-assignment`（Blob.stream 桥接） | 改箭头函数捕获 this |
-| security 示例 `<\/script>` useless-escape / 注释内字面 `</script>` 破坏 SFC 解析 | 闭合标签拆分拼接 `'</scr'+'ipt>'`，注释不含字面闭合标签 |
-| 覆盖率门禁 branches 84.52% < 85%（markdown.vue 77.41% / parse.ts 70.66%） | 删除死防御分支（!token 守卫→as Token、linesFor 类型守卫），新增 parse.test.ts 14 例、markdown 剪枝/缩进代码/空行 3 例、vi.doMock 降级路径 2 例 |
+| 问题                                                                             | 修复                                                                                                                                           |
+| -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| build tsconfig `noUncheckedIndexedAccess` 报 parse.ts 索引/attrGet 类型错        | 索引访问显式收敛（as Token / String()）                                                                                                        |
+| 单测 `p:last-of-type` 跨块误匹配                                                 | 改为取最后一个 p                                                                                                                               |
+| e2e 冒烟 8/9：断言取错气泡（bold 在 user 消息）                                  | 修正断言目标并补 ul 断言                                                                                                                       |
+| oxlint `no-control-regex`（协议白名单控制字符正则）                              | 改为 codePointAt 逐字符过滤（语义不变）                                                                                                        |
+| oxlint `no-this-assignment`（Blob.stream 桥接）                                  | 改箭头函数捕获 this                                                                                                                            |
+| security 示例 `<\/script>` useless-escape / 注释内字面 `</script>` 破坏 SFC 解析 | 闭合标签拆分拼接 `'</scr'+'ipt>'`，注释不含字面闭合标签                                                                                        |
+| 覆盖率门禁 branches 84.52% < 85%（markdown.vue 77.41% / parse.ts 70.66%）        | 删除死防御分支（!token 守卫→as Token、linesFor 类型守卫），新增 parse.test.ts 14 例、markdown 剪枝/缩进代码/空行 3 例、vi.doMock 降级路径 2 例 |
 
 ### 第二轮自检（最终代码全量复跑，全部通过）
 
@@ -96,20 +96,20 @@ f66a602 feat(ai): 新增 FitAiBubble——角色方位 × 状态呈现的消息�
 
 ## 4. 门禁结果（日志：`v2/gate-logs/a01-*.log`，不提交）
 
-| 门禁 | 结果 | 关键数字 |
-| --- | --- | --- |
-| pnpm lint | ✅ | 593 文件，0 warning / 0 error |
-| pnpm format:check | ✅ | 全部已格式化 |
-| pnpm typecheck | ✅ | vue-tsc 零错误 |
-| pnpm test:unit | ✅ | 62 文件 / 908 用例通过（ai：markdown 30 + bubble 10） |
-| pnpm test:coverage | ✅ | 全局 92.92% stmts / 85.39% branches / 96.59% funcs / 93.28% lines（阈值 90/85/90/90）；bubble.vue 100% 全项，markdown.vue branches 93.1%，parse.ts branches 95.31% |
-| pnpm build:ai 幂等 | ✅ | 连续两次运行 `git diff` sha256 一致（c6db2eb2…）；dist 保留 `import("shiki")` 异步外置（markdown chunk 1 处） |
-| pnpm test:package | ✅ | 48/48 |
-| pnpm test:treeshake | ✅ | 8/8（与 test:package 串行执行） |
-| e2e（FIT_TEST_PORT=5360） | ✅ | 9 用例 × 12 项目（chromium/firefox/webkit × desktop-1440/laptop-1280/tablet-768/mobile-390）= 108/108，两轮均通过 |
-| a11y（axe） | ✅ | 14/14：playground 5 示例 × 明暗 + 动态交互态 2 + 画廊分片明暗 2，零 serious/critical |
-| visual（FIT_GALLERY_TEST_PORT=5370） | ✅ | 画廊 a01 明暗 2 基准，threshold:0；--update-snapshots=missing 生成后复跑零漂移（两轮） |
-| ui 包产物零变化 | ✅ | build:ui 后 dist 全量 sha256 = `1342d217f404…`，build:ai 多次运行后完全一致；packages/ui 源码零改动 |
+| 门禁                                 | 结果 | 关键数字                                                                                                                                                           |
+| ------------------------------------ | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| pnpm lint                            | ✅   | 593 文件，0 warning / 0 error                                                                                                                                      |
+| pnpm format:check                    | ✅   | 全部已格式化                                                                                                                                                       |
+| pnpm typecheck                       | ✅   | vue-tsc 零错误                                                                                                                                                     |
+| pnpm test:unit                       | ✅   | 62 文件 / 908 用例通过（ai：markdown 30 + bubble 10）                                                                                                              |
+| pnpm test:coverage                   | ✅   | 全局 92.92% stmts / 85.39% branches / 96.59% funcs / 93.28% lines（阈值 90/85/90/90）；bubble.vue 100% 全项，markdown.vue branches 93.1%，parse.ts branches 95.31% |
+| pnpm build:ai 幂等                   | ✅   | 连续两次运行 `git diff` sha256 一致（c6db2eb2…）；dist 保留 `import("shiki")` 异步外置（markdown chunk 1 处）                                                      |
+| pnpm test:package                    | ✅   | 48/48                                                                                                                                                              |
+| pnpm test:treeshake                  | ✅   | 8/8（与 test:package 串行执行）                                                                                                                                    |
+| e2e（FIT_TEST_PORT=5360）            | ✅   | 9 用例 × 12 项目（chromium/firefox/webkit × desktop-1440/laptop-1280/tablet-768/mobile-390）= 108/108，两轮均通过                                                  |
+| a11y（axe）                          | ✅   | 14/14：playground 5 示例 × 明暗 + 动态交互态 2 + 画廊分片明暗 2，零 serious/critical                                                                               |
+| visual（FIT_GALLERY_TEST_PORT=5370） | ✅   | 画廊 a01 明暗 2 基准，threshold:0；--update-snapshots=missing 生成后复跑零漂移（两轮）                                                                             |
+| ui 包产物零变化                      | ✅   | build:ui 后 dist 全量 sha256 = `1342d217f404…`，build:ai 多次运行后完全一致；packages/ui 源码零改动                                                                |
 
 浏览器测试均显式指定端口、先 netstat 确认无 LISTENING、同 worktree 串行、沙箱外执行。
 e2e 关键断言：无代码块页面（bubble/roles、markdown/streaming 初始态）networkidle 后 shiki 请求数 = 0；
@@ -145,3 +145,59 @@ markdown/code 高亮完成后 shiki 请求数 > 0；流式追加后首块 DOM �
 - 无阻塞遗留。画廊 app.vue 的 A01 分片正式接线由 Lead 统一处理（分片文件已交付）。
 - `v2/gate-logs/`、`test-results/`、`playwright-report/` 为本地验证产物，未提交。
 - 嵌套容器内代码块高亮（见偏差 6）如后续需要，可在 A 系列后续任务扩展，不影响本卡契约。
+
+## 7. 评审修复记录（Lead 裁决：仅修 minor-2 / minor-3）
+
+日志：`v2/gate-logs/a01-minor-fix.log`（不提交）。
+
+### 裁决执行
+
+- **minor-2（修复）**：bubble live region 由 `v-if="statusText"` 条件渲染改为**常驻空 region、状态切换仅变更文本**。
+  `bubble.vue` 的 `<p role="status">` 去掉 v-if，`:class` 追加 `{'is-empty': !statusText}`；
+  `bubble/style/index.css` 新增 `.fit-ai-bubble__status.is-empty { position: absolute }` 使空态脱离 flex 流、
+  不产生 gap 空隙——视觉与条件渲染完全一致（visual 明暗 2 基准 threshold:0 零漂移佐证）。
+- **minor-3（修复）**：`parse.ts` link_open 规则的 `target="_blank"` 判定改为
+  `SAFE_IMAGE_PROTOCOL.test(stripControlChars(href))`，与 `isSafeLink` 归一化口径一致
+  （先剔除 U+0000..U+0020/U+007F 再判协议），消除「安全放行但漏加 target」的口径分叉。
+- **minor-1（不修，留 A03）**：`v-for :key="index"` 的 key 策略问题经 Lead 裁决归属 A03（列表渲染归属方）
+  统一处理，本卡禁止改 key 策略，未触碰。
+
+### TDD 红绿证据
+
+- **红**（实现前，RED_EXIT=1）：5 失败 / 9 通过——bubble 3 例（idle 态 `[role="status"]` 为 null、
+  受控更新后 region undefined）+ 新增 `markdown/__tests__/link-target.test.ts` 2 例
+  （`\u0001` 前缀与前后空格 href 无 `target="_blank"`）。
+- **绿**（实现后，GREEN_EXIT=0）：ai 包 5 文件 44/44 通过（bubble 11 + markdown 30 + link-target 3）。
+- **测试手法披露**：markdown-it@15.2.1 默认 `normalizeLink` 会裁剪空白并对控制字符百分号编码，
+  常规输入到不了 link_open 规则「原始 href 含空白/控制字符」的分支（掩盖效应）。
+  `link-target.test.ts` 用 `vi.mock('markdown-it')` 将 `normalizeLink` 置为直通，隔离验证规则自身的
+  归一化口径；`validateLink` 仍走真实 `isSafeLink`，协议白名单把关不受影响。
+- 同步更新 `tests/e2e/components/a01.spec.ts` 两处断言：completed 态改为断言 region 常驻为空且带
+  `is-empty` 类（原断言 region 不存在）。
+
+### 门禁复跑（修复后全量）
+
+| 门禁                | 结果 | 关键数字                                                             |
+| ------------------- | ---- | -------------------------------------------------------------------- |
+| pnpm lint           | ✅   | 596 文件，0 warning / 0 error                                        |
+| pnpm format:check   | ✅   | 739 文件全部已格式化                                                 |
+| pnpm typecheck      | ✅   | vue-tsc 零错误                                                       |
+| pnpm test:unit      | ✅   | 63 文件 / 912 例（原 62/908 + link-target 3 + bubble 净增 1）        |
+| build:ai 幂等       | ✅   | 纯 `git diff` sha256 前后一致（89d13f91…）；build 零 tracked 变化    |
+| pnpm test:package   | ✅   | 48/48                                                                |
+| pnpm test:treeshake | ✅   | 8/8（与 package 串行）                                               |
+| a11y（axe）         | ✅   | 14/14，零 serious/critical                                           |
+| e2e                 | ✅   | 18/18（9 用例 × chromium-desktop-1440 / webkit-mobile-390）          |
+| visual              | ✅   | 2/2，threshold:0 **零漂移**（未重生成基准），佐证 minor-2 视觉零影响 |
+
+### 过程披露
+
+1. **build 幂等首轮误报**：门禁脚本哈希口径为 `git status --porcelain + git diff`，而 shell 重定向
+   在第二次哈希前已创建 `build2.sha` 证据文件进入 untracked 列表，导致两次哈希不等
+   （已逐字节复现证实）。tracked diff 部分两次完全一致；改用纯 `git diff` 哈希干净复验，幂等通过。
+2. **a11y 首轮画廊 2 例失败**：系执行编排顺序问题——画廊 app.vue 接线安排在 visual 前，a11y 先跑时
+   `gallery-a01` 尚未挂载。先接线后复跑 a11y 14/14 通过；非代码回归。
+3. 浏览器测试均显式 `FIT_TEST_PORT=5360` / `FIT_GALLERY_TEST_PORT=5370`、先 netstat 确认空闲、
+   同 worktree 串行、沙箱外执行；画廊 app.vue 接线跑完即 `git checkout` 还原，未提交。
+4. 冻结文件（锁文件/catalog/根 package.json/playwright.config/internal/ui 包/画廊 app.vue/ai types.ts）
+   零触碰；零新增依赖；未使用 `--update-snapshots`。
