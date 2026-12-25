@@ -1,0 +1,11 @@
+[global-setup] docs 构建完成，用时 15.0s
+(node:32296) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+Running 3 tests using 1 worker
+
+  ok 1 [chromium-desktop-1440] › ..\..\tests\e2e\ai\markdown-safety.spec.ts:8:1 › full-chat：用户输入原始 HTML 被转义，脚本/事件不执行 (1.9s)
+  ok 2 [chromium-desktop-1440] › ..\..\tests\e2e\ai\markdown-safety.spec.ts:36:1 › full-chat：javascript:/data: 链接拒绝渲染，外链 rel/target 加固 (1.5s)
+  ok 3 [chromium-desktop-1440] › ..\..\tests\e2e\ai\markdown-safety.spec.ts:63:1 › full-chat：纯文本不加载 shiki，js 代码块按需加载并高亮 (2.4s)
+
+  3 passed (33.1s)

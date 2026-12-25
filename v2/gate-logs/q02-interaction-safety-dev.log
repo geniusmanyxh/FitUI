@@ -1,0 +1,89 @@
+[global-setup] docs 构建完成，用时 15.2s
+(node:16356) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+Running 8 tests using 1 worker
+
+  ok 1 [chromium-desktop-1440] › ..\..\tests\e2e\ai\interaction.spec.ts:9:1 › full-chat：Enter 发送、Shift+Enter 换行（组合链路） (1.9s)
+  ok 2 [chromium-desktop-1440] › ..\..\tests\e2e\ai\interaction.spec.ts:32:1 › full-chat：中文输入法组合期 Enter 不发送，compositionend 后可发送 (1.4s)
+  ok 3 [chromium-desktop-1440] › ..\..\tests\e2e\ai\interaction.spec.ts:61:1 › full-chat：上滚暂停跟随 → 新消息提示 → 点击回底恢复自动跟随 (2.5s)
+  ok 4 [chromium-desktop-1440] › ..\..\tests\e2e\ai\interaction.spec.ts:97:1 › full-chat：暗色长文与宽代码块容器内滚动，页面不整体溢出 (2.5s)
+  ok 5 [chromium-desktop-1440] › ..\..\tests\e2e\ai\interaction.spec.ts:125:1 › full-chat：暗色全链路完成，assistant 气泡明暗配色不同 (3.1s)
+  ok 6 [chromium-desktop-1440] › ..\..\tests\e2e\ai\markdown-safety.spec.ts:8:1 › full-chat：用户输入原始 HTML 被转义，脚本/事件不执行 (1.5s)
+  ok 7 [chromium-desktop-1440] › ..\..\tests\e2e\ai\markdown-safety.spec.ts:36:1 › full-chat：javascript:/data: 链接拒绝渲染，外链 rel/target 加固 (1.5s)
+  x  8 [chromium-desktop-1440] › ..\..\tests\e2e\ai\markdown-safety.spec.ts:63:1 › full-chat：纯文本不加载 shiki，js 代码块按需加载并高亮 (7.4s)
+  x  9 [chromium-desktop-1440] › ..\..\tests\e2e\ai\markdown-safety.spec.ts:63:1 › full-chat：纯文本不加载 shiki，js 代码块按需加载并高亮 (retry #1) (7.5s)
+
+
+  1) [chromium-desktop-1440] › ..\..\tests\e2e\ai\markdown-safety.spec.ts:63:1 › full-chat：纯文本不加载 shiki，js 代码块按需加载并高亮 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: getByTestId('full-chat').locator('.fit-ai-bubble-list__item').last().locator('.fit-ai-bubble__content').locator('pre[role="group"]')
+    Expected: "javascript 代码块"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" getByTestId('full-chat').locator('.fit-ai-bubble-list__item').last().locator('.fit-ai-bubble__content').locator('pre[role="group"]') with timeout 5000ms
+      - waiting for getByTestId('full-chat').locator('.fit-ai-bubble-list__item').last().locator('.fit-ai-bubble__content').locator('pre[role="group"]')
+
+
+      87 |     .locator('.fit-ai-bubble__content')
+      88 |   const pre = lastContent.locator('pre[role="group"]')
+    > 89 |   await expect(pre).toHaveAttribute('aria-label', 'javascript 代码块')
+         |                     ^
+      90 |   await expect(pre).toHaveAttribute('tabindex', '0')
+      91 |   // 高亮 token 落地（const → keyword，42 → number），shiki 请求已发出
+      92 |   await expect(lastContent.locator('.fit-ai-markdown__token--keyword').first()).toBeVisible({
+        at H:\MyCodeSpace\FitUI\.worktrees\q02\v2\tests\e2e\ai\markdown-safety.spec.ts:89:21
+
+    Error Context: ..\..\test-results\e2e-ai-markdown-safety-full-chat：纯文本不加载-shiki，js-代码块按需加载并高亮-chromium-desktop-1440\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-ai-markdown-safety-full-chat：纯文本不加载-shiki，js-代码块按需加载并高亮-chromium-desktop-1440\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-ai-markdown-safety-full-chat：纯文本不加载-shiki，js-代码块按需加载并高亮-chromium-desktop-1440\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: getByTestId('full-chat').locator('.fit-ai-bubble-list__item').last().locator('.fit-ai-bubble__content').locator('pre[role="group"]')
+    Expected: "javascript 代码块"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" getByTestId('full-chat').locator('.fit-ai-bubble-list__item').last().locator('.fit-ai-bubble__content').locator('pre[role="group"]') with timeout 5000ms
+      - waiting for getByTestId('full-chat').locator('.fit-ai-bubble-list__item').last().locator('.fit-ai-bubble__content').locator('pre[role="group"]')
+
+
+      87 |     .locator('.fit-ai-bubble__content')
+      88 |   const pre = lastContent.locator('pre[role="group"]')
+    > 89 |   await expect(pre).toHaveAttribute('aria-label', 'javascript 代码块')
+         |                     ^
+      90 |   await expect(pre).toHaveAttribute('tabindex', '0')
+      91 |   // 高亮 token 落地（const → keyword，42 → number），shiki 请求已发出
+      92 |   await expect(lastContent.locator('.fit-ai-markdown__token--keyword').first()).toBeVisible({
+        at H:\MyCodeSpace\FitUI\.worktrees\q02\v2\tests\e2e\ai\markdown-safety.spec.ts:89:21
+
+    Error Context: ..\..\test-results\e2e-ai-markdown-safety-full-chat：纯文本不加载-shiki，js-代码块按需加载并高亮-chromium-desktop-1440-retry1\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-ai-markdown-safety-full-chat：纯文本不加载-shiki，js-代码块按需加载并高亮-chromium-desktop-1440-retry1\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-ai-markdown-safety-full-chat：纯文本不加载-shiki，js-代码块按需加载并高亮-chromium-desktop-1440-retry1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium-desktop-1440] › ..\..\tests\e2e\ai\markdown-safety.spec.ts:63:1 › full-chat：纯文本不加载 shiki，js 代码块按需加载并高亮 
+  7 passed (1.0m)
+undefined
+H:\MyCodeSpace\FitUI\.worktrees\q02\v2\internal\testing:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command "playwright" not found
