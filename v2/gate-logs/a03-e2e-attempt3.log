@@ -1,0 +1,501 @@
+[global-setup] docs 构建完成，用时 21.2s
+(node:33332) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+Running 120 tests using 1 worker
+
+  ok   1 [chromium-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:9:1 › BubbleList：列表语义与初始自动落底 (983ms)
+  ok   2 [chromium-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:23:1 › BubbleList：新消息与流式增量自动跟随到底 (2.7s)
+  ok   3 [chromium-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:41:1 › BubbleList：上滚暂停跟随 → 新消息提示 → 点击回底恢复 (751ms)
+  ok   4 [chromium-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:74:1 › Chat：默认组合与发送回显 (774ms)
+  x    5 [chromium-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:87:1 › full-chat：发送 → pending → streaming → completed (643ms)
+  x    6 [chromium-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:87:1 › full-chat：发送 → pending → streaming → completed (retry #1) (715ms)
+  ok   7 [chromium-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:115:1 › full-chat：streaming 期停止 → cancelled 且内容保留 (1.3s)
+  ok   8 [chromium-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:132:1 › full-chat：pending 期取消 → cancelled (675ms)
+  ok   9 [chromium-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:143:1 › full-chat：错误路径 → error 且已产出内容保留 (1.6s)
+  ok  10 [chromium-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:157:1 › full-chat：提示词选择填入输入框 (596ms)
+  ok  11 [chromium-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:164:1 › Chat：移动端视口容器内滚动，页面不整体溢出 (662ms)
+  ok  12 [chromium-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:9:1 › BubbleList：列表语义与初始自动落底 (755ms)
+  ok  13 [chromium-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:23:1 › BubbleList：新消息与流式增量自动跟随到底 (2.7s)
+  ok  14 [chromium-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:41:1 › BubbleList：上滚暂停跟随 → 新消息提示 → 点击回底恢复 (800ms)
+  ok  15 [chromium-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:74:1 › Chat：默认组合与发送回显 (658ms)
+  x   16 [chromium-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:87:1 › full-chat：发送 → pending → streaming → completed (570ms)
+  x   17 [chromium-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:87:1 › full-chat：发送 → pending → streaming → completed (retry #1) (741ms)
+  ok  18 [chromium-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:115:1 › full-chat：streaming 期停止 → cancelled 且内容保留 (1.3s)
+  ok  19 [chromium-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:132:1 › full-chat：pending 期取消 → cancelled (722ms)
+  ok  20 [chromium-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:143:1 › full-chat：错误路径 → error 且已产出内容保留 (1.6s)
+  ok  21 [chromium-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:157:1 › full-chat：提示词选择填入输入框 (587ms)
+  ok  22 [chromium-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:164:1 › Chat：移动端视口容器内滚动，页面不整体溢出 (649ms)
+  ok  23 [chromium-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:9:1 › BubbleList：列表语义与初始自动落底 (718ms)
+  ok  24 [chromium-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:23:1 › BubbleList：新消息与流式增量自动跟随到底 (2.7s)
+  ok  25 [chromium-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:41:1 › BubbleList：上滚暂停跟随 → 新消息提示 → 点击回底恢复 (791ms)
+  ok  26 [chromium-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:74:1 › Chat：默认组合与发送回显 (658ms)
+  x   27 [chromium-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:87:1 › full-chat：发送 → pending → streaming → completed (594ms)
+  x   28 [chromium-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:87:1 › full-chat：发送 → pending → streaming → completed (retry #1) (683ms)
+  ok  29 [chromium-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:115:1 › full-chat：streaming 期停止 → cancelled 且内容保留 (1.4s)
+  ok  30 [chromium-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:132:1 › full-chat：pending 期取消 → cancelled (673ms)
+  ok  31 [chromium-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:143:1 › full-chat：错误路径 → error 且已产出内容保留 (1.6s)
+  ok  32 [chromium-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:157:1 › full-chat：提示词选择填入输入框 (697ms)
+  ok  33 [chromium-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:164:1 › Chat：移动端视口容器内滚动，页面不整体溢出 (750ms)
+  ok  34 [chromium-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:9:1 › BubbleList：列表语义与初始自动落底 (799ms)
+  ok  35 [chromium-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:23:1 › BubbleList：新消息与流式增量自动跟随到底 (2.7s)
+  ok  36 [chromium-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:41:1 › BubbleList：上滚暂停跟随 → 新消息提示 → 点击回底恢复 (757ms)
+  ok  37 [chromium-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:74:1 › Chat：默认组合与发送回显 (571ms)
+  x   38 [chromium-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:87:1 › full-chat：发送 → pending → streaming → completed (563ms)
+  x   39 [chromium-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:87:1 › full-chat：发送 → pending → streaming → completed (retry #1) (711ms)
+  ok  40 [chromium-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:115:1 › full-chat：streaming 期停止 → cancelled 且内容保留 (1.4s)
+  ok  41 [chromium-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:132:1 › full-chat：pending 期取消 → cancelled (711ms)
+  ok  42 [chromium-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:143:1 › full-chat：错误路径 → error 且已产出内容保留 (1.6s)
+  ok  43 [chromium-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:157:1 › full-chat：提示词选择填入输入框 (567ms)
+  ok  44 [chromium-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:164:1 › Chat：移动端视口容器内滚动，页面不整体溢出 (647ms)
+  ok  45 [firefox-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:9:1 › BubbleList：列表语义与初始自动落底 (4.7s)
+  ok  46 [firefox-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:23:1 › BubbleList：新消息与流式增量自动跟随到底 (6.1s)
+  ok  47 [firefox-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:41:1 › BubbleList：上滚暂停跟随 → 新消息提示 → 点击回底恢复 (3.9s)
+  ok  48 [firefox-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:74:1 › Chat：默认组合与发送回显 (3.5s)
+  ok  49 [firefox-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:87:1 › full-chat：发送 → pending → streaming → completed (4.6s)
+  ok  50 [firefox-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:115:1 › full-chat：streaming 期停止 → cancelled 且内容保留 (4.2s)
+  ok  51 [firefox-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:132:1 › full-chat：pending 期取消 → cancelled (3.7s)
+  ok  52 [firefox-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:143:1 › full-chat：错误路径 → error 且已产出内容保留 (4.4s)
+  ok  53 [firefox-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:157:1 › full-chat：提示词选择填入输入框 (3.5s)
+  ok  54 [firefox-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:164:1 › Chat：移动端视口容器内滚动，页面不整体溢出 (4.4s)
+  ok  55 [firefox-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:9:1 › BubbleList：列表语义与初始自动落底 (4.6s)
+  ok  56 [firefox-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:23:1 › BubbleList：新消息与流式增量自动跟随到底 (5.6s)
+  ok  57 [firefox-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:41:1 › BubbleList：上滚暂停跟随 → 新消息提示 → 点击回底恢复 (4.2s)
+  ok  58 [firefox-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:74:1 › Chat：默认组合与发送回显 (3.6s)
+  ok  59 [firefox-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:87:1 › full-chat：发送 → pending → streaming → completed (4.5s)
+  ok  60 [firefox-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:115:1 › full-chat：streaming 期停止 → cancelled 且内容保留 (4.0s)
+  ok  61 [firefox-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:132:1 › full-chat：pending 期取消 → cancelled (3.8s)
+  ok  62 [firefox-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:143:1 › full-chat：错误路径 → error 且已产出内容保留 (4.5s)
+  ok  63 [firefox-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:157:1 › full-chat：提示词选择填入输入框 (3.5s)
+  ok  64 [firefox-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:164:1 › Chat：移动端视口容器内滚动，页面不整体溢出 (4.9s)
+  ok  65 [firefox-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:9:1 › BubbleList：列表语义与初始自动落底 (4.8s)
+  ok  66 [firefox-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:23:1 › BubbleList：新消息与流式增量自动跟随到底 (6.0s)
+  ok  67 [firefox-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:41:1 › BubbleList：上滚暂停跟随 → 新消息提示 → 点击回底恢复 (3.8s)
+  ok  68 [firefox-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:74:1 › Chat：默认组合与发送回显 (3.7s)
+  ok  69 [firefox-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:87:1 › full-chat：发送 → pending → streaming → completed (4.7s)
+  ok  70 [firefox-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:115:1 › full-chat：streaming 期停止 → cancelled 且内容保留 (4.1s)
+  ok  71 [firefox-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:132:1 › full-chat：pending 期取消 → cancelled (3.6s)
+  ok  72 [firefox-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:143:1 › full-chat：错误路径 → error 且已产出内容保留 (4.6s)
+  ok  73 [firefox-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:157:1 › full-chat：提示词选择填入输入框 (3.6s)
+  ok  74 [firefox-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:164:1 › Chat：移动端视口容器内滚动，页面不整体溢出 (4.4s)
+  ok  75 [firefox-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:9:1 › BubbleList：列表语义与初始自动落底 (4.7s)
+  ok  76 [firefox-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:23:1 › BubbleList：新消息与流式增量自动跟随到底 (5.6s)
+  ok  77 [firefox-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:41:1 › BubbleList：上滚暂停跟随 → 新消息提示 → 点击回底恢复 (3.9s)
+  ok  78 [firefox-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:74:1 › Chat：默认组合与发送回显 (3.5s)
+  ok  79 [firefox-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:87:1 › full-chat：发送 → pending → streaming → completed (4.8s)
+  ok  80 [firefox-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:115:1 › full-chat：streaming 期停止 → cancelled 且内容保留 (4.1s)
+  ok  81 [firefox-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:132:1 › full-chat：pending 期取消 → cancelled (3.8s)
+  ok  82 [firefox-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:143:1 › full-chat：错误路径 → error 且已产出内容保留 (4.4s)
+  ok  83 [firefox-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:157:1 › full-chat：提示词选择填入输入框 (3.5s)
+  ok  84 [firefox-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:164:1 › Chat：移动端视口容器内滚动，页面不整体溢出 (4.6s)
+  ok  85 [webkit-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:9:1 › BubbleList：列表语义与初始自动落底 (1.4s)
+  ok  86 [webkit-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:23:1 › BubbleList：新消息与流式增量自动跟随到底 (3.5s)
+  ok  87 [webkit-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:41:1 › BubbleList：上滚暂停跟随 → 新消息提示 → 点击回底恢复 (1.6s)
+  ok  88 [webkit-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:74:1 › Chat：默认组合与发送回显 (1.4s)
+  x   89 [webkit-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:87:1 › full-chat：发送 → pending → streaming → completed (979ms)
+  x   90 [webkit-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:87:1 › full-chat：发送 → pending → streaming → completed (retry #1) (1.3s)
+  ok  91 [webkit-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:115:1 › full-chat：streaming 期停止 → cancelled 且内容保留 (2.1s)
+  ok  92 [webkit-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:132:1 › full-chat：pending 期取消 → cancelled (1.4s)
+  ok  93 [webkit-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:143:1 › full-chat：错误路径 → error 且已产出内容保留 (2.2s)
+  ok  94 [webkit-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:157:1 › full-chat：提示词选择填入输入框 (1.1s)
+  ok  95 [webkit-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:164:1 › Chat：移动端视口容器内滚动，页面不整体溢出 (1.3s)
+  ok  96 [webkit-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:9:1 › BubbleList：列表语义与初始自动落底 (1.3s)
+  ok  97 [webkit-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:23:1 › BubbleList：新消息与流式增量自动跟随到底 (3.5s)
+  ok  98 [webkit-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:41:1 › BubbleList：上滚暂停跟随 → 新消息提示 → 点击回底恢复 (1.5s)
+  ok  99 [webkit-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:74:1 › Chat：默认组合与发送回显 (1.4s)
+  x  100 [webkit-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:87:1 › full-chat：发送 → pending → streaming → completed (985ms)
+  x  101 [webkit-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:87:1 › full-chat：发送 → pending → streaming → completed (retry #1) (1.3s)
+  ok 102 [webkit-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:115:1 › full-chat：streaming 期停止 → cancelled 且内容保留 (2.2s)
+  ok 103 [webkit-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:132:1 › full-chat：pending 期取消 → cancelled (1.4s)
+  ok 104 [webkit-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:143:1 › full-chat：错误路径 → error 且已产出内容保留 (2.3s)
+  ok 105 [webkit-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:157:1 › full-chat：提示词选择填入输入框 (1.3s)
+  ok 106 [webkit-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:164:1 › Chat：移动端视口容器内滚动，页面不整体溢出 (1.3s)
+  ok 107 [webkit-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:9:1 › BubbleList：列表语义与初始自动落底 (1.4s)
+  ok 108 [webkit-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:23:1 › BubbleList：新消息与流式增量自动跟随到底 (3.3s)
+  ok 109 [webkit-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:41:1 › BubbleList：上滚暂停跟随 → 新消息提示 → 点击回底恢复 (1.5s)
+  ok 110 [webkit-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:74:1 › Chat：默认组合与发送回显 (1.3s)
+  x  111 [webkit-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:87:1 › full-chat：发送 → pending → streaming → completed (886ms)
+  x  112 [webkit-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:87:1 › full-chat：发送 → pending → streaming → completed (retry #1) (1.3s)
+  ok 113 [webkit-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:115:1 › full-chat：streaming 期停止 → cancelled 且内容保留 (2.0s)
+  ok 114 [webkit-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:132:1 › full-chat：pending 期取消 → cancelled (1.3s)
+  ok 115 [webkit-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:143:1 › full-chat：错误路径 → error 且已产出内容保留 (2.3s)
+  ok 116 [webkit-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:157:1 › full-chat：提示词选择填入输入框 (1.1s)
+  ok 117 [webkit-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:164:1 › Chat：移动端视口容器内滚动，页面不整体溢出 (1.2s)
+  ok 118 [webkit-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:9:1 › BubbleList：列表语义与初始自动落底 (1.3s)
+  ok 119 [webkit-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:23:1 › BubbleList：新消息与流式增量自动跟随到底 (3.1s)
+  ok 120 [webkit-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:41:1 › BubbleList：上滚暂停跟随 → 新消息提示 → 点击回底恢复 (1.5s)
+  ok 121 [webkit-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:74:1 › Chat：默认组合与发送回显 (1.2s)
+  x  122 [webkit-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:87:1 › full-chat：发送 → pending → streaming → completed (1.0s)
+  x  123 [webkit-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:87:1 › full-chat：发送 → pending → streaming → completed (retry #1) (1.3s)
+  ok 124 [webkit-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:115:1 › full-chat：streaming 期停止 → cancelled 且内容保留 (2.0s)
+  ok 125 [webkit-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:132:1 › full-chat：pending 期取消 → cancelled (1.2s)
+  ok 126 [webkit-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:143:1 › full-chat：错误路径 → error 且已产出内容保留 (2.1s)
+  ok 127 [webkit-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:157:1 › full-chat：提示词选择填入输入框 (1.1s)
+  ok 128 [webkit-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:164:1 › Chat：移动端视口容器内滚动，页面不整体溢出 (1.2s)
+
+
+  1) [chromium-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:87:1 › full-chat：发送 → pending → streaming → completed 
+
+    Error: page.evaluate: TypeError: Cannot read properties of null (reading 'textContent')
+        at eval (eval at evaluate (:377:30), <anonymous>:5:44)
+        at UtilityScript.evaluate (<anonymous>:379:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:47)
+        at eval (eval at evaluate (:377:30), <anonymous>:5:44)
+        at UtilityScript.evaluate (<anonymous>:379:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:47)
+        at H:\MyCodeSpace\FitUI\.worktrees\a03\v2\tests\e2e\components\a03.spec.ts:93:14
+
+    Error Context: ..\..\test-results\e2e-components-a03-full-ch-427b5-ing-→-streaming-→-completed-chromium-desktop-1440\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-components-a03-full-ch-427b5-ing-→-streaming-→-completed-chromium-desktop-1440\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-components-a03-full-ch-427b5-ing-→-streaming-→-completed-chromium-desktop-1440\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: page.evaluate: TypeError: Cannot read properties of null (reading 'textContent')
+        at eval (eval at evaluate (:377:30), <anonymous>:5:44)
+        at UtilityScript.evaluate (<anonymous>:379:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:47)
+        at eval (eval at evaluate (:377:30), <anonymous>:5:44)
+        at UtilityScript.evaluate (<anonymous>:379:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:47)
+        at H:\MyCodeSpace\FitUI\.worktrees\a03\v2\tests\e2e\components\a03.spec.ts:93:14
+
+    Error Context: ..\..\test-results\e2e-components-a03-full-ch-427b5-ing-→-streaming-→-completed-chromium-desktop-1440-retry1\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-components-a03-full-ch-427b5-ing-→-streaming-→-completed-chromium-desktop-1440-retry1\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-components-a03-full-ch-427b5-ing-→-streaming-→-completed-chromium-desktop-1440-retry1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:87:1 › full-chat：发送 → pending → streaming → completed 
+
+    Error: page.evaluate: TypeError: Cannot read properties of null (reading 'textContent')
+        at eval (eval at evaluate (:377:30), <anonymous>:5:44)
+        at UtilityScript.evaluate (<anonymous>:379:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:47)
+        at eval (eval at evaluate (:377:30), <anonymous>:5:44)
+        at UtilityScript.evaluate (<anonymous>:379:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:47)
+        at H:\MyCodeSpace\FitUI\.worktrees\a03\v2\tests\e2e\components\a03.spec.ts:93:14
+
+    Error Context: ..\..\test-results\e2e-components-a03-full-ch-427b5-ing-→-streaming-→-completed-chromium-laptop-1280\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-components-a03-full-ch-427b5-ing-→-streaming-→-completed-chromium-laptop-1280\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-components-a03-full-ch-427b5-ing-→-streaming-→-completed-chromium-laptop-1280\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: page.evaluate: TypeError: Cannot read properties of null (reading 'textContent')
+        at eval (eval at evaluate (:377:30), <anonymous>:5:44)
+        at UtilityScript.evaluate (<anonymous>:379:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:47)
+        at eval (eval at evaluate (:377:30), <anonymous>:5:44)
+        at UtilityScript.evaluate (<anonymous>:379:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:47)
+        at H:\MyCodeSpace\FitUI\.worktrees\a03\v2\tests\e2e\components\a03.spec.ts:93:14
+
+    Error Context: ..\..\test-results\e2e-components-a03-full-ch-427b5-ing-→-streaming-→-completed-chromium-laptop-1280-retry1\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-components-a03-full-ch-427b5-ing-→-streaming-→-completed-chromium-laptop-1280-retry1\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-components-a03-full-ch-427b5-ing-→-streaming-→-completed-chromium-laptop-1280-retry1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:87:1 › full-chat：发送 → pending → streaming → completed 
+
+    Error: page.evaluate: TypeError: Cannot read properties of null (reading 'textContent')
+        at eval (eval at evaluate (:377:30), <anonymous>:5:44)
+        at UtilityScript.evaluate (<anonymous>:379:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:47)
+        at eval (eval at evaluate (:377:30), <anonymous>:5:44)
+        at UtilityScript.evaluate (<anonymous>:379:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:47)
+        at H:\MyCodeSpace\FitUI\.worktrees\a03\v2\tests\e2e\components\a03.spec.ts:93:14
+
+    Error Context: ..\..\test-results\e2e-components-a03-full-ch-427b5-ing-→-streaming-→-completed-chromium-tablet-768\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-components-a03-full-ch-427b5-ing-→-streaming-→-completed-chromium-tablet-768\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-components-a03-full-ch-427b5-ing-→-streaming-→-completed-chromium-tablet-768\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: page.evaluate: TypeError: Cannot read properties of null (reading 'textContent')
+        at eval (eval at evaluate (:377:30), <anonymous>:5:44)
+        at UtilityScript.evaluate (<anonymous>:379:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:47)
+        at eval (eval at evaluate (:377:30), <anonymous>:5:44)
+        at UtilityScript.evaluate (<anonymous>:379:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:47)
+        at H:\MyCodeSpace\FitUI\.worktrees\a03\v2\tests\e2e\components\a03.spec.ts:93:14
+
+    Error Context: ..\..\test-results\e2e-components-a03-full-ch-427b5-ing-→-streaming-→-completed-chromium-tablet-768-retry1\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-components-a03-full-ch-427b5-ing-→-streaming-→-completed-chromium-tablet-768-retry1\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-components-a03-full-ch-427b5-ing-→-streaming-→-completed-chromium-tablet-768-retry1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [chromium-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:87:1 › full-chat：发送 → pending → streaming → completed 
+
+    Error: page.evaluate: TypeError: Cannot read properties of null (reading 'textContent')
+        at eval (eval at evaluate (:377:30), <anonymous>:5:44)
+        at UtilityScript.evaluate (<anonymous>:379:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:47)
+        at eval (eval at evaluate (:377:30), <anonymous>:5:44)
+        at UtilityScript.evaluate (<anonymous>:379:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:47)
+        at H:\MyCodeSpace\FitUI\.worktrees\a03\v2\tests\e2e\components\a03.spec.ts:93:14
+
+    Error Context: ..\..\test-results\e2e-components-a03-full-ch-427b5-ing-→-streaming-→-completed-chromium-mobile-390\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-components-a03-full-ch-427b5-ing-→-streaming-→-completed-chromium-mobile-390\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-components-a03-full-ch-427b5-ing-→-streaming-→-completed-chromium-mobile-390\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: page.evaluate: TypeError: Cannot read properties of null (reading 'textContent')
+        at eval (eval at evaluate (:377:30), <anonymous>:5:44)
+        at UtilityScript.evaluate (<anonymous>:379:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:47)
+        at eval (eval at evaluate (:377:30), <anonymous>:5:44)
+        at UtilityScript.evaluate (<anonymous>:379:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:47)
+        at H:\MyCodeSpace\FitUI\.worktrees\a03\v2\tests\e2e\components\a03.spec.ts:93:14
+
+    Error Context: ..\..\test-results\e2e-components-a03-full-ch-427b5-ing-→-streaming-→-completed-chromium-mobile-390-retry1\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-components-a03-full-ch-427b5-ing-→-streaming-→-completed-chromium-mobile-390-retry1\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-components-a03-full-ch-427b5-ing-→-streaming-→-completed-chromium-mobile-390-retry1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [webkit-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:87:1 › full-chat：发送 → pending → streaming → completed 
+
+    Error: page.evaluate: TypeError: null is not an object (evaluating 'el.textContent')
+
+      91 |   // streaming 为 ~370ms 瞬态：toHaveText 退避轮询（500ms 间隔）会确定性跳过该窗口，
+      92 |   // 改用页内观察器记录状态变迁序列断言全链路（theme.spec 历史记录同范式）。
+    > 93 |   await page.evaluate(() => {
+         |              ^
+      94 |     const w = window as unknown as { __a03States: string[] }
+      95 |     const el = document.querySelector('[data-testid="full-chat-status"]')!
+      96 |     w.__a03States = [el.textContent ?? '']
+        at H:\MyCodeSpace\FitUI\.worktrees\a03\v2\tests\e2e\components\a03.spec.ts:93:14
+
+    Error Context: ..\..\test-results\e2e-components-a03-full-ch-427b5-ing-→-streaming-→-completed-webkit-desktop-1440\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-components-a03-full-ch-427b5-ing-→-streaming-→-completed-webkit-desktop-1440\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-components-a03-full-ch-427b5-ing-→-streaming-→-completed-webkit-desktop-1440\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: page.evaluate: TypeError: null is not an object (evaluating 'el.textContent')
+
+      91 |   // streaming 为 ~370ms 瞬态：toHaveText 退避轮询（500ms 间隔）会确定性跳过该窗口，
+      92 |   // 改用页内观察器记录状态变迁序列断言全链路（theme.spec 历史记录同范式）。
+    > 93 |   await page.evaluate(() => {
+         |              ^
+      94 |     const w = window as unknown as { __a03States: string[] }
+      95 |     const el = document.querySelector('[data-testid="full-chat-status"]')!
+      96 |     w.__a03States = [el.textContent ?? '']
+        at H:\MyCodeSpace\FitUI\.worktrees\a03\v2\tests\e2e\components\a03.spec.ts:93:14
+
+    Error Context: ..\..\test-results\e2e-components-a03-full-ch-427b5-ing-→-streaming-→-completed-webkit-desktop-1440-retry1\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-components-a03-full-ch-427b5-ing-→-streaming-→-completed-webkit-desktop-1440-retry1\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-components-a03-full-ch-427b5-ing-→-streaming-→-completed-webkit-desktop-1440-retry1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [webkit-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:87:1 › full-chat：发送 → pending → streaming → completed 
+
+    Error: page.evaluate: TypeError: null is not an object (evaluating 'el.textContent')
+
+      91 |   // streaming 为 ~370ms 瞬态：toHaveText 退避轮询（500ms 间隔）会确定性跳过该窗口，
+      92 |   // 改用页内观察器记录状态变迁序列断言全链路（theme.spec 历史记录同范式）。
+    > 93 |   await page.evaluate(() => {
+         |              ^
+      94 |     const w = window as unknown as { __a03States: string[] }
+      95 |     const el = document.querySelector('[data-testid="full-chat-status"]')!
+      96 |     w.__a03States = [el.textContent ?? '']
+        at H:\MyCodeSpace\FitUI\.worktrees\a03\v2\tests\e2e\components\a03.spec.ts:93:14
+
+    Error Context: ..\..\test-results\e2e-components-a03-full-ch-427b5-ing-→-streaming-→-completed-webkit-laptop-1280\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-components-a03-full-ch-427b5-ing-→-streaming-→-completed-webkit-laptop-1280\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-components-a03-full-ch-427b5-ing-→-streaming-→-completed-webkit-laptop-1280\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: page.evaluate: TypeError: null is not an object (evaluating 'el.textContent')
+
+      91 |   // streaming 为 ~370ms 瞬态：toHaveText 退避轮询（500ms 间隔）会确定性跳过该窗口，
+      92 |   // 改用页内观察器记录状态变迁序列断言全链路（theme.spec 历史记录同范式）。
+    > 93 |   await page.evaluate(() => {
+         |              ^
+      94 |     const w = window as unknown as { __a03States: string[] }
+      95 |     const el = document.querySelector('[data-testid="full-chat-status"]')!
+      96 |     w.__a03States = [el.textContent ?? '']
+        at H:\MyCodeSpace\FitUI\.worktrees\a03\v2\tests\e2e\components\a03.spec.ts:93:14
+
+    Error Context: ..\..\test-results\e2e-components-a03-full-ch-427b5-ing-→-streaming-→-completed-webkit-laptop-1280-retry1\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-components-a03-full-ch-427b5-ing-→-streaming-→-completed-webkit-laptop-1280-retry1\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-components-a03-full-ch-427b5-ing-→-streaming-→-completed-webkit-laptop-1280-retry1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [webkit-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:87:1 › full-chat：发送 → pending → streaming → completed 
+
+    Error: page.evaluate: TypeError: null is not an object (evaluating 'el.textContent')
+
+      91 |   // streaming 为 ~370ms 瞬态：toHaveText 退避轮询（500ms 间隔）会确定性跳过该窗口，
+      92 |   // 改用页内观察器记录状态变迁序列断言全链路（theme.spec 历史记录同范式）。
+    > 93 |   await page.evaluate(() => {
+         |              ^
+      94 |     const w = window as unknown as { __a03States: string[] }
+      95 |     const el = document.querySelector('[data-testid="full-chat-status"]')!
+      96 |     w.__a03States = [el.textContent ?? '']
+        at H:\MyCodeSpace\FitUI\.worktrees\a03\v2\tests\e2e\components\a03.spec.ts:93:14
+
+    Error Context: ..\..\test-results\e2e-components-a03-full-ch-427b5-ing-→-streaming-→-completed-webkit-tablet-768\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-components-a03-full-ch-427b5-ing-→-streaming-→-completed-webkit-tablet-768\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-components-a03-full-ch-427b5-ing-→-streaming-→-completed-webkit-tablet-768\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: page.evaluate: TypeError: null is not an object (evaluating 'el.textContent')
+
+      91 |   // streaming 为 ~370ms 瞬态：toHaveText 退避轮询（500ms 间隔）会确定性跳过该窗口，
+      92 |   // 改用页内观察器记录状态变迁序列断言全链路（theme.spec 历史记录同范式）。
+    > 93 |   await page.evaluate(() => {
+         |              ^
+      94 |     const w = window as unknown as { __a03States: string[] }
+      95 |     const el = document.querySelector('[data-testid="full-chat-status"]')!
+      96 |     w.__a03States = [el.textContent ?? '']
+        at H:\MyCodeSpace\FitUI\.worktrees\a03\v2\tests\e2e\components\a03.spec.ts:93:14
+
+    Error Context: ..\..\test-results\e2e-components-a03-full-ch-427b5-ing-→-streaming-→-completed-webkit-tablet-768-retry1\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-components-a03-full-ch-427b5-ing-→-streaming-→-completed-webkit-tablet-768-retry1\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-components-a03-full-ch-427b5-ing-→-streaming-→-completed-webkit-tablet-768-retry1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [webkit-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:87:1 › full-chat：发送 → pending → streaming → completed 
+
+    Error: page.evaluate: TypeError: null is not an object (evaluating 'el.textContent')
+
+      91 |   // streaming 为 ~370ms 瞬态：toHaveText 退避轮询（500ms 间隔）会确定性跳过该窗口，
+      92 |   // 改用页内观察器记录状态变迁序列断言全链路（theme.spec 历史记录同范式）。
+    > 93 |   await page.evaluate(() => {
+         |              ^
+      94 |     const w = window as unknown as { __a03States: string[] }
+      95 |     const el = document.querySelector('[data-testid="full-chat-status"]')!
+      96 |     w.__a03States = [el.textContent ?? '']
+        at H:\MyCodeSpace\FitUI\.worktrees\a03\v2\tests\e2e\components\a03.spec.ts:93:14
+
+    Error Context: ..\..\test-results\e2e-components-a03-full-ch-427b5-ing-→-streaming-→-completed-webkit-mobile-390\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-components-a03-full-ch-427b5-ing-→-streaming-→-completed-webkit-mobile-390\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-components-a03-full-ch-427b5-ing-→-streaming-→-completed-webkit-mobile-390\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: page.evaluate: TypeError: null is not an object (evaluating 'el.textContent')
+
+      91 |   // streaming 为 ~370ms 瞬态：toHaveText 退避轮询（500ms 间隔）会确定性跳过该窗口，
+      92 |   // 改用页内观察器记录状态变迁序列断言全链路（theme.spec 历史记录同范式）。
+    > 93 |   await page.evaluate(() => {
+         |              ^
+      94 |     const w = window as unknown as { __a03States: string[] }
+      95 |     const el = document.querySelector('[data-testid="full-chat-status"]')!
+      96 |     w.__a03States = [el.textContent ?? '']
+        at H:\MyCodeSpace\FitUI\.worktrees\a03\v2\tests\e2e\components\a03.spec.ts:93:14
+
+    Error Context: ..\..\test-results\e2e-components-a03-full-ch-427b5-ing-→-streaming-→-completed-webkit-mobile-390-retry1\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-components-a03-full-ch-427b5-ing-→-streaming-→-completed-webkit-mobile-390-retry1\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-components-a03-full-ch-427b5-ing-→-streaming-→-completed-webkit-mobile-390-retry1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8 failed
+    [chromium-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:87:1 › full-chat：发送 → pending → streaming → completed 
+    [chromium-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:87:1 › full-chat：发送 → pending → streaming → completed 
+    [chromium-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:87:1 › full-chat：发送 → pending → streaming → completed 
+    [chromium-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:87:1 › full-chat：发送 → pending → streaming → completed 
+    [webkit-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:87:1 › full-chat：发送 → pending → streaming → completed 
+    [webkit-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:87:1 › full-chat：发送 → pending → streaming → completed 
+    [webkit-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:87:1 › full-chat：发送 → pending → streaming → completed 
+    [webkit-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:87:1 › full-chat：发送 → pending → streaming → completed 
+  112 passed (7.4m)
+undefined
+H:\MyCodeSpace\FitUI\.worktrees\a03\v2\internal\testing:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command "playwright" not found

@@ -1,0 +1,14 @@
+[console] debug [vite] connecting...
+[console] debug [vite] connected.
+     0 status "completed"
+    25 status "pending"
+    25 content ""
+   430 status "streaming"
+   431 content "你好\n"
+   493 content "你好，我是\n"
+   554 content "你好，我是 Fit 助手\n"
+   615 content "你好，我是 Fit 助手。很高兴\n"
+   677 content "你好，我是 Fit 助手。很高兴为你服务\n"
+   739 content "你好，我是 Fit 助手。很高兴为你服务！\n"
+   802 status "completed"
+   802 content "你好，我是 Fit 助手。很高兴为你服务！\n"
