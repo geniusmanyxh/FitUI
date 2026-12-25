@@ -2,8 +2,9 @@
 
 ## 当前阶段
 
-**阶段 5A 串行合并完成（A01→A02→D04），D04 门禁链运行中；随后整页基准判决
-→全量 verify→回收 worktree→5B 派发。**
+**阶段 5A 合并+接线+基准判决全部完成（tip 9490461），全量 verify 后台运行中
+（jwmmhnuaip）；worktree 管理条目已注销、残留清理中（ncinwycetn）。
+verify 通过后 5B 派发 A03+D05（Q02 待 A03 合并后）。**
 详见下「阶段 5 进展」。历史：4B verify 第二轮 14/14（4b-verify2.log，e2e
 2040/2040 零 flaky）；4A verify 14/14；3B 权威验收通过。
 
@@ -94,20 +95,28 @@
     4 组件入口齐全）→ 永久接线 sections/a02 **58b1484** → 门禁链全绿
     （5a-merge-a02.log：unit **938/938**、package 48、treeshake 8、build:ai
     零 diff；5a-merge-a02-browser.log：e2e 108/108 4.1m、a11y 11/11、visual 2/2）。
-  - D04 合并 **4fe203d**（零冲突，预检文件交集为空）；门禁链后台运行中
-    （jwbxjxborl：静态+docs:build+d04/docs-sync 定向 12 项目）。
-  - 整页基准判决准备：4 张旧 PNG 已备份 Temp/fitui-5a-diff/old/；判决脚本
-    复用 Temp/fitui-4b-diff/{diff,crop}.cjs。
-- **下一步（按序）**：①串行 --no-ff 合并 A01→A02→D04（预期 ai 生成产物
-  冲突：theirs+build:ai 重生成），每次合并后静态门禁+定向浏览器；②Lead
-  永久接线 sections/a01|a02（Lead 专属提交）；③整页基准=missing 判决
-  （先删目标 PNG：gallery 明暗整页+playground 示例索引；禁裸
-  --update-snapshots）；④全量 verify（14 门禁，e2e 2000+ 约 1.2h 后台）；
-  ⑤回收 a01/a02/d04 worktree（绝对路径；残留清理沙箱外）；⑥AGENTS §7
-  证据归档例外+A03 任务卡补 O-3/O-4；⑦5B：**先派 A03+D05 两并行**
-  （A03 依赖 A01+A02+D04 合并已满足），**Q02 必须待 A03 合并后派发**
-  （依赖 A01-A03+D04）；5B worktree base=届时 tip，端口 A03 5122/5363/5373、
-  D05 5123/5364/5374 preview5359、Q02 5124/5365/5375。
+  - D04 合并 **4fe203d**（零冲突，预检文件交集为空）→ 门禁链全绿
+    （5a-merge-d04.log：unit **946/946**、package 48、treeshake 8、docs:build ✓；
+    5a-merge-d04-browser.log：d04+docs-sync **72/72** 5.1m）。
+  - 整页基准判决 **9490461**：先删 4 张目标 PNG（旧版备份 Temp/fitui-5a-diff/
+    old/）→ =missing 仅重生成 4 张 → visual **29/29**。逐行判决（diff.cjs）：
+    gallery 14502→16702（+2200px a01/a02 分片），重叠区差异仅 3 带——
+    y7417-7421/y7498-7502 已知 c05 亚像素漂移（同 4B 坐标）+y14486-14501
+    新旧页面尾交接；playground 3173→3489（+316px），差异带 y3115-3168 为
+    "暂无示例"占位→11 条 AI 示例链接（bubble3/markdown4/prompts2/sender2）。
+    目视裁剪（crop.cjs）确认无回归。
+  - worktree 回收：git worktree remove --force 管理条目已注销（残留目录
+    ACL 预期内）+prune；残留清理 Temp/fitui-5a-cleanup.cmd 后台 ncinwycetn。
+    分支存档 fit2/a01-markdown@6ef3e39 / fit2/a02-sender@837a326 /
+    fit2/d04-docs-ai@753f69e。
+  - **全量 verify 后台 jwmmhnuaip**（5a-verify.log，无 env 注入，e2e 预期
+    2304）。运行中禁写 integration v2（docs/superpowers md 除外）。
+- **下一步（按序）**：①消费 verify（jwmmhnuaip，14/14 才验收 5A）与清理
+  （ncinwycetn）结果并落盘；②5B：**先派 A03+D05 两并行**（A03 依赖
+  A01+A02+D04 合并已满足，含 O-3/O-4），**Q02 必须待 A03 合并后派发**
+  （依赖 A01-A03+D04）；5B worktree base=届时 tip（绝对路径创建），端口
+  A03 5122/5363/5373、D05 5123/5364/5374 preview5359、Q02 5124/5365/5375；
+  ③阶段 6 Q03/Q04/R01+I06。
 
 ## 历史阶段状态（4B 及以前）
 

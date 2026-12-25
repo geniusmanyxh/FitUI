@@ -1,25 +1,38 @@
 # HANDOFF — FitUI 2.0 会话交接
 
-## 阶段 5A 评审修复完成，待 Lead 串行合并（恢复必读，最新状态）
+## 阶段 5A 合并+基准判决完成，全量 verify 后台运行中（恢复必读，最新状态）
 
-- **复跑核验+独立评审+minor 修复全部闭环**：三评审均 ACCEPTED（A01 0m/3minor、
-  A02 0m/1minor、D04 0m/1minor）。A01 已 resume 原开发代理修复 minor-2/3
-  （TDD 红绿，unit 912，visual 零漂移）。**待合并最终 tip：A01=6ef3e39、
-  A02=837a326、D04=753f69e**（各含评审报告提交）。integration tip=49bae18
-  （+本次落盘提交）。无在飞命令、无在飞代理。
-- 遗留裁决：O-2 sender/ui-input id prop 响应式阶段 6 统一修；O-3 A01 稳定 key
-  留 A03；O-4 D04 教学示例计时器清理留 A03（均写入 A03 任务卡待办）；
-  AGENTS §7 gate-logs 证据归档例外待 Lead 制度化。D04 gate-logs 归档已定性
-  可接受。详情/评审代理 ID 见 PROGRESS「阶段 5 进展」。
-- **下一步（按序）**：①串行 --no-ff 合并 A01→A02→D04（ai 生成产物冲突
-  theirs+build:ai 重生成），每次合并后静态+定向浏览器；②Lead 永久接线
-  sections/a01|a02；③整页基准=missing 判决（先删目标 PNG，禁裸
-  --update-snapshots）；④全量 verify（后台约 1.2h+）；⑤回收 worktree；
-  ⑥AGENTS §7+A03 任务卡补记；⑦5B **先派 A03+D05**，**Q02 待 A03 合并后**
-  （base=届时 tip；端口 A03 5122/5363/5373、D05 5123/5364/5374 preview5359、
-  Q02 5124/5365/5375）。
-- 复跑脚本与接线工具在 Temp/fitui-5a-lead/（wire.cjs 可复用：node wire.cjs
-  <worktree绝对路径> <section id>，跑完 git checkout 还原 app.vue）。
+- **串行合并全部完成**：A01 b447a02（零冲突）→接线 93e0370→A02 9ea8cd7
+  （7 生成产物冲突 theirs+build:ai 重生成）→接线 58b1484→D04 4fe203d（零冲突）。
+  每次合并后门禁全绿：unit 912→938→**946**、package 48、treeshake 8、build:ai
+  零 diff；浏览器 a01 e2e108/a11y14/visual2、a02 e2e108/a11y11/visual2、
+  d04+docs-sync 72/72、docs:build ✓。日志 v2/gate-logs/5a-merge-{a01,a02,d04}*.log。
+- **AGENTS §7 证据归档例外+A03 任务卡 O-3/O-4 补记已提交 12ce963**（A03
+  allowed_paths 增补 ai/index.md 仅 O-4）。
+- **整页基准判决完成 9490461**：4 张 PNG =missing 重生成（先删后生成，仅 4 张
+  变更）；visual **29/29**。判决：gallery +2200px（a01/a02 分片）、尾带为新旧
+  交接、y7417/7498 已知 c05 亚像素漂移（同 4B）、playground +316px（"暂无示例"
+  →11 条 AI 示例链接）。旧版备份+判决脚本 Temp/fitui-5a-diff/{old/,diff.cjs,crop.cjs}。
+- **在飞后台命令（恢复后先消费）**：
+  - **jwmmhnuaip**＝全量 verify（v2/gate-logs/5a-verify.log，末行 VERIFY_EXIT；
+    14 门禁，e2e 预期 2304=2040+108+108+48，约 1.3h，无 env 注入）。
+    **verify 运行中禁写 integration v2 文件（docs/superpowers md 除外）**。
+  - **ncinwycetn**＝5A 残留目录清理（Temp/fitui-5a-cleanup.cmd，输出
+    CLEANUP_DONE）。git worktree 管理条目已注销+prune 已执行；完成后核验
+    .worktrees/ 仅剩 c08（inert 勿清）+integration。分支存档 fit2/a01-markdown
+    @6ef3e39、fit2/a02-sender@837a326、fit2/d04-docs-ai@753f69e。
+- **下一步（按序）**：①消费 verify 结果（14/14 才算 5A 验收；失败则修后重跑）；
+  ②消费清理结果+核验目录；③进度落盘；④5B：建 worktree a03/d05（base=届时
+  integration tip，**绝对路径** H:/MyCodeSpace/FitUI/.worktrees/<id>）装依赖
+  （沙箱外 frozen-lockfile 串行）→前台 2 并行派发 A03+D05（任务卡
+  tasks/{A03,D05}.md 就绪；A03 含 O-3/O-4；D05 契约 ADR-006§6；端口 A03
+  5122/5363/5373、D05 5123/5364/5374 preview5359）→核验→全新代理评审→修复→
+  串行合并→**Q02 待 A03 合并后派发**（5124/5365/5375）同流程；⑤阶段 6
+  Q03/Q04/R01+I06（fit-ai 版本线 2.0.0-alpha.0 vs 计划 1.0.0 待裁决；icons
+  公开数据集决策留 R01；G-2/G-3/O-1/O-2 披露）。
+- 遗留裁决：O-1 form-item 跨 trigger 错误清除判决；O-2 sender+ui/input id prop
+  非响应式阶段 6 统一修；G-2 纯移除+G-3 R01 披露；treeshake C11 fixture 集成期补。
+- 复跑脚本与接线工具在 Temp/fitui-5a-lead/（wire.cjs 可复用）。
 - worktree 创建教训：必须绝对路径（相对路径会嵌套进 integration）。
 
 ## 阶段 5 预置完成（历史，已闭环）
