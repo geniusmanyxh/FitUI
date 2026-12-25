@@ -583,6 +583,25 @@ describe('compareComponent', () => {
     expect(by('exposes', 'validate')).toMatchObject({ doc: null })
   })
 
+  it('Props 表缺默认值列（3 列表）：末列（类型）作默认列，落 prose 跳过默认值对照', () => {
+    const md = `## Props
+
+| 属性 | 说明 | 类型       |
+| ---- | ---- | ---------- |
+| size | 尺寸 | \`string\` |
+`
+    const doc = parseMdApi(md, ['FitWidget']).FitWidget!
+    expect(doc.props.size).toEqual({ required: false, default: null, prose: true })
+    const implNoDefaultCol = {
+      props: { size: { required: false, default: 'md', prose: false } },
+      events: [],
+      slots: [],
+      exposes: [],
+      dynamicSlots: false,
+    }
+    expect(compareComponent('FitWidget', doc, implNoDefaultCol)).toEqual([])
+  })
+
   it('散文默认值跳过严格比较；未文档化组件（空 doc）与空实现一致', () => {
     const md = `## Props
 

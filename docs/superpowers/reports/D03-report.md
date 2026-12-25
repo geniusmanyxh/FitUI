@@ -17,7 +17,7 @@
 | 新文档页        | `v2/apps/docs/components/config-provider.md`                               | FitConfigProvider Props/Slots + DemoFrame/DemoPanel 演示                                                                                                   |
 | 基建修复        | `v2/tests/e2e/docs/docs.spec.ts`                                           | D01 壳测试 `beforeAll` 钩子预算 30s→240s；预览端口支持 `FIT_DOCS_PREVIEW_PORT` 覆盖（默认 5335 不变）。均零断言改动，详见第五节                            |
 
-搜索限定由 D01 已实现的 `apps/docs/.vitepress/config.ts` `miniSearch.searchOptions.filter`（L159-169，按 `window.location.pathname` 前缀过滤结果 id）承担；D03 未改该配置，交付 e2e 验证证据（见第四节）。AI 分区搜索限定同样已验证通过（D04 页面已在 integration 基线中）。
+搜索限定由 D01 已实现的 `apps/docs/.vitepress/config.ts` `miniSearch.searchOptions.filter`（L159-169，按 `window.location.pathname` 前缀过滤结果 id）承担；D03 未改该配置，交付 e2e 验证证据（见第四节）。AI 分区搜索限定同样已验证通过（AI 总览/安装页来自 D01 提交 3ebdb79，已在 integration 基线中；D04 组件页尚未合并，合并后自动纳入同一 filter）。
 
 ## 二、文档覆盖率（35 目录逐行）
 
@@ -129,7 +129,7 @@ e2e 断言（`v2/tests/e2e/docs/d03.spec.ts`，12 项目全部通过）：
 - 全量单测：`pnpm test:unit`（v2，maxWorkers=2）→ **56 文件 811/811 passed，exit 0**（Duration 785.45s；其中 docs-api-check 41 用例 = check-api 36 + check-coverage 5，全绿）。日志：`C:/Users/16245/AppData/Local/Temp/d03-unit.log`。
 - 全量 docs e2e（168 例 = (d03 4 + docs 10) × 12 项目，workers=1，retries=1）：
   - 第一轮：`FIT_TEST_PORT=5337 FIT_GALLERY_TEST_PORT=5347 FIT_DOCS_PORT=5117 pnpm exec playwright test --config=../../playwright.config.ts ../../tests/e2e/docs/`（cwd `v2/internal/testing`）→ 136 passed / 2 flaky / 3 failed / 27 did not run（exit 1，14.3m）。根因：q01 并行矩阵互撞 5335 + 高负载瞬时连接拒绝（第五节第 3 条）。日志：`v2/gate-logs/d03-e2e-attempt1.log`。
-  - 第二轮（端口覆盖修复后）：同命令追加 `FIT_DOCS_PREVIEW_PORT=5355`，d03 预览 5356 → **168/168 passed，exit 0（13.2m，零重试零失败零 flaky）**。日志：`v2/gate-logs/d03-e2e.log`（两份日志均被 `.gitignore` 的 `*.log` 规则忽略，不入库）。
+  - 第二轮（端口覆盖修复后）：同命令追加 `FIT_DOCS_PREVIEW_PORT=5355`，d03 预览 5356 → **168/168 passed，exit 0（13.2m，零重试零失败零 flaky）**。日志：`v2/gate-logs/d03-e2e.log`（两份日志被 `.gitignore` 的 `*.log` 规则忽略，评审修复轮已 `git add -f` 强制归档入库，见第八节）。
 - 静态复核：`format:check` 664 文件通过、lint 0 错、typecheck 通过。
 - `check:coverage` / `check:api` 复跑结果同第二、三节。
 
@@ -148,3 +148,42 @@ e996560 test(docs): D01 壳预览端口支持环境覆盖并将 D03 预览迁至
 最终代码 SHA：`e996560`（报告提交见最终 git log）。
 
 约束遵守：未改组件源码 / 生成器 / `playwright.config.ts` / 锁文件 / 根配置；未手写侧边栏；`check:api` 未接入 `docs:build`；新文件均先过 oxfmt；未 push。
+
+## 八、评审修复（4 条 minor 逐一处置）
+
+评审报告：`docs/superpowers/reports/D03-review.md`（ACCEPTED，major 0 / minor 4）。本节改动与修复代码同提交入库（git log 最新一条）。
+
+### minor-1 报告措辞失实（AI 页来源）— 已更正
+
+§1 中「D04 页面已在 integration 基线中」更正为「AI 总览/安装页来自 D01 提交 `3ebdb79`，已在 integration 基线中；D04 组件页尚未合并，合并后自动纳入同一 filter」。`git show 3ebdb79` 实证该提交含 `ai/index.md`、`ai/installation.md`。AI 搜索限定的 e2e 验证本身不受影响（在 D01 AI 页上实证有效）。
+
+### minor-2 30s 钩子超时直接日志缺失 — 已复现采集并强制归档
+
+开发期原始失败日志未留存，本轮按评审建议补采直接证据：
+
+- 方法：临时恢复 `1b23428` 修复前（`ca8a9bc` 版本）的 `docs.spec.ts`（默认 30s 钩子预算、预览端口 5335）；预启动 playground(5337)/gallery(5347) dev 服务供 webServer 复用（`unset CI`）；以 40 个 node 忙循环进程模拟当时兄弟 worktree 并行 build + 三浏览器矩阵的 CPU 抢占（本机 20 逻辑核；空载 docs build 约 9.5s）。
+- 命令（cwd `v2`）：`FIT_TEST_PORT=5337 FIT_GALLERY_TEST_PORT=5347 pnpm --filter @fit-internal/testing exec playwright test --config=../../playwright.config.ts --project=chromium-desktop-1440 ../../tests/e2e/docs/docs.spec.ts`。
+- 结果：**`"beforeAll" hook timeout of 30000ms exceeded`**（1 failed / 9 did not run，exit 1），与第五节第 2 条根因自述一致。
+- 采集后已恢复修复版 spec（`git diff` 零差异），负载进程与 dev 服务全部清理（5335/5337/5347/5356 复核空闲）。
+- 日志：`v2/gate-logs/d03-hook-timeout-repro.log`（含方法说明头）。该日志与 §6 两份全量 e2e 日志（`d03-e2e-attempt1.log`、`d03-e2e.log`）均被根 `.gitignore` 的 `*.log` 规则忽略，本轮三份一并 `git add -f` 强制归档入库。
+
+### minor-3 解析器健壮性观察 — 注释记录，零行为改动
+
+按评审建议「不必现在改」，在 `check-api.mjs` 两处补「已知局限」注释，记录触发条件与后续补救方向：
+
+- `parseSfc` 插槽扫描（~L400）：用原文 `source` 而非 `stripComments` 产物，模板 HTML 注释内的 `<slot` 会被计入；
+- `compareComponent`（~L498）：未消费 `impl.dynamicSlots`，文档若以不含 `[` 的具体名书写动态插槽会误报「文档多出」。
+
+当前代码库均无此写法；后续出现时再补剥离逻辑/分支与单测。
+
+### minor-4 Props 表缺默认值列无单测 — 已补 1 例固化行为
+
+`check-api.test.ts` 的 `compareComponent` describe 新增「Props 表缺默认值列（3 列表）：末列（类型）作默认列，落 prose 跳过默认值对照」：断言解析结果 `{ required: false, default: null, prose: true }`，且与带默认值的实现对照零差异（无误报）。docs-api-check 单测 **41 → 42**（check-api 36 → 37）。
+
+### 修复后验证（本轮全部完成）
+
+- 定向单测：`tests/unit/docs-api-check/` **42/42 passed**（check-api 37 + check-coverage 5）。
+- 全量单测：`pnpm test:unit`（v2）→ **56 文件 812/812 passed，exit 0**（Duration 755.07s）。日志：`C:/Users/16245/AppData/Local/Temp/d03-fix-unit.log`。
+- 静态：`lint` 0 警告 0 错误（530 文件）、`format:check` 664 文件全部通过、`typecheck` 无错误输出，均 exit 0。日志：同目录 `d03-fix-lint.log` / `d03-fix-format.log` / `d03-fix-typecheck.log`。
+- `check:api` 复跑：仍仅 `FitEmpty.imageSize` 1 条差异（exit 1，§3 结论不变）；`check:coverage --pending=select,code-block` exit 0（33/2/0）。
+- e2e 未重跑：本轮改动为报告措辞、注释与新增单测，零运行时/断言行为改动，§6 的 168/168 证据继续有效。

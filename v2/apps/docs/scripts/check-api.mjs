@@ -397,6 +397,9 @@ export function parseSfc(source) {
     result.fallbackDefaults[m[1]] = m[2]
   }
 
+  // 已知局限（评审 minor-3，观察级）：插槽扫描用原文 source 而非 stripComments 产物——
+  // stripComments 只处理 JS 注释，不处理模板 <!-- -->，注释内出现 <slot 会被计入。
+  // 当前代码库无此写法；后续出现时再补 HTML 注释剥离与单测，现在不改行为。
   const slotNames = new Set()
   for (const m of source.matchAll(/<slot\b([^>]*?)\/?>/g)) {
     const attrs = m[1]
@@ -492,6 +495,9 @@ export function compareComponent(component, doc, impl) {
     }
   }
 
+  // 已知局限（评审 minor-3，观察级）：未消费 impl.dynamicSlots，文档动态插槽仅按
+  // 名称含 `[` 跳过对照；若文档以不含 `[` 的具体名书写动态插槽会误报「文档多出」。
+  // 当前代码库无此写法；后续出现时再补分支与单测，现在不改行为。
   for (const kind of ['events', 'slots', 'exposes']) {
     const docItems = document[kind].filter((item) => !(kind === 'slots' && item.includes('[')))
     const implItems = impl[kind]
