@@ -31,6 +31,8 @@ const copyFailed = ref(false)
 let observer: MutationObserver | null = null
 let flashTimer: ReturnType<typeof setTimeout> | null = null
 let exportTimer: ReturnType<typeof setTimeout> | null = null
+// 最近一次导出的 blob URL：卸载时同步 revoke，避免导出后 1s 内离开页面导致泄漏。
+let pendingExportUrl: string | null = null
 
 const cssPreview = computed(() => serializeThemeCss(state))
 const sizeOptions = (Object.keys(CONTROL_HEIGHTS) as (keyof typeof CONTROL_HEIGHTS)[]).map(
@@ -99,7 +101,11 @@ function exportCss() {
   anchor.click()
   anchor.remove()
   if (exportTimer !== null) clearTimeout(exportTimer)
-  exportTimer = setTimeout(() => URL.revokeObjectURL(url), 1000)
+  pendingExportUrl = url
+  exportTimer = setTimeout(() => {
+    URL.revokeObjectURL(url)
+    pendingExportUrl = null
+  }, 1000)
 }
 
 onMounted(() => {
@@ -131,6 +137,10 @@ onBeforeUnmount(() => {
   observer = null
   if (flashTimer !== null) clearTimeout(flashTimer)
   if (exportTimer !== null) clearTimeout(exportTimer)
+  if (pendingExportUrl !== null) {
+    URL.revokeObjectURL(pendingExportUrl)
+    pendingExportUrl = null
+  }
 })
 </script>
 
