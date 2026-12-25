@@ -2,12 +2,15 @@
 
 ## 当前阶段
 
-**阶段 4A 验收通过（verify 14/14 PASS，VERIFY_EXIT=0）**：unit 770/770（54 文件）、
-package 48、treeshake 8、**e2e 1692/1692（59.7m，零 flaky）**、visual 23/23、
-a11y 153/153；lint/format/typecheck/build:ui/build:ai/probe/playground/docs 全绿。
-日志 v2/gate-logs/4a-verify.log。C07/C09/C10 合并+接线+inline 缺陷修复+基准
-重生成+ADR-005 补记（8e66a7d）全部完成；c07/c09/c10 worktree 已注销（残留
-目录后台清理中）。**4B 开发+独立评审完成，C11 待 major 修复后合并**（详见「阶段 4B 进展」）。
+**阶段 4B 三任务全部合并，全量 verify 后台运行中**：C11→D03→Q01 串行 --no-ff
+合并完成（6068412/e6af45a/218036d），画廊接线 f4160ac，FitEmpty.imageSize JSDoc
+闭环 5149760（check:api 差异归零），整页基准重生成判决 21cd123（合法增长）。
+integration 全量 unit 826/826、docs e2e 14/14（冲突解决复核）、visual 25/25。
+**verify 14 步后台运行：v2/gate-logs/4b-verify.log（命令 rxltgtftbq）**，
+PASS 后 4B 验收闭环→阶段 5 预置。c11/d03/q01 worktree 管理条目已注销，
+残留目录后台清理（命令 hwzdvavzne，Temp/fitui-4b-cleanup.cmd）。
+历史：4A verify 14/14（4a-verify.log）；3B 权威验收通过（C05 67a95ac /
+C06 1c10cf6 / C08 9bfb392，门禁 e2e 1320 + a11y 92 + visual 17；unit 562）。
 历史：3B 权威验收通过（C05 67a95ac / C06 1c10cf6 / C08 9bfb392，接线
 1ef2c52/d2c4222/1ecf3d7，a11y 竞态修正 7cefdb6，基准重生成 30c33dd；
 门禁 e2e 1320/1320 + a11y 92/92 + visual 17/17；verify 14/14 PASS；unit 562）。
@@ -27,10 +30,27 @@ a11y 153/153；lint/format/typecheck/build:ui/build:ai/probe/playground/docs 全
   浏览器实证）；minor=highlight import 无 .catch、treeshake matrix 无 C11 fixture
   （替代证据认可）。D03 ACCEPTED 0major/4minor（3f702e0，文档/观察级）。
   Q01 ACCEPTED 0major/3minor（551b62e，文档级）。
-- **待办**：①resume C11 开发 TDD 修 major+2minor→Lead 复核；②D03/Q01 minor
-  resume 快修；③串行合并 C11→D03→Q01（C11 合并后 resume Q01 补 Select 17 条+
-  场景4+Form×Select / D03 补 coverage 100%）；④接线 c11+重生成+整页基准判决
-  （=missing 先删 PNG）+verify；⑤回收；⑥阶段 5 预置。
+- **评审修复完成（Lead 磁盘复核全绿）**：C11 tip **a4cbd07**（4 提交：TDD 红
+  8562734→绿 f544d03，onKeydown+Esc 栈双守卫 isComposing、highlight .catch 降级；
+  浏览器 IME 回归 ok、unit 56/56 定向、画廊接线后 e2e 11/11+a11y 18/18；冻结
+  文件零 diff）。D03 tip **f0201ce**（4minor：措辞勘误/超时日志复现归档/局限
+  注释/缺列单测，unit 37/37 定向）。Q01 tip **f157782**（3minor 文档勘误+O3
+  证据摘录归档）。
+- **C11 合并后补缺完成**：Q01 tip **0dd8cf2**（17 条矩阵落定：Select 13=等价10/
+  改名2/破坏替代1【G-3 clearable 常驻→悬停】；CodeBlock 4=等价1/改名1/破坏替代2
+  【theme prop 移除→data-fit-theme】；332/332 全闭环+43 导出重核；场景4
+  Form×Input×Select 混合表单补完 form-input.spec.ts:108，Lead 复跑 5/5）。
+  D03 tip **7350022**（无参 coverage 35/35=100% exit 0；check:api 仅既定 1 条，
+  Lead 已修 FitEmpty JSDoc 5149760 归零）。
+- **串行合并+判决完成**：C11 6068412（零冲突）→接线 f4160ac→D03 e6af45a（零
+  冲突）→Q01 218036d（docs.spec.ts 1 冲突：采 Q01 globalSetup 架构+保留 D03
+  test.setTimeout(240s) 钩子预算，docs e2e 14/14 复核）→整页基准 21cd123
+  （=missing 仅补 4 张：gallery +790px c11 分片、playground +192px 示例索引；
+  重叠区仅 4A 已知 c05 亚像素漂移 y7417/7501；目视裁剪确认无回归；判决脚本
+  Temp/fitui-4b-diff/）。
+- **待办**：①消费 4b-verify.log（VERIFY_EXIT=0 即 4B 验收）；②确认残留目录
+  清理完成（.worktrees/ 仅 c08+integration）；③阶段 5 预置（ai/types.ts+
+  markdown-it/shiki 等依赖+ADR-006）→派发 A01-A03/D04/D05/Q02。
 - **代理 ID**：C11 开发=c8d560cc-2e04-4ce8-ac00-fd81989913b1、
   C11 评审=8c9d5811-2797-4ea1-9e71-4e5451e2779a；
   D03 开发=1a4acf81-118c-4e53-9565-b03df584c0ce、
@@ -40,8 +60,9 @@ a11y 153/153；lint/format/typecheck/build:ui/build:ai/probe/playground/docs 全
 - **教训**：前台代理两次提前收工留"后台跑着"——磁盘核验发现后台已跑完，
   resume 消费日志即可禁盲目重跑；D03 预览 5357 被 http.sys 保留→5356；
   Playwright 1.66 globalSetup 须用 config.filteredProjects（非 projects）。
-- **遗留交 Lead**：FitEmpty.imageSize JSDoc 补默认；O-1 form-item 跨 trigger
-  错误清除判决；G-2 纯移除能力 R01 披露。
+- **遗留交 Lead**：FitEmpty.imageSize JSDoc 已修（5149760）；O-1 form-item 跨
+  trigger 错误清除判决；G-2 纯移除能力+G-3（clearable 悬停/theme prop 移除）
+  R01 披露；treeshake C11 fixture 集成期补（评审认可替代证据）。
 
 ## 阶段 4A 进展（Lead 实时记录）
 

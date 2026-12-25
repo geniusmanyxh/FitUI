@@ -1,34 +1,37 @@
 # HANDOFF — FitUI 2.0 会话交接
 
-## 阶段 4B 评审完成，C11 待 major 修复后合并（恢复必读，最新状态）
+## 阶段 4B 全部合并，verify 后台运行中（恢复必读，最新状态）
 
-- **三任务开发+Lead 磁盘核验通过**：C11 tip **c25cf88**（7 提交，静态 11 步全绿
-  unit 822、浏览器 e2e c11 120/120 + a11y 18/18 + visual 2/2，日志
-  c11 worktree v2/gate-logs/lead-c11-{static,browser}.log）；D03 tip **193519c**
-  （8 提交，unit 811、docs e2e 168/168、coverage 33+2pending+0missing、check:api
-  仅 1 条实现侧差异 FitEmpty.imageSize JSDoc）；Q01 tip **7121f3d**（9 提交，
-  矩阵 332=315+17 待 C11、e2e 1847/1flaky 根因闭环、a11y 153、globalSetup
-  filteredProjects 门控修复 89a7eac、docs 受控计时 10.3m→6.6m -36%）。
-- **独立评审（全新代理，报告已提交各任务分支）**：
-  - C11 **NEEDS_FIXES 1major/2minor**（报告 911b37c）：major=select.vue L279
-    onKeydown 无 IME 组合期守卫（组合期 Enter 误选中值+Esc 关浮层，Chrome 真实
-    IME 形态浏览器实证，违反 ADR-005§5）；修复=onKeydown 开头
-    `if (isComposing.value || event.isComposing) return` + Esc 栈回调守卫 +
-    补组合期 Enter 失败测试先行。minor=code-block highlight import 无 .catch；
-    treeshake matrix 无 C11 fixture（已披露，dist chunk 替代证据评审认可）。
-  - D03 **ACCEPTED 0major/4minor**（3f702e0）：报告措辞「D04 页面已在基线」失实
-    （实为 D01）、30s 钩子超时直接日志未入库、解析器 dynamicSlots/注释剥离观察、
-    Props 缺列分支建议补 1 单测。均不阻塞。
-  - Q01 **ACCEPTED 0major/3minor**（551b62e）：矩阵/报告 gallery.spec 行号漂移
-    （实 L75-79/L90）、报告§5.1 修复位置误写 host.html（实
-    scenes/message-lifecycle.vue）、flaky error-context 被后续运行覆盖建议归档。
-- **下一步（按序）**：①resume C11 开发代理 TDD 修 major+2minor→Lead 复核
-  （定向 unit+浏览器 IME 实证）；②D03/Q01 minor resume 原代理快修（文档级，
-  可与①并行）；③串行 --no-ff 合并 **C11→D03→Q01**；C11 合并后 resume Q01
-  （Select 17 条复核+场景4+Form×Input×Select 接线）/D03（无参 check:coverage
-  须 100%）补缺口再合并后两者；④每次合并后接线 sections/c11.vue+生成器重生成+
-  整页基准判决（--update-snapshots=missing 且先删目标 PNG）+门禁 verify；
-  ⑤回收 worktree；⑥阶段 5 预置（ai/types.ts+markdown-it/shiki 等+ADR-006）。
+- **评审修复+补缺+合并全部完成**：C11 修复 tip a4cbd07（IME 双守卫 TDD 红绿+
+  highlight .catch；Lead 复核 unit 56/56、浏览器 IME 回归 ok、e2e 11/11+a11y
+  18/18）；D03 修复 f0201ce+补缺 7350022（coverage 35/35=100%）；Q01 修复
+  f157782+补缺 0dd8cf2（17 条矩阵落定 332 全闭环、场景4 Form×Input×Select
+  补完 Lead 复跑 5/5）。
+- **integration 合并链**：C11 **6068412**（零冲突）→画廊接线 **f4160ac**→
+  D03 **e6af45a**（零冲突）→Q01 **218036d**（docs.spec.ts 1 冲突已解：采 Q01
+  globalSetup 一次性 build 架构+保留 D03 test.setTimeout(240_000) 钩子预算；
+  docs e2e 14/14 复核）→FitEmpty JSDoc **5149760**（check:api 差异归零）→
+  整页基准 **21cd123**（=missing 仅补 gallery/playground 明暗 4 张；gallery
+  +790px c11 分片、playground +192px 示例索引；重叠区仅 4A 已知 c05 亚像素
+  漂移 y7417/7501；目视裁剪无回归；判决脚本 Temp/fitui-4b-diff/）。
+  integration 全量 unit **826/826**、visual **25/25**。
+- **在飞后台命令（恢复后先消费，禁盲目重跑）**：
+  - **verify 14 步**：命令 rxltgtftbq，日志 integration worktree
+    **v2/gate-logs/4b-verify.log**（末行 VERIFY_EXIT=0 即 4B 验收通过）。
+  - **worktree 残留清理**：命令 hwzdvavzne（Temp/fitui-4b-cleanup.cmd，
+    rmdir \\?\ 沙箱外）；完成后 .worktrees/ 应仅剩 c08（inert 空壳勿清）+
+    integration。c11/d03/q01 管理条目已注销、分支存档 fit2/c11-select@a4cbd07、
+    fit2/d03-docs-core@7350022、fit2/q01-e2e@0dd8cf2。
+- **下一步（按序）**：①消费 4b-verify.log 判决（若失败按日志定位修复后重跑）；
+  ②确认清理完成+git worktree prune；③PROGRESS/HANDOFF 记 4B 验收；④阶段 5
+  预置：Lead 写 packages/ai/src/types.ts+生成器 ai 根类型导出+装
+  markdown-it/@types/markdown-it/shiki/composables 锁版本补记 ADR-006§3→
+  建 worktree/分支/装依赖→派发 A01/A02/A03/D04/D05/Q02（≤3 并行，端口见
+  AGENTS.md 阶段 5 表：A01 5119/5360/5370、A02 5120/5361/5371、D04
+  5121/5362/5372 preview5358、A03 5122/5363/5373、D05 5123/5364/5374
+  preview5359、Q02 5124/5365/5375）。
+- **新增遗留**：G-3（Select clearable 常驻→悬停、CodeBlock theme prop 移除→
+  data-fit-theme）并入 R01 披露；treeshake C11 fixture 集成期补。
 - **代理 ID**：C11 开发=c8d560cc-2e04-4ce8-ac00-fd81989913b1、
   C11 评审=8c9d5811-2797-4ea1-9e71-4e5451e2779a；
   D03 开发=1a4acf81-118c-4e53-9565-b03df584c0ce、
@@ -40,9 +43,9 @@
   Windows http.sys(PID4) 保留→改 5356（e996560 env 覆盖式，默认 5335 不变）；
   ③Playwright 1.66 globalSetup 的 config.projects 恒为全量项目，过滤结果在
   config.filteredProjects（Q01 89a7eac 修复，评审双分支独立确认）。
-- **遗留交 Lead**：FitEmpty.imageSize JSDoc 补默认标注（实现侧 minor）；
-  O-1 form-item 跨 trigger 错误清除判决；G-2 纯移除能力（button circle/round/
-  link、icon spin、divider content）R01 迁移指南集中披露。
+- **遗留交 Lead**：FitEmpty.imageSize JSDoc 已修（5149760）；O-1 form-item 跨
+  trigger 错误清除判决；G-2 纯移除能力（button circle/round/link、icon spin、
+  divider content）+G-3 R01 迁移指南集中披露。
 
 ### 历史派发记录（4B 已派发完毕，以下仅供追溯）
 
