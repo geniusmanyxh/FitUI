@@ -2,10 +2,11 @@
 
 ## 当前阶段
 
-**阶段 5B：A03/D05 验收通过（verify 14/14，5b-verify.log，e2e 2532 零
-flaky，落盘 c062eb9）。Q02 开发完成（tip 3fe78ab，磁盘核验通过），Lead
-复跑运行中（mwwrfqaliu，lead-q02-rerun.log）。后续：复跑→全新评审→修复→
-合并→verify→回收→阶段 6。**
+**阶段 5B：A03/D05 验收通过（c062eb9）。Q02 评审 ACCEPTED（36aff09，
+0major/4minor 全可接受）已合并 306eb85，合并门禁全绿（无 env e2e ai
+156/a11y 5/treeshake 11）。全量 verify 运行中（krvsualwnb，
+5b-q02-verify.log，e2e 预期 2688/a11y 212/visual 31）。通过后：回收
+q02→阶段 6 预置（changesets 预装+O-1/O-2）→Q03/Q04/R01 派发→I06。**
 详见下「阶段 5 进展」。历史：4B verify 第二轮 14/14（4b-verify2.log，e2e
 2040/2040 零 flaky）；4A verify 14/14；3B 权威验收通过。
 
@@ -246,6 +247,22 @@ flaky，落盘 c062eb9）。Q02 开发完成（tip 3fe78ab，磁盘核验通过�
   演示充分，演进时扩展；②URL 子串断言有阳性对照；③日志空白=逐字证据
   先例；④ai-mock 未直接消费=ADR-006 §4 示例内联契约，覆盖意图达成）。
   评审提交范围核验：仅报告+4 日志，冻结文件零 diff。
+- **Q02 合并 306eb85（零冲突，24 文件 +1812 全新增）**→合并门禁全绿
+  （5b-merge-q02.log：lint/format/typecheck 0 错、unit **988/988**、
+  build:ai×2 幂等零 diff、package 48、treeshake **11/11**、**无 env
+  默认端口** e2e ai **156/156**（8.0m）+a11y **5/5**——Q02 spec 默认端口
+  对齐确认，Q01 错配问题未复发）。Q02 纯测试零应用改动→整页视觉基准
+  不受影响，无需基准重判决。脚本 Temp/fitui-5b-lead/merge-q02-gates.sh。
+- **全量 verify 运行中**：命令 krvsualwnb，日志 5b-q02-verify.log，
+  预期 14/14（unit 988、package 48、treeshake 11、e2e **2688**=2532+156、
+  visual **31**、a11y **212**=207+5，无 env）。
+- **阶段 6 预研完成**：任务卡 Q03/Q04/R01 就绪；benchmark 骨架 ✓、
+  test:perf=pending.mjs 待 Q03 接线；**@changesets/cli 未装**——R01
+  派发前 Lead 须预装 3.2.0（冻结版）+锁文件提交。启动序：verify 通过→
+  回收 q02（分支存档 fit2/q02-ai-test@36aff09）→Lead 预置（changesets+
+  O-1/O-2 裁决修复）→门禁→阶段 6 base 提交→建 q03/q04/r01 worktree
+  装依赖→前台 3 并行派发（端口 5125-5127/5366-5368/5376-5378）→
+  同流程核验评审合并→I06 最终集成/候选 tarball/交付报告。
 
 ## 历史阶段状态（4B 及以前）
 

@@ -1,6 +1,41 @@
 # HANDOFF — FitUI 2.0 会话交接
 
-## 阶段 5B 串行合并+基准判决完成，全量 verify 运行中（恢复必读）
+## Q02 已合并（306eb85），全量 verify 运行中（恢复必读）
+
+- **5B A03/D05 已正式验收**：verify 14/14（5b-verify.log，VERIFY_EXIT=0，
+  e2e 2532 零 flaky），落盘 c062eb9；a03/d05 worktree 已回收，分支存档
+  fit2/a03-chat@b29833c、fit2/d05-theme-editor@15cb88b。
+- **Q02 全闭环（本窗口）**：开发 tip 3fe78ab（4 提交，代理 b216083a-4232-
+  49c5-91da-fc13db56cfe9）→Lead 磁盘核验+复跑全绿（lead-q02-rerun.log：
+  unit 988/package 48/treeshake 11/e2e ai 156/a11y 5）→全新评审 ACCEPTED
+  0major/4minor（报告 36aff09，代理 e51483b8-664d-4352-94a8-94fb51902893；
+  4minor 全观察级 Lead 裁决可接受无需修复）→合并 **306eb85** 零冲突→
+  合并门禁全绿（5b-merge-q02.log：无 env 默认端口 e2e ai 156/a11y 5，
+  Q01 端口错配未复发）。Q02 纯测试零应用改动，整页基准无需重判决。
+- **全量 verify 后台运行中**：命令 **krvsualwnb**，日志 **5b-q02-verify.log**，
+  预期 14/14（unit 988、package 48、treeshake **11**、e2e **2688**=2532+156、
+  visual **31**、a11y **212**=207+5，无 env）。**恢复后先读日志尾部
+  VERIFY_EXIT 与汇总**；docs:build os error 5 复发→UAC 提权
+  Temp/fitui-dist-fix.ps1 先例。
+- **verify 通过后按序**：①回收 q02 worktree（remove --force+沙箱外残留
+  清理先例+prune；分支存档 fit2/q02-ai-test@36aff09）；②**阶段 6 预置**：
+  Lead 预装 @changesets/cli 3.2.0（冻结版，R01 依赖，现未装）+O-1/O-2
+  遗留裁决修复→门禁→base 提交；③建 q03/q04/r01 worktree（绝对路径！）
+  装依赖→前台 3 并行派发（任务卡就绪，端口 Q03 5125/5366/5376、Q04
+  5126/5367/5377、R01 5127/5368/5378）→同流程（开发→磁盘核验→Lead
+  复跑→全新评审→修复→串行合并→verify）；④I06 最终集成/候选 tarball/
+  交付报告（计划阶段 6 清单 L1608-1619）。
+- **阶段 6 预研结论**：benchmark 骨架 ✓（index.ts/scenarios/table-entry.ts）、
+  test:perf=pending.mjs 待 Q03 接线；Q03 需补 treeshake C11 fixture（13.8
+  十行矩阵）；Q04 画廊 q04 状态分片合并后 Lead 接线 app.vue；R01 版本线
+  差异立案（fit-ai 2.0.0-alpha.0 vs 计划 16.2 的 1.0.0 线）+icons 决策
+  建议均交 Lead 裁决，禁 R01 自行改两包 version。
+- 脚本：Temp/fitui-5b-lead/{run-q02,merge-q02-gates}.sh（系统 Temp：
+  C:/Users/16245/AppData/Local/Temp/fitui-5b-lead/）。
+- 遗留裁决不变：O-1/O-2 阶段 6 启动时修；G-2/G-3 R01 披露；fit-ai 版本线
+  待裁决；icons 数据集留 R01。
+
+## 阶段 5B 串行合并+基准判决完成（历史，已闭环）
 
 - **5B 串行合并完成（本窗口）**：A03 **f459d48**（零冲突，预期生成产物冲突
   未出现——integration 自 base fd92a40 后仅 docs 提交）→静态门禁全绿
