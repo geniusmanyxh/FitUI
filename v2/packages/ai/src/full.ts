@@ -2,9 +2,14 @@
 
 import type { App } from 'vue'
 import './style'
+import { FitAiPrompts } from './prompts/index'
+import { FitAiSender } from './sender/index'
 
 export * from './index'
 
-export function install(_app: App): void {}
+export function install(app: App): void {
+  app.component('FitAiPrompts', FitAiPrompts)
+  app.component('FitAiSender', FitAiSender)
+}
 
 export default { install }

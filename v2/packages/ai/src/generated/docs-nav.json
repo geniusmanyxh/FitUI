@@ -3,9 +3,27 @@
   "kind": "ai",
   "categories": {
     "basic": [],
-    "form": [],
+    "form": [
+      {
+        "name": "FitAiSender",
+        "dir": "sender",
+        "docs": "ai/sender",
+        "description": "AI 输入框：多行自适应、Enter 发送 / Shift+Enter 换行、IME 保护、发送/停止受控切换",
+        "examples": ["basic", "conversation"],
+        "status": "stable"
+      }
+    ],
     "data": [],
-    "nav": [],
+    "nav": [
+      {
+        "name": "FitAiPrompts",
+        "dir": "prompts",
+        "docs": "ai/prompts",
+        "description": "快捷提示词：扁平/分组展示、label/description、disabled 项 aria-disabled、键盘可达",
+        "examples": ["basic", "groups"],
+        "status": "stable"
+      }
+    ],
     "feedback": []
   }
 }
