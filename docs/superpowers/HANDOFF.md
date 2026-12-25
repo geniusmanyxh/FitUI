@@ -1,6 +1,25 @@
 # HANDOFF — FitUI 2.0 会话交接
 
-## 阶段 4B 验收通过，阶段 5 预置待执行（恢复必读，最新状态）
+## 阶段 5 预置完成，5A 待派发（恢复必读，最新状态）
+
+- **预置提交 27e904e**：ai/types.ts（计划 8.2）+ 生成器 ai 根类型导出 +
+  build ai externals（markdown-it/shiki）+ catalog 锁版 15.2.1/4.8.2 +
+  ai deps/composables + ADR-006 §3 修正（取消 @types/markdown-it）。
+  门禁全绿（gate-logs/5-pre.log：unit 868、package 48、treeshake 8、
+  build:ai 幂等×2、lint/format/typecheck 0 错、ui 产物零变化）。
+- **5A worktree 就绪**：顶层 .worktrees/{a01,a02,d04}，分支 fit2/a01-markdown /
+  fit2/a02-sender / fit2/d04-docs-ai，base=27e904e，依赖安装中（后台串行
+  frozen-lockfile，命令 jzurdmjwdf）。**恢复后先核验安装结果**（各 v2
+  node_modules 存在 + INSTALL_*_EXIT=0），再前台 3 并行派发。
+- 端口安全已核（netsh 排除区间仅 5357）：A01 5119/5360/5370、
+  A02 5120/5361/5371、D04 5121/5362/5372 preview5358。
+- **新教训**：worktree 创建必须用绝对路径——integration cwd 下相对
+  `.worktrees/<id>` 会嵌套（本轮已纠正重建）。
+- 5A 之后：核验→全新代理评审→修复→串行 --no-ff 合并→Lead 接线
+  sections/a01|a02→整页基准=missing 判决→verify→5B（a03/d05/q02）同流程。
+  详细预置方案与协调要点见 PROGRESS「阶段 5 进展」与下方 4B 节。
+
+## 阶段 4B 验收通过（历史，已闭环）
 
 - **4B 验收通过**：verify 第二轮（4b-verify2.log）**VERIFY_EXIT=0，14/14 PASS**
   ——unit 868/868、package 48、treeshake 8、**e2e 2040/2040（1.2h 零 flaky）**、

@@ -2,6 +2,37 @@
 
 ## 当前阶段
 
+**阶段 5 预置完成（27e904e），5A worktree 就绪、依赖安装中，待派发 A01/A02/D04。**
+详见下「阶段 5 进展」。历史：4B verify 第二轮 14/14（4b-verify2.log，e2e
+2040/2040 零 flaky）；4A verify 14/14；3B 权威验收通过。
+
+## 阶段 5 进展（Lead 实时记录）
+
+- **预置提交 27e904e**（8 文件）：①ai/src/types.ts 计划 8.2 逐字落地（oxfmt
+  折叠联合类型为单行，语义不变）；②生成器 kind='ai' 根入口追加
+  `export type * from './types'`（ui 不变，ai index.ts 经生成器再生成）；
+  ③build ai externals 追加 markdown-it/shiki 正则（shiki 保持 dynamic import
+  异步分包）；④catalog 锁版 markdown-it 15.2.1 / shiki 4.8.2，ai dependencies
+  两者 + devDep @fit-internal/composables；⑤ADR-006 §3 补记修正（取消
+  @types/markdown-it，v15 自带类型）。
+- **预置门禁全绿**（v2/gate-logs/5-pre.log）：lint/typecheck 0 错、build:ai
+  幂等×2、unit 868、package 48、treeshake 8、ui 包产物零变化；format:check
+  首轮仅 types.ts 联合类型折叠差异，oxfmt 修正后复检通过。
+- **5A worktree 就绪**：顶层 .worktrees/{a01,a02,d04}，分支 fit2/a01-markdown /
+  fit2/a02-sender / fit2/d04-docs-ai，base=**27e904e**；依赖串行安装中
+  （frozen-lockfile）。端口核查：netsh 排除区间仅 5357（已知），5A 全部端口
+  5119-5121/5360-5362/5370-5372/preview5358 均安全。
+- **新教训（入库）**：在 integration worktree 内用相对路径 `.worktrees/<id>`
+  建 worktree 会嵌套到 integration/.worktrees/ 下——必须用绝对路径
+  `H:/MyCodeSpace/FitUI/.worktrees/<id>`（本轮已 remove 重建纠正）。
+- **下一步**：安装完成核验→前台一条消息 3 个 general-purpose 并行派发
+  A01/A02/D04（prompt 含 worktree 绝对路径/分支/base SHA/任务卡/ADR 必读/
+  端口 env/TDD 九步/两轮自检报告/通用陷阱清单）→核验→全新代理评审→修复→
+  串行 --no-ff 合并→接线 sections/a01|a02→基准=missing 判决→verify→
+  5B（a03/d05/q02，A03 依赖 A01+A02+D04 合并、Q02 依赖 A01-A03+D04）。
+
+## 历史阶段状态（4B 及以前）
+
 **阶段 4B 合并完成，verify 首轮 12/14→端口错配已修→第二轮后台运行中**：
 C11→D03→Q01 串行 --no-ff 合并（6068412/e6af45a/218036d），画廊接线 f4160ac，
 FitEmpty JSDoc 5149760，整页基准判决 21cd123。unit 826/826、visual 25/25。
