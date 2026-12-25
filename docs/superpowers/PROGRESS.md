@@ -7,10 +7,41 @@ package 48、treeshake 8、**e2e 1692/1692（59.7m，零 flaky）**、visual 23/
 a11y 153/153；lint/format/typecheck/build:ui/build:ai/probe/playground/docs 全绿。
 日志 v2/gate-logs/4a-verify.log。C07/C09/C10 合并+接线+inline 缺陷修复+基准
 重生成+ADR-005 补记（8e66a7d）全部完成；c07/c09/c10 worktree 已注销（残留
-目录后台清理中）。**4B 已就绪待派发**（worktree/分支/依赖齐备）。
+目录后台清理中）。**4B 开发+独立评审完成，C11 待 major 修复后合并**（详见「阶段 4B 进展」）。
 历史：3B 权威验收通过（C05 67a95ac / C06 1c10cf6 / C08 9bfb392，接线
 1ef2c52/d2c4222/1ecf3d7，a11y 竞态修正 7cefdb6，基准重生成 30c33dd；
 门禁 e2e 1320/1320 + a11y 92/92 + visual 17/17；verify 14/14 PASS；unit 562）。
+
+## 阶段 4B 进展（Lead 实时记录）
+
+- **开发+Lead 磁盘核验通过**：C11 tip c25cf88（7 提交，静态 11 步全绿 unit 822、
+  浏览器 e2e c11 120/120 + a11y 18/18 + visual 2/2）；D03 tip 193519c（8 提交，
+  unit 811、docs e2e 168/168、coverage 33+2pending+0missing、check:api 仅 1 条
+  实现侧差异 FitEmpty.imageSize JSDoc）；Q01 tip 7121f3d（9 提交，矩阵
+  332=315+17 待 C11、e2e 1847/1flaky 根因闭环、a11y 153、globalSetup
+  filteredProjects 门控修复 89a7eac、docs 受控计时 10.3m→6.6m -36%）。
+  三任务锁文件/根配置/internal 零触碰；Q01 playwright.config.ts 仅 globalSetup
+  字段（预批准）。日志在各 worktree v2/gate-logs/。
+- **独立评审（全新代理）**：C11 NEEDS_FIXES 1major/2minor（911b37c）——
+  major=select.vue onKeydown 无 IME 组合期守卫（组合期 Enter 误选中+Esc 关浮层，
+  浏览器实证）；minor=highlight import 无 .catch、treeshake matrix 无 C11 fixture
+  （替代证据认可）。D03 ACCEPTED 0major/4minor（3f702e0，文档/观察级）。
+  Q01 ACCEPTED 0major/3minor（551b62e，文档级）。
+- **待办**：①resume C11 开发 TDD 修 major+2minor→Lead 复核；②D03/Q01 minor
+  resume 快修；③串行合并 C11→D03→Q01（C11 合并后 resume Q01 补 Select 17 条+
+  场景4+Form×Select / D03 补 coverage 100%）；④接线 c11+重生成+整页基准判决
+  （=missing 先删 PNG）+verify；⑤回收；⑥阶段 5 预置。
+- **代理 ID**：C11 开发=c8d560cc-2e04-4ce8-ac00-fd81989913b1、
+  C11 评审=8c9d5811-2797-4ea1-9e71-4e5451e2779a；
+  D03 开发=1a4acf81-118c-4e53-9565-b03df584c0ce、
+  D03 评审=818693db-1f10-4c7d-8355-eb6b0833b904；
+  Q01 开发=11aaa04d-5bfc-495a-b190-60e140a92dff、
+  Q01 评审=d92e5ed6-d381-420e-a9e0-82e007081d02。
+- **教训**：前台代理两次提前收工留"后台跑着"——磁盘核验发现后台已跑完，
+  resume 消费日志即可禁盲目重跑；D03 预览 5357 被 http.sys 保留→5356；
+  Playwright 1.66 globalSetup 须用 config.filteredProjects（非 projects）。
+- **遗留交 Lead**：FitEmpty.imageSize JSDoc 补默认；O-1 form-item 跨 trigger
+  错误清除判决；G-2 纯移除能力 R01 披露。
 
 ## 阶段 4A 进展（Lead 实时记录）
 
@@ -127,7 +158,7 @@ a11y 153/153；lint/format/typecheck/build:ui/build:ai/probe/playground/docs 全
 | C07     | Tooltip/Popover/Dropdown+Menu/Item                | ACCEPTED（tip f9251df，合并 1540a1e，4A verify 14/14；worktree 已回收）              | fit2/c07-popup@f9251df                    |
 | C09     | Table/Pagination+benchmark                        | ACCEPTED（tip deb24ff，合并 6c5a55a+接线 499ac63，4A verify 14/14；worktree 已回收） | fit2/c09-table@deb24ff                    |
 | C10     | Menu/Tabs+TabPane/Breadcrumb+Item                 | ACCEPTED（tip ddfc754，合并 14bc595+接线 06c0059，4A verify 14/14；worktree 已回收） | fit2/c10-nav@ddfc754                      |
-| C11     | Select/CodeBlock                                  | READY（worktree/依赖就绪，待派发）                                                   | fit2/c11-select@8e66a7d · .worktrees/c11  |
+| C11     | Select/CodeBlock                                  | NEEDS_FIXES（评审 911b37c：1major IME 守卫+2minor，待修复后合并）                    | fit2/c11-select@c25cf88 · .worktrees/c11  |
 | A01-A03 | AI 组件                                           | BACKLOG                                                                              | 见任务卡                                  |
 | D03-D05 | 文档总览/AI 文档/主题编辑器                       | BACKLOG                                                                              | 见任务卡                                  |
 | Q01-Q04 | E2E/性能/无障碍/视觉                              | BACKLOG                                                                              | 见任务卡                                  |

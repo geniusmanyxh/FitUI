@@ -1,6 +1,50 @@
 # HANDOFF — FitUI 2.0 会话交接
 
-## 阶段 4A 已完结，4B 待派发（恢复必读，最新状态）
+## 阶段 4B 评审完成，C11 待 major 修复后合并（恢复必读，最新状态）
+
+- **三任务开发+Lead 磁盘核验通过**：C11 tip **c25cf88**（7 提交，静态 11 步全绿
+  unit 822、浏览器 e2e c11 120/120 + a11y 18/18 + visual 2/2，日志
+  c11 worktree v2/gate-logs/lead-c11-{static,browser}.log）；D03 tip **193519c**
+  （8 提交，unit 811、docs e2e 168/168、coverage 33+2pending+0missing、check:api
+  仅 1 条实现侧差异 FitEmpty.imageSize JSDoc）；Q01 tip **7121f3d**（9 提交，
+  矩阵 332=315+17 待 C11、e2e 1847/1flaky 根因闭环、a11y 153、globalSetup
+  filteredProjects 门控修复 89a7eac、docs 受控计时 10.3m→6.6m -36%）。
+- **独立评审（全新代理，报告已提交各任务分支）**：
+  - C11 **NEEDS_FIXES 1major/2minor**（报告 911b37c）：major=select.vue L279
+    onKeydown 无 IME 组合期守卫（组合期 Enter 误选中值+Esc 关浮层，Chrome 真实
+    IME 形态浏览器实证，违反 ADR-005§5）；修复=onKeydown 开头
+    `if (isComposing.value || event.isComposing) return` + Esc 栈回调守卫 +
+    补组合期 Enter 失败测试先行。minor=code-block highlight import 无 .catch；
+    treeshake matrix 无 C11 fixture（已披露，dist chunk 替代证据评审认可）。
+  - D03 **ACCEPTED 0major/4minor**（3f702e0）：报告措辞「D04 页面已在基线」失实
+    （实为 D01）、30s 钩子超时直接日志未入库、解析器 dynamicSlots/注释剥离观察、
+    Props 缺列分支建议补 1 单测。均不阻塞。
+  - Q01 **ACCEPTED 0major/3minor**（551b62e）：矩阵/报告 gallery.spec 行号漂移
+    （实 L75-79/L90）、报告§5.1 修复位置误写 host.html（实
+    scenes/message-lifecycle.vue）、flaky error-context 被后续运行覆盖建议归档。
+- **下一步（按序）**：①resume C11 开发代理 TDD 修 major+2minor→Lead 复核
+  （定向 unit+浏览器 IME 实证）；②D03/Q01 minor resume 原代理快修（文档级，
+  可与①并行）；③串行 --no-ff 合并 **C11→D03→Q01**；C11 合并后 resume Q01
+  （Select 17 条复核+场景4+Form×Input×Select 接线）/D03（无参 check:coverage
+  须 100%）补缺口再合并后两者；④每次合并后接线 sections/c11.vue+生成器重生成+
+  整页基准判决（--update-snapshots=missing 且先删目标 PNG）+门禁 verify；
+  ⑤回收 worktree；⑥阶段 5 预置（ai/types.ts+markdown-it/shiki 等+ADR-006）。
+- **代理 ID**：C11 开发=c8d560cc-2e04-4ce8-ac00-fd81989913b1、
+  C11 评审=8c9d5811-2797-4ea1-9e71-4e5451e2779a；
+  D03 开发=1a4acf81-118c-4e53-9565-b03df584c0ce、
+  D03 评审=818693db-1f10-4c7d-8355-eb6b0833b904；
+  Q01 开发=11aaa04d-5bfc-495a-b190-60e140a92dff、
+  Q01 评审=d92e5ed6-d381-420e-a9e0-82e007081d02。
+- **本窗口新教训**：①前台代理两次提前收工留"后台跑着"（D03/Q01）——磁盘核验
+  发现后台其实已跑完，resume 消费日志即可，禁盲目重跑；②D03 预览端口 5357 被
+  Windows http.sys(PID4) 保留→改 5356（e996560 env 覆盖式，默认 5335 不变）；
+  ③Playwright 1.66 globalSetup 的 config.projects 恒为全量项目，过滤结果在
+  config.filteredProjects（Q01 89a7eac 修复，评审双分支独立确认）。
+- **遗留交 Lead**：FitEmpty.imageSize JSDoc 补默认标注（实现侧 minor）；
+  O-1 form-item 跨 trigger 错误清除判决；G-2 纯移除能力（button circle/round/
+  link、icon spin、divider content）R01 迁移指南集中披露。
+
+### 历史派发记录（4B 已派发完毕，以下仅供追溯）
 
 - **4A 验收通过**：verify 14/14 PASS（VERIFY_EXIT=0）——unit 770/770（54 文件）、
   package 48、treeshake 8、**e2e 1692/1692（59.7m 零 flaky）**、visual 23、
