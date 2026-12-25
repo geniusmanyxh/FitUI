@@ -2,12 +2,46 @@
 
 ## 当前阶段
 
-**阶段 4A 合并+接线+基准重生成完成，全量 verify 进行中**：C07/C09/C10 已全部
-串行 --no-ff 合并并接线（unit 768→770）；C07 inline 视口夹取缺陷修复 f9251df
-已合并（1540a1e）；6 张基准重生成判决通过（073acad）。待：verify 14 步→回收→4B。
+**阶段 4A 验收通过（verify 14/14 PASS，VERIFY_EXIT=0）**：unit 770/770（54 文件）、
+package 48、treeshake 8、**e2e 1692/1692（59.7m，零 flaky）**、visual 23/23、
+a11y 153/153；lint/format/typecheck/build:ui/build:ai/probe/playground/docs 全绿。
+日志 v2/gate-logs/4a-verify.log。C07/C09/C10 合并+接线+inline 缺陷修复+基准
+重生成+ADR-005 补记（8e66a7d）全部完成；c07/c09/c10 worktree 已注销（残留
+目录后台清理中）。**4B 开发+独立评审完成，C11 待 major 修复后合并**（详见「阶段 4B 进展」）。
 历史：3B 权威验收通过（C05 67a95ac / C06 1c10cf6 / C08 9bfb392，接线
 1ef2c52/d2c4222/1ecf3d7，a11y 竞态修正 7cefdb6，基准重生成 30c33dd；
 门禁 e2e 1320/1320 + a11y 92/92 + visual 17/17；verify 14/14 PASS；unit 562）。
+
+## 阶段 4B 进展（Lead 实时记录）
+
+- **开发+Lead 磁盘核验通过**：C11 tip c25cf88（7 提交，静态 11 步全绿 unit 822、
+  浏览器 e2e c11 120/120 + a11y 18/18 + visual 2/2）；D03 tip 193519c（8 提交，
+  unit 811、docs e2e 168/168、coverage 33+2pending+0missing、check:api 仅 1 条
+  实现侧差异 FitEmpty.imageSize JSDoc）；Q01 tip 7121f3d（9 提交，矩阵
+  332=315+17 待 C11、e2e 1847/1flaky 根因闭环、a11y 153、globalSetup
+  filteredProjects 门控修复 89a7eac、docs 受控计时 10.3m→6.6m -36%）。
+  三任务锁文件/根配置/internal 零触碰；Q01 playwright.config.ts 仅 globalSetup
+  字段（预批准）。日志在各 worktree v2/gate-logs/。
+- **独立评审（全新代理）**：C11 NEEDS_FIXES 1major/2minor（911b37c）——
+  major=select.vue onKeydown 无 IME 组合期守卫（组合期 Enter 误选中+Esc 关浮层，
+  浏览器实证）；minor=highlight import 无 .catch、treeshake matrix 无 C11 fixture
+  （替代证据认可）。D03 ACCEPTED 0major/4minor（3f702e0，文档/观察级）。
+  Q01 ACCEPTED 0major/3minor（551b62e，文档级）。
+- **待办**：①resume C11 开发 TDD 修 major+2minor→Lead 复核；②D03/Q01 minor
+  resume 快修；③串行合并 C11→D03→Q01（C11 合并后 resume Q01 补 Select 17 条+
+  场景4+Form×Select / D03 补 coverage 100%）；④接线 c11+重生成+整页基准判决
+  （=missing 先删 PNG）+verify；⑤回收；⑥阶段 5 预置。
+- **代理 ID**：C11 开发=c8d560cc-2e04-4ce8-ac00-fd81989913b1、
+  C11 评审=8c9d5811-2797-4ea1-9e71-4e5451e2779a；
+  D03 开发=1a4acf81-118c-4e53-9565-b03df584c0ce、
+  D03 评审=818693db-1f10-4c7d-8355-eb6b0833b904；
+  Q01 开发=11aaa04d-5bfc-495a-b190-60e140a92dff、
+  Q01 评审=d92e5ed6-d381-420e-a9e0-82e007081d02。
+- **教训**：前台代理两次提前收工留"后台跑着"——磁盘核验发现后台已跑完，
+  resume 消费日志即可禁盲目重跑；D03 预览 5357 被 http.sys 保留→5356；
+  Playwright 1.66 globalSetup 须用 config.filteredProjects（非 projects）。
+- **遗留交 Lead**：FitEmpty.imageSize JSDoc 补默认；O-1 form-item 跨 trigger
+  错误清除判决；G-2 纯移除能力 R01 披露。
 
 ## 阶段 4A 进展（Lead 实时记录）
 
@@ -83,7 +117,8 @@
   f9251df（74ad7c8 修复+回归测试、f9251df 报告勘误）：computePosition 增可选第 6 参
   options.clampToViewport（默认 true 保契约），inline 传 false 跳过 flip+夹取；
   teleport 不变。回归测试修复前 FAIL（top=-8215px）→PASS（top=-34px）；unit 618（c07
-  worktree）/770（integration）。Lead 合并 1540a1e 零冲突。**ADR-005 契约扩展待补记**。
+  worktree）/770（integration）。Lead 合并 1540a1e 零冲突。
+  **ADR-005 契约扩展已补记（8e66a7d，第 8 节第 4 条）**。
 - **基准重生成判决 073acad**：先删 c07 明暗+整页 4 共 6 PNG，--update-snapshots=missing
   只补缺（23 passed，仅 6 变更，组件分片基准未动=匹配）。像素判决：整页 gallery 顶部
   飞页顶伪影消除；重叠区差异仅中部 11px（c05 textarea 边框/缩放手柄亚像素漂移，目视
@@ -92,9 +127,16 @@
 - **教训**：裸 --update-snapshots 会改写非目标基准（首跑误改 16 张组件分片），重生成
   必须显式 =missing 且先删目标 PNG；整页 fullPage 截图不滚动，会暴露 locator 截图
   （先滚入视口）掩盖的 inline 定位缺陷。
-- 后续：全量 verify 14 步（浏览器沙箱外后台）→回收 c07/c09/c10 worktree→4B
+- 后续：全量 verify 14 步（浏览器沙箱外后台，**日志在 v2/gate-logs/4a-verify.log**，
+  cwd=v2 相对重定向所致）→回收 c07/c09/c10 worktree（已核验干净+0 未合并）→4B
   （C11/D03/Q01，端口 C11 5116/5336/5346、D03 5117/5337/5347 preview5357、
   Q01 5118/5338/5348；Q01 预批准 globalSetup）。
+- **4B 预备（Lead）**：worktree .worktrees/{c11,d03,q01} 已建（分支
+  fit2/c11-select、fit2/d03-docs-core、fit2/q01-e2e，base=8e66a7d），依赖后台
+  串行安装。协调要点：C11 并行未合并——Q01 矩阵 Select/CodeBlock 17 条先按
+  旧源码审计标「待 C11 合并复核」、Form+Input+Select 场景 Select 部分留待
+  resume 补完；D03 覆盖率以 inventory 34 目录为准，select/code-block 开发期
+  标 pending，Lead 合并 C11 后复跑须 100%。
 
 ## 任务状态总览
 
@@ -113,10 +155,10 @@
 | C05     | Input/InputNumber/Textarea                        | ACCEPTED（已合并 67a95ac，verify 14/14；worktree 已回收）                            | fit2/c05-input@9caf22e                    |
 | C06     | Dialog/Drawer/Loading+vLoading                    | ACCEPTED（已合并 1c10cf6，verify 14/14；worktree 已回收）                            | fit2/c06-overlay@75a1081                  |
 | C08     | Alert/Message/Notification+Host                   | ACCEPTED（已合并 9bfb392，verify 14/14；worktree 已回收）                            | fit2/c08-feedback@0a28293                 |
-| C07     | Tooltip/Popover/Dropdown+Menu/Item                | ACCEPTED+minor+inline 缺陷修复（tip f9251df，已合并 1540a1e，基准重生成 073acad）    | fit2/c07-popup@f9251df · .worktrees/c07   |
-| C09     | Table/Pagination+benchmark                        | ACCEPTED（评审 1 major/7 minor 已修复，tip deb24ff，已合并 6c5a55a+接线 499ac63）    | fit2/c09-table@deb24ff · .worktrees/c09   |
-| C10     | Menu/Tabs+TabPane/Breadcrumb+Item                 | ACCEPTED+minor 修复（tip ddfc754，已合并 14bc595+接线 06c0059，unit 768）            | fit2/c10-nav@ddfc754 · .worktrees/c10     |
-| C11     | 其余基础组件批次                                  | BACKLOG                                                                              | 见任务卡                                  |
+| C07     | Tooltip/Popover/Dropdown+Menu/Item                | ACCEPTED（tip f9251df，合并 1540a1e，4A verify 14/14；worktree 已回收）              | fit2/c07-popup@f9251df                    |
+| C09     | Table/Pagination+benchmark                        | ACCEPTED（tip deb24ff，合并 6c5a55a+接线 499ac63，4A verify 14/14；worktree 已回收） | fit2/c09-table@deb24ff                    |
+| C10     | Menu/Tabs+TabPane/Breadcrumb+Item                 | ACCEPTED（tip ddfc754，合并 14bc595+接线 06c0059，4A verify 14/14；worktree 已回收） | fit2/c10-nav@ddfc754                      |
+| C11     | Select/CodeBlock                                  | NEEDS_FIXES（评审 911b37c：1major IME 守卫+2minor，待修复后合并）                    | fit2/c11-select@c25cf88 · .worktrees/c11  |
 | A01-A03 | AI 组件                                           | BACKLOG                                                                              | 见任务卡                                  |
 | D03-D05 | 文档总览/AI 文档/主题编辑器                       | BACKLOG                                                                              | 见任务卡                                  |
 | Q01-Q04 | E2E/性能/无障碍/视觉                              | BACKLOG                                                                              | 见任务卡                                  |

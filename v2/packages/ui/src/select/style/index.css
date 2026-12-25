@@ -1,0 +1,255 @@
+/**
+ * FitSelect 样式：语义 token 明暗自适应（data-fit-theme 驱动）。
+ * 触发器对齐 FitInput 控件外观；浮层对齐 FitDropdown 菜单（bg-elevated + border + shadow）。
+ * 禁硬编码色值与 z-index（层级经 nextZIndex 内联）。
+ */
+.fit-select {
+  --_fit-select-height: var(--fit-control-height-md);
+  --_fit-select-font-size: var(--fit-font-size-body);
+  --_fit-select-padding: var(--fit-space-12);
+
+  position: relative;
+  display: inline-flex;
+  width: 100%;
+  color: var(--fit-color-text-primary);
+  font-family: var(--fit-font-family);
+  font-size: var(--_fit-select-font-size);
+  line-height: var(--fit-line-height-body);
+}
+
+.fit-select__wrapper {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--fit-space-4);
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: var(--_fit-select-height);
+  padding: 0 var(--_fit-select-padding);
+  border: var(--fit-border-width) solid var(--fit-color-border-control);
+  border-radius: var(--fit-radius-md);
+  background: var(--fit-color-bg-surface);
+  cursor: pointer;
+  transition: border-color var(--fit-duration-fast) ease;
+}
+.fit-select:not(.is-disabled) .fit-select__wrapper:hover {
+  border-color: var(--fit-color-primary-hover);
+}
+.fit-select__wrapper:focus-visible,
+.fit-select__wrapper:focus-within {
+  border-color: var(--fit-color-primary);
+  outline: var(--fit-focus-ring-width) solid var(--fit-color-primary);
+  outline-offset: var(--fit-focus-ring-offset);
+}
+
+.fit-select__label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fit-select__label.is-placeholder {
+  color: var(--fit-color-text-secondary);
+}
+
+.fit-select__input {
+  flex: 1;
+  min-width: 40px;
+  height: calc(var(--_fit-select-height) - 2 * var(--fit-border-width));
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  outline: none;
+  cursor: inherit;
+}
+.fit-select__input::placeholder {
+  color: var(--fit-color-text-secondary);
+}
+
+/* ---------- 多选标签 ---------- */
+.fit-select__tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--fit-space-4);
+  padding: var(--fit-space-4) 0;
+}
+.fit-select__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fit-space-4);
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 0 var(--fit-space-8);
+  border: var(--fit-border-width) solid var(--fit-color-border);
+  border-radius: var(--fit-radius-sm);
+  background: var(--fit-color-bg-page);
+  color: var(--fit-color-text-primary);
+  font-size: var(--fit-font-size-aux);
+  line-height: var(--fit-line-height-aux);
+}
+.fit-select__tag-close {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--fit-color-text-secondary);
+  cursor: pointer;
+}
+.fit-select__tag-close:hover {
+  color: var(--fit-color-text-primary);
+}
+.fit-select__tag-close svg {
+  width: var(--fit-icon-size-14);
+  height: var(--fit-icon-size-14);
+}
+
+/* ---------- 后缀（清空 / 箭头） ---------- */
+.fit-select__suffix {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fit-space-8);
+  margin-left: auto;
+  color: var(--fit-color-text-secondary);
+}
+.fit-select__clear {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--fit-color-text-secondary);
+  cursor: pointer;
+}
+.fit-select__clear:hover {
+  color: var(--fit-color-text-primary);
+}
+.fit-select__clear svg,
+.fit-select__arrow {
+  width: var(--fit-icon-size-16);
+  height: var(--fit-icon-size-16);
+}
+.fit-select__arrow {
+  transition: transform var(--fit-duration-fast) ease;
+}
+.fit-select__arrow.is-open {
+  transform: rotate(180deg);
+}
+
+/* ---------- 尺寸（md 即基样式） ---------- */
+.fit-select--sm {
+  --_fit-select-height: var(--fit-control-height-sm);
+  --_fit-select-font-size: var(--fit-font-size-aux);
+  --_fit-select-padding: var(--fit-space-8);
+}
+.fit-select--lg {
+  --_fit-select-height: var(--fit-control-height-lg);
+  --_fit-select-padding: var(--fit-space-16);
+}
+
+/* ---------- 校验状态 ---------- */
+.fit-select.is-error .fit-select__wrapper {
+  border-color: var(--fit-color-danger);
+}
+.fit-select.is-success .fit-select__wrapper {
+  border-color: var(--fit-color-success);
+}
+.fit-select.is-warning .fit-select__wrapper {
+  border-color: var(--fit-color-warning);
+}
+
+/* ---------- 禁用 ---------- */
+.fit-select.is-disabled {
+  opacity: 0.5;
+}
+.fit-select.is-disabled .fit-select__wrapper,
+.fit-select.is-disabled .fit-select__input {
+  cursor: not-allowed;
+}
+
+/* ---------- 浮层（对齐 FitDropdown 菜单语义） ---------- */
+.fit-select__dropdown {
+  box-sizing: border-box;
+  min-width: 120px;
+  max-width: min(480px, 100vw);
+  padding: var(--fit-space-4);
+  background: var(--fit-color-bg-elevated);
+  border: var(--fit-border-width) solid var(--fit-color-border);
+  border-radius: var(--fit-radius-md);
+  --fit-select-shadow: color-mix(in srgb, var(--fit-color-text-primary) 12%, transparent);
+  box-shadow: 0 4px 12px var(--fit-select-shadow);
+  font-family: var(--fit-font-family);
+  animation: fit-select-fade var(--fit-duration-fast) ease;
+}
+[data-fit-theme='dark'] .fit-select__dropdown,
+.fit-select__dropdown[data-fit-theme='dark'] {
+  --fit-select-shadow: color-mix(in srgb, var(--fit-color-bg-page) 60%, transparent);
+}
+.fit-select__listbox {
+  max-height: 264px;
+  overflow-y: auto;
+}
+
+.fit-select__option {
+  box-sizing: border-box;
+  padding: var(--fit-space-4) var(--fit-space-12);
+  border-radius: var(--fit-radius-sm);
+  color: var(--fit-color-text-primary);
+  font-size: var(--fit-font-size-body);
+  line-height: var(--fit-line-height-body);
+  cursor: pointer;
+}
+.fit-select__option.is-active {
+  background: var(--fit-color-bg-surface);
+}
+.fit-select__option.is-selected {
+  color: var(--fit-color-primary);
+  font-weight: 600;
+}
+.fit-select__option.is-disabled {
+  color: var(--fit-color-text-secondary);
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.fit-select__group-title {
+  padding: var(--fit-space-4) var(--fit-space-12);
+  color: var(--fit-color-text-secondary);
+  font-size: var(--fit-font-size-aux);
+  line-height: var(--fit-line-height-aux);
+}
+.fit-select__group .fit-select__option {
+  padding-left: var(--fit-space-20);
+}
+
+.fit-select__empty {
+  padding: var(--fit-space-8) var(--fit-space-12);
+  color: var(--fit-color-text-secondary);
+  font-size: var(--fit-font-size-body);
+  line-height: var(--fit-line-height-body);
+  text-align: center;
+}
+
+/* 内联静态展示无“入场”语义：关闭动画，避免画廊/文档截图扫到半透明中间帧 */
+.fit-select__dropdown.is-inline {
+  animation: none;
+}
+
+@keyframes fit-select-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fit-select__dropdown,
+  .fit-select__arrow {
+    animation: none;
+    transition: none;
+  }
+}
