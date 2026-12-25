@@ -4,6 +4,6 @@ export interface FitEmptyProps {
   image?: string
   /** 描述文案，默认「暂无数据」（可被 description 插槽覆盖）。 */
   description?: string
-  /** 插图容器宽高（px）。 */
+  /** 插图容器宽高（px），默认 96。 */
   imageSize?: number
 }
