@@ -2,9 +2,10 @@
 
 ## 当前阶段
 
-**阶段 5B 串行合并+基准判决完成（A03 f459d48/接线 01c1961/D05 b5f8a96/
-基准 251efd8），全量 verify 后台运行中（shunhipzrj，5b-verify.log，e2e 预期
-2532）。通过后：worktree 回收→Q02 派发→阶段 6。**
+**阶段 5B：A03/D05 验收通过（verify 14/14，5b-verify.log，e2e 2532 零
+flaky，落盘 c062eb9）。Q02 开发完成（tip 3fe78ab，磁盘核验通过），Lead
+复跑运行中（mwwrfqaliu，lead-q02-rerun.log）。后续：复跑→全新评审→修复→
+合并→verify→回收→阶段 6。**
 详见下「阶段 5 进展」。历史：4B verify 第二轮 14/14（4b-verify2.log，e2e
 2040/2040 零 flaky）；4A verify 14/14；3B 权威验收通过。
 
@@ -212,8 +213,39 @@
     12 段差异均为 AI 示例链接 11→13 条（+bubble-list/basic+follow、
     chat/basic+full-chat），既有链接相对顺序不变。目视裁剪（crop.cjs 5B 坐标）
     确认零回归。脚本 Temp/fitui-5b-diff/{diff,crop}.cjs。
-  - **全量 verify 后台运行中**：命令 shunhipzrj，日志 5b-verify.log，
-    预期 14/14（unit 988、e2e 2532、visual 31、a11y 207）。
+  - **全量 verify 通过（5b-verify.log，VERIFY_EXIT=0，14/14 PASS）**：
+    unit 988、package 48、treeshake 8、**e2e 2532/2532（1.6h 零 flaky）**、
+    visual 31、a11y 207。**5B A03/D05 正式验收通过**。落盘 c062eb9。
+    worktree 回收完成：.worktrees/ 仅剩 c08（inert）+integration+q02。
+    分支存档 fit2/a03-chat@b29833c、fit2/d05-theme-editor@15cb88b。
+- **Q02 预置+派发+开发完成（READY_FOR_REVIEW，Lead 磁盘核验通过）**：
+  worktree q02 base=**c062eb9**，依赖 frozen-lockfile 安装 ✓，端口
+  5124/5365/5375 空闲预核查 ✓。**Q02 tip 3fe78ab**（4 提交：e2e c8ddb39→
+  a11y 0ea567d→treeshake 2711789→报告+日志 3fe78ab）。自报 e2e ai
+  **156/156**（13 用例×12 项目，8.1m）、a11y ai **5/5**、treeshake
+  **11/11**（既有 matrix 8+新增 ai-isolation 3）、lint/format/typecheck
+  0 错。**无产品缺陷**。偏差：①测试侧修正两处（.nth(-2) 定位/Set 直接
+  迭代）；②treeshake 新增文件内 install 预算 400s/用例 480s（Windows
+  shiki 硬链接落盘慢，首跑失败留证 q02-treeshake-dev.log）；③pnpm pack
+  确认 catalog: 替换为 markdown-it 15.2.1/shiki 4.8.2。磁盘核验：提交链
+  一致、tracked 干净、冻结文件零 diff、越界扫描零（19 文件 +1435 全新增，
+  gate-logs q02-* 按 §7 入库）。开发代理=b216083a-4232-49c5-91da-fc13db56cfe9。
+- **Lead 复跑全绿（lead-q02-rerun.log，mwwrfqaliu）**：lint/format/
+  typecheck 0 错、unit **988/988**（70 文件）、build:ui/ai ✓ tracked 零
+  变化、package 48、treeshake **11/11**、e2e ai **156/156**（8.1m）、
+  a11y **5/5**、端口无残留。与自报完全一致。脚本
+  Temp/fitui-5b-lead/run-q02.sh。
+- **Q02 独立评审 ACCEPTED（全新代理 e51483b8-664d-4352-94a8-94fb51902893，
+  报告提交 36aff09，Q02 最终 tip=36aff09）**：0 major/4 minor 全观察级。
+  独立复跑：静态三门禁 0 错、treeshake 11（274s 全新安装场景 A 实测 212s
+  佐证 400s 预算必要性）、e2e 156（8.2m）、a11y 5。关键核实：clock t400
+  精确累积文本真证逐段渲染；dangling>0 阳性对照防假通过；shiki 零请求+
+  阳性对照；axe 冻结流保留真实 streaming DOM 不掩盖违规；treeshake
+  entry/async 划分正确；覆盖映射 13.4/13.6/13.8 真实成立；零越界。
+  **Lead 裁决：4 minor 全部可接受无需修复**（①追踪器仅 setTimeout=当前
+  演示充分，演进时扩展；②URL 子串断言有阳性对照；③日志空白=逐字证据
+  先例；④ai-mock 未直接消费=ADR-006 §4 示例内联契约，覆盖意图达成）。
+  评审提交范围核验：仅报告+4 日志，冻结文件零 diff。
 
 ## 历史阶段状态（4B 及以前）
 
