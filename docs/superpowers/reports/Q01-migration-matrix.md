@@ -80,7 +80,7 @@ registerIcons、getRegisteredIcon；另有 6 个 FitAi*（`packages/ai`，无旧
 | #   | 旧用例（原文）              | 新定位 / 替代                                                        | 结论                                                                |
 | --- | --------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------- |
 | 1   | renders icon class          | icon.test.ts:L90「icon 对象渲染 svg」+ L123「name 经注册表解析渲染」 | 破坏替代：字符串图标名→FitIconData 对象/显式注册表，`<i>`→`<svg>`   |
-| 2   | color prop sets color style | e2e gallery.spec.ts:L73「fill 解析为当前文字色」（Q01 补）           | 破坏替代：color prop 移除，currentColor 继承（style/index.css:L10） |
+| 2   | color prop sets color style | e2e gallery.spec.ts:L75-79「fill 解析为当前文字色」（Q01 补）        | 破坏替代：color prop 移除，currentColor 继承（style/index.css:L10） |
 | 3   | spin prop adds spin class   | 无（能力移除）                                                       | 破坏替代：spin 移除，加载动画统一走 FitLoading/按钮 spinner         |
 
 ### 2. FButton → button（14 条，C01，Q01 自建映射）
@@ -98,7 +98,7 @@ registerIcons、getRegisteredIcon；另有 6 个 FitAi*（`packages/ai`，无旧
 | 9   | click event                  | button.test.ts:L45「点击发出 click 事件并携带原生事件对象」                 | 等价                                                                    |
 | 10  | disabled click does not emit | button.test.ts:L54                                                          | 等价                                                                    |
 | 11  | loading click does not emit  | button.test.ts:L63                                                          | 等价                                                                    |
-| 12  | size prop                    | button.test.ts:L29 + e2e gallery.spec.ts:L83「尺寸档位与分组继承」          | 改名：large→lg                                                          |
+| 12  | size prop                    | button.test.ts:L29 + e2e gallery.spec.ts:L90「尺寸档位与分组继承」          | 改名：large→lg                                                          |
 | 13  | round prop                   | 无（能力移除）                                                              | 破坏替代：round 移除，圆角走 tokens                                     |
 | 14  | plain prop                   | button.test.ts:L17（默认 outline）                                          | 改名：plain→variant="outline"                                           |
 
@@ -591,7 +591,7 @@ form-item.test.ts（5 条）：
 1. **C01 无迁移对照表**：C01-report.md 未提供逐条对照表，且未记录 button
    `circle`/`round`/`link` 与 icon `color`/`spin` 的破坏性移除。Q01 自建 22 条映射
    （§二.1-3）并补记移除说明；icon currentColor 继承原无替代测试，Q01 已在
-   e2e gallery.spec.ts:L73 补断言闭环。
+   e2e gallery.spec.ts:L75-79 补断言闭环。
 2. **C04 旧用例名为转述非原文**：如 FCheckbox#1 报告写「renders checkbox」，
    实为「should render correctly」；#4「emits change on click」实为
    「should emit update:modelValue event when clicked」；#6「keyboard enter」实为
@@ -606,7 +606,7 @@ form-item.test.ts（5 条）：
 ## 四、缺口与破坏性变更汇总（供 R01 消费）
 
 - **G-1（已闭环）**：FitIcon currentColor 继承无替代测试 → Q01 补 e2e 断言
-  （gallery.spec.ts:L73）。
+  （gallery.spec.ts:L75-79）。
 - **G-2（文档级，纯移除）**：button `circle`/`round`/`link`、icon `spin`、
   divider `content` prop 为纯能力移除，无替代 API（圆角走 tokens、链接/文字态走
   variant、加载动画走 FitLoading、分隔文字走默认插槽）。C01/C03 报告未完整记录，

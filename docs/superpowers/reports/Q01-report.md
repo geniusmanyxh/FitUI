@@ -29,7 +29,7 @@
   circle/round/link、icon color/spin 移除说明）；C04 用例名为转述非原文（语义一致，
   矩阵以原文为准）；C11 无报告（17 条标待复核）；C05/C02 两处疑点核验为实非差异。
 - 缺口闭环：G-1 icon currentColor 继承原无替代测试，Q01 已补
-  e2e `gallery.spec.ts:L73` 断言闭环；G-2 纯移除能力（button circle/round/link、
+  e2e `gallery.spec.ts:L75-79` 断言闭环；G-2 纯移除能力（button circle/round/link、
   icon spin、divider content）已在矩阵补记，建议 R01 迁移指南集中披露。
 
 ## 三、15 关键场景覆盖表（计划 13.4）
@@ -133,9 +133,9 @@ Lead C11 静态链并行，非空载墙钟）。唯一 flaky 判决见 §5.3。
   `<div class="fit-message…> intercepts pointer events`）。桌面/平板视口消息
   宽度不足以覆盖按钮，故仅 mobile-390 三端失败。属**测试宿主布局问题**，
   非组件缺陷（顶部居中消息遮挡页面顶部内容是设计位置行为）。
-- **修复（`59c0cd8`，仅宿主布局）**：`fixtures/integration/host.html` 的
-  `.ig-msg` 场景加 `padding-top: 120px` 下移按钮行，避开消息带。未改组件源码、
-  未放宽断言。
+- **修复（`59c0cd8`，仅宿主布局）**：`fixtures/integration/scenes/message-lifecycle.vue`
+  的 `.ig-msg` 场景加 `padding-top: 120px` 下移按钮行，避开消息带（host.html
+  零改动）。未改组件源码、未放宽断言。
 - **定向复跑取证**：三端 mobile-390 复跑 **3 passed（56.3s）无重试**
   （`v2/gate-logs/q01-msg-fix.log`）。
 
@@ -161,9 +161,12 @@ Lead C11 静态链并行，非空载墙钟）。唯一 flaky 判决见 §5.3。
 
 - **现场证据**：首跑记录墙钟 **45.5m**（30s 超时用例被拉长到 45 分钟量级，
   说明 worker 进程遭宿主机资源饥饿/挂起，而非页面行为慢）；
-  `beforeEach` 的 `page.goto('/')` 30s 超时，且 **context teardown 也超时**、
-  error-context 页面快照为**空**（画廊页根本没加载出来）。同 spec 其余 7 条
-  与重试 #1（6.1s）均正常。
+  `beforeEach` 的 `page.goto('/')` 30s 超时，且 **context teardown 也超时**
+  （日志 L1888/L1899）。当时现场查看 error-context 页面快照为**空**（画廊页
+  根本没加载出来）；**该原始 error-context.md 已被后续运行覆盖丢失，无法再
+  独立复核此细节**（评审 minor-3），关键日志摘录已归档入库
+  `Q01-evidence/O3-flaky-log-excerpt.txt`。同 spec 其余 7 条与重试 #1（6.1s）
+  均正常。
 - **根因判决**：本轮全量与兄弟 worktree D03 全量 e2e + Lead C11 静态链并行，
   宿主机高负载导致 firefox worker 进程饥饿；与阶段 2 起已知的
   firefox-tablet fixture-host 高负载观察项一致。**非组件缺陷、非断言问题**。
@@ -222,4 +225,35 @@ Lead C11 静态链并行，非空载墙钟）。唯一 flaky 判决见 §5.3。
 5. **G-2 / 破坏性变更披露**：button circle/round/link、icon spin、
    divider content 纯移除 + 矩阵各「破坏替代」条目，R01 迁移指南集中披露。
 
-状态：**READY_FOR_REVIEW**（最终 SHA 见本报告提交；所有测试证据均已消费落盘）。
+## 九、评审修复（独立评审 ACCEPTED，major 0 / minor 3，逐条处置）
+
+评审报告：`Q01-review.md`（`551b62e`）。3 条 minor 均为文档/证据留存级，
+本轮纯文档改动，未触碰任何测试代码/配置/锁文件/视觉基准，无需重跑测试套件。
+
+1. **minor-1 矩阵/报告 gallery.spec 行号漂移——已勘误**。实测
+   `v2/tests/e2e/components/gallery.spec.ts`：icon currentColor 断言
+   （`fill==color`）在 **L75-79**（L74 为注释），「尺寸档位与分组继承」test 在
+   **L90**（L83 实为 aria-label 断言）。修正 5 处引用：
+   矩阵 §二.1#2（L73→L75-79）、§二.2#12（L83→L90）、§三差异清单#1
+   （L73→L75-79）、§四 G-1（L73→L75-79）；本报告 §二（L73→L75-79）。
+   顺手抽查矩阵 button.test.ts 全部引用行号（L17/L29/L34/L38/L45/L54/L63/L83）
+   实测无漂移；评审已逐一实测的集成 spec 行号（§三覆盖表）无需改动。
+2. **minor-2 §5.1 修复位置表述失准——已勘误**。`git show 59c0cd8 --stat`
+   实证改动文件仅 `fixtures/integration/scenes/message-lifecycle.vue`
+   （4 行插入：注释 + `padding-top: 120px`），host.html 零改动。§5.1 已改为
+   正确文件路径并注明 host.html 零改动。
+3. **minor-3 flaky error-context 产物未留存——已归档现有证据并如实注明**。
+   核查 `v2/test-results/` 仅剩 `.last-run.json`（后续运行覆盖），原始
+   error-context.md 确认丢失、不可恢复。已将仍存在的日志证据链按原文行号
+   切片归档入库：`Q01-evidence/O3-flaky-log-excerpt.txt`
+   （q01-e2e-full.log L954-955 首跑 45.5m/retry 6.1s、L1886-1905
+   beforeEach goto 超时 + teardown 超时 + Error Context 路径、
+   q01-c03-flaky.log 全文定向 8 passed/1.0m 无重试；Node 显式 UTF-8 读写，
+   原文未改动）。§5.3 已注明「快照为空」细节源自当时现场查看、原始产物丢失
+   无法独立复核。**流程改进采纳**：今后 flaky 判决的关键 test-results 产物
+   随 gate-logs 取证时立即复制到报告附件目录（gate-logs 本身被 gitignore）。
+
+留待项不变：待 C11 17 条复核与场景 4 Form×Input×Select 缺口本轮不做，
+Lead 合并 C11 后 resume 补完（见 §八）。
+
+状态：**READY_FOR_REVIEW**（评审 ACCEPTED；minor 3/3 已处置，最终 SHA 见本报告提交；所有测试证据均已消费落盘）。
