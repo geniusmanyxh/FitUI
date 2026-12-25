@@ -1,0 +1,117 @@
+/**
+ * FitCodeBlock 样式：语义 token 明暗自适应（data-fit-theme 驱动）。
+ * 高亮配色全部映射既有语义色变量（明暗两套对比度达标），禁自创色值。
+ */
+.fit-code-block {
+  border: var(--fit-border-width) solid var(--fit-color-border);
+  border-radius: var(--fit-radius-md);
+  background: var(--fit-color-bg-surface);
+  color: var(--fit-color-text-primary);
+  font-family: var(--fit-font-family);
+  overflow: hidden;
+}
+
+.fit-code-block__header {
+  display: flex;
+  align-items: center;
+  gap: var(--fit-space-8);
+  padding: var(--fit-space-8) var(--fit-space-12);
+  border-bottom: var(--fit-border-width) solid var(--fit-color-border);
+  background: var(--fit-color-bg-page);
+}
+.fit-code-block__title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--fit-font-size-aux);
+  line-height: var(--fit-line-height-aux);
+}
+.fit-code-block__lang {
+  color: var(--fit-color-text-secondary);
+  font-family: var(--fit-font-family-code);
+  font-size: var(--fit-font-size-aux);
+  line-height: var(--fit-line-height-aux);
+}
+.fit-code-block__feedback {
+  color: var(--fit-color-success);
+  font-size: var(--fit-font-size-aux);
+  line-height: var(--fit-line-height-aux);
+}
+.fit-code-block__feedback.is-error {
+  color: var(--fit-color-danger);
+}
+.fit-code-block__copy {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--fit-space-4);
+  border: 0;
+  border-radius: var(--fit-radius-sm);
+  background: transparent;
+  color: var(--fit-color-text-secondary);
+  cursor: pointer;
+}
+.fit-code-block__copy:hover {
+  color: var(--fit-color-text-primary);
+  background: var(--fit-color-bg-surface);
+}
+.fit-code-block__copy svg {
+  width: var(--fit-icon-size-16);
+  height: var(--fit-icon-size-16);
+}
+
+.fit-code-block__pre {
+  margin: 0;
+  padding: var(--fit-space-12);
+  overflow-x: auto;
+  font-family: var(--fit-font-family-code);
+  font-size: var(--fit-font-size-aux);
+  line-height: var(--fit-line-height-body);
+}
+.fit-code-block__code {
+  font-family: inherit;
+  white-space: pre;
+}
+.fit-code-block__line {
+  display: block;
+}
+.fit-code-block__line-number {
+  display: inline-block;
+  width: 3ch;
+  margin-right: var(--fit-space-12);
+  text-align: right;
+  color: var(--fit-color-text-secondary);
+  user-select: none;
+}
+
+/* ---------- 高亮语义色（明暗两套由语义变量自动切换） ---------- */
+.fit-code-block__token--plain {
+  color: var(--fit-color-text-primary);
+}
+.fit-code-block__token--comment {
+  color: var(--fit-color-text-secondary);
+  font-style: italic;
+}
+.fit-code-block__token--keyword {
+  color: var(--fit-color-primary);
+}
+.fit-code-block__token--string {
+  color: var(--fit-color-success);
+}
+.fit-code-block__token--number {
+  color: var(--fit-color-warning);
+}
+.fit-code-block__token--function,
+.fit-code-block__token--property {
+  color: var(--fit-color-info);
+}
+.fit-code-block__token--tag {
+  color: var(--fit-color-danger);
+}
+.fit-code-block__token--attr {
+  color: var(--fit-color-warning);
+}
+.fit-code-block__token--punctuation {
+  color: var(--fit-color-text-secondary);
+}

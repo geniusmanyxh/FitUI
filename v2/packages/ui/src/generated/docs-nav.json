@@ -110,6 +110,14 @@
         "status": "stable"
       },
       {
+        "name": "FitSelect",
+        "dir": "select",
+        "docs": "components/select",
+        "description": "选择器：受控 v-model 单选/多选、分组、搜索（IME 保护）、清空与 listbox 键盘模式",
+        "examples": ["basic", "multiple", "filterable", "form"],
+        "status": "stable"
+      },
+      {
         "name": "FitSwitch",
         "dir": "switch",
         "docs": "components/switch",
@@ -133,6 +141,14 @@
         "docs": "components/card",
         "description": "卡片容器：标题/额外操作/封面/内容/底部插槽，阴影时机与 hover 抬升态",
         "examples": ["basic", "slots"],
+        "status": "stable"
+      },
+      {
+        "name": "FitCodeBlock",
+        "dir": "code-block",
+        "docs": "components/code-block",
+        "description": "代码块：多语言异步高亮（首屏纯文本降级）、行号、复制反馈，主题随 data-fit-theme",
+        "examples": ["basic", "languages"],
         "status": "stable"
       },
       {

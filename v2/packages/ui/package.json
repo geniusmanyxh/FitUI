@@ -38,6 +38,8 @@
     "./card/style.css": "./src/card/style/index.css",
     "./checkbox": "./src/checkbox/index.ts",
     "./checkbox/style.css": "./src/checkbox/style/index.css",
+    "./code-block": "./src/code-block/index.ts",
+    "./code-block/style.css": "./src/code-block/style/index.css",
     "./config-provider": "./src/config-provider/index.ts",
     "./config-provider/style.css": "./src/config-provider/style/index.css",
     "./dialog": "./src/dialog/index.ts",
@@ -76,6 +78,8 @@
     "./radio/style.css": "./src/radio/style/index.css",
     "./result": "./src/result/index.ts",
     "./result/style.css": "./src/result/style/index.css",
+    "./select": "./src/select/index.ts",
+    "./select/style.css": "./src/select/style/index.css",
     "./skeleton": "./src/skeleton/index.ts",
     "./skeleton/style.css": "./src/skeleton/style/index.css",
     "./switch": "./src/switch/index.ts",
@@ -147,6 +151,11 @@
         "import": "./dist/checkbox/index.js"
       },
       "./checkbox/style.css": "./dist/checkbox/style.css",
+      "./code-block": {
+        "types": "./dist/code-block/index.d.ts",
+        "import": "./dist/code-block/index.js"
+      },
+      "./code-block/style.css": "./dist/code-block/style.css",
       "./config-provider": {
         "types": "./dist/config-provider/index.d.ts",
         "import": "./dist/config-provider/index.js"
@@ -242,6 +251,11 @@
         "import": "./dist/result/index.js"
       },
       "./result/style.css": "./dist/result/style.css",
+      "./select": {
+        "types": "./dist/select/index.d.ts",
+        "import": "./dist/select/index.js"
+      },
+      "./select/style.css": "./dist/select/style.css",
       "./skeleton": {
         "types": "./dist/skeleton/index.d.ts",
         "import": "./dist/skeleton/index.js"
