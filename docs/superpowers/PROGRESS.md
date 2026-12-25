@@ -11,9 +11,11 @@ docs-sync.spec.ts 场景 14/15 共 24 条（2×12 项目）确定性失败——
 FIT_TEST_PORT=5338 掩盖错配，verify 无 env 时 iframe 指向无服务端口。
 **Lead 集成修正 28a8058**（默认对齐 5303+注释），verify 同等条件定向复跑
 **24/24 全绿**（4b-docs-sync-fix.log，2.5m）。
-**verify 第二轮后台运行：v2/gate-logs/4b-verify2.log（命令 lnbadyfnlv）**，
-VERIFY_EXIT=0 即 4B 验收→阶段 5 预置。
+**4B 验收通过（verify 第二轮 4b-verify2.log，VERIFY_EXIT=0，14/14 PASS）**：
+unit **868/868**、package 48、treeshake 8、**e2e 2040/2040（1.2h 零 flaky）**、
+visual 25/25、a11y 171/171。
 worktree 回收完成：.worktrees/ 仅剩 c08（inert）+integration，prune 已执行。
+**下一步：阶段 5 预置（方案见下）→5A 派发。**
 历史：4A verify 14/14（4a-verify.log）；3B 权威验收通过（C05 67a95ac /
 C06 1c10cf6 / C08 9bfb392，门禁 e2e 1320 + a11y 92 + visual 17；unit 562）。
 历史：3B 权威验收通过（C05 67a95ac / C06 1c10cf6 / C08 9bfb392，接线
@@ -53,7 +55,7 @@ C06 1c10cf6 / C08 9bfb392，门禁 e2e 1320 + a11y 92 + visual 17；unit 562）�
   （=missing 仅补 4 张：gallery +790px c11 分片、playground +192px 示例索引；
   重叠区仅 4A 已知 c05 亚像素漂移 y7417/7501；目视裁剪确认无回归；判决脚本
   Temp/fitui-4b-diff/）。
-- **待办**：①消费 4b-verify2.log（VERIFY_EXIT=0 即 4B 验收）；②阶段 5 预置
+- **待办**：①阶段 5 预置
   （ai/types.ts+生成器 ai 根类型导出+build ai externals+markdown-it/shiki
   锁版+ADR-006§3 补记）→5A 派发 A01/A02/D04→5B 派发 A03/D05/Q02。
 - **阶段 5 预研结论（Lead，npm view 实测 2026-12-25）**：markdown-it **15.2.1**

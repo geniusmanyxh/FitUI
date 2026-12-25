@@ -1,13 +1,13 @@
 # HANDOFF — FitUI 2.0 会话交接
 
-## 阶段 4B 合并完成，verify 第二轮后台运行中（恢复必读，最新状态）
+## 阶段 4B 验收通过，阶段 5 预置待执行（恢复必读，最新状态）
 
-- **verify 首轮 12/14→已修→第二轮**：首轮（4b-verify.log）仅 test:e2e 失败——
-  Q01 docs-sync.spec.ts DEMO_BASE 默认 5338 ≠ webServer 默认 5303（开发期显式
-  注入 FIT_TEST_PORT 掩盖错配），24 条确定性失败。**Lead 修正 28a8058**，
-  verify 同等条件（无 env）定向复跑 24/24（4b-docs-sync-fix.log）。
-  **在飞：verify 第二轮 = 命令 lnbadyfnlv，日志 v2/gate-logs/4b-verify2.log**
-  （末行 VERIFY_EXIT=0 即 4B 验收；恢复后先消费禁盲目重跑）。
+- **4B 验收通过**：verify 第二轮（4b-verify2.log）**VERIFY_EXIT=0，14/14 PASS**
+  ——unit 868/868、package 48、treeshake 8、**e2e 2040/2040（1.2h 零 flaky）**、
+  visual 25/25、a11y 171/171。无在飞后台命令、无在飞代理。
+- **首轮失败已闭环**：Q01 docs-sync.spec.ts DEMO_BASE 默认 5338 ≠ webServer
+  默认 5303（开发期显式注入 FIT_TEST_PORT 掩盖错配）24 条确定性失败；
+  Lead 修正 **28a8058**，定向复跑 24/24 后全量重跑通过。
 - **worktree 回收完成**：.worktrees/ 仅剩 c08（inert 空壳勿清）+integration，
   prune 已执行。分支存档 fit2/c11-select@a4cbd07、fit2/d03-docs-core@7350022、
   fit2/q01-e2e@0dd8cf2。
@@ -37,8 +37,9 @@
   integration 全量 unit **826/826**、visual **25/25**。
 - **历史后台命令均已消费**：verify 首轮 rxltgtftbq（12/14，失败已修）；
   残留清理 hwzdvavzne（CLEANUP_DONE，已核验+prune）。
-- **下一步（按序）**：①消费 4b-verify2.log 判决（VERIFY_EXIT=0 即 4B 验收，
-  PROGRESS/HANDOFF 落盘）；②执行上方阶段 5 预置方案→5A 派发（端口见
+- **下一步（按序）**：①执行上方阶段 5 预置方案（预置提交后建 5A worktree
+  a01/a02/d04+装依赖+前台 ≤3 并行派发）；②5A 核验→评审→修复→串行合并→
+  接线→基准判决→verify→5B（a03/d05/q02）同流程（端口见
   AGENTS.md 阶段 5 表：A01 5119/5360/5370、A02 5120/5361/5371、D04
   5121/5362/5372 preview5358、A03 5122/5363/5373、D05 5123/5364/5374
   preview5359、Q02 5124/5365/5375）。
