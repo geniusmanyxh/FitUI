@@ -1,19 +1,87 @@
 # HANDOFF — FitUI 2.0 会话交接
 
-## 阶段 4A 进行中（恢复必读，最新状态）
+## 阶段 4B 评审完成，C11 待 major 修复后合并（恢复必读，最新状态）
 
-- **实时进展以 PROGRESS「阶段 4A 进展」为准**。概要：4A 三任务已全部合并+接线+
-  基准重生成判决通过。integration tip **073acad**（unit 770/770）。
-  合并链：C07 cbe4f88→接线 7d1c934；C09 6c5a55a→接线 499ac63；C10 14bc595→
-  接线 06c0059；C07 inline 缺陷修复 f9251df→合并 1540a1e；基准重生成 073acad。
-- **C07 inline 视口夹取缺陷已修复**（Lead 整页验收发现）：computePosition 增
-  options.clampToViewport（默认 true），inline 传 false；回归测试 FAIL→PASS；
-  **ADR-005 契约扩展待 Lead 补记**。修复代理 ID a8124e93-ae5a-4bda-84b3-f9f724527aba。
-- **4A 剩余流程**：⑤全量 verify 14 步（浏览器沙箱外后台；e2e 全矩阵/a11y/visual
-  含组件分片基准匹配核查）→⑥回收 c07/c09/c10 worktree（干净+0 未合并核验，残留用
-  cmd rmdir /s /q "\\?\<路径>" 沙箱外；c08 inert 壳勿再清）→⑦4B 派发（C11/D03/Q01，
-  任务卡就绪；Q01 预批准 playwright globalSetup+tests/e2e/global-setup.ts；
-  端口 C11 5116/5336/5346、D03 5117/5337/5347 preview5357、Q01 5118/5338/5348）。
+- **三任务开发+Lead 磁盘核验通过**：C11 tip **c25cf88**（7 提交，静态 11 步全绿
+  unit 822、浏览器 e2e c11 120/120 + a11y 18/18 + visual 2/2，日志
+  c11 worktree v2/gate-logs/lead-c11-{static,browser}.log）；D03 tip **193519c**
+  （8 提交，unit 811、docs e2e 168/168、coverage 33+2pending+0missing、check:api
+  仅 1 条实现侧差异 FitEmpty.imageSize JSDoc）；Q01 tip **7121f3d**（9 提交，
+  矩阵 332=315+17 待 C11、e2e 1847/1flaky 根因闭环、a11y 153、globalSetup
+  filteredProjects 门控修复 89a7eac、docs 受控计时 10.3m→6.6m -36%）。
+- **独立评审（全新代理，报告已提交各任务分支）**：
+  - C11 **NEEDS_FIXES 1major/2minor**（报告 911b37c）：major=select.vue L279
+    onKeydown 无 IME 组合期守卫（组合期 Enter 误选中值+Esc 关浮层，Chrome 真实
+    IME 形态浏览器实证，违反 ADR-005§5）；修复=onKeydown 开头
+    `if (isComposing.value || event.isComposing) return` + Esc 栈回调守卫 +
+    补组合期 Enter 失败测试先行。minor=code-block highlight import 无 .catch；
+    treeshake matrix 无 C11 fixture（已披露，dist chunk 替代证据评审认可）。
+  - D03 **ACCEPTED 0major/4minor**（3f702e0）：报告措辞「D04 页面已在基线」失实
+    （实为 D01）、30s 钩子超时直接日志未入库、解析器 dynamicSlots/注释剥离观察、
+    Props 缺列分支建议补 1 单测。均不阻塞。
+  - Q01 **ACCEPTED 0major/3minor**（551b62e）：矩阵/报告 gallery.spec 行号漂移
+    （实 L75-79/L90）、报告§5.1 修复位置误写 host.html（实
+    scenes/message-lifecycle.vue）、flaky error-context 被后续运行覆盖建议归档。
+- **下一步（按序）**：①resume C11 开发代理 TDD 修 major+2minor→Lead 复核
+  （定向 unit+浏览器 IME 实证）；②D03/Q01 minor resume 原代理快修（文档级，
+  可与①并行）；③串行 --no-ff 合并 **C11→D03→Q01**；C11 合并后 resume Q01
+  （Select 17 条复核+场景4+Form×Input×Select 接线）/D03（无参 check:coverage
+  须 100%）补缺口再合并后两者；④每次合并后接线 sections/c11.vue+生成器重生成+
+  整页基准判决（--update-snapshots=missing 且先删目标 PNG）+门禁 verify；
+  ⑤回收 worktree；⑥阶段 5 预置（ai/types.ts+markdown-it/shiki 等+ADR-006）。
+- **代理 ID**：C11 开发=c8d560cc-2e04-4ce8-ac00-fd81989913b1、
+  C11 评审=8c9d5811-2797-4ea1-9e71-4e5451e2779a；
+  D03 开发=1a4acf81-118c-4e53-9565-b03df584c0ce、
+  D03 评审=818693db-1f10-4c7d-8355-eb6b0833b904；
+  Q01 开发=11aaa04d-5bfc-495a-b190-60e140a92dff、
+  Q01 评审=d92e5ed6-d381-420e-a9e0-82e007081d02。
+- **本窗口新教训**：①前台代理两次提前收工留"后台跑着"（D03/Q01）——磁盘核验
+  发现后台其实已跑完，resume 消费日志即可，禁盲目重跑；②D03 预览端口 5357 被
+  Windows http.sys(PID4) 保留→改 5356（e996560 env 覆盖式，默认 5335 不变）；
+  ③Playwright 1.66 globalSetup 的 config.projects 恒为全量项目，过滤结果在
+  config.filteredProjects（Q01 89a7eac 修复，评审双分支独立确认）。
+- **遗留交 Lead**：FitEmpty.imageSize JSDoc 补默认标注（实现侧 minor）；
+  O-1 form-item 跨 trigger 错误清除判决；G-2 纯移除能力（button circle/round/
+  link、icon spin、divider content）R01 迁移指南集中披露。
+
+### 历史派发记录（4B 已派发完毕，以下仅供追溯）
+
+- **4A 验收通过**：verify 14/14 PASS（VERIFY_EXIT=0）——unit 770/770（54 文件）、
+  package 48、treeshake 8、**e2e 1692/1692（59.7m 零 flaky）**、visual 23、
+  a11y 153。日志 `v2/gate-logs/4a-verify.log`。合并链与基准判决见 PROGRESS
+  「阶段 4A 进展」；ADR-005 契约扩展已补记（8e66a7d 第 8 节第 4 条）。
+- **c07/c09/c10 worktree 已注销**（git worktree remove 管理条目已删；残留目录
+  用 Temp/fitui-4a-cleanup.cmd 沙箱外清理，后台命令 b5c1e9e7d3d10e0105103ddf4afb7a83，
+  完成通知后核验 .worktrees/ 下 c07/c09/c10 消失 + git worktree prune）。
+  分支存档：fit2/c07-popup@f9251df、fit2/c09-table@deb24ff、fit2/c10-nav@ddfc754。
+  c08 inert 空壳勿再清。
+- **4B 就绪待派发（下一步唯一动作）**：worktree .worktrees/{c11,d03,q01}，分支
+  fit2/c11-select / fit2/d03-docs-core / fit2/q01-e2e，base=**8e66a7d**，依赖已装
+  （INSTALL_ALL_OK）。任务卡 tasks/{C11,D03,Q01}.md；端口 C11 5116/5336/5346、
+  D03 5117/5337/5347 preview5357、Q01 5118/5338/5348（AGENTS.md 已同步）。
+- **派发方式**：前台一条消息 3 个 general-purpose Agent 并行。prompt 必含：
+  worktree 绝对路径（git 在根、pnpm 在 v2/）、分支/base SHA、任务卡路径必读、
+  AGENTS.md+ADR-001~005+design-system.md 必读、端口 env 显式注入、TDD 九步、
+  Conventional Commits 中文、两轮自检报告（reports/<ID>-report.md）。
+- **4B 协调要点（Lead 已定，写进 prompt）**：
+  - Q01 预批准：playwright.config.ts 仅加 globalSetup 字段 + 新增
+    tests/e2e/global-setup.ts；internal/testing 禁改；禁批量更新快照/放宽断言。
+  - **C11 并行未合并**：Q01 矩阵 Select/CodeBlock 17 条先按旧源码+计划审计标
+    「待 C11 合并复核」；Form+Input+Select 场景 Select 部分留待 Lead 合并 C11
+    后 resume 补完（报告写明）。其余 315 条本轮闭环。
+  - D03 覆盖率脚本以 inventory 34 目录为准；select/code-block 开发期标 pending
+    （C11 并行），Lead 合并 C11 后复跑须 100%；禁改组件源码，实现侧缺陷只报告。
+  - C11 CodeBlock 高亮：新第三方依赖须 Lead 批准（锁文件 Lead 专属），优先
+    轻量自研 tokenizer；treeshake 须证明高亮 chunk 异步分离。
+  - 通用教训写进 prompt：浏览器测试/pnpm install 沙箱外
+    （dangerouslyDisableSandbox:true）、同 worktree 串行先查端口 LISTENING、
+    oxfmt 绝对路径从 v2 执行、app.vue 临时接线交付前 git checkout 还原禁提交、
+    生成产物只经生成器再生成提交自己分支、禁触碰他人视觉基准（threshold:0）、
+    a11y 用例必须入库、pnpm test:e2e 位置参数过滤不生效须 --filter exec playwright。
+- **4B 合并顺序（Lead）**：C11→D03→Q01（后两者依赖 C11 产物）；C11 合并后
+  resume Q01/D03 补 Select 相关缺口再合并；每次合并后接线 sections/c11.vue、
+  重生成、整页基准判决、门禁 verify；随后阶段 5（Lead 预置 ai/types.ts+
+  markdown-it/shiki 等依赖+ADR-006）。
 - **基准重生成教训**：裸 --update-snapshots 会改写非目标基准（首跑误改 16 张组件
   分片，已还原）；重生成必须显式 =missing 且先删目标 PNG。整页 fullPage 不滚动会
   暴露 locator 截图掩盖的 inline 定位缺陷。像素判决脚本 Temp/fitui-4a-diff/{diff,diff2,crop,probe}.cjs。
