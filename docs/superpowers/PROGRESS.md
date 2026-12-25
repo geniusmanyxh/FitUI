@@ -2,11 +2,10 @@
 
 ## 当前阶段
 
-**阶段 5A 验收通过：verify 第二轮（5a-verify2.log）VERIFY_EXIT=0，14/14
-PASS——unit 946/946、package 48、treeshake 8、e2e 2304/2304（1.6h 零
-flaky）、visual 29/29、a11y 196/196。首轮 docs:build dist ACL 损坏已提权
-修复闭环。残留清理已闭环。当前：5B 启动——建 a03/d05 worktree（base
-fd92a40）→装依赖→前台 2 并行派发 A03+D05（Q02 待 A03 合并后）。**
+**阶段 5A 验收通过（verify 第二轮 14/14：unit 946、package 48、treeshake 8、
+e2e 2304 零 flaky、visual 29、a11y 196）。5B 开发完成：A03 tip a57788a /
+D05 tip f98c898，Lead 磁盘核验通过。当前：Lead 复跑核验→全新代理评审×2→
+修复→串行合并（A03 先）→接线→基准判决→verify→Q02 派发→阶段 6。**
 详见下「阶段 5 进展」。历史：4B verify 第二轮 14/14（4b-verify2.log，e2e
 2040/2040 零 flaky）；4A verify 14/14；3B 权威验收通过。
 
@@ -133,14 +132,43 @@ fd92a40）→装依赖→前台 2 并行派发 A03+D05（Q02 待 A03 合并后�
   - **新教训（入库）**：docs dist 子目录可能突发 ACL 损坏致 docs:build
     os error 5——普通/沙箱令牌均无权属时须 UAC 提权 takeown+icacls /reset
     后删除；先单独复跑 docs:build 确认再全量重跑。
-- **5B 启动（当前）**：worktree a03/d05 base=**fd92a40**（绝对路径
-  H:/MyCodeSpace/FitUI/.worktrees/<id>），分支 fit2/a03-chat /
-  fit2/d05-theme-editor；装依赖沙箱外串行 frozen-lockfile。**先派 A03+D05
-  两并行**（A03 依赖 A01+A02+D04 合并已满足，含 O-3/O-4），**Q02 必须待
-  A03 合并后派发**（依赖 A01-A03+D04）；端口 A03 5122/5363/5373、D05
-  5123/5364/5374 preview5359、Q02 5124/5365/5375（netsh 预核查 ✓）。
-  随后核验→全新代理评审→修复→串行合并→接线→基准判决→verify；
-  再阶段 6 Q03/Q04/R01+I06。
+- **5B 启动**：worktree a03/d05 base=**fd92a40**，分支 fit2/a03-chat /
+  fit2/d05-theme-editor；依赖安装闭环（INSTALL_a03/d05_EXIT=0，wghjhdpngz）。
+  端口 A03 5122/5363/5373、D05 5123/5364/5374 preview5359、Q02
+  5124/5365/5375（netsh 预核查 ✓）。
+- **5B 开发完成（两代理均 READY_FOR_REVIEW，Lead 磁盘核验通过）**：
+  - **A03 tip a57788a**（6 提交：TDD 单测 45245c2→组件 bb2453f→文档/画廊
+    1754eb9→O-4 修复 0f4f88c→e2e/a11y/visual 1122fe3→报告 a57788a）。
+    自报 unit **969**（69 文件，+23：bubble-list 9/chat 8/full-chat 6）、
+    e2e **120**（10×3×4）、a11y **11**、visual **2**、build:ai 幂等×2、
+    package 48、treeshake 8、docs:build ✓。O-3 稳定 key 节点身份断言
+    （bubble-list.test.ts:66）、O-4 abort-aware delay（index.md 仅该示例
+    +20/-1，full-chat.test.ts:124 getTimerCount()===0）。偏差：e2e 瞬态
+    断言改页内 MutationObserver 状态序列+50ms 密集轮询（streaming 窗口
+    ~370ms，toHaveText 500ms 退避跳过；断言更严格非放松）；gate-logs
+    按 §7 入库；清理 v2/nul 垃圾文件。开发代理=4fb5e256-d175-461d-b2ff-3bbbf809ad59。
+  - **D05 tip f98c898**（1 提交 22 文件 +1971/-7）：theme-editor/
+    {theme-model.ts,ThemeEditor.vue,theme-editor.css}+index.ts 注册+
+    editor.md 替换占位；五预览 core/{button,input,card,dialog,table}/basic；
+    重置/复制降级/导出 fit-theme-<mode>.css。自报 unit **965**（67 文件，
+    +19 TDD）、docs:build ✓（14.5s）、e2e 全矩阵 **324/324**（d05 9+docs
+    回归×12 项目，25.2m）。偏差（待评审定性+Lead 裁决）：①demo:update-theme
+    载荷仅{theme}，变量集经既有 demo:update-props 的 style attrs 下发
+    （未新造事件/未改协议源码）；②size 仅写 --fit-control-height-md，
+    sm/lg 档不体现（页面已说明）；③Teleport 浮层仅经 primaryColor 继承
+    品牌四变量；④测试侧 Chromium quirk 稳定化（剪贴板行尾归一化+视口外
+    iframe 节流禁过渡注入）；⑤明暗单向同步站点→编辑器。
+    开发代理=921fa7b6-37b9-4c6b-9251-217b206de15a。
+  - **Lead 磁盘核验**：两分支提交链与声明一致、tracked 干净、冻结文件
+    （锁文件/catalog/playwright.config/internal/ui/ai types/app.vue；
+    D05 另核 ai/shared/theme 包）零 diff、改动全在 allowed_paths
+    （gate-logs 证据归档按 §7 合法）。
+- **下一步（按序）**：①Lead 复跑核验（跨 worktree 可并行，端口隔离；
+  浏览器沙箱外；test:package 与 treeshake 禁并行）→②全新独立代理评审×2
+  （禁 resume 开发代理评审；D05 偏差①②③重点定性）→③修复（resume 开发
+  代理或 Lead 直修）→④串行合并 **A03 先**（Q02 依赖）→接线 sections/a03→
+  D05→基准=missing 判决→verify→⑤**Q02 派发**（A03 合并后，5124/5365/5375，
+  base=届时 tip）同流程→⑥阶段 6 Q03/Q04/R01+I06。
 
 ## 历史阶段状态（4B 及以前）
 

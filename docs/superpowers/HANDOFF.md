@@ -1,6 +1,6 @@
 # HANDOFF — FitUI 2.0 会话交接
 
-## 阶段 5A 验收通过（verify 第二轮 14/14），5B 启动（恢复必读，最新状态）
+## 阶段 5A 验收通过；5B 开发完成（A03 a57788a / D05 f98c898），待 Lead 复跑+评审（恢复必读）
 
 - **串行合并全部完成**：A01 b447a02（零冲突）→接线 93e0370→A02 9ea8cd7
   （7 生成产物冲突 theirs+build:ai 重生成）→接线 58b1484→D04 4fe203d（零冲突）。
@@ -26,19 +26,19 @@
   fit2/a01-markdown@6ef3e39、fit2/a02-sender@837a326、fit2/d04-docs-ai@753f69e。
 - **5B 端口预核查 ✓**：netsh 排除区间仅 5357+50000 以上高位段，A03/D05/Q02
   全部端口可用。
-- **5B 已启动**：worktree **a03/d05 已建**（base **fd92a40**，绝对路径
-  H:/MyCodeSpace/FitUI/.worktrees/{a03,d05}，分支 fit2/a03-chat /
-  fit2/d05-theme-editor）；依赖串行安装后台 **wghjhdpngz**
-  （Temp/fitui-5b-install.sh，各 v2/gate-logs/5b-install.log，输出
-  INSTALL_<id>_EXIT + INSTALL_ALL_DONE）。**恢复后先核验安装结果**
-  （node_modules 存在 + INSTALL_*_EXIT=0）再派发。
-- **下一步（按序）**：①消费安装结果→②前台 2 并行派发 A03+D05（任务卡
-  tasks/{A03,D05}.md 就绪；A03 含 O-3/O-4；D05 契约 ADR-006§6；端口 A03
-  5122/5363/5373、D05 5123/5364/5374 preview5359）→③Lead 磁盘核验+复跑→
-  全新代理评审→修复→串行合并+接线+基准判决+verify→**Q02 待 A03 合并后
-  派发**（5124/5365/5375）同流程→④阶段 6 Q03/Q04/R01+I06（fit-ai 版本线
-  2.0.0-alpha.0 vs 计划 1.0.0 待裁决；icons 公开数据集决策留 R01；
-  G-2/G-3/O-1/O-2 披露）。
+- **5B 开发完成（两代理 READY_FOR_REVIEW，Lead 磁盘核验通过，详见
+  PROGRESS「阶段 5 进展」）**：A03 tip **a57788a**（6 提交，unit 969/
+  e2e 120/a11y 11/visual 2，O-3/O-4 已修，开发代理 4fb5e256-d175-461d-
+  b2ff-3bbbf809ad59）；D05 tip **f98c898**（1 提交，unit 965/docs:build ✓/
+  e2e 324，开发代理 921fa7b6-37b9-4c6b-9251-217b206de15a）。worktree
+  base fd92a40，依赖已装。D05 五项偏差待评审定性（协议 style 下发/size
+  仅 md 档/Teleport 仅品牌色/测试侧 quirk/单向同步）。
+- **下一步（按序）**：①Lead 复跑核验（跨 worktree 并行 OK，浏览器沙箱外，
+  package 与 treeshake 禁并行）→②全新独立代理评审×2（禁 resume 开发代理
+  评审）→③修复→④串行合并 **A03 先**→接线 sections/a03→D05→基准=missing
+  判决→verify→⑤**Q02 派发**（A03 合并后，5124/5365/5375，base=届时 tip）
+  同流程→⑥阶段 6 Q03/Q04/R01+I06（fit-ai 版本线 2.0.0-alpha.0 vs 计划
+  1.0.0 待裁决；icons 公开数据集决策留 R01；G-2/G-3/O-1/O-2 披露）。
 - 遗留裁决：O-1 form-item 跨 trigger 错误清除判决；O-2 sender+ui/input id prop
   非响应式阶段 6 统一修；G-2 纯移除+G-3 R01 披露；treeshake C11 fixture 集成期补。
 - 复跑脚本与接线工具在 Temp/fitui-5a-lead/（wire.cjs 可复用）。
