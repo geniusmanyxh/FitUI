@@ -176,6 +176,54 @@ test('Select：filterable 搜索过滤与 IME 组合保护（场景 4）', async
   await expect(input).toHaveValue('杭州')
 })
 
+test('Select：IME 组合期 Enter 不误选、Esc 不误关浮层（MAJOR-1 回归）', async ({ page }) => {
+  await page.goto('/demo/core/select/filterable?theme=light')
+  const input = page.getByTestId('select-filterable').getByRole('combobox')
+  await input.click()
+  await expect(page.getByRole('option')).toHaveCount(5)
+  // 进入组合期：compositionstart 后输入不过滤
+  await input.dispatchEvent('compositionstart')
+  await input.evaluate((el) => {
+    ;(el as HTMLInputElement).value = '杭'
+  })
+  await input.dispatchEvent('input')
+  await expect(page.getByRole('option')).toHaveCount(5)
+  // 组合确认回车（isComposing:true + keyCode 229）：不选中、不关闭、不 preventDefault
+  const enterPrevented = await input.evaluate((el) => {
+    const event = new KeyboardEvent('keydown', {
+      key: 'Enter',
+      keyCode: 229,
+      isComposing: true,
+      bubbles: true,
+      cancelable: true,
+    })
+    el.dispatchEvent(event)
+    return event.defaultPrevented
+  })
+  expect(enterPrevented).toBe(false)
+  await expect(page.getByTestId('select-filterable-state')).toHaveText('')
+  await expect(input).toHaveAttribute('aria-expanded', 'true')
+  await expect(page.getByRole('option')).toHaveCount(5)
+  // 组合期 Esc（IME 取消候选，经文档级 Esc 栈）：浮层保持打开
+  await input.evaluate((el) => {
+    el.dispatchEvent(
+      new KeyboardEvent('keydown', {
+        key: 'Escape',
+        isComposing: true,
+        bubbles: true,
+        cancelable: true,
+      }),
+    )
+  })
+  await expect(input).toHaveAttribute('aria-expanded', 'true')
+  // 组合结束一次性提交过滤，Enter 恢复正常选中
+  await input.dispatchEvent('compositionend')
+  await expect(page.getByRole('option')).toHaveCount(1)
+  await input.press('Enter')
+  await expect(page.getByTestId('select-filterable-state')).toHaveText('hz')
+  await expect(input).toHaveValue('杭州')
+})
+
 test('Select：分组渲染与分组内过滤', async ({ page }) => {
   await page.goto('/demo/core/select/filterable?theme=light')
   const group = page.getByTestId('select-group')
