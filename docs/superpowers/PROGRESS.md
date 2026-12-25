@@ -163,8 +163,14 @@ D05 tip f98c898，Lead 磁盘核验通过。当前：Lead 复跑核验→全新�
     （锁文件/catalog/playwright.config/internal/ui/ai types/app.vue；
     D05 另核 ai/shared/theme 包）零 diff、改动全在 allowed_paths
     （gate-logs 证据归档按 §7 合法）。
-- **下一步（按序）**：①Lead 复跑核验（跨 worktree 可并行，端口隔离；
-  浏览器沙箱外；test:package 与 treeshake 禁并行）→②全新独立代理评审×2
+- **Lead 复跑核验进行中（本窗口启动）**：脚本 Temp/fitui-5b-lead/run-{a03,d05}.sh，
+  后台命令 A03=fqwlhjqkvn / D05=ixaviyeddk（沙箱外，跨 worktree 并行）。
+  日志 v2/gate-logs/lead-{a03,d05}-rerun.log（各 worktree 内）。A03：lint/format/
+  typecheck/unit 969/build:ai×2/package/treeshake/接线 trap 还原/e2e a03×12/
+  a11y/visual；D05：lint/format/typecheck/定向单测 19/docs:build/e2e
+  'e2e/docs'+docs-sync×12（预期 348=324+24）。恢复后先读日志尾 ALL_DONE 与各
+  *_EXIT，禁盲目重跑。
+- **下一步（按序）**：①Lead 复跑核验（进行中，见上）→②全新独立代理评审×2
   （禁 resume 开发代理评审；D05 偏差①②③重点定性）→③修复（resume 开发
   代理或 Lead 直修）→④串行合并 **A03 先**（Q02 依赖）→接线 sections/a03→
   D05→基准=missing 判决→verify→⑤**Q02 派发**（A03 合并后，5124/5365/5375，
