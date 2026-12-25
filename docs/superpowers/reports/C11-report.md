@@ -261,3 +261,62 @@ VERIFY_EXIT=0 的两个原因均为集成期事项（app.vue 接线 + 共享基�
      增高 790px）与 `playground-light/dark.png`（演示索引新增 2 组件，
      增高 192px；此项即使不接线 app.vue 也会因 build:ui 产物更新而漂移）。
      C11 自身基准 `c11-light/dark.png` 已入库且复验通过，未触碰他人基准。
+
+## 6. 评审修复（C11-review NEEDS_FIXES 闭环）
+
+针对独立评审报告 `C11-review.md`（commit `911b37c`，判决 NEEDS_FIXES）逐项
+处置，TDD 红→绿；本轮全部验证日志落 `v2/gate-logs/c11-fix-*.log`
+（已 gitignore，不提交）。
+
+### 6.1 修复内容与 MINOR-2 处置
+
+| 评审项                              | 处置                                                                                                                                                                                       | 位置            |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------- |
+| MAJOR-1 IME 组合期 keydown 无守卫   | `onKeydown` 在 disabled 守卫后加 `isComposing.value \|\| event.isComposing` 早退（组合期确认回车/取消 Esc 归 IME，ADR-005§5）；`useEscapeStack` 回调开头加 `isComposing` 守卫（Esc 经文档级栈绕过组件 keydown） | select.vue      |
+| MINOR-1 高亮 import 无 catch        | `import('./highlight')` 链尾补 `.catch`：`seq === highlightSeq` 时 `tokenLines` 置 null，`plainLines` 纯文本兜底，消除未处理 rejection                                                         | code-block.vue  |
+| MINOR-2 treeshake 无 C11 fixture    | **本轮不做**：评审认可 dist chunk 替代证据（§2.4），Lead 决定集成期补 matrix fixture（公共文件，不在本卡路径内）                                                                              | —               |
+
+冻结文件零改动：`dialog/use-overlay.ts` / `tooltip/use-floating.ts` /
+`overlay/position.ts`（Esc 守卫做在 select.vue 自身回调内）；锁文件、根配置、
+他人组件与 visual 基准零 diff。修复 diff 仅 script 逻辑（+13/−4），无模板/样式变更。
+
+### 6.2 TDD 红绿证据（单测）
+
+- **红**（`c11-fix-unit-red.log`，新增测试后、修复前运行）：
+  Tests **3 failed \| 53 passed (56)**——select 3 个新 IME 用例 FAIL；
+  code-block 侧 **6 个 Unhandled Rejection "chunk load failed"**（MINOR-1 实证）。
+- **绿**（`c11-fix-unit-green.log`，修复后）：C11 单测 **56/56**
+  （Select 35 + CodeBlock 21，原 52 + 新增 4）。
+- **全量 unit**（`c11-fix-unit-full.log`）：56 文件 **826/826 通过 EXIT=0**
+  （基线 822 + 新增 4，零回归）。
+- **静态门禁**（`c11-fix-static.log`）：lint 0 警 0 错（544 文件）/
+  format:check 681 文件全过 / typecheck（vue-tsc）0 错。
+
+新增单测：select.test.ts +3（组合期 Enter 不选中不关闭且
+`defaultPrevented=false`；`event.isComposing` 为 true 而无 compositionstart
+的场景；组合期 Esc 经全局 Esc 栈不关闭浮层）；code-block.test.ts +1
+（`vi.resetModules` + `vi.doMock('../highlight')` 模拟 chunk 加载失败，
+断言纯文本降级）。
+
+### 6.3 浏览器 IME 实证（沙箱外、串行、跑前查端口）
+
+新增 e2e 用例「IME 组合期 Enter 不误选、Esc 不误关浮层（MAJOR-1 回归）」
+（`tests/e2e/components/c11.spec.ts`，10→11 用例）：
+
+| 项目                          | 结果                    | 日志                              |
+| ----------------------------- | ----------------------- | --------------------------------- |
+| chromium-desktop-1440 c11 全量 | **11/11 通过** EXIT=0   | `c11-fix-e2e-chromium.log`        |
+| a11y-chromium c11             | **18/18 通过** EXIT=0   | `c11-fix-a11y-chromium.log`       |
+| firefox / webkit IME 用例     | **2/2 通过** EXIT=0     | `c11-fix-e2e-ime-cross-engine.log` |
+
+本轮修复不改静态渲染（§6.1），C11 visual 基准零改动、未重跑，§4.2/§4.3
+视觉结论继续有效。画廊 `app.vue` 临时接线自检后已 `git checkout` 还原，
+未提交；5336/5346 端口无残留监听。
+
+### 6.4 修复提交链（`git log --oneline 911b37c..HEAD` 代码部分）
+
+```
+8562734 test(ui): select IME 组合期键盘守卫与 code-block 高亮加载失败降级失败测试
+f544d03 fix(ui): select IME 组合期 Enter/Esc 守卫与 code-block 高亮 import 失败降级
+d1898a7 test(e2e): c11 IME 组合期 Enter 不误选、Esc 不误关浮层浏览器回归
+```
