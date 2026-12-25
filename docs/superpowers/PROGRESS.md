@@ -106,7 +106,11 @@ verify 通过后 5B 派发 A03+D05（Q02 待 A03 合并后）。**
     "暂无示例"占位→11 条 AI 示例链接（bubble3/markdown4/prompts2/sender2）。
     目视裁剪（crop.cjs）确认无回归。
   - worktree 回收：git worktree remove --force 管理条目已注销（残留目录
-    ACL 预期内）+prune；残留清理 Temp/fitui-5a-cleanup.cmd 后台 ncinwycetn。
+    ACL 预期内）+prune；残留清理 Temp/fitui-5a-cleanup.cmd 后台 ncinwycetn
+    **已完成（CLEANUP_DONE exit 0），磁盘核验 .worktrees/ 仅剩 c08（inert）
+    +integration，git worktree list 仅主区+integration**。
+  - 5B 端口预核查 ✓（netsh 排除区间仅 5357+50000 以上高位段）：A03
+    5122/5363/5373、D05 5123/5364/5374 preview5359、Q02 5124/5365/5375 全可用。
     分支存档 fit2/a01-markdown@6ef3e39 / fit2/a02-sender@837a326 /
     fit2/d04-docs-ai@753f69e。
   - **全量 verify 后台 jwmmhnuaip**（5a-verify.log，无 env 注入，e2e 预期
