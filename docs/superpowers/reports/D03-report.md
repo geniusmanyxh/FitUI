@@ -186,4 +186,35 @@ e996560 test(docs): D01 壳预览端口支持环境覆盖并将 D03 预览迁至
 - 全量单测：`pnpm test:unit`（v2）→ **56 文件 812/812 passed，exit 0**（Duration 755.07s）。日志：`C:/Users/16245/AppData/Local/Temp/d03-fix-unit.log`。
 - 静态：`lint` 0 警告 0 错误（530 文件）、`format:check` 664 文件全部通过、`typecheck` 无错误输出，均 exit 0。日志：同目录 `d03-fix-lint.log` / `d03-fix-format.log` / `d03-fix-typecheck.log`。
 - `check:api` 复跑：仍仅 `FitEmpty.imageSize` 1 条差异（exit 1，§3 结论不变）；`check:coverage --pending=select,code-block` exit 0（33/2/0）。
-- e2e 未重跑：本轮改动为报告措辞、注释与新增单测，零运行时/断言行为改动，§6 的 168/168 证据继续有效。
+- e2e 未重e2e 未重跑：本轮改动为报告措辞、注释与新增单测，零运行时/断言行为改动，§6 的 168/168 证据继续有效。
+
+## 九、C11 合并后复核（coverage 100%）
+
+前提：C11（FitSelect/FitCodeBlock）经 `6068412` 合入 fit2/integration，Lead 将 integration 合入本分支（合并提交 `c25f745`，零冲突）。本轮为纯验证 + 报告更新，**零脚本/文档页改动**（`select.md`/`code-block.md` 由 C11 自带，已核实存在）。
+
+### 9.1 无参 check:coverage → 100%
+
+命令（cwd `v2`）：`pnpm --filter @fit-apps/docs run check:coverage`（不带 `--pending`，严格模式）→ **exit 0**：
+
+```
+合计 35 目录：covered 35 / pending 0 / missing 0
+```
+
+34 个 inventory 目录全部 covered（含此前 pending 的 `select`、`code-block`）+ `config-provider` covered。covered 判定 = md 存在且进入生成侧边栏 docs-nav.json。§2 表中两条 pending 状态自本轮起消除，**文档覆盖率 100%**。日志：`v2/gate-logs/d03-c11-coverage.log`（35 行逐项 covered）。
+
+### 9.2 check:api 复跑 → 仍仅 1 条实现侧差异
+
+命令：`pnpm --filter @fit-apps/docs run check:api` → exit 1：
+
+```
+[default] FitEmpty.imageSize: 文档=96 实现=— — 默认值与实现不一致
+合计：35 组件，缺页 0，差异 1 条。
+```
+
+组件数 33 → 35（新增 FitSelect/FitCodeBlock），**C11 组件零新差异**：select/code-block 的文档 API 表与 types.ts + SFC 实现对照全部一致。唯一差异仍为 §3.1 的 `FitEmpty.imageSize`（实现侧 JSDoc 缺「默认 96」标注，Lead 负责协调修复，本任务只记录）。日志：`v2/gate-logs/d03-c11-api.log`。
+
+### 9.3 验证范围说明
+
+- 本轮零代码/文档页改动，按任务约定无需重跑单测与静态检查（上一提交 `f0201ce` 的全量 56 文件 812/812、lint/format/typecheck 零错证据有效）。
+- docs e2e 未重跑：未改任何影响 docs 运行时的文件，§6 的 168/168 证据继续有效。
+- 两份复核日志被根 `.gitignore` 的 `*.log` 规则忽略，已 `git add -f` 强制归档，与报告同提交入库。
