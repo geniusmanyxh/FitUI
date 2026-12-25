@@ -1,0 +1,140 @@
+/* D05 主题编辑器：控制面板 / 变量预览 / 操作按钮（沿用文档壳 vp 变量）。 */
+
+.fit-theme-editor__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  margin: 16px 0;
+  padding: 12px 16px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background: var(--vp-c-bg-soft);
+}
+
+.fit-theme-editor__control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fit-theme-editor__label {
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+  white-space: nowrap;
+}
+
+.fit-theme-editor__color {
+  width: 36px;
+  height: 28px;
+  padding: 2px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 4px;
+  background: var(--vp-c-bg);
+  cursor: pointer;
+}
+
+.fit-theme-editor__presets {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fit-theme-editor__preset {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.fit-theme-editor__preset.is-active {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 1px;
+}
+
+.fit-theme-editor__segment {
+  display: flex;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.fit-theme-editor__segment-button {
+  padding: 2px 12px;
+  border: none;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-2);
+  font-size: 12px;
+  line-height: 22px;
+  cursor: pointer;
+}
+
+.fit-theme-editor__segment-button[aria-pressed='true'] {
+  background: var(--vp-c-brand-1);
+  color: #ffffff;
+}
+
+.dark .fit-theme-editor__segment-button[aria-pressed='true'] {
+  color: #102421;
+}
+
+.fit-theme-editor__select {
+  padding: 2px 8px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 4px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+  font-size: 13px;
+  line-height: 22px;
+}
+
+.fit-theme-editor__range {
+  width: 140px;
+  accent-color: var(--vp-c-brand-1);
+}
+
+.fit-theme-editor__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.fit-theme-editor__action {
+  padding: 2px 12px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 4px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-2);
+  font-size: 12px;
+  line-height: 22px;
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.fit-theme-editor__action:hover {
+  color: var(--vp-c-brand-1);
+  border-color: var(--vp-c-brand-1);
+}
+
+.fit-theme-editor__css {
+  margin: 16px 0;
+  padding: 16px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background: var(--vp-c-bg-soft);
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.fit-theme-editor__note {
+  margin: 16px 0;
+  color: var(--vp-c-text-2);
+  font-size: 13px;
+}

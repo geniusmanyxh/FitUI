@@ -1,0 +1,11 @@
+[global-setup] docs 构建完成，用时 17.8s
+(node:27324) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:36324) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+  ok 1 [chromium-desktop-1440] › ..\..\tests\e2e\docs\d05.spec.ts:229:1 › 复制 CSS Variables：剪贴板文本与预览一致，copied 态自动复位 (2.8s)
+
+  1 passed (45.8s)
