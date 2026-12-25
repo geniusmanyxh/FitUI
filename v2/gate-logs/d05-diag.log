@@ -1,0 +1,26 @@
+[global-setup] docs 构建完成，用时 18.5s
+(node:38204) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:32640) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+DIAG {
+  "htmlTheme": "light",
+  "bg": "rgb(15, 118, 110)",
+  "primaryVar": "#0369a1",
+  "chain": [
+    "BUTTON.fit-button fit-button--primary fit-button--solid fit-button--md theme=null style=null",
+    "DIV.btn-example theme=null style=--fit-control-height-md: 36px; --fit-radius-sm: 4px; --fit-radius-md: 6px; --fit-radius-card: 10px; --fit-radius-dialog: 12px; --fit-color-primary: #0369a1; --fit-color-primary-hover: #035988; --fit-color-primary-active: #024c74; --fit-color-on-primary: #ffffff;",
+    "MAIN.playground-main theme=null style=null",
+    "DIV. theme=null style=null",
+    "BODY. theme=null style=null",
+    "HTML. theme=light style=null"
+  ],
+  "bodyHtml": "\n    <div id=\"app\" data-v-app=\"\"><!--if--><main data-v-37ddea6c=\"\" class=\"playground-main\"><div class=\"btn-example\" data-v-37ddea6c=\"\" style=\"--fit-control-height-md: 36px; --fit-radius-sm: 4px; --fit-radius-md: 6px; --fit-radius-card: 10px; --fit-radius-dialog: 12px; --fit-color-primary: #0369a1; --fit-color-primary-hover: #035988; --fit-color-primary-active: #024c74; --fit-color-on-primary: #ffffff;\"><button class=\"fit-button fit-button--neutral fit-button--outline fit-button--md\" type=\"button"
+}
+EDITOR-DIAG {"css":":root,\n[data-fit-theme='light'] {\n  --fit-color-primary: #0369a1;\n  --fit-color-primary-hover: #035988;\n  --fit-color-primary-active: #024c74;\n  --fit-color-on-primary: #ffffff;\n  --fit-control-height","colorValue":"#0369a1"}
+  ok 1 [chromium-laptop-1280] › ..\..\tests\e2e\docs\d05.spec.ts:133:1 › diag-temp (4.2s)
+
+  1 passed (47.6s)

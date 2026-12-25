@@ -1,0 +1,16 @@
+
+> fitui-v2-workspace@ docs:build H:\MyCodeSpace\FitUI\.worktrees\d05\v2
+> pnpm --filter @fit-apps/docs build
+
+
+> @fit-apps/docs@0.0.0 build H:\MyCodeSpace\FitUI\.worktrees\d05\v2\apps\docs
+> vitepress build
+
+
+  [32m[1mvitepress[22m 2.0.0-alpha.21[39m  [90m(using vite 8.4.5)[39m
+
+- building client + server bundles...
+[32m✓[0m building client + server bundles...
+- rendering pages...
+[32m✓[0m rendering pages...
+build complete in 14.53s.

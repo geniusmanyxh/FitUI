@@ -1,0 +1,10 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90mH:/MyCodeSpace/FitUI/.worktrees/d05/v2[39m
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/theme-editor.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m19 passed[39m[22m[90m (19)[39m
+[2m   Start at [22m 01:00:14
+[2m   Duration [22m 26.09s[2m (transform 178ms, setup 0ms, import 410ms, tests 12ms, environment 22.46s)[22m
+

@@ -1,0 +1,134 @@
+[global-setup] docs 构建完成，用时 21.6s
+(node:15172) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+Running 9 tests using 1 worker
+
+(node:7220) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+  ok 1 [chromium-desktop-1440] › ..\..\tests\e2e\docs\d05.spec.ts:133:1 › 品牌色调整：预览 iframe 计算样式实时变化（跨 frame 断言） (2.5s)
+  ok 2 [chromium-desktop-1440] › ..\..\tests\e2e\docs\d05.spec.ts:153:1 › 明暗切换：五演示 data-fit-theme 同步，默认品牌跟随 dark 语义 (2.6s)
+  ok 3 [chromium-desktop-1440] › ..\..\tests\e2e\docs\d05.spec.ts:179:1 › 尺寸与圆角：控件高度 28/36/44，圆角组联动（按钮 md / 卡片 card） (2.5s)
+  ok 4 [chromium-desktop-1440] › ..\..\tests\e2e\docs\d05.spec.ts:202:1 › 重置主题：恢复默认变量并同步预览与控件 (2.5s)
+  x  5 [chromium-desktop-1440] › ..\..\tests\e2e\docs\d05.spec.ts:229:1 › 复制 CSS Variables：剪贴板文本与预览一致，copied 态自动复位 (1.2s)
+(node:19704) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+  x  6 [chromium-desktop-1440] › ..\..\tests\e2e\docs\d05.spec.ts:229:1 › 复制 CSS Variables：剪贴板文本与预览一致，copied 态自动复位 (retry #1) (1.8s)
+(node:37552) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+  ok 7 [chromium-desktop-1440] › ..\..\tests\e2e\docs\d05.spec.ts:256:1 › 复制失败降级：clipboard 拒绝时按钮短暂提示「复制失败」 (2.8s)
+  ok 8 [chromium-desktop-1440] › ..\..\tests\e2e\docs\d05.spec.ts:271:1 › 导出主题 CSS：下载事件、文件名含模式、内容与预览一致 (1.9s)
+  ok 9 [chromium-desktop-1440] › ..\..\tests\e2e\docs\d05.spec.ts:295:1 › Dialog 预览：演示内按钮触发，品牌色经 primaryColor 到达 Teleport 浮层 (2.2s)
+  ok 10 [chromium-desktop-1440] › ..\..\tests\e2e\docs\d05.spec.ts:309:1 › 响应式与无障碍：页面无整体水平溢出，编辑器无 serious/critical 违规 (2.7s)
+
+
+  1) [chromium-desktop-1440] › ..\..\tests\e2e\docs\d05.spec.ts:229:1 › 复制 CSS Variables：剪贴板文本与预览一致，copied 态自动复位 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    - Expected  - 11
+    + Received  + 11
+
+    - :root,
+    + :root,    
+    - [data-fit-theme='light'] {
+    + [data-fit-theme='light'] {    
+    -   --fit-color-primary: #0369a1;
+    +   --fit-color-primary: #0369a1;    
+    -   --fit-color-primary-hover: #035988;
+    +   --fit-color-primary-hover: #035988;    
+    -   --fit-color-primary-active: #024c74;
+    +   --fit-color-primary-active: #024c74;    
+    -   --fit-color-on-primary: #ffffff;
+    +   --fit-color-on-primary: #ffffff;    
+    -   --fit-control-height-md: 36px;
+    +   --fit-control-height-md: 36px;    
+    -   --fit-radius-sm: 4px;
+    +   --fit-radius-sm: 4px;    
+    -   --fit-radius-md: 6px;
+    +   --fit-radius-md: 6px;    
+    -   --fit-radius-card: 10px;
+    +   --fit-radius-card: 10px;    
+    -   --fit-radius-dialog: 12px;
+    +   --fit-radius-dialog: 12px;    
+      }
+
+      248 |           return texts[texts.length - 1] ?? ''
+      249 |         })
+    > 250 |   expect(copied.trim()).toBe(expectedCss.trim())
+          |                         ^
+      251 |
+      252 |   // copied 态 1.5s 后自动复位
+      253 |   await expect(copyButton).toHaveText('复制 CSS Variables', { timeout: 5_000 })
+        at H:\MyCodeSpace\FitUI\.worktrees\d05\v2\tests\e2e\docs\d05.spec.ts:250:25
+
+    Error Context: ..\..\test-results\e2e-docs-d05-复制-CSS-Variables：剪贴板文本与预览一致，copied-态自动复位-chromium-desktop-1440\error-context.md
+
+    Error Context: ..\..\test-results\e2e-docs-d05-复制-CSS-Variables：剪贴板文本与预览一致，copied-态自动复位-chromium-desktop-1440\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-docs-d05-复制-CSS-Variables：剪贴板文本与预览一致，copied-态自动复位-chromium-desktop-1440\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-docs-d05-复制-CSS-Variables：剪贴板文本与预览一致，copied-态自动复位-chromium-desktop-1440\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    - Expected  - 11
+    + Received  + 11
+
+    - :root,
+    + :root,    
+    - [data-fit-theme='light'] {
+    + [data-fit-theme='light'] {    
+    -   --fit-color-primary: #0369a1;
+    +   --fit-color-primary: #0369a1;    
+    -   --fit-color-primary-hover: #035988;
+    +   --fit-color-primary-hover: #035988;    
+    -   --fit-color-primary-active: #024c74;
+    +   --fit-color-primary-active: #024c74;    
+    -   --fit-color-on-primary: #ffffff;
+    +   --fit-color-on-primary: #ffffff;    
+    -   --fit-control-height-md: 36px;
+    +   --fit-control-height-md: 36px;    
+    -   --fit-radius-sm: 4px;
+    +   --fit-radius-sm: 4px;    
+    -   --fit-radius-md: 6px;
+    +   --fit-radius-md: 6px;    
+    -   --fit-radius-card: 10px;
+    +   --fit-radius-card: 10px;    
+    -   --fit-radius-dialog: 12px;
+    +   --fit-radius-dialog: 12px;    
+      }
+
+      248 |           return texts[texts.length - 1] ?? ''
+      249 |         })
+    > 250 |   expect(copied.trim()).toBe(expectedCss.trim())
+          |                         ^
+      251 |
+      252 |   // copied 态 1.5s 后自动复位
+      253 |   await expect(copyButton).toHaveText('复制 CSS Variables', { timeout: 5_000 })
+        at H:\MyCodeSpace\FitUI\.worktrees\d05\v2\tests\e2e\docs\d05.spec.ts:250:25
+
+    Error Context: ..\..\test-results\e2e-docs-d05-复制-CSS-Variables：剪贴板文本与预览一致，copied-态自动复位-chromium-desktop-1440-retry1\error-context.md
+
+    Error Context: ..\..\test-results\e2e-docs-d05-复制-CSS-Variables：剪贴板文本与预览一致，copied-态自动复位-chromium-desktop-1440-retry1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-docs-d05-复制-CSS-Variables：剪贴板文本与预览一致，copied-态自动复位-chromium-desktop-1440-retry1\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-docs-d05-复制-CSS-Variables：剪贴板文本与预览一致，copied-态自动复位-chromium-desktop-1440-retry1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium-desktop-1440] › ..\..\tests\e2e\docs\d05.spec.ts:229:1 › 复制 CSS Variables：剪贴板文本与预览一致，copied 态自动复位 
+  8 passed (1.5m)
+undefined
+H:\MyCodeSpace\FitUI\.worktrees\d05\v2\internal\testing:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command "playwright" not found
