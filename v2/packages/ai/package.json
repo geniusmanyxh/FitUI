@@ -26,6 +26,10 @@
     "./theme": "./src/theme.ts",
     "./bubble": "./src/bubble/index.ts",
     "./bubble/style.css": "./src/bubble/style/index.css",
+    "./bubble-list": "./src/bubble-list/index.ts",
+    "./bubble-list/style.css": "./src/bubble-list/style/index.css",
+    "./chat": "./src/chat/index.ts",
+    "./chat/style.css": "./src/chat/style/index.css",
     "./markdown": "./src/markdown/index.ts",
     "./markdown/style.css": "./src/markdown/style/index.css",
     "./prompts": "./src/prompts/index.ts",
@@ -59,6 +63,16 @@
         "import": "./dist/bubble/index.js"
       },
       "./bubble/style.css": "./dist/bubble/style.css",
+      "./bubble-list": {
+        "types": "./dist/bubble-list/index.d.ts",
+        "import": "./dist/bubble-list/index.js"
+      },
+      "./bubble-list/style.css": "./dist/bubble-list/style.css",
+      "./chat": {
+        "types": "./dist/chat/index.d.ts",
+        "import": "./dist/chat/index.js"
+      },
+      "./chat/style.css": "./dist/chat/style.css",
       "./markdown": {
         "types": "./dist/markdown/index.d.ts",
         "import": "./dist/markdown/index.js"

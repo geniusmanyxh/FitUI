@@ -74,10 +74,29 @@ const loading = ref(false)
 let controller: AbortController | null = null
 let seed = 0
 
+// abort-aware delay：abort 时 clearTimeout 并立即 resolve，不留悬空计时器
+function delay(ms: number, signal: AbortSignal): Promise<void> {
+  return new Promise((resolve) => {
+    if (signal.aborted) {
+      resolve()
+      return
+    }
+    const timer = setTimeout(() => {
+      signal.removeEventListener('abort', onAbort)
+      resolve()
+    }, ms)
+    function onAbort() {
+      clearTimeout(timer)
+      resolve()
+    }
+    signal.addEventListener('abort', onAbort, { once: true })
+  })
+}
+
 // 内联模拟流：timer 逐段增量。业务侧把这里替换为真实模型请求（SSE / fetch 流）。
 async function* mockReply(signal: AbortSignal): AsyncGenerator<string> {
   for (const chunk of ['你好', '，我是', ' AI 助手', '，有什么可以帮你？']) {
-    await new Promise((resolve) => setTimeout(resolve, 80))
+    await delay(80, signal)
     if (signal.aborted) return
     yield chunk
   }

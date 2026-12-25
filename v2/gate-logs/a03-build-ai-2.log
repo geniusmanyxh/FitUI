@@ -1,0 +1,6 @@
+
+> fitui-v2-workspace@ build:ai H:\MyCodeSpace\FitUI\.worktrees\a03\v2
+> node internal/build/bin/build.mjs ai
+
+[build] @geniusmanyxh/fit-ai: 生成 6 个组件入口
+[build] @geniusmanyxh/fit-ai: 构建完成（6 个组件）
