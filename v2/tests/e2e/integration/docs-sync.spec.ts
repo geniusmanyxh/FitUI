@@ -4,7 +4,7 @@ import type { Page } from '@playwright/test'
 import { expect, test } from '../../../internal/testing/src/playwright/index'
 
 // 场景 14+15（计划 13.4）：文档演示与 props 调试 / 文档分类隔离 —— 跨组件组合：
-// 与 docs.spec 的假路由演示不同，此处经 __FIT_DEMO_BASE__ 指向真实 playground（5338），
+// 与 docs.spec 的假路由演示不同，此处经 __FIT_DEMO_BASE__ 指向真实 playground（默认 5303），
 // 验证 DemoPanel 属性命令真实传导到 FitConfigProvider（primaryColor → 按钮背景）、
 // 重置回默认、真实源码/独立打开，以及站点主题联动真实 iframe 与基础/AI 分类隔离。
 // docs 产物由 global-setup.ts 一次构建；本文件仅启动 preview（5335）。
@@ -12,7 +12,9 @@ import { expect, test } from '../../../internal/testing/src/playwright/index'
 const repoRoot = fileURLToPath(new URL('../../..', import.meta.url))
 const DOCS_PORT = 5335
 const DOCS_URL = `http://localhost:${DOCS_PORT}`
-const DEMO_BASE = `http://localhost:${process.env.FIT_TEST_PORT ?? 5338}`
+// 默认值必须与 internal/testing playwright config 的 webServer 端口（FIT_TEST_PORT ?? 5303）
+// 一致：verify 不注入 FIT_TEST_PORT 时，5338（Q01 开发端口）会导致 iframe 指向无服务端口。
+const DEMO_BASE = `http://localhost:${process.env.FIT_TEST_PORT ?? 5303}`
 
 test.use({ baseURL: DOCS_URL })
 
