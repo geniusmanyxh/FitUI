@@ -615,4 +615,17 @@ form-item.test.ts（5 条）：
   在无匹配 trigger 规则时把 `internalMessage` 置空，导致 change 触发的错误在 blur
   时被清除并引发布局位移（预存 C04 行为）。form-input.spec 以 `nameInput.blur()`
   规避；建议 Lead 评估是否保留跨 trigger 错误。
+- **O-2（环境观察项，立案交 Lead，不自修）**：集成全量首轮 docs-sync.spec.ts:76
+  （场景 14）在 webkit-mobile-390 出现 1 次 flaky（重试通过）。trace 网络层实证：
+  5335 vitepress preview 对源码 chunk（assets/chunks/basic.BU4rcLp4.js）瞬时
+  「Could not connect to server」（netstat 见 ::1 IPv6 TIME_WAIT 残留），
+  DemoFrame `?raw` 动态 import 失败进入「源码加载失败+重试」错误态（设计行为），
+  整测试重试自愈。非组件缺陷、未放宽断言；apps/docs preview 服务稳定性超出
+  Q01 允许路径，留待 Lead 评估（详见 Q01-report.md）。
+- **O-3（环境观察项，立案交 Lead，不自修）**：全量 e2e 唯一 flaky——
+  firefox-tablet-768 c03.spec.ts:11（Card 点击计数）首跑 beforeEach goto 30s
+  超时且 teardown 超时、页面快照为空、首跑墙钟 45.5m（worker 进程饥饿特征），
+  重试 6.1s 通过；定向单跑 8 passed（1.0m）无重试。根因为兄弟 worktree 并行
+  全量负载（阶段 2 起已知 firefox-tablet fixture-host 高负载观察项），非组件
+  缺陷、未放宽断言；建议完整矩阵串行窗口执行（详见 Q01-report.md §5.3）。
 - **待 C11**：Select/CodeBlock 17 条 + 对应集成场景 Select 部分，合并后复核。

@@ -1,0 +1,225 @@
+# Q01 报告 — 基础组件全量 E2E 与迁移对照矩阵
+
+## 一、任务信息
+
+- 分支：`fit2/q01-e2e`（worktree `.worktrees/q01`，base `8e66a7d`）
+- 端口：dev 5118 / test 5338 / gallery_test 5348（docs preview 5335）
+- 提交链（旧→新）：
+  1. `ccedd02` feat(test): 集成宿主与场景 1（Provider 尺寸继承 × 分组禁用传导 × 加载拦截）
+  2. `97efae6` feat(test): 场景 2+3 Form×Input/InputNumber/Switch 校验重置与 IME 组合输入
+  3. `1afec94` feat(test): 场景 5+6+7 Drawer/Dialog 嵌套焦点与 Dropdown 外部点击
+  4. `349e9f0` feat(test): 场景 8-11 Table 分页/Tabs 键盘/Message 生命周期/嵌套主题
+  5. `940dbbd` feat(test): globalSetup 一次构建 docs 共享 + 场景 14-15 真实 playground 演示
+  6. `d7ebf1e` docs(superpowers): 迁移矩阵 332 条逐条审计 + 43 导出核对 + 差异/缺口清单
+  7. `59c0cd8` fix(test): message-lifecycle 宿主下移按钮行避开顶部居中消息遮挡
+  8. `89a7eac` fix(test): globalSetup 门控改用 filteredProjects，修复 a11y/visual
+     单独运行仍构建 docs（第二轮 a11y 复跑发现，见 §4.3）
+- 改动范围：仅 `v2/tests/e2e/**`、`v2/playwright.config.ts`（仅新增 `globalSetup`
+  字段，Lead 预批准例外）、本报告与 `Q01-migration-matrix.md`。未触碰组件源码、
+  生成器、`internal/testing`、apps/docs、锁文件与视觉基准 PNG。
+
+## 二、迁移矩阵审计结论
+
+详见 `Q01-migration-matrix.md`（332 行逐条 + 43 导出核对表）。
+
+- **332 条旧用例 = 315 闭环（等价/改名/破坏替代）+ 17 待 C11**（Select 13 +
+  CodeBlock 4，C11 未合并，不计缺口）。
+- **43 公开导出 = 41 已映射入 `ui/src/index.ts` + 2 待 C11**（FitSelect/FitCodeBlock）。
+- 与任务报告差异清单（矩阵 §三）：C01 无对照表（Q01 自建 22 条映射并补记
+  circle/round/link、icon color/spin 移除说明）；C04 用例名为转述非原文（语义一致，
+  矩阵以原文为准）；C11 无报告（17 条标待复核）；C05/C02 两处疑点核验为实非差异。
+- 缺口闭环：G-1 icon currentColor 继承原无替代测试，Q01 已补
+  e2e `gallery.spec.ts:L73` 断言闭环；G-2 纯移除能力（button circle/round/link、
+  icon spin、divider content）已在矩阵补记，建议 R01 迁移指南集中披露。
+
+## 三、15 关键场景覆盖表（计划 13.4）
+
+集成 spec 位于 `v2/tests/e2e/integration/`，共享宿主
+`fixtures/integration/host.html`（docs-sync 除外，走真实 docs preview + playground）。
+浏览器矩阵 3（chromium/firefox/webkit）× 视口 4（1440/1280/768/390）= 12 项目；
+13 条集成用例 × 12 = 156 实例。
+
+| 场景 | 计划 13.4               | 覆盖定位                                       | 说明                                                        |
+| ---- | ----------------------- | ---------------------------------------------- | ----------------------------------------------------------- |
+| 1    | Button 禁用和加载       | integration/button-group.spec.ts:10            | Provider 尺寸继承 × 分组禁用传导 × 加载拦截与恢复           |
+| 2    | Input 中文输入法        | integration/form-input.spec.ts:48              | composition 期间不更新 model 不触发校验                     |
+| 3    | Form 校验及重置         | integration/form-input.spec.ts:15 / :82 / :107 | 校验触发/失败汇总/clearValidate、resetFields、disabled 传导 |
+| 4    | Select 搜索、选择、清空 | 待 C11                                         | Select 未合并，留待 Lead 合并后接线（不计缺口）             |
+| 5    | Dialog 焦点循环         | integration/overlay-form.spec.ts:11            | 与场景 6 同 spec 组合覆盖                                   |
+| 6    | Drawer 和 Dialog 嵌套   | integration/overlay-form.spec.ts:11            | 焦点圈定/ESC 顶层/滚动锁/焦点还原                           |
+| 7    | Dropdown 外部点击关闭   | integration/dropdown-overlay.spec.ts:10        | Dialog 内 Dropdown：外部点击只关菜单、ESC 顶层、command     |
+| 8    | Table 排序、选择和分页  | integration/table-pagination.spec.ts:10        | 跨页排序、跨页选择保留、sizes 重算切片                      |
+| 9    | Tabs 键盘切换           | integration/tabs-keyboard.spec.ts:10           | 跳过禁用、焦点进出面板、切换保留输入                        |
+| 10   | Message 自动销毁        | integration/message-lifecycle.spec.ts:10       | Dialog 确认自动销毁、常驻存活、closeAll、z-index 挂载序     |
+| 11   | 暗黑模式及局部主题      | integration/theme-nested.spec.ts:10            | ConfigProvider 嵌套暗色子树/亮色覆盖/Host 与 Dialog 继承    |
+| 12   | AI 流式更新             | Q02 范围                                       | 非本任务                                                    |
+| 13   | AI 发送与停止           | Q02 范围                                       | 非本任务                                                    |
+| 14   | 文档 Props 调试源码同步 | integration/docs-sync.spec.ts:76               | 真实 playground：primaryColor 实时传导/重置/源码/独立打开   |
+| 15   | 文档分类隔离            | integration/docs-sync.spec.ts:121              | 基础/AI 侧栏隔离 + 站点暗色同步真实 iframe                  |
+
+已有组件级覆盖的场景做跨组件组合而非重复（如场景 5/6 合并为 Drawer 内 Form +
+内层 Dialog 的组合焦点链路）。
+
+## 四、globalSetup 优化与耗时对比
+
+优化内容（`940dbbd`）：
+
+- 新增 `v2/tests/e2e/global-setup.ts`：docs 产物一次构建（spawnSync 显式
+  `encoding: 'utf-8'`、检查退出码、注入 LANG/LC_ALL），仅当选中 e2e 项目
+  （chromium-/firefox-/webkit- 前缀）时构建；a11y/visual 单独运行跳过
+  （门控实现经第二轮自检修正，见 §4.3）。
+- `v2/playwright.config.ts` 仅新增 `globalSetup` 字段。
+- `docs.spec.ts` 删除 beforeAll 重复构建，改用共享 dist（仅起 preview）。
+
+### 4.1 受控计时对比（本机实测，同机同 worktree 串行）
+
+方法：同一 HEAD 下仅切换 docs 构建策略——「优化前」检出 `349e9f0` 版
+`docs.spec.ts` + `playwright.config.ts`（beforeAll 每项目重复 build，无
+globalSetup），跑 docs.spec × 12 项目；随后还原 HEAD（globalSetup 一次构建），
+同过滤复跑。两侧均 120 用例全绿、无重试，日志
+`v2/gate-logs/q01-docs-before.log` / `q01-docs-after.log`。
+
+| 策略                           | docs 构建次数 | 构建耗时      | docs.spec × 12 项目墙钟 | 判决              |
+| ------------------------------ | ------------- | ------------- | ----------------------- | ----------------- |
+| 优化前（beforeAll 每项目构建） | 12            | 每项目内联    | **10.3m（618s）**       | 120 passed 无重试 |
+| 优化后（globalSetup 一次构建） | 1             | 11.7s（实测） | **6.6m（396s）**        | 120 passed 无重试 |
+
+**净节省 222s（3.7m，-36.0%）**，即消除 11 次重复 docs build 的开销。
+
+### 4.2 全量口径
+
+- 全量优化后实测见 §五：**1848 实例（1847 passed + 1 flaky）/ 1.9h**。
+  **负载口径注明**：本轮全量与兄弟 worktree D03 全量 e2e、Lead C11 静态链
+  **并行执行**，机器高负载（flaky 首跑墙钟被拉长至 45.5m，见 §5.3），
+  1.9h 不是空载墙钟，不能与 4A 基线直接同比。
+- 优化前全量未在本轮重跑（成本约 1h）；参考 Lead 提供的阶段 4A 基线
+  **1692 条 / 59.7m（优化前）**，按 §4.1 受控差值外推：优化消除约 3.7m 重复
+  构建开销（本轮全量实例数 1848 = 1692 + 156 集成新增）。**此对照为基线外推
+  口径，非本轮同机实测**，以 §4.1 受控对比与 §五实测为准。
+
+### 4.3 门控缺陷发现与修复（第二轮自检闭环，`89a7eac`）
+
+- **发现**：首轮全量 `pnpm test:a11y`（153 passed / 2.5m，证据留存
+  `q01-a11y-gatebug.log`）日志头部出现「docs 构建完成，用时 13.9s」——
+  a11y 单独运行仍触发 docs 构建，门控未生效。
+- **根因（Playwright 1.66 源码实证）**：globalSetup 收到的 `config.projects`
+  恒为**全量项目**（不受 `--project` 过滤，runner/index.js `createGlobalSetupTask`
+  传入未过滤 FullConfig）；过滤结果挂在公开字段 `config.filteredProjects`
+  （types/test.d.ts:2252）。原门控用 `config.projects` 判断，恒命中 e2e 项目。
+- **修复**：改用 `config.filteredProjects`（仅 `global-setup.ts`，允许路径内）。
+- **双分支定向验证**：a11y 子集单跑日志头「未选中 e2e 项目，跳过 docs 构建」
+  （`q01-gate-a11y.log`，1 passed）；e2e 子集单跑正常构建 14.2s
+  （`q01-gate-e2e.log`，1 passed）。修复后全量 a11y 复跑 **153 passed（2.1m）**
+  且跳过构建（`q01-a11y.log`）。
+- **对已消费全量 e2e 证据的影响**：无。全量 e2e 选中全部 12 个 e2e 项目，
+  修复前后均触发一次构建，§五判决继续有效。
+
+## 五、全量复跑结果
+
+全量 `pnpm test:e2e`（12 项目全矩阵，日志 `v2/gate-logs/q01-e2e-full.log`）：
+**1847 passed / 1 flaky / 0 failed（1.9h）**，globalSetup docs 一次构建 12.9s。
+1848 实例 = 既有 1692 + 本轮集成新增 156。负载口径见 §4.2（与 D03 全量 e2e、
+Lead C11 静态链并行，非空载墙钟）。唯一 flaky 判决见 §5.3。
+
+### 5.1 首轮集成全量 3 失败：根因与修复（已闭环）
+
+首轮 12 项目集成全量（`v2/gate-logs/q01-integration-all.log`）：
+**152 passed / 3 failed / 1 flaky（14.3m）**。3 失败均为
+`message-lifecycle.spec.ts:10` 在 chromium/firefox/webkit 的 mobile-390：
+
+- **根因（call log 实证）**：390px 视口下 `.fit-message-host` 顶部居中
+  （fixed top:20）的「待办提醒」常驻消息遮挡页首按钮行，第二次点击
+  `ig-msg-persistent` 被消息子树拦截指针（Playwright 报
+  `<div class="fit-message…> intercepts pointer events`）。桌面/平板视口消息
+  宽度不足以覆盖按钮，故仅 mobile-390 三端失败。属**测试宿主布局问题**，
+  非组件缺陷（顶部居中消息遮挡页面顶部内容是设计位置行为）。
+- **修复（`59c0cd8`，仅宿主布局）**：`fixtures/integration/host.html` 的
+  `.ig-msg` 场景加 `padding-top: 120px` 下移按钮行，避开消息带。未改组件源码、
+  未放宽断言。
+- **定向复跑取证**：三端 mobile-390 复跑 **3 passed（56.3s）无重试**
+  （`v2/gate-logs/q01-msg-fix.log`）。
+
+### 5.2 首轮 1 flaky：根因说明（立案观察，不放宽断言）
+
+`docs-sync.spec.ts:76`（场景 14）webkit-mobile-390 首跑失败、重试通过：
+
+- **根因（trace 网络层实证）**：失败瞬间 5335 vitepress preview 对源码 chunk
+  `assets/chunks/basic.BU4rcLp4.js` 返回「Could not connect to server」
+  （netstat 见 `::1` IPv6 TIME_WAIT 残留，preview 进程刚被相邻 spec 的
+  taskkill /T 结束、端口短暂不稳）。DemoFrame 的 `?raw` 动态 import 失败 →
+  进入「源码加载失败 + 重试」错误态（**设计行为**），断言
+  `toContainText('FitConfigProvider')` 如实失败；整测试重试后 preview 稳定，
+  自愈通过。
+- **判决**：非组件缺陷、非断言问题，不放宽断言、不加重试掩盖。立案 **O-2**
+  环境观察项（apps/docs preview 服务稳定性，超出 Q01 允许路径），交 Lead
+  评估（如 preview 复用/健康检查加固）。矩阵 §四已同步勘误。
+
+### 5.3 全量唯一 flaky：firefox-tablet-768 Card 用例（高负载环境项，立案 O-3）
+
+`c03.spec.ts:11`「Card 点击计数与完整插槽结构」firefox-tablet-768 首跑失败、
+重试通过（`q01-e2e-full.log` L954-955）：
+
+- **现场证据**：首跑记录墙钟 **45.5m**（30s 超时用例被拉长到 45 分钟量级，
+  说明 worker 进程遭宿主机资源饥饿/挂起，而非页面行为慢）；
+  `beforeEach` 的 `page.goto('/')` 30s 超时，且 **context teardown 也超时**、
+  error-context 页面快照为**空**（画廊页根本没加载出来）。同 spec 其余 7 条
+  与重试 #1（6.1s）均正常。
+- **根因判决**：本轮全量与兄弟 worktree D03 全量 e2e + Lead C11 静态链并行，
+  宿主机高负载导致 firefox worker 进程饥饿；与阶段 2 起已知的
+  firefox-tablet fixture-host 高负载观察项一致。**非组件缺陷、非断言问题**。
+- **定向单跑取证（禁重跑全量，仅单 spec）**：
+  `--project=firefox-tablet-768 c03.spec.ts` 单跑 **8 passed（1.0m）无重试**，
+  目标用例 5.4s（`v2/gate-logs/q01-c03-flaky.log`）。
+- **处置**：不放宽断言、不加重试掩盖；立案 **O-3** 环境观察项交 Lead
+  （建议全量矩阵避开兄弟 worktree 并行窗口，或 Lead 串行执行完整矩阵）。
+
+## 六、实现观察项立案（交 Lead，不自修）
+
+- **O-1**：`form-item.vue` `validate(trigger)` 在无匹配 trigger 规则时把
+  `internalMessage` 置空，导致 change 触发的错误在 blur 时被清除并引发布局
+  位移（预存 C04 行为）。`form-input.spec` 以 `nameInput.blur()` 规避取证；
+  建议 Lead 评估是否保留跨 trigger 错误。
+- **O-2**：见 §5.2，docs preview 瞬时连接失败致场景 14 一次 flaky。
+- **O-3**：见 §5.3，firefox-tablet-768 fixture-host 高负载敏感（阶段 2 起已知
+  观察项），并行负载下 worker 进程饥饿致 1 次 flaky；建议全量矩阵串行窗口执行。
+
+## 七、两轮自检证据
+
+- **第一轮（逐提交门禁 + 定向复跑）**：每个提交前 `pnpm lint`、
+  `pnpm format:check`、`pnpm typecheck` 全绿；新文件先经
+  `pnpm exec oxfmt <绝对路径>`；集成 12 项目全量取证
+  `q01-integration-all.log`（152/3/1），失败根因定位后宿主修复 `59c0cd8`，
+  三端定向复跑 `q01-msg-fix.log`（3 passed 无重试）。
+- **第二轮（全量判决 + 门禁复核）**：受控计时 `q01-docs-before.log` /
+  `q01-docs-after.log`；全量 `pnpm test:e2e` 落盘 `q01-e2e-full.log`；
+  `pnpm test:a11y` 复跑落盘 `q01-a11y.log`（验证 globalSetup 门控跳过日志）；
+  最终门禁复核落盘 `q01-gates.log`。所有日志位于 `v2/gate-logs/`
+  （gitignore，不入库），判决数字见 §四/§五。
+
+第二轮实测判决（全部已消费磁盘日志，无遗留后台进程）：
+
+| 项目                                     | 结果                          | 日志（v2/gate-logs/）                             |
+| ---------------------------------------- | ----------------------------- | ------------------------------------------------- |
+| 全量 pnpm test:e2e（12 项目）            | 1847 passed / 1 flaky（1.9h） | q01-e2e-full.log                                  |
+| flaky 定向单跑（firefox-tablet-768 c03） | 8 passed（1.0m）无重试        | q01-c03-flaky.log                                 |
+| docs 受控计时 优化前                     | 120 passed（10.3m）           | q01-docs-before.log                               |
+| docs 受控计时 优化后                     | 120 passed（6.6m）            | q01-docs-after.log                                |
+| 全量 pnpm test:a11y（修复后）            | 153 passed（2.1m）跳过 build  | q01-a11y.log（首轮缺陷证据 q01-a11y-gatebug.log） |
+| 门控双分支定向验证                       | a11y 跳过 / e2e 构建 14.2s    | q01-gate-a11y.log / q01-gate-e2e.log              |
+| lint / format:check / typecheck          | 全绿（exit 0）                | q01-gates.log                                     |
+
+第二轮自检发现并闭环 1 项缺陷：globalSetup 门控失效（§4.3，`89a7eac`），
+修复后 a11y 全量复跑与双分支验证均绿；全量 e2e 证据不受影响（§4.3 末条）。
+
+## 八、留待项清单（供 Lead / R01）
+
+1. **待 C11**：Select 13 + CodeBlock 4 = 17 条旧用例复核；场景 4
+   （Select 搜索/选择/清空）与 Form+Input+Select 集成的 Select 部分接线。
+2. **O-1**：form-item 跨 trigger 错误清除行为，Lead 判决是否修复。
+3. **O-2**：apps/docs preview（5335）稳定性加固，Lead 评估。
+4. **O-3**：firefox-tablet-768 高负载敏感（阶段 2 起已知），完整矩阵建议
+   Lead 串行窗口执行，避免兄弟 worktree 并行负载。
+5. **G-2 / 破坏性变更披露**：button circle/round/link、icon spin、
+   divider content 纯移除 + 矩阵各「破坏替代」条目，R01 迁移指南集中披露。
+
+状态：**READY_FOR_REVIEW**（最终 SHA 见本报告提交；所有测试证据均已消费落盘）。
