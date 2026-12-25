@@ -3,10 +3,12 @@ import { fileURLToPath } from 'node:url'
 import { expect, test } from '../../../internal/testing/src/playwright/index'
 
 // D01 文档壳验收：布局尺寸 / 导航隔离 / 分区搜索 / DemoFrame 协议 / 响应式。
-// 文档站自行 build + preview（5335），Playground 演示用 route 假页面按协议应答。
+// 文档站自行 build + preview（默认 5335），Playground 演示用 route 假页面按协议应答。
+// 预览端口可经 FIT_DOCS_PREVIEW_PORT 覆盖：5335 已被 C10 复用为测试端口（AGENTS.md 端口表），
+// 兄弟 worktree 并行跑 docs e2e 时会互撞 5335（D03 第二轮全量实测）。D03 基建修复，不改断言。
 
 const repoRoot = fileURLToPath(new URL('../../..', import.meta.url))
-const DOCS_PORT = 5335
+const DOCS_PORT = Number(process.env.FIT_DOCS_PREVIEW_PORT ?? 5335)
 const DOCS_URL = `http://localhost:${DOCS_PORT}`
 
 test.use({ baseURL: DOCS_URL })

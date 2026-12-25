@@ -7,10 +7,11 @@ import { expect, test } from '../../../internal/testing/src/playwright/index'
 // D03 总览验收：组件链接可达 / 子组件锚点 / 分区搜索限定 / 分类隔离回归。
 // 文档站自行 build + preview，Playground 演示用 route 假页面按协议应答。
 // 端口偏差：任务卡指定 5357，但本机该端口被 Windows http.sys（WSD，PID 4）
-// 保留（bind 返回 EACCES），改用 5358；详见 D03-report.md。
+// 保留（bind 返回 EACCES）；5358 为 D04 分配预览端口（AGENTS.md 端口表），
+// 为避免远期互撞改用未分配的 5356。详见 D03-report.md。
 
 const repoRoot = fileURLToPath(new URL('../../..', import.meta.url))
-const DOCS_PORT = 5358
+const DOCS_PORT = 5356
 const DOCS_URL = `http://localhost:${DOCS_PORT}`
 
 // 期望清单直接消费生成产物 manifest.json（禁手写重复清单）。
