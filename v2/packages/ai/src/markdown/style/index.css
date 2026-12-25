@@ -1,0 +1,146 @@
+/**
+ * FitAiMarkdown 样式：语义 token 明暗自适应（data-fit-theme 驱动）。
+ * 高亮配色映射既有语义色变量（与 C11 CodeBlock 同一套映射），禁自创色值。
+ */
+.fit-ai-markdown {
+  color: var(--fit-color-text-primary);
+  font-family: var(--fit-font-family);
+  font-size: var(--fit-font-size-body);
+  line-height: var(--fit-line-height-body);
+  overflow-wrap: break-word;
+}
+
+/* ---------- 块级排版 ---------- */
+.fit-ai-markdown__block > :first-child {
+  margin-top: 0;
+}
+.fit-ai-markdown__block > :last-child {
+  margin-bottom: 0;
+}
+.fit-ai-markdown__block p {
+  margin: 0 0 var(--fit-space-8);
+}
+.fit-ai-markdown__block h1,
+.fit-ai-markdown__block h2 {
+  margin: var(--fit-space-16) 0 var(--fit-space-8);
+  font-size: var(--fit-font-size-title);
+  line-height: var(--fit-line-height-title);
+}
+.fit-ai-markdown__block h3,
+.fit-ai-markdown__block h4,
+.fit-ai-markdown__block h5,
+.fit-ai-markdown__block h6 {
+  margin: var(--fit-space-12) 0 var(--fit-space-8);
+  font-size: var(--fit-font-size-body);
+  line-height: var(--fit-line-height-body);
+}
+.fit-ai-markdown__block ul,
+.fit-ai-markdown__block ol {
+  margin: 0 0 var(--fit-space-8);
+  padding-left: var(--fit-space-20);
+}
+.fit-ai-markdown__block blockquote {
+  margin: 0 0 var(--fit-space-8);
+  padding: var(--fit-space-4) var(--fit-space-12);
+  border-left: var(--fit-border-width) solid var(--fit-color-border);
+  color: var(--fit-color-text-secondary);
+}
+.fit-ai-markdown__block hr {
+  margin: var(--fit-space-12) 0;
+  border: 0;
+  border-top: var(--fit-border-width) solid var(--fit-color-border);
+}
+.fit-ai-markdown__block table {
+  margin: 0 0 var(--fit-space-8);
+  border-collapse: collapse;
+}
+.fit-ai-markdown__block th,
+.fit-ai-markdown__block td {
+  padding: var(--fit-space-4) var(--fit-space-8);
+  border: var(--fit-border-width) solid var(--fit-color-border);
+}
+.fit-ai-markdown__block th {
+  background: var(--fit-color-bg-page);
+}
+.fit-ai-markdown__block img {
+  max-width: 100%;
+  border-radius: var(--fit-radius-sm);
+}
+
+/* ---------- 链接与行内代码 ---------- */
+.fit-ai-markdown__block a {
+  color: var(--fit-color-primary);
+  text-decoration: underline;
+}
+.fit-ai-markdown__block a:hover {
+  color: var(--fit-color-primary-hover);
+}
+.fit-ai-markdown__block a:focus-visible {
+  outline: var(--fit-focus-ring-width) solid var(--fit-color-primary);
+  outline-offset: var(--fit-focus-ring-offset);
+}
+.fit-ai-markdown__block code {
+  padding: 0 var(--fit-space-4);
+  border-radius: var(--fit-radius-sm);
+  background: var(--fit-color-bg-page);
+  font-family: var(--fit-font-family-code);
+  font-size: var(--fit-font-size-aux);
+}
+
+/* ---------- 代码块（加载前等宽纯文本降级同结构） ---------- */
+.fit-ai-markdown__pre {
+  margin: 0 0 var(--fit-space-8);
+  padding: var(--fit-space-12);
+  border: var(--fit-border-width) solid var(--fit-color-border);
+  border-radius: var(--fit-radius-md);
+  background: var(--fit-color-bg-page);
+  overflow-x: auto;
+  font-family: var(--fit-font-family-code);
+  font-size: var(--fit-font-size-aux);
+  line-height: var(--fit-line-height-body);
+}
+.fit-ai-markdown__pre:last-child {
+  margin-bottom: 0;
+}
+.fit-ai-markdown__pre:focus-visible {
+  outline: var(--fit-focus-ring-width) solid var(--fit-color-primary);
+  outline-offset: var(--fit-focus-ring-offset);
+}
+.fit-ai-markdown__code {
+  font-family: inherit;
+  white-space: pre;
+}
+.fit-ai-markdown__line {
+  display: block;
+}
+
+/* ---------- 高亮语义色（明暗两套由语义变量自动切换） ---------- */
+.fit-ai-markdown__token--plain {
+  color: var(--fit-color-text-primary);
+}
+.fit-ai-markdown__token--comment {
+  color: var(--fit-color-text-secondary);
+  font-style: italic;
+}
+.fit-ai-markdown__token--keyword {
+  color: var(--fit-color-primary);
+}
+.fit-ai-markdown__token--string {
+  color: var(--fit-color-success);
+}
+.fit-ai-markdown__token--number {
+  color: var(--fit-color-warning);
+}
+.fit-ai-markdown__token--function,
+.fit-ai-markdown__token--property {
+  color: var(--fit-color-info);
+}
+.fit-ai-markdown__token--tag {
+  color: var(--fit-color-danger);
+}
+.fit-ai-markdown__token--attr {
+  color: var(--fit-color-warning);
+}
+.fit-ai-markdown__token--punctuation {
+  color: var(--fit-color-text-secondary);
+}
