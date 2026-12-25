@@ -24,6 +24,10 @@
     "./vite": "./src/vite/index.ts",
     "./style": "./src/style.ts",
     "./theme": "./src/theme.ts",
+    "./bubble": "./src/bubble/index.ts",
+    "./bubble/style.css": "./src/bubble/style/index.css",
+    "./markdown": "./src/markdown/index.ts",
+    "./markdown/style.css": "./src/markdown/style/index.css",
     "./package.json": "./package.json"
   },
   "publishConfig": {
@@ -46,6 +50,16 @@
       },
       "./style": "./dist/style.css",
       "./theme": "./dist/theme.css",
+      "./bubble": {
+        "types": "./dist/bubble/index.d.ts",
+        "import": "./dist/bubble/index.js"
+      },
+      "./bubble/style.css": "./dist/bubble/style.css",
+      "./markdown": {
+        "types": "./dist/markdown/index.d.ts",
+        "import": "./dist/markdown/index.js"
+      },
+      "./markdown/style.css": "./dist/markdown/style.css",
       "./package.json": "./package.json"
     }
   },
