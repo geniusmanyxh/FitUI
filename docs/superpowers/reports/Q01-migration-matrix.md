@@ -10,10 +10,12 @@
 - **等价**：行为保留（含 `f-*`→`fit-*`、状态类归 `is-*` 的纯类名改名）。
 - **改名**：prop/事件/插槽改名，行为保留，有替代测试。
 - **破坏替代**：破坏性变更（移除/语义改变），有替代测试或明确移除说明。
-- **待 C11**：Select/CodeBlock 尚未合并，17 条留待 Lead 合并后复核（不计缺口）。
+- **C11 已复核落定**：C11 合并后（merge `829c518`）Select 13 + CodeBlock 4 = 17 条
+  已逐条对照新源码/单测/e2e 落定判决（§二.33/34），无遗留待复核行。
 
-统计：332 条 = **315 闭环**（等价/改名/破坏替代）+ **17 待 C11**。
-43 导出 = 41 已映射入 `ui/src/index.ts` + 2（FitSelect/FitCodeBlock）待 C11。
+统计：332 条 = **332 全闭环**（等价/改名/破坏替代；含 C11 合并后落定的 17 条）。
+43 导出 = **43 全部映射**入 `ui/src/index.ts`（FitSelect L56、FitCodeBlock L16，
+行号为 C11 合并后 HEAD 实测，入口其余行号已同步重核）。
 
 ---
 
@@ -25,47 +27,47 @@
 | --- | --------------- | ----------------- | ------------ | ------------- |
 | 1   | FButton         | FitButton         | index.ts:L10 | ✓             |
 | 2   | FButtonGroup    | FitButtonGroup    | index.ts:L10 | ✓             |
-| 3   | FIcon           | FitIcon           | index.ts:L30 | ✓             |
-| 4   | FTag            | FitTag            | index.ts:L62 | ✓             |
+| 3   | FIcon           | FitIcon           | index.ts:L32 | ✓             |
+| 4   | FTag            | FitTag            | index.ts:L66 | ✓             |
 | 5   | FBadge          | FitBadge          | index.ts:L6  | ✓             |
 | 6   | FAvatar         | FitAvatar         | index.ts:L4  | ✓             |
-| 7   | FDivider        | FitDivider        | index.ts:L20 | ✓             |
-| 8   | FProgress       | FitProgress       | index.ts:L48 | ✓             |
-| 9   | FInput          | FitInput          | index.ts:L32 | ✓             |
-| 10  | FInputNumber    | FitInputNumber    | index.ts:L34 | ✓             |
-| 11  | FTextarea       | FitTextarea       | index.ts:L64 | ✓             |
-| 12  | FSelect         | FitSelect         | —            | 待 C11        |
+| 7   | FDivider        | FitDivider        | index.ts:L22 | ✓             |
+| 8   | FProgress       | FitProgress       | index.ts:L50 | ✓             |
+| 9   | FInput          | FitInput          | index.ts:L34 | ✓             |
+| 10  | FInputNumber    | FitInputNumber    | index.ts:L36 | ✓             |
+| 11  | FTextarea       | FitTextarea       | index.ts:L68 | ✓             |
+| 12  | FSelect         | FitSelect         | index.ts:L56 | ✓             |
 | 13  | FCheckbox       | FitCheckbox       | index.ts:L14 | ✓             |
 | 14  | FCheckboxGroup  | FitCheckboxGroup  | index.ts:L14 | ✓             |
-| 15  | FRadio          | FitRadio          | index.ts:L50 | ✓             |
-| 16  | FRadioGroup     | FitRadioGroup     | index.ts:L50 | ✓             |
-| 17  | FSwitch         | FitSwitch         | index.ts:L56 | ✓             |
-| 18  | FForm           | FitForm           | index.ts:L28 | ✓             |
-| 19  | FFormItem       | FitFormItem       | index.ts:L28 | ✓             |
-| 20  | FTable          | FitTable          | index.ts:L58 | ✓             |
+| 15  | FRadio          | FitRadio          | index.ts:L52 | ✓             |
+| 16  | FRadioGroup     | FitRadioGroup     | index.ts:L52 | ✓             |
+| 17  | FSwitch         | FitSwitch         | index.ts:L60 | ✓             |
+| 18  | FForm           | FitForm           | index.ts:L30 | ✓             |
+| 19  | FFormItem       | FitFormItem       | index.ts:L30 | ✓             |
+| 20  | FTable          | FitTable          | index.ts:L62 | ✓             |
 | 21  | FCard           | FitCard           | index.ts:L12 | ✓             |
-| 22  | FPagination     | FitPagination     | index.ts:L44 | ✓             |
-| 23  | FEmpty          | FitEmpty          | index.ts:L26 | ✓             |
-| 24  | FSkeleton       | FitSkeleton       | index.ts:L54 | ✓             |
-| 25  | FSkeletonItem   | FitSkeletonItem   | index.ts:L54 | ✓             |
-| 26  | FCodeBlock      | FitCodeBlock      | —            | 待 C11        |
-| 27  | FMenu           | FitMenu           | index.ts:L38 | ✓             |
-| 28  | FTabs           | FitTabs           | index.ts:L60 | ✓             |
-| 29  | FTabPane        | FitTabPane        | index.ts:L60 | ✓             |
+| 22  | FPagination     | FitPagination     | index.ts:L46 | ✓             |
+| 23  | FEmpty          | FitEmpty          | index.ts:L28 | ✓             |
+| 24  | FSkeleton       | FitSkeleton       | index.ts:L58 | ✓             |
+| 25  | FSkeletonItem   | FitSkeletonItem   | index.ts:L58 | ✓             |
+| 26  | FCodeBlock      | FitCodeBlock      | index.ts:L16 | ✓             |
+| 27  | FMenu           | FitMenu           | index.ts:L40 | ✓             |
+| 28  | FTabs           | FitTabs           | index.ts:L64 | ✓             |
+| 29  | FTabPane        | FitTabPane        | index.ts:L64 | ✓             |
 | 30  | FBreadcrumb     | FitBreadcrumb     | index.ts:L8  | ✓             |
 | 31  | FBreadcrumbItem | FitBreadcrumbItem | index.ts:L8  | ✓             |
-| 32  | FDropdown       | FitDropdown       | index.ts:L24 | ✓             |
-| 33  | FDropdownMenu   | FitDropdownMenu   | index.ts:L24 | ✓             |
-| 34  | FDropdownItem   | FitDropdownItem   | index.ts:L24 | ✓             |
+| 32  | FDropdown       | FitDropdown       | index.ts:L26 | ✓             |
+| 33  | FDropdownMenu   | FitDropdownMenu   | index.ts:L26 | ✓             |
+| 34  | FDropdownItem   | FitDropdownItem   | index.ts:L26 | ✓             |
 | 35  | FAlert          | FitAlert          | index.ts:L2  | ✓             |
-| 36  | FMessage        | FitMessage        | index.ts:L40 | ✓             |
-| 37  | FNotification   | FitNotification   | index.ts:L42 | ✓             |
-| 38  | FLoading        | FitLoading        | index.ts:L36 | ✓             |
-| 39  | FModal          | FitDialog         | index.ts:L18 | ✓（特例改名） |
-| 40  | FDrawer         | FitDrawer         | index.ts:L22 | ✓             |
-| 41  | FPopover        | FitPopover        | index.ts:L46 | ✓             |
-| 42  | FToolTip        | FitTooltip        | index.ts:L66 | ✓（特例改名） |
-| 43  | FResult         | FitResult         | index.ts:L52 | ✓             |
+| 36  | FMessage        | FitMessage        | index.ts:L42 | ✓             |
+| 37  | FNotification   | FitNotification   | index.ts:L44 | ✓             |
+| 38  | FLoading        | FitLoading        | index.ts:L38 | ✓             |
+| 39  | FModal          | FitDialog         | index.ts:L20 | ✓（特例改名） |
+| 40  | FDrawer         | FitDrawer         | index.ts:L24 | ✓             |
+| 41  | FPopover        | FitPopover        | index.ts:L48 | ✓             |
+| 42  | FToolTip        | FitTooltip        | index.ts:L70 | ✓（特例改名） |
+| 43  | FResult         | FitResult         | index.ts:L54 | ✓             |
 
 新增导出（旧版无，不在 43 基线内）：FitConfigProvider、FitMenuItem、FitSubMenu、
 FitMessageHost、useMessage、FitNotificationHost、useNotification、vLoading、
@@ -557,32 +559,42 @@ form-item.test.ts（5 条）：
 | 4   | disabled item      | breadcrumb.test.ts:L57 | 等价                                        |
 | 5   | item slot          | breadcrumb.test.ts:L72 | 破坏替代：separatorIcon 移除→separator 插槽 |
 
-### 33. FSelect → select（13 条，C11，待合并复核）
+### 33. FSelect → select（13 条，C11 合并后已复核落定）
 
-| #   | 旧用例（原文）             | 新定位 / 替代   | 结论   |
-| --- | -------------------------- | --------------- | ------ |
-| 1   | mount with default         | 待 C11 合并复核 | 待 C11 |
-| 2   | v-model updates (single)   | 待 C11 合并复核 | 待 C11 |
-| 3   | v-model updates (multiple) | 待 C11 合并复核 | 待 C11 |
-| 4   | size classes               | 待 C11 合并复核 | 待 C11 |
-| 5   | disabled state             | 待 C11 合并复核 | 待 C11 |
-| 6   | clearable                  | 待 C11 合并复核 | 待 C11 |
-| 7   | filterable                 | 待 C11 合并复核 | 待 C11 |
-| 8   | remove tag (multiple)      | 待 C11 合并复核 | 待 C11 |
-| 9   | multiple limit             | 待 C11 合并复核 | 待 C11 |
-| 10  | disabled option            | 待 C11 合并复核 | 待 C11 |
-| 11  | grouped options            | 待 C11 合并复核 | 待 C11 |
-| 12  | keyboard navigation        | 待 C11 合并复核 | 待 C11 |
-| 13  | focus and blur events      | 待 C11 合并复核 | 待 C11 |
+旧用例原文 `FSelect/__tests__/select.test.ts:L26-213`；新单测
+`select/__tests__/select.test.ts`（666 行，含旧用例 1-13 逐条对照标注）；
+e2e `tests/e2e/components/c11.spec.ts`。旧用例经 `wrapper.vm` 内部方法驱动
+（selectOption/handleClear/removeTag/navigateOptions），新单测全部改为真实
+DOM 点击/键盘/焦点事件，断言强于旧用例。
 
-### 34. FCodeBlock → code-block（4 条，C11，待合并复核）
+| #   | 旧用例（原文）             | 新定位 / 替代                                                                       | 结论                                                                         |
+| --- | -------------------------- | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| 1   | mount with default         | select.test.ts:L79 根节点 + md 尺寸档 + 占位「请选择」                              | 改名：medium→md、f-select→fit-select（BEM）                                  |
+| 2   | v-model updates (single)   | select.test.ts:L89 真实点击选项 update+change+关闭；e2e c11.spec.ts:L7              | 等价（vm.selectOption→真实点击，增强）                                       |
+| 3   | v-model updates (multiple) | select.test.ts:L106 逐次追加且浮层保持打开；e2e c11.spec.ts:L114                    | 等价（增强）                                                                 |
+| 4   | size classes               | select.test.ts:L130 sm/lg；e2e c11.spec.ts:L106-108 三档                            | 改名：small/large→sm/lg                                                      |
+| 5   | disabled state             | select.test.ts:L139 is-disabled+aria-disabled+点击不展开                            | 等价（增强：类断言→行为断言）                                                |
+| 6   | clearable                  | select.test.ts:L149 悬停显示清空按钮，点击 clear+置空+change                        | 破坏替代：清空按钮常驻→悬停显示（旧 index.vue:L186 showClear 无 hover 条件） |
+| 7   | filterable                 | select.test.ts:L177 输入框存在+真实过滤+无匹配提示；e2e c11.spec.ts:L148（场景 4）  | 等价（增强：存在性→真实过滤）                                                |
+| 8   | remove tag (multiple)      | select.test.ts:L321 点击标签关闭按钮 update+remove-tag                              | 等价（vm.removeTag→真实点击，增强）                                          |
+| 9   | multiple limit             | select.test.ts:L335 超限不截断+阻止新增+已选可取消；e2e c11.spec.ts:L133-145        | 等价（增强：旧仅断言不截断）                                                 |
+| 10  | disabled option            | select.test.ts:L355 点击不更新+aria-disabled                                        | 等价（增强）                                                                 |
+| 11  | grouped options            | select.test.ts:L369 分组标题不可选+子选项可选中；L394 分组过滤                      | 等价（vm 状态→DOM 语义，增强）                                               |
+| 12  | keyboard navigation        | select.test.ts:L412 Arrow/Enter/Esc + L437 Home/End 循环跳禁用；e2e c11.spec.ts:L34 | 等价（vm.navigateOptions→真实键盘，增强）                                    |
+| 13  | focus and blur events      | select.test.ts:L476 FocusEvent focus/blur                                           | 等价                                                                         |
 
-| #   | 旧用例（原文）                     | 新定位 / 替代   | 结论   |
-| --- | ---------------------------------- | --------------- | ------ |
-| 1   | mount 能渲染默认标题与语言         | 待 C11 合并复核 | 待 C11 |
-| 2   | 接受 title、lang、theme 并正确渲染 | 待 C11 合并复核 | 待 C11 |
-| 3   | 语言切换不报错                     | 待 C11 合并复核 | 待 C11 |
-| 4   | 主题切换不报错                     | 待 C11 合并复核 | 待 C11 |
+### 34. FCodeBlock → code-block（4 条，C11 合并后已复核落定）
+
+旧用例原文 `FCodeBlock/__tests__/codeblock.test.ts:L36-101`（shiki mock）；
+新单测 `code-block/__tests__/code-block.test.ts`（自研 highlight tokenizer，
+无 shiki 依赖）；e2e `c11.spec.ts:L269/L297`。
+
+| #   | 旧用例（原文）                     | 新定位 / 替代                                                              | 结论                                                                                    |
+| --- | ---------------------------------- | -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| 1   | mount 能渲染默认标题与语言         | code-block.test.ts:L41 默认标题「代码示例」/js + 原文可见                  | 等价（类名 codeBox→fit-code-block BEM）                                                 |
+| 2   | 接受 title、lang、theme 并正确渲染 | code-block.test.ts:L50 title/language 渲染 + L57 根节点不再输出 data-theme | 破坏替代：lang→language 改名 + theme prop 移除（主题由祖先 data-fit-theme 驱动，见 #4） |
+| 3   | 语言切换不报错                     | code-block.test.ts:L61 language 切换标签更新且原文保留                     | 改名：lang→language                                                                     |
+| 4   | 主题切换不报错                     | code-block.test.ts:L69 主题随 data-fit-theme 明暗切换                      | 破坏替代：theme prop→环境主题（旧 data-theme 属性→祖先 data-fit-theme）                 |
 
 ---
 
@@ -597,8 +609,10 @@ form-item.test.ts（5 条）：
    「should emit update:modelValue event when clicked」；#6「keyboard enter」实为
    「should respond to keyboard events」；#7「accessibility role/aria-checked」实为
    「should have correct aria attributes」。语义一致、无覆盖缺口，本矩阵以原文为准。
-3. **C11 无报告**：Select 13 + CodeBlock 4 = 17 条无对照表，标「待 C11 合并复核」，
-   不计缺口；Form+Input+Select 集成场景的 Select 部分留待 Lead 合并后接线。
+3. **C11 无报告（已消除）**：首轮审计时 C11 未合并、无报告，17 条曾标
+   「待 C11 合并复核」。C11 合并后（merge `829c518`，C11-report.md 已在库）
+   本轮已逐条落定（§二.33/34）；Form×Input×Select 集成场景 Select 部分已接线
+   （form-input.spec.ts「场景 4」用例）。
 4. **核验为实（非差异）**：C05 input#24 旧 prop 确为小写 `describedby`
    （旧 input.test.ts:L247）；C02 progress#5 strokeWidth 断言真实存在
    （progress.test.ts:L139-142）。
@@ -628,4 +642,8 @@ form-item.test.ts（5 条）：
   重试 6.1s 通过；定向单跑 8 passed（1.0m）无重试。根因为兄弟 worktree 并行
   全量负载（阶段 2 起已知 firefox-tablet fixture-host 高负载观察项），非组件
   缺陷、未放宽断言；建议完整矩阵串行窗口执行（详见 Q01-report.md §5.3）。
-- **待 C11**：Select/CodeBlock 17 条 + 对应集成场景 Select 部分，合并后复核。
+- **G-3（C11 破坏性变更，供 R01 披露）**：FitSelect 清空按钮常驻→悬停显示
+  （select.test.ts:L149）；FitCodeBlock `lang`→`language` 改名、`theme` prop
+  移除（主题由祖先 `data-fit-theme` 驱动，code-block.test.ts:L50/L69）。
+- **C11 已闭环**：Select/CodeBlock 17 条已复核落定（§二.33/34）；集成场景
+  Select 部分已接线（form-input.spec.ts「场景 4」用例）。

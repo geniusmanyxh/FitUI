@@ -1,10 +1,11 @@
 import { fileURLToPath } from 'node:url'
 import { expect, test } from '../../../internal/testing/src/playwright/index'
 
-// 场景 2+3（计划 13.4）：Input 中文输入法 / Form 校验及重置 —— 跨组件组合：
-// Form × FitInput（IME composition 守卫）× InputNumber × Switch 校验触发、
-// 失败汇总、resetFields 初始快照、Form disabled 传导。
-// Select 搜索/选择/清空（场景 4）留待 C11 合并后补充（Q01 报告接线点）。
+// 场景 2+3+4（计划 13.4）：Input 中文输入法 / Form 校验及重置 / Select 搜索选择清空
+// —— 跨组件组合：Form × FitInput（IME composition 守卫）× InputNumber × Switch ×
+// FitSelect 校验触发、失败汇总、resetFields 初始快照、Form disabled 传导。
+// Select 部分于 C11 合并后接线（「场景 4」用例，混合表单联动；单组件级搜索/IME
+// 已由 c11.spec.ts 覆盖，此处不重复）。
 //
 // 交互注意：change 触发的错误在输入框 blur 时会被清除（见 Q01 报告观察项 O-1），
 // 错误 <p> 卸载引起布局位移。故点击动作按钮前先 blur 输入框让布局稳定，
@@ -102,6 +103,54 @@ test('Form resetFields：恢复初始快照并清除校验错误', async ({ page
   await expect(page.getByTestId('ig-form-subscribe')).toHaveAttribute('aria-checked', 'true')
   await page.getByTestId('ig-form-submit').click()
   await expect(page.getByTestId('ig-form-result')).toHaveText('校验通过')
+})
+
+test('Form 组合：Select 搜索选择/清空校验、resetFields 快照与 disabled 传导（场景 4）', async ({
+  page,
+}) => {
+  await page.goto(`${hostUrl}?scene=form-input&theme=light`)
+  const select = page.getByTestId('ig-form-city')
+  const combobox = select.getByRole('combobox')
+  const cityState = page.getByTestId('ig-form-city-state')
+  const cityItem = page.locator('.fit-form-item').filter({ has: select })
+  await expect(cityState).toHaveText('bj')
+  // 搜索过滤（场景 4）：输入「上」仅剩上海，选中同步 model 并关闭浮层
+  await combobox.click()
+  await combobox.fill('上')
+  await expect(page.getByRole('option')).toHaveCount(1)
+  await page.getByRole('option', { name: '上海' }).click()
+  await expect(cityState).toHaveText('sh')
+  await expect(page.getByRole('listbox')).toBeHidden()
+  // 清空触发 change 校验：required 错误 + aria-invalid 传导到组合框
+  await select.hover()
+  await select.getByRole('button', { name: '清空' }).click()
+  await expect(cityItem.locator('.fit-form-item__error')).toHaveText('请选择城市')
+  await expect(combobox).toHaveAttribute('aria-invalid', 'true')
+  await expect(cityState).toHaveText('')
+  // 混合表单失败汇总：blur 稳定布局（O-1 规避）后整表 validate 失败
+  await combobox.blur()
+  await page.getByTestId('ig-form-submit').click()
+  await expect(page.getByTestId('ig-form-result')).toHaveText('校验失败')
+  // 重新选择：错误消除，Input+Select 混合整表通过
+  await combobox.click()
+  await page.getByRole('option', { name: '广州' }).click()
+  await expect(cityItem.locator('.fit-form-item__error')).toHaveCount(0)
+  await page.getByTestId('ig-form-submit').click()
+  await expect(page.getByTestId('ig-form-result')).toHaveText('校验通过')
+  // resetFields：Select 值回初始快照 bj 且视觉回显
+  await page.getByTestId('ig-form-reset').click()
+  await expect(cityState).toHaveText('bj')
+  await expect(combobox).toHaveValue('北京')
+  // Form disabled 传导：Select 同步禁用、点击不展开；恢复后可交互
+  await page.getByTestId('ig-form-toggle-disabled').click()
+  await expect(combobox).toHaveAttribute('aria-disabled', 'true')
+  await select.click({ force: true })
+  await expect(page.getByRole('listbox')).toBeHidden()
+  await page.getByTestId('ig-form-toggle-disabled').click()
+  await combobox.click()
+  await expect(page.getByRole('listbox')).toBeVisible()
+  await combobox.press('Escape')
+  await expect(page.getByRole('listbox')).toBeHidden()
 })
 
 test('Form disabled 传导：Input/InputNumber/Switch 同步禁用与恢复', async ({ page }) => {

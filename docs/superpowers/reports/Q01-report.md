@@ -22,29 +22,32 @@
 
 详见 `Q01-migration-matrix.md`（332 行逐条 + 43 导出核对表）。
 
-- **332 条旧用例 = 315 闭环（等价/改名/破坏替代）+ 17 待 C11**（Select 13 +
-  CodeBlock 4，C11 未合并，不计缺口）。
-- **43 公开导出 = 41 已映射入 `ui/src/index.ts` + 2 待 C11**（FitSelect/FitCodeBlock）。
+- **332 条旧用例 = 332 全闭环（等价/改名/破坏替代）**：原 315 闭环 + C11 合并后
+  本轮落定的 17 条（Select 13 + CodeBlock 4，见 §十与矩阵 §二.33/34）。
+- **43 公开导出 = 43 全部映射入 `ui/src/index.ts`**（FitSelect L56、
+  FitCodeBlock L16；C11 合并使入口行号漂移，核对表已全量重核）。
 - 与任务报告差异清单（矩阵 §三）：C01 无对照表（Q01 自建 22 条映射并补记
   circle/round/link、icon color/spin 移除说明）；C04 用例名为转述非原文（语义一致，
-  矩阵以原文为准）；C11 无报告（17 条标待复核）；C05/C02 两处疑点核验为实非差异。
+  矩阵以原文为准）；C11 无报告（已消除：合并后 17 条落定）；C05/C02 两处疑点核验为实非差异。
 - 缺口闭环：G-1 icon currentColor 继承原无替代测试，Q01 已补
   e2e `gallery.spec.ts:L75-79` 断言闭环；G-2 纯移除能力（button circle/round/link、
-  icon spin、divider content）已在矩阵补记，建议 R01 迁移指南集中披露。
+  icon spin、divider content）已在矩阵补记；G-3 C11 破坏性变更（select 清空按钮
+  悬停显示、code-block lang→language/theme prop 移除）已立案，建议 R01 迁移指南集中披露。
 
 ## 三、15 关键场景覆盖表（计划 13.4）
 
 集成 spec 位于 `v2/tests/e2e/integration/`，共享宿主
 `fixtures/integration/host.html`（docs-sync 除外，走真实 docs preview + playground）。
 浏览器矩阵 3（chromium/firefox/webkit）× 视口 4（1440/1280/768/390）= 12 项目；
-13 条集成用例 × 12 = 156 实例。
+14 条集成用例 × 12 = 168 实例（C11 合并后场景 4 接线新增 1 条，见 §十；
+§五全量数字为接线前 13 条/156 实例口径的历史证据）。
 
 | 场景 | 计划 13.4               | 覆盖定位                                       | 说明                                                        |
 | ---- | ----------------------- | ---------------------------------------------- | ----------------------------------------------------------- |
 | 1    | Button 禁用和加载       | integration/button-group.spec.ts:10            | Provider 尺寸继承 × 分组禁用传导 × 加载拦截与恢复           |
-| 2    | Input 中文输入法        | integration/form-input.spec.ts:48              | composition 期间不更新 model 不触发校验                     |
-| 3    | Form 校验及重置         | integration/form-input.spec.ts:15 / :82 / :107 | 校验触发/失败汇总/clearValidate、resetFields、disabled 传导 |
-| 4    | Select 搜索、选择、清空 | 待 C11                                         | Select 未合并，留待 Lead 合并后接线（不计缺口）             |
+| 2    | Input 中文输入法        | integration/form-input.spec.ts:49              | composition 期间不更新 model 不触发校验                     |
+| 3    | Form 校验及重置         | integration/form-input.spec.ts:16 / :83 / :156 | 校验触发/失败汇总/clearValidate、resetFields、disabled 传导 |
+| 4    | Select 搜索、选择、清空 | integration/form-input.spec.ts:108             | Form×Input×Select 混合联动（C11 合并后接线，见 §十）        |
 | 5    | Dialog 焦点循环         | integration/overlay-form.spec.ts:11            | 与场景 6 同 spec 组合覆盖                                   |
 | 6    | Drawer 和 Dialog 嵌套   | integration/overlay-form.spec.ts:11            | 焦点圈定/ESC 顶层/滚动锁/焦点还原                           |
 | 7    | Dropdown 外部点击关闭   | integration/dropdown-overlay.spec.ts:10        | Dialog 内 Dropdown：外部点击只关菜单、ESC 顶层、command     |
@@ -216,14 +219,18 @@ Lead C11 静态链并行，非空载墙钟）。唯一 flaky 判决见 §5.3。
 
 ## 八、留待项清单（供 Lead / R01）
 
-1. **待 C11**：Select 13 + CodeBlock 4 = 17 条旧用例复核；场景 4
-   （Select 搜索/选择/清空）与 Form+Input+Select 集成的 Select 部分接线。
+1. ~~待 C11~~ **已闭环（§十）**：Select 13 + CodeBlock 4 = 17 条已复核落定；
+   场景 4 Form×Input×Select 集成已接线（form-input.spec.ts:108）。
 2. **O-1**：form-item 跨 trigger 错误清除行为，Lead 判决是否修复。
 3. **O-2**：apps/docs preview（5335）稳定性加固，Lead 评估。
 4. **O-3**：firefox-tablet-768 高负载敏感（阶段 2 起已知），完整矩阵建议
    Lead 串行窗口执行，避免兄弟 worktree 并行负载。
-5. **G-2 / 破坏性变更披露**：button circle/round/link、icon spin、
-   divider content 纯移除 + 矩阵各「破坏替代」条目，R01 迁移指南集中披露。
+5. **G-2 / G-3 / 破坏性变更披露**：button circle/round/link、icon spin、
+   divider content 纯移除 + C11 select 清空按钮悬停显示、code-block
+   lang→language/theme prop 移除 + 矩阵各「破坏替代」条目，R01 迁移指南集中披露。
+6. **全量矩阵重跑**：本轮为定向复跑（chromium-desktop-1440）；C11 合并 +
+   场景 4 接线后的 12 项目全量（含新增 c11.spec 与集成第 14 条）建议 Lead
+   串行窗口执行（结合 O-3）。
 
 ## 九、评审修复（独立评审 ACCEPTED，major 0 / minor 3，逐条处置）
 
@@ -254,6 +261,69 @@ Lead C11 静态链并行，非空载墙钟）。唯一 flaky 判决见 §5.3。
    随 gate-logs 取证时立即复制到报告附件目录（gate-logs 本身被 gitignore）。
 
 留待项不变：待 C11 17 条复核与场景 4 Form×Input×Select 缺口本轮不做，
-Lead 合并 C11 后 resume 补完（见 §八）。
+Lead 合并 C11 后 resume 补完（见 §八）。→ **已于 §十补完。**
 
-状态：**READY_FOR_REVIEW**（评审 ACCEPTED；minor 3/3 已处置，最终 SHA 见本报告提交；所有测试证据均已消费落盘）。
+## 十、C11 合并后补完（17 条矩阵落定 + 场景 4 接线）
+
+前提：Lead 已将 fit2/integration（含 C11）合入本分支（merge `829c518`，
+零冲突），画廊 app.vue 已正式接线 C11 分片（`f4160ac`，本轮未再改动）。
+
+### 10.1 Select/CodeBlock 17 条复核落定（矩阵 §二.33/34）
+
+对照旧源码单测（`FSelect/__tests__/select.test.ts:L26-213`、
+`FCodeBlock/__tests__/codeblock.test.ts:L36-101`）与新源码
+（`v2/packages/ui/src/select/`、`code-block/`，含 666 行 select 单测、
+code-block 单测与 e2e c11.spec.ts）逐条落定：
+
+- **Select 13 条**：等价 10（#2/3/5/7/8/9/10/11/12/13，旧 vm 内部方法驱动→
+  新真实 DOM 点击/键盘/焦点事件，断言增强）+ 改名 2（#1 medium→md、
+  #4 small/large→sm/lg）+ 破坏替代 1（#6 清空按钮常驻→悬停显示，
+  旧 index.vue:L186 showClear 无 hover 条件实证）。
+- **CodeBlock 4 条**：等价 1（#1 类名 BEM 化）+ 改名 1（#3 lang→language）+
+  破坏替代 2（#2/#4 theme prop 移除→祖先 data-fit-theme 环境主题驱动）。
+- **无假等价/漏行**：新 select 单测自带「旧用例 N 对照」标注 13 处逐一核对；
+  code-block 高亮由 shiki mock 改为自研 tokenizer 真实断言（强于旧）。
+- **导出核对表全量重核**：C11 合并使 `ui/src/index.ts` 行号漂移
+  （code-block/select 各插入 2 行），43 行全部按当前 HEAD 实测更新
+  （FitSelect L56、FitCodeBlock L16，43/43 ✓）。
+- 破坏性变更立案 **G-3**（矩阵 §四）供 R01 迁移指南披露。
+
+### 10.2 场景 4 Form×Input×Select 缺口判决与接线
+
+**缺口核实**：C11 自带 c11.spec.ts:148（Select 搜索/IME，单组件级）与
+c11.spec.ts:243（Form×Select 双组件联动：change 校验/错误传导/hidden input）
+已覆盖场景 4 的单组件行为与最简表单联动；但 **Form×Input×Select 混合表单**
+（多控件失败汇总、Select 参与 resetFields 快照、Form disabled 向 Select
+传导）仍无覆盖——Q01 集成场景 form-input 原判缺口成立，补 Select 部分，
+不重复 C11 已覆盖的单组件搜索/IME 用例。
+
+**接线改动**（仅 tests/e2e，允许路径内）：
+
+- `fixtures/integration/scenes/form-input.vue`：新增城市 FitSelect
+  （filterable+clearable，model.city 初始 'bj'，required change 规则）与
+  `ig-form-city-state` 状态输出；既有三控件与 `ig-form-state` 断言口径不变。
+- `integration/form-input.spec.ts:108` 新增「场景 4」用例：搜索过滤选上海→
+  清空触发 required 错误+aria-invalid→混合整表校验失败→重选广州整表通过→
+  resetFields 回快照 bj→Form disabled 传导 Select 禁用/恢复。
+  沿用 O-1 的 blur 规避模式（点击动作按钮前先 blur）。
+
+### 10.3 定向复跑证据（本轮实测，串行，端口 5118/5338/5348 跑前跑后均无 LISTENING）
+
+命令（v2/ 内）：`FIT_PLAYGROUND_PORT=5118 FIT_TEST_PORT=5338
+FIT_GALLERY_TEST_PORT=5348 pnpm --filter @fit-internal/testing exec playwright
+test --config=../../playwright.config.ts --project=chromium-desktop-1440
+../../tests/e2e/integration/form-input.spec.ts ../../tests/e2e/components/c11.spec.ts
+../../tests/e2e/components/gallery.spec.ts`
+
+- **24 passed（57.6s）无重试**：form-input 5（含新场景 4 用例 1.3s）+
+  c11 11（含画廊分片）+ gallery 8。日志 `v2/gate-logs/q01-c11-recheck.log`
+  （globalSetup docs 一次构建 17.1s）。
+- gallery.spec 8 条全绿确认 C11 画廊接线未影响既有画廊断言
+  （L75-79/L90 引用行号本轮实测仍准确）。
+- 门禁：`pnpm lint && pnpm format:check && pnpm typecheck` 全绿（见 §十提交）。
+- 未触碰：锁文件/根配置/internal/testing/playwright.config.ts/组件源码/
+  app.vue/视觉基准；无断言放宽、无快照更新。12 项目全量重跑留待 Lead
+  串行窗口（§八第 6 条）。
+
+状态：**READY_FOR_REVIEW**（评审 ACCEPTED + minor 3/3 处置 + C11 后补完成：
+332/332 闭环、43/43 导出映射、场景 4 接线 24 passed；最终 SHA 见本报告提交）。
