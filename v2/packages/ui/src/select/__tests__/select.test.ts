@@ -240,6 +240,84 @@ describe('FitSelect', () => {
     h.unmount()
   })
 
+  it('IME：组合期 Enter 不选中不关闭浮层，组合结束后 Enter 恢复选中', async () => {
+    const h = mountVapor(FitSelect, { props: { modelValue: '', options, filterable: true } })
+    click(combobox(h))
+    await nextTick()
+    const input = h.container.querySelector<HTMLInputElement>('.fit-select__input')!
+    input.dispatchEvent(new CompositionEvent('compositionstart'))
+    type(input, 'xuan')
+    await nextTick()
+    // 真实 IME 确认回车：keydown Enter 携带 isComposing=true（keyCode 229）
+    const enter = new KeyboardEvent('keydown', {
+      key: 'Enter',
+      bubbles: true,
+      cancelable: true,
+      isComposing: true,
+    })
+    input.dispatchEvent(enter)
+    await nextTick()
+    expect(h.emitted()['update:modelValue']).toBeUndefined()
+    expect(isOpen()).toBe(true)
+    // 不得 preventDefault 干预 IME 组合确认
+    expect(enter.defaultPrevented).toBe(false)
+    // 组合结束一次性提交过滤后，Enter 恢复正常选中
+    type(input, '选项1')
+    input.dispatchEvent(new CompositionEvent('compositionend'))
+    await nextTick()
+    key(input, 'Enter')
+    expect(h.emitted()['update:modelValue']).toEqual([['1']])
+    await nextTick()
+    expect(isOpen()).toBe(false)
+    h.unmount()
+  })
+
+  it('IME：event.isComposing=true 的 Enter 不选中（无 compositionstart 的 229 场景）', async () => {
+    const h = mountVapor(FitSelect, { props: { modelValue: '', options, filterable: true } })
+    click(combobox(h))
+    await nextTick()
+    const input = h.container.querySelector<HTMLInputElement>('.fit-select__input')!
+    const enter = new KeyboardEvent('keydown', {
+      key: 'Enter',
+      bubbles: true,
+      cancelable: true,
+      isComposing: true,
+    })
+    input.dispatchEvent(enter)
+    await nextTick()
+    expect(h.emitted()['update:modelValue']).toBeUndefined()
+    expect(isOpen()).toBe(true)
+    expect(enter.defaultPrevented).toBe(false)
+    h.unmount()
+  })
+
+  it('IME：组合期 Esc 不关闭浮层（Esc 经全局栈路径），组合结束后 Esc 恢复关闭', async () => {
+    const h = mountVapor(FitSelect, { props: { modelValue: '', options, filterable: true } })
+    click(combobox(h))
+    await nextTick()
+    const input = h.container.querySelector<HTMLInputElement>('.fit-select__input')!
+    input.dispatchEvent(new CompositionEvent('compositionstart'))
+    type(input, 'xuan')
+    await nextTick()
+    // IME 取消候选的 Esc：经 useEscapeStack 文档级监听，不得关闭浮层
+    const esc = new KeyboardEvent('keydown', {
+      key: 'Escape',
+      bubbles: true,
+      cancelable: true,
+      isComposing: true,
+    })
+    input.dispatchEvent(esc)
+    await nextTick()
+    expect(isOpen()).toBe(true)
+    // 组合结束后 Esc 恢复正常关闭
+    input.dispatchEvent(new CompositionEvent('compositionend'))
+    await nextTick()
+    key(document, 'Escape')
+    await nextTick()
+    expect(isOpen()).toBe(false)
+    h.unmount()
+  })
+
   it('移除标签：点击标签关闭按钮发出 update 与 remove-tag（旧用例8 对照）', async () => {
     const h = mountVapor(FitSelect, {
       props: { modelValue: ['1', '2'], options, multiple: true },

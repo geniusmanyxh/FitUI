@@ -90,6 +90,31 @@ describe('FitCodeBlock', () => {
     h.unmount()
   })
 
+  it('高亮 chunk 加载失败：优雅降级为纯文本，无未处理 rejection', async () => {
+    // 模拟动态 import('./highlight') 网络加载失败（rejection 必须被组件吞掉）
+    vi.resetModules()
+    vi.doMock('../highlight', () => Promise.reject(new Error('chunk load failed')))
+    try {
+      const h = mountVapor(FitCodeBlock, { props: { code: 'const x = 1' } })
+      await nextTick()
+      await nextTick()
+      // 保持纯文本降级：原文可见、无语义 token
+      expect(h.container.querySelector('.fit-code-block__code')!.textContent).toContain(
+        'const x = 1',
+      )
+      expect(h.container.querySelector('.fit-code-block__token--keyword')).toBeNull()
+      const tokens = h.container.querySelectorAll('.fit-code-block__token')
+      expect(tokens.length).toBeGreaterThan(0)
+      for (const token of tokens) {
+        expect(token.classList.contains('fit-code-block__token--plain')).toBe(true)
+      }
+      h.unmount()
+    } finally {
+      vi.doUnmock('../highlight')
+      vi.resetModules()
+    }
+  })
+
   it('code/language 快速切换以最后一次为准（竞态保护）', async () => {
     const h = mountVapor(FitCodeBlock, { props: { code: 'const x = 1', language: 'js' } })
     await h.setProps({ code: '.a { color: red; }', language: 'css' })
