@@ -1,6 +1,6 @@
 # HANDOFF — FitUI 2.0 会话交接
 
-## 阶段 5A 合并+基准判决完成，全量 verify 后台运行中（恢复必读，最新状态）
+## 阶段 5A 验收通过（verify 第二轮 14/14），5B 启动（恢复必读，最新状态）
 
 - **串行合并全部完成**：A01 b447a02（零冲突）→接线 93e0370→A02 9ea8cd7
   （7 生成产物冲突 theirs+build:ai 重生成）→接线 58b1484→D04 4fe203d（零冲突）。
@@ -18,25 +18,27 @@
   损坏（os error 5，普通/沙箱令牌均拒读拒删，与 c08 同构）。用户批准 UAC
   提权：Temp/fitui-dist-fix.ps1（takeown /r+icacls /reset+grant F+rmdir）
   →DIST_REMOVED_OK→docs:build 单独复跑 exit 0（5a-docsbuild-fix.log）。
-- **在飞后台命令（恢复后先消费）**：
-  - **rgfotviugl**＝全量 verify 第二轮（v2/gate-logs/5a-verify2.log，末行
-    VERIFY_EXIT；14 门禁，e2e 预期 2304=2040+108+108+48，约 1.3h，无 env
-    注入）。**verify 运行中禁写 integration v2 文件（docs/superpowers md 除外）**。
-  - 清理 ncinwycetn 已完成核验：.worktrees/ 仅剩 c08（inert 勿清）
-    +integration。分支存档 fit2/a01-markdown@6ef3e39、fit2/a02-sender
-    @837a326、fit2/d04-docs-ai@753f69e。
+- **verify 第二轮 rgfotviugl 通过（5a-verify2.log，VERIFY_EXIT=0，14/14
+  PASS）**：unit **946/946**、package 48、treeshake 8、**e2e 2304/2304
+  （1.6h 零 flaky）**、visual **29/29**、a11y **196/196**。**5A 正式验收
+  通过**。无在飞 verify。清理 ncinwycetn 已核验：.worktrees/ 仅剩 c08
+  （inert 勿清）+integration（5B 将新增 a03/d05）。分支存档
+  fit2/a01-markdown@6ef3e39、fit2/a02-sender@837a326、fit2/d04-docs-ai@753f69e。
 - **5B 端口预核查 ✓**：netsh 排除区间仅 5357+50000 以上高位段，A03/D05/Q02
   全部端口可用。
-- **下一步（按序）**：①消费 verify 第二轮（rgfotviugl，14/14 才算 5A 验收；
-  失败则修后重跑；若再现 dist ACL os error 5 按上方提权脚本修复）；
-  ②进度落盘；③5B：建 worktree a03/d05（base=届时
-  integration tip，**绝对路径** H:/MyCodeSpace/FitUI/.worktrees/<id>）装依赖
-  （沙箱外 frozen-lockfile 串行）→前台 2 并行派发 A03+D05（任务卡
+- **5B 已启动**：worktree **a03/d05 已建**（base **fd92a40**，绝对路径
+  H:/MyCodeSpace/FitUI/.worktrees/{a03,d05}，分支 fit2/a03-chat /
+  fit2/d05-theme-editor）；依赖串行安装后台 **wghjhdpngz**
+  （Temp/fitui-5b-install.sh，各 v2/gate-logs/5b-install.log，输出
+  INSTALL_<id>_EXIT + INSTALL_ALL_DONE）。**恢复后先核验安装结果**
+  （node_modules 存在 + INSTALL_*_EXIT=0）再派发。
+- **下一步（按序）**：①消费安装结果→②前台 2 并行派发 A03+D05（任务卡
   tasks/{A03,D05}.md 就绪；A03 含 O-3/O-4；D05 契约 ADR-006§6；端口 A03
-  5122/5363/5373、D05 5123/5364/5374 preview5359）→核验→全新代理评审→修复→
-  串行合并→**Q02 待 A03 合并后派发**（5124/5365/5375）同流程；④阶段 6
-  Q03/Q04/R01+I06（fit-ai 版本线 2.0.0-alpha.0 vs 计划 1.0.0 待裁决；icons
-  公开数据集决策留 R01；G-2/G-3/O-1/O-2 披露）。
+  5122/5363/5373、D05 5123/5364/5374 preview5359）→③Lead 磁盘核验+复跑→
+  全新代理评审→修复→串行合并+接线+基准判决+verify→**Q02 待 A03 合并后
+  派发**（5124/5365/5375）同流程→④阶段 6 Q03/Q04/R01+I06（fit-ai 版本线
+  2.0.0-alpha.0 vs 计划 1.0.0 待裁决；icons 公开数据集决策留 R01；
+  G-2/G-3/O-1/O-2 披露）。
 - 遗留裁决：O-1 form-item 跨 trigger 错误清除判决；O-2 sender+ui/input id prop
   非响应式阶段 6 统一修；G-2 纯移除+G-3 R01 披露；treeshake C11 fixture 集成期补。
 - 复跑脚本与接线工具在 Temp/fitui-5a-lead/（wire.cjs 可复用）。

@@ -2,10 +2,11 @@
 
 ## 当前阶段
 
-**阶段 5A 合并+接线+基准判决全部完成；verify 首轮 docs:build 因 dist ACL
-损坏失败（非代码回归）→UAC 提权修复+单独复跑 exit 0→第二轮全量 verify
-后台运行中（rgfotviugl，5a-verify2.log）。残留清理已闭环（.worktrees/ 仅
-c08+integration）。verify 通过后 5B 派发 A03+D05（Q02 待 A03 合并后）。**
+**阶段 5A 验收通过：verify 第二轮（5a-verify2.log）VERIFY_EXIT=0，14/14
+PASS——unit 946/946、package 48、treeshake 8、e2e 2304/2304（1.6h 零
+flaky）、visual 29/29、a11y 196/196。首轮 docs:build dist ACL 损坏已提权
+修复闭环。残留清理已闭环。当前：5B 启动——建 a03/d05 worktree（base
+fd92a40）→装依赖→前台 2 并行派发 A03+D05（Q02 待 A03 合并后）。**
 详见下「阶段 5 进展」。历史：4B verify 第二轮 14/14（4b-verify2.log，e2e
 2040/2040 零 flaky）；4A verify 14/14；3B 权威验收通过。
 
@@ -124,17 +125,22 @@ c08+integration）。verify 通过后 5B 派发 A03+D05（Q02 待 A03 合并后�
     （takeown /r + icacls /reset + grant F + rmdir）提权执行 DIST_REMOVED_OK
     → docs:build 单独复跑 **exit 0（6.69s，5a-docsbuild-fix.log）**。
     修复脚本与日志留 Temp/fitui-dist-{fix.ps1,fix.log,probe.ps1}。
-  - **全量 verify 第二轮后台 rgfotviugl**（5a-verify2.log，无 env 注入，
-    e2e 预期 2304）。运行中禁写 integration v2（docs/superpowers md 除外）。
+  - **全量 verify 第二轮 rgfotviugl 通过（5a-verify2.log，VERIFY_EXIT=0，
+    14/14 PASS）**：unit **946/946**（66 文件）、package 48、treeshake 8、
+    **e2e 2304/2304（1.6h 零 flaky）**、visual **29/29**、a11y **196/196**。
+    **5A 正式验收通过**。通知中 sandbox 字体告警为命令后置检查噪音，
+    与 verify 结果无关（日志与 VERIFY_EXIT 为准）。
   - **新教训（入库）**：docs dist 子目录可能突发 ACL 损坏致 docs:build
     os error 5——普通/沙箱令牌均无权属时须 UAC 提权 takeown+icacls /reset
     后删除；先单独复跑 docs:build 确认再全量重跑。
-- **下一步（按序）**：①消费 verify（jwmmhnuaip，14/14 才验收 5A）与清理
-  （ncinwycetn）结果并落盘；②5B：**先派 A03+D05 两并行**（A03 依赖
-  A01+A02+D04 合并已满足，含 O-3/O-4），**Q02 必须待 A03 合并后派发**
-  （依赖 A01-A03+D04）；5B worktree base=届时 tip（绝对路径创建），端口
-  A03 5122/5363/5373、D05 5123/5364/5374 preview5359、Q02 5124/5365/5375；
-  ③阶段 6 Q03/Q04/R01+I06。
+- **5B 启动（当前）**：worktree a03/d05 base=**fd92a40**（绝对路径
+  H:/MyCodeSpace/FitUI/.worktrees/<id>），分支 fit2/a03-chat /
+  fit2/d05-theme-editor；装依赖沙箱外串行 frozen-lockfile。**先派 A03+D05
+  两并行**（A03 依赖 A01+A02+D04 合并已满足，含 O-3/O-4），**Q02 必须待
+  A03 合并后派发**（依赖 A01-A03+D04）；端口 A03 5122/5363/5373、D05
+  5123/5364/5374 preview5359、Q02 5124/5365/5375（netsh 预核查 ✓）。
+  随后核验→全新代理评审→修复→串行合并→接线→基准判决→verify；
+  再阶段 6 Q03/Q04/R01+I06。
 
 ## 历史阶段状态（4B 及以前）
 
