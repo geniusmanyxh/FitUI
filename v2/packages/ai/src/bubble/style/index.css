@@ -1,0 +1,165 @@
+/**
+ * FitAiBubble 样式：role 决定方位（user 右 / assistant 左 / system 居中），
+ * status 语义色提示；颜色一律走语义 tokens（data-fit-theme 明暗自适应）。
+ */
+.fit-ai-bubble {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--fit-space-8);
+  color: var(--fit-color-text-primary);
+  font-family: var(--fit-font-family);
+  font-size: var(--fit-font-size-body);
+  line-height: var(--fit-line-height-body);
+}
+.fit-ai-bubble--user {
+  flex-direction: row-reverse;
+}
+.fit-ai-bubble--system {
+  flex-direction: column;
+  align-items: center;
+}
+.fit-ai-bubble--system .fit-ai-bubble__avatar {
+  display: none;
+}
+
+/* ---------- 头像与名称 ---------- */
+.fit-ai-bubble__avatar {
+  flex: none;
+  width: var(--fit-control-height-sm);
+  height: var(--fit-control-height-sm);
+}
+.fit-ai-bubble__avatar-default {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--fit-color-bg-elevated);
+  color: var(--fit-color-text-secondary);
+  font-size: var(--fit-font-size-aux);
+  line-height: var(--fit-line-height-aux);
+  user-select: none;
+}
+.fit-ai-bubble--user .fit-ai-bubble__avatar-default {
+  background: var(--fit-color-primary);
+  color: var(--fit-color-on-primary);
+}
+.fit-ai-bubble__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fit-space-4);
+  min-width: 0;
+  max-width: 80%;
+}
+.fit-ai-bubble--user .fit-ai-bubble__main {
+  align-items: flex-end;
+}
+.fit-ai-bubble--system .fit-ai-bubble__main {
+  align-items: center;
+  max-width: 100%;
+}
+.fit-ai-bubble__name {
+  color: var(--fit-color-text-secondary);
+  font-size: var(--fit-font-size-aux);
+  line-height: var(--fit-line-height-aux);
+}
+
+/* ---------- 内容气泡 ---------- */
+.fit-ai-bubble__content {
+  box-sizing: border-box;
+  padding: var(--fit-space-8) var(--fit-space-12);
+  border: var(--fit-border-width) solid var(--fit-color-border);
+  border-radius: var(--fit-radius-card);
+  background: var(--fit-color-bg-surface);
+}
+.fit-ai-bubble--user .fit-ai-bubble__content {
+  border-color: transparent;
+  background: var(--fit-color-primary);
+  color: var(--fit-color-on-primary);
+}
+/* user 气泡内 markdown 反白：正文/链接随气泡前景色 */
+.fit-ai-bubble--user .fit-ai-markdown,
+.fit-ai-bubble--user .fit-ai-markdown__block a,
+.fit-ai-bubble--user .fit-ai-markdown__block a:hover {
+  color: var(--fit-color-on-primary);
+}
+.fit-ai-bubble--system .fit-ai-bubble__content {
+  padding: var(--fit-space-4) var(--fit-space-12);
+  border-radius: var(--fit-radius-md);
+  background: var(--fit-color-bg-page);
+  color: var(--fit-color-text-secondary);
+  font-size: var(--fit-font-size-aux);
+  line-height: var(--fit-line-height-aux);
+}
+.fit-ai-bubble.is-error .fit-ai-bubble__content {
+  border-color: var(--fit-color-danger);
+}
+
+/* ---------- pending 占位（三点呼吸） ---------- */
+.fit-ai-bubble__placeholder {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fit-space-4);
+  height: var(--fit-line-height-body);
+}
+.fit-ai-bubble__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--fit-color-text-secondary);
+  animation: fit-ai-bubble-breathe 1.2s ease-in-out infinite;
+}
+.fit-ai-bubble__dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.fit-ai-bubble__dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+@keyframes fit-ai-bubble-breathe {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ---------- streaming 光标 ---------- */
+.fit-ai-bubble__cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: var(--fit-space-4);
+  vertical-align: text-bottom;
+  background: var(--fit-color-primary);
+  animation: fit-ai-bubble-blink 1s steps(2, start) infinite;
+}
+.fit-ai-bubble--user .fit-ai-bubble__cursor {
+  background: var(--fit-color-on-primary);
+}
+@keyframes fit-ai-bubble-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ---------- 状态提示（role=status 播报） ---------- */
+/* live region 常驻 DOM：状态切换仅变更文本，保证读屏器可靠播报（评审 minor-2）。 */
+.fit-ai-bubble__status {
+  margin: 0;
+  color: var(--fit-color-text-secondary);
+  font-size: var(--fit-font-size-aux);
+  line-height: var(--fit-line-height-aux);
+}
+/* 空态（completed/缺省）：绝对定位脱离 flex 流，不产生 gap 空隙，视觉与条件渲染一致。 */
+.fit-ai-bubble__status.is-empty {
+  position: absolute;
+}
+.fit-ai-bubble__status--error {
+  color: var(--fit-color-danger);
+}
+.fit-ai-bubble__status--cancelled {
+  color: var(--fit-color-text-secondary);
+}

@@ -2,9 +2,14 @@
 
 import type { App } from 'vue'
 import './style'
+import { FitAiBubble } from './bubble/index'
+import { FitAiMarkdown } from './markdown/index'
 
 export * from './index'
 
-export function install(_app: App): void {}
+export function install(app: App): void {
+  app.component('FitAiBubble', FitAiBubble)
+  app.component('FitAiMarkdown', FitAiMarkdown)
+}
 
 export default { install }

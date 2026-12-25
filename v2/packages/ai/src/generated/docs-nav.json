@@ -4,7 +4,24 @@
   "categories": {
     "basic": [],
     "form": [],
-    "data": [],
+    "data": [
+      {
+        "name": "FitAiBubble",
+        "dir": "bubble",
+        "docs": "ai/bubble",
+        "description": "AI 消息气泡：user 右 / assistant 左 / system 居中，pending/streaming/error/cancelled 状态呈现与头像/名称/内容插槽",
+        "examples": ["roles", "streaming", "slots"],
+        "status": "stable"
+      },
+      {
+        "name": "FitAiMarkdown",
+        "dir": "markdown",
+        "docs": "ai/markdown",
+        "description": "AI Markdown 渲染：安全转义、链接协议白名单、shiki 按需异步高亮与流式增量更新",
+        "examples": ["basic", "code", "streaming", "security"],
+        "status": "stable"
+      }
+    ],
     "nav": [],
     "feedback": []
   }
