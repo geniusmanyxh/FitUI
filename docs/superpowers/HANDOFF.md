@@ -1,6 +1,26 @@
 # HANDOFF — FitUI 2.0 会话交接
 
-## 阶段 4B 全部合并，verify 后台运行中（恢复必读，最新状态）
+## 阶段 4B 合并完成，verify 第二轮后台运行中（恢复必读，最新状态）
+
+- **verify 首轮 12/14→已修→第二轮**：首轮（4b-verify.log）仅 test:e2e 失败——
+  Q01 docs-sync.spec.ts DEMO_BASE 默认 5338 ≠ webServer 默认 5303（开发期显式
+  注入 FIT_TEST_PORT 掩盖错配），24 条确定性失败。**Lead 修正 28a8058**，
+  verify 同等条件（无 env）定向复跑 24/24（4b-docs-sync-fix.log）。
+  **在飞：verify 第二轮 = 命令 lnbadyfnlv，日志 v2/gate-logs/4b-verify2.log**
+  （末行 VERIFY_EXIT=0 即 4B 验收；恢复后先消费禁盲目重跑）。
+- **worktree 回收完成**：.worktrees/ 仅剩 c08（inert 空壳勿清）+integration，
+  prune 已执行。分支存档 fit2/c11-select@a4cbd07、fit2/d03-docs-core@7350022、
+  fit2/q01-e2e@0dd8cf2。
+- **阶段 5 预置方案已定（verify 通过后执行，预研详见 PROGRESS）**：
+  ①ai/src/types.ts 计划 8.2 逐字落地；②生成器 kind='ai' 根入口追加
+  `export type * from './types'`；③build ai externals 追加 markdown-it/shiki；
+  ④catalog+ai deps：markdown-it **15.2.1**（自带类型，**不装 @types/markdown-it**，
+  ADR-006§3 补记修正）、shiki **4.8.2**；ai 补 @fit-internal/composables devDep；
+  ⑤pnpm install --no-frozen-lockfile→build:ai 幂等+门禁→提交→建 5A worktree
+  （a01/a02/d04，base=届时 tip）装依赖→前台 ≤3 并行派发→5B（a03/d05/q02）
+  依赖 5A 合并。任务卡/端口表/ADR-006 契约全部就绪。
+- **新教训**：e2e 中 webServer 端口默认值必须与 internal/testing config
+  （FIT_TEST_PORT ?? 5303）一致，且须无 env 注入自测一轮。
 
 - **评审修复+补缺+合并全部完成**：C11 修复 tip a4cbd07（IME 双守卫 TDD 红绿+
   highlight .catch；Lead 复核 unit 56/56、浏览器 IME 回归 ok、e2e 11/11+a11y
@@ -15,18 +35,10 @@
   +790px c11 分片、playground +192px 示例索引；重叠区仅 4A 已知 c05 亚像素
   漂移 y7417/7501；目视裁剪无回归；判决脚本 Temp/fitui-4b-diff/）。
   integration 全量 unit **826/826**、visual **25/25**。
-- **在飞后台命令（恢复后先消费，禁盲目重跑）**：
-  - **verify 14 步**：命令 rxltgtftbq，日志 integration worktree
-    **v2/gate-logs/4b-verify.log**（末行 VERIFY_EXIT=0 即 4B 验收通过）。
-  - **worktree 残留清理**：命令 hwzdvavzne（Temp/fitui-4b-cleanup.cmd，
-    rmdir \\?\ 沙箱外）；完成后 .worktrees/ 应仅剩 c08（inert 空壳勿清）+
-    integration。c11/d03/q01 管理条目已注销、分支存档 fit2/c11-select@a4cbd07、
-    fit2/d03-docs-core@7350022、fit2/q01-e2e@0dd8cf2。
-- **下一步（按序）**：①消费 4b-verify.log 判决（若失败按日志定位修复后重跑）；
-  ②确认清理完成+git worktree prune；③PROGRESS/HANDOFF 记 4B 验收；④阶段 5
-  预置：Lead 写 packages/ai/src/types.ts+生成器 ai 根类型导出+装
-  markdown-it/@types/markdown-it/shiki/composables 锁版本补记 ADR-006§3→
-  建 worktree/分支/装依赖→派发 A01/A02/A03/D04/D05/Q02（≤3 并行，端口见
+- **历史后台命令均已消费**：verify 首轮 rxltgtftbq（12/14，失败已修）；
+  残留清理 hwzdvavzne（CLEANUP_DONE，已核验+prune）。
+- **下一步（按序）**：①消费 4b-verify2.log 判决（VERIFY_EXIT=0 即 4B 验收，
+  PROGRESS/HANDOFF 落盘）；②执行上方阶段 5 预置方案→5A 派发（端口见
   AGENTS.md 阶段 5 表：A01 5119/5360/5370、A02 5120/5361/5371、D04
   5121/5362/5372 preview5358、A03 5122/5363/5373、D05 5123/5364/5374
   preview5359、Q02 5124/5365/5375）。

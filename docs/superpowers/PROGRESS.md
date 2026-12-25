@@ -2,13 +2,18 @@
 
 ## 当前阶段
 
-**阶段 4B 三任务全部合并，全量 verify 后台运行中**：C11→D03→Q01 串行 --no-ff
-合并完成（6068412/e6af45a/218036d），画廊接线 f4160ac，FitEmpty.imageSize JSDoc
-闭环 5149760（check:api 差异归零），整页基准重生成判决 21cd123（合法增长）。
-integration 全量 unit 826/826、docs e2e 14/14（冲突解决复核）、visual 25/25。
-**verify 14 步后台运行：v2/gate-logs/4b-verify.log（命令 rxltgtftbq）**，
-PASS 后 4B 验收闭环→阶段 5 预置。c11/d03/q01 worktree 管理条目已注销，
-残留目录后台清理（命令 hwzdvavzne，Temp/fitui-4b-cleanup.cmd）。
+**阶段 4B 合并完成，verify 首轮 12/14→端口错配已修→第二轮后台运行中**：
+C11→D03→Q01 串行 --no-ff 合并（6068412/e6af45a/218036d），画廊接线 f4160ac，
+FitEmpty JSDoc 5149760，整页基准判决 21cd123。unit 826/826、visual 25/25。
+**verify 首轮（4b-verify.log）12/14 PASS，仅 test:e2e 失败**：Q01 新增
+docs-sync.spec.ts 场景 14/15 共 24 条（2×12 项目）确定性失败——DEMO_BASE
+默认 5338（Q01 开发端口）≠ webServer 默认 5303，Q01 开发期显式注入
+FIT_TEST_PORT=5338 掩盖错配，verify 无 env 时 iframe 指向无服务端口。
+**Lead 集成修正 28a8058**（默认对齐 5303+注释），verify 同等条件定向复跑
+**24/24 全绿**（4b-docs-sync-fix.log，2.5m）。
+**verify 第二轮后台运行：v2/gate-logs/4b-verify2.log（命令 lnbadyfnlv）**，
+VERIFY_EXIT=0 即 4B 验收→阶段 5 预置。
+worktree 回收完成：.worktrees/ 仅剩 c08（inert）+integration，prune 已执行。
 历史：4A verify 14/14（4a-verify.log）；3B 权威验收通过（C05 67a95ac /
 C06 1c10cf6 / C08 9bfb392，门禁 e2e 1320 + a11y 92 + visual 17；unit 562）。
 历史：3B 权威验收通过（C05 67a95ac / C06 1c10cf6 / C08 9bfb392，接线
@@ -48,9 +53,21 @@ C06 1c10cf6 / C08 9bfb392，门禁 e2e 1320 + a11y 92 + visual 17；unit 562）�
   （=missing 仅补 4 张：gallery +790px c11 分片、playground +192px 示例索引；
   重叠区仅 4A 已知 c05 亚像素漂移 y7417/7501；目视裁剪确认无回归；判决脚本
   Temp/fitui-4b-diff/）。
-- **待办**：①消费 4b-verify.log（VERIFY_EXIT=0 即 4B 验收）；②确认残留目录
-  清理完成（.worktrees/ 仅 c08+integration）；③阶段 5 预置（ai/types.ts+
-  markdown-it/shiki 等依赖+ADR-006）→派发 A01-A03/D04/D05/Q02。
+- **待办**：①消费 4b-verify2.log（VERIFY_EXIT=0 即 4B 验收）；②阶段 5 预置
+  （ai/types.ts+生成器 ai 根类型导出+build ai externals+markdown-it/shiki
+  锁版+ADR-006§3 补记）→5A 派发 A01/A02/D04→5B 派发 A03/D05/Q02。
+- **阶段 5 预研结论（Lead，npm view 实测 2026-12-25）**：markdown-it **15.2.1**
+  （自带类型 dist/markdown-it.d.mts，**不装 @types/markdown-it**——14.2.0 是
+  v14 类型会错配，ADR-006§3 补记修正）、shiki **4.8.2**（engines node>=20 ✓）；
+  两者入 catalog 统一引用，仅 ai 包 dependencies；ai 补
+  @fit-internal/composables devDep（对齐 ui）。生成器改动点：
+  internal/generators/src/index.ts indexLines（kind='ai' 追加
+  `export type * from './types'`）；build externals 改动点：
+  internal/build/src/index.ts rolldownOptions.external（ai 追加
+  markdown-it/shiki）。build:ai 已先跑生成器（bin/build.mjs），幂等天然纳入。
+- **新教训（入库）**：新增 e2e 引用 webServer 端口的默认值必须与
+  internal/testing config 默认值（FIT_TEST_PORT ?? 5303）一致，且须在
+  **无 env 注入条件**下自测一轮——开发期显式注入端口会掩盖默认值错配。
 - **代理 ID**：C11 开发=c8d560cc-2e04-4ce8-ac00-fd81989913b1、
   C11 评审=8c9d5811-2797-4ea1-9e71-4e5451e2779a；
   D03 开发=1a4acf81-118c-4e53-9565-b03df584c0ce、
