@@ -2,8 +2,8 @@
 
 ## 当前阶段
 
-**阶段 5A 复跑核验+独立评审+minor 修复全部完成，待 Lead 串行合并
-（A01=6ef3e39 → A02=837a326 → D04=753f69e）。**
+**阶段 5A 串行合并完成（A01→A02→D04），D04 门禁链运行中；随后整页基准判决
+→全量 verify→回收 worktree→5B 派发。**
 详见下「阶段 5 进展」。历史：4B verify 第二轮 14/14（4b-verify2.log，e2e
 2040/2040 零 flaky）；4A verify 14/14；3B 权威验收通过。
 
@@ -83,6 +83,21 @@
   留 A03 示例落地一并修（写入 A03 任务卡）。D04 评审建议：gate-logs 证据
   归档例外制度化写入 AGENTS §7（Lead 待办）。
 - **待合并最终 tip**：A01=**6ef3e39**、A02=**837a326**、D04=**753f69e**。
+- **Lead 串行合并完成（本窗口）**：
+  - A01 合并 **b447a02**（零冲突）→ 静态门禁全绿（5a-merge-a01.log：build:ai
+    零 diff、lint/format/typecheck 0 错、unit **912/912**、package 48、
+    treeshake 8）→ 永久接线 sections/a01 **93e0370** → 浏览器抽检全绿
+    （5a-merge-a01-browser.log：e2e 108/108 6.0m、a11y 14/14、visual 2/2）。
+  - AGENTS §7 证据归档例外制度化 + A03 任务卡补记 O-3/O-4（含 ai/index.md
+    allowed_paths 增补）**12ce963**。
+  - A02 合并 **9ea8cd7**（7 个 ai 生成产物冲突按预案 theirs+build:ai 重生成，
+    4 组件入口齐全）→ 永久接线 sections/a02 **58b1484** → 门禁链全绿
+    （5a-merge-a02.log：unit **938/938**、package 48、treeshake 8、build:ai
+    零 diff；5a-merge-a02-browser.log：e2e 108/108 4.1m、a11y 11/11、visual 2/2）。
+  - D04 合并 **4fe203d**（零冲突，预检文件交集为空）；门禁链后台运行中
+    （jwbxjxborl：静态+docs:build+d04/docs-sync 定向 12 项目）。
+  - 整页基准判决准备：4 张旧 PNG 已备份 Temp/fitui-5a-diff/old/；判决脚本
+    复用 Temp/fitui-4b-diff/{diff,crop}.cjs。
 - **下一步（按序）**：①串行 --no-ff 合并 A01→A02→D04（预期 ai 生成产物
   冲突：theirs+build:ai 重生成），每次合并后静态门禁+定向浏览器；②Lead
   永久接线 sections/a01|a02（Lead 专属提交）；③整页基准=missing 判决
