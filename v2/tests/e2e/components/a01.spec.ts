@@ -115,8 +115,11 @@ test('Bubble：角色方位、列表语义、头像可访问名与状态呈现',
   await expect(bubbles.nth(4).getByRole('status')).toHaveText('正在生成…')
   await expect(bubbles.nth(5).locator('.fit-ai-bubble__status--error')).toHaveText('生成失败')
   await expect(bubbles.nth(6).locator('.fit-ai-bubble__status--cancelled')).toHaveText('已取消生成')
-  // completed 无状态提示
-  await expect(bubbles.nth(2).locator('.fit-ai-bubble__status')).toHaveCount(0)
+  // completed：live region 常驻但为空且收起（is-empty），不重建节点
+  const completedStatus = bubbles.nth(2).locator('.fit-ai-bubble__status')
+  await expect(completedStatus).toHaveCount(1)
+  await expect(completedStatus).toHaveText('')
+  await expect(completedStatus).toHaveClass(/is-empty/)
 })
 
 test('Bubble：流式状态切换 pending → streaming → completed / error / cancelled', async ({
@@ -130,7 +133,9 @@ test('Bubble：流式状态切换 pending → streaming → completed / error / 
   await expect(bubble.locator('.fit-ai-bubble__cursor')).toBeVisible()
   await expect(bubble).toHaveClass(/is-completed/, { timeout: 20000 })
   await expect(bubble.locator('.fit-ai-bubble__cursor')).toHaveCount(0)
-  await expect(bubble.locator('.fit-ai-bubble__status')).toHaveCount(0)
+  // live region 常驻：完成后仅清空文本并收起（is-empty）
+  await expect(bubble.locator('.fit-ai-bubble__status')).toHaveText('')
+  await expect(bubble.locator('.fit-ai-bubble__status')).toHaveClass(/is-empty/)
   await expect(bubble).toContainText('完成后状态提示消失')
   // 失败结局
   await page.getByTestId('bubble-streaming-error').click()

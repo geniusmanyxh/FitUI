@@ -52,9 +52,8 @@ const statusText = computed(() => STATUS_TEXT[status.value])
         <span v-if="status === 'streaming'" class="fit-ai-bubble__cursor" aria-hidden="true"></span>
       </div>
       <p
-        v-if="statusText"
         class="fit-ai-bubble__status"
-        :class="`fit-ai-bubble__status--${status}`"
+        :class="[`fit-ai-bubble__status--${status}`, { 'is-empty': !statusText }]"
         role="status"
       >
         {{ statusText }}

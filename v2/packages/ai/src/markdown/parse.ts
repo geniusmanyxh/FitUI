@@ -71,7 +71,8 @@ const baseLinkOpen = md.renderer.rules.link_open ?? fallbackRule
 md.renderer.rules.link_open = (tokens, idx, options, env, self) => {
   const token = tokens[idx] as Token
   token.attrSet('rel', 'noopener noreferrer')
-  if (SAFE_IMAGE_PROTOCOL.test(String(token.attrGet('href') ?? '')))
+  // target 判定与 isSafeLink 同口径：先剔除空白/控制字符再判协议（评审 minor-3）。
+  if (SAFE_IMAGE_PROTOCOL.test(stripControlChars(String(token.attrGet('href') ?? ''))))
     token.attrSet('target', '_blank')
   return baseLinkOpen(tokens, idx, options, env, self)
 }

@@ -146,11 +146,16 @@
 }
 
 /* ---------- 状态提示（role=status 播报） ---------- */
+/* live region 常驻 DOM：状态切换仅变更文本，保证读屏器可靠播报（评审 minor-2）。 */
 .fit-ai-bubble__status {
   margin: 0;
   color: var(--fit-color-text-secondary);
   font-size: var(--fit-font-size-aux);
   line-height: var(--fit-line-height-aux);
+}
+/* 空态（completed/缺省）：绝对定位脱离 flex 流，不产生 gap 空隙，视觉与条件渲染一致。 */
+.fit-ai-bubble__status.is-empty {
+  position: absolute;
 }
 .fit-ai-bubble__status--error {
   color: var(--fit-color-danger);
