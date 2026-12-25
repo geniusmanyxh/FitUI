@@ -95,12 +95,12 @@ FitButtonGroup 的 `size` / `color` / `variant` / `disabled` 作为子按钮默�
 
 ### FitButtonGroup
 
-| 属性     | 说明             | 类型                   | 默认值 |
-| -------- | ---------------- | ---------------------- | ------ |
-| size     | 子按钮默认尺寸   | `'sm' \| 'md' \| 'lg'` | —      |
-| color    | 子按钮默认语义色 | `FitColor`             | —      |
-| variant  | 子按钮默认变体   | `FitVariant`           | —      |
-| disabled | 整组禁用         | `boolean`              | —      |
+| 属性     | 说明             | 类型                   | 默认值  |
+| -------- | ---------------- | ---------------------- | ------- |
+| size     | 子按钮默认尺寸   | `'sm' \| 'md' \| 'lg'` | —       |
+| color    | 子按钮默认语义色 | `FitColor`             | —       |
+| variant  | 子按钮默认变体   | `FitVariant`           | —       |
+| disabled | 整组禁用         | `boolean`              | `false` |
 
 ## Events
 
