@@ -1,0 +1,13 @@
+[global-setup] docs 构建完成，用时 16.6s
+(node:33588) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+Running 5 tests using 1 worker
+
+  ok 1 [chromium-desktop-1440] › ..\..\tests\e2e\ai\streaming.spec.ts:9:1 › full-chat 流式全链路：逐段精确增量、稳定 key 与计时器归零 (1.2s)
+  ok 2 [chromium-desktop-1440] › ..\..\tests\e2e\ai\streaming.spec.ts:46:1 › full-chat streaming 期停止：内容保留、计时器清理且不再推进 (714ms)
+  ok 3 [chromium-desktop-1440] › ..\..\tests\e2e\ai\streaming.spec.ts:67:1 › full-chat 错误保留已产出内容，重试可完整恢复 (696ms)
+  ok 4 [chromium-desktop-1440] › ..\..\tests\e2e\ai\streaming.spec.ts:93:1 › full-chat pending 期取消：空内容 cancelled 且无悬空计时器 (665ms)
+  ok 5 [chromium-desktop-1440] › ..\..\tests\e2e\ai\streaming.spec.ts:113:1 › full-chat 卸载清理：返回首页 abort 流，无计时器残留与内容复活 (725ms)
+
+  5 passed (33.3s)
