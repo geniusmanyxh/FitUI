@@ -278,6 +278,8 @@ function onWrapperClick(): void {
 
 function onKeydown(event: KeyboardEvent): void {
   if (disabled.value) return
+  // IME 组合期不响应键盘（确认回车/取消 Esc 归 IME 处理），见 ADR-005§5
+  if (isComposing.value || event.isComposing) return
   switch (event.key) {
     case 'ArrowDown':
       event.preventDefault()
@@ -376,6 +378,8 @@ function tryRestoreFocus(): void {
 }
 
 const escape = useEscapeStack(() => {
+  // Esc 经文档级全局栈派发，绕过 onKeydown：组合期 Esc 用于取消 IME 候选，不关浮层
+  if (isComposing.value) return
   if (open.value) setOpen(false)
 })
 const outside = useOutsideClose({

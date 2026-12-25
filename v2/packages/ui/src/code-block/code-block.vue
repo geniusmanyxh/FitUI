@@ -24,10 +24,15 @@ watch(
       tokenLines.value = null
       return
     }
-    import('./highlight').then(({ highlight }) => {
-      if (seq !== highlightSeq) return
-      tokenLines.value = highlight(codeValue, lang)
-    })
+    import('./highlight')
+      .then(({ highlight }) => {
+        if (seq !== highlightSeq) return
+        tokenLines.value = highlight(codeValue, lang)
+      })
+      .catch(() => {
+        // chunk 加载失败优雅降级为纯文本（plainLines 兜底），不产生未处理 rejection
+        if (seq === highlightSeq) tokenLines.value = null
+      })
   },
   { immediate: true },
 )
