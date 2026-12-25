@@ -1,0 +1,14 @@
+[global-setup] docs 构建完成，用时 13.9s
+(node:15908) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+Running 4 tests using 1 worker
+
+(node:40480) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+  ok 1 [chromium-desktop-1440] › ..\..\tests\e2e\docs\d04.spec.ts:108:1 › AI 总览与安装页可达，组件链接与生成 nav 一致 (824ms)
+  ok 2 [chromium-desktop-1440] › ..\..\tests\e2e\docs\d04.spec.ts:141:1 › 搜索限定双侧互斥：AI 结果全在 /ai/，基础独有词 AI 无结果，反之亦然 (1.8s)
+  ok 3 [chromium-desktop-1440] › ..\..\tests\e2e\docs\d04.spec.ts:173:1 › 分类隔离回归：AI 侧栏无基础项，基础侧栏与总览无 AI 项 (624ms)
+  ok 4 [chromium-desktop-1440] › ..\..\tests\e2e\docs\d04.spec.ts:196:1 › 安装页代码块复制：按钮进入 copied 态且剪贴板文本正确 (2.8s)
+
+  4 passed (38.0s)
