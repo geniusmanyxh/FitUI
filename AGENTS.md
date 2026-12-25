@@ -123,9 +123,9 @@ Hover/Active/Focus/Disabled/Loading、键盘与无障碍、生命周期清理、
 - 类型：feat/fix/refactor/perf/style/test/docs/build/ci/chore/revert；破坏性变更带 `BREAKING CHANGE`。
 - 提交前：`git status --short`、`git diff --check`，v2/ 内 `pnpm lint && pnpm format:check && pnpm typecheck`
   及本任务单测。只暂存任务范围文件，禁止 `git add .`；禁止提交产物/缓存/调试日志。
-- 证据归档例外（Lead 制度化，D03/Q01/D04 先例）：`v2/gate-logs/*.log` 只读门禁证据
-  日志允许任务代理 `git add -f` 归档**本任务产生**的证据；禁改/禁删他人日志，
-  除此之外产物/缓存/调试日志一律禁提交。
+- 证据归档例外（Lead 制度化，D03/Q01/D04/A03 先例）：`v2/gate-logs/` 下只读门禁
+  证据（`*.log` 日志与 `*.sha` 幂等哈希清单）允许任务代理 `git add -f` 归档**本任务
+  产生**的证据；禁改/禁删他人证据，除此之外产物/缓存/调试日志一律禁提交。
 - oxfmt 注意：新文件先 `pnpm exec oxfmt <file>` 格式化再跑 format:check。
 - 分支 `fit2/<任务号小写>-<英文名>`；worktree 统一 `.worktrees/<任务号小写>`；
   合并只由 Lead 在 `.worktrees/integration` 执行 `merge --no-ff`。

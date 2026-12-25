@@ -163,14 +163,20 @@ D05 tip f98c898，Lead 磁盘核验通过。当前：Lead 复跑核验→全新�
     （锁文件/catalog/playwright.config/internal/ui/ai types/app.vue；
     D05 另核 ai/shared/theme 包）零 diff、改动全在 allowed_paths
     （gate-logs 证据归档按 §7 合法）。
-- **Lead 复跑核验进行中（本窗口启动）**：脚本 Temp/fitui-5b-lead/run-{a03,d05}.sh，
-  后台命令 A03=fqwlhjqkvn / D05=ixaviyeddk（沙箱外，跨 worktree 并行）。
-  日志 v2/gate-logs/lead-{a03,d05}-rerun.log（各 worktree 内）。A03：lint/format/
-  typecheck/unit 969/build:ai×2/package/treeshake/接线 trap 还原/e2e a03×12/
-  a11y/visual；D05：lint/format/typecheck/定向单测 19/docs:build/e2e
-  'e2e/docs'+docs-sync×12（预期 348=324+24）。恢复后先读日志尾 ALL_DONE 与各
-  *_EXIT，禁盲目重跑。
-- **下一步（按序）**：①Lead 复跑核验（进行中，见上）→②全新独立代理评审×2
+- **Lead 复跑核验全绿（两 worktree 并行，日志 lead-{a03,d05}-rerun.log）**：
+  A03 lint/format/typecheck 0 错、unit **969/969**（69 文件）、build:ai×2 幂等
+  零 diff、package 48、treeshake 8、e2e **120/120**（6.2m）、a11y 11、visual 2；
+  D05 lint/format/typecheck 0 错、定向单测 **19/19**、docs:build ✓、e2e
+  **348/348**（27.4m，=324 docs 矩阵+24 docs-sync 回归）。两 worktree 接线均
+  trap 还原、tracked 干净、端口无残留。脚本 Temp/fitui-5b-lead/run-{a03,d05}.sh。
+- **A03 独立评审 ACCEPTED（全新代理 07a09ee0-f7af-41fb-8eea-777275b650df，
+  报告提交 b29833c，A03 最终 tip=b29833c）**：0 major/1 minor。minor-1=
+  gate-logs .sha 哈希清单超 §7「*.log」字面范围（精神合规）——Lead 直修：
+  AGENTS §7 措辞扩展涵盖 *.sha（integration 本提交）。独立复跑：定向单测
+  23/23、e2e 120/120（6.1m）、a11y 11、visual 2 零漂移。偏差定性：e2e
+  MutationObserver 状态序列+50ms 轮询=更严格非放松，接受。O-3/O-4 核验通过。
+- **下一步（按序）**：①Lead 复跑核验（✓见上）→②全新独立代理评审×2（A03 ✓；
+  D05 派发中）
   （禁 resume 开发代理评审；D05 偏差①②③重点定性）→③修复（resume 开发
   代理或 Lead 直修）→④串行合并 **A03 先**（Q02 依赖）→接线 sections/a03→
   D05→基准=missing 判决→verify→⑤**Q02 派发**（A03 合并后，5124/5365/5375，
