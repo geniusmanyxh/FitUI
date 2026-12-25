@@ -2,9 +2,10 @@
 
 ## 当前阶段
 
-**阶段 5A 合并+接线+基准判决全部完成（tip 9490461），全量 verify 后台运行中
-（jwmmhnuaip）；worktree 管理条目已注销、残留清理中（ncinwycetn）。
-verify 通过后 5B 派发 A03+D05（Q02 待 A03 合并后）。**
+**阶段 5A 合并+接线+基准判决全部完成；verify 首轮 docs:build 因 dist ACL
+损坏失败（非代码回归）→UAC 提权修复+单独复跑 exit 0→第二轮全量 verify
+后台运行中（rgfotviugl，5a-verify2.log）。残留清理已闭环（.worktrees/ 仅
+c08+integration）。verify 通过后 5B 派发 A03+D05（Q02 待 A03 合并后）。**
 详见下「阶段 5 进展」。历史：4B verify 第二轮 14/14（4b-verify2.log，e2e
 2040/2040 零 flaky）；4A verify 14/14；3B 权威验收通过。
 
@@ -113,8 +114,21 @@ verify 通过后 5B 派发 A03+D05（Q02 待 A03 合并后）。**
     5122/5363/5373、D05 5123/5364/5374 preview5359、Q02 5124/5365/5375 全可用。
     分支存档 fit2/a01-markdown@6ef3e39 / fit2/a02-sender@837a326 /
     fit2/d04-docs-ai@753f69e。
-  - **全量 verify 后台 jwmmhnuaip**（5a-verify.log，无 env 注入，e2e 预期
-    2304）。运行中禁写 integration v2（docs/superpowers md 除外）。
+  - **全量 verify 首轮 jwmmhnuaip 失败（5a-verify.log，VERIFY_EXIT=1）**：
+    前 10 门禁 PASS（lint/format/typecheck/unit 946/build:ui/build:ai/
+    package 48/treeshake 8/probe:build/playground:build），**docs:build
+    FAIL**——rolldown 创建 dist\assets「拒绝访问 os error 5」。定性：
+    dist 下 ai/assets/changelog/components 四子目录 ACL 损坏（普通/沙箱
+    令牌均拒读拒删，与 c08 残留同构；takeown 非提权无权属），**非代码回归**。
+  - **ACL 修复闭环（用户批准 UAC 提权）**：Temp/fitui-dist-fix.ps1
+    （takeown /r + icacls /reset + grant F + rmdir）提权执行 DIST_REMOVED_OK
+    → docs:build 单独复跑 **exit 0（6.69s，5a-docsbuild-fix.log）**。
+    修复脚本与日志留 Temp/fitui-dist-{fix.ps1,fix.log,probe.ps1}。
+  - **全量 verify 第二轮后台 rgfotviugl**（5a-verify2.log，无 env 注入，
+    e2e 预期 2304）。运行中禁写 integration v2（docs/superpowers md 除外）。
+  - **新教训（入库）**：docs dist 子目录可能突发 ACL 损坏致 docs:build
+    os error 5——普通/沙箱令牌均无权属时须 UAC 提权 takeown+icacls /reset
+    后删除；先单独复跑 docs:build 确认再全量重跑。
 - **下一步（按序）**：①消费 verify（jwmmhnuaip，14/14 才验收 5A）与清理
   （ncinwycetn）结果并落盘；②5B：**先派 A03+D05 两并行**（A03 依赖
   A01+A02+D04 合并已满足，含 O-3/O-4），**Q02 必须待 A03 合并后派发**

@@ -13,21 +13,28 @@
   变更）；visual **29/29**。判决：gallery +2200px（a01/a02 分片）、尾带为新旧
   交接、y7417/7498 已知 c05 亚像素漂移（同 4B）、playground +316px（"暂无示例"
   →11 条 AI 示例链接）。旧版备份+判决脚本 Temp/fitui-5a-diff/{old/,diff.cjs,crop.cjs}。
+- **verify 首轮失败已闭环（非代码回归）**：jwmmhnuaip 前 10 门禁 PASS，
+  docs:build FAIL——dist 下 ai/assets/changelog/components 四子目录 ACL
+  损坏（os error 5，普通/沙箱令牌均拒读拒删，与 c08 同构）。用户批准 UAC
+  提权：Temp/fitui-dist-fix.ps1（takeown /r+icacls /reset+grant F+rmdir）
+  →DIST_REMOVED_OK→docs:build 单独复跑 exit 0（5a-docsbuild-fix.log）。
 - **在飞后台命令（恢复后先消费）**：
-  - **jwmmhnuaip**＝全量 verify（v2/gate-logs/5a-verify.log，末行 VERIFY_EXIT；
-    14 门禁，e2e 预期 2304=2040+108+108+48，约 1.3h，无 env 注入）。
-    **verify 运行中禁写 integration v2 文件（docs/superpowers md 除外）**。
-  - **ncinwycetn**＝5A 残留目录清理（Temp/fitui-5a-cleanup.cmd，输出
-    CLEANUP_DONE）。git worktree 管理条目已注销+prune 已执行；完成后核验
-    .worktrees/ 仅剩 c08（inert 勿清）+integration。分支存档 fit2/a01-markdown
-    @6ef3e39、fit2/a02-sender@837a326、fit2/d04-docs-ai@753f69e。
-- **下一步（按序）**：①消费 verify 结果（14/14 才算 5A 验收；失败则修后重跑）；
-  ②消费清理结果+核验目录；③进度落盘；④5B：建 worktree a03/d05（base=届时
+  - **rgfotviugl**＝全量 verify 第二轮（v2/gate-logs/5a-verify2.log，末行
+    VERIFY_EXIT；14 门禁，e2e 预期 2304=2040+108+108+48，约 1.3h，无 env
+    注入）。**verify 运行中禁写 integration v2 文件（docs/superpowers md 除外）**。
+  - 清理 ncinwycetn 已完成核验：.worktrees/ 仅剩 c08（inert 勿清）
+    +integration。分支存档 fit2/a01-markdown@6ef3e39、fit2/a02-sender
+    @837a326、fit2/d04-docs-ai@753f69e。
+- **5B 端口预核查 ✓**：netsh 排除区间仅 5357+50000 以上高位段，A03/D05/Q02
+  全部端口可用。
+- **下一步（按序）**：①消费 verify 第二轮（rgfotviugl，14/14 才算 5A 验收；
+  失败则修后重跑；若再现 dist ACL os error 5 按上方提权脚本修复）；
+  ②进度落盘；③5B：建 worktree a03/d05（base=届时
   integration tip，**绝对路径** H:/MyCodeSpace/FitUI/.worktrees/<id>）装依赖
   （沙箱外 frozen-lockfile 串行）→前台 2 并行派发 A03+D05（任务卡
   tasks/{A03,D05}.md 就绪；A03 含 O-3/O-4；D05 契约 ADR-006§6；端口 A03
   5122/5363/5373、D05 5123/5364/5374 preview5359）→核验→全新代理评审→修复→
-  串行合并→**Q02 待 A03 合并后派发**（5124/5365/5375）同流程；⑤阶段 6
+  串行合并→**Q02 待 A03 合并后派发**（5124/5365/5375）同流程；④阶段 6
   Q03/Q04/R01+I06（fit-ai 版本线 2.0.0-alpha.0 vs 计划 1.0.0 待裁决；icons
   公开数据集决策留 R01；G-2/G-3/O-1/O-2 披露）。
 - 遗留裁决：O-1 form-item 跨 trigger 错误清除判决；O-2 sender+ui/input id prop
