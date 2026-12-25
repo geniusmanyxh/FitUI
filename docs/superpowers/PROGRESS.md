@@ -25,11 +25,43 @@
 - **新教训（入库）**：在 integration worktree 内用相对路径 `.worktrees/<id>`
   建 worktree 会嵌套到 integration/.worktrees/ 下——必须用绝对路径
   `H:/MyCodeSpace/FitUI/.worktrees/<id>`（本轮已 remove 重建纠正）。
-- **下一步**：安装完成核验→前台一条消息 3 个 general-purpose 并行派发
-  A01/A02/D04（prompt 含 worktree 绝对路径/分支/base SHA/任务卡/ADR 必读/
-  端口 env/TDD 九步/两轮自检报告/通用陷阱清单）→核验→全新代理评审→修复→
-  串行 --no-ff 合并→接线 sections/a01|a02→基准=missing 判决→verify→
-  5B（a03/d05/q02，A03 依赖 A01+A02+D04 合并、Q02 依赖 A01-A03+D04）。
+- **5A 派发+开发完成（三代理均报 READY_FOR_REVIEW）**：
+  - A01 tip **030bf8a**（6 提交）：FitAiMarkdown/FitAiBubble；自报 unit 908
+    （ai 新增 40）、coverage 92.92/85.39/96.59/93.28、e2e 108/108（9×12）、
+    a11y 14/14、visual 2 基准零漂移、build:ai 幂等（dist 保留 import("shiki")
+    异步外置）、package 48、treeshake 8、ui dist sha256 前后一致。偏差：
+    coverage 首轮 84.52<85 已补 19 例修复；jsdom Blob.stream 缺失仅单测桥接；
+    画廊相对路径引 ai 源码（C01 先例）；shiki 用 codeToTokensBase+
+    includeExplanation scope 映射（配色复用 C11 变量）；图片仅 http/https/
+    相对地址；嵌套容器内代码块不高亮（流式块级模型边界）。
+  - A02 tip **5e1ed85**（5 提交）：FitAiSender/FitAiPrompts；自报 unit 894
+    （sender 17+prompts 9）、e2e 108/108、a11y 11、visual 2、build:ai 幂等、
+    package 48、treeshake 8、ui/internal/config/锁文件零 diff。偏差：
+    ConfigProvider 契约无 disabled 字段→显式 props 默认 false（未扩契约）；
+    画廊相对路径引源码；图标组件内联 SVG（自包含决策）。
+  - D04 tip **75f00f5**（4 提交）：ai-mock.ts+8 单测（TDD 红绿）、ai/index+
+    installation 完善、d04.spec.ts 4 用例；自报 e2e 48/48→无 env 自检 4/4→
+    docs 全量回归 216/216 零 flaky、unit 876、lint/format/typecheck/
+    docs:build 全绿。关键：AI 搜索限定零配置改动（D01 已双侧 filter，D04
+    验证补缺互斥方向）；e2e 数据驱动消费 docs-nav.json（空 nav 断言占位，
+    A01/A02 合并后自动升级链接可达断言）。
+- **Lead 磁盘核验通过（本轮）**：三分支提交链与声明一致、tracked 工作区干净
+  （a01 余 4 个未跟踪 .sha 证据文件，无碍）、冻结文件（锁文件/catalog/
+  playwright.config/internal/ui/app.vue/ai types.ts）零触碰；越界扫描：
+  a01/a02 仅自建视觉基准 PNG（合法），D04 源码/测试全在 allowed_paths，
+  唯一超范围是 11 个 gate-logs 证据归档（git add -f，只读日志，交评审定性）。
+- **代理 ID**：A01 开发=0a948ca3-7b9e-4791-b25e-df6d0fde3520、
+  A02 开发=d0a4fbf1-0cc0-4918-8611-65ce838c6c5a、
+  D04 开发=871aef0f-1768-4521-9e11-a9d2979b3ac7。
+- **下一步（按序）**：①Lead 复跑核验（各 worktree 静态门禁+浏览器抽检；
+  浏览器需临时接线 app.vue 引入对应 section，跑完 git checkout 还原；
+  端口 A01 5360/5370、A02 5361/5371、D04 5362/5372 preview5358，沙箱外，
+  跨 worktree 可并行、同 worktree 串行）；②全新独立代理评审（禁 resume
+  开发代理）；③修复→串行 --no-ff 合并（预期 ai 生成产物冲突：theirs+
+  build:ai 重生成）→Lead 接线 sections/a01|a02→整页基准=missing 判决→
+  verify→回收→5B（a03/d05/q02，A03 依赖 A01+A02+D04 合并、Q02 依赖
+  A01-A03+D04；5B worktree base=届时 tip，端口 A03 5122/5363/5373、
+  D05 5123/5364/5374 preview5359、Q02 5124/5365/5375）。
 
 ## 历史阶段状态（4B 及以前）
 

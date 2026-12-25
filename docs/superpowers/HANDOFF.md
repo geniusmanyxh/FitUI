@@ -1,6 +1,24 @@
 # HANDOFF — FitUI 2.0 会话交接
 
-## 阶段 5 预置完成，5A 待派发（恢复必读，最新状态）
+## 阶段 5A 开发完成，Lead 复跑核验待做（恢复必读，最新状态）
+
+- **5A 三代理开发完成 + Lead 磁盘核验通过**：A01 tip 030bf8a（markdown/
+  bubble，自报 unit 908/e2e 108/a11y 14/visual 2/package 48/treeshake 8）、
+  A02 tip 5e1ed85（sender/prompts，unit 894/e2e 108/a11y 11/visual 2）、
+  D04 tip 75f00f5（ai-mock+AI 文档区，e2e 48+docs 回归 216/unit 876）。
+  冻结文件零触碰、越界扫描干净（D04 的 11 个 gate-logs 归档交评审定性；
+  a01 余 4 个未跟踪 .sha 无碍）。详情/偏差/代理 ID 见 PROGRESS「阶段 5 进展」。
+- **无在飞命令、无在飞代理**。integration tip=26c3f67（预置 27e904e+落盘）。
+- **下一步（按序）**：①Lead 复跑核验（静态+浏览器抽检，浏览器需临时接线
+  app.vue 后还原；端口 A01 5360/5370、A02 5361/5371、D04 5362/5372
+  preview5358；沙箱外；跨 worktree 并行、同 worktree 串行；test:package 与
+  treeshake 禁并行）；②全新独立代理评审×3（禁 resume 开发代理评审）；
+  ③修复→串行 --no-ff 合并（ai 生成产物冲突 theirs+build:ai 重生成）→接线
+  sections/a01|a02→整页基准=missing 判决→verify→回收→5B 派发（a03/d05/q02，
+  base=届时 tip；A03 依赖 A01+A02+D04、Q02 依赖 A01-A03+D04）。
+- worktree 创建教训：必须绝对路径（相对路径会嵌套进 integration）。
+
+## 阶段 5 预置完成（历史，已闭环）
 
 - **预置提交 27e904e**：ai/types.ts（计划 8.2）+ 生成器 ai 根类型导出 +
   build ai externals（markdown-it/shiki）+ catalog 锁版 15.2.1/4.8.2 +
