@@ -21,6 +21,26 @@
       "docs": "ai/markdown",
       "examples": ["basic", "code", "streaming", "security"],
       "status": "stable"
+    },
+    {
+      "name": "FitAiPrompts",
+      "dir": "prompts",
+      "category": "nav",
+      "description": "快捷提示词：扁平/分组展示、label/description、disabled 项 aria-disabled、键盘可达",
+      "exports": ["FitAiPrompts"],
+      "docs": "ai/prompts",
+      "examples": ["basic", "groups"],
+      "status": "stable"
+    },
+    {
+      "name": "FitAiSender",
+      "dir": "sender",
+      "category": "form",
+      "description": "AI 输入框：多行自适应、Enter 发送 / Shift+Enter 换行、IME 保护、发送/停止受控切换",
+      "exports": ["FitAiSender"],
+      "docs": "ai/sender",
+      "examples": ["basic", "conversation"],
+      "status": "stable"
     }
   ]
 }

@@ -28,6 +28,10 @@
     "./bubble/style.css": "./src/bubble/style/index.css",
     "./markdown": "./src/markdown/index.ts",
     "./markdown/style.css": "./src/markdown/style/index.css",
+    "./prompts": "./src/prompts/index.ts",
+    "./prompts/style.css": "./src/prompts/style/index.css",
+    "./sender": "./src/sender/index.ts",
+    "./sender/style.css": "./src/sender/style/index.css",
     "./package.json": "./package.json"
   },
   "publishConfig": {
@@ -60,6 +64,16 @@
         "import": "./dist/markdown/index.js"
       },
       "./markdown/style.css": "./dist/markdown/style.css",
+      "./prompts": {
+        "types": "./dist/prompts/index.d.ts",
+        "import": "./dist/prompts/index.js"
+      },
+      "./prompts/style.css": "./dist/prompts/style.css",
+      "./sender": {
+        "types": "./dist/sender/index.d.ts",
+        "import": "./dist/sender/index.js"
+      },
+      "./sender/style.css": "./dist/sender/style.css",
       "./package.json": "./package.json"
     }
   },

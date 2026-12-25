@@ -2,4 +2,6 @@
 export const whitelist: Record<string, string> = {
   FitAiBubble: 'bubble',
   FitAiMarkdown: 'markdown',
+  FitAiPrompts: 'prompts',
+  FitAiSender: 'sender',
 }

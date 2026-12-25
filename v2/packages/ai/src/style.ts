@@ -3,3 +3,5 @@
 import './style/theme.css'
 import './bubble/style/index.css'
 import './markdown/style/index.css'
+import './prompts/style/index.css'
+import './sender/style/index.css'

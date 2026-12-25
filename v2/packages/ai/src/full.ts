@@ -4,12 +4,16 @@ import type { App } from 'vue'
 import './style'
 import { FitAiBubble } from './bubble/index'
 import { FitAiMarkdown } from './markdown/index'
+import { FitAiPrompts } from './prompts/index'
+import { FitAiSender } from './sender/index'
 
 export * from './index'
 
 export function install(app: App): void {
   app.component('FitAiBubble', FitAiBubble)
   app.component('FitAiMarkdown', FitAiMarkdown)
+  app.component('FitAiPrompts', FitAiPrompts)
+  app.component('FitAiSender', FitAiSender)
 }
 
 export default { install }
