@@ -52,6 +52,10 @@ function enqueuePersistent() {
 
 <style>
 .ig-msg {
+  /* FitMessageHost 为 fixed top:20px 水平居中，窄视口（390）下顶部居中的消息会遮挡
+     页首按钮行，导致第二次点击「常驻消息」被消息子树拦截指针。下移按钮行避开消息堆叠区
+     （top20 + 双条消息≈92 = 112 < 24+120）。仅宿主布局调整，不放宽任何断言。 */
+  padding-top: 120px;
   display: flex;
   flex-wrap: wrap;
   gap: var(--fit-space-12);
