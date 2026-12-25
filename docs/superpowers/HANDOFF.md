@@ -1,6 +1,37 @@
 # HANDOFF — FitUI 2.0 会话交接
 
-## 阶段 5A 验收通过；5B 复跑+评审+修复闭环（A03 b29833c / D05 15cb88b），待串行合并（恢复必读）
+## 阶段 5B 串行合并+基准判决完成，全量 verify 运行中（恢复必读）
+
+- **5B 串行合并完成（本窗口）**：A03 **f459d48**（零冲突，预期生成产物冲突
+  未出现——integration 自 base fd92a40 后仅 docs 提交）→静态门禁全绿
+  （unit **969**、build:ai 幂等、package 48、treeshake 8）→永久接线
+  sections/a03 **01c1961**（A02 之后）→浏览器抽检 e2e **120/120**（5.2m）/
+  a11y 11/visual 2。D05 **b5f8a96**（零冲突，预检交集为空）→门禁全绿
+  （unit **988/988**（70 文件）、docs:build ✓、e2e d05+docs-sync **132/132**
+  （9.6m））。日志 5b-merge-{a03,a03-browser,d05}.log。
+- **整页基准判决 251efd8**：=missing 仅重生成 4 张（先删，旧版备份
+  Temp/fitui-5b-diff/old/）。gallery 16702→17864（+1162px a03 分片），重叠区
+  仅尾带 y16686-16701 新旧交接（本轮 c05 漂移未现）；playground 3489→3617
+  （+128px），AI 示例链接 11→13 条（+bubble-list×2/chat×2），既有顺序不变。
+  目视裁剪零回归。脚本 Temp/fitui-5b-diff/{diff,crop}.cjs（crop 已改 5B 坐标）。
+- **全量 verify 后台运行中**：命令 **shunhipzrj**，日志 **5b-verify.log**，
+  预期 14/14（unit 988、e2e **2532**=2304+120+108、visual **31**、a11y **207**，
+  无 env）。**恢复后先读日志尾部 VERIFY_EXIT 与汇总**；若 docs:build os error 5
+  复发→UAC 提权 Temp/fitui-dist-fix.ps1 先例。
+- **verify 通过后按序**：①worktree 回收 a03/d05（remove --force+沙箱外残留
+  清理 cmd rmdir 先例+prune；分支存档 fit2/a03-chat@b29833c、
+  fit2/d05-theme-editor@15cb88b）；②**Q02 派发**（base=届时 tip，绝对路径
+  worktree q02，端口 5124/5365/5375，任务卡 tasks/Q02.md 已就绪：只写测试
+  禁改组件源码，e2e/ai 三 spec+a11y/ai+treeshake AI 隔离断言）同流程
+  （开发→磁盘核验→Lead 复跑→全新评审→修复→合并→verify）；③阶段 6
+  Q03/Q04/R01+I06 最终集成/候选 tarball/交付报告。
+- 合并/判决脚本 Temp/fitui-5b-lead/merge-{a03-static,a03-browser,d05-gates,
+  baseline}.sh；接线工具 Temp/fitui-5a-lead/wire.cjs（注意其锚点为 C11，
+  永久接线须手工 Edit 保证 A03 在 A02 后）。
+- 遗留裁决不变：O-1/O-2 阶段 6；G-2/G-3 R01 披露；treeshake C11 fixture
+  集成期补；fit-ai 版本线 2.0.0-alpha.0 vs 计划 1.0.0 待裁决；icons 数据集留 R01。
+
+## 阶段 5A 验收通过；5B 复跑+评审+修复闭环（A03 b29833c / D05 15cb88b）（历史，已闭环）
 
 - **串行合并全部完成**：A01 b447a02（零冲突）→接线 93e0370→A02 9ea8cd7
   （7 生成产物冲突 theirs+build:ai 重生成）→接线 58b1484→D04 4fe203d（零冲突）。

@@ -2,10 +2,9 @@
 
 ## 当前阶段
 
-**阶段 5A 验收通过（verify 第二轮 14/14）。5B 复跑+评审+修复全部闭环：
-A03 ACCEPTED 最终 tip b29833c / D05 ACCEPTED 最终 tip 15cb88b（均 Lead
-磁盘核验通过）。当前：串行合并（A03 先）→接线→D05 合并→基准判决→verify→
-Q02 派发→阶段 6。**
+**阶段 5B 串行合并+基准判决完成（A03 f459d48/接线 01c1961/D05 b5f8a96/
+基准 251efd8），全量 verify 后台运行中（shunhipzrj，5b-verify.log，e2e 预期
+2532）。通过后：worktree 回收→Q02 派发→阶段 6。**
 详见下「阶段 5 进展」。历史：4B verify 第二轮 14/14（4b-verify2.log，e2e
 2040/2040 零 flaky）；4A verify 14/14；3B 权威验收通过。
 
@@ -196,6 +195,25 @@ Q02 派发→阶段 6。**
   （先删目标 PNG 备份旧版）→全量 verify（14 门禁，e2e 预期 2532=2304+120+108，
   无 env）→⑤**Q02 派发**（A03 合并后，5124/5365/5375，base=届时 tip，
   任务卡 tasks/Q02.md）同流程→⑥阶段 6 Q03/Q04/R01+I06。
+- **Lead 串行合并完成（5B）**：
+  - A03 合并 **f459d48**（**零冲突**——预期生成产物冲突未出现：integration
+    自 base fd92a40 后仅 docs 提交，与 ai 生成产物无交集）→静态门禁全绿
+    （5b-merge-a03.log：lint/format/typecheck 0 错、unit **969/969**（69 文件）、
+    build:ai×2 幂等零 diff、package 48、treeshake 8）→永久接线 sections/a03
+    **01c1961**（A02 之后，oxfmt 通过）→浏览器抽检全绿（5b-merge-a03-browser.log：
+    e2e **120/120**（5.2m）、a11y 11、visual 2，默认端口无 env）。
+  - D05 合并 **b5f8a96**（零冲突，预检文件交集为空）→门禁链全绿
+    （5b-merge-d05.log：unit **988/988**（70 文件）、package 48、treeshake 8、
+    build:ai 幂等、docs:build ✓、e2e d05+docs-sync **132/132**（9.6m））。
+  - 整页基准判决 **251efd8**：先删 4 张 PNG（旧版备份 Temp/fitui-5b-diff/old/）
+    → =missing 仅重生成 4 张（5/5 通过）→ diff 判决：gallery 16702→17864
+    （+1162px a03 分片），重叠区仅 1 带 y16686-16701=旧页尾 padding→新分片
+    起始交接（本轮 c05 亚像素漂移未出现）；playground 3489→3617（+128px），
+    12 段差异均为 AI 示例链接 11→13 条（+bubble-list/basic+follow、
+    chat/basic+full-chat），既有链接相对顺序不变。目视裁剪（crop.cjs 5B 坐标）
+    确认零回归。脚本 Temp/fitui-5b-diff/{diff,crop}.cjs。
+  - **全量 verify 后台运行中**：命令 shunhipzrj，日志 5b-verify.log，
+    预期 14/14（unit 988、e2e 2532、visual 31、a11y 207）。
 
 ## 历史阶段状态（4B 及以前）
 
