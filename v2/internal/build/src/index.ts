@@ -137,7 +137,14 @@ export async function buildPackage(options: BuildOptions): Promise<{ components:
         cssMinify: false,
         cssCodeSplit: true,
         lib: { entry, formats: ['es'] },
-        rolldownOptions: { external: ['vue', /^vue\//] },
+        // ai 包运行时外部化 markdown-it/shiki（ADR-006 §3）；shiki 经源码 dynamic
+        // import 消费，外部化后保留 import('shiki') 异步分包语义，禁进首屏依赖图
+        rolldownOptions: {
+          external:
+            manifest.kind === 'ai'
+              ? ['vue', /^vue\//, 'markdown-it', /^markdown-it\//, 'shiki', /^shiki\//]
+              : ['vue', /^vue\//],
+        },
       },
     })
   } finally {

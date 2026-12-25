@@ -113,6 +113,8 @@ export async function generatePackage(options: GenerateOptions): Promise<Generat
     `export { ${c.exports.join(', ')} } from './${c.dir}/index'`,
     `export type * from './${c.dir}/types'`,
   ])
+  // AI 共享数据模型（src/types.ts，Lead 预置，ADR-006 §2）：根入口再导出公共类型
+  if (options.kind === 'ai') indexLines.push(`export type * from './types'`)
   // 空包（如 AI 库首批组件落地前）须保持 ESM 模块语义，否则 full.ts 再导出报 TS2306
   if (indexLines.length === 0) indexLines.push('export {}')
   await writeFile(join(src, 'index.ts'), HEADER + indexLines.join('\n') + '\n', 'utf-8')

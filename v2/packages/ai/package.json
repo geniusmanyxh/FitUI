@@ -49,7 +49,12 @@
       "./package.json": "./package.json"
     }
   },
+  "dependencies": {
+    "markdown-it": "catalog:",
+    "shiki": "catalog:"
+  },
   "devDependencies": {
+    "@fit-internal/composables": "workspace:*",
     "@fit-internal/theme": "workspace:*",
     "@vitejs/plugin-vue": "catalog:",
     "@vue/compiler-sfc": "catalog:",

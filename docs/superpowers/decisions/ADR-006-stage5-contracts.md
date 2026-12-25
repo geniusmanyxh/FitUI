@@ -32,15 +32,17 @@
    `export type * from './<dir>/types'`）；组件内共享类型经相对路径 `../types` 消费，
    组件自身 Props/Emits 类型放各自 types.ts。**公开类型禁引用内部包**。
 
-## 3. 依赖预批准（仅限以下，版本 5A 启动时 Lead npm view 锁定补记）
+## 3. 依赖预批准（版本已由 Lead npm view 实测锁定，2026-12-25）
 
-| 依赖               | 用途与边界                                                                                                                                              |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| markdown-it        | FitAiMarkdown 解析。`html:false`（禁原始 HTML）、linkify 关闭；链接协议白名单 http/https/mailto/tel，其余渲染为纯文本；外链 `rel="noopener noreferrer"` |
-| @types/markdown-it | 类型（devDependencies）                                                                                                                                 |
-| shiki              | 代码高亮，**dynamic import 按需异步加载**（出现代码块才加载），禁进首屏与默认依赖图                                                                     |
+| 依赖        | 版本   | 用途与边界                                                                                                                                   |
+| ----------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| markdown-it | 15.2.1 | FitAiMarkdown 解析。`html:false`（禁原始 HTML）、linkify 关闭；链接协议白名单 http/https/mailto/tel，其余渲染为纯文本；外链 `rel="noopener noreferrer"` |
+| shiki       | 4.8.2  | 代码高亮，**dynamic import 按需异步加载**（出现代码块才加载），禁进首屏与默认依赖图                                                          |
 
-- 三者只允许进 `packages/ai` 的 dependencies/devDependencies；**ui 包禁引入**。
+- **修正（Lead 预置时定案）**：原预批准表中的 `@types/markdown-it` 取消——
+  markdown-it 15 自带类型（`dist/markdown-it.d.mts`），DefinitelyTyped 的
+  @types/markdown-it 14.2.0 是 v14 类型，安装会与 v15 运行时错配。
+- 两者入根 catalog 统一引用，只允许进 `packages/ai` 的 dependencies；**ui 包禁引入**。
 - Lead 5A 启动时统一安装并配置构建 externals（markdown-it/shiki 运行时外部化，
   shiki 保持 dynamic import 分包），同时为 ai 包补 `@fit-internal/composables`
   devDependency（对齐 ui 消费模式，ADR-002）；**子代理禁改 package.json/锁文件**。

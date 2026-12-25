@@ -25,3 +25,6 @@ catalog:
   '@changesets/cli': 3.2.0
   axe-core: 4.14.1
   vitepress: 2.0.0-alpha.21
+  # 阶段 5 AI 依赖（仅 packages/ai 消费，ADR-006 §3；markdown-it 15 自带类型）
+  markdown-it: 15.2.1
+  shiki: 4.8.2
