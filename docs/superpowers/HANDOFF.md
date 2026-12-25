@@ -1,21 +1,25 @@
 # HANDOFF — FitUI 2.0 会话交接
 
-## 阶段 5A 开发完成，Lead 复跑核验待做（恢复必读，最新状态）
+## 阶段 5A 评审修复完成，待 Lead 串行合并（恢复必读，最新状态）
 
-- **5A 三代理开发完成 + Lead 磁盘核验通过**：A01 tip 030bf8a（markdown/
-  bubble，自报 unit 908/e2e 108/a11y 14/visual 2/package 48/treeshake 8）、
-  A02 tip 5e1ed85（sender/prompts，unit 894/e2e 108/a11y 11/visual 2）、
-  D04 tip 75f00f5（ai-mock+AI 文档区，e2e 48+docs 回归 216/unit 876）。
-  冻结文件零触碰、越界扫描干净（D04 的 11 个 gate-logs 归档交评审定性；
-  a01 余 4 个未跟踪 .sha 无碍）。详情/偏差/代理 ID 见 PROGRESS「阶段 5 进展」。
-- **无在飞命令、无在飞代理**。integration tip=26c3f67（预置 27e904e+落盘）。
-- **下一步（按序）**：①Lead 复跑核验（静态+浏览器抽检，浏览器需临时接线
-  app.vue 后还原；端口 A01 5360/5370、A02 5361/5371、D04 5362/5372
-  preview5358；沙箱外；跨 worktree 并行、同 worktree 串行；test:package 与
-  treeshake 禁并行）；②全新独立代理评审×3（禁 resume 开发代理评审）；
-  ③修复→串行 --no-ff 合并（ai 生成产物冲突 theirs+build:ai 重生成）→接线
-  sections/a01|a02→整页基准=missing 判决→verify→回收→5B 派发（a03/d05/q02，
-  base=届时 tip；A03 依赖 A01+A02+D04、Q02 依赖 A01-A03+D04）。
+- **复跑核验+独立评审+minor 修复全部闭环**：三评审均 ACCEPTED（A01 0m/3minor、
+  A02 0m/1minor、D04 0m/1minor）。A01 已 resume 原开发代理修复 minor-2/3
+  （TDD 红绿，unit 912，visual 零漂移）。**待合并最终 tip：A01=6ef3e39、
+  A02=837a326、D04=753f69e**（各含评审报告提交）。integration tip=49bae18
+  （+本次落盘提交）。无在飞命令、无在飞代理。
+- 遗留裁决：O-2 sender/ui-input id prop 响应式阶段 6 统一修；O-3 A01 稳定 key
+  留 A03；O-4 D04 教学示例计时器清理留 A03（均写入 A03 任务卡待办）；
+  AGENTS §7 gate-logs 证据归档例外待 Lead 制度化。D04 gate-logs 归档已定性
+  可接受。详情/评审代理 ID 见 PROGRESS「阶段 5 进展」。
+- **下一步（按序）**：①串行 --no-ff 合并 A01→A02→D04（ai 生成产物冲突
+  theirs+build:ai 重生成），每次合并后静态+定向浏览器；②Lead 永久接线
+  sections/a01|a02；③整页基准=missing 判决（先删目标 PNG，禁裸
+  --update-snapshots）；④全量 verify（后台约 1.2h+）；⑤回收 worktree；
+  ⑥AGENTS §7+A03 任务卡补记；⑦5B **先派 A03+D05**，**Q02 待 A03 合并后**
+  （base=届时 tip；端口 A03 5122/5363/5373、D05 5123/5364/5374 preview5359、
+  Q02 5124/5365/5375）。
+- 复跑脚本与接线工具在 Temp/fitui-5a-lead/（wire.cjs 可复用：node wire.cjs
+  <worktree绝对路径> <section id>，跑完 git checkout 还原 app.vue）。
 - worktree 创建教训：必须绝对路径（相对路径会嵌套进 integration）。
 
 ## 阶段 5 预置完成（历史，已闭环）

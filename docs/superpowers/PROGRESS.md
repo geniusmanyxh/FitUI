@@ -2,7 +2,8 @@
 
 ## 当前阶段
 
-**阶段 5 预置完成（27e904e），5A worktree 就绪、依赖安装中，待派发 A01/A02/D04。**
+**阶段 5A 复跑核验+独立评审+minor 修复全部完成，待 Lead 串行合并
+（A01=6ef3e39 → A02=837a326 → D04=753f69e）。**
 详见下「阶段 5 进展」。历史：4B verify 第二轮 14/14（4b-verify2.log，e2e
 2040/2040 零 flaky）；4A verify 14/14；3B 权威验收通过。
 
@@ -53,15 +54,45 @@
 - **代理 ID**：A01 开发=0a948ca3-7b9e-4791-b25e-df6d0fde3520、
   A02 开发=d0a4fbf1-0cc0-4918-8611-65ce838c6c5a、
   D04 开发=871aef0f-1768-4521-9e11-a9d2979b3ac7。
-- **下一步（按序）**：①Lead 复跑核验（各 worktree 静态门禁+浏览器抽检；
-  浏览器需临时接线 app.vue 引入对应 section，跑完 git checkout 还原；
-  端口 A01 5360/5370、A02 5361/5371、D04 5362/5372 preview5358，沙箱外，
-  跨 worktree 可并行、同 worktree 串行）；②全新独立代理评审（禁 resume
-  开发代理）；③修复→串行 --no-ff 合并（预期 ai 生成产物冲突：theirs+
-  build:ai 重生成）→Lead 接线 sections/a01|a02→整页基准=missing 判决→
-  verify→回收→5B（a03/d05/q02，A03 依赖 A01+A02+D04 合并、Q02 依赖
-  A01-A03+D04；5B worktree base=届时 tip，端口 A03 5122/5363/5373、
-  D05 5123/5364/5374 preview5359、Q02 5124/5365/5375）。
+- **Lead 复跑核验全绿（三 worktree 并行，日志 lead-{a01,a02,d04}-rerun.log）**：
+  A01 unit 908/e2e 108（12 项目）/a11y 14/visual 2/package 48/treeshake 8/
+  build:ai 幂等零 diff；A02 unit 894/e2e 108/a11y 11/visual 2/其余同；
+  D04 unit 59 文件全过/docs 全量 216/216（15.1m 零 flaky）/package 48/
+  treeshake 8。临时接线均 trap 还原，最终 tracked 干净。
+- **独立评审×3（全新代理，均 ACCEPTED）**：
+  - A01 0major/3minor（报告 0860257）：minor-1 流式 v-for :key=index 稳定 key；
+    minor-2 bubble live region 条件插入；minor-3 parse.ts target 判定未过
+    stripControlChars。10 条披露偏差全部可接受。评审代理=be61d7d4-398a-46da-976d-26566c4ad4bb。
+  - A02 0major/1minor（837a326）：sender id prop setup 期捕获非响应式
+    （与 ui/input C05 先例同构）。评审代理=3e3abf37-b29e-4004-81b3-78fbe37fd214。
+  - D04 0major/1minor（753f69e）：docs ai/index.md:80 教学示例裸 setTimeout
+    abort 后不清理（无实害）。专项定性：11 个 gate-logs 归档=可接受证据归档
+    （D03/Q01 先例链）；ai-mock 在 allowed_paths 内、playground smoke+protocol
+    11/11 不受影响；空 nav 占位断言合并后自动升级逻辑正确。
+    评审代理=b491182f-cba2-416d-a5ec-56621c40cae8。
+- **A01 minor 修复完成（resume 原开发代理，Lead 磁盘核验通过）**：
+  fix 7e5c04b（6 文件：bubble.vue/test/css、parse.ts、link-target.test.ts、
+  a01.spec.ts）+ 报告 6ef3e39，**最终 tip 6ef3e39**。minor-2 live region 常驻
+  仅文本变更（is-empty 绝对定位视觉零影响）、minor-3 target 归一化口径。
+  TDD 红 5 失败→绿；unit **912**（908+4）、a11y 14、e2e 18（2 项目）、
+  visual 2 零漂移、build:ai 幂等、package 48/treeshake 8。markdown.vue 未触碰
+  （minor-1 遵裁决）。冻结文件零 diff。
+- **Lead 裁决遗留（新增）**：O-2=A02 minor-1 sender id prop 响应式，与
+  ui/input 同构，阶段 6 统一裁决修复；O-3=A01 minor-1 稳定 key 留 A03
+  （列表渲染归属方，写入 A03 任务卡）；O-4=D04 minor-1 教学示例计时器清理
+  留 A03 示例落地一并修（写入 A03 任务卡）。D04 评审建议：gate-logs 证据
+  归档例外制度化写入 AGENTS §7（Lead 待办）。
+- **待合并最终 tip**：A01=**6ef3e39**、A02=**837a326**、D04=**753f69e**。
+- **下一步（按序）**：①串行 --no-ff 合并 A01→A02→D04（预期 ai 生成产物
+  冲突：theirs+build:ai 重生成），每次合并后静态门禁+定向浏览器；②Lead
+  永久接线 sections/a01|a02（Lead 专属提交）；③整页基准=missing 判决
+  （先删目标 PNG：gallery 明暗整页+playground 示例索引；禁裸
+  --update-snapshots）；④全量 verify（14 门禁，e2e 2000+ 约 1.2h 后台）；
+  ⑤回收 a01/a02/d04 worktree（绝对路径；残留清理沙箱外）；⑥AGENTS §7
+  证据归档例外+A03 任务卡补 O-3/O-4；⑦5B：**先派 A03+D05 两并行**
+  （A03 依赖 A01+A02+D04 合并已满足），**Q02 必须待 A03 合并后派发**
+  （依赖 A01-A03+D04）；5B worktree base=届时 tip，端口 A03 5122/5363/5373、
+  D05 5123/5364/5374 preview5359、Q02 5124/5365/5375。
 
 ## 历史阶段状态（4B 及以前）
 
