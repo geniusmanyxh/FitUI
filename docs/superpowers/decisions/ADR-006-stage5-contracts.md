@@ -92,6 +92,15 @@
   五组件实时预览、重置、复制 CSS Variables、导出主题 CSS 文件。
 - 禁任意 Vue 源码在线编译沙盒。若协议载荷不足以表达某调整项，报告 Lead 决策，
   不得私改协议。
+- **补记（Lead 追认，5B 评审后）**：`demo:update-theme` 载荷仅 `{theme}`，不足
+  携带 CSS 变量集。D05 经既有 `demo:update-props` 的 `style` attrs 下发变量集
+  （`props: Record<string, unknown>` 属冻结协议合法载荷，未新造事件、未改协议
+  源码，评审独立核实五演示单根 + 全库零 `inheritAttrs:false` + e2e 跨 frame
+  计算样式实证）——**追认接受**。前提为 Vue attrs fallthrough 的隐式单根约定，
+  属长期风险；未来可考虑协议扩展（update-theme 增加变量载荷），本期不做。
+  尺寸仅映射 `--fit-control-height-md`（默认 md 与显式 md 随调整变化，显式
+  sm/lg 不受影响）、Teleport 浮层仅经 primaryColor 继承品牌四变量——均为冻结
+  协议/既有组件行为下的最小实现，页面已披露，追认接受。
 
 ## 7. 协同纪律沿用
 

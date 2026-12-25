@@ -2,10 +2,10 @@
 
 ## 当前阶段
 
-**阶段 5A 验收通过（verify 第二轮 14/14：unit 946、package 48、treeshake 8、
-e2e 2304 零 flaky、visual 29、a11y 196）。5B 开发完成：A03 tip a57788a /
-D05 tip f98c898，Lead 磁盘核验通过。当前：Lead 复跑核验→全新代理评审×2→
-修复→串行合并（A03 先）→接线→基准判决→verify→Q02 派发→阶段 6。**
+**阶段 5A 验收通过（verify 第二轮 14/14）。5B 复跑+评审+修复全部闭环：
+A03 ACCEPTED 最终 tip b29833c / D05 ACCEPTED 最终 tip 15cb88b（均 Lead
+磁盘核验通过）。当前：串行合并（A03 先）→接线→D05 合并→基准判决→verify→
+Q02 派发→阶段 6。**
 详见下「阶段 5 进展」。历史：4B verify 第二轮 14/14（4b-verify2.log，e2e
 2040/2040 零 flaky）；4A verify 14/14；3B 权威验收通过。
 
@@ -175,12 +175,27 @@ D05 tip f98c898，Lead 磁盘核验通过。当前：Lead 复跑核验→全新�
   AGENTS §7 措辞扩展涵盖 *.sha（integration 本提交）。独立复跑：定向单测
   23/23、e2e 120/120（6.1m）、a11y 11、visual 2 零漂移。偏差定性：e2e
   MutationObserver 状态序列+50ms 轮询=更严格非放松，接受。O-3/O-4 核验通过。
-- **下一步（按序）**：①Lead 复跑核验（✓见上）→②全新独立代理评审×2（A03 ✓；
-  D05 派发中）
-  （禁 resume 开发代理评审；D05 偏差①②③重点定性）→③修复（resume 开发
-  代理或 Lead 直修）→④串行合并 **A03 先**（Q02 依赖）→接线 sections/a03→
-  D05→基准=missing 判决→verify→⑤**Q02 派发**（A03 合并后，5124/5365/5375，
-  base=届时 tip）同流程→⑥阶段 6 Q03/Q04/R01+I06。
+- **D05 独立评审 ACCEPTED（全新代理 24552e70-d0e2-4996-abd3-bf200410c515，
+  报告提交 9149d44）**：0 major/4 minor。五项偏差全部可接受（①update-props
+  style 下发协议合法+程序合规，需 Lead 追认；②size 仅 md 档=冻结协议下最小
+  实现；③Teleport 仅品牌四变量=既有 teleportProps 行为；④测试侧 quirk 稳定化
+  断言未放松；⑤单向同步=SSR 水合一致性合理边界）。独立复跑：定向单测 19、
+  docs:build ✓、e2e d05 全矩阵 108/108（9.8m）、lint/format/typecheck 0 错。
+- **D05 minor 修复完成（resume 原开发代理，Lead 磁盘核验通过）**：fix
+  **15cb88b**（4 文件 +92/-50：blob 卸载即 revoke、editor.md 措辞精确化——
+  显式 md 仍读 md 变量会随调整变化/显式 sm/lg 不受影响、git rm d05-diag.log
+  诊断 dump、报告追加评审修复节+红证据缺口披露）。复跑：单测 19、docs:build ✓、
+  复制导出定向 36/36、d05 全矩阵 108/108（9.6m）。冻结文件零 diff。
+  minor-4 红证据缺口=披露不补造（绿经 Lead+评审双独立复跑证实）。
+- **Lead 追认（ADR-006 §6 补记已落盘）**：D05 偏差①②③处置接受；隐式单根
+  fallthrough 约定为长期风险，未来可考虑协议扩展，本期不做。
+- **待合并最终 tip**：A03=**b29833c**、D05=**15cb88b**。A03 minor-1（.sha
+  超 §7 字面）已由 Lead AGENTS §7 措辞扩展闭环（2a7eb33）。
+- **下一步（按序）**：④串行合并 **A03 先**（Q02 依赖，--no-ff）→静态门禁→
+  永久接线 sections/a03→浏览器抽检→D05 合并→门禁→整页基准=missing 判决
+  （先删目标 PNG 备份旧版）→全量 verify（14 门禁，e2e 预期 2532=2304+120+108，
+  无 env）→⑤**Q02 派发**（A03 合并后，5124/5365/5375，base=届时 tip，
+  任务卡 tasks/Q02.md）同流程→⑥阶段 6 Q03/Q04/R01+I06。
 
 ## 历史阶段状态（4B 及以前）
 

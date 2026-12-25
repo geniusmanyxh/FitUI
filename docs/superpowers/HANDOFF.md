@@ -1,6 +1,6 @@
 # HANDOFF — FitUI 2.0 会话交接
 
-## 阶段 5A 验收通过；5B 开发完成（A03 a57788a / D05 f98c898），待 Lead 复跑+评审（恢复必读）
+## 阶段 5A 验收通过；5B 复跑+评审+修复闭环（A03 b29833c / D05 15cb88b），待串行合并（恢复必读）
 
 - **串行合并全部完成**：A01 b447a02（零冲突）→接线 93e0370→A02 9ea8cd7
   （7 生成产物冲突 theirs+build:ai 重生成）→接线 58b1484→D04 4fe203d（零冲突）。
@@ -26,19 +26,24 @@
   fit2/a01-markdown@6ef3e39、fit2/a02-sender@837a326、fit2/d04-docs-ai@753f69e。
 - **5B 端口预核查 ✓**：netsh 排除区间仅 5357+50000 以上高位段，A03/D05/Q02
   全部端口可用。
-- **5B 开发完成（两代理 READY_FOR_REVIEW，Lead 磁盘核验通过，详见
-  PROGRESS「阶段 5 进展」）**：A03 tip **a57788a**（6 提交，unit 969/
-  e2e 120/a11y 11/visual 2，O-3/O-4 已修，开发代理 4fb5e256-d175-461d-
-  b2ff-3bbbf809ad59）；D05 tip **f98c898**（1 提交，unit 965/docs:build ✓/
-  e2e 324，开发代理 921fa7b6-37b9-4c6b-9251-217b206de15a）。worktree
-  base fd92a40，依赖已装。D05 五项偏差待评审定性（协议 style 下发/size
-  仅 md 档/Teleport 仅品牌色/测试侧 quirk/单向同步）。
-- **下一步（按序）**：①Lead 复跑核验（跨 worktree 并行 OK，浏览器沙箱外，
-  package 与 treeshake 禁并行）→②全新独立代理评审×2（禁 resume 开发代理
-  评审）→③修复→④串行合并 **A03 先**→接线 sections/a03→D05→基准=missing
-  判决→verify→⑤**Q02 派发**（A03 合并后，5124/5365/5375，base=届时 tip）
-  同流程→⑥阶段 6 Q03/Q04/R01+I06（fit-ai 版本线 2.0.0-alpha.0 vs 计划
-  1.0.0 待裁决；icons 公开数据集决策留 R01；G-2/G-3/O-1/O-2 披露）。
+- **5B 复跑+评审+修复全闭环（详见 PROGRESS「阶段 5 进展」）**：
+  - Lead 复跑全绿：A03 unit 969/build:ai 幂等/package 48/treeshake 8/e2e 120/
+    a11y 11/visual 2；D05 定向单测 19/docs:build ✓/e2e 348（含 docs-sync）。
+    日志 lead-{a03,d05}-rerun.log，脚本 Temp/fitui-5b-lead/run-{a03,d05}.sh。
+  - A03 评审 ACCEPTED（0major/1minor，报告 b29833c，代理 07a09ee0-f7af-41fb-
+    8eea-777275b650df）；minor-1 .sha 超 §7 字面→Lead AGENTS §7 扩展闭环
+    （2a7eb33）。**A03 最终 tip b29833c**。
+  - D05 评审 ACCEPTED（0major/4minor，报告 9149d44，代理 24552e70-d0e2-4996-
+    abd3-bf200410c515）；五偏差全可接受，Lead 追认落 ADR-006 §6 补记。
+    minor 修复 resume 开发代理 fix **15cb88b**（blob 卸载 revoke/措辞精确化/
+    删 d05-diag.log/红证据缺口披露），复跑 108/108。**D05 最终 tip 15cb88b**。
+- **下一步（按序）**：④串行合并 **A03 先**（--no-ff，Q02 依赖）→静态门禁→
+  永久接线 sections/a03→浏览器抽检→D05 合并→门禁→整页基准=missing 判决
+  （先删目标 PNG 备份旧版）→全量 verify（14 门禁，e2e 预期 2532=2304+120+108，
+  无 env）→⑤**Q02 派发**（A03 合并后，5124/5365/5375，base=届时 tip，
+  任务卡 tasks/Q02.md）同流程→⑥阶段 6 Q03/Q04/R01+I06（fit-ai 版本线
+  2.0.0-alpha.0 vs 计划 1.0.0 待裁决；icons 公开数据集决策留 R01；
+  G-2/G-3/O-1/O-2 披露）。
 - 遗留裁决：O-1 form-item 跨 trigger 错误清除判决；O-2 sender+ui/input id prop
   非响应式阶段 6 统一修；G-2 纯移除+G-3 R01 披露；treeshake C11 fixture 集成期补。
 - 复跑脚本与接线工具在 Temp/fitui-5a-lead/（wire.cjs 可复用）。
