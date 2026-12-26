@@ -1,0 +1,210 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: e2e\mobile\q04-mobile.spec.ts >> Q04 移动端专项 >> Select 触控展开选择与外部点击收起
+- Location: ..\..\tests\e2e\mobile\q04-mobile.spec.ts:131:3
+
+# Error details
+
+```
+Error: expect(locator).toBeHidden() failed
+
+Locator:  getByRole('listbox')
+Expected: hidden
+Received: visible
+Timeout:  5000ms
+
+Call log:
+  - Expect "toBeHidden" getByRole('listbox') with timeout 5000ms
+  - waiting for getByRole('listbox')
+    14 × locator resolved to <div role="listbox" aria-label="基础单选" id="fit-select-listbox-1" class="fit-select__listbox">…</div>
+       - unexpected value "visible"
+
+```
+
+```yaml
+- listbox "基础单选":
+  - option "北京" [selected]
+  - option "上海"
+  - option "广州"
+  - option "深圳" [disabled]
+```
+
+# Test source
+
+```ts
+  46  |         // 间距豁免：欠尺寸目标中心 24px 直径圆不与其他目标圆相交 ⇔ 圆心距 ≥24
+  47  |         const spaced = boxes.every(
+  48  |           (other) => other === box || Math.hypot(other.cx - box.cx, other.cy - box.cy) >= 24,
+  49  |         )
+  50  |         if (!spaced) {
+  51  |           bad.push(
+  52  |             `${box.el.tagName.toLowerCase()}.${box.el.className} ${Math.round(box.w)}x${Math.round(box.h)}`,
+  53  |           )
+  54  |         }
+  55  |       }
+  56  |       return bad
+  57  |     })
+  58  |   }
+  59  | 
+  60  |   const targetScenes = [
+  61  |     'core/button/sizes',
+  62  |     'core/tag/closable',
+  63  |     'core/pagination/basic',
+  64  |     'core/select/basic',
+  65  |     'ai/sender/basic',
+  66  |   ] as const
+  67  | 
+  68  |   for (const scene of targetScenes) {
+  69  |     test(`触控目标尺寸 ${scene} ≥24×24 或满足间距豁免`, async ({ page }) => {
+  70  |       await page.goto(`/demo/${scene}?theme=light`)
+  71  |       const main = page.locator('.playground-main')
+  72  |       await expect(
+  73  |         main.locator('> :not([role="status"]):not([role="alert"])').first(),
+  74  |       ).toBeVisible()
+  75  |       expect(await undersizedTargets(page)).toEqual([])
+  76  |     })
+  77  |   }
+  78  | 
+  79  |   test('触控目标尺寸 dialog/basic 打开态（含关闭图标按钮）', async ({ page }) => {
+  80  |     await page.goto('/demo/core/dialog/basic?theme=light')
+  81  |     await page.getByTestId('dlg-basic-open').tap()
+  82  |     await expect(page.getByTestId('dlg-basic')).toBeVisible()
+  83  |     expect(await undersizedTargets(page)).toEqual([])
+  84  |   })
+  85  | 
+  86  |   test('Dialog 移动端滚动锁定与触控关闭', async ({ page }) => {
+  87  |     await page.goto('/demo/core/dialog/basic?theme=light')
+  88  |     // 测试插桩：注入高度占位使文档可滚动（不改组件源码）
+  89  |     await page.evaluate(() => {
+  90  |       const spacer = document.createElement('div')
+  91  |       spacer.style.height = '2000px'
+  92  |       document.querySelector('.playground-main')!.appendChild(spacer)
+  93  |     })
+  94  |     await page.getByTestId('dlg-basic-open').tap()
+  95  |     await expect(page.getByTestId('dlg-basic')).toBeVisible()
+  96  |     expect(await page.evaluate(() => document.body.style.overflow)).toBe('hidden')
+  97  |     // 滚动锁合约为 body overflow:hidden（既有 e2e/c06 口径）：阻止用户滚动（滚轮/触控），
+  98  |     // 不约束程序化 window.scrollTo，故仅断言滚轮不移动文档
+  99  |     await page.mouse.wheel(0, 300)
+  100 |     expect(await page.evaluate(() => window.scrollY)).toBe(0)
+  101 |     // 触控关闭按钮 → 解锁且滚动恢复
+  102 |     await page.getByTestId('dlg-basic').locator('.fit-dialog__close').tap()
+  103 |     await expect(page.getByTestId('dlg-basic')).toBeHidden()
+  104 |     await expect(page.getByTestId('dlg-basic-state')).toHaveText('关')
+  105 |     expect(await page.evaluate(() => document.body.style.overflow)).toBe('')
+  106 |     await page.evaluate(() => window.scrollTo(0, 200))
+  107 |     expect(await page.evaluate(() => window.scrollY)).toBe(200)
+  108 |   })
+  109 | 
+  110 |   test('Drawer 移动端滚动锁定与触控关闭', async ({ page }) => {
+  111 |     await page.goto('/demo/core/drawer/basic?theme=light')
+  112 |     await page.evaluate(() => {
+  113 |       const spacer = document.createElement('div')
+  114 |       spacer.style.height = '2000px'
+  115 |       document.querySelector('.playground-main')!.appendChild(spacer)
+  116 |     })
+  117 |     await page.getByTestId('drw-basic-open').tap()
+  118 |     await expect(page.getByTestId('drw-basic')).toBeVisible()
+  119 |     // 滚动锁合约为 body overflow:hidden（不约束程序化 scrollTo，见 Dialog 用例说明）
+  120 |     expect(await page.evaluate(() => document.body.style.overflow)).toBe('hidden')
+  121 |     await page.mouse.wheel(0, 300)
+  122 |     expect(await page.evaluate(() => window.scrollY)).toBe(0)
+  123 |     await page.getByTestId('drw-basic').locator('.fit-drawer__close').tap()
+  124 |     await expect(page.getByTestId('drw-basic')).toBeHidden()
+  125 |     await expect(page.getByTestId('drw-basic-state')).toHaveText('关')
+  126 |     expect(await page.evaluate(() => document.body.style.overflow)).toBe('')
+  127 |     await page.evaluate(() => window.scrollTo(0, 200))
+  128 |     expect(await page.evaluate(() => window.scrollY)).toBe(200)
+  129 |   })
+  130 | 
+  131 |   test('Select 触控展开选择与外部点击收起', async ({ page }) => {
+  132 |     await page.goto('/demo/core/select/basic?theme=light')
+  133 |     const combobox = page.getByTestId('select-basic').getByRole('combobox')
+  134 |     await combobox.tap()
+  135 |     await expect(combobox).toHaveAttribute('aria-expanded', 'true')
+  136 |     const listbox = page.getByRole('listbox')
+  137 |     await expect(listbox).toBeVisible()
+  138 |     await listbox.getByRole('option', { name: '北京' }).tap()
+  139 |     await expect(page.getByTestId('select-basic-state')).toHaveText('bj')
+  140 |     await expect(listbox).toBeHidden()
+  141 |     // 再次展开后触控外部区域收起：页头标题为真正裸露的非交互区域
+  142 |     // （select-basic-state 位于触发器正下方，会被展开的 dropdown 遮挡拦截 pointer events）
+  143 |     await combobox.tap()
+  144 |     await expect(listbox).toBeVisible()
+  145 |     await page.locator('.playground-header__title').tap()
+> 146 |     await expect(listbox).toBeHidden()
+      |                           ^ Error: expect(locator).toBeHidden() failed
+  147 |     await expect(combobox).toHaveAttribute('aria-expanded', 'false')
+  148 |   })
+  149 | 
+  150 |   test('Dropdown 触控展开选择与外部点击收起', async ({ page }) => {
+  151 |     await page.goto('/demo/core/dropdown/basic?theme=light')
+  152 |     const trigger = page.getByTestId('dd-basic-trigger')
+  153 |     await trigger.tap()
+  154 |     const menu = page.getByRole('menu')
+  155 |     await expect(menu).toBeVisible()
+  156 |     await page.getByTestId('dd-basic-edit').tap()
+  157 |     await expect(page.getByTestId('dd-basic-result')).toHaveText('最近命令：edit')
+  158 |     await expect(menu).toBeHidden()
+  159 |     await trigger.tap()
+  160 |     await expect(menu).toBeVisible()
+  161 |     await page.getByTestId('dd-basic-result').tap()
+  162 |     await expect(menu).toBeHidden()
+  163 |   })
+  164 | 
+  165 |   test('Table 移动端横向滚动且页面无水平溢出', async ({ page }) => {
+  166 |     await page.goto('/demo/core/table/advanced?theme=light')
+  167 |     // 选合并表（4 列，声明宽度 56+110+100+110=376 > 390-48 可用宽），排序表仅 2 列本就不溢出
+  168 |     const table = page.getByTestId('table-advanced-merge')
+  169 |     await expect(table).toBeVisible()
+  170 |     const overflow = await table.evaluate((el) => ({
+  171 |       scrollWidth: el.scrollWidth,
+  172 |       clientWidth: el.clientWidth,
+  173 |       colWidths: [...el.querySelectorAll('thead th')].map((th) =>
+  174 |         Math.round(th.getBoundingClientRect().width),
+  175 |       ),
+  176 |     }))
+  177 |     // 断言消息携带实测列宽：minWidth 契约失守时可直接从日志取证（声明 56/110/100/110）
+  178 |     expect(
+  179 |       overflow.scrollWidth,
+  180 |       `实测列宽 ${JSON.stringify(overflow.colWidths)}，容器 ${overflow.clientWidth}px`,
+  181 |     ).toBeGreaterThan(overflow.clientWidth)
+  182 |     await table.evaluate((el) => {
+  183 |       el.scrollLeft = 80
+  184 |     })
+  185 |     expect(await table.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0)
+  186 |     // 横向滚动收敛在表格容器内，文档本身不产生水平溢出
+  187 |     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(391)
+  188 |   })
+  189 | 
+  190 |   test('Sender 移动端输入布局与软键盘视口收缩模拟', async ({ page }) => {
+  191 |     await page.goto('/demo/ai/sender/basic?theme=light')
+  192 |     const sender = page.getByTestId('sender-basic')
+  193 |     await expect(sender).toBeVisible()
+  194 |     const textarea = sender.locator('textarea')
+  195 |     await expect(textarea).toBeVisible()
+  196 |     const box = await sender.boundingBox()
+  197 |     expect(box!.width).toBeLessThanOrEqual(390)
+  198 |     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(391)
+  199 |     // 触控输入并经发送按钮提交
+  200 |     await textarea.tap()
+  201 |     await textarea.fill('你好，移动端')
+  202 |     await sender.getByRole('button', { name: '发送' }).tap()
+  203 |     await expect(page.getByTestId('sender-basic-state')).toHaveText('你好，移动端')
+  204 |     // 软键盘模拟：聚焦时视口高度收缩，布局不产生水平溢出且输入区仍可见
+  205 |     await textarea.tap()
+  206 |     await page.setViewportSize({ width: 390, height: 500 })
+  207 |     await expect(textarea).toBeVisible()
+  208 |     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(391)
+  209 |     const shrunk = await sender.boundingBox()
+  210 |     expect(shrunk!.width).toBeLessThanOrEqual(390)
+  211 |   })
+  212 | })
+  213 | 
+```
