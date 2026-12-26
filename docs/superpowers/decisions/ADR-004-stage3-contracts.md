@@ -83,6 +83,14 @@ C01（Button/Icon/Divider）经两轮独立评审 ACCEPTED + minor 修复 Lead �
 ui 包 `./icons` 子路径）留待阶段 6 R01 迁移指南任务结合旧版消费方式评估，
 不在组件任务中自创 API。
 
+**Lead 裁决补记（阶段 6，依据 R01-report §5.3）**：2.0.0 维持自备
+`FitIconData`（`:icon` 对象 / `registerIcons` 注册），**不发布公开图标数据集**
+（不新增 `@geniusmanyxh/fit-icons` 公开包，也不新增 ui `./icons` 子路径）。
+理由：不新增公开 API 面与版本线承诺、天然按需摇树、规避第三方图标集
+（Mono/BoxIcons/Material）再分发许可与署名维护、不阻塞 2.0 候选。
+是否发布公开数据集留 post-2.0 minor 版本决策；迁移指南「图标消费方式」
+已按自备口径如实落盘。
+
 ## 7. docs 单测接线（D01 遗留）
 
 D01 的 `apps/docs/vitest.config.ts`（demo-bridge 单测）为本地配置。
