@@ -2,6 +2,18 @@
 
 ## 当前阶段
 
+**阶段 6 评审×3 收口（Q03/Q04/R01 均 ACCEPTED_WITH_MINOR，0 major，报告
+已提交：98ca275/39c54ee/aa159d4）。Q03-fix 复跑全绿（treeshake 29/29+perf
+守卫 3/3）。合并预检四路交集全空；Q03 已合并 abbc237+gitignore 8346313
+（裁决⑥）。Q03 合并后门禁在飞 fawwqlnbry（lead-merge-q03.log，以
+MERGE_Q03_FAIL 为准）。下一步：消费门禁→合并 Q04→D1-D6 Lead 直修（TDD，
+设计见 HANDOFF 顶部节）+Q04-M1+PERF-01 廉价修→合并 R01→裁决执行提交
+（版本线/BC 改判补录/BC-34 订正 62→61/R01 MINOR-1+2/icons ADR 补记）→
+全量 verify→I06。minor 裁决：Q03 M1-M3 post-2.0 落档；Q04 M1 修复期
+test-only 修；R01 MINOR-1/2 并入裁决提交。**
+
+## 阶段 6 前情（历史）
+
 **阶段 5B 正式验收通过：Q02 合并 306eb85 后全量 verify 14/14
 （5b-q02-verify.log，e2e 2688/2688 零 flaky/visual 31/a11y 212）。q02
 已回收（分支存档 36aff09）。阶段 6 预置门禁全绿：O-1/O-2 TDD 修复+

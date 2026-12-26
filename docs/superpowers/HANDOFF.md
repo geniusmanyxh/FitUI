@@ -1,6 +1,71 @@
 # HANDOFF — FitUI 2.0 会话交接
 
-## 阶段 6 Lead 复跑收官；Q03-fix 在飞；下一步评审×3（恢复必读）
+## 阶段 6 评审×3 收口+Q03 已合并；Q03 合并门禁在飞（恢复必读）
+
+- **评审×3 全部 ACCEPTED_WITH_MINOR（0 major，全新独立代理，报告已提交各分支）**：
+  - Q03 tip **98ca275**（评审代理 3d227e9d-8164-47ef-89d8-d6cafa36f98a）：
+    M1 v2侧4场景缺后置负载自检；M2 中位数取上中位/n=10时P95=max（PERF-01
+    结论稳健）；M3 安装失败仅删锁不清半残 node_modules；M4 results/ 格式化
+    脆弱点（gitignore 已消解）。**裁决：M1/M2/M3 落档 post-2.0 minor，不阻塞**。
+    评审复跑全绿（unit 首轮 worker 超时→串行 992/992 定性环境噪音）。
+  - Q04 tip **39c54ee**（评审代理 8f1d25b5-9ccf-4a2f-ae32-fe646aaf98a4）：
+    M1=mobile spec 间距豁免仅圆-圆心距≥24，漏 WCAG 2.5.8 圆-矩形分支
+    （q04-mobile.spec.ts:46-49，理论假阴性，实测无违规）。**裁决：Lead 修复期
+    一并修（test-only）**：欠尺寸目标中心到其他目标包围盒的 clamp 距离≥12。
+    红分布核对完全一致零新红；新增基准确认 **28 张**（非23）；focus 探针
+    收口有效；unit 串行 992/992。
+  - R01 tip **aa159d4**（评审代理 1eb5df18-bf02-49f2-9df9-6e5a2fac1022）：
+    MINOR-1=BC-35+migration.md L120-121 Dialog close(reason) 枚举漏
+    confirm/cancel（dialog/types.ts L2 五种）；MINOR-2=报告§5.1 命令标注缺
+    --verbose。**裁决：并入 R01 合并后裁决执行提交**。BC 抽样22条全属实；
+    BC-34 过时核实（ea495b5 是 base 祖先）；订正后 **62→61 联动**（R01 报告
+    有联动位置清单）。复跑抽检全绿（r01.spec 48/48、docs:build ✓、unit 992）。
+- **Q03-fix 收口全绿**：treeshake 29/29+perf 守卫 3/3（Q03_FIX_FAIL=0，
+  lead-q03-fix.log；table-sort 中位 74.6ms 低于基线 110.7，守卫口径正确）。
+- **合并预检四路交集全空**（Q03/Q04/R01 互间+与 integration docs 提交）。
+- **Q03 已合并 abbc237**（零冲突，57文件）+ **gitignore 8346313**（裁决⑥
+  results/ 落地，v2/.gitignore 增 apps/benchmark/results/）。
+- **Q03 合并后门禁在飞**：命令 **fawwqlnbry**，脚本 Temp/fitui-6-lead/
+  run-merge-q03.sh，日志 **lead-merge-q03.log**（lint/format/typecheck/unit992/
+  package48/treeshake29/perf3 串行，env 5125/5366/5376），以 MERGE_Q03_FAIL 为准。
+- **下一步按序**：①消费 fawwqlnbry；②合并 Q04（39c54ee）→门禁（静态+unit+
+  visual59+mobile 预期31过5败+a11y core/manual 预期276过6败，env 5367/5377，
+  浏览器沙箱外；q04-docs spec 此阶段可跳过——D2/D3 未修仍红，修复期全量跑）；
+  ③**D1-D6 Lead 直修（TDD）+Q04-M1+PERF-01 廉价修**（设计见下节）；④合并 R01
+  （aa159d4）→门禁（changeset status/docs:build/r01.spec48/unit）；⑤裁决执行
+  提交（版本线/BC 矩阵改判+补录/BC-34 订正 62→61/R01 MINOR-1+2/icons ADR-004§6/
+  PERF-01 与 Q03 M1-M3 落档）；⑥全量 verify 14 门禁（无 env 默认 5303/5310）；
+  ⑦I06（计划 L1608-1619）+worktree 回收+分支存档。
+- **D1-D6 修复设计（预读已完成，目标文件在 integration）**：
+  - D1 progress/types.ts 增 `ariaLabel?: string`（中文 JSDoc）；progress.vue
+    解构默认 '进度'，根 div 绑 `:aria-label="ariaLabel"`（aria-labelledby 经
+    attrs fallthrough 透传，优先级天然更高）。TDD：progress.test.ts 先红。
+  - D2 custom.css（v2/apps/docs/.vitepress/theme/custom.css）:root/.dark 补
+    --vp-button-brand-{bg,text,border,hover-*,active-*}：bg/border #0f766e、
+    text #fff、hover/active #115e59（白字对比≈5.4 过 AA）。**修时先 grep
+    vitepress dist 确认变量名**（node_modules/vitepress 是 pnpm 符号链接，
+    grep 需走 .pnpm 真实路径）。
+  - D3 同文件 light 内联 code 色→#0d6963 级（先确认 VP 内联 code 用的变量/
+    规则，axe 红×2 仅 light）。D4 custom.css L101 loading text-3→text-2；
+    L149 source-status 同为 text-3 一并改（先核对 Q04-a11y-audit.md 口径）。
+  - D5 popover/use-outside-close.ts：onDocumentClick 参数放宽 Event，push/pop
+    对称补 pointerdown 监听（栈空移除两监听），注释同步。TDD：
+    use-outside-close.test.ts 先红。
+  - D6 table.vue：th 增 inline style minWidth（colStyle 的 col width 保留；
+    auto 布局 th min-width 参与列最小宽度→表超宽→根 overflow:auto 滚动）。
+    is-fit fixed 分支不动。TDD：table.test.ts 断言 th style；mobile e2e
+    table-advanced-merge（声明 56/110/100/110）转绿。**注意：D6 可能漂移含
+    table advanced 的 visual 基准→按 5A/5B 先例删受影响 PNG 重生成+判决落档**。
+  - PERF-01 廉价修：displayData 排序键预提取（Schwartzian：map {row,v,s}，
+    number-number 数值比较否则 String 比较，语义不变），避免 O(n log n) 次
+    String()。修后跑 perf，若改善则更新 tests/perf/baseline.json（先看
+    regression.test.ts 守卫口径），否则落档 post-2.0。
+  - Q04-M1：q04-mobile.spec.ts undersizedTargets 间距豁免改圆-矩形：中心
+    clamp 到其他目标 rect 后 Math.hypot≥12（替换圆心距≥24）。
+- 修复期定向复跑：unit、mobile **36/36**、a11y 全量 **294/294**（含 q04-docs，
+  5379 空闲）、visual 59（D6 漂移按先例判决）。端口 env 5367/5377。
+
+## 阶段 6 Lead 复跑收官（历史，已闭环）
 
 - **Q04 复跑判定=通过（无意外失败）**：静态+unit 992 绿；visual **59 全绿**；
   mobile **31过/5败**、a11y **284过/10败**=与 D1-D6 立案分布完全一致
