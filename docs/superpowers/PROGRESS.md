@@ -2,12 +2,12 @@
 
 ## 当前阶段（Alpha.2 升级，2026-12-27 起）
 
-**U00 进行中**：按负责人方案《FitUI 2.0 组件库全面优化升级与后续开发计划》
+**U00 完成（9f57093）→ U01 派发中**：按负责人方案《FitUI 2.0 组件库全面优化升级与后续开发计划》
 （归档 `docs/superpowers/plans/fitui-2.0-upgrade-plan.md`，基准 `625a4a4`）启动 Alpha.2
-（U00–U05 串行）。已建 `fit2/u00-integration` + `.worktrees/integration`；ADR-007、
-U00–U05 任务卡、TASKS 状态纠正、方案归档已落盘；基线命令后台执行中
-（`gate-logs/u00-baseline.log`）。下一步：U00 提交 → 建 `.worktrees/u01` → 派发 U01。
-禁推送禁发布禁部署；交付停留本地 `fit2/u00-integration`。
+（U00–U05 串行）。`fit2/u00-integration` + `.worktrees/integration` 就绪；ADR-007、
+U00–U05 任务卡、TASKS 状态纠正、方案归档已落盘；基线 8 条命令全部 EXIT=0
+（`gate-logs/u00-baseline.log`：unit995/package48/treeshake29，覆盖率 93.01/85.66/96.64/93.41）。
+下一步：建 `.worktrees/u01` → 派发 U01（公开声明）。禁推送禁发布禁部署；交付停留本地 `fit2/u00-integration`。
 
 ## 阶段 6 收官（历史）
 
