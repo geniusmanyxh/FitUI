@@ -1,0 +1,26 @@
+== round2: pnpm lint ==
+
+> fitui-v2-workspace@ lint H:\MyCodeSpace\FitUI\.worktrees\r01\v2
+> oxlint .
+
+Found 0 warnings and 0 errors.
+Finished in 503ms on 647 files with 96 rules using 20 threads.
+exit=0
+== round2: pnpm format:check ==
+
+> fitui-v2-workspace@ format:check H:\MyCodeSpace\FitUI\.worktrees\r01\v2
+> oxfmt --check .
+
+Checking formatting...
+
+All matched files use the correct format.
+Finished in 615ms on 803 files using 20 threads.
+exit=0
+== round2: pnpm typecheck ==
+
+> fitui-v2-workspace@ typecheck H:\MyCodeSpace\FitUI\.worktrees\r01\v2
+> vue-tsc --noEmit -p tsconfig.json
+
+exit=0
+== round2: git diff --check ==
+exit=0
