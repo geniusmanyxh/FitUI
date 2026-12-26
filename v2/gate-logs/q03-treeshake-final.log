@@ -1,0 +1,54 @@
+
+> fitui-v2-workspace@ test:treeshake H:\MyCodeSpace\FitUI\.worktrees\q03\v2
+> vitest run --config tests/package/vitest.config.ts tests/treeshake
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90mH:/MyCodeSpace/FitUI/.worktrees/q03/v2[39m
+
+(node:38884) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m tests/treeshake/real-matrix.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 375315[2mms[22m[39m
+     [33m[2m✓[22m[39m 行 1：自动导入仅 FitButton，其余组件零残留，主题仅 1 次 [33m 342952[2mms[22m[39m
+     [33m[2m✓[22m[39m 行 2：Button+Input 子路径按需，公共主题去重仅 1 次 [33m 2674[2mms[22m[39m
+     [33m[2m✓[22m[39m 行 3：未使用组件库时零残留（无 JS/CSS/主题泄漏） [33m 2605[2mms[22m[39m
+     [33m[2m✓[22m[39m 行 4：Resolver 返回路径可静态导入，JS+CSS 自动关联，类型检查通过 [33m 6260[2mms[22m[39m
+     [33m[2m✓[22m[39m 行 5：异步 import Table 独立 chunk，首屏 JS/CSS 不含 Table [33m 2777[2mms[22m[39m
+     [33m[2m✓[22m[39m 行 8：单图标 check 在、close 零残留（内联数据，真实包无 ./icons 子路径） [33m 2743[2mms[22m[39m
+     [33m[2m✓[22m[39m 行 9：full 全量注册入口包含全部组件与样式，主题仍仅 1 次 [33m 2837[2mms[22m[39m
+     [33m[2m✓[22m[39m 行 10：多组件类型化应用 tarball 独立构建 + vue-tsc 类型检查通过 [33m 7160[2mms[22m[39m
+     [33m[2m✓[22m[39m C11a：FitSelect 子路径按需，Button/Table/CodeBlock 零残留 [33m 2679[2mms[22m[39m
+     [33m[2m✓[22m[39m C11b：FitCodeBlock 自研 tokenizer 异步分离，首屏不含 highlight，零 shiki [33m 2624[2mms[22m[39m
+(node:35068) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m tests/treeshake/size-audit.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 50237[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 plain：未使用组件库的 vue 应用底噪 [33m 29518[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 button-only：仅 FitButton 子路径 [33m 2743[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 button+input：Button+Input 子路径 [33m 2769[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 ui-full：Core 全量入口 app.use [33m 3062[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 ai-bubble：仅 FitAiBubble（markdown-it 同步、shiki 异步） [33m 5920[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 ai-full：AI 全量入口 app.use [33m 5828[2mms[22m[39m
+     [33m[2m✓[22m[39m 逐组件 dist 体积盘点（ui/ai 全部组件入口 JS+CSS，tarball 口径） [33m 393[2mms[22m[39m
+(node:38372) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m tests/treeshake/matrix.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 32538[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 1：自动导入单组件 A，B/C 零残留，主题标记仅 1 次 [33m 2785[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 2：子路径按需 A+B，C 零残留，主题去重仅 1 次 [33m 2717[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 3：未使用组件库时零残留（无 JS/CSS/主题泄漏） [33m 2672[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 4：异步 import probe-c 独立 chunk，首屏 JS/CSS 不含 C [33m 2720[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 5：单图标 check 在、close 零残留 [33m 2704[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 6：Resolver 返回路径可静态导入，JS 与 CSS 自动关联 [33m 2889[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 7：full 全量注册入口包含全部组件与样式，主题仍仅 1 次 [33m 2761[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 8：根入口纯 JS 再导出可静态摇树（按需样式走子路径/自动导入） [33m 2676[2mms[22m[39m
+(node:37272) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m tests/treeshake/ai-isolation.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 39875[2mms[22m[39m
+     [33m[2m✓[22m[39m tarball 清单：AI 依赖锁定具体版本，Core 零运行时依赖，exports 全部指向 dist [33m 25650[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 A：仅 Core 单组件（FitButton）→ 零 AI/Markdown/Shiki 残留 [33m 9824[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 B：仅 AI Bubble → 含 Markdown 不含其余 AI 组件与 Core，shiki 仅异步 chunk [33m 4400[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[32m29 passed[39m[22m[90m (29)[39m
+[2m   Start at [22m 12:02:16
+[2m   Duration [22m 508.17s[2m (transform 255ms, setup 0ms, import 866ms, tests 497.97s, environment 0ms)[22m
+
+treeshake_exit=0

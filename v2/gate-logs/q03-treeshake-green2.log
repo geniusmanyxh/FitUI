@@ -1,0 +1,32 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90mH:/MyCodeSpace/FitUI/.worktrees/q03/v2[39m
+
+(node:13568) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m tests/treeshake/real-matrix.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 149703[2mms[22m[39m
+     [33m[2m✓[22m[39m 行 1：自动导入仅 FitButton，其余组件零残留，主题仅 1 次 [33m 60424[2mms[22m[39m
+     [33m[2m✓[22m[39m 行 2：Button+Input 子路径按需，公共主题去重仅 1 次 [33m 6864[2mms[22m[39m
+     [33m[2m✓[22m[39m 行 3：未使用组件库时零残留（无 JS/CSS/主题泄漏） [33m 6375[2mms[22m[39m
+     [33m[2m✓[22m[39m 行 4：Resolver 返回路径可静态导入，JS+CSS 自动关联，类型检查通过 [33m 17464[2mms[22m[39m
+     [33m[2m✓[22m[39m 行 5：异步 import Table 独立 chunk，首屏 JS/CSS 不含 Table [33m 7499[2mms[22m[39m
+     [33m[2m✓[22m[39m 行 8：单图标 check 在、close 零残留（内联数据，真实包无 ./icons 子路径） [33m 7697[2mms[22m[39m
+     [33m[2m✓[22m[39m 行 9：full 全量注册入口包含全部组件与样式，主题仍仅 1 次 [33m 8080[2mms[22m[39m
+     [33m[2m✓[22m[39m 行 10：多组件类型化应用 tarball 独立构建 + vue-tsc 类型检查通过 [33m 20498[2mms[22m[39m
+     [33m[2m✓[22m[39m C11a：FitSelect 子路径按需，Button/Table/CodeBlock 零残留 [33m 7426[2mms[22m[39m
+     [33m[2m✓[22m[39m C11b：FitCodeBlock 自研 tokenizer 异步分离，首屏不含 highlight，零 shiki [33m 7368[2mms[22m[39m
+(node:39628) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m tests/treeshake/size-audit.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 140440[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 plain：未使用组件库的 vue 应用底噪 [33m 91955[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 button-only：仅 FitButton 子路径 [33m 6744[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 button+input：Button+Input 子路径 [33m 6901[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 ui-full：Core 全量入口 app.use [33m 6284[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 ai-bubble：仅 FitAiBubble（markdown-it 同步、shiki 异步） [33m 14021[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 ai-full：AI 全量入口 app.use [33m 13713[2mms[22m[39m
+     [33m[2m✓[22m[39m 逐组件 dist 体积盘点（ui/ai 全部组件入口 JS+CSS，tarball 口径） [33m 810[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m18 passed[39m[22m[90m (18)[39m
+[2m   Start at [22m 11:51:15
+[2m   Duration [22m 299.73s[2m (transform 369ms, setup 0ms, import 1.04s, tests 290.14s, environment 0ms)[22m
+
