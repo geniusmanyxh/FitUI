@@ -28,10 +28,11 @@ const config = useConfig()
 const size = computed(() => sizeProp ?? config.size.value)
 const disabled = computed(() => disabledProp ?? false)
 
-// 模块级计数器生成稳定 id（禁实例 UID）
-const inputId = id ?? `fit-ai-sender-${++senderSeed}`
-const errorId = `${inputId}-error`
-const statusId = `${inputId}-status`
+// 模块级计数器生成稳定 id（禁实例 UID）；显式 id 响应式优先（O-2）
+const fallbackId = `fit-ai-sender-${++senderSeed}`
+const inputId = computed(() => id ?? fallbackId)
+const errorId = computed(() => `${inputId.value}-error`)
+const statusId = computed(() => `${inputId.value}-status`)
 
 const textareaRef = useTemplateRef<HTMLTextAreaElement>('textarea')
 const isComposing = ref(false)

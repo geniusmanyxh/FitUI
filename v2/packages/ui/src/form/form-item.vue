@@ -53,10 +53,14 @@ const hideAsterisk = computed(() => form?.hideRequiredAsterisk.value ?? false)
 
 // 外部 error 覆盖内部校验结果；内部校验直接写 internalMessage
 const internalMessage = ref('')
+// 错误来源规则（O-1）：null 表示外部 error prop 或无错误；
+// trigger 过滤校验通过仅清除来自本次 active 规则集的错误，不误清其他 trigger 的错误
+let errorRule: FitFormRule | null = null
 watch(
   () => error,
   (value) => {
     internalMessage.value = value ?? ''
+    errorRule = null
   },
   { immediate: true },
 )
@@ -106,10 +110,14 @@ async function validate(trigger?: FitFormRuleTrigger): Promise<boolean> {
     if (seq !== validateSeq) return false
     if (message) {
       internalMessage.value = message
+      errorRule = rule
       return false
     }
   }
-  internalMessage.value = ''
+  if (trigger === undefined || (errorRule !== null && active.includes(errorRule))) {
+    internalMessage.value = ''
+    errorRule = null
+  }
   return true
 }
 
@@ -119,11 +127,13 @@ function resetField() {
   }
   validateSeq++
   internalMessage.value = ''
+  errorRule = null
 }
 
 function clearValidate() {
   validateSeq++
   internalMessage.value = ''
+  errorRule = null
 }
 
 const field: FitFormField = {

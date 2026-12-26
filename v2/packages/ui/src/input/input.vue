@@ -54,8 +54,9 @@ const size = computed<FitSize>(() => sizeProp ?? formItem?.size.value ?? config?
 const disabled = computed(() => disabledProp ?? formItem?.disabled.value ?? false)
 const status = computed(() => statusProp ?? formItem?.status.value)
 
-// 模块级计数器生成稳定 id（禁实例 UID）
-const inputId = id ?? `fit-input-${++inputSeed}`
+// 模块级计数器生成稳定 id（禁实例 UID）；显式 id 响应式优先（O-2）
+const fallbackId = `fit-input-${++inputSeed}`
+const inputId = computed(() => id ?? fallbackId)
 
 const inputRef = useTemplateRef<HTMLInputElement>('input')
 const hovering = ref(false)

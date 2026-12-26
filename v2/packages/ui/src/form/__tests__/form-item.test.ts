@@ -256,6 +256,57 @@ describe('FitFormItem 方法（defineExpose）', () => {
     h.unmount()
   })
 
+  it('trigger 过滤校验通过不清除其他 trigger 的错误（O-1）', async () => {
+    const model = reactive({ username: '' })
+    const ctx = formContext(model)
+    const h = mountVapor(ItemHost, {
+      props: {
+        label: '用户名',
+        prop: 'username',
+        rules: [
+          { required: true, message: 'blur 必填', trigger: 'blur' },
+          { min: 3, message: 'change 太短', trigger: 'change' },
+        ] as FitFormRule[],
+      },
+      provide: { [FORM_CONTEXT_KEY]: ctx },
+    })
+    const field = (ctx.addField as ReturnType<typeof vi.fn>).mock.calls[0]?.[0] as FitFormField
+    expect(await field.validate('blur')).toBe(false)
+    expect(h.container.querySelector('.fit-form-item__error')?.textContent).toBe('blur 必填')
+    model.username = 'abcd'
+    // change 规则通过，但 blur 来源错误必须保留
+    expect(await field.validate('change')).toBe(true)
+    await h.rerender()
+    expect(h.container.querySelector('.fit-form-item__error')?.textContent).toBe('blur 必填')
+    // blur 自身校验通过才清除
+    expect(await field.validate('blur')).toBe(true)
+    await h.rerender()
+    expect(h.container.querySelector('.fit-form-item__error')).toBeNull()
+    h.unmount()
+  })
+
+  it('外部 error prop 不被 trigger 过滤校验清除，全量校验清除（O-1）', async () => {
+    const model = reactive({ username: 'abcd' })
+    const ctx = formContext(model)
+    const h = mountVapor(ItemHost, {
+      props: {
+        label: '用户名',
+        prop: 'username',
+        error: '外部错误',
+        rules: [{ required: true, message: '必填', trigger: 'change' }] as FitFormRule[],
+      },
+      provide: { [FORM_CONTEXT_KEY]: ctx },
+    })
+    const field = (ctx.addField as ReturnType<typeof vi.fn>).mock.calls[0]?.[0] as FitFormField
+    expect(await field.validate('change')).toBe(true)
+    await h.rerender()
+    expect(h.container.querySelector('.fit-form-item__error')?.textContent).toBe('外部错误')
+    expect(await field.validate()).toBe(true)
+    await h.rerender()
+    expect(h.container.querySelector('.fit-form-item__error')).toBeNull()
+    h.unmount()
+  })
+
   it('注册/注销：addField 携带字段能力，卸载时 removeField', () => {
     const ctx = formContext({ username: '' })
     const h = mountVapor(ItemHost, {

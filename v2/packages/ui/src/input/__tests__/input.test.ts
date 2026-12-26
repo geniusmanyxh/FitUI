@@ -276,6 +276,16 @@ describe('FitInput', () => {
     h3.unmount()
   })
 
+  it('id prop 响应式更新（O-2）：显式 id 变更同步原生 input，撤回落回生成 id', async () => {
+    const h = mountVapor(FitInput, { props: { modelValue: '', id: 'first-id' } })
+    expect(input(h.container).id).toBe('first-id')
+    await h.setProps({ id: 'second-id' })
+    expect(input(h.container).id).toBe('second-id')
+    await h.setProps({ id: undefined })
+    expect(input(h.container).id).toMatch(/^fit-input-\d+$/)
+    h.unmount()
+  })
+
   it('label 属性落到原生 aria-label', () => {
     const h = mountVapor(FitInput, { props: { modelValue: '', label: '用户名' } })
     expect(input(h.container).getAttribute('aria-label')).toBe('用户名')

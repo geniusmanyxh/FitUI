@@ -76,6 +76,30 @@ describe('FitAiSender', () => {
     h3.unmount()
   })
 
+  it('id prop 响应式更新（O-2）：textarea/label/error/status id 联动', async () => {
+    const h = mountVapor(FitAiSender, {
+      props: { modelValue: '', id: 'sender-a', error: '出错' },
+    })
+    expect(textarea(h.container).id).toBe('sender-a')
+    expect(h.container.querySelector('label.fit-ai-sender__label')?.getAttribute('for')).toBe(
+      'sender-a',
+    )
+    expect(h.container.querySelector('.fit-ai-sender__error')?.id).toBe('sender-a-error')
+    expect(h.container.querySelector('.fit-ai-sender__status')?.id).toBe('sender-a-status')
+    expect(textarea(h.container).getAttribute('aria-describedby')).toBe('sender-a-error')
+    await h.setProps({ id: 'sender-b' })
+    expect(textarea(h.container).id).toBe('sender-b')
+    expect(h.container.querySelector('label.fit-ai-sender__label')?.getAttribute('for')).toBe(
+      'sender-b',
+    )
+    expect(h.container.querySelector('.fit-ai-sender__error')?.id).toBe('sender-b-error')
+    expect(h.container.querySelector('.fit-ai-sender__status')?.id).toBe('sender-b-status')
+    expect(textarea(h.container).getAttribute('aria-describedby')).toBe('sender-b-error')
+    await h.setProps({ id: undefined })
+    expect(textarea(h.container).id).toMatch(/^fit-ai-sender-\d+$/)
+    h.unmount()
+  })
+
   it('v-model：输入发出 update:modelValue，回流后展示同步', async () => {
     const h = mountVapor(FitAiSender, { props: { modelValue: '' } })
     type(textarea(h.container), '你好')
