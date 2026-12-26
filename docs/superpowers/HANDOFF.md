@@ -1,6 +1,24 @@
 # HANDOFF — FitUI 2.0 会话交接
 
-## I06 第二轮全量 verify 在飞；D7 修复已提交（恢复必读）
+## 项目收官：I06 验收通过，交付停留本地（恢复必读）
+
+- **第二轮全量 verify 14/14 绿**（gate-logs/lead-final-verify2.log，
+  VERIFY_EXIT=0）：unit995/package48/treeshake29/e2e2772 过 108 跳过/
+  visual59/a11y294。首轮 e2e 12 失败=D7 回归，已修复（677ea84）。
+- **tarball 产物检查 18/18 PASS**（lead-tarball-inspect.log）：
+  fit-ui 2.0.0-alpha.1（155795B）/ fit-ai 1.0.0-alpha.1（25132B），
+  ai peer=^2.0.0-alpha.1 optional、deps 锁版、无协议残留、dist 齐备。
+- **最终验收报告**：docs/superpowers/reports/I06-final-acceptance.md
+  （I06 十项清单逐条判定+门禁明细+D7 记录+PERF-01/Q03 M1-M3 遗留）。
+- **交付边界**：本地 fit2/integration；**禁推送禁 npm 发布禁部署**，
+  远程集成与发布由项目负责人决定。worktree 仅余 integration；阶段分支
+  存档保留。gate-logs/ 146 份本地日志、tarballs/ 双包留存（均 gitignore）。
+- 若后续会话继续：先读 I06-final-acceptance.md 与 PROGRESS 当前阶段节；
+  任何新改动须重跑 pnpm verify（fail-fast 14 门禁）并按 Conventional
+  中文提交；公共配置/锁文件仅 Lead 可改。
+- 以下为 D7 与切换历史（已执行完毕）。
+
+## I06 第二轮全量 verify 在飞；D7 修复已提交（历史）
 
 - **首轮全量 verify 红（lead-final-verify.log，VERIFY_EXIT=1）**：前 10
   门禁绿（unit994/package48/treeshake29/probe/playground/docs:build），

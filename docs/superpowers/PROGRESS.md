@@ -2,6 +2,17 @@
 
 ## 当前阶段
 
+**项目收官（2026-12-26）：I06 验收通过。第二轮全量 verify 14/14 绿
+（lead-final-verify2.log，VERIFY_EXIT=0：unit995/package48/treeshake29/
+e2e2772 过 108 跳过/visual59/a11y294）；tarball 检查 18/18 PASS
+（fit-ui 2.0.0-alpha.1 / fit-ai 1.0.0-alpha.1，本地留存 tarballs/）。
+最终验收报告 docs/superpowers/reports/I06-final-acceptance.md。
+D7 修复 677ea84（popover 外部关闭同手势去重）。交付停留本地
+fit2/integration，禁推送禁发布禁部署；遗留 PERF-01 处置与 Q03 M1-M3
+post-2.0 清单见验收报告§四。**
+
+## 阶段 6 收尾过程（历史）
+
 **I06 第二轮全量 verify 在飞（mbqdaimkbw，lead-final-verify2.log）：
 首轮 e2e 12 失败=c07 Popover 嵌套×12 项目（D5 双监听同手势连锁关闭），
 D7 修复 677ea84（pointerdown/click 同手势去重，TDD 红→绿，unit995/
