@@ -43,10 +43,14 @@ test.describe('Q04 移动端专项', () => {
       const bad: string[] = []
       for (const box of boxes) {
         if (box.w >= 24 && box.h >= 24) continue
-        // 间距豁免：欠尺寸目标中心 24px 直径圆不与其他目标圆相交 ⇔ 圆心距 ≥24
-        const spaced = boxes.every(
-          (other) => other === box || Math.hypot(other.cx - box.cx, other.cy - box.cy) >= 24,
-        )
+        // 间距豁免（WCAG 2.5.8）：欠尺寸目标中心的 24px 直径圆不得与其他目标
+        // 包围盒相交 ⇔ 中心到其他目标矩形的 clamp 距离 ≥12（圆-矩形，非圆-圆）
+        const spaced = boxes.every((other) => {
+          if (other === box) return true
+          const dx = Math.max(Math.abs(box.cx - other.cx) - other.w / 2, 0)
+          const dy = Math.max(Math.abs(box.cy - other.cy) - other.h / 2, 0)
+          return Math.hypot(dx, dy) >= 12
+        })
         if (!spaced) {
           bad.push(
             `${box.el.tagName.toLowerCase()}.${box.el.className} ${Math.round(box.w)}x${Math.round(box.h)}`,
