@@ -5,11 +5,15 @@
 **阶段 6 评审×3 收口（Q03/Q04/R01 均 ACCEPTED_WITH_MINOR，0 major，报告
 已提交：98ca275/39c54ee/aa159d4）。Q03-fix 复跑全绿（treeshake 29/29+perf
 守卫 3/3）。合并预检四路交集全空；Q03 已合并 abbc237+gitignore 8346313
-（裁决⑥）。Q03 合并后门禁在飞 fawwqlnbry（lead-merge-q03.log，以
-MERGE_Q03_FAIL 为准）。下一步：消费门禁→合并 Q04→D1-D6 Lead 直修（TDD，
-设计见 HANDOFF 顶部节）+Q04-M1+PERF-01 廉价修→合并 R01→裁决执行提交
-（版本线/BC 改判补录/BC-34 订正 62→61/R01 MINOR-1+2/icons ADR 补记）→
-全量 verify→I06。minor 裁决：Q03 M1-M3 post-2.0 落档；Q04 M1 修复期
+（裁决⑥）。Q03 合并门禁：lint/format/typecheck/unit992/package48 全 PASS，
+treeshake/perf 在飞（lead-merge-q03.log 末行 MERGE_Q03_FAIL 为准；
+**完成通知不可信**——前台阻塞 watch-q03.sh 等待，详见 HANDOFF 教训）。
+Q04 合并门禁脚本已就绪 run-merge-q04.sh（a11y 除 q04-docs 预期 276过6败，
+口径已核）。D1-D6/Q04-M1/PERF-01/R01 裁决的变量名与行号已磁盘核实
+（HANDOFF 顶部节）。下一步：消费门禁→合并 Q04（39c54ee）→门禁→
+D1-D6 Lead 直修（TDD）+Q04-M1+PERF-01 廉价修→合并 R01（aa159d4）→
+裁决执行提交（版本线/BC 改判补录/BC-34 订正 62→61/R01 MINOR-1+2/
+icons ADR 补记）→全量 verify→I06。minor 裁决：Q03 M1-M3 post-2.0 落档；Q04 M1 修复期
 test-only 修；R01 MINOR-1/2 并入裁决提交。**
 
 ## 阶段 6 前情（历史）

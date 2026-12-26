@@ -25,9 +25,21 @@
 - **合并预检四路交集全空**（Q03/Q04/R01 互间+与 integration docs 提交）。
 - **Q03 已合并 abbc237**（零冲突，57文件）+ **gitignore 8346313**（裁决⑥
   results/ 落地，v2/.gitignore 增 apps/benchmark/results/）。
-- **Q03 合并后门禁在飞**：命令 **fawwqlnbry**，脚本 Temp/fitui-6-lead/
-  run-merge-q03.sh，日志 **lead-merge-q03.log**（lint/format/typecheck/unit992/
-  package48/treeshake29/perf3 串行，env 5125/5366/5376），以 MERGE_Q03_FAIL 为准。
+- **Q03 合并后门禁在飞（treeshake 相位）**：脚本 Temp/fitui-6-lead/
+  run-merge-q03.sh，日志 **lead-merge-q03.log**（env 5125/5366/5376）。
+  已判：lint/format/typecheck/unit992/package48 **全 PASS**；treeshake29
+  进行中（夹具安装静默段长），perf3 在其后。以日志末行 **MERGE_Q03_FAIL=**
+  为准。**通知噪音教训（本窗口实证）**：fawwqlnbry 两次误报 completed 而
+  日志仍在增长；后台 sleep 哨兵循环会被静默杀死（输出空）——等待用
+  **前台阻塞** `bash Temp/fitui-6-lead/watch-q03.sh`（timeout 600000，
+  超时转后台后直接查日志，勿信通知）；进程存活以日志增长+tasklist node 为准。
+- **Q04 合并门禁脚本已就绪**：Temp/fitui-6-lead/**run-merge-q04.sh**
+  （lint/format/typecheck/unit/基准SHA36（快照目录内执行）/visual59 绿/
+  mobile 预期31过5败/a11y 除 q04-docs 预期**276过6败**，env 5367/5377，
+  浏览器相位沙箱外）。a11y 排除 q04-docs 用位置参数
+  'accessibility/components' 'accessibility/ai' 'accessibility/playground'
+  （docs 目录仅 q04-docs.spec 12 例=6页×2主题，294-12=282=276+6 口径已核）。
+  日志 lead-merge-q04.log + -mobile/-a11y 分日志，以 MERGE_Q04_FAIL 为准。
 - **下一步按序**：①消费 fawwqlnbry；②合并 Q04（39c54ee）→门禁（静态+unit+
   visual59+mobile 预期31过5败+a11y core/manual 预期276过6败，env 5367/5377，
   浏览器沙箱外；q04-docs spec 此阶段可跳过——D2/D3 未修仍红，修复期全量跑）；
@@ -61,7 +73,36 @@
     String()。修后跑 perf，若改善则更新 tests/perf/baseline.json（先看
     regression.test.ts 守卫口径），否则落档 post-2.0。
   - Q04-M1：q04-mobile.spec.ts undersizedTargets 间距豁免改圆-矩形：中心
-    clamp 到其他目标 rect 后 Math.hypot≥12（替换圆心距≥24）。
+    clamp 到其他目标 rect 后 Math.hypot≥12（替换圆心距≥24）。精确位置
+    L46-49（boxes 已含 cx/cy/w/h，clamp 用 other.cx±other.w/2 等）。
+- **修复细节磁盘核实（本窗口，变量名/行号已确认）**：
+  - D2：vitepress dist vars.css L419-427 确认 --vp-button-brand-{border,
+    text,bg,hover-*,active-*}（bg 默认派生 brand-3=#14b8a6 致 2.48）。
+    custom.css :root/.dark 补显式值（bg/border #0f766e、text #fff、
+    hover/active #115e59）。grep node_modules 须走 .pnpm 真实路径且
+    **Grep 工具被 gitignore 屏蔽→用 Shell grep**。
+  - D3：--vp-code-color=brand-1（vars.css L377），vp-doc.css L325/328
+    `:not(pre) > code` 消费；light 表格底 #e7e9ec 上 4.49→:root 设
+    --vp-code-color:#0d6963（--vp-code-link-color 同为 brand-1，一并设）。
+  - D4：custom.css **L101**（loading）与 **L149**（source-status）均
+    text-3→text-2（审计口径 Q04-a11y-audit.md §5 D4：light #5c5c61、
+    dark #9e9ea6 以上）。
+  - D1：progress.test.ts 16 例已读（mountVapor/root helper）；types.ts
+    37 行无 ariaLabel；progress.vue 根 div L98-105。
+  - D6：table.test.ts **L707-719**「列宽」既测 colgroup col style——
+    修复加 th minWidth 断言时此例可扩展；table.vue colStyle L103-105、
+    th L294-301、displayData 排序 L52-65（PERF-01 Schwartzian 目标）。
+  - PERF-01 守卫口径已核：regression.test.ts 仅比**中位数**退化>10%
+    （threshold 0.1），baseline.json table-sort=110.7ms；修后跑 perf
+    若改善则更新 baseline（source/date/scenarios 同步新 run）。
+  - R01 裁决精确行号（R01-review.md §三/§六）：MINOR-1=BC-35
+    （R01-breaking-changes.md L296-297）+migration.md L120-121 补
+    confirm/cancel；MINOR-2=R01-report.md L82-91 命令标注补 --verbose；
+    BC-34 订正=BC 清单 L284-290+§五.6 L542-544、R01-report L64-65+
+    §七.4 L244-245；62→61 联动=清单统计/migration.md L471-474/
+    changelog L61-62/changeset 正文。版本线=ai package.json
+    1.0.0-alpha.0+peer @geniusmanyxh/fit-ui ^2.0.0-alpha.1+
+    peerDependenciesMeta optional。
 - 修复期定向复跑：unit、mobile **36/36**、a11y 全量 **294/294**（含 q04-docs，
   5379 空闲）、visual 59（D6 漂移按先例判决）。端口 env 5367/5377。
 
