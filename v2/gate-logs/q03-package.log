@@ -1,0 +1,35 @@
+
+> fitui-v2-workspace@ test:package H:\MyCodeSpace\FitUI\.worktrees\q03\v2
+> vitest run --config tests/package/vitest.config.ts tests/package
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90mH:/MyCodeSpace/FitUI/.worktrees/q03/v2[39m
+
+ [32m✓[39m tests/package/generator.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 4421[2mms[22m[39m
+     [33m[2m✓[22m[39m 扫描夹具 src/*/component.meta.ts，按目录排序产出 manifest 与文档导航 [33m 399[2mms[22m[39m
+     [33m[2m✓[22m[39m FitAiResolver 与 FitUIResolver 白名单互相隔离 [33m 784[2mms[22m[39m
+     [33m[2m✓[22m[39m ui 包拒绝非 Fit 前缀组件名（fail-fast 而非静默跳过） [33m 447[2mms[22m[39m
+     [33m[2m✓[22m[39m ui 包拒绝 FitAi* 组件名（白名单隔离 fail-fast） [33m 533[2mms[22m[39m
+     [33m[2m✓[22m[39m ai 包拒绝非 FitAi* 组件名 [33m 494[2mms[22m[39m
+     [33m[2m✓[22m[39m 跨组件导出名冲突 fail-fast [33m 638[2mms[22m[39m
+     [33m[2m✓[22m[39m CLI：node internal/generators/bin/generate.mjs ui --root <夹具> 幂等 [33m 675[2mms[22m[39m
+ [32m✓[39m tests/package/vapor-plugin.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+ [32m✓[39m tests/package/build.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 22003[2mms[22m[39m
+     [33m[2m✓[22m[39m 源码消费 full：sideEffects 白名单保留全量样式（dev exports 回归） [33m 2679[2mms[22m[39m
+(node:3728) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m tests/package/tarball.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 44425[2mms[22m[39m
+     [33m[2m✓[22m[39m 全部 exports 子路径在消费侧可解析；JS 入口可被 Node 直接导入；Resolver 返回子路径 [33m 2293[2mms[22m[39m
+     [33m[2m✓[22m[39m 消费侧 vite build 成功：JS/CSS 产物含组件与主题，主题标记仅 1 次 [33m 6017[2mms[22m[39m
+     [33m[2m✓[22m[39m 消费侧 vue-tsc 通过：d.ts 沿 exports types 条件解析 [33m 6759[2mms[22m[39m
+(node:38628) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m tests/package/auto-import.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 12801[2mms[22m[39m
+     [33m[2m✓[22m[39m dev 证据：transformRequest 注入 import 且无 createAssetComponent 回退 [33m 3151[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[32m48 passed[39m[22m[90m (48)[39m
+[2m   Start at [22m 11:58:31
+[2m   Duration [22m 111.49s[2m (transform 1.18s, setup 0ms, import 7.64s, tests 83.67s, environment 1ms)[22m
+
+package_exit=0
