@@ -1,6 +1,24 @@
 # HANDOFF — FitUI 2.0 会话交接
 
-## 阶段 6 磁盘核验通过；Lead 复跑在飞（恢复必读）
+## 阶段 6 Lead 复跑收官；Q03-fix 在飞；下一步评审×3（恢复必读）
+
+- **Q04 复跑判定=通过（无意外失败）**：静态+unit 992 绿；visual **59 全绿**；
+  mobile **31过/5败**、a11y **284过/10败**=与 D1-D6 立案分布完全一致
+  （D5×2+D6×3 / D1×6+D2×2+D3×2）=EXPECTED_RED 分类通过。
+  baseline-sha 首轮 exit 1=**Lead 脚本 cwd 错误**（.sha 清单裸文件名，
+  须在 tests/visual/__snapshots__/visual-chromium/ 内执行）——正确目录
+  复核 **36/36 OK**，非回归。日志 lead-q04-{rerun,mobile,a11y}.log。
+- **Q03-fix 复跑在飞（机器空闲，沙箱外）**：命令 **joxgzjgrhi**，脚本
+  run-q03-fix.sh（清 node_modules/.cache/q02-ai-consumer→treeshake→perf
+  串行），日志 **lead-q03-fix.log**，以 GATE_EXIT/Q03_FIX_FAIL 为准。
+  预期 treeshake 29/29+perf 守卫 3/3（首轮红=并行负载噪音，见下节）。
+- **下一步**：①消费 joxgzjgrhi 通知（失败则再定性）；②**全新独立评审×3
+  前台并行派发**（禁 resume 开发代理；各在自己 worktree 审 diff+复跑关键
+  门禁；错峰指令见下节；Q03 评审若 fix 仍在飞则消费 lead-q03-fix.log
+  勿重复跑 treeshake/perf——同 worktree 同缓存目录会竞态）；③修复闭环
+  （D1-D6 Lead 直修，预研定位见下节）；④串行合并→verify→I06。
+
+## 阶段 6 磁盘核验通过；Lead 复跑记录（历史）
 
 - **Lead 磁盘核验通过（本窗口）**：三分支提交链与声明一致、tracked 干净
   （Q03 余未跟踪 apps/benchmark/results/ 运行产物，gitignore 归 Lead 合并后
