@@ -7,7 +7,9 @@
 已回收（分支存档 36aff09）。阶段 6 预置门禁全绿：O-1/O-2 TDD 修复+
 changesets 3.2.0 预装，静态门禁（unit 992）+浏览器回归全过
 （6-pre-browser.log：e2e 576/576 24.5m 零 flaky、a11y 55/55）。
-下一步：预置 base 提交→建 q03/q04/r01 worktree→前台 3 并行派发→I06。**
+预置已提交 d7f5e09；Q03/Q04/R01 开发完成（df48cc4/8834cd2/d2d8c79，
+均 READY_FOR_REVIEW）。下一步：磁盘核验→Lead 复跑→全新评审→修复
+（含 D1-D6 源码缺陷）→串行合并→verify→I06。**
 详见下「阶段 5 进展」。历史：4B verify 第二轮 14/14（4b-verify2.log，e2e
 2040/2040 零 flaky）；4A verify 14/14；3B 权威验收通过。
 
@@ -289,6 +291,46 @@ changesets 3.2.0 预装，静态门禁（unit 992）+浏览器回归全过
   十行矩阵）；Q04 画廊 q04 分片合并后 Lead 接线 app.vue；R01 版本线立案
   （fit-ai 2.0.0-alpha.0 vs 计划 16.2 的 1.0.0 线）+icons 决策建议交 Lead
   裁决，禁 R01 改两包 version。
+- **阶段 6 预置提交完成**：fix **05cbaa1**（O-1/O-2，6 文件）→chore
+  **155b0f2**（changesets 预装）→docs **d7f5e09**（门禁落盘+6-pre*.log）。
+  三 worktree base=d7f5e09，WORKTREE×3+INSTALL×3 EXIT=0（6-prep.log）。
+- **阶段 6 开发完成（三代理均 READY_FOR_REVIEW，Lead 磁盘核验待做）**：
+  - **Q03 tip df48cc4**（4 提交，56 文件 +3108/-210）：benchmark 8 场景+
+    legacy 6 场景采集、test:perf 接线（package.json 仅该行）、perf 守卫
+    3/3、treeshake **29/29**（matrix 8+ai-isolation 3+real-matrix 10+
+    size-audit 8）、package 48、unit 992。v2 中位数 ms：button-mount 14.0/
+    button-update 15.3/input-update 7.9/table-render 68.5/table-sort 110.7/
+    bubble-list 46.9/streaming 42.5/dialog-cycle 4.4。立案 **PERF-01**
+    （table-sort 110.7 vs 1.x 69.3 +60%，待 Lead 裁决）+OBS-01~03。偏差
+    8 项（报告§8：icons 无子路径→内联等价、C11 口径修正、legacy VDOM
+    harness、streaming 确定性片段、内存量化、环境性重跑、results/不提交、
+    不宣称 Vapor 提升）。开发代理=6566b15e-71a6-4e9b-8a3f-b09bac582c3a。
+  - **Q04 tip 8834cd2**（4 提交）：a11y **284 过/10 败**（D1×6+D2×2+D3×2
+    立案保持红，既有 212 全回归）、visual **59/0**（既有 36 SHA 零变化）、
+    mobile **31 过/5 败**（D5×2 webkit+D6×3 立案保持红）、unit 992/
+    package 48/treeshake 11。**缺陷 D1-D6 待 Lead 修**：D1 serious
+    FitProgress role=progressbar 无可访问名称；D2 serious docs 首页 hero
+    按钮对比度 2.48；D3 serious docs light 表格内联 code 对比度 4.49；
+    D4 serious docs 演示壳 loading 占位对比度 3.1/3.19（稳定态口径不计红）；
+    D5 major use-outside-close.ts:29 仅监听 click，WebKit 触控 tap 非交互
+    元素不合成 click→Select/Dropdown 外部收起失效；D6 major FitTable auto
+    布局列宽被压缩，窄视口横向滚动永不生效。偏差：docs preview 自取端口
+    5379、视觉状态基准复用既有分片**未新增画廊分片（无需 app.vue 接线）**、
+    mobile 非 390 视口设计性跳过。开发代理=17413a25-c0e6-4150-865f-81336227708f。
+  - **R01 tip d2d8c79**（2 提交）：migration.md 14 行映射+43 导出覆盖
+    （e2e 断言恰 43 行）、**BC-01~62 共 62 项**（与 Q01 矩阵差异 13 条列
+    §五待 Lead，含 C02 progress/C03 skeleton 2 条改判建议+textarea
+    maxlength 决策）、changeset status exit 0（两包→2.0.0-alpha.1，fit-ai
+    线待裁决）、docs 域 e2e **372/372**（31 spec×12，27.4m）、unit 992/
+    docs:build ✓。待裁决：fit-ai 版本线对齐方案（报告§5.2）、icons 维持
+    自备 FitIconData 建议（§5.3，1.x 实测 193 名→UnoCSS 类映射）。
+    开发代理=09a2b496-6d29-423d-b5fe-1f75e274a565。
+  - **下一步按序**：①Lead 磁盘核验（提交链/tracked 干净/冻结零 diff/
+    allowed_paths；Q04 端口 5379 偏差定性）→②Lead 复跑关键门禁→③全新
+    独立评审×3（禁 resume 开发代理评审）→④修复（minor resume 开发代理
+    或 Lead 直修；**D1-D6 源码缺陷 Lead 直修或派修复，修后 Q04 红测转绿，
+    合并前必须闭环**）→⑤串行 --no-ff 合并（Q03→Q04→R01，预检交集）+
+    门禁+全量 verify→⑥I06。PERF-01/BC 差异 13/版本线/icons 裁决落 I06。
 
 ## 历史阶段状态（4B 及以前）
 

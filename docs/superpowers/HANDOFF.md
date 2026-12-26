@@ -1,44 +1,46 @@
 # HANDOFF — FitUI 2.0 会话交接
 
-## 5B 验收通过；阶段 6 预置进行中（恢复必读）
+## 阶段 6 开发完成；核验/评审/合并待做（恢复必读）
 
-- **5B 正式验收通过**：Q02 合并 **306eb85** 后全量 verify **14/14 PASS**
-  （5b-q02-verify.log，VERIFY_EXIT=0：unit 988、package 48、treeshake 11、
-  **e2e 2688/2688 1.8h 零 flaky**、visual 31、a11y 212）。q02 worktree
-  已回收（残留清理 CLEANUP_DONE+prune），分支存档
-  fit2/q02-ai-test@**36aff09**。A03/D05 历史见下节。
-- **阶段 6 预置（Lead 直修，未提交）**：
-  - **O-1**（form-item.vue）：errorRule 错误来源追踪——trigger 过滤校验
-    通过仅清本次 active 规则集来源错误；全量/reset/clear 仍全清；外部
-    error prop 不被过滤校验清除。
-  - **O-2**（ui/input/input.vue + ai/sender/sender.vue）：inputId 改
-    computed（生成 id 作 fallback），sender errorId/statusId 连带 computed。
-  - **TDD**：红 4 失败→绿 95/95（定向含 form 全量）。
-  - **changesets 预装**：v2 devDeps @changesets/cli catalog:（3.2.0）+
-    锁文件更新，changeset --version ✓。
-  - **静态门禁全绿**（gate-logs/6-pre.log，STATIC_FAIL=0）：unit
-    **992/992**（988+4）、build:ui/ai ✓、package 48、treeshake 11、
-    lint/format/typecheck 0 错。工作区改动仅 8 文件（3 源码+3 测试+
-    package.json+pnpm-lock.yaml）+PROGRESS/HANDOFF 文档更新。
-- **浏览器回归全绿**（6-pre-browser.log，BROWSER_FAIL=0）：e2e
-  **576/576（24.5m 零 flaky）**+a11y **55/55**（c04/c05/a02+form-input/
-  overlay-form，沙箱外、无 env 默认端口 5303/5310）。脚本
-  Temp/fitui-6-pre/{static,browser}.sh。
-- **下一步按序**：①预置 base 提交（源码+测试+锁文件+文档，Conventional
-  Commits 中文，fix/chore/docs 三提交）；②建 q03/q04/r01 worktree（**绝对路径**
-  H:/MyCodeSpace/FitUI/.worktrees/<id>，分支 fit2/q03-perf /
-  fit2/q04-quality / fit2/r01-release，base=预置提交）装依赖（沙箱外
-  串行 frozen-lockfile）；③前台 3 并行派发（任务卡 tasks/{Q03,Q04,R01}.md
-  就绪，端口 Q03 5125/5366/5376、Q04 5126/5367/5377、R01 5127/5368/5378，
-  netsh 预核查 ✓）→同流程（开发→磁盘核验→Lead 复跑→全新评审→修复→
-  串行 --no-ff 合并→verify）；④I06 最终集成/候选 tarball/交付报告
-  （计划阶段 6 清单 L1608-1619，禁推送禁发布）。
-- **阶段 6 预研结论**：benchmark 骨架 ✓、test:perf=pending.mjs 待 Q03
-  接线；Q03 补 treeshake C11 fixture（13.8 十行矩阵）；Q04 画廊 q04
-  分片合并后 Lead 接线 app.vue；R01 版本线立案（fit-ai 2.0.0-alpha.0 vs
-  计划 16.2 的 1.0.0 线）+icons 决策建议交 Lead 裁决，禁 R01 改两包
-  version。G-2 纯移除+G-3 R01 披露不变。
-- 遗留裁决：O-1/O-2 本轮已修（待提交）；fit-ai 版本线/icons 待 R01 方案。
+- **5B 正式验收通过**（历史）：Q02 合并 306eb85 后全量 verify 14/14
+  （5b-q02-verify.log：unit 988/package 48/treeshake 11/e2e 2688 零 flaky/
+  visual 31/a11y 212）。q02 已回收，分支存档 fit2/q02-ai-test@36aff09。
+- **阶段 6 预置已提交**：fix **05cbaa1**（O-1 form-item 错误来源追踪+
+  O-2 input/sender inputId computed，TDD 红 4→绿 95）→chore **155b0f2**
+  （@changesets/cli 3.2.0 预装）→docs **d7f5e09**（门禁落盘：unit 992/
+  e2e 576/576 24.5m 零 flaky/a11y 55，6-pre.log+6-pre-browser.log）。
+- **三 worktree 就绪+开发完成（均 READY_FOR_REVIEW，磁盘核验待做）**：
+  base=**d7f5e09**，WORKTREE×3+INSTALL×3 EXIT=0（6-prep.log）。
+  - **Q03 tip df48cc4**（fit2/q03-perf，开发=6566b15e-71a6-4e9b-8a3f-b09bac582c3a）：
+    perf 8 场景+legacy 6、守卫 3/3、treeshake **29**（matrix 8+ai-isolation 3+
+    real-matrix 10+size-audit 8）、package 48、unit 992。**PERF-01 立案**
+    （table-sort 110.7ms vs 1.x 69.3 +60%）+OBS-01~03；偏差 8 项报告§8。
+  - **Q04 tip 8834cd2**（fit2/q04-quality，开发=17413a25-c0e6-4150-865f-81336227708f）：
+    a11y **284 过/10 败**+mobile **31 过/5 败**（缺陷立案保持红）、visual
+    **59/0**（既有 36 SHA 零变化）、unit 992。**D1-D6 待 Lead 修**：
+    D1 FitProgress 无可访问名称（serious×6）、D2 docs hero 按钮对比度
+    2.48（serious×2）、D3 docs light 内联 code 对比度 4.49（serious×2）、
+    D4 docs 演示壳 loading 对比度 3.1（稳定态不计红）、D5 use-outside-close.ts:29
+    仅监听 click 致 WebKit tap 外部收起失效（major×2）、D6 FitTable auto
+    列宽压缩横向滚动永不生效（major×3）。**未新增画廊分片（无需 app.vue
+    接线）**；docs preview 自取端口 5379 偏差待定性。
+  - **R01 tip d2d8c79**（fit2/r01-release，开发=09a2b496-6d29-423d-b5fe-1f75e274a565）：
+    migration 14 行+43 导出、BC-01~62（与 Q01 矩阵差异 13 条待 Lead，含
+    C02/C03 改判建议+textarea maxlength）、changeset status ✓（两包→
+    2.0.0-alpha.1）、docs e2e **372/372**、unit 992/docs:build ✓。
+    待裁决：fit-ai 版本线（报告§5.2）、icons 维持自备建议（§5.3）。
+- **下一步按序**：①Lead 磁盘核验（提交链/tracked 干净/冻结零 diff/
+  allowed_paths）→②Lead 复跑关键门禁（三 worktree 并行，浏览器沙箱外
+  各自串行，端口 Q03 5366/5376、Q04 5367/5377、R01 5368/5378）→③全新
+  独立评审×3（禁 resume 开发代理评审）→④修复（minor resume 开发代理
+  或 Lead 直修；**D1-D6 源码缺陷 Lead 直修或派修复，修后 Q04 红测转绿，
+  合并前必须闭环**）→⑤串行 --no-ff 合并（Q03→Q04→R01，预检交集）+
+  门禁+全量 verify（14 门禁）→⑥I06 最终集成/候选 tarball/交付报告
+  （计划 L1608-1619，禁推送禁发布）。PERF-01/BC 差异 13/版本线/icons
+  裁决落 I06。
+- 遗留裁决：PERF-01、D1-D6 修复、BC 差异 13（含 C02/C03 改判+textarea
+  maxlength）、fit-ai 版本线、icons。O-1/O-2 已闭环（05cbaa1）。
+  G-2 纯移除+G-3 已入 R01 BC 清单。
 
 ## 阶段 5B 串行合并+基准判决完成（历史，已闭环）
 
