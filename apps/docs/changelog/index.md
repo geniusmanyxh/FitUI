@@ -29,7 +29,7 @@ AI 与 Core 的隔离不变）。裁决依据见
 `docs/superpowers/reports/R01-report.md` §5.2（仓库内报告）。
 :::
 
-## 2.0.0-alpha.1（开发中）
+## 2.0.0-alpha.1（本地候选，未发布 npm）
 
 FitUI 2.0 架构升级首个 alpha 候选：Vue Vapor / Vite 8 / 深海青设计系统，
 基础组件与 AI 组件拆分为两个独立包。
