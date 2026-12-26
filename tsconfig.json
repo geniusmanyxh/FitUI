@@ -1,6 +1,19 @@
 {
-
-  "references": [
-    {"path": "packages/fit-ui/tsconfig.json"}
+  "extends": "./internal/config/tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["vite/client"]
+  },
+  "include": [
+    "packages/*/src/**/*.ts",
+    "packages/*/src/**/*.vue",
+    "internal/*/src/**/*.ts",
+    "apps/playground/src/**/*.ts",
+    "apps/playground/src/**/*.vue",
+    "apps/benchmark/src/**/*.ts",
+    "tests/fixtures/*/src/**/*.ts",
+    "tests/fixtures/*/src/**/*.vue",
+    "tests/unit/**/*.ts",
+    "*.ts"
   ],
+  "exclude": ["**/dist", "**/node_modules", "apps/docs"]
 }

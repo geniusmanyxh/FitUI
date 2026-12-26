@@ -1,0 +1,55 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90mH:/MyCodeSpace/FitUI/.worktrees/q03/v2[39m
+
+ [31m❯[39m tests/perf/regression.test.ts [2m([22m[2m3 tests[22m[2m | [22m[31m3 failed[39m[2m)[22m[32m 7[2mms[22m[39m
+[31m     [31m×[31m 基线覆盖计划 13.7 全部 8 场景且阈值为 10%[39m[32m 4[2mms[22m[39m
+[31m     [31m×[31m 最近一次运行覆盖全部 8 场景（缺结果提示先跑 test:perf）[39m[32m 1[2mms[22m[39m
+[31m     [31m×[31m 逐场景中位数退化不超过基线 10%[39m[32m 1[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 3 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/perf/regression.test.ts[2m > [22m性能回归守卫（中位数退化 >10% 阻止集成）[2m > [22m基线覆盖计划 13.7 全部 8 场景且阈值为 10%
+[31m[1mError[22m: 性能基线缺失：H:\MyCodeSpace\FitUI\.worktrees\q03\v2\tests\perf\baseline.json（应由 Q03 基准运行数据入库）[39m
+[36m [2m❯[22m readBaseline tests/perf/regression.test.ts:[2m42:11[22m[39m
+    [90m 40|[39m [35mfunction[39m [34mreadBaseline[39m()[33m:[39m [33mBaseline[39m {
+    [90m 41|[39m   [35mif[39m ([33m![39m[34mexistsSync[39m(baselinePath)) {
+    [90m 42|[39m     [35mthrow[39m [35mnew[39m [33mError[39m([32m`性能基线缺失：[39m[36m${[39mbaselinePath[36m}[39m[32m（应由 Q03 基准运行数据入库）`[39m)
+    [90m   |[39m           [31m^[39m
+    [90m 43|[39m   }
+    [90m 44|[39m   [35mreturn[39m [33mJSON[39m[33m.[39m[34mparse[39m([34mreadUtf8[39m(baselinePath)) [35mas[39m [33mBaseline[39m
+[90m [2m❯[22m tests/perf/regression.test.ts:[2m58:22[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/perf/regression.test.ts[2m > [22m性能回归守卫（中位数退化 >10% 阻止集成）[2m > [22m最近一次运行覆盖全部 8 场景（缺结果提示先跑 test:perf）
+[31m[1mError[22m: 基准结果缺失：H:\MyCodeSpace\FitUI\.worktrees\q03\v2\apps\benchmark\results\latest.json。请先运行 pnpm test:perf 生成最近一次基准结果（不静默跳过）。[39m
+[36m [2m❯[22m readLatest tests/perf/regression.test.ts:[2m49:11[22m[39m
+    [90m 47|[39m [35mfunction[39m [34mreadLatest[39m()[33m:[39m [33mRunOutput[39m {
+    [90m 48|[39m   [35mif[39m ([33m![39m[34mexistsSync[39m(latestPath)) {
+    [90m 49|[39m     [35mthrow[39m [35mnew[39m [33mError[39m(
+    [90m   |[39m           [31m^[39m
+    [90m 50|[39m       [32m`基准结果缺失：[39m[36m${[39mlatestPath[36m}[39m[32m。请先运行 pnpm test:perf 生成最近一次基准结果（不静默跳过）。`[39m[33m,[39m
+    [90m 51|[39m     )
+[90m [2m❯[22m tests/perf/regression.test.ts:[2m64:20[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/perf/regression.test.ts[2m > [22m性能回归守卫（中位数退化 >10% 阻止集成）[2m > [22m逐场景中位数退化不超过基线 10%
+[31m[1mError[22m: 性能基线缺失：H:\MyCodeSpace\FitUI\.worktrees\q03\v2\tests\perf\baseline.json（应由 Q03 基准运行数据入库）[39m
+[36m [2m❯[22m readBaseline tests/perf/regression.test.ts:[2m42:11[22m[39m
+    [90m 40|[39m [35mfunction[39m [34mreadBaseline[39m()[33m:[39m [33mBaseline[39m {
+    [90m 41|[39m   [35mif[39m ([33m![39m[34mexistsSync[39m(baselinePath)) {
+    [90m 42|[39m     [35mthrow[39m [35mnew[39m [33mError[39m([32m`性能基线缺失：[39m[36m${[39mbaselinePath[36m}[39m[32m（应由 Q03 基准运行数据入库）`[39m)
+    [90m   |[39m           [31m^[39m
+    [90m 43|[39m   }
+    [90m 44|[39m   [35mreturn[39m [33mJSON[39m[33m.[39m[34mparse[39m([34mreadUtf8[39m(baselinePath)) [35mas[39m [33mBaseline[39m
+[90m [2m❯[22m tests/perf/regression.test.ts:[2m70:22[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m3 failed[39m[22m[90m (3)[39m
+[2m   Start at [22m 11:04:58
+[2m   Duration [22m 2.31s[2m (transform 81ms, setup 0ms, import 242ms, tests 7ms, environment 0ms)[22m
+

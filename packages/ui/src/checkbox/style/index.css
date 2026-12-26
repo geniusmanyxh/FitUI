@@ -1,0 +1,139 @@
+/**
+ * FitCheckbox / FitCheckboxGroup 样式。
+ * 视觉隐藏原生 input 承载语义与键盘，label 内自定义视觉盒。
+ * 颜色一律走语义 tokens；暗色由 data-fit-theme 驱动 token 自动切换。
+ */
+.fit-checkbox {
+  --_fit-cb-box: var(--fit-icon-size-16);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fit-space-8);
+  color: var(--fit-color-text-primary);
+  font-family: var(--fit-font-family);
+  font-size: var(--fit-font-size-body);
+  line-height: var(--fit-line-height-body);
+  cursor: pointer;
+  user-select: none;
+}
+
+/* 视觉隐藏但保持可聚焦（Space 原生激活） */
+.fit-checkbox__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.fit-checkbox__box {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--_fit-cb-box);
+  height: var(--_fit-cb-box);
+  border: var(--fit-border-width) solid var(--fit-color-border-control);
+  border-radius: var(--fit-radius-sm);
+  background: var(--fit-color-bg-surface);
+  color: var(--fit-color-on-primary);
+  transition:
+    background-color var(--fit-duration-fast) ease,
+    border-color var(--fit-duration-fast) ease;
+}
+.fit-checkbox__box > svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- 交互态 ---------- */
+.fit-checkbox:not(.is-disabled):not(.is-readonly):hover .fit-checkbox__box {
+  border-color: var(--fit-color-primary-hover);
+}
+.fit-checkbox.is-checked .fit-checkbox__box,
+.fit-checkbox.is-indeterminate .fit-checkbox__box {
+  background: var(--fit-color-primary);
+  border-color: var(--fit-color-primary);
+}
+.fit-checkbox.is-checked:not(.is-disabled):not(.is-readonly):hover .fit-checkbox__box,
+.fit-checkbox.is-indeterminate:not(.is-disabled):not(.is-readonly):hover .fit-checkbox__box {
+  background: var(--fit-color-primary-hover);
+  border-color: var(--fit-color-primary-hover);
+}
+.fit-checkbox:not(.is-disabled):not(.is-readonly):active .fit-checkbox__box {
+  background: var(--fit-color-primary-active);
+  border-color: var(--fit-color-primary-active);
+}
+.fit-checkbox__input:focus-visible + .fit-checkbox__box {
+  outline: var(--fit-focus-ring-width) solid var(--fit-color-primary);
+  outline-offset: var(--fit-focus-ring-offset);
+}
+
+/* ---------- 尺寸（md 即基样式） ---------- */
+.fit-checkbox--sm {
+  --_fit-cb-box: var(--fit-icon-size-14);
+  font-size: var(--fit-font-size-aux);
+  line-height: var(--fit-line-height-aux);
+}
+.fit-checkbox--lg {
+  --_fit-cb-box: var(--fit-icon-size-20);
+}
+
+/* ---------- 边框选项 ---------- */
+.fit-checkbox.is-bordered {
+  box-sizing: border-box;
+  height: var(--fit-control-height-md);
+  padding: 0 var(--fit-space-12);
+  border: var(--fit-border-width) solid var(--fit-color-border-control);
+  border-radius: var(--fit-radius-md);
+  transition: border-color var(--fit-duration-fast) ease;
+}
+.fit-checkbox--sm.is-bordered {
+  height: var(--fit-control-height-sm);
+  padding: 0 var(--fit-space-8);
+  border-radius: var(--fit-radius-sm);
+}
+.fit-checkbox--lg.is-bordered {
+  height: var(--fit-control-height-lg);
+  padding: 0 var(--fit-space-16);
+}
+.fit-checkbox.is-bordered.is-checked {
+  border-color: var(--fit-color-primary);
+}
+
+/* ---------- 校验状态 ---------- */
+.fit-checkbox.is-error .fit-checkbox__box,
+.fit-checkbox.is-error.is-bordered {
+  border-color: var(--fit-color-danger);
+}
+.fit-checkbox.is-success .fit-checkbox__box,
+.fit-checkbox.is-success.is-bordered {
+  border-color: var(--fit-color-success);
+}
+.fit-checkbox.is-warning .fit-checkbox__box,
+.fit-checkbox.is-warning.is-bordered {
+  border-color: var(--fit-color-warning);
+}
+
+/* ---------- 禁用 / 只读 ---------- */
+.fit-checkbox.is-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.fit-checkbox.is-readonly {
+  cursor: default;
+}
+
+/* ---------- 复选框组 ---------- */
+.fit-checkbox-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--fit-space-16);
+}

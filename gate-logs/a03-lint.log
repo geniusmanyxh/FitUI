@@ -1,0 +1,6 @@
+
+> fitui-v2-workspace@ lint H:\MyCodeSpace\FitUI\.worktrees\a03\v2
+> oxlint .
+
+Found 0 warnings and 0 errors.
+Finished in 496ms on 636 files with 96 rules using 20 threads.

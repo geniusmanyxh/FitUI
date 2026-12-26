@@ -1,0 +1,10 @@
+{
+  "name": "@fit-internal/shared",
+  "version": "0.0.0",
+  "private": true,
+  "description": "与 Vue 无关的纯工具函数与类型（禁止依赖 vue）",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

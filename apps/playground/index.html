@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FitUI 2.0 Vapor Playground</title>
+    <script>
+      // 防闪烁：模块加载前按 ?theme > localStorage(fit-theme) > light 设置 data-fit-theme。
+      // 嵌入模式（声明 parentOrigin）不读持久化存储：无 ?theme 时始终 light，与 theme.ts 一致。
+      ;(function () {
+        var theme = 'light'
+        try {
+          var params = new URLSearchParams(window.location.search)
+          var param = params.get('theme')
+          if (param === 'light' || param === 'dark') {
+            theme = param
+          } else if (!params.has('parentOrigin')) {
+            var stored = window.localStorage.getItem('fit-theme')
+            if (stored === 'light' || stored === 'dark') {
+              theme = stored
+            } else if (stored === 'system') {
+              theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+            }
+          }
+        } catch (e) {
+          /* 存储不可用等场景回落 light */
+        }
+        document.documentElement.setAttribute('data-fit-theme', theme)
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,90 @@
+/**
+ * FitForm / FitFormItem 样式。
+ * 标签位（right/left/top）、行内表单、必填星号与可访问错误提示。
+ * 颜色一律走语义 tokens；暗色由 data-fit-theme 驱动 token 自动切换。
+ */
+.fit-form {
+  color: var(--fit-color-text-primary);
+  font-family: var(--fit-font-family);
+  font-size: var(--fit-font-size-body);
+  line-height: var(--fit-line-height-body);
+}
+
+/* ---------- 行内表单 ---------- */
+.fit-form.is-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--fit-space-16);
+}
+.fit-form.is-inline .fit-form-item {
+  margin-bottom: 0;
+}
+
+/* ---------- 表单项 ---------- */
+.fit-form-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--fit-space-12);
+  margin-bottom: var(--fit-space-16);
+}
+.fit-form-item__label {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fit-space-4);
+  min-height: var(--fit-control-height-md);
+  color: var(--fit-color-text-secondary);
+}
+.fit-form-item__content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--fit-space-4);
+}
+.fit-form-item__asterisk {
+  color: var(--fit-color-danger);
+}
+.fit-form-item__error {
+  margin: 0;
+  color: var(--fit-color-danger);
+  font-size: var(--fit-font-size-aux);
+  line-height: var(--fit-line-height-aux);
+}
+
+/* ---------- 标签位 ---------- */
+.fit-form--right .fit-form-item__label {
+  justify-content: flex-end;
+  text-align: right;
+}
+.fit-form--left .fit-form-item__label {
+  justify-content: flex-start;
+  text-align: left;
+}
+.fit-form--top .fit-form-item {
+  flex-direction: column;
+  gap: var(--fit-space-4);
+}
+.fit-form--top .fit-form-item__label {
+  min-height: 0;
+}
+
+/* ---------- 尺寸（标签与控件行高对齐；md 即基样式） ---------- */
+.fit-form--sm .fit-form-item__label,
+.fit-form-item--sm .fit-form-item__label {
+  min-height: var(--fit-control-height-sm);
+  font-size: var(--fit-font-size-aux);
+  line-height: var(--fit-line-height-aux);
+}
+.fit-form--lg .fit-form-item__label,
+.fit-form-item--lg .fit-form-item__label {
+  min-height: var(--fit-control-height-lg);
+}
+.fit-form--top.fit-form--sm .fit-form-item__label,
+.fit-form--top .fit-form-item--sm .fit-form-item__label,
+.fit-form--top.fit-form--lg .fit-form-item__label,
+.fit-form--top .fit-form-item--lg .fit-form-item__label {
+  min-height: 0;
+}

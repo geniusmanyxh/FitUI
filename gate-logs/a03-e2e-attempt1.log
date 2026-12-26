@@ -1,0 +1,29 @@
+[global-setup] docs 构建完成，用时 20.8s
+(node:25984) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+Running 2424 tests using 1 worker
+
+  ok    1 [chromium-desktop-1440] › ..\..\tests\e2e\components\a01.spec.ts:7:1 › Markdown：排版渲染与外链契约 (877ms)
+  ok    2 [chromium-desktop-1440] › ..\..\tests\e2e\components\a01.spec.ts:21:1 › Markdown：安全——原始 HTML 转义、危险协议链接中和、不安全图片降级 (565ms)
+  ok    3 [chromium-desktop-1440] › ..\..\tests\e2e\components\a01.spec.ts:40:1 › Markdown：代码块异步高亮与纯文本降级 (925ms)
+  ok    4 [chromium-desktop-1440] › ..\..\tests\e2e\components\a01.spec.ts:56:1 › Markdown：shiki 懒加载——无代码块页面不请求 shiki，有代码块才请求 (2.4s)
+  ok    5 [chromium-desktop-1440] › ..\..\tests\e2e\components\a01.spec.ts:77:1 › Markdown：流式增量——既有块 DOM 保留，代码块补全后异步高亮 (2.1s)
+  ok    6 [chromium-desktop-1440] › ..\..\tests\e2e\components\a01.spec.ts:95:1 › Bubble：角色方位、列表语义、头像可访问名与状态呈现 (707ms)
+  ok    7 [chromium-desktop-1440] › ..\..\tests\e2e\components\a01.spec.ts:125:1 › Bubble：流式状态切换 pending → streaming → completed / error / cancelled (5.3s)
+  ok    8 [chromium-desktop-1440] › ..\..\tests\e2e\components\a01.spec.ts:150:1 › Bubble：avatar/name/default 插槽自定义 (546ms)
+  ok    9 [chromium-desktop-1440] › ..\..\tests\e2e\components\a01.spec.ts:163:1 › 明暗主题：气泡与高亮配色随 data-fit-theme 切换 (1.9s)
+  ok   10 [chromium-desktop-1440] › ..\..\tests\e2e\components\a02.spec.ts:7:1 › Sender：v-model 同步、trim 提交与空文本禁发 (1.2s)
+  ok   11 [chromium-desktop-1440] › ..\..\tests\e2e\components\a02.spec.ts:25:1 › Sender：Enter 发送、Shift+Enter 换行 (627ms)
+  ok   12 [chromium-desktop-1440] › ..\..\tests\e2e\components\a02.spec.ts:39:1 › Sender：中文输入法组合期间不更新 model、Enter 不发送 (643ms)
+  ok   13 [chromium-desktop-1440] › ..\..\tests\e2e\components\a02.spec.ts:62:1 › Sender：尺寸类、禁用与 maxlength (503ms)
+  ok   14 [chromium-desktop-1440] › ..\..\tests\e2e\components\a02.spec.ts:73:1 › Sender：错误态 aria 接线与 role=alert (548ms)
+  ok   15 [chromium-desktop-1440] › ..\..\tests\e2e\components\a02.spec.ts:89:1 › Sender：autosize 高度自适应与固定行数 (641ms)
+  ok   16 [chromium-desktop-1440] › ..\..\tests\e2e\components\a02.spec.ts:105:1 › Sender 对话：发送 → 停止 → 再发送至完成 (2.1s)
+  ok   17 [chromium-desktop-1440] › ..\..\tests\e2e\components\a02.spec.ts:131:1 › Prompts：扁平选择、disabled 守卫与尺寸类 (632ms)
+  ok   18 [chromium-desktop-1440] › ..\..\tests\e2e\components\a02.spec.ts:149:1 › Prompts：分组标题 aria-labelledby 与分组选择 (646ms)
+  ok   19 [chromium-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:9:1 › BubbleList：列表语义与初始自动落底 (616ms)
+  ok   20 [chromium-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:23:1 › BubbleList：新消息与流式增量自动跟随到底 (2.7s)
+  ok   21 [chromium-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:41:1 › BubbleList：上滚暂停跟随 → 新消息提示 → 点击回底恢复 (770ms)
+  ok   22 [chromium-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:74:1 › Chat：默认组合与发送回显 (656ms)
+  x    23 [chromium-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:87:1 › full-chat：发送 → pending → streaming → completed (5.7s)

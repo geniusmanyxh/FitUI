@@ -1,0 +1,21 @@
+{
+  "name": "@fit-fixtures/vapor-probe",
+  "version": "0.0.0",
+  "private": true,
+  "description": "阶段 0 技术验证夹具：Vapor SFC 编译、lib 构建、CSS 分割、d.ts",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./style": "./src/style.ts"
+  },
+  "scripts": {
+    "build": "vite build && vue-tsc -p tsconfig.build.json"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vue": "catalog:",
+    "vue-tsc": "catalog:"
+  }
+}

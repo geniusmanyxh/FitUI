@@ -1,0 +1,356 @@
+{
+  "package": "@geniusmanyxh/fit-ui",
+  "kind": "ui",
+  "components": [
+    {
+      "name": "FitAlert",
+      "dir": "alert",
+      "category": "feedback",
+      "description": "提示：success/warning/danger/info 语义色、标题/描述、可关闭与状态图标",
+      "exports": ["FitAlert"],
+      "docs": "components/alert",
+      "examples": ["basic", "custom"],
+      "status": "stable"
+    },
+    {
+      "name": "FitAvatar",
+      "dir": "avatar",
+      "category": "basic",
+      "description": "头像：图片/图标/文字回退链、尺寸与形状（circle/square）、加载失败回退",
+      "exports": ["FitAvatar"],
+      "docs": "components/avatar",
+      "examples": ["basic", "fallback"],
+      "status": "stable"
+    },
+    {
+      "name": "FitBadge",
+      "dir": "badge",
+      "category": "basic",
+      "description": "徽标：数值/小红点、max 溢出、独立使用与包裹模式、语义色",
+      "exports": ["FitBadge"],
+      "docs": "components/badge",
+      "examples": ["basic", "dot", "max"],
+      "status": "stable"
+    },
+    {
+      "name": "FitBreadcrumb",
+      "dir": "breadcrumb",
+      "category": "nav",
+      "description": "面包屑：separator prop/插槽、to/href 链接、可选 router 注入与末项当前页语义",
+      "exports": ["FitBreadcrumb", "FitBreadcrumbItem"],
+      "docs": "components/breadcrumb",
+      "examples": ["basic", "custom"],
+      "status": "stable"
+    },
+    {
+      "name": "FitButton",
+      "dir": "button",
+      "category": "basic",
+      "description": "按钮与按钮组：语义色 × 变体 × 尺寸，loading/disabled/图标插槽与分组上下文",
+      "exports": ["FitButton", "FitButtonGroup"],
+      "docs": "components/button",
+      "examples": ["basic", "variants", "sizes", "loading", "group"],
+      "status": "stable"
+    },
+    {
+      "name": "FitCard",
+      "dir": "card",
+      "category": "data",
+      "description": "卡片容器：标题/额外操作/封面/内容/底部插槽，阴影时机与 hover 抬升态",
+      "exports": ["FitCard"],
+      "docs": "components/card",
+      "examples": ["basic", "slots"],
+      "status": "stable"
+    },
+    {
+      "name": "FitCheckbox",
+      "dir": "checkbox",
+      "category": "form",
+      "description": "复选框与复选框组：原生语义、半选、自定义值、组数组 model 与 min/max 截断",
+      "exports": ["FitCheckbox", "FitCheckboxGroup"],
+      "docs": "components/checkbox",
+      "examples": ["basic", "group", "indeterminate"],
+      "status": "stable"
+    },
+    {
+      "name": "FitCodeBlock",
+      "dir": "code-block",
+      "category": "data",
+      "description": "代码块：多语言异步高亮（首屏纯文本降级）、行号、复制反馈，主题随 data-fit-theme",
+      "exports": ["FitCodeBlock"],
+      "docs": "components/code-block",
+      "examples": ["basic", "languages"],
+      "status": "stable"
+    },
+    {
+      "name": "FitConfigProvider",
+      "dir": "config-provider",
+      "category": "basic",
+      "description": "全局配置提供者：主题模式、控件尺寸、品牌主色与语言注入",
+      "exports": ["FitConfigProvider"],
+      "docs": "components/config-provider",
+      "examples": ["basic", "dark"],
+      "status": "stable"
+    },
+    {
+      "name": "FitDialog",
+      "dir": "dialog",
+      "category": "feedback",
+      "description": "模态对话框：焦点圈定/还原、ESC 顶层栈、滚动锁、Teleport 主题继承与嵌套层级",
+      "exports": ["FitDialog"],
+      "docs": "components/dialog",
+      "examples": ["basic", "nested", "custom"],
+      "status": "stable"
+    },
+    {
+      "name": "FitDivider",
+      "dir": "divider",
+      "category": "basic",
+      "description": "分隔线：水平/垂直方向、solid/dashed/dotted 线型、文字插槽与位置",
+      "exports": ["FitDivider"],
+      "docs": "components/divider",
+      "examples": ["basic"],
+      "status": "stable"
+    },
+    {
+      "name": "FitDrawer",
+      "dir": "drawer",
+      "category": "feedback",
+      "description": "滑出式抽屉：四方向贴边、焦点圈定/还原、ESC 顶层栈、滚动锁与嵌套层级",
+      "exports": ["FitDrawer"],
+      "docs": "components/drawer",
+      "examples": ["basic", "directions"],
+      "status": "stable"
+    },
+    {
+      "name": "FitDropdown",
+      "dir": "dropdown",
+      "category": "nav",
+      "description": "下拉菜单：Menu/Item 子组件、command 事件、键盘导航、外部点击与 ESC 关闭、焦点还原",
+      "exports": ["FitDropdown", "FitDropdownMenu", "FitDropdownItem"],
+      "docs": "components/dropdown",
+      "examples": ["basic", "keyboard", "hover"],
+      "status": "stable"
+    },
+    {
+      "name": "FitEmpty",
+      "dir": "empty",
+      "category": "data",
+      "description": "空状态：默认/自定义插图、描述文案与操作区插槽，插图 currentColor 明暗自适配",
+      "exports": ["FitEmpty"],
+      "docs": "components/empty",
+      "examples": ["basic", "custom"],
+      "status": "stable"
+    },
+    {
+      "name": "FitForm",
+      "dir": "form",
+      "category": "form",
+      "description": "表单与表单项：类型安全上下文、同步/异步校验防过期、快照重置、可访问错误提示",
+      "exports": ["FitForm", "FitFormItem"],
+      "docs": "components/form",
+      "examples": ["basic", "validate", "async-validate", "reset"],
+      "status": "stable"
+    },
+    {
+      "name": "FitIcon",
+      "dir": "icon",
+      "category": "basic",
+      "description": "图标：单个图标对象或显式注册名，currentColor 继承，尺寸档位与可访问名称",
+      "exports": ["FitIcon", "registerIcons", "getRegisteredIcon"],
+      "docs": "components/icon",
+      "examples": ["basic"],
+      "status": "stable"
+    },
+    {
+      "name": "FitInput",
+      "dir": "input",
+      "category": "form",
+      "description": "输入框：受控 v-model、IME 保护、清空、密码切换、字数统计与格式化/解析",
+      "exports": ["FitInput"],
+      "docs": "components/input",
+      "examples": ["basic", "features", "form"],
+      "status": "stable"
+    },
+    {
+      "name": "FitInputNumber",
+      "dir": "input-number",
+      "category": "form",
+      "description": "数字输入框：步进、边界截断、严格步进、精度与清空策略",
+      "exports": ["FitInputNumber"],
+      "docs": "components/input-number",
+      "examples": ["basic", "form"],
+      "status": "stable"
+    },
+    {
+      "name": "FitLoading",
+      "dir": "loading",
+      "category": "feedback",
+      "description": "加载指示：spin/pulse/dots 三形态，组件覆盖容器/全屏与 vLoading 函数指令双形态",
+      "exports": ["FitLoading", "vLoading"],
+      "docs": "components/loading",
+      "examples": ["basic", "directive"],
+      "status": "stable"
+    },
+    {
+      "name": "FitMenu",
+      "dir": "menu",
+      "category": "nav",
+      "description": "导航菜单：vertical/horizontal、折叠、递归子菜单（uniqueOpened/hover）、v-model 激活跟踪与键盘导航",
+      "exports": ["FitMenu", "FitMenuItem", "FitSubMenu"],
+      "docs": "components/menu",
+      "examples": ["basic", "horizontal", "collapse"],
+      "status": "stable"
+    },
+    {
+      "name": "FitMessage",
+      "dir": "message",
+      "category": "feedback",
+      "description": "消息：响应式队列 + useMessage()，显式宿主 Teleport 顶部居中，grouping 合并计数",
+      "exports": ["FitMessage", "FitMessageHost", "useMessage"],
+      "docs": "components/message",
+      "examples": ["basic", "options"],
+      "status": "stable"
+    },
+    {
+      "name": "FitNotification",
+      "dir": "notification",
+      "category": "feedback",
+      "description": "通知：响应式队列 + useNotification()，显式宿主四象限独立堆叠，title/onClick/grouping",
+      "exports": ["FitNotification", "FitNotificationHost", "useNotification"],
+      "docs": "components/notification",
+      "examples": ["basic", "position"],
+      "status": "stable"
+    },
+    {
+      "name": "FitPagination",
+      "dir": "pagination",
+      "category": "data",
+      "description": "分页：滑窗页码、每页条数切换、跳页输入，nav 语义与受控页码模型",
+      "exports": ["FitPagination"],
+      "docs": "components/pagination",
+      "examples": ["basic", "full"],
+      "status": "stable"
+    },
+    {
+      "name": "FitPopover",
+      "dir": "popover",
+      "category": "feedback",
+      "description": "气泡卡片：click/hover/focus 触发、标题/内容插槽、外部点击与 ESC 关闭、焦点还原",
+      "exports": ["FitPopover"],
+      "docs": "components/popover",
+      "examples": ["basic", "trigger", "nested"],
+      "status": "stable"
+    },
+    {
+      "name": "FitProgress",
+      "dir": "progress",
+      "category": "basic",
+      "description": "进度条：线形/环形/仪表盘、百分比与状态色、自定义格式、不确定态与条纹",
+      "exports": ["FitProgress"],
+      "docs": "components/progress",
+      "examples": ["basic", "circle", "custom"],
+      "status": "stable"
+    },
+    {
+      "name": "FitRadio",
+      "dir": "radio",
+      "category": "form",
+      "description": "单选框与单选框组：原生互斥语义、方向键组内切换、尺寸与校验状态",
+      "exports": ["FitRadio", "FitRadioGroup"],
+      "docs": "components/radio",
+      "examples": ["basic", "group"],
+      "status": "stable"
+    },
+    {
+      "name": "FitResult",
+      "dir": "result",
+      "category": "feedback",
+      "description": "结果反馈：success/warning/danger/info 状态图标、标题/副标题/操作与内容插槽",
+      "exports": ["FitResult"],
+      "docs": "components/result",
+      "examples": ["basic", "actions"],
+      "status": "stable"
+    },
+    {
+      "name": "FitSelect",
+      "dir": "select",
+      "category": "form",
+      "description": "选择器：受控 v-model 单选/多选、分组、搜索（IME 保护）、清空与 listbox 键盘模式",
+      "exports": ["FitSelect"],
+      "docs": "components/select",
+      "examples": ["basic", "multiple", "filterable", "form"],
+      "status": "stable"
+    },
+    {
+      "name": "FitSkeleton",
+      "dir": "skeleton",
+      "category": "feedback",
+      "description": "骨架屏：text/image/custom 形态、行数/头像/动画开关、throttle 防闪烁与内容切换",
+      "exports": ["FitSkeleton", "FitSkeletonItem"],
+      "docs": "components/skeleton",
+      "examples": ["basic", "toggle", "item"],
+      "status": "stable"
+    },
+    {
+      "name": "FitSwitch",
+      "dir": "switch",
+      "category": "form",
+      "description": "开关：role=switch、自定义开关值、loading 与 beforeChange 异步确认",
+      "exports": ["FitSwitch"],
+      "docs": "components/switch",
+      "examples": ["basic", "features"],
+      "status": "stable"
+    },
+    {
+      "name": "FitTable",
+      "dir": "table",
+      "category": "data",
+      "description": "数据表格：稳定 rowKey、单列排序、选择列、合并单元格、合计行与空态/加载态",
+      "exports": ["FitTable"],
+      "docs": "components/table",
+      "examples": ["basic", "selection", "advanced", "composition"],
+      "status": "stable"
+    },
+    {
+      "name": "FitTabs",
+      "dir": "tabs",
+      "category": "nav",
+      "description": "标签页：数据驱动与 FitTabPane 注册双模式、line/card 两型、键盘循环切换、lazy 渲染与切换守卫",
+      "exports": ["FitTabs", "FitTabPane"],
+      "docs": "components/tabs",
+      "examples": ["basic", "card", "features"],
+      "status": "stable"
+    },
+    {
+      "name": "FitTag",
+      "dir": "tag",
+      "category": "basic",
+      "description": "标签：语义色 × 变体 × 尺寸，可关闭、图标插槽、圆角与高亮边框",
+      "exports": ["FitTag"],
+      "docs": "components/tag",
+      "examples": ["basic", "variants", "closable"],
+      "status": "stable"
+    },
+    {
+      "name": "FitTextarea",
+      "dir": "textarea",
+      "category": "form",
+      "description": "文本域：受控 v-model、IME 保护、字数统计、手动缩放与自适应高度",
+      "exports": ["FitTextarea"],
+      "docs": "components/textarea",
+      "examples": ["basic", "autosize", "form"],
+      "status": "stable"
+    },
+    {
+      "name": "FitTooltip",
+      "dir": "tooltip",
+      "category": "feedback",
+      "description": "文字提示：hover/focus 触发、12 方位自动 flip/shift、非模态、ESC 关闭与主题继承",
+      "exports": ["FitTooltip"],
+      "docs": "components/tooltip",
+      "examples": ["basic", "placement", "edge"],
+      "status": "stable"
+    }
+  ]
+}

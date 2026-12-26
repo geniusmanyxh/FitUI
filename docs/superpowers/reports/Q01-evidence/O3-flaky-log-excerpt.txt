@@ -1,0 +1,52 @@
+# O-3 flaky 判决证据归档（日志摘录，原文未改动）
+
+- 来源：v2/gate-logs/q01-e2e-full.log 与 q01-c03-flaky.log（gate-logs 目录被 gitignore 不入库；本摘录随报告入库长期留存）。
+- 提取方式：Node fs.readFileSync(path, "utf-8") 按行号切片；提取日期 2026-12-25（评审修复轮）。
+- 说明：原 test-results/e2e-components-c03-Card-点击计数与完整插槽结构-firefox-tablet-768/error-context.md（当时现场查看页面快照为空）已被后续运行（含评审定向复跑）覆盖丢失，无法再独立复核「快照为空」细节（评审 minor-3）。以下为仍存在的日志证据链，足以支撑 O-3 高负载环境项判决。
+
+## q01-e2e-full.log L954-955：首跑 45.5m 失败 + retry #1 6.1s 通过
+
+  x   932 [firefox-tablet-768] › ..\..\tests\e2e\components\c03.spec.ts:11:1 › Card 点击计数与完整插槽结构 (45.5m)
+  ok  933 [firefox-tablet-768] › ..\..\tests\e2e\components\c03.spec.ts:11:1 › Card 点击计数与完整插槽结构 (retry #1) (6.1s)
+
+## q01-e2e-full.log L1886-1905：失败详情（beforeEach goto 30s 超时、context teardown 超时、Error Context 路径）
+
+  1) [firefox-tablet-768] › ..\..\tests\e2e\components\c03.spec.ts:11:1 › Card 点击计数与完整插槽结构 ─────────
+
+    Test timeout of 30000ms exceeded while running "beforeEach" hook.
+
+      4 | test.use({ baseURL: 'http://localhost:' + (process.env.FIT_GALLERY_TEST_PORT ?? 5310) })
+      5 |
+    > 6 | test.beforeEach(async ({ page }) => {
+        |      ^
+      7 |   await page.goto('/')
+      8 |   await expect(page.getByTestId('c03-sections')).toBeVisible()
+      9 | })
+        at H:\MyCodeSpace\FitUI\.worktrees\q01\v2\tests\e2e\components\c03.spec.ts:6:6
+
+    Tearing down "context" exceeded the test timeout of 30000ms.
+
+    Error Context: ..\..\test-results\e2e-components-c03-Card-点击计数与完整插槽结构-firefox-tablet-768\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-components-c03-Card-点击计数与完整插槽结构-firefox-tablet-768\trace.zip
+    Usage:
+
+## q01-c03-flaky.log 全文：定向单跑 8 passed（1.0m）无重试
+
+[global-setup] docs 构建完成，用时 15.3s
+(node:17952) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+Running 8 tests using 1 worker
+
+  ok 1 [firefox-tablet-768] › ..\..\tests\e2e\components\c03.spec.ts:11:1 › Card 点击计数与完整插槽结构 (5.4s)
+  ok 2 [firefox-tablet-768] › ..\..\tests\e2e\components\c03.spec.ts:26:1 › Card 阴影修饰类与 hoverable 状态类 (4.1s)
+  ok 3 [firefox-tablet-768] › ..\..\tests\e2e\components\c03.spec.ts:33:1 › Skeleton 切换：aria-busy / aria-live 与内容让位 (4.2s)
+  ok 4 [firefox-tablet-768] › ..\..\tests\e2e\components\c03.spec.ts:50:1 › Skeleton image 形态与头像占位 (3.8s)
+  ok 5 [firefox-tablet-768] › ..\..\tests\e2e\components\c03.spec.ts:57:1 › SkeletonItem 变体修饰类与数字尺寸 (3.7s)
+  ok 6 [firefox-tablet-768] › ..\..\tests\e2e\components\c03.spec.ts:71:1 › SkeletonItem 独立使用底色可见（明暗两套） (5.9s)
+  ok 7 [firefox-tablet-768] › ..\..\tests\e2e\components\c03.spec.ts:87:1 › Result 四状态图标与自定义 icon/操作/内容插槽 (3.8s)
+  ok 8 [firefox-tablet-768] › ..\..\tests\e2e\components\c03.spec.ts:102:1 › Empty 默认插图 / 自定义尺寸 / 插槽替换 (3.4s)
+
+  8 passed (1.0m)

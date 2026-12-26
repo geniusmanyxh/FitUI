@@ -1,0 +1,15 @@
+{
+  "name": "@fit-internal/generators",
+  "version": "0.0.0",
+  "private": true,
+  "description": "代码生成器：组件脚手架、图标、文档元数据（P01/D 系列消费）",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "vite": "catalog:",
+    "vue": "catalog:"
+  }
+}

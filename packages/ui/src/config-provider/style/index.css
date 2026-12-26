@@ -1,0 +1,7 @@
+/**
+ * FitConfigProvider 样式：包装层不参与布局，
+ * 仅承载 data-fit-theme 属性与品牌色 CSS 变量。
+ */
+.fit-config-provider {
+  display: contents;
+}

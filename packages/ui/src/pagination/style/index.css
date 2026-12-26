@@ -1,0 +1,142 @@
+/**
+ * FitPagination 样式。
+ * 颜色一律走语义 tokens；暗色由 data-fit-theme 驱动 token 自动切换。
+ */
+.fit-pagination {
+  --_fit-pg-height: var(--fit-control-height-md);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fit-space-8);
+  color: var(--fit-color-text-primary);
+  font-family: var(--fit-font-family);
+  font-size: var(--fit-font-size-body);
+  line-height: var(--fit-line-height-body);
+}
+
+.fit-pagination__total {
+  color: var(--fit-color-text-secondary);
+  white-space: nowrap;
+}
+
+/* ---------- 按钮（prev/next/页码共用基样式） ---------- */
+.fit-pagination__prev,
+.fit-pagination__next,
+.fit-pagination__item {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--_fit-pg-height);
+  height: var(--_fit-pg-height);
+  padding: 0 var(--fit-space-8);
+  border: var(--fit-border-width) solid var(--fit-color-border-control);
+  border-radius: var(--fit-radius-sm);
+  background: var(--fit-color-bg-surface);
+  color: var(--fit-color-text-primary);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    color var(--fit-duration-fast) ease,
+    border-color var(--fit-duration-fast) ease,
+    background-color var(--fit-duration-fast) ease;
+}
+.fit-pagination__prev:hover:not(:disabled),
+.fit-pagination__next:hover:not(:disabled),
+.fit-pagination__item:hover:not(:disabled) {
+  color: var(--fit-color-primary);
+  border-color: var(--fit-color-primary);
+}
+.fit-pagination__prev:focus-visible,
+.fit-pagination__next:focus-visible,
+.fit-pagination__item:focus-visible,
+.fit-pagination__input:focus-visible,
+.fit-pagination__select:focus-visible {
+  outline: var(--fit-focus-ring-width) solid var(--fit-color-primary);
+  outline-offset: var(--fit-focus-ring-offset);
+}
+.fit-pagination__prev:disabled,
+.fit-pagination__next:disabled,
+.fit-pagination__item:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------- 页码列表 ---------- */
+.fit-pagination__pager {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fit-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fit-pagination__pager-item {
+  display: inline-flex;
+}
+.fit-pagination__item.is-active {
+  color: var(--fit-color-primary);
+  border-color: var(--fit-color-primary);
+  font-weight: 600;
+}
+
+/* ---------- 背景模式 ---------- */
+.fit-pagination.is-background .fit-pagination__prev,
+.fit-pagination.is-background .fit-pagination__next,
+.fit-pagination.is-background .fit-pagination__item {
+  border-color: transparent;
+  background: var(--fit-color-bg-page);
+}
+.fit-pagination.is-background .fit-pagination__item.is-active {
+  background: var(--fit-color-primary);
+  color: var(--fit-color-on-primary);
+}
+.fit-pagination.is-background .fit-pagination__item.is-active:hover:not(:disabled) {
+  background: var(--fit-color-primary-hover);
+  color: var(--fit-color-on-primary);
+}
+
+/* ---------- jumper / sizes ---------- */
+.fit-pagination__jumper,
+.fit-pagination__sizes {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fit-space-4);
+  white-space: nowrap;
+  color: var(--fit-color-text-secondary);
+}
+.fit-pagination__input,
+.fit-pagination__select {
+  box-sizing: border-box;
+  height: var(--_fit-pg-height);
+  padding: 0 var(--fit-space-8);
+  border: var(--fit-border-width) solid var(--fit-color-border-control);
+  border-radius: var(--fit-radius-sm);
+  background: var(--fit-color-bg-surface);
+  color: var(--fit-color-text-primary);
+  font: inherit;
+}
+.fit-pagination__input {
+  width: calc(var(--_fit-pg-height) * 1.5);
+  text-align: center;
+}
+.fit-pagination__input:disabled,
+.fit-pagination__select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------- 整体禁用 ---------- */
+.fit-pagination.is-disabled {
+  cursor: not-allowed;
+}
+
+/* ---------- 尺寸（md 即基样式） ---------- */
+.fit-pagination--sm {
+  --_fit-pg-height: var(--fit-control-height-sm);
+  font-size: var(--fit-font-size-aux);
+  line-height: var(--fit-line-height-aux);
+}
+.fit-pagination--lg {
+  --_fit-pg-height: var(--fit-control-height-lg);
+}

@@ -1,0 +1,10 @@
+
+> @fit-apps/docs@0.0.0 check:api H:\MyCodeSpace\FitUI\.worktrees\d03\v2\apps\docs
+> node scripts/check-api.mjs
+
+[default] FitEmpty.imageSize: 文档=96 实现=— — 默认值与实现不一致
+
+合计：35 组件，缺页 0，差异 1 条。
+H:\MyCodeSpace\FitUI\.worktrees\d03\v2\apps\docs:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @fit-apps/docs@0.0.0 check:api: `node scripts/check-api.mjs`
+Exit status 1

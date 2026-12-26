@@ -1,0 +1,123 @@
+{
+  "name": "@geniusmanyxh/fit-ai",
+  "version": "1.0.0-alpha.1",
+  "description": "FitUI 2.0 AI 组件库（Vue Vapor，独立于基础组件库）",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/geniusmanyxh/FitUI.git"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "**/*.css",
+    "./src/*/index.ts",
+    "./src/full.ts",
+    "./src/style.ts",
+    "./src/theme.ts",
+    "./dist/*/index.js",
+    "./dist/full.js",
+    "./dist/style.js",
+    "./dist/theme.js"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./full": "./src/full.ts",
+    "./resolver": "./src/resolver/index.ts",
+    "./vite": "./src/vite/index.ts",
+    "./style": "./src/style.ts",
+    "./theme": "./src/theme.ts",
+    "./bubble": "./src/bubble/index.ts",
+    "./bubble/style.css": "./src/bubble/style/index.css",
+    "./bubble-list": "./src/bubble-list/index.ts",
+    "./bubble-list/style.css": "./src/bubble-list/style/index.css",
+    "./chat": "./src/chat/index.ts",
+    "./chat/style.css": "./src/chat/style/index.css",
+    "./markdown": "./src/markdown/index.ts",
+    "./markdown/style.css": "./src/markdown/style/index.css",
+    "./prompts": "./src/prompts/index.ts",
+    "./prompts/style.css": "./src/prompts/style/index.css",
+    "./sender": "./src/sender/index.ts",
+    "./sender/style.css": "./src/sender/style/index.css",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      },
+      "./full": {
+        "types": "./dist/full.d.ts",
+        "import": "./dist/full.js"
+      },
+      "./resolver": {
+        "types": "./dist/resolver/index.d.ts",
+        "import": "./dist/resolver.js"
+      },
+      "./vite": {
+        "types": "./dist/vite/index.d.ts",
+        "import": "./dist/vite.js"
+      },
+      "./style": "./dist/style.css",
+      "./theme": "./dist/theme.css",
+      "./bubble": {
+        "types": "./dist/bubble/index.d.ts",
+        "import": "./dist/bubble/index.js"
+      },
+      "./bubble/style.css": "./dist/bubble/style.css",
+      "./bubble-list": {
+        "types": "./dist/bubble-list/index.d.ts",
+        "import": "./dist/bubble-list/index.js"
+      },
+      "./bubble-list/style.css": "./dist/bubble-list/style.css",
+      "./chat": {
+        "types": "./dist/chat/index.d.ts",
+        "import": "./dist/chat/index.js"
+      },
+      "./chat/style.css": "./dist/chat/style.css",
+      "./markdown": {
+        "types": "./dist/markdown/index.d.ts",
+        "import": "./dist/markdown/index.js"
+      },
+      "./markdown/style.css": "./dist/markdown/style.css",
+      "./prompts": {
+        "types": "./dist/prompts/index.d.ts",
+        "import": "./dist/prompts/index.js"
+      },
+      "./prompts/style.css": "./dist/prompts/style.css",
+      "./sender": {
+        "types": "./dist/sender/index.d.ts",
+        "import": "./dist/sender/index.js"
+      },
+      "./sender/style.css": "./dist/sender/style.css",
+      "./package.json": "./package.json"
+    },
+    "access": "public"
+  },
+  "dependencies": {
+    "markdown-it": "catalog:",
+    "shiki": "catalog:"
+  },
+  "devDependencies": {
+    "@fit-internal/composables": "workspace:*",
+    "@fit-internal/theme": "workspace:*",
+    "@vitejs/plugin-vue": "catalog:",
+    "@vue/compiler-sfc": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vue": "catalog:",
+    "vue-tsc": "catalog:"
+  },
+  "peerDependencies": {
+    "@geniusmanyxh/fit-ui": "workspace:^",
+    "vue": "^3.6.0-rc.20"
+  },
+  "peerDependenciesMeta": {
+    "@geniusmanyxh/fit-ui": {
+      "optional": true
+    }
+  }
+}

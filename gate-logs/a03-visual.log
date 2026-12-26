@@ -1,0 +1,8 @@
+[global-setup] 未选中 e2e 项目，跳过 docs 构建
+
+Running 2 tests using 1 worker
+
+  ok 1 [visual-chromium] › ..\..\tests\visual\components\a03.spec.ts:13:1 › A03 画廊亮色基准 (2.9s)
+  ok 2 [visual-chromium] › ..\..\tests\visual\components\a03.spec.ts:24:1 › A03 画廊暗色基准 (1.7s)
+
+  2 passed (23.2s)

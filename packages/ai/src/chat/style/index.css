@@ -1,0 +1,37 @@
+/**
+ * FitAiChat 样式：纵向三区布局（消息区弹性占满 + 提示词区/输入区固定），
+ * 高度受控于父级、容器内滚动页面不溢出；语义 tokens 明暗自适应。
+ */
+.fit-ai-chat {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+  border: var(--fit-border-width) solid var(--fit-color-border);
+  border-radius: var(--fit-radius-card);
+  background: var(--fit-color-bg-page);
+  color: var(--fit-color-text-primary);
+  font-family: var(--fit-font-family);
+  font-size: var(--fit-font-size-body);
+  line-height: var(--fit-line-height-body);
+}
+
+/* ---------- 消息区：弹性占满，滚动交给 FitAiBubbleList ---------- */
+.fit-ai-chat__messages {
+  flex: 1;
+  min-height: 0;
+}
+
+/* ---------- 提示词区（可选） ---------- */
+.fit-ai-chat__prompts {
+  flex: none;
+  padding: var(--fit-space-8) var(--fit-space-12) 0;
+}
+
+/* ---------- 输入区 ---------- */
+.fit-ai-chat__sender {
+  flex: none;
+  padding: var(--fit-space-12);
+}

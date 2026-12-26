@@ -1,0 +1,18 @@
+[global-setup] docs 构建完成，用时 18.4s
+(node:24036) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+Running 6 tests using 1 worker
+
+(node:16428) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+  ok 1 [chromium-laptop-1280] › ..\..\tests\e2e\docs\d05.spec.ts:142:1 › 品牌色调整：预览 iframe 计算样式实时变化（跨 frame 断言） (2.4s)
+  ok 2 [chromium-laptop-1280] › ..\..\tests\e2e\docs\d05.spec.ts:162:1 › 明暗切换：五演示 data-fit-theme 同步，默认品牌跟随 dark 语义 (2.3s)
+  ok 3 [chromium-laptop-1280] › ..\..\tests\e2e\docs\d05.spec.ts:211:1 › 重置主题：恢复默认变量并同步预览与控件 (2.5s)
+(node:25880) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+  ok 4 [chromium-mobile-390] › ..\..\tests\e2e\docs\d05.spec.ts:142:1 › 品牌色调整：预览 iframe 计算样式实时变化（跨 frame 断言） (1.8s)
+  ok 5 [chromium-mobile-390] › ..\..\tests\e2e\docs\d05.spec.ts:162:1 › 明暗切换：五演示 data-fit-theme 同步，默认品牌跟随 dark 语义 (2.3s)
+  ok 6 [chromium-mobile-390] › ..\..\tests\e2e\docs\d05.spec.ts:211:1 › 重置主题：恢复默认变量并同步预览与控件 (2.3s)
+
+  6 passed (1.1m)

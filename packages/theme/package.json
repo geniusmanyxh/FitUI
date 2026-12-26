@@ -1,0 +1,14 @@
+{
+  "name": "@fit-internal/theme",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Design Tokens、CSS Variables、明暗主题（P02 实现）",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles": "./src/styles/index.css"
+  }
+}

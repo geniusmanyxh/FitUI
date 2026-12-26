@@ -1,0 +1,37 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90mH:/MyCodeSpace/FitUI/.worktrees/q03/v2[39m
+
+ [31m❯[39m tests/perf/regression.test.ts [2m([22m[2m3 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 24[2mms[22m[39m
+     [32m✓[39m 基线覆盖计划 13.7 全部 8 场景且阈值为 10%[32m 4[2mms[22m[39m
+     [32m✓[39m 最近一次运行覆盖全部 8 场景（缺结果提示先跑 test:perf）[32m 2[2mms[22m[39m
+[31m     [31m×[31m 逐场景中位数退化不超过基线 10%[39m[32m 16[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/perf/regression.test.ts[2m > [22m性能回归守卫（中位数退化 >10% 阻止集成）[2m > [22m逐场景中位数退化不超过基线 10%
+[31m[1mAssertionError[22m: expected [ Array(1) ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "table-render: 中位数 82.2ms 对基线 68.5ms 退化 20.0%（>10%）",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m tests/perf/regression.test.ts:[2m87:24[22m[39m
+    [90m 85|[39m       }
+    [90m 86|[39m     }
+    [90m 87|[39m     [34mexpect[39m(violations)[33m.[39m[34mtoEqual[39m([])
+    [90m   |[39m                        [31m^[39m
+    [90m 88|[39m   })
+    [90m 89|[39m })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 11:07:42
+[2m   Duration [22m 4.07s[2m (transform 102ms, setup 0ms, import 332ms, tests 24ms, environment 0ms)[22m
+

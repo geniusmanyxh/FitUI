@@ -1,0 +1,10 @@
+[global-setup] 未选中 e2e 项目，跳过 docs 构建
+
+Running 2 tests using 1 worker
+
+A snapshot doesn't exist at H:\MyCodeSpace\FitUI\.worktrees\a03\v2\tests\visual\__snapshots__\visual-chromium\a03-light.png, writing actual.
+  ok 1 [visual-chromium] › ..\..\tests\visual\components\a03.spec.ts:13:1 › A03 画廊亮色基准 (2.9s)
+A snapshot doesn't exist at H:\MyCodeSpace\FitUI\.worktrees\a03\v2\tests\visual\__snapshots__\visual-chromium\a03-dark.png, writing actual.
+  ok 2 [visual-chromium] › ..\..\tests\visual\components\a03.spec.ts:24:1 › A03 画廊暗色基准 (1.9s)
+
+  2 passed (24.3s)

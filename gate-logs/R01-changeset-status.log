@@ -1,0 +1,9 @@
+🦋 changeset v3.2.0
+
+Packages to be bumped:
+- major
+  - @geniusmanyxh/fit-ai -> 2.0.0-alpha.1
+    - .changeset/fit-ai-independent-line.md
+  - @geniusmanyxh/fit-ui -> 2.0.0-alpha.1
+    - .changeset/fit-ui-2-0-vapor.md
+exit=0

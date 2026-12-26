@@ -1,0 +1,63 @@
+/**
+ * FitBadge 样式（遵循 C01 冻结样板）。
+ * 颜色一律走语义 tokens；内部变量 --_fit-badge- 须在本选择器作用域内解析。
+ */
+.fit-badge {
+  /* neutral 基色：文字主色 */
+  --_fit-badge-color: var(--fit-color-text-primary);
+
+  display: inline-flex;
+  vertical-align: middle;
+  font-family: var(--fit-font-family);
+}
+.fit-badge.is-wrap {
+  position: relative;
+}
+
+/* ---------- 语义色 ---------- */
+.fit-badge--primary {
+  --_fit-badge-color: var(--fit-color-primary);
+}
+.fit-badge--success {
+  --_fit-badge-color: var(--fit-color-success);
+}
+.fit-badge--warning {
+  --_fit-badge-color: var(--fit-color-warning);
+}
+.fit-badge--danger {
+  --_fit-badge-color: var(--fit-color-danger);
+}
+.fit-badge--info {
+  --_fit-badge-color: var(--fit-color-info);
+}
+
+/* ---------- 徽标内容 ---------- */
+.fit-badge__content {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 18px;
+  min-width: 18px;
+  padding: 0 var(--fit-space-4);
+  border-radius: 999px;
+  background: var(--_fit-badge-color);
+  color: var(--fit-color-on-primary);
+  font-size: var(--fit-font-size-aux);
+  line-height: 1;
+  white-space: nowrap;
+}
+/* 包裹模式：固定到子内容右上角 */
+.fit-badge__content.is-fixed {
+  position: absolute;
+  top: 0;
+  right: 0;
+  transform: translate(50%, -50%);
+}
+/* 小红点 */
+.fit-badge__content.is-dot {
+  width: 8px;
+  min-width: 8px;
+  height: 8px;
+  padding: 0;
+}

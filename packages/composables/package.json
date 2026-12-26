@@ -1,0 +1,14 @@
+{
+  "name": "@fit-internal/composables",
+  "version": "0.0.0",
+  "private": true,
+  "description": "跨组件共享组合式函数（useTheme/useNamespace 等）",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@fit-internal/theme": "workspace:*",
+    "vue": "catalog:"
+  }
+}

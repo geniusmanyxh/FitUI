@@ -1,0 +1,21 @@
+{
+  "name": "@fit-internal/build",
+  "version": "0.0.0",
+  "private": true,
+  "description": "组件库构建管线：lib 构建、CSS 按需分割、清单、Resolver、d.ts（P01）",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "devDependencies": {
+    "@fit-internal/generators": "workspace:*",
+    "@types/node": "catalog:",
+    "@vitejs/plugin-vue": "catalog:",
+    "@vue/compiler-sfc": "catalog:",
+    "typescript": "catalog:",
+    "unplugin-vue-components": "catalog:",
+    "vite": "catalog:",
+    "vue": "catalog:",
+    "vue-tsc": "catalog:"
+  }
+}

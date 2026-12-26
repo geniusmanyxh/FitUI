@@ -1,0 +1,58 @@
+# D03 minor-2 复现采集：D01 docs.spec.ts beforeAll 30s 钩子超时直接日志
+# 日期：2026-12-25 12:00:51（Asia/Shanghai）
+# 方法：临时恢复 1b23428 修复前（ca8a9bc 版本）的 docs.spec.ts（默认 30s 钩子预算、预览端口 5335），
+#       预启动 playground(5337)/gallery(5347) dev 服务供 webServer 复用（unset CI），
+#       以 40 个 node 忙循环进程（240s 自动退出，跑完即 kill）模拟当时兄弟 worktree
+#       并行 build+三浏览器矩阵的 CPU 抢占（本机 20 逻辑核）。空载 docs build 约 9.5s。
+# 命令：FIT_TEST_PORT=5337 FIT_GALLERY_TEST_PORT=5347 pnpm --filter @fit-internal/testing exec playwright test --config=../../playwright.config.ts --project=chromium-desktop-1440 ../../tests/e2e/docs/docs.spec.ts（cwd v2）
+# 预期：beforeAll hook timeout of 30000ms exceeded。采集后已恢复修复版 spec。
+
+
+Running 10 tests using 1 worker
+
+(node:26264) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+  x   1 [chromium-desktop-1440] › ..\..\tests\e2e\docs\docs.spec.ts:111:1 › 布局尺寸：顶栏 64 / 侧栏 248 / 大纲 200 / 正文 ≤960 (0ms)
+  -   2 [chromium-desktop-1440] › ..\..\tests\e2e\docs\docs.spec.ts:130:1 › 响应式：<1280 隐藏大纲，<960 侧栏变抽屉，390 无横向溢出
+  -   3 [chromium-desktop-1440] › ..\..\tests\e2e\docs\docs.spec.ts:152:1 › 导航隔离：基础侧栏无 AI 项，AI 侧栏无基础项
+  -   4 [chromium-desktop-1440] › ..\..\tests\e2e\docs\docs.spec.ts:173:1 › 分区搜索：基础分区搜不到 AI 独有内容，AI 分区可以
+  -   5 [chromium-desktop-1440] › ..\..\tests\e2e\docs\docs.spec.ts:189:1 › DemoFrame：ready 定高、resize 跟随、源码与独立打开
+  -   6 [chromium-desktop-1440] › ..\..\tests\e2e\docs\docs.spec.ts:220:1 › DemoPanel：属性命令与重置命令按协议下发
+  -   7 [chromium-desktop-1440] › ..\..\tests\e2e\docs\docs.spec.ts:237:1 › 主题联动：站点切换暗色同步 data-fit-theme 与 iframe 命令
+  -   8 [chromium-desktop-1440] › ..\..\tests\e2e\docs\docs.spec.ts:262:1 › DemoFrame：demo:error 进入错误态并可重试恢复
+  -   9 [chromium-desktop-1440] › ..\..\tests\e2e\docs\docs.spec.ts:280:1 › DemoFrame：clipboard 拒绝时复制按钮短暂显示「复制失败」
+  -  10 [chromium-desktop-1440] › ..\..\tests\e2e\docs\docs.spec.ts:300:1 › DemoFrame：无 ready 超时进入错误态（__FIT_DEMO_BASE__ 注入）
+
+
+  1) [chromium-desktop-1440] › ..\..\tests\e2e\docs\docs.spec.ts:111:1 › 布局尺寸：顶栏 64 / 侧栏 248 / 大纲 200 / 正文 ≤960 
+
+    "beforeAll" hook timeout of 30000ms exceeded.
+
+      45 | })
+      46 |
+    > 47 | test.beforeAll(async () => {
+         |      ^
+      48 |   // 5335 已被占用时直接失败，避免在残留旧服务 / 旧产物上静默运行。
+      49 |   const occupied = await fetch(DOCS_URL).then(
+      50 |     () => true,
+        at H:\MyCodeSpace\FitUI\.worktrees\d03\v2\tests\e2e\docs\docs.spec.ts:47:6
+
+    Error Context: ..\..\test-results\e2e-docs-docs-布局尺寸：顶栏-64-侧栏-248-大纲-200-正文-≤960-chromium-desktop-1440\error-context.md
+
+    Error Context: ..\..\test-results\e2e-docs-docs-布局尺寸：顶栏-64-侧栏-248-大纲-200-正文-≤960-chromium-desktop-1440\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-docs-docs-布局尺寸：顶栏-64-侧栏-248-大纲-200-正文-≤960-chromium-desktop-1440\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-docs-docs-布局尺寸：顶栏-64-侧栏-248-大纲-200-正文-≤960-chromium-desktop-1440\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium-desktop-1440] › ..\..\tests\e2e\docs\docs.spec.ts:111:1 › 布局尺寸：顶栏 64 / 侧栏 248 / 大纲 200 / 正文 ≤960 
+  9 did not run
+undefined
+H:\MyCodeSpace\FitUI\.worktrees\d03\v2\internal\testing:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command "playwright" not found
+playwright exit=1

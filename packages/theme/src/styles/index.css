@@ -1,0 +1,7 @@
+/**
+ * FitUI 2.0 主题样式聚合入口：primitive → semantic → base。
+ * 应用侧一次性引入 `@fit-internal/theme/styles`。
+ */
+@import './primitive.css';
+@import './semantic.css';
+@import './base.css';

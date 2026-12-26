@@ -1,0 +1,153 @@
+import type { FitSize } from '@fit-internal/theme'
+
+/** 表格行数据：任意键值对象（浅响应式纪律，组件不做深层转换）。 */
+export type FitTableRow = Record<string, unknown>
+
+/** 单元格对齐方式。 */
+export type FitTableAlign = 'left' | 'center' | 'right'
+
+/** 排序方向（沿用旧版契约词汇）。 */
+export type FitTableSortOrder = 'ascending' | 'descending'
+
+/** 单列排序状态。 */
+export interface FitTableSortState {
+  /** 排序列 key。 */
+  prop: string
+  /** 排序方向。 */
+  order: FitTableSortOrder
+}
+
+/** spanMethod 返回值：元组 [rowspan, colspan] 或对象（旧版契约）。 */
+export type FitTableSpan = [number, number] | { rowspan: number; colspan: number }
+
+/** 列定义。 */
+export interface FitTableColumn {
+  /** 列标识，同时作为数据取值键。 */
+  key: string
+  /** 表头文案（header 插槽优先）。 */
+  label?: string
+  /** 列宽（number 归一为 px）。 */
+  width?: string | number
+  /** 最小列宽（number 归一为 px）。 */
+  minWidth?: string | number
+  /** 单元格对齐，默认 left。 */
+  align?: FitTableAlign
+  /** 可排序：表头渲染排序按钮，asc → desc → 取消 循环（旧版单列排序契约）。 */
+  sortable?: boolean
+  /** 整列（th + td）附加类名。 */
+  className?: string
+  /** 表头单元格附加类名。 */
+  headerClassName?: string
+  /** 数据单元格附加类名。 */
+  cellClassName?: string
+  /** 功能列：selection 选择列 / index 序号列，默认普通数据列。 */
+  type?: 'default' | 'selection' | 'index'
+  /** 选择列：行是否可勾选（不可勾选行禁用且不参与全选）。 */
+  selectable?: (row: FitTableRow, index: number) => boolean
+  /** 选择列：是否多选，默认 true；false 为单选（选中替换，表头无全选）。 */
+  multiple?: boolean
+  /** 序号列：起始偏移（number）或自定义序号函数，默认 index + 1。 */
+  index?: number | ((index: number) => number)
+}
+
+/** FitTable 属性。 */
+export interface FitTableProps {
+  /** 行数据（浅响应式消费，组件内部不做深层 reactive 转换）。 */
+  data?: FitTableRow[]
+  /** 列定义。 */
+  columns?: FitTableColumn[]
+  /** 尺寸档位（sm/md/lg），默认 md。 */
+  size?: FitSize
+  /** 斑马纹（偶数行底色）。 */
+  stripe?: boolean
+  /** 纵向边框（单元格分隔线）。 */
+  border?: boolean
+  /** 固定表格布局（table-layout: fixed，列宽严格按 width 分配）。 */
+  fit?: boolean
+  /** 是否显示表头，默认 true。 */
+  showHeader?: boolean
+  /** 固定高度（number 归一为 px）：表体滚动、表头 sticky。 */
+  height?: string | number
+  /** 最大高度（number 归一为 px）：超出滚动、表头 sticky。 */
+  maxHeight?: string | number
+  /**
+   * 行主键字段名。缺省时按对象身份（WeakMap）生成稳定键并在开发期告警一次；
+   * 不再使用旧版 'id' 默认值与索引兜底（破坏性变更，见迁移报告）。
+   */
+  rowKey?: string
+  /** 初始排序状态（变化时同步应用）。 */
+  defaultSort?: FitTableSortState
+  /** 空数据文案，默认「暂无数据」。 */
+  emptyText?: string
+  /** 加载态：FitLoading 覆盖容器形态。 */
+  loading?: boolean
+  /** 加载文案。 */
+  loadingText?: string
+  /** 点击行高亮当前行（is-current）。 */
+  highlightCurrentRow?: boolean
+  /** 受控当前行主键（配合 rowKey；变化时定位当前行）。 */
+  currentRowKey?: string | number
+  /** 行附加类名：字符串或 ({ row, rowIndex }) => 类名。 */
+  rowClassName?: string | ((data: { row: FitTableRow; rowIndex: number }) => string)
+  /** 行内联样式：对象或 ({ row, rowIndex }) => 对象。 */
+  rowStyle?:
+    | Record<string, string | number>
+    | ((data: { row: FitTableRow; rowIndex: number }) => Record<string, string | number>)
+  /** 显示合计行（tfoot，仅有数据时渲染）。 */
+  showSummary?: boolean
+  /** 合计行首列文案，默认「合计」。 */
+  sumText?: string
+  /** 合计方法：返回按列索引取值的数组（首列被 sumText 覆盖，旧版契约）。 */
+  summaryMethod?: (data: { columns: FitTableColumn[]; data: FitTableRow[] }) => (string | number)[]
+  /** 合并单元格：返回 [rowspan, colspan] 或 { rowspan, colspan }；0 值单元格隐藏。 */
+  spanMethod?: (data: {
+    row: FitTableRow
+    column: FitTableColumn
+    rowIndex: number
+    columnIndex: number
+  }) => FitTableSpan | undefined | null
+}
+
+/** FitTable 事件契约（沿用旧版签名）。 */
+export interface FitTableEmits {
+  /** 排序变化（取消排序不发出，旧版契约）。 */
+  (e: 'sort', prop: string, order: FitTableSortOrder): void
+  /** 选中集合变化。 */
+  (e: 'selection-change', selection: FitTableRow[]): void
+  /** 单行勾选变化。 */
+  (e: 'select', selection: FitTableRow[], row: FitTableRow): void
+  /** 表头全选变化。 */
+  (e: 'select-all', selection: FitTableRow[]): void
+  /** 行点击。 */
+  (e: 'row-click', row: FitTableRow, index: number): void
+  /** 行双击。 */
+  (e: 'row-dblclick', row: FitTableRow, index: number): void
+  /** 行右键菜单。 */
+  (e: 'row-contextmenu', row: FitTableRow, column: FitTableColumn, event: MouseEvent): void
+  /** 表头点击。 */
+  (e: 'header-click', column: FitTableColumn, event: MouseEvent): void
+  /** 单元格点击。 */
+  (
+    e: 'cell-click',
+    row: FitTableRow,
+    column: FitTableColumn,
+    value: unknown,
+    event: MouseEvent,
+  ): void
+}
+
+/** FitTable 暴露方法。 */
+export interface FitTableExpose {
+  /** 设置单列排序。 */
+  sort: (prop: string, order: FitTableSortOrder) => void
+  /** 清除排序。 */
+  clearSort: () => void
+  /** 切换行选中（selected 缺省取反；行不在数据中时忽略）。 */
+  toggleRowSelection: (row: FitTableRow, selected?: boolean) => void
+  /** 清空选中。 */
+  clearSelection: () => void
+  /** 切换全选。 */
+  toggleAllSelection: () => void
+  /** 设置当前行（null 清除）。 */
+  setCurrentRow: (row: FitTableRow | null) => void
+}

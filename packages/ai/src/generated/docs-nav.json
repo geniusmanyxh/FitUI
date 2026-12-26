@@ -1,0 +1,62 @@
+{
+  "package": "@geniusmanyxh/fit-ai",
+  "kind": "ai",
+  "categories": {
+    "basic": [],
+    "form": [
+      {
+        "name": "FitAiSender",
+        "dir": "sender",
+        "docs": "ai/sender",
+        "description": "AI 输入框：多行自适应、Enter 发送 / Shift+Enter 换行、IME 保护、发送/停止受控切换",
+        "examples": ["basic", "conversation"],
+        "status": "stable"
+      }
+    ],
+    "data": [
+      {
+        "name": "FitAiBubble",
+        "dir": "bubble",
+        "docs": "ai/bubble",
+        "description": "AI 消息气泡：user 右 / assistant 左 / system 居中，pending/streaming/error/cancelled 状态呈现与头像/名称/内容插槽",
+        "examples": ["roles", "streaming", "slots"],
+        "status": "stable"
+      },
+      {
+        "name": "FitAiBubbleList",
+        "dir": "bubble-list",
+        "docs": "ai/bubble-list",
+        "description": "AI 消息列表：受控 items 渲染 FitAiBubble，自动跟随滚动到底，上滚暂停跟随并以「新消息」按钮回底恢复，流式增量稳定 key 不重建",
+        "examples": ["basic", "follow"],
+        "status": "stable"
+      },
+      {
+        "name": "FitAiMarkdown",
+        "dir": "markdown",
+        "docs": "ai/markdown",
+        "description": "AI Markdown 渲染：安全转义、链接协议白名单、shiki 按需异步高亮与流式增量更新",
+        "examples": ["basic", "code", "streaming", "security"],
+        "status": "stable"
+      }
+    ],
+    "nav": [
+      {
+        "name": "FitAiChat",
+        "dir": "chat",
+        "docs": "ai/chat",
+        "description": "AI 会话布局：消息区 + 提示词区 + 输入区默认组合 FitAiBubbleList/FitAiPrompts/FitAiSender，各区域可插槽替换，容器内滚动页面不溢出，不内嵌模型请求",
+        "examples": ["basic", "full-chat"],
+        "status": "stable"
+      },
+      {
+        "name": "FitAiPrompts",
+        "dir": "prompts",
+        "docs": "ai/prompts",
+        "description": "快捷提示词：扁平/分组展示、label/description、disabled 项 aria-disabled、键盘可达",
+        "examples": ["basic", "groups"],
+        "status": "stable"
+      }
+    ],
+    "feedback": []
+  }
+}

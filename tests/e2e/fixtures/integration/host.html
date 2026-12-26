@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN" data-fit-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FitUI 集成测试宿主</title>
+    <style>
+      body {
+        margin: 0;
+        background: var(--fit-color-bg-page, #fff);
+        color: var(--fit-color-text-primary, #1f2329);
+        font-family: var(--fit-font-family, system-ui, sans-serif);
+      }
+      #app {
+        padding: 24px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <!-- 经 vite dev server /@fs/ 通道加载：host.ts 及其相对依赖由 vite 实时转译 -->
+    <script type="module" src="./host.ts"></script>
+  </body>
+</html>

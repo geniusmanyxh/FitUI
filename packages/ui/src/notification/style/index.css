@@ -1,0 +1,162 @@
+/**
+ * FitNotification / FitNotificationHost 样式。
+ * 颜色一律走语义 tokens（禁硬编码色值）；内部变量以 --_fit-notification- 前缀。
+ * 宿主铺满视口不拦截指针，四象限独立堆叠（底部象限反向堆叠，新条目贴近角落）。
+ */
+.fit-notification-host {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.fit-notification-host__corner {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: var(--fit-space-12);
+  max-width: calc(100vw - 2 * var(--fit-space-20));
+}
+.fit-notification-host__corner--top-right {
+  top: var(--fit-space-20);
+  right: var(--fit-space-20);
+  align-items: flex-end;
+}
+.fit-notification-host__corner--top-left {
+  top: var(--fit-space-20);
+  left: var(--fit-space-20);
+  align-items: flex-start;
+}
+.fit-notification-host__corner--bottom-right {
+  right: var(--fit-space-20);
+  bottom: var(--fit-space-20);
+  flex-direction: column-reverse;
+  align-items: flex-end;
+}
+.fit-notification-host__corner--bottom-left {
+  bottom: var(--fit-space-20);
+  left: var(--fit-space-20);
+  flex-direction: column-reverse;
+  align-items: flex-start;
+}
+
+.fit-notification {
+  --_fit-notification-color: var(--fit-color-info);
+  --_fit-notification-width: 336px;
+  --_fit-notification-icon-size: var(--fit-icon-size-20);
+  --_fit-notification-first-line: var(--fit-line-height-body);
+
+  display: flex;
+  align-items: flex-start;
+  gap: var(--fit-space-12);
+  box-sizing: border-box;
+  width: var(--_fit-notification-width);
+  max-width: calc(100vw - 2 * var(--fit-space-20));
+  padding: var(--fit-space-16);
+  border-radius: var(--fit-radius-card);
+  background: var(--fit-color-bg-elevated);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--fit-color-text-primary) 14%, transparent);
+  color: var(--fit-color-text-primary);
+  font-family: var(--fit-font-family);
+  font-size: var(--fit-font-size-body);
+  line-height: var(--fit-line-height-body);
+  pointer-events: auto;
+  animation: fit-notification-in var(--fit-duration-overlay) ease;
+}
+
+/* ---------- 语义色 ---------- */
+.fit-notification--success {
+  --_fit-notification-color: var(--fit-color-success);
+}
+.fit-notification--warning {
+  --_fit-notification-color: var(--fit-color-warning);
+}
+.fit-notification--danger {
+  --_fit-notification-color: var(--fit-color-danger);
+}
+.fit-notification--info {
+  --_fit-notification-color: var(--fit-color-info);
+}
+
+/* ---------- 结构 ---------- */
+.fit-notification__icon {
+  margin-top: calc((var(--_fit-notification-first-line) - var(--_fit-notification-icon-size)) / 2);
+  /* 前景向文字主色收敛 20%，保证明暗两套对比度（alert/result 先例） */
+  color: color-mix(in srgb, var(--_fit-notification-color) 80%, var(--fit-color-text-primary));
+}
+.fit-notification__body {
+  flex: 1;
+  min-width: 0;
+}
+.fit-notification__title {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.fit-notification__content {
+  color: var(--fit-color-text-secondary);
+  overflow-wrap: anywhere;
+}
+.fit-notification__title + .fit-notification__content {
+  margin-top: var(--fit-space-4);
+}
+
+/* grouping 计数徽标：状态色底 + elevated 前景，明暗对比均 ≥5:1 */
+.fit-notification__count {
+  display: inline-block;
+  box-sizing: border-box;
+  min-width: var(--fit-line-height-aux);
+  margin-top: var(--fit-space-4);
+  padding: 0 var(--fit-space-4);
+  border-radius: 999px;
+  background: var(--_fit-notification-color);
+  color: var(--fit-color-bg-elevated);
+  font-size: var(--fit-font-size-aux);
+  line-height: var(--fit-line-height-aux);
+  text-align: center;
+}
+
+/* ---------- 关闭按钮（沿 tag/alert __close 先例） ---------- */
+.fit-notification__close {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--fit-icon-size-14);
+  height: var(--fit-icon-size-14);
+  margin-top: calc((var(--_fit-notification-first-line) - var(--fit-icon-size-14)) / 2);
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color var(--fit-duration-fast) ease;
+}
+.fit-notification__close > svg {
+  width: 100%;
+  height: 100%;
+}
+.fit-notification__close:hover {
+  background: color-mix(in srgb, currentColor 16%, transparent);
+}
+.fit-notification__close:focus-visible {
+  outline: var(--fit-focus-ring-width) solid currentColor;
+  outline-offset: var(--fit-focus-ring-offset);
+}
+
+/* ---------- 入场动画（尊重系统减弱动效偏好） ---------- */
+@keyframes fit-notification-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fit-notification {
+    animation: none;
+  }
+}

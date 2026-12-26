@@ -1,0 +1,103 @@
+
+> fitui-v2-workspace@ test:treeshake H:\MyCodeSpace\FitUI\.worktrees\q02\v2
+> vitest run --config tests/package/vitest.config.ts tests/treeshake
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90mH:/MyCodeSpace/FitUI/.worktrees/q02/v2[39m
+
+(node:30288) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [31m❯[39m tests/treeshake/ai-isolation.test.ts [2m([22m[2m3 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[33m 422735[2mms[22m[39m
+     [33m[2m✓[22m[39m tarball 清单：AI 依赖锁定具体版本，Core 零运行时依赖，exports 全部指向 dist [33m 22652[2mms[22m[39m
+[31m     [31m×[31m 场景 A：仅 Core 单组件（FitButton）→ 零 AI/Markdown/Shiki 残留[39m[33m 200048[2mms[22m[39m
+[31m     [31m×[31m 场景 B：仅 AI Bubble → 含 Markdown 不含其余 AI 组件与 Core，shiki 仅异步 chunk[39m[33m 200033[2mms[22m[39m
+(node:40372) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m tests/treeshake/matrix.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 52160[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 1：自动导入单组件 A，B/C 零残留，主题标记仅 1 次 [33m 4120[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 2：子路径按需 A+B，C 零残留，主题去重仅 1 次 [33m 3450[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 3：未使用组件库时零残留（无 JS/CSS/主题泄漏） [33m 3402[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 4：异步 import probe-c 独立 chunk，首屏 JS/CSS 不含 C [33m 3414[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 5：单图标 check 在、close 零残留 [33m 3389[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 6：Resolver 返回路径可静态导入，JS 与 CSS 自动关联 [33m 3436[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 7：full 全量注册入口包含全部组件与样式，主题仍仅 1 次 [33m 3485[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 8：根入口纯 JS 再导出可静态摇树（按需样式走子路径/自动导入） [33m 3407[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/treeshake/ai-isolation.test.ts[2m > [22mAI 隔离 tree-shaking（真实包 tarball 消费侧构建）[2m > [22m场景 A：仅 Core 单组件（FitButton）→ 零 AI/Markdown/Shiki 残留
+[31m[1mError[22m: pnpm install --ignore-workspace --prefer-offline --registry=https://registry.npmjs.org 失败（cwd=H:\MyCodeSpace\FitUI\.worktrees\q02\v2\node_modules\.cache\q02-ai-consumer\app）:
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Progress: resolved 5, reused 4, downloaded 1, added 0
+Progress: resolved 5, reused 4, downloaded 2, added 0
+Progress: resolved 66, reused 23, downloaded 2, added 0
+Progress: resolved 76, reused 42, downloaded 2, added 0
+Progress: resolved 90, reused 53, downloaded 2, added 0
+Progress: resolved 106, reused 66, downloaded 2, added 0
+Progress: resolved 118, reused 79, downloaded 2, added 0
+Packages: +93
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 119, reused 88, downloaded 3, added 0
+Progress: resolved 119, reused 88, downloaded 3, added 2
+Progress: resolved 119, reused 90, downloaded 3, added 11
+Progress: resolved 119, reused 90, downloaded 3, added 31
+Progress: resolved 119, reused 90, downloaded 3, added 37
+Progress: resolved 119, reused 90, downloaded 3, added 40
+Progress: resolved 119, reused 90, downloaded 3, added 45
+Progress: resolved 119, reused 90, downloaded 3, added 55
+Progress: resolved 119, reused 90, downloaded 3, added 72
+Progress: resolved 119, reused 90, downloaded 3, added 84
+Progress: resolved 119, reused 90, downloaded 3, added 89
+Progress: resolved 119, reused 90, downloaded 3, added 91
+
+[39m
+[36m [2m❯[22m run tests/treeshake/ai-isolation.test.ts:[2m36:11[22m[39m
+    [90m 34|[39m   })
+    [90m 35|[39m   [35mif[39m (result[33m.[39mstatus [33m!==[39m [34m0[39m) {
+    [90m 36|[39m     [35mthrow[39m [35mnew[39m [33mError[39m(
+    [90m   |[39m           [31m^[39m
+    [90m 37|[39m       `${command} ${args.join(' ')} 失败（cwd=${cwd}）:\n${result.stdout}\…
+    [90m 38|[39m     )
+[90m [2m❯[22m ensureInstalled tests/treeshake/ai-isolation.test.ts:[2m155:5[22m[39m
+[90m [2m❯[22m tests/treeshake/ai-isolation.test.ts:[2m235:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/treeshake/ai-isolation.test.ts[2m > [22mAI 隔离 tree-shaking（真实包 tarball 消费侧构建）[2m > [22m场景 B：仅 AI Bubble → 含 Markdown 不含其余 AI 组件与 Core，shiki 仅异步 chunk
+[31m[1mError[22m: pnpm install --ignore-workspace --prefer-offline --registry=https://registry.npmjs.org 失败（cwd=H:\MyCodeSpace\FitUI\.worktrees\q02\v2\node_modules\.cache\q02-ai-consumer\app）:
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Progress: resolved 5, reused 5, downloaded 0, added 0
+Progress: resolved 37, reused 11, downloaded 0, added 0
+Progress: resolved 83, reused 32, downloaded 0, added 0
+Progress: resolved 92, reused 48, downloaded 0, added 0
+Progress: resolved 111, reused 63, downloaded 0, added 0
+Progress: resolved 119, reused 71, downloaded 0, added 0
+Packages: +93
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 119, reused 85, downloaded 0, added 0
+Progress: resolved 119, reused 88, downloaded 0, added 0
+Progress: resolved 119, reused 90, downloaded 0, added 0
+Progress: resolved 119, reused 91, downloaded 0, added 0
+Progress: resolved 119, reused 92, downloaded 0, added 0
+Progress: resolved 119, reused 93, downloaded 0, added 0
+
+[39m
+[36m [2m❯[22m run tests/treeshake/ai-isolation.test.ts:[2m36:11[22m[39m
+    [90m 34|[39m   })
+    [90m 35|[39m   [35mif[39m (result[33m.[39mstatus [33m!==[39m [34m0[39m) {
+    [90m 36|[39m     [35mthrow[39m [35mnew[39m [33mError[39m(
+    [90m   |[39m           [31m^[39m
+    [90m 37|[39m       `${command} ${args.join(' ')} 失败（cwd=${cwd}）:\n${result.stdout}\…
+    [90m 38|[39m     )
+[90m [2m❯[22m ensureInstalled tests/treeshake/ai-isolation.test.ts:[2m155:5[22m[39m
+[90m [2m❯[22m tests/treeshake/ai-isolation.test.ts:[2m259:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m9 passed[39m[22m[90m (11)[39m
+[2m   Start at [22m 05:50:46
+[2m   Duration [22m 479.33s[2m (transform 149ms, setup 0ms, import 420ms, tests 474.89s, environment 0ms)[22m
+
+ ELIFECYCLE  Command failed with exit code 1.

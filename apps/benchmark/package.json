@@ -1,0 +1,10 @@
+{
+  "name": "@fit-apps/benchmark",
+  "version": "0.0.0",
+  "private": true,
+  "description": "性能基准应用：1.x 与 2.0 渲染/体积对比（Q03）",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

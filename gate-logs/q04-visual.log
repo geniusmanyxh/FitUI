@@ -1,0 +1,888 @@
+
+> fitui-v2-workspace@ test:visual H:\MyCodeSpace\FitUI\.worktrees\q04\v2
+> pnpm --filter @fit-internal/testing exec playwright test --config=../../playwright.config.ts --project=visual-chromium
+
+[global-setup] 未选中 e2e 项目，跳过 docs 构建
+
+Running 59 tests using 1 worker
+
+  ok  1 [visual-chromium] › ..\..\tests\visual\components\a01.spec.ts:13:1 › A01 画廊亮色基准 (2.1s)
+  ok  2 [visual-chromium] › ..\..\tests\visual\components\a01.spec.ts:28:1 › A01 画廊暗色基准 (1.9s)
+  ok  3 [visual-chromium] › ..\..\tests\visual\components\a02.spec.ts:13:1 › A02 画廊亮色基准 (1.8s)
+  ok  4 [visual-chromium] › ..\..\tests\visual\components\a02.spec.ts:24:1 › A02 画廊暗色基准 (1.8s)
+  ok  5 [visual-chromium] › ..\..\tests\visual\components\a03.spec.ts:13:1 › A03 画廊亮色基准 (1.7s)
+  ok  6 [visual-chromium] › ..\..\tests\visual\components\a03.spec.ts:24:1 › A03 画廊暗色基准 (1.5s)
+  ok  7 [visual-chromium] › ..\..\tests\visual\components\c02.spec.ts:15:3 › C02 展示组件亮色基准 (2.1s)
+  ok  8 [visual-chromium] › ..\..\tests\visual\components\c02.spec.ts:15:3 › C02 展示组件暗色基准 (2.2s)
+  ok  9 [visual-chromium] › ..\..\tests\visual\components\c03.spec.ts:7:1 › C03 组件矩阵亮色基准 (2.0s)
+  ok 10 [visual-chromium] › ..\..\tests\visual\components\c03.spec.ts:15:1 › C03 组件矩阵暗色基准 (1.9s)
+  ok 11 [visual-chromium] › ..\..\tests\visual\components\c04.spec.ts:12:1 › C04 画廊亮色基准 (1.6s)
+  ok 12 [visual-chromium] › ..\..\tests\visual\components\c04.spec.ts:22:1 › C04 画廊暗色基准 (1.8s)
+  ok 13 [visual-chromium] › ..\..\tests\visual\components\c05.spec.ts:12:1 › C05 画廊亮色基准 (1.7s)
+  ok 14 [visual-chromium] › ..\..\tests\visual\components\c05.spec.ts:22:1 › C05 画廊暗色基准 (1.7s)
+  ok 15 [visual-chromium] › ..\..\tests\visual\components\c06.spec.ts:12:1 › C06 画廊亮色基准 (1.9s)
+  ok 16 [visual-chromium] › ..\..\tests\visual\components\c06.spec.ts:22:1 › C06 画廊暗色基准 (1.8s)
+  ok 17 [visual-chromium] › ..\..\tests\visual\components\c07.spec.ts:12:1 › C07 画廊亮色基准 (1.6s)
+  ok 18 [visual-chromium] › ..\..\tests\visual\components\c07.spec.ts:22:1 › C07 画廊暗色基准 (1.7s)
+  ok 19 [visual-chromium] › ..\..\tests\visual\components\c08.spec.ts:12:1 › C08 画廊亮色基准 (1.8s)
+  ok 20 [visual-chromium] › ..\..\tests\visual\components\c08.spec.ts:22:1 › C08 画廊暗色基准 (1.8s)
+  ok 21 [visual-chromium] › ..\..\tests\visual\components\c09.spec.ts:12:1 › C09 画廊亮色基准 (1.7s)
+  ok 22 [visual-chromium] › ..\..\tests\visual\components\c09.spec.ts:23:1 › C09 画廊暗色基准 (2.0s)
+  ok 23 [visual-chromium] › ..\..\tests\visual\components\c10.spec.ts:13:1 › C10 画廊亮色基准 (1.6s)
+  ok 24 [visual-chromium] › ..\..\tests\visual\components\c10.spec.ts:24:1 › C10 画廊暗色基准 (1.8s)
+  ok 25 [visual-chromium] › ..\..\tests\visual\components\c11.spec.ts:13:1 › C11 画廊亮色基准 (1.6s)
+  ok 26 [visual-chromium] › ..\..\tests\visual\components\c11.spec.ts:28:1 › C11 画廊暗色基准 (1.7s)
+  ok 27 [visual-chromium] › ..\..\tests\visual\components\gallery.spec.ts:12:1 › 画廊亮色基准 (2.9s)
+  ok 28 [visual-chromium] › ..\..\tests\visual\components\gallery.spec.ts:19:1 › 画廊暗色基准 (2.5s)
+  x  29 [visual-chromium] › ..\..\tests\visual\components\q04-c01.spec.ts:22:5 › C01 button 画廊亮色基准 (2.2s)
+  x  30 [visual-chromium] › ..\..\tests\visual\components\q04-c01.spec.ts:22:5 › C01 icon 画廊亮色基准 (2.4s)
+  x  31 [visual-chromium] › ..\..\tests\visual\components\q04-c01.spec.ts:22:5 › C01 divider 画廊亮色基准 (2.2s)
+  x  32 [visual-chromium] › ..\..\tests\visual\components\q04-c01.spec.ts:22:5 › C01 button 画廊暗色基准 (2.3s)
+  x  33 [visual-chromium] › ..\..\tests\visual\components\q04-c01.spec.ts:22:5 › C01 icon 画廊暗色基准 (2.0s)
+  x  34 [visual-chromium] › ..\..\tests\visual\components\q04-c01.spec.ts:22:5 › C01 divider 画廊暗色基准 (1.9s)
+  x  35 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 button-hover light 基准 (2.1s)
+  x  36 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 button-focus light 基准 (2.0s)
+  x  37 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 button-disabled light 基准 (1.5s)
+  x  38 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 input-hover light 基准 (1.6s)
+  x  39 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 input-focus light 基准 (2.0s)
+  x  40 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 input-disabled light 基准 (2.2s)
+  x  41 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 checkbox-disabled light 基准 (2.0s)
+  x  42 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 switch-disabled light 基准 (2.1s)
+  x  43 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 select-focus light 基准 (2.1s)
+  x  44 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 select-disabled light 基准 (2.2s)
+  x  45 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 textarea-focus light 基准 (2.2s)
+  x  46 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 button-hover dark 基准 (2.3s)
+  x  47 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 button-focus dark 基准 (2.1s)
+  x  48 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 button-disabled dark 基准 (2.1s)
+  x  49 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 input-hover dark 基准 (2.6s)
+  x  50 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 input-focus dark 基准 (2.2s)
+  x  51 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 input-disabled dark 基准 (2.4s)
+  x  52 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 checkbox-disabled dark 基准 (2.4s)
+  x  53 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 switch-disabled dark 基准 (2.4s)
+  x  54 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 select-focus dark 基准 (2.3s)
+  x  55 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 select-disabled dark 基准 (2.2s)
+  x  56 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 textarea-focus dark 基准 (2.4s)
+  ok 57 [visual-chromium] › ..\..\tests\visual\theme-baseline.spec.ts:14:1 › playground 亮色基准 (1.0s)
+  ok 58 [visual-chromium] › ..\..\tests\visual\theme-baseline.spec.ts:21:1 › playground 暗色基准 (741ms)
+明暗基准差异像素数: 5208480
+  ok 59 [visual-chromium] › ..\..\tests\visual\theme-baseline.spec.ts:28:1 › 明暗基准确为不同渲染结果（差异像素数 > 0） (308ms)
+
+
+  1) [visual-chromium] › ..\..\tests\visual\components\q04-c01.spec.ts:22:5 › C01 button 画廊亮色基准 ────
+
+    Error: A snapshot doesn't exist at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\__snapshots__\visual-chromium\q04-c01-button-light.png, writing actual.
+
+      27 |       await expect(section).toBeVisible()
+      28 |       await stabilizeForVisual(page, theme)
+    > 29 |       await expect(section).toHaveScreenshot(`q04-c01-${name}-${theme}.png`, {
+         |       ^
+      30 |         threshold: 0,
+      31 |         maxDiffPixelRatio: VISUAL_MAX_DIFF_PIXEL_RATIO,
+      32 |       })
+        at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\components\q04-c01.spec.ts:29:7
+
+    attachment #1: q04-c01-button-light (image/png) ────────────────────────────────────────────────
+    Expected: ..\..\tests\visual\__snapshots__\visual-chromium\q04-c01-button-light.png
+    Received: ..\..\test-results\visual-components-q04-c01-C01-button-画廊亮色基准-visual-chromium\q04-c01-button-light-actual.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test-results\visual-components-q04-c01-C01-button-画廊亮色基准-visual-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\visual-components-q04-c01-C01-button-画廊亮色基准-visual-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\visual-components-q04-c01-C01-button-画廊亮色基准-visual-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [visual-chromium] › ..\..\tests\visual\components\q04-c01.spec.ts:22:5 › C01 icon 画廊亮色基准 ──────
+
+    Error: A snapshot doesn't exist at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\__snapshots__\visual-chromium\q04-c01-icon-light.png, writing actual.
+
+      27 |       await expect(section).toBeVisible()
+      28 |       await stabilizeForVisual(page, theme)
+    > 29 |       await expect(section).toHaveScreenshot(`q04-c01-${name}-${theme}.png`, {
+         |       ^
+      30 |         threshold: 0,
+      31 |         maxDiffPixelRatio: VISUAL_MAX_DIFF_PIXEL_RATIO,
+      32 |       })
+        at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\components\q04-c01.spec.ts:29:7
+
+    attachment #1: q04-c01-icon-light (image/png) ──────────────────────────────────────────────────
+    Expected: ..\..\tests\visual\__snapshots__\visual-chromium\q04-c01-icon-light.png
+    Received: ..\..\test-results\visual-components-q04-c01-C01-icon-画廊亮色基准-visual-chromium\q04-c01-icon-light-actual.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test-results\visual-components-q04-c01-C01-icon-画廊亮色基准-visual-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\visual-components-q04-c01-C01-icon-画廊亮色基准-visual-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\visual-components-q04-c01-C01-icon-画廊亮色基准-visual-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [visual-chromium] › ..\..\tests\visual\components\q04-c01.spec.ts:22:5 › C01 divider 画廊亮色基准 ───
+
+    Error: A snapshot doesn't exist at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\__snapshots__\visual-chromium\q04-c01-divider-light.png, writing actual.
+
+      27 |       await expect(section).toBeVisible()
+      28 |       await stabilizeForVisual(page, theme)
+    > 29 |       await expect(section).toHaveScreenshot(`q04-c01-${name}-${theme}.png`, {
+         |       ^
+      30 |         threshold: 0,
+      31 |         maxDiffPixelRatio: VISUAL_MAX_DIFF_PIXEL_RATIO,
+      32 |       })
+        at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\components\q04-c01.spec.ts:29:7
+
+    attachment #1: q04-c01-divider-light (image/png) ───────────────────────────────────────────────
+    Expected: ..\..\tests\visual\__snapshots__\visual-chromium\q04-c01-divider-light.png
+    Received: ..\..\test-results\visual-components-q04-c01-C01-divider-画廊亮色基准-visual-chromium\q04-c01-divider-light-actual.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test-results\visual-components-q04-c01-C01-divider-画廊亮色基准-visual-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\visual-components-q04-c01-C01-divider-画廊亮色基准-visual-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\visual-components-q04-c01-C01-divider-画廊亮色基准-visual-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [visual-chromium] › ..\..\tests\visual\components\q04-c01.spec.ts:22:5 › C01 button 画廊暗色基准 ────
+
+    Error: A snapshot doesn't exist at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\__snapshots__\visual-chromium\q04-c01-button-dark.png, writing actual.
+
+      27 |       await expect(section).toBeVisible()
+      28 |       await stabilizeForVisual(page, theme)
+    > 29 |       await expect(section).toHaveScreenshot(`q04-c01-${name}-${theme}.png`, {
+         |       ^
+      30 |         threshold: 0,
+      31 |         maxDiffPixelRatio: VISUAL_MAX_DIFF_PIXEL_RATIO,
+      32 |       })
+        at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\components\q04-c01.spec.ts:29:7
+
+    attachment #1: q04-c01-button-dark (image/png) ─────────────────────────────────────────────────
+    Expected: ..\..\tests\visual\__snapshots__\visual-chromium\q04-c01-button-dark.png
+    Received: ..\..\test-results\visual-components-q04-c01-C01-button-画廊暗色基准-visual-chromium\q04-c01-button-dark-actual.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test-results\visual-components-q04-c01-C01-button-画廊暗色基准-visual-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\visual-components-q04-c01-C01-button-画廊暗色基准-visual-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\visual-components-q04-c01-C01-button-画廊暗色基准-visual-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [visual-chromium] › ..\..\tests\visual\components\q04-c01.spec.ts:22:5 › C01 icon 画廊暗色基准 ──────
+
+    Error: A snapshot doesn't exist at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\__snapshots__\visual-chromium\q04-c01-icon-dark.png, writing actual.
+
+      27 |       await expect(section).toBeVisible()
+      28 |       await stabilizeForVisual(page, theme)
+    > 29 |       await expect(section).toHaveScreenshot(`q04-c01-${name}-${theme}.png`, {
+         |       ^
+      30 |         threshold: 0,
+      31 |         maxDiffPixelRatio: VISUAL_MAX_DIFF_PIXEL_RATIO,
+      32 |       })
+        at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\components\q04-c01.spec.ts:29:7
+
+    attachment #1: q04-c01-icon-dark (image/png) ───────────────────────────────────────────────────
+    Expected: ..\..\tests\visual\__snapshots__\visual-chromium\q04-c01-icon-dark.png
+    Received: ..\..\test-results\visual-components-q04-c01-C01-icon-画廊暗色基准-visual-chromium\q04-c01-icon-dark-actual.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test-results\visual-components-q04-c01-C01-icon-画廊暗色基准-visual-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\visual-components-q04-c01-C01-icon-画廊暗色基准-visual-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\visual-components-q04-c01-C01-icon-画廊暗色基准-visual-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [visual-chromium] › ..\..\tests\visual\components\q04-c01.spec.ts:22:5 › C01 divider 画廊暗色基准 ───
+
+    Error: A snapshot doesn't exist at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\__snapshots__\visual-chromium\q04-c01-divider-dark.png, writing actual.
+
+      27 |       await expect(section).toBeVisible()
+      28 |       await stabilizeForVisual(page, theme)
+    > 29 |       await expect(section).toHaveScreenshot(`q04-c01-${name}-${theme}.png`, {
+         |       ^
+      30 |         threshold: 0,
+      31 |         maxDiffPixelRatio: VISUAL_MAX_DIFF_PIXEL_RATIO,
+      32 |       })
+        at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\components\q04-c01.spec.ts:29:7
+
+    attachment #1: q04-c01-divider-dark (image/png) ────────────────────────────────────────────────
+    Expected: ..\..\tests\visual\__snapshots__\visual-chromium\q04-c01-divider-dark.png
+    Received: ..\..\test-results\visual-components-q04-c01-C01-divider-画廊暗色基准-visual-chromium\q04-c01-divider-dark-actual.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test-results\visual-components-q04-c01-C01-divider-画廊暗色基准-visual-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\visual-components-q04-c01-C01-divider-画廊暗色基准-visual-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\visual-components-q04-c01-C01-divider-画廊暗色基准-visual-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 button-hover light 基准 
+
+    Error: A snapshot doesn't exist at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\__snapshots__\visual-chromium\q04-state-button-hover-light.png, writing actual.
+
+      103 |       await stabilizeForVisual(page, theme)
+      104 |       await state.act?.(page)
+    > 105 |       await expect(section).toHaveScreenshot(`q04-state-${state.name}-${theme}.png`, {
+          |       ^
+      106 |         threshold: 0,
+      107 |         maxDiffPixelRatio: VISUAL_MAX_DIFF_PIXEL_RATIO,
+      108 |       })
+        at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\components\q04-states.spec.ts:105:7
+
+    attachment #1: q04-state-button-hover-light (image/png) ────────────────────────────────────────
+    Expected: ..\..\tests\visual\__snapshots__\visual-chromium\q04-state-button-hover-light.png
+    Received: ..\..\test-results\visual-components-q04-states-交互状态-button-hover-light-基准-visual-chromium\q04-state-button-hover-light-actual.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test-results\visual-components-q04-states-交互状态-button-hover-light-基准-visual-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\visual-components-q04-states-交互状态-button-hover-light-基准-visual-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\visual-components-q04-states-交互状态-button-hover-light-基准-visual-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 button-focus light 基准 
+
+    Error: A snapshot doesn't exist at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\__snapshots__\visual-chromium\q04-state-button-focus-light.png, writing actual.
+
+      103 |       await stabilizeForVisual(page, theme)
+      104 |       await state.act?.(page)
+    > 105 |       await expect(section).toHaveScreenshot(`q04-state-${state.name}-${theme}.png`, {
+          |       ^
+      106 |         threshold: 0,
+      107 |         maxDiffPixelRatio: VISUAL_MAX_DIFF_PIXEL_RATIO,
+      108 |       })
+        at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\components\q04-states.spec.ts:105:7
+
+    attachment #1: q04-state-button-focus-light (image/png) ────────────────────────────────────────
+    Expected: ..\..\tests\visual\__snapshots__\visual-chromium\q04-state-button-focus-light.png
+    Received: ..\..\test-results\visual-components-q04-states-交互状态-button-focus-light-基准-visual-chromium\q04-state-button-focus-light-actual.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test-results\visual-components-q04-states-交互状态-button-focus-light-基准-visual-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\visual-components-q04-states-交互状态-button-focus-light-基准-visual-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\visual-components-q04-states-交互状态-button-focus-light-基准-visual-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 button-disabled light 基准 
+
+    Error: A snapshot doesn't exist at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\__snapshots__\visual-chromium\q04-state-button-disabled-light.png, writing actual.
+
+      103 |       await stabilizeForVisual(page, theme)
+      104 |       await state.act?.(page)
+    > 105 |       await expect(section).toHaveScreenshot(`q04-state-${state.name}-${theme}.png`, {
+          |       ^
+      106 |         threshold: 0,
+      107 |         maxDiffPixelRatio: VISUAL_MAX_DIFF_PIXEL_RATIO,
+      108 |       })
+        at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\components\q04-states.spec.ts:105:7
+
+    attachment #1: q04-state-button-disabled-light (image/png) ─────────────────────────────────────
+    Expected: ..\..\tests\visual\__snapshots__\visual-chromium\q04-state-button-disabled-light.png
+    Received: ..\..\test-results\visual-components-q04-states-交互状态-button-disabled-light-基准-visual-chromium\q04-state-button-disabled-light-actual.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test-results\visual-components-q04-states-交互状态-button-disabled-light-基准-visual-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\visual-components-q04-states-交互状态-button-disabled-light-基准-visual-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\visual-components-q04-states-交互状态-button-disabled-light-基准-visual-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 input-hover light 基准 
+
+    Error: A snapshot doesn't exist at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\__snapshots__\visual-chromium\q04-state-input-hover-light.png, writing actual.
+
+      103 |       await stabilizeForVisual(page, theme)
+      104 |       await state.act?.(page)
+    > 105 |       await expect(section).toHaveScreenshot(`q04-state-${state.name}-${theme}.png`, {
+          |       ^
+      106 |         threshold: 0,
+      107 |         maxDiffPixelRatio: VISUAL_MAX_DIFF_PIXEL_RATIO,
+      108 |       })
+        at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\components\q04-states.spec.ts:105:7
+
+    attachment #1: q04-state-input-hover-light (image/png) ─────────────────────────────────────────
+    Expected: ..\..\tests\visual\__snapshots__\visual-chromium\q04-state-input-hover-light.png
+    Received: ..\..\test-results\visual-components-q04-states-交互状态-input-hover-light-基准-visual-chromium\q04-state-input-hover-light-actual.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test-results\visual-components-q04-states-交互状态-input-hover-light-基准-visual-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\visual-components-q04-states-交互状态-input-hover-light-基准-visual-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\visual-components-q04-states-交互状态-input-hover-light-基准-visual-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 input-focus light 基准 
+
+    Error: A snapshot doesn't exist at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\__snapshots__\visual-chromium\q04-state-input-focus-light.png, writing actual.
+
+      103 |       await stabilizeForVisual(page, theme)
+      104 |       await state.act?.(page)
+    > 105 |       await expect(section).toHaveScreenshot(`q04-state-${state.name}-${theme}.png`, {
+          |       ^
+      106 |         threshold: 0,
+      107 |         maxDiffPixelRatio: VISUAL_MAX_DIFF_PIXEL_RATIO,
+      108 |       })
+        at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\components\q04-states.spec.ts:105:7
+
+    attachment #1: q04-state-input-focus-light (image/png) ─────────────────────────────────────────
+    Expected: ..\..\tests\visual\__snapshots__\visual-chromium\q04-state-input-focus-light.png
+    Received: ..\..\test-results\visual-components-q04-states-交互状态-input-focus-light-基准-visual-chromium\q04-state-input-focus-light-actual.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test-results\visual-components-q04-states-交互状态-input-focus-light-基准-visual-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\visual-components-q04-states-交互状态-input-focus-light-基准-visual-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\visual-components-q04-states-交互状态-input-focus-light-基准-visual-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 input-disabled light 基准 
+
+    Error: A snapshot doesn't exist at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\__snapshots__\visual-chromium\q04-state-input-disabled-light.png, writing actual.
+
+      103 |       await stabilizeForVisual(page, theme)
+      104 |       await state.act?.(page)
+    > 105 |       await expect(section).toHaveScreenshot(`q04-state-${state.name}-${theme}.png`, {
+          |       ^
+      106 |         threshold: 0,
+      107 |         maxDiffPixelRatio: VISUAL_MAX_DIFF_PIXEL_RATIO,
+      108 |       })
+        at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\components\q04-states.spec.ts:105:7
+
+    attachment #1: q04-state-input-disabled-light (image/png) ──────────────────────────────────────
+    Expected: ..\..\tests\visual\__snapshots__\visual-chromium\q04-state-input-disabled-light.png
+    Received: ..\..\test-results\visual-components-q04-states-交互状态-input-disabled-light-基准-visual-chromium\q04-state-input-disabled-light-actual.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test-results\visual-components-q04-states-交互状态-input-disabled-light-基准-visual-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\visual-components-q04-states-交互状态-input-disabled-light-基准-visual-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\visual-components-q04-states-交互状态-input-disabled-light-基准-visual-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  13) [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 checkbox-disabled light 基准 
+
+    Error: A snapshot doesn't exist at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\__snapshots__\visual-chromium\q04-state-checkbox-disabled-light.png, writing actual.
+
+      103 |       await stabilizeForVisual(page, theme)
+      104 |       await state.act?.(page)
+    > 105 |       await expect(section).toHaveScreenshot(`q04-state-${state.name}-${theme}.png`, {
+          |       ^
+      106 |         threshold: 0,
+      107 |         maxDiffPixelRatio: VISUAL_MAX_DIFF_PIXEL_RATIO,
+      108 |       })
+        at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\components\q04-states.spec.ts:105:7
+
+    attachment #1: q04-state-checkbox-disabled-light (image/png) ───────────────────────────────────
+    Expected: ..\..\tests\visual\__snapshots__\visual-chromium\q04-state-checkbox-disabled-light.png
+    Received: ..\..\test-results\visual-components-q04-states-交互状态-checkbox-disabled-light-基准-visual-chromium\q04-state-checkbox-disabled-light-actual.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test-results\visual-components-q04-states-交互状态-checkbox-disabled-light-基准-visual-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\visual-components-q04-states-交互状态-checkbox-disabled-light-基准-visual-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\visual-components-q04-states-交互状态-checkbox-disabled-light-基准-visual-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  14) [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 switch-disabled light 基准 
+
+    Error: A snapshot doesn't exist at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\__snapshots__\visual-chromium\q04-state-switch-disabled-light.png, writing actual.
+
+      103 |       await stabilizeForVisual(page, theme)
+      104 |       await state.act?.(page)
+    > 105 |       await expect(section).toHaveScreenshot(`q04-state-${state.name}-${theme}.png`, {
+          |       ^
+      106 |         threshold: 0,
+      107 |         maxDiffPixelRatio: VISUAL_MAX_DIFF_PIXEL_RATIO,
+      108 |       })
+        at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\components\q04-states.spec.ts:105:7
+
+    attachment #1: q04-state-switch-disabled-light (image/png) ─────────────────────────────────────
+    Expected: ..\..\tests\visual\__snapshots__\visual-chromium\q04-state-switch-disabled-light.png
+    Received: ..\..\test-results\visual-components-q04-states-交互状态-switch-disabled-light-基准-visual-chromium\q04-state-switch-disabled-light-actual.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test-results\visual-components-q04-states-交互状态-switch-disabled-light-基准-visual-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\visual-components-q04-states-交互状态-switch-disabled-light-基准-visual-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\visual-components-q04-states-交互状态-switch-disabled-light-基准-visual-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  15) [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 select-focus light 基准 
+
+    Error: A snapshot doesn't exist at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\__snapshots__\visual-chromium\q04-state-select-focus-light.png, writing actual.
+
+      103 |       await stabilizeForVisual(page, theme)
+      104 |       await state.act?.(page)
+    > 105 |       await expect(section).toHaveScreenshot(`q04-state-${state.name}-${theme}.png`, {
+          |       ^
+      106 |         threshold: 0,
+      107 |         maxDiffPixelRatio: VISUAL_MAX_DIFF_PIXEL_RATIO,
+      108 |       })
+        at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\components\q04-states.spec.ts:105:7
+
+    attachment #1: q04-state-select-focus-light (image/png) ────────────────────────────────────────
+    Expected: ..\..\tests\visual\__snapshots__\visual-chromium\q04-state-select-focus-light.png
+    Received: ..\..\test-results\visual-components-q04-states-交互状态-select-focus-light-基准-visual-chromium\q04-state-select-focus-light-actual.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test-results\visual-components-q04-states-交互状态-select-focus-light-基准-visual-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\visual-components-q04-states-交互状态-select-focus-light-基准-visual-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\visual-components-q04-states-交互状态-select-focus-light-基准-visual-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  16) [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 select-disabled light 基准 
+
+    Error: A snapshot doesn't exist at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\__snapshots__\visual-chromium\q04-state-select-disabled-light.png, writing actual.
+
+      103 |       await stabilizeForVisual(page, theme)
+      104 |       await state.act?.(page)
+    > 105 |       await expect(section).toHaveScreenshot(`q04-state-${state.name}-${theme}.png`, {
+          |       ^
+      106 |         threshold: 0,
+      107 |         maxDiffPixelRatio: VISUAL_MAX_DIFF_PIXEL_RATIO,
+      108 |       })
+        at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\components\q04-states.spec.ts:105:7
+
+    attachment #1: q04-state-select-disabled-light (image/png) ─────────────────────────────────────
+    Expected: ..\..\tests\visual\__snapshots__\visual-chromium\q04-state-select-disabled-light.png
+    Received: ..\..\test-results\visual-components-q04-states-交互状态-select-disabled-light-基准-visual-chromium\q04-state-select-disabled-light-actual.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test-results\visual-components-q04-states-交互状态-select-disabled-light-基准-visual-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\visual-components-q04-states-交互状态-select-disabled-light-基准-visual-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\visual-components-q04-states-交互状态-select-disabled-light-基准-visual-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  17) [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 textarea-focus light 基准 
+
+    Error: A snapshot doesn't exist at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\__snapshots__\visual-chromium\q04-state-textarea-focus-light.png, writing actual.
+
+      103 |       await stabilizeForVisual(page, theme)
+      104 |       await state.act?.(page)
+    > 105 |       await expect(section).toHaveScreenshot(`q04-state-${state.name}-${theme}.png`, {
+          |       ^
+      106 |         threshold: 0,
+      107 |         maxDiffPixelRatio: VISUAL_MAX_DIFF_PIXEL_RATIO,
+      108 |       })
+        at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\components\q04-states.spec.ts:105:7
+
+    attachment #1: q04-state-textarea-focus-light (image/png) ──────────────────────────────────────
+    Expected: ..\..\tests\visual\__snapshots__\visual-chromium\q04-state-textarea-focus-light.png
+    Received: ..\..\test-results\visual-components-q04-states-交互状态-textarea-focus-light-基准-visual-chromium\q04-state-textarea-focus-light-actual.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test-results\visual-components-q04-states-交互状态-textarea-focus-light-基准-visual-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\visual-components-q04-states-交互状态-textarea-focus-light-基准-visual-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\visual-components-q04-states-交互状态-textarea-focus-light-基准-visual-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  18) [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 button-hover dark 基准 
+
+    Error: A snapshot doesn't exist at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\__snapshots__\visual-chromium\q04-state-button-hover-dark.png, writing actual.
+
+      103 |       await stabilizeForVisual(page, theme)
+      104 |       await state.act?.(page)
+    > 105 |       await expect(section).toHaveScreenshot(`q04-state-${state.name}-${theme}.png`, {
+          |       ^
+      106 |         threshold: 0,
+      107 |         maxDiffPixelRatio: VISUAL_MAX_DIFF_PIXEL_RATIO,
+      108 |       })
+        at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\components\q04-states.spec.ts:105:7
+
+    attachment #1: q04-state-button-hover-dark (image/png) ─────────────────────────────────────────
+    Expected: ..\..\tests\visual\__snapshots__\visual-chromium\q04-state-button-hover-dark.png
+    Received: ..\..\test-results\visual-components-q04-states-交互状态-button-hover-dark-基准-visual-chromium\q04-state-button-hover-dark-actual.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test-results\visual-components-q04-states-交互状态-button-hover-dark-基准-visual-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\visual-components-q04-states-交互状态-button-hover-dark-基准-visual-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\visual-components-q04-states-交互状态-button-hover-dark-基准-visual-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  19) [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 button-focus dark 基准 
+
+    Error: A snapshot doesn't exist at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\__snapshots__\visual-chromium\q04-state-button-focus-dark.png, writing actual.
+
+      103 |       await stabilizeForVisual(page, theme)
+      104 |       await state.act?.(page)
+    > 105 |       await expect(section).toHaveScreenshot(`q04-state-${state.name}-${theme}.png`, {
+          |       ^
+      106 |         threshold: 0,
+      107 |         maxDiffPixelRatio: VISUAL_MAX_DIFF_PIXEL_RATIO,
+      108 |       })
+        at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\components\q04-states.spec.ts:105:7
+
+    attachment #1: q04-state-button-focus-dark (image/png) ─────────────────────────────────────────
+    Expected: ..\..\tests\visual\__snapshots__\visual-chromium\q04-state-button-focus-dark.png
+    Received: ..\..\test-results\visual-components-q04-states-交互状态-button-focus-dark-基准-visual-chromium\q04-state-button-focus-dark-actual.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test-results\visual-components-q04-states-交互状态-button-focus-dark-基准-visual-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\visual-components-q04-states-交互状态-button-focus-dark-基准-visual-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\visual-components-q04-states-交互状态-button-focus-dark-基准-visual-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  20) [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 button-disabled dark 基准 
+
+    Error: A snapshot doesn't exist at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\__snapshots__\visual-chromium\q04-state-button-disabled-dark.png, writing actual.
+
+      103 |       await stabilizeForVisual(page, theme)
+      104 |       await state.act?.(page)
+    > 105 |       await expect(section).toHaveScreenshot(`q04-state-${state.name}-${theme}.png`, {
+          |       ^
+      106 |         threshold: 0,
+      107 |         maxDiffPixelRatio: VISUAL_MAX_DIFF_PIXEL_RATIO,
+      108 |       })
+        at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\components\q04-states.spec.ts:105:7
+
+    attachment #1: q04-state-button-disabled-dark (image/png) ──────────────────────────────────────
+    Expected: ..\..\tests\visual\__snapshots__\visual-chromium\q04-state-button-disabled-dark.png
+    Received: ..\..\test-results\visual-components-q04-states-交互状态-button-disabled-dark-基准-visual-chromium\q04-state-button-disabled-dark-actual.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test-results\visual-components-q04-states-交互状态-button-disabled-dark-基准-visual-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\visual-components-q04-states-交互状态-button-disabled-dark-基准-visual-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\visual-components-q04-states-交互状态-button-disabled-dark-基准-visual-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  21) [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 input-hover dark 基准 
+
+    Error: A snapshot doesn't exist at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\__snapshots__\visual-chromium\q04-state-input-hover-dark.png, writing actual.
+
+      103 |       await stabilizeForVisual(page, theme)
+      104 |       await state.act?.(page)
+    > 105 |       await expect(section).toHaveScreenshot(`q04-state-${state.name}-${theme}.png`, {
+          |       ^
+      106 |         threshold: 0,
+      107 |         maxDiffPixelRatio: VISUAL_MAX_DIFF_PIXEL_RATIO,
+      108 |       })
+        at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\components\q04-states.spec.ts:105:7
+
+    attachment #1: q04-state-input-hover-dark (image/png) ──────────────────────────────────────────
+    Expected: ..\..\tests\visual\__snapshots__\visual-chromium\q04-state-input-hover-dark.png
+    Received: ..\..\test-results\visual-components-q04-states-交互状态-input-hover-dark-基准-visual-chromium\q04-state-input-hover-dark-actual.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test-results\visual-components-q04-states-交互状态-input-hover-dark-基准-visual-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\visual-components-q04-states-交互状态-input-hover-dark-基准-visual-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\visual-components-q04-states-交互状态-input-hover-dark-基准-visual-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  22) [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 input-focus dark 基准 
+
+    Error: A snapshot doesn't exist at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\__snapshots__\visual-chromium\q04-state-input-focus-dark.png, writing actual.
+
+      103 |       await stabilizeForVisual(page, theme)
+      104 |       await state.act?.(page)
+    > 105 |       await expect(section).toHaveScreenshot(`q04-state-${state.name}-${theme}.png`, {
+          |       ^
+      106 |         threshold: 0,
+      107 |         maxDiffPixelRatio: VISUAL_MAX_DIFF_PIXEL_RATIO,
+      108 |       })
+        at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\components\q04-states.spec.ts:105:7
+
+    attachment #1: q04-state-input-focus-dark (image/png) ──────────────────────────────────────────
+    Expected: ..\..\tests\visual\__snapshots__\visual-chromium\q04-state-input-focus-dark.png
+    Received: ..\..\test-results\visual-components-q04-states-交互状态-input-focus-dark-基准-visual-chromium\q04-state-input-focus-dark-actual.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test-results\visual-components-q04-states-交互状态-input-focus-dark-基准-visual-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\visual-components-q04-states-交互状态-input-focus-dark-基准-visual-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\visual-components-q04-states-交互状态-input-focus-dark-基准-visual-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  23) [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 input-disabled dark 基准 
+
+    Error: A snapshot doesn't exist at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\__snapshots__\visual-chromium\q04-state-input-disabled-dark.png, writing actual.
+
+      103 |       await stabilizeForVisual(page, theme)
+      104 |       await state.act?.(page)
+    > 105 |       await expect(section).toHaveScreenshot(`q04-state-${state.name}-${theme}.png`, {
+          |       ^
+      106 |         threshold: 0,
+      107 |         maxDiffPixelRatio: VISUAL_MAX_DIFF_PIXEL_RATIO,
+      108 |       })
+        at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\components\q04-states.spec.ts:105:7
+
+    attachment #1: q04-state-input-disabled-dark (image/png) ───────────────────────────────────────
+    Expected: ..\..\tests\visual\__snapshots__\visual-chromium\q04-state-input-disabled-dark.png
+    Received: ..\..\test-results\visual-components-q04-states-交互状态-input-disabled-dark-基准-visual-chromium\q04-state-input-disabled-dark-actual.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test-results\visual-components-q04-states-交互状态-input-disabled-dark-基准-visual-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\visual-components-q04-states-交互状态-input-disabled-dark-基准-visual-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\visual-components-q04-states-交互状态-input-disabled-dark-基准-visual-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  24) [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 checkbox-disabled dark 基准 
+
+    Error: A snapshot doesn't exist at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\__snapshots__\visual-chromium\q04-state-checkbox-disabled-dark.png, writing actual.
+
+      103 |       await stabilizeForVisual(page, theme)
+      104 |       await state.act?.(page)
+    > 105 |       await expect(section).toHaveScreenshot(`q04-state-${state.name}-${theme}.png`, {
+          |       ^
+      106 |         threshold: 0,
+      107 |         maxDiffPixelRatio: VISUAL_MAX_DIFF_PIXEL_RATIO,
+      108 |       })
+        at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\components\q04-states.spec.ts:105:7
+
+    attachment #1: q04-state-checkbox-disabled-dark (image/png) ────────────────────────────────────
+    Expected: ..\..\tests\visual\__snapshots__\visual-chromium\q04-state-checkbox-disabled-dark.png
+    Received: ..\..\test-results\visual-components-q04-states-交互状态-checkbox-disabled-dark-基准-visual-chromium\q04-state-checkbox-disabled-dark-actual.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test-results\visual-components-q04-states-交互状态-checkbox-disabled-dark-基准-visual-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\visual-components-q04-states-交互状态-checkbox-disabled-dark-基准-visual-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\visual-components-q04-states-交互状态-checkbox-disabled-dark-基准-visual-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  25) [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 switch-disabled dark 基准 
+
+    Error: A snapshot doesn't exist at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\__snapshots__\visual-chromium\q04-state-switch-disabled-dark.png, writing actual.
+
+      103 |       await stabilizeForVisual(page, theme)
+      104 |       await state.act?.(page)
+    > 105 |       await expect(section).toHaveScreenshot(`q04-state-${state.name}-${theme}.png`, {
+          |       ^
+      106 |         threshold: 0,
+      107 |         maxDiffPixelRatio: VISUAL_MAX_DIFF_PIXEL_RATIO,
+      108 |       })
+        at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\components\q04-states.spec.ts:105:7
+
+    attachment #1: q04-state-switch-disabled-dark (image/png) ──────────────────────────────────────
+    Expected: ..\..\tests\visual\__snapshots__\visual-chromium\q04-state-switch-disabled-dark.png
+    Received: ..\..\test-results\visual-components-q04-states-交互状态-switch-disabled-dark-基准-visual-chromium\q04-state-switch-disabled-dark-actual.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test-results\visual-components-q04-states-交互状态-switch-disabled-dark-基准-visual-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\visual-components-q04-states-交互状态-switch-disabled-dark-基准-visual-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\visual-components-q04-states-交互状态-switch-disabled-dark-基准-visual-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  26) [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 select-focus dark 基准 
+
+    Error: A snapshot doesn't exist at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\__snapshots__\visual-chromium\q04-state-select-focus-dark.png, writing actual.
+
+      103 |       await stabilizeForVisual(page, theme)
+      104 |       await state.act?.(page)
+    > 105 |       await expect(section).toHaveScreenshot(`q04-state-${state.name}-${theme}.png`, {
+          |       ^
+      106 |         threshold: 0,
+      107 |         maxDiffPixelRatio: VISUAL_MAX_DIFF_PIXEL_RATIO,
+      108 |       })
+        at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\components\q04-states.spec.ts:105:7
+
+    attachment #1: q04-state-select-focus-dark (image/png) ─────────────────────────────────────────
+    Expected: ..\..\tests\visual\__snapshots__\visual-chromium\q04-state-select-focus-dark.png
+    Received: ..\..\test-results\visual-components-q04-states-交互状态-select-focus-dark-基准-visual-chromium\q04-state-select-focus-dark-actual.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test-results\visual-components-q04-states-交互状态-select-focus-dark-基准-visual-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\visual-components-q04-states-交互状态-select-focus-dark-基准-visual-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\visual-components-q04-states-交互状态-select-focus-dark-基准-visual-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  27) [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 select-disabled dark 基准 
+
+    Error: A snapshot doesn't exist at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\__snapshots__\visual-chromium\q04-state-select-disabled-dark.png, writing actual.
+
+      103 |       await stabilizeForVisual(page, theme)
+      104 |       await state.act?.(page)
+    > 105 |       await expect(section).toHaveScreenshot(`q04-state-${state.name}-${theme}.png`, {
+          |       ^
+      106 |         threshold: 0,
+      107 |         maxDiffPixelRatio: VISUAL_MAX_DIFF_PIXEL_RATIO,
+      108 |       })
+        at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\components\q04-states.spec.ts:105:7
+
+    attachment #1: q04-state-select-disabled-dark (image/png) ──────────────────────────────────────
+    Expected: ..\..\tests\visual\__snapshots__\visual-chromium\q04-state-select-disabled-dark.png
+    Received: ..\..\test-results\visual-components-q04-states-交互状态-select-disabled-dark-基准-visual-chromium\q04-state-select-disabled-dark-actual.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test-results\visual-components-q04-states-交互状态-select-disabled-dark-基准-visual-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\visual-components-q04-states-交互状态-select-disabled-dark-基准-visual-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\visual-components-q04-states-交互状态-select-disabled-dark-基准-visual-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  28) [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 textarea-focus dark 基准 
+
+    Error: A snapshot doesn't exist at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\__snapshots__\visual-chromium\q04-state-textarea-focus-dark.png, writing actual.
+
+      103 |       await stabilizeForVisual(page, theme)
+      104 |       await state.act?.(page)
+    > 105 |       await expect(section).toHaveScreenshot(`q04-state-${state.name}-${theme}.png`, {
+          |       ^
+      106 |         threshold: 0,
+      107 |         maxDiffPixelRatio: VISUAL_MAX_DIFF_PIXEL_RATIO,
+      108 |       })
+        at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\visual\components\q04-states.spec.ts:105:7
+
+    attachment #1: q04-state-textarea-focus-dark (image/png) ───────────────────────────────────────
+    Expected: ..\..\tests\visual\__snapshots__\visual-chromium\q04-state-textarea-focus-dark.png
+    Received: ..\..\test-results\visual-components-q04-states-交互状态-textarea-focus-dark-基准-visual-chromium\q04-state-textarea-focus-dark-actual.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test-results\visual-components-q04-states-交互状态-textarea-focus-dark-基准-visual-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\visual-components-q04-states-交互状态-textarea-focus-dark-基准-visual-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\visual-components-q04-states-交互状态-textarea-focus-dark-基准-visual-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  28 failed
+    [visual-chromium] › ..\..\tests\visual\components\q04-c01.spec.ts:22:5 › C01 button 画廊亮色基准 ─────
+    [visual-chromium] › ..\..\tests\visual\components\q04-c01.spec.ts:22:5 › C01 icon 画廊亮色基准 ───────
+    [visual-chromium] › ..\..\tests\visual\components\q04-c01.spec.ts:22:5 › C01 divider 画廊亮色基准 ────
+    [visual-chromium] › ..\..\tests\visual\components\q04-c01.spec.ts:22:5 › C01 button 画廊暗色基准 ─────
+    [visual-chromium] › ..\..\tests\visual\components\q04-c01.spec.ts:22:5 › C01 icon 画廊暗色基准 ───────
+    [visual-chromium] › ..\..\tests\visual\components\q04-c01.spec.ts:22:5 › C01 divider 画廊暗色基准 ────
+    [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 button-hover light 基准 
+    [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 button-focus light 基准 
+    [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 button-disabled light 基准 
+    [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 input-hover light 基准 
+    [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 input-focus light 基准 
+    [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 input-disabled light 基准 
+    [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 checkbox-disabled light 基准 
+    [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 switch-disabled light 基准 
+    [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 select-focus light 基准 
+    [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 select-disabled light 基准 
+    [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 textarea-focus light 基准 
+    [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 button-hover dark 基准 
+    [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 button-focus dark 基准 
+    [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 button-disabled dark 基准 
+    [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 input-hover dark 基准 
+    [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 input-focus dark 基准 
+    [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 input-disabled dark 基准 
+    [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 checkbox-disabled dark 基准 
+    [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 switch-disabled dark 基准 
+    [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 select-focus dark 基准 
+    [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 select-disabled dark 基准 
+    [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 textarea-focus dark 基准 
+  31 passed (5.1m)
+undefined
+H:\MyCodeSpace\FitUI\.worktrees\q04\v2\internal\testing:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command "playwright" not found
+ ELIFECYCLE  Command failed with exit code 1.

@@ -1,0 +1,125 @@
+/**
+ * FitLoading / vLoading 样式：遮罩色由 bg-surface 语义 token 派生（明暗自动切换）。
+ * 禁硬编码色值与 z-index（fullscreen 层级经 nextZIndex 内联）。
+ */
+.fit-loading,
+.fit-loading-mask {
+  --fit-loading-mask: color-mix(in srgb, var(--fit-color-bg-surface) 75%, transparent);
+  --fit-loading-size-sm: var(--fit-icon-size-16);
+  --fit-loading-size-md: var(--fit-icon-size-24);
+  --fit-loading-size-lg: calc(var(--fit-icon-size-16) * 2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--fit-color-primary);
+  font-family: var(--fit-font-family);
+  font-size: var(--fit-font-size-body);
+  line-height: var(--fit-line-height-body);
+}
+
+.fit-loading--fullscreen,
+.fit-loading-mask--fullscreen {
+  position: fixed;
+  inset: 0;
+  background: var(--fit-loading-mask);
+}
+
+.fit-loading-container {
+  position: relative;
+}
+.fit-loading--cover,
+.fit-loading-mask {
+  position: absolute;
+  inset: 0;
+  background: var(--fit-loading-mask);
+}
+
+.fit-loading__spinner {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--fit-space-8);
+}
+.fit-loading__text {
+  color: var(--fit-color-primary);
+  font-size: var(--fit-font-size-aux);
+}
+
+.fit-loading__indicator {
+  display: inline-block;
+  box-sizing: border-box;
+}
+.fit-loading__indicator--sm {
+  width: var(--fit-loading-size-sm);
+  height: var(--fit-loading-size-sm);
+}
+.fit-loading__indicator--md {
+  width: var(--fit-loading-size-md);
+  height: var(--fit-loading-size-md);
+}
+.fit-loading__indicator--lg {
+  width: var(--fit-loading-size-lg);
+  height: var(--fit-loading-size-lg);
+}
+
+.fit-loading__indicator--spin {
+  animation: fit-loading-rotate 0.8s linear infinite;
+}
+.fit-loading__indicator--pulse {
+  border-radius: 50%;
+  background: currentColor;
+  animation: fit-loading-pulse 1.2s ease-in-out infinite;
+}
+.fit-loading__indicator--dots {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.fit-loading__indicator--dots i {
+  width: 25%;
+  height: 25%;
+  border-radius: 50%;
+  background: currentColor;
+  animation: fit-loading-bounce 1s ease-in-out infinite;
+}
+.fit-loading__indicator--dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.fit-loading__indicator--dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes fit-loading-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes fit-loading-pulse {
+  0%,
+  100% {
+    transform: scale(0.6);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes fit-loading-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(-40%);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fit-loading__indicator--spin,
+  .fit-loading__indicator--pulse,
+  .fit-loading__indicator--dots i {
+    animation: none;
+  }
+}

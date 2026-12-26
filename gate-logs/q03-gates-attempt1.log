@@ -1,0 +1,160 @@
+=== test:unit ===
+
+> fitui-v2-workspace@ test:unit H:\MyCodeSpace\FitUI\.worktrees\q03\v2
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90mH:/MyCodeSpace/FitUI/.worktrees/q03/v2[39m
+
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/select/__tests__/select.test.ts [2m([22m[2m35 tests[22m[2m)[22m[33m 411[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/menu/__tests__/menu.test.ts [2m([22m[2m33 tests[22m[2m)[22m[33m 518[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/docs-api-check/check-api.test.ts [2m([22m[2m37 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/input/__tests__/input.test.ts [2m([22m[2m30 tests[22m[2m)[22m[32m 265[2mms[22m[39m
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/breadcrumb/__tests__/breadcrumb.test.ts [2m([22m[2m23 tests[22m[2m)[22m[32m 245[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/input-number/__tests__/input-number.test.ts [2m([22m[2m28 tests[22m[2m)[22m[33m 358[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/dialog/__tests__/dialog.test.ts [2m([22m[2m22 tests[22m[2m)[22m[33m 393[2mms[22m[39m
+[90mstderr[2m | packages/ui/src/dropdown/__tests__/dropdown.test.ts[2m > [22m[2mFitDropdown[2m > [22m[2mMenu/Item 脱离 FitDropdown 使用时抛错
+[22m[39m[Vue warn]: Unhandled error during execution of setup function 
+  at <DropdownMenu > 
+  at <App >
+[Vue warn]: Unhandled error during execution of setup function 
+  at <DropdownItem disabled=false divided=false command=undefined > 
+  at <App >
+
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/dropdown/__tests__/dropdown.test.ts [2m([22m[2m16 tests[22m[2m)[22m[33m 812[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/tabs/__tests__/tabs.test.ts [2m([22m[2m24 tests[22m[2m)[22m[33m 388[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/pagination/__tests__/pagination.test.ts [2m([22m[2m28 tests[22m[2m)[22m[32m 256[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/drawer/__tests__/drawer.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 335[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/checkbox/__tests__/checkbox.test.ts [2m([22m[2m25 tests[22m[2m)[22m[32m 227[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/form/__tests__/form-item.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 282[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/config-provider/config-provider.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 175[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/tooltip/__tests__/tooltip.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 282[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/code-block/__tests__/code-block.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 469[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ai/src/sender/__tests__/sender.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 244[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/textarea/__tests__/textarea.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 245[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/radio/__tests__/radio.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 226[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/form/__tests__/form.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 940[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/popover/__tests__/popover.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 315[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/switch/__tests__/switch.test.ts [2m([22m[2m16 tests[22m[2m)[22m[33m 321[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/notification/__tests__/notification.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 191[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ai/src/markdown/__tests__/markdown.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 2850[2mms[22m[39m
+     [33m[2m✓[22m[39m 代码块：受支持语言异步高亮（js 别名），token 语义类出现且空行占位 [33m 2190[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/tag/__tests__/tag.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 91[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/progress/__tests__/progress.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 74[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/message/__tests__/message.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 113[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ai/src/bubble-list/__tests__/bubble-list.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 75[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/button/__tests__/button.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 126[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/form/__tests__/validate.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/theme/tokens.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/theme-editor.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ai/src/bubble/__tests__/bubble.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 112[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ai/src/markdown/__tests__/parse.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/overlay/__tests__/position.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/avatar/__tests__/avatar.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 85[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/icon/__tests__/icon.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 55[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/theme/use-theme.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/loading/__tests__/loading.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 91[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/result/__tests__/result.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 84[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ai/src/prompts/__tests__/prompts.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 158[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/skeleton/__tests__/skeleton.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 79[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ai/src/chat/__tests__/full-chat.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 183[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ai/src/chat/__tests__/chat.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 219[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/alert/__tests__/alert.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 43[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/testing-host/mount.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/loading/__tests__/directive.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 45[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/card/__tests__/card.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 40[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/skeleton/__tests__/skeleton-item.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 175[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/ai-mock/ai-mock.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/badge/__tests__/badge.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/message/__tests__/queue.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/empty/__tests__/empty.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 43[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/docs-api-check/check-coverage.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/popover/__tests__/use-outside-close.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 74[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/notification/__tests__/queue.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/overlay/__tests__/overlay.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 89[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/divider/__tests__/divider.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/theme/color.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/testing-host/events.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/theme/init-script.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ai/src/markdown/__tests__/link-target.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/vapor-probe.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/icons/src/__tests__/icons.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ai/src/markdown/__tests__/shiki-fallback.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 241[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/result/__tests__/icons.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/theme/types.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/testing-host/contrast.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Unhandled Errors [49m[22m[31m⎯⎯⎯⎯⎯⎯[39m
+[31m[1m
+Vitest caught 2 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Unhandled Error [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+[31m[1mError[22m: [vitest-pool]: Failed to start forks worker for test files H:/MyCodeSpace/FitUI/.worktrees/q03/v2/apps/docs/.vitepress/theme/__tests__/demo-bridge.test.ts.[39m
+[90m [2m❯[22m node_modules/.pnpm/vitest@4.1.12_@types+node@2_61a006e273bfc745d1006a160cbbf492/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:[2m3532:94[22m[39m
+[90m [2m❯[22m runNextTicks node:internal/process/task_queues:[2m64:5[22m[39m
+[90m [2m❯[22m listOnTimeout node:internal/timers:[2m567:9[22m[39m
+[90m [2m❯[22m process.processTimers node:internal/timers:[2m541:7[22m[39m
+[90m [2m❯[22m Pool.schedule node_modules/.pnpm/vitest@4.1.12_@types+node@2_61a006e273bfc745d1006a160cbbf492/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:[2m3532:5[22m[39m
+
+[31m[1mCaused by: Error[22m: [vitest-pool-runner]: Timeout waiting for worker to respond[39m
+[90m [2m❯[22m Timeout.<anonymous> node_modules/.pnpm/vitest@4.1.12_@types+node@2_61a006e273bfc745d1006a160cbbf492/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:[2m3108:58[22m[39m
+[90m [2m❯[22m listOnTimeout node:internal/timers:[2m605:17[22m[39m
+[90m [2m❯[22m process.processTimers node:internal/timers:[2m541:7[22m[39m
+
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Unhandled Error [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+[31m[1mError[22m: [vitest-pool]: Failed to start forks worker for test files H:/MyCodeSpace/FitUI/.worktrees/q03/v2/packages/ui/src/table/__tests__/table.test.ts.[39m
+[90m [2m❯[22m node_modules/.pnpm/vitest@4.1.12_@types+node@2_61a006e273bfc745d1006a160cbbf492/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:[2m3532:94[22m[39m
+[90m [2m❯[22m Pool.schedule node_modules/.pnpm/vitest@4.1.12_@types+node@2_61a006e273bfc745d1006a160cbbf492/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:[2m3532:5[22m[39m
+
+[31m[1mCaused by: Error[22m: [vitest-pool-runner]: Timeout waiting for worker to respond[39m
+[90m [2m❯[22m Timeout.<anonymous> node_modules/.pnpm/vitest@4.1.12_@types+node@2_61a006e273bfc745d1006a160cbbf492/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:[2m3108:58[22m[39m
+[90m [2m❯[22m listOnTimeout node:internal/timers:[2m605:17[22m[39m
+[90m [2m❯[22m process.processTimers node:internal/timers:[2m541:7[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39m
+
+
+[2m Test Files [22m [1m[32m68 passed[39m[22m[90m (68)[39m
+[2m      Tests [22m [1m[32m931 passed[39m[22m[90m (931)[39m
+[2m     Errors [22m [1m[31m2 errors[39m[22m
+[2m   Start at [22m 11:52:43
+[2m   Duration [22m 1047.15s[2m (transform 14.01s, setup 0ms, import 38.13s, tests 13.34s, environment 1695.30s)[22m
+
+ ELIFECYCLE  Command failed with exit code 1.
+unit_exit=1
+=== lint ===
+
+> fitui-v2-workspace@ lint H:\MyCodeSpace\FitUI\.worktrees\q03\v2
+> oxlint .
+
+Found 0 warnings and 0 errors.
+Finished in 701ms on 676 files with 96 rules using 20 threads.
+lint_exit=0
+=== format:check ===
+
+> fitui-v2-workspace@ format:check H:\MyCodeSpace\FitUI\.worktrees\q03\v2
+> oxfmt --check .
+
+Checking formatting...
+
+[38;2;244;191;117;1mapps/benchmark/results/2026-12-26T03-05-34-531Z.json[0m (10ms)
+[38;2;244;191;117;1mapps/benchmark/results/2026-12-26T03-06-51-741Z.json[0m (12ms)
+[38;2;244;191;117;1mapps/benchmark/results/2026-12-26T03-12-39-143Z.json[0m (14ms)
+[38;2;244;191;117;1mapps/benchmark/results/latest.json[0m (12ms)
+[38;2;244;191;117;1mapps/benchmark/results/legacy-latest.json[0m (14ms)
+
+Format issues found in above 5 files. Run without `--check` to fix.
+Finished in 531ms on 841 files using 20 threads.
+ ELIFECYCLE  Command failed with exit code 1.
+format_exit=1
+=== typecheck ===
+
+> fitui-v2-workspace@ typecheck H:\MyCodeSpace\FitUI\.worktrees\q03\v2
+> vue-tsc --noEmit -p tsconfig.json
+
+typecheck_exit=0

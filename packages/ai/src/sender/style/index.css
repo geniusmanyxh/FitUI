@@ -1,0 +1,141 @@
+/**
+ * FitAiSender 样式（design-system.md + C01 冻结样板）。
+ * 颜色一律走语义 tokens（明暗由 data-fit-theme 自动切换，禁硬编码色值）；
+ * 组件内部变量以 --_fit-ai-sender- 前缀，须在本选择器作用域内解析。
+ */
+.fit-ai-sender {
+  --_fit-ai-sender-radius: var(--fit-radius-md);
+  --_fit-ai-sender-action-size: var(--fit-control-height-md);
+  --_fit-ai-sender-icon-size: var(--fit-icon-size-16);
+
+  display: block;
+  font-family: var(--fit-font-family);
+}
+
+/* 视觉隐藏但 AT 可读：label 关联与状态播报 */
+.fit-ai-sender__label,
+.fit-ai-sender__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.fit-ai-sender__body {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--fit-space-8);
+  box-sizing: border-box;
+  padding: var(--fit-space-8);
+  border: var(--fit-border-width) solid var(--fit-color-border-control);
+  border-radius: var(--_fit-ai-sender-radius);
+  background: var(--fit-color-bg-surface);
+  transition: border-color var(--fit-duration-fast) ease;
+}
+.fit-ai-sender:not(.is-disabled) .fit-ai-sender__body:hover {
+  border-color: var(--fit-color-primary-hover);
+}
+.fit-ai-sender__body:focus-within {
+  border-color: var(--fit-color-primary);
+  outline: var(--fit-focus-ring-width) solid var(--fit-color-primary);
+  outline-offset: var(--fit-focus-ring-offset);
+}
+.fit-ai-sender.is-error .fit-ai-sender__body {
+  border-color: var(--fit-color-danger);
+}
+
+.fit-ai-sender__inner {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: var(--fit-space-4);
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--fit-color-text-primary);
+  font-family: var(--fit-font-family);
+  font-size: var(--fit-font-size-body);
+  line-height: var(--fit-line-height-body);
+  resize: none;
+}
+.fit-ai-sender__inner::placeholder {
+  color: var(--fit-color-text-secondary);
+}
+.fit-ai-sender__inner:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.fit-ai-sender__actions {
+  flex: none;
+  display: flex;
+}
+.fit-ai-sender__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--_fit-ai-sender-action-size);
+  height: var(--_fit-ai-sender-action-size);
+  border: none;
+  border-radius: var(--_fit-ai-sender-radius);
+  background: var(--fit-color-primary);
+  color: var(--fit-color-on-primary);
+  cursor: pointer;
+  transition: background-color var(--fit-duration-fast) ease;
+}
+.fit-ai-sender__action:hover:not(:disabled) {
+  background: var(--fit-color-primary-hover);
+}
+.fit-ai-sender__action:active:not(:disabled) {
+  background: var(--fit-color-primary-active);
+}
+.fit-ai-sender__action:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.fit-ai-sender__action:focus-visible {
+  outline: var(--fit-focus-ring-width) solid var(--fit-color-primary);
+  outline-offset: var(--fit-focus-ring-offset);
+}
+.fit-ai-sender__action svg {
+  width: var(--_fit-ai-sender-icon-size);
+  height: var(--_fit-ai-sender-icon-size);
+}
+
+/* 停止按钮：中性实心（文字主色），交互态向表面色收敛 */
+.fit-ai-sender__action--stop {
+  background: var(--fit-color-text-primary);
+}
+.fit-ai-sender__action--stop:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--fit-color-text-primary) 85%, var(--fit-color-bg-surface));
+}
+.fit-ai-sender__action--stop:active:not(:disabled) {
+  background: color-mix(in srgb, var(--fit-color-text-primary) 70%, var(--fit-color-bg-surface));
+}
+
+.fit-ai-sender__error {
+  margin: var(--fit-space-4) 0 0;
+  color: var(--fit-color-danger);
+  font-size: var(--fit-font-size-aux);
+  line-height: var(--fit-line-height-aux);
+}
+
+/* ---------- 尺寸（md 即基样式） ---------- */
+.fit-ai-sender--sm {
+  --_fit-ai-sender-action-size: var(--fit-control-height-sm);
+  --_fit-ai-sender-icon-size: var(--fit-icon-size-14);
+}
+.fit-ai-sender--sm .fit-ai-sender__inner {
+  font-size: var(--fit-font-size-aux);
+  line-height: var(--fit-line-height-aux);
+}
+.fit-ai-sender--lg {
+  --_fit-ai-sender-action-size: var(--fit-control-height-lg);
+  --_fit-ai-sender-icon-size: var(--fit-icon-size-20);
+}

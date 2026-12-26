@@ -1,0 +1,63 @@
+/**
+ * FitUI 2.0 Semantic Tokens（第二级）
+ * 明暗两套 15 组语义色，由根/容器 data-fit-theme 属性驱动切换。
+ * 暗色独立定义背景/前景/交互态，禁止简单反转亮色。
+ * 无 JS 时由 prefers-color-scheme 兜底跟随 OS 暗色（首屏防闪烁）。
+ */
+:root,
+[data-fit-theme='light'] {
+  --fit-color-primary: #0f766e;
+  --fit-color-primary-hover: #115e59;
+  --fit-color-primary-active: #134e4a;
+  --fit-color-on-primary: #ffffff;
+  --fit-color-bg-page: #f8fafa;
+  --fit-color-bg-surface: #ffffff;
+  --fit-color-bg-elevated: #ffffff;
+  --fit-color-text-primary: #182322;
+  --fit-color-text-secondary: #526563;
+  --fit-color-border: #dfe7e6;
+  --fit-color-border-control: #647b79;
+  --fit-color-success: #15803d;
+  --fit-color-warning: #b45309;
+  --fit-color-danger: #b91c1c;
+  --fit-color-info: #0369a1;
+}
+
+[data-fit-theme='dark'] {
+  --fit-color-primary: #2dd4bf;
+  --fit-color-primary-hover: #5eead4;
+  --fit-color-primary-active: #14b8a6;
+  --fit-color-on-primary: #102421;
+  --fit-color-bg-page: #101416;
+  --fit-color-bg-surface: #191e21;
+  --fit-color-bg-elevated: #22292d;
+  --fit-color-text-primary: #e8efee;
+  --fit-color-text-secondary: #a1b1af;
+  --fit-color-border: #343e40;
+  --fit-color-border-control: #657d7b;
+  --fit-color-success: #4ade80;
+  --fit-color-warning: #fbbf24;
+  --fit-color-danger: #f87171;
+  --fit-color-info: #7dd3fc;
+}
+
+/* 无 JS/脚本未执行时的暗色兜底：跟随 OS 偏好 */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-fit-theme]) {
+    --fit-color-primary: #2dd4bf;
+    --fit-color-primary-hover: #5eead4;
+    --fit-color-primary-active: #14b8a6;
+    --fit-color-on-primary: #102421;
+    --fit-color-bg-page: #101416;
+    --fit-color-bg-surface: #191e21;
+    --fit-color-bg-elevated: #22292d;
+    --fit-color-text-primary: #e8efee;
+    --fit-color-text-secondary: #a1b1af;
+    --fit-color-border: #343e40;
+    --fit-color-border-control: #657d7b;
+    --fit-color-success: #4ade80;
+    --fit-color-warning: #fbbf24;
+    --fit-color-danger: #f87171;
+    --fit-color-info: #7dd3fc;
+  }
+}

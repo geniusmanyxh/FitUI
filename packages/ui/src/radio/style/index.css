@@ -1,0 +1,119 @@
+/**
+ * FitRadio / FitRadioGroup 样式。
+ * 视觉隐藏原生 input 承载语义与方向键（同名组），label 内自定义圆点视觉。
+ * 颜色一律走语义 tokens；暗色由 data-fit-theme 驱动 token 自动切换。
+ */
+.fit-radio {
+  --_fit-rd-dot: var(--fit-icon-size-16);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fit-space-8);
+  color: var(--fit-color-text-primary);
+  font-family: var(--fit-font-family);
+  font-size: var(--fit-font-size-body);
+  line-height: var(--fit-line-height-body);
+  cursor: pointer;
+  user-select: none;
+}
+
+/* 视觉隐藏但保持可聚焦（方向键/Space 原生激活） */
+.fit-radio__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.fit-radio__dot {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--_fit-rd-dot);
+  height: var(--_fit-rd-dot);
+  border: var(--fit-border-width) solid var(--fit-color-border-control);
+  border-radius: 50%;
+  background: var(--fit-color-bg-surface);
+  transition:
+    background-color var(--fit-duration-fast) ease,
+    border-color var(--fit-duration-fast) ease;
+}
+.fit-radio__dot::after {
+  content: '';
+  width: calc(var(--_fit-rd-dot) / 2);
+  height: calc(var(--_fit-rd-dot) / 2);
+  border-radius: 50%;
+  background: var(--fit-color-on-primary);
+  transform: scale(0);
+  transition: transform var(--fit-duration-fast) ease;
+}
+
+/* ---------- 交互态 ---------- */
+.fit-radio:not(.is-disabled):not(.is-readonly):hover .fit-radio__dot {
+  border-color: var(--fit-color-primary-hover);
+}
+.fit-radio.is-checked .fit-radio__dot {
+  background: var(--fit-color-primary);
+  border-color: var(--fit-color-primary);
+}
+.fit-radio.is-checked .fit-radio__dot::after {
+  transform: scale(1);
+}
+.fit-radio.is-checked:not(.is-disabled):not(.is-readonly):hover .fit-radio__dot {
+  background: var(--fit-color-primary-hover);
+  border-color: var(--fit-color-primary-hover);
+}
+.fit-radio:not(.is-disabled):not(.is-readonly):active .fit-radio__dot {
+  background: var(--fit-color-primary-active);
+  border-color: var(--fit-color-primary-active);
+}
+.fit-radio__input:focus-visible + .fit-radio__dot {
+  outline: var(--fit-focus-ring-width) solid var(--fit-color-primary);
+  outline-offset: var(--fit-focus-ring-offset);
+}
+
+/* ---------- 尺寸（md 即基样式） ---------- */
+.fit-radio--sm {
+  --_fit-rd-dot: var(--fit-icon-size-14);
+  font-size: var(--fit-font-size-aux);
+  line-height: var(--fit-line-height-aux);
+}
+.fit-radio--lg {
+  --_fit-rd-dot: var(--fit-icon-size-20);
+}
+
+/* ---------- 校验状态 ---------- */
+.fit-radio.is-error .fit-radio__dot {
+  border-color: var(--fit-color-danger);
+}
+.fit-radio.is-success .fit-radio__dot {
+  border-color: var(--fit-color-success);
+}
+.fit-radio.is-warning .fit-radio__dot {
+  border-color: var(--fit-color-warning);
+}
+
+/* ---------- 禁用 / 只读 ---------- */
+.fit-radio.is-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.fit-radio.is-readonly {
+  cursor: default;
+}
+
+/* ---------- 单选框组 ---------- */
+.fit-radio-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--fit-space-16);
+}

@@ -1,0 +1,8 @@
+.fit-probe-c {
+  display: grid;
+  gap: var(--fit-probe-gap);
+}
+
+.fit-probe-c__row {
+  min-height: var(--fit-probe-height);
+}
