@@ -7,9 +7,11 @@
 e2e2772 过 108 跳过/visual59/a11y294）；tarball 检查 18/18 PASS
 （fit-ui 2.0.0-alpha.1 / fit-ai 1.0.0-alpha.1，本地留存 tarballs/）。
 最终验收报告 docs/superpowers/reports/I06-final-acceptance.md。
-D7 修复 677ea84（popover 外部关闭同手势去重）。交付停留本地
-fit2/integration，禁推送禁发布禁部署；遗留 PERF-01 处置与 Q03 M1-M3
-post-2.0 清单见验收报告§四。**
+D7 修复 677ea84（popover 外部关闭同手势去重）。**2026-12-27 经负责人
+指示合并入 dev-vite8（fdc3f30，--no-ff 无冲突，主工作区冒烟绿），
+integration worktree 回收完成，证据迁主工作区；交付分支=本地
+dev-vite8**，禁推送禁发布禁部署；遗留 PERF-01 处置与 Q03 M1-M3
+post-2.0 清单见验收报告§四、§六。**
 
 ## 阶段 6 收尾过程（历史）
 

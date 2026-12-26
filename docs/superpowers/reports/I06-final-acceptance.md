@@ -75,3 +75,15 @@ c07.spec.ts:177（Popover 嵌套）×12 项目，定性为 D5 引入的确定性
   由项目负责人决定。
 - 门禁日志本地归档：`gate-logs/`（146 份，`*.log` 忽略不入库）；tarball 留存
   `tarballs/`（`*.tgz` 忽略不入库）。
+
+## 六、收官后追加（项目负责人指示，2026-12-27）
+
+- 合并：`fit2/integration` 经 `--no-ff` 合并入 `dev-vite8`（合并提交
+  `fdc3f30`，自动合并无冲突；合并树 = integration tip + dev-vite8 独有
+  `.pnpm-store` 忽略行）。主工作区 `pnpm install` 绿（5m28s）、
+  typecheck 0、unit 995/995 冒烟绿；全量 verify 证据因树等同而沿用。
+- worktree 回收：`.worktrees/integration` 已移除（git 元数据 prune 绿，
+  worktree 列表仅主工作区）；`fit2/*` 阶段分支含 integration 存档保留。
+- 证据迁移：gate-logs 146 份 + 主工作区安装/冒烟 3 份日志、双包 tarball
+  已迁至主工作区 `gate-logs/`、`tarballs/`。
+- 交付分支自此为本地 `dev-vite8`；仍禁推送禁发布禁部署。

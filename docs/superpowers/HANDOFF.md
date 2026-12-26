@@ -10,9 +10,12 @@
   ai peer=^2.0.0-alpha.1 optional、deps 锁版、无协议残留、dist 齐备。
 - **最终验收报告**：docs/superpowers/reports/I06-final-acceptance.md
   （I06 十项清单逐条判定+门禁明细+D7 记录+PERF-01/Q03 M1-M3 遗留）。
-- **交付边界**：本地 fit2/integration；**禁推送禁 npm 发布禁部署**，
-  远程集成与发布由项目负责人决定。worktree 仅余 integration；阶段分支
-  存档保留。gate-logs/ 146 份本地日志、tarballs/ 双包留存（均 gitignore）。
+- **交付边界（2026-12-27 更新）**：经负责人指示已 `--no-ff` 合并入
+  **dev-vite8**（fdc3f30，无冲突，主工作区 install/typecheck/unit995
+  冒烟绿）；integration worktree 已回收（prune 绿），fit2/* 分支存档
+  保留；证据迁至主工作区 gate-logs/（149 份）与 tarballs/。**禁推送禁
+  npm 发布禁部署**，远程集成与发布由项目负责人决定。遗留空壳
+  `.worktrees` 目录删除挂起（ACL/过滤驱动占用），git 不受影响，待重试。
 - 若后续会话继续：先读 I06-final-acceptance.md 与 PROGRESS 当前阶段节；
   任何新改动须重跑 pnpm verify（fail-fast 14 门禁）并按 Conventional
   中文提交；公共配置/锁文件仅 Lead 可改。
