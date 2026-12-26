@@ -56,6 +56,26 @@ function formatJson(value: unknown): string {
 }
 const CATEGORIES: FitComponentCategory[] = ['basic', 'form', 'data', 'nav', 'feedback']
 
+const INTERNAL_TYPE_IMPORT_PATTERN =
+  /(?:from\s+|import\(\s*)['"]@fit-internal\/(?:theme|composables)['"]/
+
+async function hasInternalTypeImports(srcDir: string): Promise<boolean> {
+  async function walk(dir: string): Promise<boolean> {
+    for (const entry of await readdir(dir, { withFileTypes: true })) {
+      if (entry.name === '__tests__' || entry.name === 'examples') continue
+      const full = join(dir, entry.name)
+      if (entry.isDirectory()) {
+        if (await walk(full)) return true
+      } else if (entry.name.endsWith('.ts') || entry.name.endsWith('.vue')) {
+        const text = await readFile(full, 'utf-8')
+        if (INTERNAL_TYPE_IMPORT_PATTERN.test(text)) return true
+      }
+    }
+    return false
+  }
+  return walk(srcDir)
+}
+
 async function scanComponents(root: string, kind: 'ui' | 'ai'): Promise<FitComponentMeta[]> {
   const srcDir = join(root, 'src')
   const entries = await readdir(srcDir, { withFileTypes: true })
@@ -115,6 +135,10 @@ export async function generatePackage(options: GenerateOptions): Promise<Generat
   ])
   // AI 共享数据模型（src/types.ts，Lead 预置，ADR-006 §2）：根入口再导出公共类型
   if (options.kind === 'ai') indexLines.push(`export type * from './types'`)
+  // Core 公开类型模块（src/types.ts，构建期由内部主题类型生成，ADR-007 §2）
+  if (options.kind === 'ui' && (await hasInternalTypeImports(src))) {
+    indexLines.push(`export type * from './types'`)
+  }
   // 空包（如 AI 库首批组件落地前）须保持 ESM 模块语义，否则 full.ts 再导出报 TS2306
   if (indexLines.length === 0) indexLines.push('export {}')
   await writeFile(join(src, 'index.ts'), HEADER + indexLines.join('\n') + '\n', 'utf-8')

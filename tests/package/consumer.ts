@@ -85,6 +85,13 @@ export function ensureConsumer(): ConsumerContext {
   mkdirSync(dir, { recursive: true })
   cpSync(templateDir, dir, { recursive: true })
   cpSync(tgz, resolve(dir, 'build-probe.tgz'))
+  // U01：消费测试统一 strict:true + skipLibCheck:false（模板位于 tests/fixtures，保持只读）
+  const tsconfigFile = resolve(dir, 'tsconfig.json')
+  const tsconfig = JSON.parse(readFileSync(tsconfigFile, 'utf-8')) as {
+    compilerOptions?: Record<string, unknown>
+  }
+  tsconfig.compilerOptions = { ...tsconfig.compilerOptions, strict: true, skipLibCheck: false }
+  writeFileSync(tsconfigFile, `${JSON.stringify(tsconfig, null, 2)}\n`, 'utf-8')
   const hash = createHash('sha256').update(readFileSync(tgz)).digest('hex')
   const marker = resolve(dir, '.install-marker')
   if (!existsSync(marker) || readFileSync(marker, 'utf-8') !== hash) {

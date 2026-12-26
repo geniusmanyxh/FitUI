@@ -159,7 +159,7 @@ export function ensureInstalled(): void {
           module: 'ESNext',
           moduleResolution: 'bundler',
           strict: true,
-          skipLibCheck: true,
+          skipLibCheck: false,
           noEmit: true,
           types: ['vite/client'],
         },
