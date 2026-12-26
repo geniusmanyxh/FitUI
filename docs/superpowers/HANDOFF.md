@@ -1,6 +1,41 @@
 # HANDOFF — FitUI 2.0 会话交接
 
-## 阶段 6 开发完成；核验/评审/合并待做（恢复必读）
+## 阶段 6 磁盘核验通过；Lead 复跑在飞（恢复必读）
+
+- **Lead 磁盘核验通过（本窗口）**：三分支提交链与声明一致、tracked 干净
+  （Q03 余未跟踪 apps/benchmark/results/ 运行产物，gitignore 归 Lead 合并后
+  处理——Q03 偏差§8 明示）；冻结文件零 diff（Q03 package.json 仅 test:perf
+  一行=任务卡 Lead 预批准例外）；改动全在 allowed_paths+gate-logs §7；
+  ai-isolation 重构=夹具抽取至 real-consumer.ts，3 条断言原样保留。
+- **Lead 复跑在飞（三脚本并行，沙箱外）**：脚本与日志在
+  `C:/Users/16245/AppData/Local/Temp/fitui-6-lead/`。命令 Q03=**dlekkximir**
+  （lead-q03-rerun.log：lint/format/typecheck/unit992/perf/package48/
+  treeshake29，env 5125/5366/5376）；R01=**fkdmwnrpnz**（lead-r01-rerun.log：
+  静态+changeset status+docs:build+docs e2e 372，env 5368/5378，浏览器结束
+  写 sentinel r01-browser.done）；Q04=**tlxhgrymrd**（lead-q04-rerun.log+
+  mobile/a11y 分日志：静态+unit992+基准SHA36→等 sentinel≤90min→visual59 绿/
+  mobile 预期红31过5败/a11y 预期红284过10败，env 5367/5377）。
+  **5379 冲突**：Q04 q04-docs.spec 与 R01 r01.spec 均硬编码 docs preview
+  5379（各自自起自清）→浏览器相位必须错峰（sentinel 机制）。以日志内
+  GATE_EXIT/*_FAIL 为准，通知噪音忽略。
+- **裁决材料已齐（Lead 决定，待落档执行）**：①版本线从计划 16.2→ai
+  package.json 1.0.0-alpha.0+可选 peer fit-ui ^2.0.0-alpha.1（R01§5.2 方案
+  1+2+3），合并 R01 后 Lead 执行+changeset status 复跑+treeshake 回归；
+  ②BC 差异 13：多数=矩阵未覆盖按报告补录接受；#3 C02 textInside/#4 C03
+  skeleton 矩阵改判「破坏替代」+补行；#6 textarea maxlength 查 Input 对齐后
+  倾向恢复原生绑定（小修+TDD+BC-34 更新）；③icons 采纳 R01 建议维持自备，
+  ADR-004§6 补记 Lead 落盘；④PERF-01：计划 13.7 守卫=后续 vs 基线退化>10%
+  阻止集成，初次 v2vs1.x 差距不阻塞，但需有界归因（table 排序行重建/keying，
+  与 D6 同查），廉价则修+基线更新，否则落档 post-2.0 minor；⑤D1-D6 Lead
+  直修（Q03+Q04 合并后 integration 上 TDD 红→绿）：D1 progress 默认
+  aria-label+透传；D2 --vp-button-brand-bg→#0f766e 级；D3 light inline code
+  →#0d6963 级；D4 loading→--vp-c-text-2 级；D5 use-outside-close 补
+  pointerdown+清理；D6 table auto 列宽 min-width 失守查 colgroup/CSS。
+- **评审错峰指令（③派发时）**：R01 评审复跑 r01.spec（占 5379）；Q04 评审
+  复跑 a11y core/manual+mobile+visual，**跳过 q04-docs spec**（Lead 全量
+  a11y 复跑已覆盖，证据 lead-q04-a11y.log）避免 5379 互撞。
+
+## 阶段 6 开发完成（历史，核验已过）
 
 - **5B 正式验收通过**（历史）：Q02 合并 306eb85 后全量 verify 14/14
   （5b-q02-verify.log：unit 988/package 48/treeshake 11/e2e 2688 零 flaky/

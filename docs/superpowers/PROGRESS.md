@@ -8,8 +8,14 @@
 changesets 3.2.0 预装，静态门禁（unit 992）+浏览器回归全过
 （6-pre-browser.log：e2e 576/576 24.5m 零 flaky、a11y 55/55）。
 预置已提交 d7f5e09；Q03/Q04/R01 开发完成（df48cc4/8834cd2/d2d8c79，
-均 READY_FOR_REVIEW）。下一步：磁盘核验→Lead 复跑→全新评审→修复
-（含 D1-D6 源码缺陷）→串行合并→verify→I06。**
+均 READY_FOR_REVIEW）。**磁盘核验已通过**（提交链/冻结零 diff/allowed_paths
+合规；Q03 results/ 未跟踪归 Lead 合并后 gitignore）。**Lead 复跑在飞**：
+Q03=dlekkximir、R01=fkdmwnrpnz、Q04=tlxhgrymrd（日志 Temp/fitui-6-lead/
+lead-{q03,r01,q04}-rerun.log；Q04 浏览器相位等 R01 sentinel 错峰 5379；
+Q04 a11y 284过10败/mobile 31过5败为预期立案红）。裁决材料已齐（版本线从
+计划 16.2/BC 差异 13 处置/icons 维持自备/PERF-01 有界归因/D1-D6 Lead 直修，
+详见 HANDOFF 顶部节）。下一步：消费复跑→全新评审×3（错峰指令见 HANDOFF）→
+修复闭环→串行合并→verify→I06。**
 详见下「阶段 5 进展」。历史：4B verify 第二轮 14/14（4b-verify2.log，e2e
 2040/2040 零 flaky）；4A verify 14/14；3B 权威验收通过。
 
