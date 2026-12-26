@@ -34,4 +34,6 @@ export interface FitProgressProps {
   striped?: boolean
   /** 条纹流动动画（隐含 striped）。 */
   stripedFlow?: boolean
+  /** 无障碍名称，默认「进度」；外部 aria-labelledby 经 attrs 透传时优先生效。 */
+  ariaLabel?: string
 }

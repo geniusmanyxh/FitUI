@@ -83,6 +83,25 @@ describe('useOutsideClose', () => {
     upper.remove()
   })
 
+  it('外部 pointerdown 亦触发 onOutside（触屏场景），栈空移除监听', async () => {
+    const { effectScope, useOutsideClose } = await importFresh()
+    const el = document.createElement('div')
+    document.body.appendChild(el)
+    const onOutside = vi.fn()
+    const scope = effectScope()
+    const { push, pop } = scope.run(() => useOutsideClose(entry(el, onOutside)))!
+    push()
+    el.dispatchEvent(new Event('pointerdown', { bubbles: true }))
+    expect(onOutside).not.toHaveBeenCalled()
+    document.body.dispatchEvent(new Event('pointerdown', { bubbles: true }))
+    expect(onOutside).toHaveBeenCalledTimes(1)
+    pop()
+    document.body.dispatchEvent(new Event('pointerdown', { bubbles: true }))
+    expect(onOutside).toHaveBeenCalledTimes(1)
+    scope.stop()
+    el.remove()
+  })
+
   it('scope dispose 自动出栈并移除全局监听', async () => {
     const { effectScope, useOutsideClose } = await importFresh()
     const el = document.createElement('div')

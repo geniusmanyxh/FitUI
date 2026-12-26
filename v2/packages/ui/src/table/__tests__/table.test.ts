@@ -704,7 +704,7 @@ describe('FitTable', () => {
     h.unmount()
   })
 
-  it('列宽：width/minWidth 归一 px 落到 colgroup', () => {
+  it('列宽：width/minWidth 归一 px 落到 colgroup，auto 布局 th min-width 兜底', () => {
     const cols: FitTableColumn[] = [
       { key: 'name', label: '姓名', width: 120 },
       { key: 'age', label: '年龄', minWidth: 80 },
@@ -715,6 +715,12 @@ describe('FitTable', () => {
     expect(colEls[0]!.style.width).toBe('120px')
     expect(colEls[1]!.style.minWidth).toBe('80px')
     expect(colEls[2]!.style.width).toBe('30%')
+    // auto 布局下 col 的 width 仅是建议值，容器收窄时列会被压缩；
+    // th 的 min-width 参与列最小宽度计算，保证声明列宽不塌陷（超宽走根滚动）
+    const thEls = Array.from(h.container.querySelectorAll<HTMLElement>('thead th'))
+    expect(thEls[0]!.style.minWidth).toBe('120px')
+    expect(thEls[1]!.style.minWidth).toBe('80px')
+    expect(thEls[2]!.style.minWidth).toBe('30%')
     h.unmount()
   })
 

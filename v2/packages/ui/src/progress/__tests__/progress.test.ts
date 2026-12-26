@@ -175,6 +175,18 @@ describe('FitProgress', () => {
     h.unmount()
   })
 
+  it('aria-label：默认「进度」，ariaLabel 可自定义，aria-labelledby 透传', () => {
+    const h = mountVapor(FitProgress)
+    expect(root(h.container).getAttribute('aria-label')).toBe('进度')
+    h.unmount()
+    const h2 = mountVapor(FitProgress, { props: { ariaLabel: '上传进度' } })
+    expect(root(h2.container).getAttribute('aria-label')).toBe('上传进度')
+    h2.unmount()
+    const h3 = mountVapor(FitProgress, { attrs: { 'aria-labelledby': 'ext-label' } })
+    expect(root(h3.container).getAttribute('aria-labelledby')).toBe('ext-label')
+    h3.unmount()
+  })
+
   it('click 事件携带原生 MouseEvent', () => {
     const h = mountVapor(FitProgress, { props: { percentage: 10 } })
     root(h.container).click()

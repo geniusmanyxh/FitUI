@@ -17,6 +17,7 @@ const {
   duration = 3000,
   striped = false,
   stripedFlow = false,
+  ariaLabel = '进度',
 } = defineProps<FitProgressProps>()
 const emit = defineEmits<{ click: [event: MouseEvent] }>()
 
@@ -98,6 +99,7 @@ function onClick(event: MouseEvent) {
   <div
     :class="rootClass"
     role="progressbar"
+    :aria-label="ariaLabel"
     aria-valuemin="0"
     aria-valuemax="100"
     :aria-valuenow="indeterminate ? undefined : clamped"

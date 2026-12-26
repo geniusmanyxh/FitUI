@@ -54,14 +54,16 @@ const displayData = computed<FitTableRow[]>(() => {
   const state = sortState.value
   if (!state) return rows
   const factor = state.order === 'ascending' ? 1 : -1
-  return [...rows].sort((a, b) => {
-    const av = a[state.prop]
-    const bv = b[state.prop]
-    if (typeof av === 'number' && typeof bv === 'number') return (av - bv) * factor
-    const as = String(av)
-    const bs = String(bv)
-    return (as < bs ? -1 : as > bs ? 1 : 0) * factor
+  // 排序键预提取（Schwartzian）：String() 每行至多一次，避免比较器内 O(n log n) 次转换
+  const keyed = rows.map((row) => {
+    const v = row[state.prop]
+    return { row, v, s: String(v) }
   })
+  keyed.sort((a, b) => {
+    if (typeof a.v === 'number' && typeof b.v === 'number') return (a.v - b.v) * factor
+    return (a.s < b.s ? -1 : a.s > b.s ? 1 : 0) * factor
+  })
+  return keyed.map((k) => k.row)
 })
 
 watch(
@@ -102,6 +104,12 @@ const rootStyle = computed(() => ({
 
 function colStyle(column: FitTableColumn) {
   return { width: normalizeSize(column.width), minWidth: normalizeSize(column.minWidth) }
+}
+// auto 布局下 col 的 width 仅是建议值，容器收窄时列会被压缩；th 的 min-width
+// 参与列最小宽度计算，保证声明列宽不塌陷（表超宽走根 overflow 滚动）。
+// is-fit（table-layout: fixed）分支不受影响：fixed 布局忽略单元格 min-width。
+function thStyle(column: FitTableColumn) {
+  return { minWidth: normalizeSize(column.minWidth ?? column.width) }
 }
 function cellClass(column: FitTableColumn) {
   return [
@@ -296,6 +304,7 @@ defineExpose({
               :key="column.key"
               scope="col"
               :class="headerClass(column)"
+              :style="thStyle(column)"
               :aria-sort="ariaSort(column)"
               @click="onHeaderClick(column, $event)"
             >
