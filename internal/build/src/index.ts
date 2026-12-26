@@ -5,8 +5,10 @@
 import { spawnSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
-import { join, resolve } from 'node:path'
+import { dirname, join, relative, resolve, sep } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import vue from '@vitejs/plugin-vue'
+import ts from 'typescript'
 import { build, preprocessCSS, resolveConfig } from 'vite'
 
 export interface BuildOptions {
@@ -94,6 +96,412 @@ export async function validateExports(root: string): Promise<string[]> {
   return errors
 }
 
+/** Core 根入口公开的公共类型（ADR-007 §2）。 */
+export const PUBLIC_TYPE_NAMES = [
+  'FitSize',
+  'FitColor',
+  'FitVariant',
+  'FitThemeMode',
+  'FitResolvedTheme',
+  'FitTeleportProps',
+] as const
+
+const THEME_TYPE_NAMES = [
+  'FitThemeMode',
+  'FitResolvedTheme',
+  'FitSize',
+  'FitColor',
+  'FitVariant',
+] as const
+
+const INTERNAL_THEME_TYPES = fileURLToPath(
+  new URL('../../../packages/theme/src/types.ts', import.meta.url),
+)
+const INTERNAL_COMPOSABLES_CONFIG = fileURLToPath(
+  new URL('../../../packages/composables/src/config-context.ts', import.meta.url),
+)
+
+const INTERNAL_TYPE_IMPORT_PATTERN =
+  /(?:from\s+|import\(\s*)['"]@fit-internal\/(?:theme|composables)['"]/
+
+const PUBLIC_TYPES_HEADER = [
+  '// 由构建管线生成，禁止手改。',
+  '// 来源：内部主题类型（packages/theme/src/types.ts）与内部组合式类型（FitTeleportProps）。',
+  '// 公开类型模块：包内自包含，发布声明不依赖内部包（ADR-007 §2）。',
+].join('\n')
+
+export interface DeclarationDependency {
+  kind: 'import' | 'export' | 'import-type' | 'import-equals' | 'module'
+  specifier: string
+  names: string[]
+}
+
+interface ModuleRef extends DeclarationDependency {
+  literal: ts.StringLiteral
+}
+
+function hasExportModifier(node: ts.Node): boolean {
+  if (!ts.canHaveModifiers(node)) return false
+  return (
+    ts.getModifiers(node)?.some((modifier) => modifier.kind === ts.SyntaxKind.ExportKeyword) ??
+    false
+  )
+}
+
+function leadingCommentStart(source: ts.SourceFile, node: ts.Node): number {
+  const ranges = ts.getLeadingCommentRanges(source.text, node.getFullStart())
+  return ranges && ranges.length > 0 ? ranges[0]!.pos : node.getStart(source)
+}
+
+function extractTypeDeclarations(
+  file: string,
+  text: string,
+  names: readonly string[],
+): Map<string, string> {
+  const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS)
+  const found = new Map<string, string>()
+  for (const statement of source.statements) {
+    if (!ts.isTypeAliasDeclaration(statement) && !ts.isInterfaceDeclaration(statement)) continue
+    const name = statement.name.text
+    if (!names.includes(name)) continue
+    if (!hasExportModifier(statement)) {
+      throw new Error(`内部类型源 ${name} 未导出: ${file}`)
+    }
+    const start = leadingCommentStart(source, statement)
+    found.set(name, text.slice(start, statement.getEnd()).trim())
+  }
+  for (const name of names) {
+    if (!found.has(name)) throw new Error(`内部类型源缺少声明 ${name}: ${file}`)
+  }
+  return found
+}
+
+function collectModuleRefs(source: ts.SourceFile): ModuleRef[] {
+  const refs: ModuleRef[] = []
+  const visit = (node: ts.Node): void => {
+    if (ts.isImportDeclaration(node) && ts.isStringLiteral(node.moduleSpecifier)) {
+      const names: string[] = []
+      const clause = node.importClause
+      if (clause?.name) names.push(clause.name.text)
+      if (clause?.namedBindings) {
+        if (ts.isNamedImports(clause.namedBindings)) {
+          for (const element of clause.namedBindings.elements) {
+            names.push(element.propertyName?.text ?? element.name.text)
+          }
+        } else {
+          names.push('*')
+        }
+      }
+      refs.push({
+        kind: 'import',
+        specifier: node.moduleSpecifier.text,
+        names,
+        literal: node.moduleSpecifier,
+      })
+    } else if (
+      ts.isExportDeclaration(node) &&
+      node.moduleSpecifier &&
+      ts.isStringLiteral(node.moduleSpecifier)
+    ) {
+      const names: string[] = []
+      if (node.exportClause && ts.isNamedExports(node.exportClause)) {
+        for (const element of node.exportClause.elements) {
+          names.push(element.propertyName?.text ?? element.name.text)
+        }
+      } else {
+        names.push('*')
+      }
+      refs.push({
+        kind: 'export',
+        specifier: node.moduleSpecifier.text,
+        names,
+        literal: node.moduleSpecifier,
+      })
+    } else if (ts.isImportTypeNode(node)) {
+      const argument = node.argument
+      if (ts.isLiteralTypeNode(argument) && ts.isStringLiteral(argument.literal)) {
+        const names: string[] = []
+        if (node.qualifier) {
+          let qualifier: ts.EntityName = node.qualifier
+          while (ts.isQualifiedName(qualifier)) qualifier = qualifier.left
+          names.push(qualifier.text)
+        }
+        refs.push({
+          kind: 'import-type',
+          specifier: argument.literal.text,
+          names,
+          literal: argument.literal,
+        })
+      }
+    } else if (
+      ts.isImportEqualsDeclaration(node) &&
+      ts.isExternalModuleReference(node.moduleReference) &&
+      ts.isStringLiteral(node.moduleReference.expression)
+    ) {
+      refs.push({
+        kind: 'import-equals',
+        specifier: node.moduleReference.expression.text,
+        names: [],
+        literal: node.moduleReference.expression,
+      })
+    } else if (ts.isModuleDeclaration(node) && ts.isStringLiteral(node.name)) {
+      refs.push({ kind: 'module', specifier: node.name.text, names: [], literal: node.name })
+    }
+    ts.forEachChild(node, visit)
+  }
+  visit(source)
+  return refs
+}
+
+/** 以 TypeScript AST 收集声明文件中的模块依赖（普通导入、再导出、import() 类型表达式等）。 */
+export function collectDeclarationDependencies(
+  fileName: string,
+  text: string,
+): DeclarationDependency[] {
+  const source = ts.createSourceFile(fileName, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS)
+  return collectModuleRefs(source).map(({ kind, specifier, names }) => ({ kind, specifier, names }))
+}
+
+export interface RewriteDeclarationOptions {
+  resolveSpecifier: (specifier: string, fileName: string) => string
+  exportedNames: ReadonlySet<string>
+}
+
+/** 以 AST 定位内部模块说明符并改写为包内相对声明，同时校验引用的类型名已公开导出。 */
+export function rewriteInternalTypeReferences(
+  fileName: string,
+  text: string,
+  options: RewriteDeclarationOptions,
+): { text: string; rewritten: number } {
+  const source = ts.createSourceFile(fileName, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS)
+  const refs = collectModuleRefs(source).filter((ref) => ref.specifier.startsWith('@fit-internal/'))
+  if (refs.length === 0) return { text, rewritten: 0 }
+  const edits: Array<{ start: number; end: number; replacement: string }> = []
+  for (const ref of refs) {
+    if (ref.kind === 'module') {
+      throw new Error(`发布声明不得声明内部环境模块: ${ref.specifier}（${fileName}）`)
+    }
+    const target = options.resolveSpecifier(ref.specifier, fileName)
+    if (!target.startsWith('.')) {
+      throw new Error(
+        `内部模块 ${ref.specifier} 的目标说明符必须为相对路径: ${target}（${fileName}）`,
+      )
+    }
+    for (const name of ref.names) {
+      if (name === '*') continue
+      if (!options.exportedNames.has(name)) {
+        throw new Error(
+          `发布声明引用的内部类型 ${name} 未在公共类型模块导出（${fileName} ← ${ref.specifier}）`,
+        )
+      }
+    }
+    edits.push({
+      start: ref.literal.getStart(source),
+      end: ref.literal.getEnd(),
+      replacement: `'${target}'`,
+    })
+  }
+  edits.sort((a, b) => b.start - a.start)
+  let output = text
+  for (const edit of edits) {
+    output = output.slice(0, edit.start) + edit.replacement + output.slice(edit.end)
+  }
+  return { text: output, rewritten: edits.length }
+}
+
+/** 从内部主题/组合式类型源提取并生成包内自包含的公开类型模块 src/types.ts。 */
+export async function generatePublicTypesModule(
+  root: string,
+): Promise<{ file: string; names: string[] }> {
+  const themeText = await readFile(INTERNAL_THEME_TYPES, 'utf-8')
+  const composablesText = await readFile(INTERNAL_COMPOSABLES_CONFIG, 'utf-8')
+  const themeDecls = extractTypeDeclarations(INTERNAL_THEME_TYPES, themeText, THEME_TYPE_NAMES)
+  const teleportDecls = extractTypeDeclarations(INTERNAL_COMPOSABLES_CONFIG, composablesText, [
+    'FitTeleportProps',
+  ])
+  const chunks = [
+    ...THEME_TYPE_NAMES.map((name) => themeDecls.get(name)!),
+    teleportDecls.get('FitTeleportProps')!,
+  ]
+  const content = `${PUBLIC_TYPES_HEADER}\n\n${chunks.join('\n\n')}\n`
+  const source = ts.createSourceFile(
+    'types.ts',
+    content,
+    ts.ScriptTarget.Latest,
+    true,
+    ts.ScriptKind.TS,
+  )
+  const refs = collectModuleRefs(source)
+  if (refs.length > 0) {
+    throw new Error(
+      `公开类型模块必须自包含，存在模块引用: ${refs.map((r) => r.specifier).join(', ')}`,
+    )
+  }
+  const exported = new Set<string>()
+  for (const statement of source.statements) {
+    if (
+      (ts.isTypeAliasDeclaration(statement) || ts.isInterfaceDeclaration(statement)) &&
+      hasExportModifier(statement)
+    ) {
+      exported.add(statement.name.text)
+    }
+  }
+  for (const name of PUBLIC_TYPE_NAMES) {
+    if (!exported.has(name)) throw new Error(`公开类型模块缺少导出 ${name}`)
+  }
+  const file = join(resolve(root), 'src/types.ts')
+  await writeFile(file, content, 'utf-8')
+  return { file, names: [...PUBLIC_TYPE_NAMES] }
+}
+
+async function listDeclarationFiles(dir: string): Promise<string[]> {
+  const files: string[] = []
+  async function walk(current: string): Promise<void> {
+    for (const entry of await readdir(current, { withFileTypes: true })) {
+      const full = join(current, entry.name)
+      if (entry.isDirectory()) await walk(full)
+      else if (entry.name.endsWith('.d.ts')) files.push(full)
+    }
+  }
+  await walk(dir)
+  return files.sort()
+}
+
+async function collectExportedTypeNames(file: string): Promise<Set<string>> {
+  const text = await readFile(file, 'utf-8')
+  const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS)
+  const names = new Set<string>()
+  for (const statement of source.statements) {
+    if (
+      (ts.isTypeAliasDeclaration(statement) || ts.isInterfaceDeclaration(statement)) &&
+      hasExportModifier(statement)
+    ) {
+      names.add(statement.name.text)
+    }
+  }
+  return names
+}
+
+function relativeSpecifier(fromFile: string, targetNoExt: string): string {
+  const rel = relative(dirname(fromFile), targetNoExt).split(sep).join('/')
+  return rel.startsWith('.') ? rel : `./${rel}`
+}
+
+async function rewritePublishedDeclarations(
+  distDir: string,
+  publicTypesFile: string,
+  exportedNames: ReadonlySet<string>,
+): Promise<void> {
+  const targetNoExt = publicTypesFile.replace(/\.d\.ts$/, '')
+  for (const file of await listDeclarationFiles(distDir)) {
+    if (file === publicTypesFile) continue
+    const text = await readFile(file, 'utf-8')
+    const result = rewriteInternalTypeReferences(file, text, {
+      resolveSpecifier: (specifier) => {
+        if (specifier === '@fit-internal/theme' || specifier === '@fit-internal/composables') {
+          return relativeSpecifier(file, targetNoExt)
+        }
+        throw new Error(`未支持的内部模块引用: ${specifier}（${file}）`)
+      },
+      exportedNames,
+    })
+    if (result.rewritten > 0) await writeFile(file, result.text, 'utf-8')
+  }
+}
+
+export interface ValidateDeclarationsOptions {
+  requiredPublicTypes?: readonly string[]
+}
+
+/** 以 TypeScript AST 校验发布声明：无私有模块依赖、相对引用可解析、裸模块为已声明依赖。 */
+export async function validatePublishedDeclarations(
+  root: string,
+  options: ValidateDeclarationsOptions = {},
+): Promise<string[]> {
+  const pkgRoot = resolve(root)
+  const distDir = join(pkgRoot, 'dist')
+  const pkg = JSON.parse(await readFile(join(pkgRoot, 'package.json'), 'utf-8')) as {
+    dependencies?: Record<string, string>
+    peerDependencies?: Record<string, string>
+    devDependencies?: Record<string, string>
+  }
+  const allowedBare = new Set<string>([
+    ...Object.keys(pkg.dependencies ?? {}),
+    ...Object.keys(pkg.peerDependencies ?? {}),
+    ...Object.keys(pkg.devDependencies ?? {}),
+  ])
+  const errors: string[] = []
+  for (const file of await listDeclarationFiles(distDir)) {
+    const text = await readFile(file, 'utf-8')
+    const rel = relative(pkgRoot, file).split(sep).join('/')
+    for (const ref of collectDeclarationDependencies(file, text)) {
+      if (ref.specifier.startsWith('@fit-internal/')) {
+        errors.push(`${rel}: 发布声明引用私有模块 ${ref.specifier}`)
+        continue
+      }
+      if (ref.specifier.startsWith('.')) {
+        // CSS 副作用导入由消费侧打包器/vite/client 通配声明处理，不要求 dist 内存在同名源码路径
+        if (ref.specifier.endsWith('.css')) continue
+        const target = resolve(dirname(file), ref.specifier)
+        const candidates = [
+          target,
+          `${target}.d.ts`,
+          `${target}.ts`,
+          `${target}.js`,
+          join(target, 'index.d.ts'),
+          join(target, 'index.js'),
+        ]
+        if (!candidates.some((candidate) => existsSync(candidate))) {
+          errors.push(`${rel}: 相对声明引用无法解析 ${ref.specifier}`)
+        }
+        continue
+      }
+      const packageName = ref.specifier.startsWith('@')
+        ? ref.specifier.split('/').slice(0, 2).join('/')
+        : ref.specifier.split('/')[0]!
+      if (!allowedBare.has(packageName)) {
+        errors.push(`${rel}: 发布声明引用未声明依赖 ${ref.specifier}`)
+      }
+    }
+  }
+  if (options.requiredPublicTypes && options.requiredPublicTypes.length > 0) {
+    const publicTypesFile = join(distDir, 'types.d.ts')
+    if (!existsSync(publicTypesFile)) {
+      errors.push('缺少公开类型声明模块 dist/types.d.ts')
+    } else {
+      const text = await readFile(publicTypesFile, 'utf-8')
+      const refs = collectDeclarationDependencies(publicTypesFile, text)
+      if (refs.length > 0) {
+        errors.push(
+          `dist/types.d.ts 必须自包含，存在模块引用: ${refs.map((r) => r.specifier).join(', ')}`,
+        )
+      }
+      const exported = await collectExportedTypeNames(publicTypesFile)
+      for (const name of options.requiredPublicTypes) {
+        if (!exported.has(name)) errors.push(`dist/types.d.ts 缺少公开类型导出 ${name}`)
+      }
+    }
+  }
+  return errors
+}
+
+async function hasInternalTypeImports(srcDir: string): Promise<boolean> {
+  async function walk(dir: string): Promise<boolean> {
+    for (const entry of await readdir(dir, { withFileTypes: true })) {
+      if (entry.name === '__tests__' || entry.name === 'examples') continue
+      const full = join(dir, entry.name)
+      if (entry.isDirectory()) {
+        if (await walk(full)) return true
+      } else if (entry.name.endsWith('.ts') || entry.name.endsWith('.vue')) {
+        const text = await readFile(full, 'utf-8')
+        if (INTERNAL_TYPE_IMPORT_PATTERN.test(text)) return true
+      }
+    }
+    return false
+  }
+  return walk(srcDir)
+}
+
 export async function buildPackage(options: BuildOptions): Promise<{ components: number }> {
   const root = resolve(options.root)
   const src = join(root, 'src')
@@ -102,6 +510,17 @@ export async function buildPackage(options: BuildOptions): Promise<{ components:
     await readFile(join(src, 'generated/manifest.json'), 'utf-8'),
   ) as Manifest
   const components = manifest.components
+  const pkgFile = join(root, 'package.json')
+  const pkg = JSON.parse(await readFile(pkgFile, 'utf-8')) as Record<string, unknown>
+  const internalTypeDeps = ['@fit-internal/theme', '@fit-internal/composables']
+  const hasInternalTypeDeps = internalTypeDeps.some((dep) => {
+    const devDeps = pkg.devDependencies as Record<string, string> | undefined
+    const deps = pkg.dependencies as Record<string, string> | undefined
+    return dep in (devDeps ?? {}) || dep in (deps ?? {})
+  })
+  const needsPublicTypes = manifest.kind === 'ui' && (await hasInternalTypeImports(src))
+  const enforceDeclarations = needsPublicTypes || hasInternalTypeDeps
+  if (needsPublicTypes) await generatePublicTypesModule(root)
 
   const iconsDir = join(src, 'icons')
   const icons = existsSync(iconsDir)
@@ -208,6 +627,24 @@ export async function buildPackage(options: BuildOptions): Promise<{ components:
     )
   }
 
+  // 3.5) 发布声明：内部模块引用改写为包内相对声明，并以 AST 校验依赖
+  if (enforceDeclarations) {
+    if (needsPublicTypes) {
+      const publicTypesFile = join(dist, 'types.d.ts')
+      if (!existsSync(publicTypesFile)) {
+        throw new Error('vue-tsc 未产出公开类型声明模块 dist/types.d.ts')
+      }
+      const exportedNames = await collectExportedTypeNames(publicTypesFile)
+      await rewritePublishedDeclarations(dist, publicTypesFile, exportedNames)
+    }
+    const declarationErrors = await validatePublishedDeclarations(root, {
+      requiredPublicTypes: needsPublicTypes ? PUBLIC_TYPE_NAMES : [],
+    })
+    if (declarationErrors.length > 0) {
+      throw new Error(`发布声明校验失败:\n${declarationErrors.join('\n')}`)
+    }
+  }
+
   // 4) exports 同步生成（dev → src，publishConfig → dist）并校验
   const dev: ExportsMap = {
     '.': './src/index.ts',
@@ -244,8 +681,6 @@ export async function buildPackage(options: BuildOptions): Promise<{ components:
   dev['./package.json'] = './package.json'
   pub['./package.json'] = './package.json'
 
-  const pkgFile = join(root, 'package.json')
-  const pkg = JSON.parse(await readFile(pkgFile, 'utf-8')) as Record<string, unknown>
   pkg.exports = dev
   pkg.publishConfig = { ...(pkg.publishConfig as object | undefined), exports: pub }
   // 组件/样式入口 JS/TS 自身带 CSS 副作用导入，必须显式声明，
