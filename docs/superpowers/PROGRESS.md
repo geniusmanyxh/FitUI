@@ -2,7 +2,17 @@
 
 ## 当前阶段
 
-**I06 最终切换+候选版本落盘，全量 verify 在飞：裁决执行三提交
+**I06 第二轮全量 verify 在飞（mbqdaimkbw，lead-final-verify2.log）：
+首轮 e2e 12 失败=c07 Popover 嵌套×12 项目（D5 双监听同手势连锁关闭），
+D7 修复 677ea84（pointerdown/click 同手势去重，TDD 红→绿，unit995/
+c07 定向 132/132/typecheck0）。预期 14/14：unit995/package48/
+treeshake29/e2e≈2772/visual59/a11y294。绿后：pack 双包 tarball 产物
+检查（脚本就绪）+test:package 复跑+I06 最终验收报告+收官。worktree
+回收已完成（.worktrees/ 仅 integration，q03 ACL 经 UAC 清理）。**
+
+## 阶段 6 裁决与切换（历史）
+
+**裁决执行三提交
 93490d1/a85b229/0067461（版本线/BC-34 订正 62→61/矩阵改判/MINOR-1+2/
 icons ADR 补记）+回归 ADJUDICATION_FAIL=0（unit994/treeshake29/
 r01.spec48）。peer 范围执行订正 workspace:^（字面量范围致 pnpm

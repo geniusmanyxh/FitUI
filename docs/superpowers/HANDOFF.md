@@ -1,6 +1,32 @@
 # HANDOFF — FitUI 2.0 会话交接
 
-## I06 最终切换+候选版本已落盘；全量 verify 在飞（恢复必读）
+## I06 第二轮全量 verify 在飞；D7 修复已提交（恢复必读）
+
+- **首轮全量 verify 红（lead-final-verify.log，VERIFY_EXIT=1）**：前 10
+  门禁绿（unit994/package48/treeshake29/probe/playground/docs:build），
+  e2e **12 失败/2760 过（1.9h）=同一用例 c07.spec.ts:177 Popover 嵌套
+  ×12 项目**，fail-fast 止于 visual 前。
+- **D7 根因与修复（677ea84）**：D5 双监听（pointerdown+click）使同一
+  物理点击处理两次——pointerdown 关内层出栈后，click 见外层为顶再关
+  外层（连锁关闭）。修复：use-outside-close.ts pointerdown 记录
+  event.timeStamp，click 同手势 700ms 窗内跳过+消费即复位（辅助技术
+  无前导 pointerdown 的 click 不受影响）。TDD 红→绿：新增嵌套去重
+  用例；popover+dropdown 37/37、**unit 995/995**、typecheck 0、
+  **c07 定向 132/132（12 项目，6.1m，lead-fix-d7-c07.log）**。
+- **第二轮全量 verify 在飞 mbqdaimkbw**：日志 **lead-final-verify2.log**，
+  末行 VERIFY_EXIT= 为准。预期 14/14：**unit995**/package48/treeshake29/
+  e2e≈2772/visual59/a11y294。
+- **verify 绿后按序**：①pnpm pack 双包+产物检查（脚本已就绪：
+  Temp/fitui-6-lead/pack-tarballs.sh + inspect-tarballs.mjs，断言
+  ai peer=^2.0.0-alpha.1/无 workspace/catalog 残留/dist 入口/元数据）；
+  ②复跑 test:package 覆盖元数据变更（24813cb 后未复跑）；③I06 最终
+  验收报告 docs/superpowers/reports/I06-final-acceptance.md（14 门禁
+  证据+切换清单+候选版本+发布前检查+遗留：PERF-01 处置/Q03 M1-M3
+  post-2.0/D7 记录）；④PROGRESS/HANDOFF 收官提交。**禁推送禁发布禁
+  部署；交付停留本地 fit2/integration。**
+- 以下为切换与裁决历史（已执行完毕）。
+
+## I06 最终切换+候选版本已落盘（历史）
 
 - **裁决执行批次完成（三提交）**：fix(ai) **93490d1**（ai version
   1.0.0-alpha.0 + 可选 peer）、docs(reports) **a85b229**（BC-34 订正撤销
