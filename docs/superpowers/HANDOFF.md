@@ -34,10 +34,20 @@
 - **候选版本 835559b**：changeset version 产出 **fit-ui 2.0.0-alpha.1 /
   fit-ai 1.0.0-alpha.1**（changesets 消费移入 .changeset/pre/，pre 模式
   保持）；changelog 标题改「本地候选，未发布 npm」。tracked 干净。
+- **发布元数据 24813cb**：双包补 license MIT（LICENSE 实为 MIT，README
+  ISC 误写已修）/repository/publishConfig.access public。verify 后须复跑
+  test:package 覆盖最终 manifest。
+- **worktree 回收已完成**：q03/q04/r01 管理条目注销+物理清理（q03
+  rolldown 绑定 ACL 损坏→UAC 提权 q03-cleanup.ps1，Q03_REMOVED_OK，
+  用户批准）；c08 同批清理。.worktrees/ 仅剩 integration。分支存档
+  fit2/q03-perf@98ca275、fit2/q04-quality@39c54ee、fit2/r01-release@
+  aa159d4 保留。
 - **全量 verify 在飞 vdivkikulw**：根目录 `pnpm verify`（无 env 默认
   5303/5310），日志 **lead-final-verify.log**，末行 **VERIFY_EXIT=** 为准
-  （通知不可信）。预期 14/14：unit994/package48/treeshake29/e2e≈2772/
-  visual59/a11y294。**treeshake 首装 400s 超时噪音陷阱**：若红先清
+  （通知不可信；判决行格式 `=== verify: ... ===`，fail-fast）。已判
+  unit994/package48/treeshake29/probe/playground/docs:build 绿，e2e
+  1766+ 零失败进行中。预期 14/14：e2e≈2772/visual59/a11y294。
+  **treeshake 首装 400s 超时噪音陷阱**：若红先清
   node_modules/.cache/q02-ai-consumer 单独复跑。
 - **下一步按序**：①消费 verify（若红按陷阱清单定性复跑）；②pnpm pack
   双包→tarball 产物检查（files/exports/peer：ai tarball peer 应为
