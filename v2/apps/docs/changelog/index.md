@@ -19,11 +19,13 @@ Vue 3.6 仍处于预发布阶段，现阶段仅交付本地发布候选版本（
 并明确标注上游版本要求 `vue: ^3.6.0-rc.20`；正式公开发布由项目负责人另行决定。
 :::
 
-::: info fit-ai 版本线对齐立案
-当前仓库骨架中 fit-ai 版本号为 `2.0.0-alpha.0`，与计划 16.2 的 `1.0.0` 独立
-版本线不一致。对齐方案（`packages/ai/package.json` 版本号调整清单）已在
-`docs/superpowers/reports/R01-report.md` 立案，待项目负责人裁决执行；
-本页按计划的 `1.0.0` 目标线记录。
+::: info fit-ai 版本线对齐（已裁决执行）
+fit-ai 采用独立 `1.0.0` 版本线：`packages/ai/package.json` 版本号已调整为
+`1.0.0-alpha.0`（Changesets 预发布 bump 产出 `1.0.0-alpha.1`），并以
+**可选 peerDependency** 显式声明兼容的 Core 版本范围：
+`@geniusmanyxh/fit-ui: ^2.0.0-alpha.1`（`peerDependenciesMeta.optional`，
+不引入运行时依赖，AI 与 Core 的隔离不变）。裁决依据见
+`docs/superpowers/reports/R01-report.md` §5.2（仓库内报告）。
 :::
 
 ## 2.0.0-alpha.1（开发中）
@@ -47,7 +49,7 @@ FitUI 2.0 架构升级首个 alpha 候选：Vue Vapor / Vite 8 / 深海青设计
 - **全局反馈**：`useMessage` / `useNotification` + 宿主组件，`vLoading`
   函数指令。
 
-### AI 组件（@geniusmanyxh/fit-ai，目标线 1.0.0-alpha.1）
+### AI 组件（@geniusmanyxh/fit-ai，1.0.0-alpha.1）
 
 - 独立包首发：`FitAiBubble` / `FitAiBubbleList` / `FitAiChat` /
   `FitAiMarkdown` / `FitAiPrompts` / `FitAiSender` 六个组件，Vapor 全新实现。

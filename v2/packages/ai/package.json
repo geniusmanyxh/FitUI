@@ -1,6 +1,6 @@
 {
   "name": "@geniusmanyxh/fit-ai",
-  "version": "2.0.0-alpha.0",
+  "version": "1.0.0-alpha.0",
   "description": "FitUI 2.0 AI 组件库（Vue Vapor，独立于基础组件库）",
   "files": [
     "dist"
@@ -106,6 +106,12 @@
     "vue-tsc": "catalog:"
   },
   "peerDependencies": {
+    "@geniusmanyxh/fit-ui": "^2.0.0-alpha.1",
     "vue": "^3.6.0-rc.20"
+  },
+  "peerDependenciesMeta": {
+    "@geniusmanyxh/fit-ui": {
+      "optional": true
+    }
   }
 }
