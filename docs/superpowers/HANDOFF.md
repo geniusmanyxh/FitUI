@@ -1,6 +1,58 @@
 # HANDOFF — FitUI 2.0 会话交接
 
-## 阶段 6 修复闭环+R01 合并全绿；下一步=裁决执行批次（恢复必读）
+## I06 最终切换+候选版本已落盘；全量 verify 在飞（恢复必读）
+
+- **裁决执行批次完成（三提交）**：fix(ai) **93490d1**（ai version
+  1.0.0-alpha.0 + 可选 peer）、docs(reports) **a85b229**（BC-34 订正撤销
+  62→61 编号保留、矩阵 §二.7#6/§二.10#3 改判破坏替代+表下附注、R01
+  MINOR-1 五种 close reason/MINOR-2 --verbose、§5.1/5.2/5.3 状态更新）、
+  docs(adr) **0067461**（ADR-004 §6 icons 裁决补记）。回归
+  **ADJUDICATION_FAIL=0**（lead-adjudication.log：changeset status
+  fit-ai→1.0.0-alpha.1/format/docs:build/unit994/treeshake29/r01.spec48）。
+- **peer 范围执行订正（重要教训）**：立案字面量 ^2.0.0-alpha.1 与
+  ^2.0.0-alpha.0 均致 pnpm autoInstallPeers 转 registry 解析失败
+  （ERR_PNPM_NO_MATCHING_VERSION，npm 无此版本）；**最终用
+  `workspace:^`**（强制 workspace 链接，pack/publish 自动替换为
+  ^<当前 fit-ui 版本>）。R01-report §5.2 已落订正说明。
+- **I06 最终切换 6c93d82**（1739 文件：1027 rename/698 delete/14 modify）：
+  v2/ 全部 1031 tracked 文件提升根目录（目录 rename 被 node_modules 阻塞→
+  逐文件 git mv 脚本）；1.x 根资产移除（packages/fit-ui+fit-test、旧
+  package.json/锁/workspace/tsconfig、release.sh、CHANGELOG.md、4 个 1.x
+  workflows）；README/CONTRIBUTING 重写 2.0；AGENTS.md 路径订正+切换补记；
+  fit2-ci.yml 去 v2 前缀；.husky pre-commit=lint+format:check、
+  pre-push=typecheck（commit-msg 不变）；根 package.json 增
+  preinstall/prepare+husky/commitlint devDeps（锁文件 Lead 更新）；
+  commitlint.config.js→**.cjs**（根 type:module 冲突）；.oxfmtrc 忽略
+  .agents/.cursor/.github/.husky/skills/docs/gate-logs/v2/skills-lock.json
+  （非工作区资产）；docs 49 文件 188 处 v2/packages/→packages/；4 处代码
+  注释订正；.gitignore 并入 v2 条目+LF 规范化。v2 残留 29 个未跟踪门禁
+  日志迁移根 gate-logs/ 保全后 rm -rf v2（**用户已批准**）。
+- **根冒烟全绿**（lead-switch-smoke.log，SWITCH_SMOKE_FAIL=0：lint/
+  format/typecheck/unit994/build:ui/build:ai/package48/docs:build；
+  format 首轮红=根资产入 oxfmt scope，忽略+格式化后复检绿）。
+  Husky 三钩子提交实战通过。
+- **候选版本 835559b**：changeset version 产出 **fit-ui 2.0.0-alpha.1 /
+  fit-ai 1.0.0-alpha.1**（changesets 消费移入 .changeset/pre/，pre 模式
+  保持）；changelog 标题改「本地候选，未发布 npm」。tracked 干净。
+- **全量 verify 在飞 vdivkikulw**：根目录 `pnpm verify`（无 env 默认
+  5303/5310），日志 **lead-final-verify.log**，末行 **VERIFY_EXIT=** 为准
+  （通知不可信）。预期 14/14：unit994/package48/treeshake29/e2e≈2772/
+  visual59/a11y294。**treeshake 首装 400s 超时噪音陷阱**：若红先清
+  node_modules/.cache/q02-ai-consumer 单独复跑。
+- **下一步按序**：①消费 verify（若红按陷阱清单定性复跑）；②pnpm pack
+  双包→tarball 产物检查（files/exports/peer：ai tarball peer 应为
+  ^2.0.0-alpha.1，workspace:^ 已替换）；③发布前检查清单落报告；④最终
+  验收报告 docs/superpowers/reports/I06-final-acceptance.md（含 PERF-01
+  处置+Q03 M1-M3 post-2.0 遗留清单）；⑤worktree 回收（q03/q04/r01，
+  分支存档 fit2/q03-perf@98ca275、fit2/q04-quality@39c54ee、
+  fit2/r01-release@aa159d4）；⑥PROGRESS/HANDOFF 收官。**禁推送禁 npm
+  发布禁部署；最终交付停留本地 fit2/integration。**
+- **PERF-01 判决（已定）**：71.9ms 改善在噪音区间，baseline 不更新，
+  Schwartzian 代码保留。**Q03 评审 M1/M2/M3 post-2.0 minor 落档**：
+  M1 v2 侧 4 场景后置负载自检；M2 中位数上中位/n=10 P95=max；M3 安装
+  失败清半残 node_modules。
+
+## 阶段 6 修复闭环+R01 合并全绿；裁决执行批次（历史，已执行完毕）
 
 - **修复门禁收口（lead-fix-d.log，FIX_D_FAIL=1 已定性闭环）**：format/unit
   **994**/perf 守卫 3/mobile **36 全绿**/visual **59 全绿（D6 零基准漂移）**；

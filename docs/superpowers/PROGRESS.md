@@ -2,22 +2,32 @@
 
 ## 当前阶段
 
-**阶段 6 修复闭环+三分支合并完毕：修复门禁 unit994/perf3/mobile36/
-visual59 全绿（D6 零基准漂移）；a11y 首轮 5 红=D3 字面值泄漏 dark，
-.dark 恢复 brand-1 引用后 q04-docs 12/12 复跑绿（全量 294 口径）。
-PERF-01 判决：71.9ms 改善在噪音区间，baseline 不更新，代码保留。
-修复三提交 f15e7c9/0273fdb/e916122。R01 零冲突合并 278e7ae+门禁
-MERGE_R01_FAIL=0（changeset status/docs:build/unit994/r01.spec48）。
-下一步：裁决执行批次（版本线 ai 1.0.0-alpha.0+可选 peer/BC-34 订正
-62→61 保留编号/矩阵 L170+L208 改判/R01 MINOR-1+2/icons ADR-004§6/
-PERF-01+Q03 M1-M3 落档——精确位置全在 HANDOFF 顶部节，材料已磁盘
-核实）→changeset status+treeshake+定向 e2e 回归→全量 verify 14 门禁
-（无 env 默认 5303/5310，预期 unit994/package48/treeshake29/e2e≈2772/
-visual59/a11y294）→I06（计划 L1608-1619，候选 tarball fit-ui
-2.0.0-alpha.1+fit-ai 1.0.0-alpha.1，禁推送禁发布）→worktree 回收+
-分支存档（q03@98ca275/q04@39c54ee/r01@aa159d4）。**
+**I06 最终切换+候选版本落盘，全量 verify 在飞：裁决执行三提交
+93490d1/a85b229/0067461（版本线/BC-34 订正 62→61/矩阵改判/MINOR-1+2/
+icons ADR 补记）+回归 ADJUDICATION_FAIL=0（unit994/treeshake29/
+r01.spec48）。peer 范围执行订正 workspace:^（字面量范围致 pnpm
+registry 解析失败，详见 HANDOFF）。最终切换 6c93d82（v2/ 1031 文件
+提升根目录、1.x 移除、CI/Husky/README/AGENTS 更新、commitlint .cjs、
+oxfmt 忽略非工作区资产）+根冒烟 SWITCH_SMOKE_FAIL=0（unit994/
+package48/build 双包/docs:build）。候选版本 835559b：fit-ui
+2.0.0-alpha.1 / fit-ai 1.0.0-alpha.1（changeset version，pre 模式保持，
+changelog 标「本地候选，未发布 npm」）。全量 verify 在飞 vdivkikulw
+（lead-final-verify.log，VERIFY_EXIT 为准，预期 14/14：unit994/
+package48/treeshake29/e2e≈2772/visual59/a11y294）。下一步：消费
+verify→pnpm pack 双包 tarball 产物检查→发布前检查→I06 最终验收报告
+（含 PERF-01 处置+Q03 M1-M3 post-2.0 遗留）→worktree 回收+分支存档
+（q03@98ca275/q04@39c54ee/r01@aa159d4）。禁推送禁发布禁部署。**
 
 ## 阶段 6 前情（历史）
+
+**修复闭环+三分支合并：修复门禁 unit994/perf3/mobile36/visual59 全绿
+（D6 零基准漂移）；a11y 首轮 5 红=D3 字面值泄漏 dark，.dark 恢复
+brand-1 引用后 q04-docs 12/12 复跑绿（全量 294 口径）。PERF-01 判决：
+71.9ms 改善在噪音区间，baseline 不更新，代码保留。修复三提交
+f15e7c9/0273fdb/e916122。R01 零冲突合并 278e7ae+门禁
+MERGE_R01_FAIL=0。Q03=abbc237、Q04=ee7464f。**
+
+## 阶段 6 早前前情（历史）
 
 **阶段 5B 正式验收通过：Q02 合并 306eb85 后全量 verify 14/14
 （5b-q02-verify.log，e2e 2688/2688 零 flaky/visual 31/a11y 212）。q02
