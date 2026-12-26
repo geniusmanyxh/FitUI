@@ -1,6 +1,15 @@
 # PROGRESS — FitUI 2.0 开发进度（Lead 维护）
 
-## 当前阶段
+## 当前阶段（Alpha.2 升级，2026-12-27 起）
+
+**U00 进行中**：按负责人方案《FitUI 2.0 组件库全面优化升级与后续开发计划》
+（归档 `docs/superpowers/plans/fitui-2.0-upgrade-plan.md`，基准 `625a4a4`）启动 Alpha.2
+（U00–U05 串行）。已建 `fit2/u00-integration` + `.worktrees/integration`；ADR-007、
+U00–U05 任务卡、TASKS 状态纠正、方案归档已落盘；基线命令后台执行中
+（`gate-logs/u00-baseline.log`）。下一步：U00 提交 → 建 `.worktrees/u01` → 派发 U01。
+禁推送禁发布禁部署；交付停留本地 `fit2/u00-integration`。
+
+## 阶段 6 收官（历史）
 
 **项目收官（2026-12-26）：I06 验收通过。第二轮全量 verify 14/14 绿
 （lead-final-verify2.log，VERIFY_EXIT=0：unit995/package48/treeshake29/

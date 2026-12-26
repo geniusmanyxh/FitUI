@@ -1,6 +1,18 @@
 # HANDOFF — FitUI 2.0 会话交接
 
-## 项目收官：I06 验收通过，交付停留本地（恢复必读）
+## Alpha.2 升级启动（2026-12-27，当前）
+
+- 负责人交付《FitUI 2.0 组件库全面优化升级与后续开发计划》，归档
+  `docs/superpowers/plans/fitui-2.0-upgrade-plan.md`；基准 `dev-vite8` @ `625a4a4`。
+- 本轮范围 Alpha.2：U00（基线/任务管理）→ U01（公开声明）→ U02（按需样式依赖）→
+  U03（文档示例/检查脚本）→ U04（Table 状态）→ U05（真实 tarball 消费验收），串行。
+- 集成分支 `fit2/u00-integration`，worktree `.worktrees/integration`；任务分支/工作树见
+  `docs/superpowers/tasks/U0*.md`；契约见 `docs/superpowers/decisions/ADR-007-alpha2-upgrade-contracts.md`。
+- 基线命令日志 `gate-logs/u00-baseline.log`（退出码逐条记录）。
+- 禁推送、禁 npm 发布、禁正式 tag、禁部署；不合并至 `dev-vite8`（除非负责人指示）。
+- 恢复必读：本文件 + PROGRESS 当前阶段 + ADR-007 + 任务卡 + 实际 git 状态。
+
+## 项目收官：I06 验收通过，交付停留本地（历史）
 
 - **第二轮全量 verify 14/14 绿**（gate-logs/lead-final-verify2.log，
   VERIFY_EXIT=0）：unit995/package48/treeshake29/e2e2772 过 108 跳过/
