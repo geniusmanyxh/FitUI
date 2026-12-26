@@ -1,6 +1,57 @@
 # HANDOFF — FitUI 2.0 会话交接
 
-## 阶段 6 评审×3 收口+Q03 已合并；Q03 合并门禁在飞（恢复必读）
+## 阶段 6 Q03/Q04 合并收口；D1-D6 修复已实施，修复门禁在飞（恢复必读）
+
+- **Q03 门禁收口**：treeshake 行1红=首装 400s 预算超时噪音（real-consumer.ts
+  L203-213，与 Q03-fix 先例同模式；行2重装 367s 过、perf 3/3 绿）。清
+  node_modules/.cache/q02-ai-consumer 后单独复跑 **29/29**
+  （lead-merge-q03-treeshake.log，GATE_EXIT=0）。Q03 合并 abbc237 闭环。
+- **Q04 合并 ee7464f**（零冲突 68 文件全新增）+ **门禁 MERGE_Q04_FAIL=0**
+  （lead-merge-q04.log：lint/format/typecheck/unit992/baseline-sha36/
+  visual59 全绿；mobile 31过5败、a11y 276过6败=EXPECTED_RED 与 D1-D6
+  立案分布完全一致）。
+- **D1-D6/Q04-M1/PERF-01 修复已实施（源码未提交，等门禁绿后提交）**：
+  - D1：progress/types.ts 增 ariaLabel?: string；progress.vue 解构默认
+    '进度'+根 div :aria-label；TDD 红→绿（progress.test.ts 新增 1 例含
+    attrs aria-labelledby 透传断言，17 例）。
+  - D5：use-outside-close.ts onDocumentClick 参数 Event，push/pop 对称
+    增删 pointerdown 监听；TDD 红→绿（新增 1 例）。
+  - D6：table.vue 新增 thStyle(column)={minWidth: normalizeSize(
+    column.minWidth ?? column.width)} 绑 th :style；colStyle/is-fit 不动
+    （fixed 布局忽略 th min-width）；TDD 红→绿（列宽例扩展 th 断言）。
+  - PERF-01：table.vue displayData Schwartzian map {row,v,s}，String()
+    每行至多一次，语义不变（既有排序用例覆盖）。
+  - D2：custom.css :root 与 .dark 各补 --vp-button-brand-{border,text,bg,
+    hover-*,active-*} 9 变量（bg/border #0f766e、text #fff、hover/active
+    #115e59）。
+  - D3：custom.css :root 补 --vp-code-color/--vp-code-link-color
+    #0d6963（dark 沿用 VP 默认 brand-1=#2dd4bf 达标，不覆）。
+  - D4：custom.css loading 与 source-status 均 text-3→text-2。
+  - Q04-M1：q04-mobile.spec.ts 间距豁免改圆-矩形（中心到其他目标 rect
+    clamp 距离 Math.hypot≥12，替换圆心距≥24）。
+  - 定向 TDD 81/81 绿；oxfmt 9 文件+lint/typecheck 0 错。
+- **修复门禁在飞 fnoqkzcaez**：Temp/fitui-6-lead/run-fix-d.sh，日志
+  **lead-fix-d.log**（format-check/unit 预期 **994**/perf 守卫3/mobile
+  预期 **36 全绿**/a11y 全量预期 **294 全绿**（含 q04-docs 占 5379）/
+  visual 59），env 5367/5377，沙箱外。以末行 **FIX_D_FAIL=** 为准
+  （完成通知不可信，前台阻塞 watch 或直接查日志）。
+- **下一步按序**：①消费修复门禁——visual 若红先核对是否 D6 table
+  advanced 基准漂移（按 5A/5B 先例：备份旧 PNG→删受影响 PNG→=missing
+  重生成→逐行判决落档）；a11y/mobile 若红核对修复点；②提交修复
+  （Conventional 中文，建议 fix(ui)/fix(docs)/test(e2e) 分提交）；
+  ③合并 R01（aa159d4）→门禁（changeset status/docs:build/r01.spec48/
+  unit，env 5368/5378；r01.spec 占 5379 须与其他 docs 测试错峰）；
+  ④裁决执行提交（版本线/BC 改判补录/BC-34 订正 62→61/R01 MINOR-1+2/
+  icons ADR-004§6/PERF-01 处置+Q03 M1-M3 post-2.0 落档，精确行号见下节）；
+  ⑤全量 verify 14 门禁（无 env 默认 5303/5310，预期 unit994/package48/
+  treeshake29/e2e≈2772/visual59/a11y294 全绿）；⑥I06（计划 L1608-1619）
+  +worktree 回收+分支存档（fit2/q03-perf@98ca275、fit2/q04-quality@
+  39c54ee、fit2/r01-release@aa159d4）。
+- **PERF-01 判决口径**：守卫仅比中位数退化>10%；修后 perf 若 table-sort
+  中位明显优于旧 run（74.6-79.1ms）可更新 tests/perf/baseline.json
+  （source/date/scenarios 同步新 run），否则仅落档。
+
+## 阶段 6 评审×3 收口+修复设计（历史参考，裁决行号仍有效）
 
 - **评审×3 全部 ACCEPTED_WITH_MINOR（0 major，全新独立代理，报告已提交各分支）**：
   - Q03 tip **98ca275**（评审代理 3d227e9d-8164-47ef-89d8-d6cafa36f98a）：

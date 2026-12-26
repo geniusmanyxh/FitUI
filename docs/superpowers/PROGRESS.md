@@ -2,19 +2,18 @@
 
 ## 当前阶段
 
-**阶段 6 评审×3 收口（Q03/Q04/R01 均 ACCEPTED_WITH_MINOR，0 major，报告
-已提交：98ca275/39c54ee/aa159d4）。Q03-fix 复跑全绿（treeshake 29/29+perf
-守卫 3/3）。合并预检四路交集全空；Q03 已合并 abbc237+gitignore 8346313
-（裁决⑥）。Q03 合并门禁：lint/format/typecheck/unit992/package48 全 PASS，
-treeshake/perf 在飞（lead-merge-q03.log 末行 MERGE_Q03_FAIL 为准；
-**完成通知不可信**——前台阻塞 watch-q03.sh 等待，详见 HANDOFF 教训）。
-Q04 合并门禁脚本已就绪 run-merge-q04.sh（a11y 除 q04-docs 预期 276过6败，
-口径已核）。D1-D6/Q04-M1/PERF-01/R01 裁决的变量名与行号已磁盘核实
-（HANDOFF 顶部节）。下一步：消费门禁→合并 Q04（39c54ee）→门禁→
-D1-D6 Lead 直修（TDD）+Q04-M1+PERF-01 廉价修→合并 R01（aa159d4）→
-裁决执行提交（版本线/BC 改判补录/BC-34 订正 62→61/R01 MINOR-1+2/
-icons ADR 补记）→全量 verify→I06。minor 裁决：Q03 M1-M3 post-2.0 落档；Q04 M1 修复期
-test-only 修；R01 MINOR-1/2 并入裁决提交。**
+**阶段 6 修复期：Q03 合并 abbc237 门禁收口（treeshake 行1红=首装超时
+噪音，清缓存复跑 29/29，perf 3/3）；Q04 零冲突合并 ee7464f+门禁
+MERGE_Q04_FAIL=0（visual59 绿、mobile 31过5败/a11y 276过6败=立案红
+完全一致）。D1-D6 Lead 直修+Q04-M1 test-only+PERF-01 Schwartzian 已
+实施（TDD 红 3→绿 81/81，lint/typecheck 0 错，源码未提交）。修复门禁
+在飞 fnoqkzcaez（run-fix-d.sh→lead-fix-d.log，末行 FIX_D_FAIL 为准；
+预期 unit994/perf3/mobile36 全绿/a11y294 全绿含 q04-docs/visual59，
+env 5367/5377 沙箱外）。下一步：消费门禁（visual 红先核 D6 漂移按先例
+判决）→提交修复→合并 R01（aa159d4）→门禁（env 5368/5378）→裁决执行
+提交（版本线/BC 改判补录/BC-34 订正 62→61/R01 MINOR-1+2/icons ADR/
+PERF-01 处置+Q03 M1-M3 落档）→全量 verify→I06+worktree 回收。
+详见 HANDOFF 顶部节。**
 
 ## 阶段 6 前情（历史）
 
