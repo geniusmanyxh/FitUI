@@ -1,0 +1,30 @@
+
+> fitui-v2-workspace@ test:treeshake H:\MyCodeSpace\FitUI\.worktrees\q04\v2
+> vitest run --config tests/package/vitest.config.ts tests/treeshake
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90mH:/MyCodeSpace/FitUI/.worktrees/q04/v2[39m
+
+(node:28932) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m tests/treeshake/ai-isolation.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 308245[2mms[22m[39m
+     [33m[2m✓[22m[39m tarball 清单：AI 依赖锁定具体版本，Core 零运行时依赖，exports 全部指向 dist [33m 26184[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 A：仅 Core 单组件（FitButton）→ 零 AI/Markdown/Shiki 残留 [33m 276404[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 B：仅 AI Bubble → 含 Markdown 不含其余 AI 组件与 Core，shiki 仅异步 chunk [33m 5654[2mms[22m[39m
+(node:2464) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m tests/treeshake/matrix.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 33114[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 1：自动导入单组件 A，B/C 零残留，主题标记仅 1 次 [33m 2930[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 2：子路径按需 A+B，C 零残留，主题去重仅 1 次 [33m 2880[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 3：未使用组件库时零残留（无 JS/CSS/主题泄漏） [33m 2871[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 4：异步 import probe-c 独立 chunk，首屏 JS/CSS 不含 C [33m 2910[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 5：单图标 check 在、close 零残留 [33m 2876[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 6：Resolver 返回路径可静态导入，JS 与 CSS 自动关联 [33m 2936[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 7：full 全量注册入口包含全部组件与样式，主题仍仅 1 次 [33m 2914[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 8：根入口纯 JS 再导出可静态摇树（按需样式走子路径/自动导入） [33m 2900[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m11 passed[39m[22m[90m (11)[39m
+[2m   Start at [22m 12:37:25
+[2m   Duration [22m 345.62s[2m (transform 144ms, setup 0ms, import 411ms, tests 341.36s, environment 0ms)[22m
+

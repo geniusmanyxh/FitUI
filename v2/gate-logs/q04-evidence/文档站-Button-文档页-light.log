@@ -1,0 +1,123 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: accessibility\docs\q04-docs.spec.ts >> 文档站 Button 文档页 light 无 serious/critical 无障碍违规
+- Location: ..\..\tests\accessibility\docs\q04-docs.spec.ts:88:5
+
+# Error details
+
+```
+Error: 存在 serious/critical 无障碍违规：color-contrast(serious)
+
+expect(received).toHaveLength(expected)
+
+Expected length: 0
+Received length: 1
+Received array:  [{"description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds", "help": "Elements must meet minimum color contrast ratio thresholds", "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI", "id": "color-contrast", "impact": "serious", "nodes": [{"all": [], "any": [[Object]], "failureSummary": "Fix any of the following:
+  Element has insufficient color contrast of 4.49 (foreground color: #0f766e, background color: #e7e9ec, font size: 9.2pt (12.25px), font weight: normal). Expected contrast ratio of 4.5:1", "html": "<code>'solid' | 'outline' | 'soft' | 'ghost' | 'text'</code>", "impact": "serious", "none": [], "target": ["table:nth-child(27) > tbody > tr:nth-child(2) > td:nth-child(3) > code"]}, {"all": [], "any": [[Object]], "failureSummary": "Fix any of the following:
+  Element has insufficient color contrast of 4.49 (foreground color: #0f766e, background color: #e7e9ec, font size: 9.2pt (12.25px), font weight: normal). Expected contrast ratio of 4.5:1", "html": "<code>'outline'</code>", "impact": "serious", "none": [], "target": ["tr:nth-child(2) > td:nth-child(4) > code"]}, {"all": [], "any": [[Object]], "failureSummary": "Fix any of the following:
+  Element has insufficient color contrast of 4.49 (foreground color: #0f766e, background color: #e7e9ec, font size: 9.2pt (12.25px), font weight: normal). Expected contrast ratio of 4.5:1", "html": "<code>'button' | 'submit' | 'reset'</code>", "impact": "serious", "none": [], "target": ["table:nth-child(27) > tbody > tr:nth-child(4) > td:nth-child(3) > code"]}, {"all": [], "any": [[Object]], "failureSummary": "Fix any of the following:
+  Element has insufficient color contrast of 4.49 (foreground color: #0f766e, background color: #e7e9ec, font size: 9.2pt (12.25px), font weight: normal). Expected contrast ratio of 4.5:1", "html": "<code>'button'</code>", "impact": "serious", "none": [], "target": ["table:nth-child(27) > tbody > tr:nth-child(4) > td:nth-child(4) > code"]}, {"all": [], "any": [[Object]], "failureSummary": "Fix any of the following:
+  Element has insufficient color contrast of 4.49 (foreground color: #0f766e, background color: #e7e9ec, font size: 9.2pt (12.25px), font weight: normal). Expected contrast ratio of 4.5:1", "html": "<code>boolean</code>", "impact": "serious", "none": [], "target": ["tr:nth-child(6) > td:nth-child(3) > code"]}, {"all": [], "any": [[Object]], "failureSummary": "Fix any of the following:
+  Element has insufficient color contrast of 4.49 (foreground color: #0f766e, background color: #e7e9ec, font size: 9.2pt (12.25px), font weight: normal). Expected contrast ratio of 4.5:1", "html": "<code>false</code>", "impact": "serious", "none": [], "target": ["tr:nth-child(6) > td:nth-child(4) > code"]}, {"all": [], "any": [[Object]], "failureSummary": "Fix any of the following:
+  Element has insufficient color contrast of 4.49 (foreground color: #0f766e, background color: #e7e9ec, font size: 9.2pt (12.25px), font weight: normal). Expected contrast ratio of 4.5:1", "html": "<code>boolean</code>", "impact": "serious", "none": [], "target": ["tr:nth-child(8) > td:nth-child(3) > code"]}, {"all": [], "any": [[Object]], "failureSummary": "Fix any of the following:
+  Element has insufficient color contrast of 4.49 (foreground color: #0f766e, background color: #e7e9ec, font size: 9.2pt (12.25px), font weight: normal). Expected contrast ratio of 4.5:1", "html": "<code>false</code>", "impact": "serious", "none": [], "target": ["tr:nth-child(8) > td:nth-child(4) > code"]}, {"all": [], "any": [[Object]], "failureSummary": "Fix any of the following:
+  Element has insufficient color contrast of 4.49 (foreground color: #0f766e, background color: #e7e9ec, font size: 9.2pt (12.25px), font weight: normal). Expected contrast ratio of 4.5:1", "html": "<code>FitColor</code>", "impact": "serious", "none": [], "target": ["table:nth-child(30) > tbody > tr:nth-child(2) > td:nth-child(3) > code"]}, {"all": [], "any": [[Object]], "failureSummary": "Fix any of the following:
+  Element has insufficient color contrast of 4.49 (foreground color: #0f766e, background color: #e7e9ec, font size: 9.2pt (12.25px), font weight: normal). Expected contrast ratio of 4.5:1", "html": "<code>boolean</code>", "impact": "serious", "none": [], "target": ["table:nth-child(30) > tbody > tr:nth-child(4) > td:nth-child(3) > code"]}, …], "tags": ["cat.color", "wcag2aa", "wcag143", "TTv5", "TT13.c", "EN-301-549", "EN-9.1.4.3", "ACT", "RGAAv4", "RGAA-3.2.1"]}]
+```
+
+# Test source
+
+```ts
+  1  | import { readFileSync } from 'node:fs'
+  2  | import { createRequire } from 'node:module'
+  3  | import type { Page } from '@playwright/test'
+  4  | import { expect } from '@playwright/test'
+  5  | 
+  6  | const require = createRequire(import.meta.url)
+  7  | // 显式 UTF-8 读取 axe-core 运行时源码，注入页面后执行。
+  8  | const axeSource = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf-8')
+  9  | 
+  10 | export type AxeImpact = 'minor' | 'moderate' | 'serious' | 'critical'
+  11 | 
+  12 | export interface AxeViolation {
+  13 |   id: string
+  14 |   impact?: AxeImpact | null
+  15 |   description: string
+  16 |   help: string
+  17 |   helpUrl: string
+  18 |   nodes: Array<{ target: Array<string | string[]>; html: string }>
+  19 | }
+  20 | 
+  21 | export interface AxeResults {
+  22 |   violations: AxeViolation[]
+  23 |   incomplete: AxeViolation[]
+  24 |   passes: unknown[]
+  25 |   inapplicable: unknown[]
+  26 | }
+  27 | 
+  28 | export interface RunAxeOptions {
+  29 |   /** 限定扫描的选择器集合；缺省扫描整个文档。 */
+  30 |   include?: string[]
+  31 |   /** 排除的选择器集合。 */
+  32 |   exclude?: string[]
+  33 |   /** 规则开关，如 { 'color-contrast': { enabled: true } }。 */
+  34 |   rules?: Record<string, { enabled: boolean }>
+  35 | }
+  36 | 
+  37 | interface AxeWindow {
+  38 |   axe: {
+  39 |     run: (context?: unknown, options?: unknown) => Promise<AxeResults>
+  40 |   }
+  41 | }
+  42 | 
+  43 | /** 将 axe-core 注入页面（幂等：已存在则跳过）。 */
+  44 | export async function injectAxe(page: Page): Promise<void> {
+  45 |   const present = await page.evaluate(() => 'axe' in window)
+  46 |   if (!present) {
+  47 |     await page.addScriptTag({ content: axeSource })
+  48 |   }
+  49 | }
+  50 | 
+  51 | /** 运行 axe-core 并返回原始结果。 */
+  52 | export async function runAxe(page: Page, options: RunAxeOptions = {}): Promise<AxeResults> {
+  53 |   await injectAxe(page)
+  54 |   return page.evaluate(async (opts) => {
+  55 |     const { axe } = window as unknown as AxeWindow
+  56 |     const hasContext =
+  57 |       (opts.include && opts.include.length) || (opts.exclude && opts.exclude.length)
+  58 |     const context = hasContext ? { include: opts.include, exclude: opts.exclude } : document
+  59 |     const runOptions = opts.rules ? { rules: opts.rules } : {}
+  60 |     return axe.run(context, runOptions)
+  61 |   }, options)
+  62 | }
+  63 | 
+  64 | /** 过滤出 serious/critical 级违规（任务卡禁止未处理的这两级）。 */
+  65 | export function seriousOrCritical(results: AxeResults): AxeViolation[] {
+  66 |   return results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')
+  67 | }
+  68 | 
+  69 | /**
+  70 |  * 断言页面不存在未处理的 serious/critical 无障碍违规。
+  71 |  * 返回完整结果以便调用方进一步检查 minor/moderate。
+  72 |  */
+  73 | export async function expectAccessible(
+  74 |   page: Page,
+  75 |   options: RunAxeOptions = {},
+  76 | ): Promise<AxeResults> {
+  77 |   const results = await runAxe(page, options)
+  78 |   const blocking = seriousOrCritical(results)
+  79 |   expect(
+  80 |     blocking,
+  81 |     `存在 serious/critical 无障碍违规：${blocking.map((v) => `${v.id}(${v.impact})`).join(', ')}`,
+> 82 |   ).toHaveLength(0)
+     |     ^ Error: 存在 serious/critical 无障碍违规：color-contrast(serious)
+  83 |   return results
+  84 | }
+  85 | 
+```
