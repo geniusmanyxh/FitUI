@@ -34,6 +34,32 @@
 - **评审错峰指令（③派发时）**：R01 评审复跑 r01.spec（占 5379）；Q04 评审
   复跑 a11y core/manual+mobile+visual，**跳过 q04-docs spec**（Lead 全量
   a11y 复跑已覆盖，证据 lead-q04-a11y.log）避免 5379 互撞。
+- **修复预研完成（本窗口，只读）**：
+  - **BC-34 已过时（裁决修正）**：textarea 原生 maxlength/minlength 早在
+    **ea495b5**（C05 评审期）恢复绑定——textarea.vue L190-191+单测
+    L101-121+docs textarea.md L6-7/L69-70 三处一致。#6 **无需代码修**，
+    裁决执行时仅订正 R01-breaking-changes.md BC-34 条目+§五.6+
+    R01-report.md L64-65 为「已恢复原生绑定，非破坏」。
+  - **D1**：progress.vue 根 div role=progressbar 无 aria-label；types.ts
+    无 label/ariaLabel prop→新增 ariaLabel?: string 默认「进度」，
+    aria-labelledby 经 attrs fallthrough 透传（labelledby 优先级天然高于
+    label）。
+  - **D2/D3**：docs custom.css :root 仅设 --vp-c-brand-1/2/3，未覆
+    --vp-button-brand-*（VP 默认派生致 hero 按钮 2.48）与 light 内联 code
+    色（4.49）→在 :root/.dark 补显式变量（#0f766e 级/#0d6963 级）。
+  - **D4**：custom.css L99-104 .fit-demo-frame__loading 用 --vp-c-text-3
+    →改 --vp-c-text-2（L141-151 source-status 同为 text-3，修时一并核对
+    Q04 红测口径）。
+  - **D5**：popover/use-outside-close.ts L29/L38 仅 click 监听→push/pop
+    对称补 pointerdown（handler 参数放宽为 Event，target 判定逻辑不变；
+    栈空移除两监听）。
+  - **D6**：table.vue colStyle（L103-105）min-width 落 `<col>`——auto
+    布局浏览器忽略 col 的 min-width，width:100% 压缩列致横向滚动永不生效
+    →minWidth 同步落到 th（inline style，auto 布局参与列最小宽度计算），
+    col width 保留；is-fit fixed 分支不动（style/index.css L21-23）。
+  - **PERF-01 归因线索**：displayData 排序比较器每对 String() 转换+
+    bodyRows（L166）每次排序重建全部 cell 对象+rowKeyOf 逐行解析——
+    修 D6 时同查，廉价优化=比较器预提取键值/缓存。
 
 ## 阶段 6 开发完成（历史，核验已过）
 
