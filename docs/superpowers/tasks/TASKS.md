@@ -46,7 +46,7 @@
 | ID  | 标题                              | 分支                 | Worktree                 | 依赖            | 阶段    | 状态        |
 | --- | --------------------------------- | -------------------- | ------------------------ | --------------- | ------- | ----------- |
 | U00 | 建立升级基线及任务管理            | fit2/u00-integration | .worktrees/integration   | —               | Alpha.2 | ACCEPTED    |
-| U01 | 修复发布包 TypeScript 声明        | fit2/u01-public-types | .worktrees/u01          | U00             | Alpha.2 | BACKLOG     |
+| U01 | 修复发布包 TypeScript 声明        | fit2/u01-public-types | .worktrees/u01          | U00             | Alpha.2 | ACCEPTED    |
 | U02 | 修复按需样式与依赖关系            | fit2/u02-style-deps  | .worktrees/u02           | U01             | Alpha.2 | BACKLOG     |
 | U03 | 修复文档示例复制与文档质量检查    | fit2/u03-doc-examples | .worktrees/u03          | U01、U02        | Alpha.2 | BACKLOG     |
 | U04 | 修复 FitTable 核心状态管理        | fit2/u04-table-state | .worktrees/u04           | U00             | Alpha.2 | BACKLOG     |
