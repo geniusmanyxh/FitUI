@@ -167,7 +167,7 @@ registerIcons、getRegisteredIcon；另有 6 个 FitAi*（`packages/ai`，无旧
 | 3   | type variants           | progress.test.ts:L124「环形」+ L146「仪表盘」                  | 破坏替代：dashboard 简化无刻度指针             |
 | 4   | status variants         | progress.test.ts:L84「status 类切换」                          | 等价（exception 保留）                         |
 | 5   | stroke width            | progress.test.ts:L139-142「strokeWidth=10→track stroke-width」 | 等价                                           |
-| 6   | text inside             | progress.test.ts:L75「textInside」                             | 等价                                           |
+| 6   | text inside             | progress.test.ts:L75「textInside」                             | 破坏替代：textInside 受 showText 约束（BC-23，Lead 改判） |
 | 7   | show text               | progress.test.ts:L50「showText=false 隐藏文本」                | 等价                                           |
 | 8   | custom color            | progress.test.ts:L95「color 字符串」                           | 等价                                           |
 | 9   | gradient colors         | progress.test.ts:L102「color 数组按百分比取段」                | 等价（旧即按段取色）                           |
@@ -175,6 +175,10 @@ registerIcons、getRegisteredIcon；另有 6 个 FitAi*（`packages/ai`，无旧
 | 11  | circle width            | progress.test.ts:L124「环形…宽度」                             | 等价                                           |
 | 12  | default slot            | progress.test.ts:L64「default 插槽覆盖显示文本」               | 等价                                           |
 | 13  | click event             | progress.test.ts:L178                                          | 等价                                           |
+
+> 附注（Lead 改判）：#6 text inside 原判「等价」，因 2.0 `textInside` 受
+> `showText` 约束（C02-report 披露，R01-breaking-changes BC-23）改判
+> 「破坏替代」。以本附注披露，不新增用例行，332 条计数不变。
 
 ### 8. FCard → card（6 条，C03）
 
@@ -205,7 +209,7 @@ registerIcons、getRegisteredIcon；另有 6 个 FitAi*（`packages/ai`，无旧
 | --- | ------------------------- | ------------------------------------------------- | ---------------------------------- |
 | 1   | mount with default        | skeleton.test.ts:L10                              | 等价                               |
 | 2   | loading prop              | skeleton.test.ts:L18                              | 等价                               |
-| 3   | type variants             | skeleton.test.ts:L24                              | 等价                               |
+| 3   | type variants             | skeleton.test.ts:L24                              | 破坏替代：custom/image 语义 + Item 变体尺寸（BC-25，Lead 改判） |
 | 4   | rows prop                 | skeleton.test.ts:L34                              | 等价                               |
 | 5   | animated prop             | skeleton.test.ts:L40                              | 等价                               |
 | 6   | avatar prop               | skeleton.test.ts:L49                              | 等价                               |
@@ -214,6 +218,11 @@ registerIcons、getRegisteredIcon；另有 6 个 FitAi*（`packages/ai`，无旧
 | 9   | default slot              | skeleton.test.ts:L72                              | 等价                               |
 | 10  | template slot             | skeleton.test.ts:L83                              | 等价                               |
 | 11  | click event               | skeleton.test.ts:L91                              | 等价                               |
+
+> 附注（Lead 改判）：#3 type variants 原判「等价」，因 C03-report 明确
+> custom/image 语义破坏性变更 + SkeletonItem 变体尺寸不等价（p/h3/h1/caption）
+> 改判「破坏替代」（R01-breaking-changes BC-25）。以本附注披露，不新增
+> 用例行，332 条计数不变。
 
 ### 11. FResult → result（10 条，C03）
 

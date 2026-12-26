@@ -52,8 +52,9 @@ CJS→ESM、手动全局样式→自动关联）。
 
 ## 四、BREAKING CHANGE 汇总统计
 
-`reports/R01-breaking-changes.md`：**BC-01 ~ BC-62 共 62 项** =
-环境与分发 7（BC-01~07）+ 全局 API 约定 4（BC-08~11）+ 组件级 51（BC-12~62）。
+`reports/R01-breaking-changes.md`：**编号 BC-01 ~ BC-62，BC-34 经 Lead 裁决
+订正撤销后有效 61 项** = 环境与分发 7（BC-01~07）+ 全局 API 约定 4（BC-08~11）+
+组件级 50（BC-12~62，BC-34 撤销）。编号保留不重排。
 每项含影响组件、旧用法→新用法代码对照、来源报告引用。
 
 与 Q01 矩阵交叉审计差异清单（报告 §五，共 13 条，交 Lead 裁决）要点：
@@ -61,8 +62,8 @@ CJS→ESM、手动全局样式→自动关联）。
 - **2 条实质判决不一致**（矩阵标「等价」、任务报告披露行为差异，清单按报告收录）：
   C02 progress `textInside` 受 `showText` 约束（BC-23）、C03 skeleton
   custom/image 语义与 SkeletonItem 变体尺寸（BC-25）。建议矩阵改判「破坏替代」。
-- **1 条留 Lead 决策**：C05 textarea 原生 `maxlength`/`minlength` 解绑（BC-34），
-  是否恢复原生绑定以对齐 Input 与旧语义。
+- **1 条已裁决订正**：C05 textarea 原生 `maxlength`/`minlength` 已由 ea495b5
+  恢复绑定（三处一致），BC-34 订正撤销不计入（总数 62→61，编号保留）。
 - 其余为「任务报告披露、矩阵用例未覆盖」的补录（C02/C04/C06/C07/C09/C10/C11
   移除类与行为收紧项），无方向性矛盾；C09-review MAJOR-1 已修复不构成变更、
   Q01 §四 O-1/O-2/O-3 为实现/环境观察项，均不收录（理由见清单 §五.12/13）。
@@ -79,21 +80,35 @@ CJS→ESM、手动全局样式→自动关联）。
 - `fit-ui-2-0-vapor.md`：`@geniusmanyxh/fit-ui: major`，正文含 BREAKING CHANGE
   摘要与迁移指南链接；`fit-ai-independent-line.md`：`@geniusmanyxh/fit-ai: major`，
   独立版本线首发说明。
-- `pnpm exec changeset status`（cwd `v2/`，@changesets/cli 3.2.0 Lead 预装）：
+- `pnpm exec changeset status --verbose`（cwd `v2/`，@changesets/cli 3.2.0
+  Lead 预装；§5.2 裁决执行后复跑实录）：
 
 ```text
 🦋 changeset v3.2.0
+Package @geniusmanyxh/fit-ai must depend on the current version of @geniusmanyxh/fit-ui: 2.0.0-alpha.0 vs ^2.0.0-alpha.1
 Packages to be bumped:
 - major
-  - @geniusmanyxh/fit-ai -> 2.0.0-alpha.1
+  - @geniusmanyxh/fit-ai -> 1.0.0-alpha.1
+    - .changeset/fit-ai-independent-line.md
   - @geniusmanyxh/fit-ui -> 2.0.0-alpha.1
+    - .changeset/fit-ui-2-0-vapor.md
 exit=0
 ```
+
+  提示行系 changesets 对 workspace 当前版（2.0.0-alpha.0）不在可选 peer 范围
+  `^2.0.0-alpha.1` 内的告知（exit=0 非错误）；I06 `changeset version` 产出
+  2.0.0-alpha.1 后自然对齐。
 
 证据：`v2/gate-logs/R01-changeset-status.log`。**未执行 version/publish**
 （候选版本由 Lead I06 执行；禁 npm 发布）。
 
-### 5.2 fit-ai 版本线差异立案（禁自行改 version，交 Lead 裁决）
+### 5.2 fit-ai 版本线差异立案（已裁决执行：方案 1+2+3，Lead 提交 93490d1）
+
+> **裁决结果**：采纳方案 1（version → 1.0.0-alpha.0）+ 方案 2（changeset 不动，
+> status 复跑 fit-ai → 1.0.0-alpha.1 已验证）+ 方案 3（可选 peer
+> `@geniusmanyxh/fit-ui: ^2.0.0-alpha.1` + peerDependenciesMeta.optional）。
+> treeshake 回归见 Lead 裁决执行门禁日志；changelog info 框已改「已裁决执行」。
+> 以下原文保留作立案记录。
 
 现状：两包 `package.json` 骨架版本均为 `2.0.0-alpha.0`；计划 16.2 要求
 fit-ai 走独立 **1.0.0** 线（1.0.0-alpha.1 → … → 1.0.0）。pre 模式下 major
@@ -151,6 +166,9 @@ info 框披露）。对齐方案（改动清单，Lead 裁决后执行）：
 `registerIcons`）」如实落盘，并标注公开数据集决策留待 minor（本节立案）。
 Lead 裁决后由 Lead 落盘 ADR-004 补记；若裁决改为发布，迁移指南该节随
 I06 后续 minor 任务更新。
+
+> **裁决结果（已执行）**：采纳建议——2.0.0 维持自备 FitIconData，不发布
+> 公开数据集；是否发布留 post-2.0 minor 决策。ADR-004 §6 补记已落盘。
 
 ## 六、测试证据（实际执行，cwd `v2/`，LANG/LC_ALL=en_US.UTF-8）
 
@@ -239,10 +257,12 @@ r01.spec 4 用例覆盖：迁移页可达 + 侧边栏入口 + 8 个必备章节 
 
 1. **Vue 3.6 预发布**：仅交付本地候选版本，`vue: ^3.6.0-rc.20` 门槛已在
    迁移指南/更新日志 warning 框披露；正式公开发布由项目负责人决定。
-2. **fit-ai 版本线不一致**：待 Lead 按 §5.2 裁决执行（R01 未改 version）。
-3. **icons 公开数据集**：待 Lead 按 §5.3 裁决；ADR 补记由 Lead 落盘。
-4. **BC 差异清单 13 条**（`R01-breaking-changes.md` §五）：2 条矩阵判决
-   改判建议 + 1 条 textarea 原生约束决策 + 补录确认，交 Lead。
+2. **fit-ai 版本线不一致**：已裁决执行（§5.2 方案 1+2+3，Lead 提交 93490d1）。
+3. **icons 公开数据集**：已裁决——2.0.0 维持自备 FitIconData 不发布公开数据集，
+   是否发布留 post-2.0 minor；ADR-004 §6 补记已由 Lead 落盘。
+4. **BC 差异清单 13 条**（`R01-breaking-changes.md` §五）：已裁决执行——
+   2 条矩阵判决改判「破坏替代」（矩阵 §二.7#6 / §二.10#3，表下附注披露）+
+   textarea BC-34 订正撤销（ea495b5，总数 62→61）+ 其余补录确认接受。
 5. 本任务破坏性变更：无（纯文档/版本管理设施；所汇总的 62 项 BC 为 2.0
    各任务已合并变更的清单化，非 R01 新引入）。
 6. 依赖：Q01 矩阵（已合并）、全部组件任务报告（已合并）、@changesets/cli

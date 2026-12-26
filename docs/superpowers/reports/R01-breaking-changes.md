@@ -5,7 +5,9 @@
 逐项编号（BC-xx）+ 影响组件 + 旧用法→新用法代码对照 + 来源引用。
 与 Q01 矩阵不一致 / 矩阵未覆盖处集中列于 §五 差异清单，交 Lead 裁决。
 
-统计：**BC-01 ~ BC-62 共 62 项**（环境与分发 7 + 全局 API 约定 4 + 组件级 51）。
+统计：**编号 BC-01 ~ BC-62，其中 BC-34 经 Lead 裁决订正撤销（见该条目），
+有效破坏性变更共 61 项**（环境与分发 7 + 全局 API 约定 4 + 组件级 50）。
+编号保留不重排，BC-34 保留条目仅作订正记录。
 矩阵 332 条用例覆盖的破坏项全部收录；报告披露但矩阵用例未覆盖的破坏项以
 「来源：Cxx-report」补录（差异清单逐条标注）。
 
@@ -281,20 +283,23 @@
   清空传真实旧值。依赖旧事件频次的逻辑需复核。
 - 来源：矩阵 §二.17#8；C05-report §三（缺陷修正型行为变更）。
 
-### BC-34 Textarea：不再绑定原生 `maxlength`/`minlength`
+### BC-34 Textarea：原生 `maxlength`/`minlength`（已订正撤销，不计入破坏性变更）
 
 - 影响：FitTextarea。
-- 旧：原生属性硬限制输入（`FTextarea/index.vue` L11-12）。
-- 新：不绑定原生属性，超长仅标 `is-invalid` + `aria-invalid`（与 FitInput 仍绑定原生
-  的行为不一致，是否对齐由 Lead 决策）。
-- 来源：C05-review minor-A（C05-report §三漏列，docs/components/textarea.md 已披露；见 §五-6）。
+- **订正（Lead 裁决）**：ea495b5 已恢复原生 `maxlength`/`minlength` 绑定——
+  textarea.vue L190-191 + 单测 L101-121 + docs/components/textarea.md L6-7/L69-70
+  三处一致，与 1.x 原生硬限制语义相同，**非破坏**。原条目基于 C05-review
+  时点的旧快照，已过时。
+- 编号保留不重排；本条不计入统计（总数 62→61）。
+- 来源：C05-review minor-A（已过时）；订正依据 ea495b5（见 §五-6）。
 
 ### BC-35 Dialog（原 FModal）：`modelValue` → `v-model:open`
 
 - 影响：FitDialog。
 - 旧：`<FModal v-model="show" />`
 - 新：`<FitDialog v-model:open="show" />`（新增 `open` 与 `close(reason)` 事件：
-  close-button / overlay / escape；面板新增 role=dialog + 焦点圈定）。
+  close-button / overlay / escape / confirm / cancel 五种，见 dialog/types.ts；
+  面板新增 role=dialog + 焦点圈定）。
 - 来源：矩阵 §二.19#1；C06-report 破坏性变更 1/5。
 
 ### BC-36 Drawer：`visible` → `v-model:open`；尺寸档位 `small/large` → `sm/lg`
@@ -539,9 +544,10 @@
    （p/h3/h1/caption）。本清单按报告收录（BC-25）；建议矩阵改判并补行。
 5. **C04 校验规则 type 变更矩阵未覆盖**：enum/hex 删除、number min/max 数值比较
    （BC-30），旧用例无对应行；以 C04-report 破坏性变更 7 为准。
-6. **C05 textarea 原生 maxlength/minlength 解绑**：C05-review minor-A 指出报告 §三
-   漏列、矩阵亦无行；docs/components/textarea.md 已披露。本清单收录为 BC-34，
-   **是否恢复原生绑定以对齐 Input 与旧语义，留 Lead 决策**。
+6. **C05 textarea 原生 maxlength/minlength 解绑（已裁决订正）**：C05-review
+   minor-A 基于旧快照；ea495b5 已恢复原生绑定（textarea.vue L190-191 + 单测
+   L101-121 + docs textarea.md L6-7/L69-70 三处一致）。**BC-34 订正撤销，
+   不计入破坏性变更（总数 62→61），编号保留不重排**。
 7. **C06 vLoading 指令形态矩阵未覆盖**：矩阵 loading 仅 4 条组件用例，无指令行；
    以 C06-report 破坏性变更 4（ADR-005 §4）为准（BC-37）。
 8. **C07 移除类清单矩阵未覆盖**：tooltip rawContent/maxWidth/popperClass/persistent

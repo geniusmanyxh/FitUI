@@ -22,5 +22,6 @@ BREAKING CHANGE: 基础组件库全面重构，43 个原公开导出全部迁移
   `vLoading` 函数指令。
 - AI 能力拆出至独立包 `@geniusmanyxh/fit-ai`（独立版本线）。
 
-全部破坏性变更逐项编号（BC-01~62）与旧→新代码对照见
+全部破坏性变更逐项编号（BC-01~62，其中 BC-34 经订正撤销，有效 61 项，编号保留）
+与旧→新代码对照见
 `docs/superpowers/reports/R01-breaking-changes.md`（仓库内报告，不随文档站发布）。

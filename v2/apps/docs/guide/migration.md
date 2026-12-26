@@ -118,7 +118,8 @@ import { FitAiChat } from '@geniusmanyxh/fit-ai'
 ### 特例改名：`FModal` → `FitDialog`
 
 除改名外，显隐控制由 `v-model` 改为 `v-model:open`，新增 `close(reason)` 事件
-（close-button / overlay / escape），面板具备 `role="dialog"` 与焦点圈定：
+（close-button / overlay / escape / confirm / cancel 五种），面板具备
+`role="dialog"` 与焦点圈定：
 
 ```vue
 <!-- 1.x -->
@@ -468,8 +469,9 @@ import '@geniusmanyxh/fit-ui/theme'
 
 ## 已知破坏性变更
 
-全部破坏性变更已逐项编号汇总为 **BC-01 ~ BC-62 共 62 项**（环境与分发 7 +
-全局 API 约定 4 + 组件级 51），每项附影响组件、旧→新代码对照与来源引用，见
+全部破坏性变更已逐项编号汇总为 **编号 BC-01 ~ BC-62、有效 61 项**（BC-34 经
+订正撤销，编号保留不重排；环境与分发 7 + 全局 API 约定 4 + 组件级 50），
+每项附影响组件、旧→新代码对照与来源引用，见
 `docs/superpowers/reports/R01-breaking-changes.md`（仓库内报告，不随文档站发布）；
 用例级权威判决见 `docs/superpowers/reports/Q01-migration-matrix.md`（332 条）。
 
