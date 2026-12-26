@@ -1,0 +1,47 @@
+{
+  "source": "apps/benchmark/results/2026-12-26T03-06-51-741Z.json",
+  "date": "2026-12-26T03:06:51.741Z",
+  "environment": {
+    "node": "v24.12.0",
+    "platform": "win32 10.0.26300",
+    "cpu": "AMD Ryzen AI 9 365 w/ Radeon 880M              ",
+    "cores": 20,
+    "totalMemGB": 31.12,
+    "browser": "chromium 161.0.8219.4",
+    "vue": "3.6.0-rc.20"
+  },
+  "methodology": {
+    "warmup": 3,
+    "runs": 10,
+    "animationsDisabled": true,
+    "fontsAwaited": true,
+    "deterministicData": true
+  },
+  "threshold": 0.1,
+  "scenarios": {
+    "button-mount": {
+      "medianMs": 14
+    },
+    "button-update": {
+      "medianMs": 15.3
+    },
+    "input-update": {
+      "medianMs": 7.9
+    },
+    "table-render": {
+      "medianMs": 68.5
+    },
+    "table-sort": {
+      "medianMs": 110.7
+    },
+    "bubble-list": {
+      "medianMs": 46.9
+    },
+    "streaming": {
+      "medianMs": 42.5
+    },
+    "dialog-cycle": {
+      "medianMs": 4.4
+    }
+  }
+}

@@ -1,0 +1,7 @@
+[legacy] button-mount: median=38.9ms p95=62.8ms
+[legacy] button-update: median=33ms p95=40.7ms
+[legacy] input-update: median=25ms p95=47.3ms
+[legacy] table-render: median=100.2ms p95=136ms
+[legacy] table-sort: median=69.3ms p95=71.5ms
+[legacy] dialog-cycle: median=60.5ms p95=62.4ms
+结果已写入 H:\MyCodeSpace\FitUI\.worktrees\q03\v2\apps\benchmark\results（2026-12-26T03-12-39-143Z.json / legacy-latest.json）
