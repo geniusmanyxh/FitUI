@@ -139,3 +139,11 @@ dist
 
 # FitUI 2.0 多智能体独立 Worktree（手工管理，统一放置于此）
 .worktrees/
+
+# FitUI 2.0 工作区（原 v2/.gitignore，最终切换后并入根）
+test-results/
+apps/benchmark/results/
+playwright-report/
+blob-report/
+*.local
+.DS_Store

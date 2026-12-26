@@ -5,11 +5,15 @@
 架构决策：`docs/superpowers/decisions/`；进度：`docs/superpowers/PROGRESS.md`；
 交接：`docs/superpowers/HANDOFF.md`；任务卡：`docs/superpowers/tasks/`。
 
+> **I06 最终切换（已执行）**：`v2/` 已提升为仓库根目录，工作区根即仓库根；
+> 1.x 源码保留在 `dev-vite8` 分支与 Git 历史。本文件中历史任务卡路径若含
+> `v2/` 前缀，均按去掉前缀后的根目录路径理解。
+
 ## 一、角色与权限
 
 - Lead（集成负责人）：任务分派、架构决策、公共配置、依赖与锁文件、串行 `--no-ff` 合并、阶段验收。
 - 开发/评审智能体：最多 3 名并行，各持独立任务编号、分支、worktree，只在任务卡 `allowed_paths` 内修改文件。
-- 只有 Lead 可以修改：仓库根配置、`v2/package.json`、`pnpm-lock.yaml`、`pnpm-workspace.yaml`、
+- 只有 Lead 可以修改：仓库根配置、根 `package.json`、`pnpm-lock.yaml`、`pnpm-workspace.yaml`、
   公共 tsconfig、`.github/workflows`、`.husky`、`AGENTS.md`、任务清单与架构规范。
 - 新增依赖走申请制：向 Lead 报告包名、版本、用途、替代方案，由 Lead 统一安装并提交锁文件。
 - 禁止推送远程、发布 npm、部署线上（需项目负责人授权）。
@@ -24,7 +28,7 @@ jsdom 31.3.0 · oxlint 1.99.0 · oxfmt 0.84.0 · @playwright/test 1.66.1 ·
 axe-core 4.14.1 · @changesets/cli 3.2.0。Node 24 / pnpm 10.27.0。
 
 - 本环境 `pnpm install` 默认 frozen-lockfile；只有 Lead 改依赖时用 `--no-frozen-lockfile`。
-- 各 worktree 在 `v2/` 内独立 `pnpm install`，独立 node_modules/产物/缓存，禁止链接共享 node_modules。
+- 各 worktree 在其根目录独立 `pnpm install`，独立 node_modules/产物/缓存，禁止链接共享 node_modules。
 
 ## 三、Vapor 强制规范（计划第三章）
 
@@ -33,9 +37,9 @@ axe-core 4.14.1 · @changesets/cli 3.2.0。Node 24 / pnpm 10.27.0。
   解析 `slots.default()` VNode、`globalProperties`、`this`、VDOM 指令对象、发布包内 `vaporInteropPlugin`。
 - 禁止为通过测试/构建隐式引入 VDOM 互操作或退回 Vue 3.5。
 - **陷阱 1（ADR-001 第 3 条）**：Vapor `defineModel` 赋值后同步读回旧值。
-  组件内必须用本地变量承载下一个值再 emit，参见 `v2/tests/fixtures/vapor-probe/src/probe.vue`。
+  组件内必须用本地变量承载下一个值再 emit，参见 `tests/fixtures/vapor-probe/src/probe.vue`。
 - **陷阱 2（ADR-001 第 2 条）**：vue 的 Node 入口不含 Vapor API。单测必须走
-  `v2/vitest.config.ts` 中 vue+@vue 全链 esm-bundler alias + `deps.inline`，此配置不得回退。
+  根 `vitest.config.ts` 中 vue+@vue 全链 esm-bundler alias + `deps.inline`，此配置不得回退。
 - **陷阱 3（ADR-001 第 8 条）**：unplugin-vue-components 32.1.0 对 Vapor 模板自动导入不兼容
   （Vapor codegen 生成 `createAssetComponent("Name")`，unplugin 的 resolveComponent 正则永不命中）。
   Vapor 自动导入必须用 P01 自研 enforce:pre SFC 源码级插件；unplugin 仅可用于 VDOM 消费侧。
@@ -121,9 +125,9 @@ Hover/Active/Focus/Disabled/Loading、键盘与无障碍、生命周期清理、
 
 - Conventional Commits + 中文描述：`<type>(<scope>): <中文描述>`，标题 ≤100 字符，scope 小写短横线。
 - 类型：feat/fix/refactor/perf/style/test/docs/build/ci/chore/revert；破坏性变更带 `BREAKING CHANGE`。
-- 提交前：`git status --short`、`git diff --check`，v2/ 内 `pnpm lint && pnpm format:check && pnpm typecheck`
+- 提交前：`git status --short`、`git diff --check`，工作区根 `pnpm lint && pnpm format:check && pnpm typecheck`
   及本任务单测。只暂存任务范围文件，禁止 `git add .`；禁止提交产物/缓存/调试日志。
-- 证据归档例外（Lead 制度化，D03/Q01/D04/A03 先例）：`v2/gate-logs/` 下只读门禁
+- 证据归档例外（Lead 制度化，D03/Q01/D04/A03 先例）：`gate-logs/` 下只读门禁
   证据（`*.log` 日志与 `*.sha` 幂等哈希清单）允许任务代理 `git add -f` 归档**本任务
   产生**的证据；禁改/禁删他人证据，除此之外产物/缓存/调试日志一律禁提交。
 - oxfmt 注意：新文件先 `pnpm exec oxfmt <file>` 格式化再跑 format:check。

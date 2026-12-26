@@ -1,3 +1,30 @@
 packages:
-  # all packages in subdirs of packages/ and components/
-  - 'packages/**'
+  - apps/*
+  - packages/*
+  - internal/*
+  - tests/fixtures/*
+
+# 统一版本目录：所有工作区包通过 catalog: 引用，禁止各包自行升级。
+# 版本变更由 Lead 统一修改并提交锁文件（阶段 0 技术验证结论见
+# docs/superpowers/decisions/ADR-001-toolchain-versions.md）。
+catalog:
+  '@types/node': 24.19.5
+  vue: 3.6.0-rc.20
+  '@vue/compiler-sfc': 3.6.0-rc.20
+  vite: 8.4.5
+  '@vitejs/plugin-vue': 6.1.2
+  typescript: 5.9.3
+  vue-tsc: 3.4.4
+  vitest: 4.1.12
+  '@vitest/coverage-v8': 4.1.12
+  jsdom: 31.3.0
+  unplugin-vue-components: 32.1.0
+  oxlint: 1.99.0
+  oxfmt: 0.84.0
+  '@playwright/test': 1.66.1
+  '@changesets/cli': 3.2.0
+  axe-core: 4.14.1
+  vitepress: 2.0.0-alpha.21
+  # 阶段 5 AI 依赖（仅 packages/ai 消费，ADR-006 §3；markdown-it 15 自带类型）
+  markdown-it: 15.2.1
+  shiki: 4.8.2

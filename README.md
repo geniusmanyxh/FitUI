@@ -1,154 +1,92 @@
 # FitUI
 
 <p align="center">
-  <img src="https://img.shields.io/npm/v/@geniusmanyxh/fit-ui?color=3b82f6&label=npm" alt="npm version" />
-  <img src="https://img.shields.io/npm/dm/@geniusmanyxh/fit-ui?color=22c55e" alt="npm downloads" />
+  <img src="https://img.shields.io/badge/vue-3.6%20vapor-42b883" alt="vue vapor" />
+  <img src="https://img.shields.io/badge/vite-8-646cff" alt="vite 8" />
   <img src="https://img.shields.io/github/license/geniusmanyxh/FitUI?color=eab308" alt="license" />
-  <img src="https://img.shields.io/github/stars/geniusmanyxh/FitUI?style=social" alt="stars" />
 </p>
 
 <p align="center">
-  基于 Vue 3 + Vite + UnoCSS 的现代化 UI 组件库
-</p>
-
-<p align="center">
-  <a href="http://fitui.itbooks.work">📖 在线文档</a> | 
-  <a href="https://geniusmanyxh.github.io/FitUI">🌐 GitHub Pages</a>
+  基于 Vue 3.6 Vapor + Vite 8 的现代化 UI 组件库（FitUI 2.0，深海青设计系统）
 </p>
 
 ---
 
-## ✨ 特性
+## 特性
 
-- 🚀 **现代化技术栈** - 基于 Vue 3、Vite、UnoCSS 构建
-- 📦 **按需引入** - 支持 Tree Shaking，只打包使用的组件
-- 🎨 **灵活主题** - 支持自定义主题配置
-- 💪 **TypeScript** - 完整的类型定义支持
-- 🧪 **单元测试** - 使用 Vitest 保证组件质量
-- 📝 **规范化** - 代码风格统一，遵循最佳实践
-- 🌍 **双格式导出** - 同时支持 ESM 和 CJS
+- **纯 Vapor 渲染**：组件一律 `<script setup lang="ts" vapor>`，应用使用 `createVaporApp`，无 VDOM 运行时开销。
+- **双包拆分**：基础组件 `@geniusmanyxh/fit-ui` 与 AI 组件 `@geniusmanyxh/fit-ai` 独立版本线，AI 包零 Core 运行时依赖。
+- **深海青设计系统**：`--fit-*` 设计令牌，明暗主题 `[data-fit-theme]`，`FitConfigProvider` 全局配置。
+- **按需消费**：仅 ESM；组件样式自动关联（子路径 `style.css` + 自动导入插件 / `FitUIResolver` / `FitAiResolver`）；主题显式引入 `@geniusmanyxh/fit-ui/theme`。
+- **TypeScript**：strict 模式，完整类型定义与中文 JSDoc。
+- **质量门禁**：单元 / 真实浏览器 e2e（Chromium、Firefox、WebKit）/ 视觉回归 / axe 无障碍 / 移动端 / 性能基准 / Tree Shaking 真实消费验证。
 
-## 📦 快速开始
+## 版本说明
 
-### 安装
+FitUI 2.0 目前处于 **alpha 预发布阶段**：上游 Vue 3.6 仍为预发布版本
+（`vue: ^3.6.0-rc.20`），现阶段仅交付本地候选版本，**尚未发布 npm**。
+1.x 稳定版文档见 <http://fitui.itbooks.work>；1.x 源码保留在 `dev-vite8` 分支与 Git 历史中。
+
+## 快速开始
 
 ```bash
-# npm
-npm install @geniusmanyxh/fit-ui
-
-# yarn
-yarn add @geniusmanyxh/fit-ui
-
-# pnpm
 pnpm add @geniusmanyxh/fit-ui
+# AI 组件（可选，独立包）
+pnpm add @geniusmanyxh/fit-ai
 ```
 
-### 使用
-
 ```vue
-<script setup lang="ts">
-import { FButton, useMessage } from '@geniusmanyxh/fit-ui'
-import '@geniusmanyxh/fit-ui/style.css'
-
-const { success } = useMessage()
+<script setup lang="ts" vapor>
+import { FitButton } from '@geniusmanyxh/fit-ui'
 </script>
 
 <template>
-  <FButton type="primary" @click="success('Hello FitUI!')">
-    点击我
-  </FButton>
+  <FitButton color="primary">你好 FitUI 2.0</FitButton>
 </template>
 ```
 
-更多详情请查看 [完整文档](http://fitui.itbooks.work)
+```ts
+// main.ts —— 应用入口必须使用 Vapor
+import { createVaporApp } from 'vue'
+import App from './App.vue'
+import '@geniusmanyxh/fit-ui/theme'
 
-## 📚 组件
-
-- **FButton** - 按钮组件
-- **FIcon** - 图标组件
-- **FMessage** - 消息提示
-- **FTag** - 标签组件
-- **FToolTip** - 工具提示
-- **FCodeBlock** - 代码块
-
-## 🏗️ 项目结构
-
-```
-FitUI/
-├── packages/
-│   ├── fit-ui/          # 组件库源码
-│   └── fit-docs/        # 文档站点
-├── scripts/             # 构建脚本
-└── README.md
+createVaporApp(App).mount('#app')
 ```
 
-## 🛠️ 本地开发
+组件样式随按需导入自动关联；完整安装与自动导入配置见文档站「安装」与「快速开始」。
 
-### 环境要求
+## 从 1.x 迁移
 
-- Node.js >= 16
-- pnpm >= 8
+2.0 为 major 破坏性升级（Vapor / 仅 ESM / `Fit*` 命名 / 词表与类名变更等，
+有效 61 项，编号 BC-01~62）。逐项迁移步骤与旧→新代码对照见文档站
+「从 1.x 迁移」指南（`apps/docs/guide/migration.md`）。
 
-### 安装依赖
+## 仓库结构（I06 最终切换后）
+
+```text
+apps/        docs（VitePress 文档站）/ playground（纯 Vapor 示例）/ benchmark（性能基准）
+packages/    ui / ai（公开包）+ theme / icons / composables / shared（内部包）
+internal/    build / config / generators / testing
+tests/       e2e / visual / accessibility / package / treeshake / perf / fixtures / unit
+scripts/     verify.mjs（14 门禁串行验证）等
+docs/        重构计划与 superpowers 过程档案（决策 / 报告 / 进度 / 交接）
+```
+
+## 开发
+
+要求 Node.js 24+、pnpm 10.27.0。
 
 ```bash
-pnpm install
+pnpm install            # 仓库根工作区
+pnpm dev                # Vapor Playground
+pnpm docs:dev           # 文档站
+pnpm build              # 构建 ui + ai 两个公开包
+pnpm verify             # 14 项门禁串行验证（lint/format/typecheck/unit/build/package/treeshake/probe/playground/docs/e2e/visual/a11y）
 ```
 
-### 开发命令
+贡献流程与智能体开发规范见 [CONTRIBUTING.md](./CONTRIBUTING.md) 与 [AGENTS.md](./AGENTS.md)。
 
-```bash
-# 启动组件库开发服务器
-pnpm ui:dev
+## License
 
-# 启动文档站点
-pnpm docs:dev
-
-# 构建组件库
-pnpm ui:build
-
-# 构建文档站点
-pnpm docs:build
-
-# 运行测试
-cd packages/fit-ui && pnpm test
-```
-
-## 🤝 贡献
-
-欢迎贡献代码！请阅读 [贡献指南](./packages/fit-ui/README.md#-贡献)
-
-提交前请确保：
-- ✅ 代码通过 lint 检查
-- ✅ 代码通过测试
-- ✅ 提交信息符合 [Conventional Commits](https://www.conventionalcommits.org/) 规范
-
-## 📝 Commit 规范
-
-本项目使用 Husky + Commitlint 确保提交规范：
-
-- `feat`: 新功能
-- `fix`: Bug 修复
-- `docs`: 文档更新
-- `style`: 代码格式
-- `refactor`: 重构
-- `test`: 测试相关
-- `chore`: 构建/工程化
-
-## 📄 开源协议
-
-[ISC](./LICENSE) © geniusmanyxh
-
-## 🔗 相关链接
-
-- [在线文档](http://fitui.itbooks.work)
-- [GitHub Pages](https://geniusmanyxh.github.io/FitUI)
-- [npm 包](https://www.npmjs.com/package/@geniusmanyxh/fit-ui)
-- [更新日志](./CHANGELOG.md)
-
----
-
-<p align="center">
-  如果觉得不错，请给个 ⭐️ Star 支持一下！
-</p>
-tetst
+[ISC](./LICENSE)

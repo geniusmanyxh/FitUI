@@ -1,20 +1,34 @@
-# FitUI 2.0 CI（阶段 0 版，Lead 所有）。
-# 浏览器/视觉/无障碍/性能测试由 P03、Q03 任务扩展。
+# FitUI 2.0 CI（I06 最终切换版：v2/ 已提升为仓库根目录）。
 name: fit2-ci
 
 on:
   push:
     branches: ['fit2/**']
-    paths: ['v2/**', '.github/workflows/fit2-ci.yml']
+    paths:
+      - 'apps/**'
+      - 'packages/**'
+      - 'internal/**'
+      - 'tests/**'
+      - 'scripts/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - '.github/workflows/fit2-ci.yml'
   pull_request:
-    paths: ['v2/**', '.github/workflows/fit2-ci.yml']
+    paths:
+      - 'apps/**'
+      - 'packages/**'
+      - 'internal/**'
+      - 'tests/**'
+      - 'scripts/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - '.github/workflows/fit2-ci.yml'
 
 jobs:
   verify:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: v2
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -24,6 +38,6 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
-          cache-dependency-path: v2/pnpm-lock.yaml
+          cache-dependency-path: pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
       - run: pnpm verify

@@ -85,7 +85,6 @@ CJS→ESM、手动全局样式→自动关联）。
 
 ```text
 🦋 changeset v3.2.0
-Package @geniusmanyxh/fit-ai must depend on the current version of @geniusmanyxh/fit-ui: 2.0.0-alpha.0 vs ^2.0.0-alpha.1
 Packages to be bumped:
 - major
   - @geniusmanyxh/fit-ai -> 1.0.0-alpha.1
@@ -95,9 +94,8 @@ Packages to be bumped:
 exit=0
 ```
 
-  提示行系 changesets 对 workspace 当前版（2.0.0-alpha.0）不在可选 peer 范围
-  `^2.0.0-alpha.1` 内的告知（exit=0 非错误）；I06 `changeset version` 产出
-  2.0.0-alpha.1 后自然对齐。
+  （peer 订正为 `workspace:^` 后复跑实录，无警告；早期字面量范围方案的
+  提示行见 §5.2 订正说明。）
 
 证据：`v2/gate-logs/R01-changeset-status.log`。**未执行 version/publish**
 （候选版本由 Lead I06 执行；禁 npm 发布）。
@@ -105,10 +103,16 @@ exit=0
 ### 5.2 fit-ai 版本线差异立案（已裁决执行：方案 1+2+3，Lead 提交 93490d1）
 
 > **裁决结果**：采纳方案 1（version → 1.0.0-alpha.0）+ 方案 2（changeset 不动，
-> status 复跑 fit-ai → 1.0.0-alpha.1 已验证）+ 方案 3（可选 peer
-> `@geniusmanyxh/fit-ui: ^2.0.0-alpha.1` + peerDependenciesMeta.optional）。
-> treeshake 回归见 Lead 裁决执行门禁日志；changelog info 框已改「已裁决执行」。
-> 以下原文保留作立案记录。
+> status 复跑 fit-ai → 1.0.0-alpha.1 已验证）+ 方案 3（可选 peer +
+> peerDependenciesMeta.optional）。**peer 声明执行时订正为
+> `workspace:^`**：立案的字面量 `^2.0.0-alpha.1` 在 workspace 安装时因
+> 当前 fit-ui 骨架版 2.0.0-alpha.0 不在范围内，pnpm（autoInstallPeers）
+> 转 registry 解析失败（ERR_PNPM_NO_MATCHING_VERSION，I06 根安装实证）；
+> 字面量 `^2.0.0-alpha.0` 同样触发 registry 解析失败。`workspace:^`
+> 强制 workspace 链接，安装恒可行；pnpm pack/publish 时自动替换为
+> `^<当前 fit-ui 版本>`（候选版产出后即 `^2.0.0-alpha.1`），语义与立案
+> 一致且随版本线自动联动。treeshake 回归见 Lead 裁决执行门禁日志；
+> changelog info 框已改「已裁决执行」。以下原文保留作立案记录。
 
 现状：两包 `package.json` 骨架版本均为 `2.0.0-alpha.0`；计划 16.2 要求
 fit-ai 走独立 **1.0.0** 线（1.0.0-alpha.1 → … → 1.0.0）。pre 模式下 major

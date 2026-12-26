@@ -1,5 +1,2 @@
-echo ====代码静态检查====
-pnpm --filter @geniusmanyxh/fit-ui run lint
-# pnpm --filter fit-test run lint
-# pnpm --filter fit-docs run lint
-
+echo ====类型检查====
+pnpm typecheck
