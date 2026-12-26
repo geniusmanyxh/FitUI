@@ -1,0 +1,326 @@
+===== changeset-version =====
+3.2.0
+GATE_EXIT[changeset-version]=0
+===== lint =====
+
+> fitui-v2-workspace@ lint H:\MyCodeSpace\FitUI\.worktrees\integration\v2
+> oxlint .
+
+Found 0 warnings and 0 errors.
+Finished in 2.1s on 646 files with 96 rules using 20 threads.
+GATE_EXIT[lint]=0
+===== format-check =====
+
+> fitui-v2-workspace@ format:check H:\MyCodeSpace\FitUI\.worktrees\integration\v2
+> oxfmt --check .
+
+Checking formatting...
+
+All matched files use the correct format.
+Finished in 1050ms on 798 files using 20 threads.
+GATE_EXIT[format-check]=0
+===== typecheck =====
+
+> fitui-v2-workspace@ typecheck H:\MyCodeSpace\FitUI\.worktrees\integration\v2
+> vue-tsc --noEmit -p tsconfig.json
+
+GATE_EXIT[typecheck]=0
+===== test-unit =====
+
+> fitui-v2-workspace@ test:unit H:\MyCodeSpace\FitUI\.worktrees\integration\v2
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90mH:/MyCodeSpace/FitUI/.worktrees/integration/v2[39m
+
+ [32m✓[39m [30m[42m docs-bridge [49m[39m .vitepress/theme/__tests__/demo-bridge.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ai/src/markdown/__tests__/markdown.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 2271[2mms[22m[39m
+     [33m[2m✓[22m[39m 代码块：受支持语言异步高亮（js 别名），token 语义类出现且空行占位 [33m 1597[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/form/__tests__/form.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 912[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/code-block/__tests__/code-block.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 449[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/input/__tests__/input.test.ts [2m([22m[2m30 tests[22m[2m)[22m[32m 270[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/form/__tests__/form-item.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 292[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/menu/__tests__/menu.test.ts [2m([22m[2m33 tests[22m[2m)[22m[33m 442[2mms[22m[39m
+[90mstderr[2m | packages/ui/src/table/__tests__/table.test.ts[2m > [22m[2mFitTable[2m > [22m[2m迁移 T01 mount default：fit-table 根节点与默认 md 尺寸
+[22m[39m[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+[90mstderr[2m | packages/ui/src/table/__tests__/table.test.ts[2m > [22m[2mFitTable[2m > [22m[2m迁移 T02 render data：按数据渲染行
+[22m[39m[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+[90mstderr[2m | packages/ui/src/table/__tests__/table.test.ts[2m > [22m[2mFitTable[2m > [22m[2m迁移 T03 render columns：表头单元格数量与文案
+[22m[39m[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+[90mstderr[2m | packages/ui/src/table/__tests__/table.test.ts[2m > [22m[2mFitTable[2m > [22m[2m迁移 T04 size classes：sm/lg 尺寸类（旧 small/large 改名）
+[22m[39m[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+[90mstderr[2m | packages/ui/src/table/__tests__/table.test.ts[2m > [22m[2mFitTable[2m > [22m[2m迁移 T05 stripe mode：is-striped 根类（条纹由 CSS nth-child 驱动，视觉基准覆盖）
+[22m[39m[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+[90mstderr[2m | packages/ui/src/table/__tests__/table.test.ts[2m > [22m[2mFitTable[2m > [22m[2m迁移 T06 border mode：is-bordered 根类
+[22m[39m[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+[90mstderr[2m | packages/ui/src/table/__tests__/table.test.ts[2m > [22m[2mFitTable[2m > [22m[2m迁移 T07 fit mode：is-fit 根类（table-layout: fixed 由 CSS 驱动）
+[22m[39m[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+[90mstderr[2m | packages/ui/src/table/__tests__/table.test.ts[2m > [22m[2mFitTable[2m > [22m[2m迁移 T08 highlight current row：点击行加 is-current，未开启时不加
+[22m[39m[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+[90mstderr[2m | packages/ui/src/table/__tests__/table.test.ts[2m > [22m[2mFitTable[2m > [22m[2m迁移 T08 highlight current row：点击行加 is-current，未开启时不加
+[22m[39m[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+[90mstderr[2m | packages/ui/src/table/__tests__/table.test.ts[2m > [22m[2mFitTable[2m > [22m[2m迁移 T09 sortable column：点击 th 整格 asc → desc → 取消循环，取消不 emit sort（旧契约）
+[22m[39m[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+[90mstderr[2m | packages/ui/src/table/__tests__/table.test.ts[2m > [22m[2mFitTable[2m > [22m[2m迁移 T09 sortable column：点击 th 整格 asc → desc → 取消循环，取消不 emit sort（旧契约）
+[22m[39m[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+[90mstderr[2m | packages/ui/src/table/__tests__/table.test.ts[2m > [22m[2mFitTable[2m > [22m[2m排序触发：th 整格与内部按钮均可触发，单次点击 header-click/sort 各一次（不双发）
+[22m[39m[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+[90mstderr[2m | packages/ui/src/table/__tests__/table.test.ts[2m > [22m[2mFitTable[2m > [22m[2m迁移 T10 cell align：left/center/right 对齐类
+[22m[39m[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+[90mstderr[2m | packages/ui/src/table/__tests__/table.test.ts[2m > [22m[2mFitTable[2m > [22m[2m迁移 T13 hide header：showHeader=false 不渲染表头
+[22m[39m[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+[90mstderr[2m | packages/ui/src/table/__tests__/table.test.ts[2m > [22m[2mFitTable[2m > [22m[2m迁移 T14 maxHeight/height：归一 px 落到根样式
+[22m[39m[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+[90mstderr[2m | packages/ui/src/table/__tests__/table.test.ts[2m > [22m[2mFitTable[2m > [22m[2m迁移 T16 row dblclick：row-dblclick(row, index)
+[22m[39m[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+[90mstderr[2m | packages/ui/src/table/__tests__/table.test.ts[2m > [22m[2mFitTable[2m > [22m[2m迁移 T17 cell click：cell-click(row, column, value, event)
+[22m[39m[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+[90mstderr[2m | packages/ui/src/table/__tests__/table.test.ts[2m > [22m[2mFitTable[2m > [22m[2m迁移 T18 header click：header-click(column, event)
+[22m[39m[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+[90mstderr[2m | packages/ui/src/table/__tests__/table.test.ts[2m > [22m[2mFitTable[2m > [22m[2m迁移 T19 cell slot → default 插槽（破坏性改名）：作用域 { row, column, index }
+[22m[39m[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+[90mstderr[2m | packages/ui/src/table/__tests__/table.test.ts[2m > [22m[2mFitTable[2m > [22m[2m迁移 T20 header slot：作用域 { column, index }
+[22m[39m[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+[90mstderr[2m | packages/ui/src/table/__tests__/table.test.ts[2m > [22m[2mFitTable[2m > [22m[2mspanMethod：rowspan/colspan 合并，0 跨单元格隐藏，每单元格只求值一次（按行缓存）
+[22m[39m[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+[90mstderr[2m | packages/ui/src/table/__tests__/table.test.ts[2m > [22m[2mFitTable[2m > [22m[2msummary：tfoot 合计行，首列 sumText，其余按 summaryMethod 列索引取值
+[22m[39m[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+[90mstderr[2m | packages/ui/src/table/__tests__/table.test.ts[2m > [22m[2mFitTable[2m > [22m[2msummary 插槽与自定义 sumText
+[22m[39m[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+[90mstderr[2m | packages/ui/src/table/__tests__/table.test.ts[2m > [22m[2mFitTable[2m > [22m[2mindex 序号列：默认 1 起、数字偏移、函数自定义
+[22m[39m[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+[90mstderr[2m | packages/ui/src/table/__tests__/table.test.ts[2m > [22m[2mFitTable[2m > [22m[2mindex 列可经 default 插槽覆盖（恢复旧 cell 插槽契约），fallback 仍为序号
+[22m[39m[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+[90mstderr[2m | packages/ui/src/table/__tests__/table.test.ts[2m > [22m[2mFitTable[2m > [22m[2mdefaultSort：初始排序生效，prop 变化同步应用
+[22m[39m[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+[90mstderr[2m | packages/ui/src/table/__tests__/table.test.ts[2m > [22m[2mFitTable[2m > [22m[2m排序比较：数字数值比较，非数字按字符串比较
+[22m[39m[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+[90mstderr[2m | packages/ui/src/table/__tests__/table.test.ts[2m > [22m[2mFitTable[2m > [22m[2m排序比较：数字数值比较，非数字按字符串比较
+[22m[39m[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+[90mstderr[2m | packages/ui/src/table/__tests__/table.test.ts[2m > [22m[2mFitTable[2m > [22m[2mloading：FitLoading 覆盖容器形态与 aria-busy，loadingText 透传
+[22m[39m[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+[90mstderr[2m | packages/ui/src/table/__tests__/table.test.ts[2m > [22m[2mFitTable[2m > [22m[2mrowClassName / rowStyle：字符串与函数、对象与函数
+[22m[39m[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+[90mstderr[2m | packages/ui/src/table/__tests__/table.test.ts[2m > [22m[2mFitTable[2m > [22m[2mrow-contextmenu：右键单元格发出 (row, column, event)
+[22m[39m[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+[90mstderr[2m | packages/ui/src/table/__tests__/table.test.ts[2m > [22m[2mFitTable[2m > [22m[2m浅响应式纪律：行对象不被深层 reactive 转换，事件载荷为原始引用
+[22m[39m[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+[90mstderr[2m | packages/ui/src/table/__tests__/table.test.ts[2m > [22m[2mFitTable[2m > [22m[2m列宽：width/minWidth 归一 px 落到 colgroup
+[22m[39m[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+[90mstderr[2m | packages/ui/src/table/__tests__/table.test.ts[2m > [22m[2mFitTable[2m > [22m[2m暗色主题容器下正常渲染
+[22m[39m[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/table/__tests__/table.test.ts [2m([22m[2m44 tests[22m[2m)[22m[33m 466[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/select/__tests__/select.test.ts [2m([22m[2m35 tests[22m[2m)[22m[33m 419[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ai/src/sender/__tests__/sender.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 211[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/tabs/__tests__/tabs.test.ts [2m([22m[2m24 tests[22m[2m)[22m[33m 322[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ai/src/markdown/__tests__/shiki-fallback.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 257[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/dialog/__tests__/dialog.test.ts [2m([22m[2m22 tests[22m[2m)[22m[33m 338[2mms[22m[39m
+[90mstderr[2m | packages/ui/src/dropdown/__tests__/dropdown.test.ts[2m > [22m[2mFitDropdown[2m > [22m[2mMenu/Item 脱离 FitDropdown 使用时抛错
+[22m[39m[Vue warn]: Unhandled error during execution of setup function 
+  at <DropdownMenu > 
+  at <App >
+[Vue warn]: Unhandled error during execution of setup function 
+  at <DropdownItem disabled=false divided=false command=undefined > 
+  at <App >
+
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/dropdown/__tests__/dropdown.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 288[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/drawer/__tests__/drawer.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 311[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ai/src/chat/__tests__/full-chat.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 275[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/popover/__tests__/popover.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 228[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/tooltip/__tests__/tooltip.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 232[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/input-number/__tests__/input-number.test.ts [2m([22m[2m28 tests[22m[2m)[22m[32m 175[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/skeleton/__tests__/skeleton-item.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 191[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/textarea/__tests__/textarea.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 154[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ai/src/chat/__tests__/chat.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 164[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/checkbox/__tests__/checkbox.test.ts [2m([22m[2m25 tests[22m[2m)[22m[32m 160[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/radio/__tests__/radio.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 143[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/pagination/__tests__/pagination.test.ts [2m([22m[2m28 tests[22m[2m)[22m[32m 143[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/notification/__tests__/notification.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 151[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/switch/__tests__/switch.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 129[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/message/__tests__/message.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 125[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/overlay/__tests__/overlay.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 121[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/button/__tests__/button.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 113[2mms[22m[39m
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/breadcrumb/__tests__/breadcrumb.test.ts [2m([22m[2m23 tests[22m[2m)[22m[32m 117[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ai/src/prompts/__tests__/prompts.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 120[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/popover/__tests__/use-outside-close.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 103[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/config-provider/config-provider.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 90[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ai/src/bubble-list/__tests__/bubble-list.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 89[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/progress/__tests__/progress.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 85[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/result/__tests__/result.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 81[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/tag/__tests__/tag.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 73[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ai/src/bubble/__tests__/bubble.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 74[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/loading/__tests__/loading.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 70[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/skeleton/__tests__/skeleton.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 79[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/avatar/__tests__/avatar.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 74[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/loading/__tests__/directive.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 70[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/alert/__tests__/alert.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 56[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/empty/__tests__/empty.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 64[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/icon/__tests__/icon.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 62[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/card/__tests__/card.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 55[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/badge/__tests__/badge.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 44[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/testing-host/mount.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 41[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/vapor-probe.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/testing-host/events.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/divider/__tests__/divider.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ai/src/markdown/__tests__/parse.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/theme/use-theme.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/theme/tokens.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/form/__tests__/validate.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/docs-api-check/check-api.test.ts [2m([22m[2m37 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/ai-mock/ai-mock.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/theme-editor.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/message/__tests__/queue.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ai/src/markdown/__tests__/link-target.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/notification/__tests__/queue.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/icons/src/__tests__/icons.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/theme/init-script.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/theme/color.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/docs-api-check/check-coverage.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/testing-host/contrast.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/overlay/__tests__/position.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m packages/ui/src/result/__tests__/icons.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/unit/theme/types.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m70 passed[39m[22m[90m (70)[39m
+[2m      Tests [22m [1m[32m992 passed[39m[22m[90m (992)[39m
+[2m   Start at [22m 09:42:46
+[2m   Duration [22m 602.67s[2m (transform 10.24s, setup 0ms, import 30.29s, tests 11.46s, environment 998.26s)[22m
+
+GATE_EXIT[test-unit]=0
+===== build-ui =====
+
+> fitui-v2-workspace@ build:ui H:\MyCodeSpace\FitUI\.worktrees\integration\v2
+> node internal/build/bin/build.mjs ui
+
+[build] @geniusmanyxh/fit-ui: 生成 35 个组件入口
+[33m[PLUGIN_TIMINGS] JavaScript callbacks ran for 4.9s of the 5.3s build (93%).
+
+  total  %build  calls   avg   max  callback
+   3.7s     70%      1  3.7s  3.7s  plugin vite:prepare-out-dir · renderStart
+      -       -     36     -     -  plugin vite:css · transform
+
+A "-" means calls of that hook overlapped, so their times include other work.
+To see how much CPU time that hook uses, run the build with `node --cpu-prof`.
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+[39m
+[build] @geniusmanyxh/fit-ui: 构建完成（35 个组件）
+GATE_EXIT[build-ui]=0
+===== build-ai =====
+
+> fitui-v2-workspace@ build:ai H:\MyCodeSpace\FitUI\.worktrees\integration\v2
+> node internal/build/bin/build.mjs ai
+
+[build] @geniusmanyxh/fit-ai: 生成 6 个组件入口
+[build] @geniusmanyxh/fit-ai: 构建完成（6 个组件）
+GATE_EXIT[build-ai]=0
+===== test-package =====
+
+> fitui-v2-workspace@ test:package H:\MyCodeSpace\FitUI\.worktrees\integration\v2
+> vitest run --config tests/package/vitest.config.ts tests/package
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90mH:/MyCodeSpace/FitUI/.worktrees/integration/v2[39m
+
+(node:34548) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m tests/package/tarball.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 19176[2mms[22m[39m
+     [33m[2m✓[22m[39m 全部 exports 子路径在消费侧可解析；JS 入口可被 Node 直接导入；Resolver 返回子路径 [33m 1210[2mms[22m[39m
+     [33m[2m✓[22m[39m 消费侧 vite build 成功：JS/CSS 产物含组件与主题，主题标记仅 1 次 [33m 3612[2mms[22m[39m
+     [33m[2m✓[22m[39m 消费侧 vue-tsc 通过：d.ts 沿 exports types 条件解析 [33m 5885[2mms[22m[39m
+ [32m✓[39m tests/package/build.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 8592[2mms[22m[39m
+     [33m[2m✓[22m[39m 源码消费 full：sideEffects 白名单保留全量样式（dev exports 回归） [33m 985[2mms[22m[39m
+(node:37056) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m tests/package/auto-import.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 5271[2mms[22m[39m
+     [33m[2m✓[22m[39m dev 证据：transformRequest 注入 import 且无 createAssetComponent 回退 [33m 1377[2mms[22m[39m
+ [32m✓[39m tests/package/generator.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 2931[2mms[22m[39m
+     [33m[2m✓[22m[39m FitAiResolver 与 FitUIResolver 白名单互相隔离 [33m 561[2mms[22m[39m
+     [33m[2m✓[22m[39m ui 包拒绝 FitAi* 组件名（白名单隔离 fail-fast） [33m 375[2mms[22m[39m
+     [33m[2m✓[22m[39m ai 包拒绝非 FitAi* 组件名 [33m 330[2mms[22m[39m
+     [33m[2m✓[22m[39m 跨组件导出名冲突 fail-fast [33m 334[2mms[22m[39m
+     [33m[2m✓[22m[39m CLI：node internal/generators/bin/generate.mjs ui --root <夹具> 幂等 [33m 514[2mms[22m[39m
+ [32m✓[39m tests/package/vapor-plugin.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[32m48 passed[39m[22m[90m (48)[39m
+[2m   Start at [22m 09:53:21
+[2m   Duration [22m 47.55s[2m (transform 576ms, setup 0ms, import 3.13s, tests 35.99s, environment 0ms)[22m
+
+GATE_EXIT[test-package]=0
+===== test-treeshake =====
+
+> fitui-v2-workspace@ test:treeshake H:\MyCodeSpace\FitUI\.worktrees\integration\v2
+> vitest run --config tests/package/vitest.config.ts tests/treeshake
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90mH:/MyCodeSpace/FitUI/.worktrees/integration/v2[39m
+
+(node:692) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m tests/treeshake/ai-isolation.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 165274[2mms[22m[39m
+     [33m[2m✓[22m[39m tarball 清单：AI 依赖锁定具体版本，Core 零运行时依赖，exports 全部指向 dist [33m 23869[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 A：仅 Core 单组件（FitButton）→ 零 AI/Markdown/Shiki 残留 [33m 136844[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 B：仅 AI Bubble → 含 Markdown 不含其余 AI 组件与 Core，shiki 仅异步 chunk [33m 4559[2mms[22m[39m
+(node:16548) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m tests/treeshake/matrix.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 24750[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 1：自动导入单组件 A，B/C 零残留，主题标记仅 1 次 [33m 2266[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 2：子路径按需 A+B，C 零残留，主题去重仅 1 次 [33m 2113[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 3：未使用组件库时零残留（无 JS/CSS/主题泄漏） [33m 2200[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 4：异步 import probe-c 独立 chunk，首屏 JS/CSS 不含 C [33m 2111[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 5：单图标 check 在、close 零残留 [33m 2162[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 6：Resolver 返回路径可静态导入，JS 与 CSS 自动关联 [33m 2101[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 7：full 全量注册入口包含全部组件与样式，主题仍仅 1 次 [33m 2129[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 8：根入口纯 JS 再导出可静态摇树（按需样式走子路径/自动导入） [33m 2083[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m11 passed[39m[22m[90m (11)[39m
+[2m   Start at [22m 09:54:12
+[2m   Duration [22m 193.68s[2m (transform 134ms, setup 0ms, import 358ms, tests 190.02s, environment 0ms)[22m
+
+GATE_EXIT[test-treeshake]=0
+STATIC_FAIL=0

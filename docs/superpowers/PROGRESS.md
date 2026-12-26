@@ -2,11 +2,12 @@
 
 ## 当前阶段
 
-**阶段 5B：A03/D05 验收通过（c062eb9）。Q02 评审 ACCEPTED（36aff09，
-0major/4minor 全可接受）已合并 306eb85，合并门禁全绿（无 env e2e ai
-156/a11y 5/treeshake 11）。全量 verify 运行中（krvsualwnb，
-5b-q02-verify.log，e2e 预期 2688/a11y 212/visual 31）。通过后：回收
-q02→阶段 6 预置（changesets 预装+O-1/O-2）→Q03/Q04/R01 派发→I06。**
+**阶段 5B 正式验收通过：Q02 合并 306eb85 后全量 verify 14/14
+（5b-q02-verify.log，e2e 2688/2688 零 flaky/visual 31/a11y 212）。q02
+已回收（分支存档 36aff09）。阶段 6 预置门禁全绿：O-1/O-2 TDD 修复+
+changesets 3.2.0 预装，静态门禁（unit 992）+浏览器回归全过
+（6-pre-browser.log：e2e 576/576 24.5m 零 flaky、a11y 55/55）。
+下一步：预置 base 提交→建 q03/q04/r01 worktree→前台 3 并行派发→I06。**
 详见下「阶段 5 进展」。历史：4B verify 第二轮 14/14（4b-verify2.log，e2e
 2040/2040 零 flaky）；4A verify 14/14；3B 权威验收通过。
 
@@ -253,16 +254,41 @@ q02→阶段 6 预置（changesets 预装+O-1/O-2）→Q03/Q04/R01 派发→I06�
   默认端口** e2e ai **156/156**（8.0m）+a11y **5/5**——Q02 spec 默认端口
   对齐确认，Q01 错配问题未复发）。Q02 纯测试零应用改动→整页视觉基准
   不受影响，无需基准重判决。脚本 Temp/fitui-5b-lead/merge-q02-gates.sh。
-- **全量 verify 运行中**：命令 krvsualwnb，日志 5b-q02-verify.log，
-  预期 14/14（unit 988、package 48、treeshake 11、e2e **2688**=2532+156、
-  visual **31**、a11y **212**=207+5，无 env）。
-- **阶段 6 预研完成**：任务卡 Q03/Q04/R01 就绪；benchmark 骨架 ✓、
-  test:perf=pending.mjs 待 Q03 接线；**@changesets/cli 未装**——R01
-  派发前 Lead 须预装 3.2.0（冻结版）+锁文件提交。启动序：verify 通过→
-  回收 q02（分支存档 fit2/q02-ai-test@36aff09）→Lead 预置（changesets+
-  O-1/O-2 裁决修复）→门禁→阶段 6 base 提交→建 q03/q04/r01 worktree
-  装依赖→前台 3 并行派发（端口 5125-5127/5366-5368/5376-5378）→
-  同流程核验评审合并→I06 最终集成/候选 tarball/交付报告。
+- **5B 正式验收通过（Q02 全量 verify，5b-q02-verify.log，VERIFY_EXIT=0，
+  14/14 PASS）**：unit **988/988**（70 文件）、package 48、treeshake 11、
+  **e2e 2688/2688（1.8h 零 flaky）**、visual **31/31**、a11y **212/212**。
+  q02 worktree 已回收（remove --force+Temp/fitui-6-cleanup.cmd 残留清理
+  CLEANUP_DONE+prune），分支存档 fit2/q02-ai-test@**36aff09**。
+- **阶段 6 预置进行中（Lead 直修，本窗口）**：
+  - **O-1 修复**（form-item.vue）：引入 errorRule 错误来源追踪——trigger
+    过滤校验通过仅清除来自本次 active 规则集的错误；全量校验/resetField/
+    clearValidate 仍全清；外部 error prop 来源不被过滤校验清除。
+  - **O-2 修复**（ui/input/input.vue + ai/sender/sender.vue）：生成 id 作
+    fallback，inputId 改 computed 响应式；sender errorId/statusId 连带
+    computed（label for/aria-describedby 联动）。
+  - **TDD**：红测 4 失败确认（input 1/sender 1/form-item 2）→修复→定向绿
+    95/95（含 form 全量回归）。
+  - **changesets 预装**：v2 devDeps 加 @changesets/cli catalog:（3.2.0
+    冻结版已在 catalog）+pnpm install --no-frozen-lockfile 锁文件更新，
+    changeset --version ✓。
+  - **静态门禁全绿**（gate-logs/6-pre.log，STATIC_FAIL=0）：changeset 版本/
+    lint/format/typecheck 0 错、unit **992/992**（988+4）、build:ui/ai ✓、
+    package 48、treeshake 11。改动面仅 8 文件（3 源码+3 测试+package.json+
+    锁文件），dist 未跟踪零状态噪音。
+  - **浏览器回归全绿**（6-pre-browser.log，BROWSER_FAIL=0）：e2e
+    **576/576（24.5m 零 flaky）**（c04/c05/a02+form-input/overlay-form
+    ×12 项目）+a11y **55/55**（c04/c05/a02）。沙箱外、无 env 默认端口
+    5303/5310。脚本 Temp/fitui-6-pre/{static,browser}.sh。
+  - **下一步按序**：预置 base 提交（含本 PROGRESS/HANDOFF 更新）→建
+    q03/q04/r01 worktree（绝对路径！）装依赖（沙箱外串行 frozen-lockfile）
+    →前台 3 并行派发（端口 Q03 5125/5366/5376、Q04 5126/5367/5377、
+    R01 5127/5368/5378，netsh 预核查 ✓ 排除区间仅 5357）→同流程核验
+    评审合并→I06 最终集成/候选 tarball/交付报告。
+- **阶段 6 预研结论**：任务卡 Q03/Q04/R01 就绪；benchmark 骨架 ✓、
+  test:perf=pending.mjs 待 Q03 接线；Q03 补 treeshake C11 fixture（13.8
+  十行矩阵）；Q04 画廊 q04 分片合并后 Lead 接线 app.vue；R01 版本线立案
+  （fit-ai 2.0.0-alpha.0 vs 计划 16.2 的 1.0.0 线）+icons 决策建议交 Lead
+  裁决，禁 R01 改两包 version。
 
 ## 历史阶段状态（4B 及以前）
 
