@@ -1,6 +1,73 @@
 # HANDOFF — FitUI 2.0 会话交接
 
-## 阶段 6 Q03/Q04 合并收口；D1-D6 修复已实施，修复门禁在飞（恢复必读）
+## 阶段 6 修复闭环+R01 合并全绿；下一步=裁决执行批次（恢复必读）
+
+- **修复门禁收口（lead-fix-d.log，FIX_D_FAIL=1 已定性闭环）**：format/unit
+  **994**/perf 守卫 3/mobile **36 全绿**/visual **59 全绿（D6 零基准漂移）**；
+  a11y 首轮 289 过 5 败=**D3 字面值泄漏 dark**（VP 仅 :root 定义
+  --vp-code-color 经 brand-1 间接引用，.dark 不重定义该变量；:root 设
+  #0d6963 后 dark 底 #27292f 对比 2.22）。修复：custom.css .dark 补
+  `--vp-code-color/--vp-code-link-color: var(--vp-c-brand-1)`；定向复跑
+  q04-docs **12/12**（lead-fix-d3-dark.log）→ a11y 全量 294 口径全绿。
+- **PERF-01 判决（已定）**：修后 table-sort 中位 **71.9ms** vs 旧 run
+  74.6-79.1ms，改善 3.6-9.1% 在跑间波动内，**不更新 baseline.json**
+  （守卫口径=中位退化>10%；基线 110.7 维持）；Schwartzian 代码保留。
+- **修复三提交**：fix(ui) **f15e7c9**（D1/D5/D6+PERF-01，7 文件）、
+  fix(docs) **0273fdb**（D2/D3/D4+dark 恢复）、test(e2e) **e916122**
+  （Q04-M1 圆-矩形 clamp≥12）。
+- **R01 零冲突合并 278e7ae**（17 文件全新增/文档）+ **门禁全绿
+  MERGE_R01_FAIL=0**（lead-merge-r01.log：changeset status/docs:build/
+  unit994/r01.spec **48/48**，env 5368/5378）。Q03=abbc237、Q04=ee7464f
+  均已合并。**三分支合并完毕，tracked 干净（本 docs 提交除外）**。
+- **裁决执行批次（材料全部磁盘核实，精确位置如下，直接执行）**：
+  1. **版本线**（R01-report §5.2 方案 1+2+3）：v2/packages/ai/package.json
+     L3 version→`1.0.0-alpha.0`；peerDependencies 增
+     `"@geniusmanyxh/fit-ui": "^2.0.0-alpha.1"`+`peerDependenciesMeta`
+     optional。改后 `pnpm exec changeset status --verbose`（cwd v2）预期
+     fit-ai→**1.0.0-alpha.1**、fit-ui→2.0.0-alpha.1；treeshake 回归
+     （已核 ai-isolation.test.ts L26 仅断言 ui peer vue，无牵连；首装
+     400s 超时噪音陷阱见历史节）。changelog/index.md **L22-27** info 框
+     改为「已裁决执行」口径、**L50** 标题「目标线」可改实线。
+  2. **BC-34 订正 62→61（保留编号不重排，BC-34 标订正撤销不计入）**：
+     R01-breaking-changes.md **L8** 统计、**L284-290** BC-34 条目（改
+     「已订正：ea495b5 恢复原生绑定，textarea.vue L190-191+单测 L101-121
+     +docs textarea.md L6-7/L69-70 三处一致，非破坏」）、**§五.6
+     L542-544**；R01-report.md **L55-56** 统计、**L64-65**、**§七.4
+     L244-245**；migration.md **L471-474**；changelog **L61-62**；
+     changeset fit-ui-2-0-vapor.md **L25**「BC-01~62」表述同步。已核
+     tests/ 无「62 项」断言；r01.spec L152 仅断言 changelog 含
+     `2.0.0-alpha.1`（fit-ui 线不受影响）。
+  3. **矩阵改判**（Q01-migration-matrix.md）：**L170** §二.7#6
+     text inside「等价」→「破坏替代：textInside 受 showText 约束
+     （BC-23，Lead 改判）」；**L208** §二.10#3 type variants「等价」→
+     「破坏替代：custom/image 语义+Item 变体尺寸（BC-25，Lead 改判）」。
+     补行以表下附注披露（不新增编号用例行，332 条计数与全库引用不动）。
+     其余 11 条差异按报告补录接受（R01-breaking-changes §五已完整）。
+  4. **R01 MINOR-1**：BC-35（R01-breaking-changes.md **L296-297**）+
+     migration.md **L120-121** close(reason) 补全五种
+     `close-button/overlay/escape/confirm/cancel`（dialog/types.ts L2）。
+  5. **R01 MINOR-2**：R01-report.md **L82** 命令标注补 `--verbose`。
+  6. **icons**：ADR-004-stage3-contracts.md **§6（L77-84）**补记 Lead
+     裁决「2.0.0 维持自备 FitIconData，不发布公开数据集；是否发布留
+     post-2.0 minor 决策」（依据 R01-report §5.3）。
+  7. **落档**：PERF-01 处置（上文判决）+Q03 评审 M1（v2 侧 4 场景后置
+     负载自检）/M2（中位数上中位/n=10 P95=max）/M3（安装失败清半残
+     node_modules）post-2.0 minor——落 PROGRESS/I06 验收报告遗留清单。
+  - 提交建议：fix(ai) 版本线+changelog、docs(reports) BC 订正+矩阵改判+
+    MINOR-1/2+ADR 补记（可分 2-3 个 Conventional 中文提交）。
+- **裁决后按序**：①changeset status 复跑+treeshake 回归+定向 docs e2e
+  （r01.spec 48，占 5379 错峰）+unit；②**全量 verify 14 门禁**（无 env
+  默认 5303/5310；预期 unit994/package48/treeshake29/e2e≈2772/visual59/
+  a11y294 全绿）；③**I06**（计划 L1608-1619：全量测试/产物检查/干净消费
+  验证/迁移指南/CI+Husky+README 更新/发布前检查/changeset version 本地
+  候选 tarball fit-ui 2.0.0-alpha.1+fit-ai 1.0.0-alpha.1/最终验收报告，
+  **禁推送禁 npm 发布禁部署**）；④worktree 回收+分支存档
+  （fit2/q03-perf@98ca275、fit2/q04-quality@39c54ee、fit2/r01-release@
+  aa159d4）。
+- 陷阱清单（浏览器/pnpm install 沙箱外、5379 错峰、=missing 重生成、
+  test:package 与 treeshake 禁并行、通知不可信须查日志判决行等）见下节。
+
+## 阶段 6 Q03/Q04 合并收口；D1-D6 修复实施与门禁在飞（历史，已闭环）
 
 - **Q03 门禁收口**：treeshake 行1红=首装 400s 预算超时噪音（real-consumer.ts
   L203-213，与 Q03-fix 先例同模式；行2重装 367s 过、perf 3/3 绿）。清

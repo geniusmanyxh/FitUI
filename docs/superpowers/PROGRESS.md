@@ -2,18 +2,20 @@
 
 ## 当前阶段
 
-**阶段 6 修复期：Q03 合并 abbc237 门禁收口（treeshake 行1红=首装超时
-噪音，清缓存复跑 29/29，perf 3/3）；Q04 零冲突合并 ee7464f+门禁
-MERGE_Q04_FAIL=0（visual59 绿、mobile 31过5败/a11y 276过6败=立案红
-完全一致）。D1-D6 Lead 直修+Q04-M1 test-only+PERF-01 Schwartzian 已
-实施（TDD 红 3→绿 81/81，lint/typecheck 0 错，源码未提交）。修复门禁
-在飞 fnoqkzcaez（run-fix-d.sh→lead-fix-d.log，末行 FIX_D_FAIL 为准；
-预期 unit994/perf3/mobile36 全绿/a11y294 全绿含 q04-docs/visual59，
-env 5367/5377 沙箱外）。下一步：消费门禁（visual 红先核 D6 漂移按先例
-判决）→提交修复→合并 R01（aa159d4）→门禁（env 5368/5378）→裁决执行
-提交（版本线/BC 改判补录/BC-34 订正 62→61/R01 MINOR-1+2/icons ADR/
-PERF-01 处置+Q03 M1-M3 落档）→全量 verify→I06+worktree 回收。
-详见 HANDOFF 顶部节。**
+**阶段 6 修复闭环+三分支合并完毕：修复门禁 unit994/perf3/mobile36/
+visual59 全绿（D6 零基准漂移）；a11y 首轮 5 红=D3 字面值泄漏 dark，
+.dark 恢复 brand-1 引用后 q04-docs 12/12 复跑绿（全量 294 口径）。
+PERF-01 判决：71.9ms 改善在噪音区间，baseline 不更新，代码保留。
+修复三提交 f15e7c9/0273fdb/e916122。R01 零冲突合并 278e7ae+门禁
+MERGE_R01_FAIL=0（changeset status/docs:build/unit994/r01.spec48）。
+下一步：裁决执行批次（版本线 ai 1.0.0-alpha.0+可选 peer/BC-34 订正
+62→61 保留编号/矩阵 L170+L208 改判/R01 MINOR-1+2/icons ADR-004§6/
+PERF-01+Q03 M1-M3 落档——精确位置全在 HANDOFF 顶部节，材料已磁盘
+核实）→changeset status+treeshake+定向 e2e 回归→全量 verify 14 门禁
+（无 env 默认 5303/5310，预期 unit994/package48/treeshake29/e2e≈2772/
+visual59/a11y294）→I06（计划 L1608-1619，候选 tarball fit-ui
+2.0.0-alpha.1+fit-ai 1.0.0-alpha.1，禁推送禁发布）→worktree 回收+
+分支存档（q03@98ca275/q04@39c54ee/r01@aa159d4）。**
 
 ## 阶段 6 前情（历史）
 
