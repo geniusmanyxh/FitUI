@@ -34,6 +34,15 @@
 - **评审错峰指令（③派发时）**：R01 评审复跑 r01.spec（占 5379）；Q04 评审
   复跑 a11y core/manual+mobile+visual，**跳过 q04-docs spec**（Lead 全量
   a11y 复跑已覆盖，证据 lead-q04-a11y.log）避免 5379 互撞。
+- **复跑消费进展**：R01 **全绿**（372/372，25.6m，R01_FAIL=0，sentinel
+  r01-browser.done 已写）。Q03 首轮 **两门禁红（perf/treeshake）已定性为环境噪音非代码回归**：
+  ①perf 守卫红（bubble-list +20.7%/streaming +10.8%）=三复跑并行 CPU 争用
+  （table-sort p95 飙至 1232ms；Q03 零源码改动不可能真回归）；②treeshake
+  size-audit plain 440s≈夹具 400s 安装预算超时被杀→半残 node_modules→
+  button-only 重试 ENOENT（real-consumer.ts 单 appDir+哈希失效重装，
+  fileParallelism:false 无 worker 竞态）。其余门禁全绿（unit 992/package 48/
+  treeshake 26/29）。**修复脚本 run-q03-fix.sh 已就绪**（清消费缓存→
+  treeshake→perf 串行），**待 Q04 完成机器空闲后启动**，日志 lead-q03-fix.log。
 - **修复预研完成（本窗口，只读）**：
   - **BC-34 已过时（裁决修正）**：textarea 原生 maxlength/minlength 早在
     **ea495b5**（C05 评审期）恢复绑定——textarea.vue L190-191+单测
