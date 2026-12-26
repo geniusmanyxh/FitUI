@@ -19,7 +19,7 @@
     "test:a11y": "pnpm --filter @fit-internal/testing exec playwright test --config=../../playwright.config.ts --project=a11y-chromium",
     "test:package": "vitest run --config tests/package/vitest.config.ts tests/package",
     "test:treeshake": "vitest run --config tests/package/vitest.config.ts tests/treeshake",
-    "test:perf": "node scripts/pending.mjs Q03 test:perf",
+    "test:perf": "node apps/benchmark/run.mjs && vitest run --config tests/perf/vitest.config.ts",
     "probe:build": "pnpm --filter @fit-fixtures/vapor-probe build",
     "playground:build": "pnpm --filter @fit-apps/playground build",
     "verify": "node scripts/verify.mjs"

@@ -1,0 +1,412 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90mH:/MyCodeSpace/FitUI/.worktrees/q03/v2[39m
+
+(node:36940) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [31m❯[39m tests/treeshake/real-matrix.test.ts [2m([22m[2m10 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[33m 1191504[2mms[22m[39m
+[31m     [31m×[31m 行 1：自动导入仅 FitButton，其余组件零残留，主题仅 1 次[39m[33m 448528[2mms[22m[39m
+[31m     [31m×[31m 行 2：Button+Input 子路径按需，公共主题去重仅 1 次[39m[33m 400047[2mms[22m[39m
+     [33m[2m✓[22m[39m 行 3：未使用组件库时零残留（无 JS/CSS/主题泄漏） [33m 291519[2mms[22m[39m
+     [33m[2m✓[22m[39m 行 4：Resolver 返回路径可静态导入，JS+CSS 自动关联，类型检查通过 [33m 13706[2mms[22m[39m
+     [33m[2m✓[22m[39m 行 5：异步 import Table 独立 chunk，首屏 JS/CSS 不含 Table [33m 5744[2mms[22m[39m
+     [33m[2m✓[22m[39m 行 8：单图标 check 在、close 零残留（内联数据，真实包无 ./icons 子路径） [33m 5693[2mms[22m[39m
+     [33m[2m✓[22m[39m 行 9：full 全量注册入口包含全部组件与样式，主题仍仅 1 次 [33m 5399[2mms[22m[39m
+     [33m[2m✓[22m[39m 行 10：多组件类型化应用 tarball 独立构建 + vue-tsc 类型检查通过 [33m 11314[2mms[22m[39m
+     [33m[2m✓[22m[39m C11a：FitSelect 子路径按需，Button/Table/CodeBlock 零残留 [33m 4145[2mms[22m[39m
+     [33m[2m✓[22m[39m C11b：FitCodeBlock 自研 tokenizer 异步分离，首屏不含 highlight，零 shiki [33m 5405[2mms[22m[39m
+(node:16032) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [31m❯[39m tests/treeshake/size-audit.test.ts [2m([22m[2m8 tests[22m[2m | [22m[31m3 failed[39m[2m)[22m[33m 75205[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 plain：未使用组件库的 vue 应用底噪 [33m 43406[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 button-only：仅 FitButton 子路径 [33m 4614[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 button+input：Button+Input 子路径 [33m 5109[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 ui-full：Core 全量入口 app.use [33m 5703[2mms[22m[39m
+[31m     [31m×[31m 场景 ai-bubble：仅 FitAiBubble（markdown-it 同步、shiki 异步）[39m[33m 8607[2mms[22m[39m
+[31m     [31m×[31m 场景 ai-full：AI 全量入口 app.use[39m[33m 7137[2mms[22m[39m
+     [33m[2m✓[22m[39m 逐组件 dist 体积盘点（ui/ai 全部组件入口 JS+CSS，tarball 口径） [33m 625[2mms[22m[39m
+[31m     [31m×[31m 体积排序断言 + 结果落盘 size-audit.json[39m[32m 1[2mms[22m[39m
+(node:34356) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m tests/treeshake/ai-isolation.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 379196[2mms[22m[39m
+     [33m[2m✓[22m[39m tarball 清单：AI 依赖锁定具体版本，Core 零运行时依赖，exports 全部指向 dist [33m 35066[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 A：仅 Core 单组件（FitButton）→ 零 AI/Markdown/Shiki 残留 [33m 332161[2mms[22m[39m
+     [33m[2m✓[22m[39m 场景 B：仅 AI Bubble → 含 Markdown 不含其余 AI 组件与 Core，shiki 仅异步 chunk [33m 11967[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 5 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/treeshake/real-matrix.test.ts[2m > [22m真实包 tree-shaking 矩阵（tarball 消费侧构建，计划 13.8）[2m > [22m行 1：自动导入仅 FitButton，其余组件零残留，主题仅 1 次
+[31m[1mError[22m: pnpm install --ignore-workspace --prefer-offline --registry=https://registry.npmjs.org 失败（cwd=H:\MyCodeSpace\FitUI\.worktrees\q03\v2\node_modules\.cache\q02-ai-consumer\app）:
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Progress: resolved 5, reused 2, downloaded 0, added 0
+Progress: resolved 6, reused 5, downloaded 0, added 0
+Progress: resolved 25, reused 10, downloaded 0, added 0
+Progress: resolved 46, reused 12, downloaded 0, added 0
+Progress: resolved 63, reused 22, downloaded 0, added 0
+Progress: resolved 65, reused 27, downloaded 0, added 0
+Progress: resolved 93, reused 33, downloaded 0, added 0
+Progress: resolved 98, reused 42, downloaded 0, added 0
+Progress: resolved 109, reused 50, downloaded 0, added 0
+Progress: resolved 119, reused 58, downloaded 0, added 0
+Progress: resolved 129, reused 65, downloaded 0, added 0
+Progress: resolved 135, reused 71, downloaded 0, added 0
+Progress: resolved 136, reused 80, downloaded 0, added 0
+Packages: +110
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 136, reused 82, downloaded 0, added 0
+Progress: resolved 136, reused 89, downloaded 0, added 0
+Progress: resolved 136, reused 97, downloaded 0, added 0
+Progress: resolved 136, reused 103, downloaded 0, added 0
+Progress: resolved 136, reused 106, downloaded 0, added 0
+Progress: resolved 136, reused 106, downloaded 0, added 2
+Progress: resolved 136, reused 107, downloaded 0, added 2
+Progress: resolved 136, reused 107, downloaded 0, added 3
+Progress: resolved 136, reused 108, downloaded 0, added 5
+Progress: resolved 136, reused 109, downloaded 0, added 9
+Progress: resolved 136, reused 109, downloaded 0, added 17
+Progress: resolved 136, reused 109, downloaded 0, added 24
+Progress: resolved 136, reused 109, downloaded 0, added 27
+Progress: resolved 136, reused 109, downloaded 0, added 31
+Progress: resolved 136, reused 109, downloaded 0, added 37
+Progress: resolved 136, reused 110, downloaded 0, added 38
+Progress: resolved 136, reused 110, downloaded 0, added 39
+Progress: resolved 136, reused 110, downloaded 0, added 50
+Progress: resolved 136, reused 110, downloaded 0, added 57
+Progress: resolved 136, reused 110, downloaded 0, added 66
+Progress: resolved 136, reused 110, downloaded 0, added 76
+Progress: resolved 136, reused 110, downloaded 0, added 86
+Progress: resolved 136, reused 110, downloaded 0, added 90
+Progress: resolved 136, reused 110, downloaded 0, added 93
+Progress: resolved 136, reused 110, downloaded 0, added 95
+Progress: resolved 136, reused 110, downloaded 0, added 97
+Progress: resolved 136, reused 110, downloaded 0, added 98
+Progress: resolved 136, reused 110, downloaded 0, added 101
+Progress: resolved 136, reused 110, downloaded 0, added 102
+Progress: resolved 136, reused 110, downloaded 0, added 103
+Progress: resolved 136, reused 110, downloaded 0, added 104
+Progress: resolved 136, reused 110, downloaded 0, added 105
+Progress: resolved 136, reused 110, downloaded 0, added 106
+Progress: resolved 136, reused 110, downloaded 0, added 107
+Progress: resolved 136, reused 110, downloaded 0, added 108
+
+[39m
+[36m [2m❯[22m run tests/treeshake/real-consumer.ts:[2m31:11[22m[39m
+    [90m 29|[39m   })
+    [90m 30|[39m   [35mif[39m (result[33m.[39mstatus [33m!==[39m [34m0[39m) {
+    [90m 31|[39m     [35mthrow[39m [35mnew[39m [33mError[39m(
+    [90m   |[39m           [31m^[39m
+    [90m 32|[39m       `${command} ${args.join(' ')} 失败（cwd=${cwd}）:\n${result.stdout}\…
+    [90m 33|[39m     )
+[90m [2m❯[22m ensureInstalled tests/treeshake/real-consumer.ts:[2m203:5[22m[39m
+[90m [2m❯[22m tests/treeshake/real-matrix.test.ts:[2m41:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/treeshake/real-matrix.test.ts[2m > [22m真实包 tree-shaking 矩阵（tarball 消费侧构建，计划 13.8）[2m > [22m行 2：Button+Input 子路径按需，公共主题去重仅 1 次
+[31m[1mError[22m: pnpm install --ignore-workspace --prefer-offline --registry=https://registry.npmjs.org 失败（cwd=H:\MyCodeSpace\FitUI\.worktrees\q03\v2\node_modules\.cache\q02-ai-consumer\app）:
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Progress: resolved 5, reused 4, downloaded 0, added 0
+Progress: resolved 6, reused 6, downloaded 0, added 0
+Progress: resolved 39, reused 14, downloaded 0, added 0
+Progress: resolved 61, reused 18, downloaded 0, added 0
+Progress: resolved 64, reused 27, downloaded 0, added 0
+Progress: resolved 79, reused 33, downloaded 0, added 0
+Progress: resolved 94, reused 42, downloaded 0, added 0
+Progress: resolved 107, reused 51, downloaded 0, added 0
+Progress: resolved 109, reused 56, downloaded 0, added 0
+Progress: resolved 119, reused 63, downloaded 0, added 0
+Progress: resolved 121, reused 70, downloaded 0, added 0
+Progress: resolved 124, reused 75, downloaded 0, added 0
+Progress: resolved 136, reused 78, downloaded 0, added 0
+Progress: resolved 136, reused 82, downloaded 0, added 0
+Progress: resolved 136, reused 88, downloaded 0, added 0
+Packages: +110
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 136, reused 93, downloaded 0, added 0
+Progress: resolved 136, reused 104, downloaded 0, added 0
+Progress: resolved 136, reused 106, downloaded 0, added 0
+Progress: resolved 136, reused 107, downloaded 0, added 0
+Progress: resolved 136, reused 108, downloaded 0, added 0
+Progress: resolved 136, reused 109, downloaded 0, added 0
+Progress: resolved 136, reused 110, downloaded 0, added 0
+
+[39m
+[36m [2m❯[22m run tests/treeshake/real-consumer.ts:[2m31:11[22m[39m
+    [90m 29|[39m   })
+    [90m 30|[39m   [35mif[39m (result[33m.[39mstatus [33m!==[39m [34m0[39m) {
+    [90m 31|[39m     [35mthrow[39m [35mnew[39m [33mError[39m(
+    [90m   |[39m           [31m^[39m
+    [90m 32|[39m       `${command} ${args.join(' ')} 失败（cwd=${cwd}）:\n${result.stdout}\…
+    [90m 33|[39m     )
+[90m [2m❯[22m ensureInstalled tests/treeshake/real-consumer.ts:[2m203:5[22m[39m
+[90m [2m❯[22m tests/treeshake/real-matrix.test.ts:[2m67:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/treeshake/size-audit.test.ts[2m > [22m构建体积审计（minify 开启，tarball 消费侧）[2m > [22m场景 ai-bubble：仅 FitAiBubble（markdown-it 同步、shiki 异步）
+[31m[1mError[22m[39m: 场景构建失败:
+[36mvite v8.4.5 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 180 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                       0.30 kB │ gzip:   0.23 kB
+dist/assets/index-BEC0uHfx.css                        6.91 kB │ gzip:   1.77 kB
+dist/assets/min-dark-BSWPekZh.js                      6.28 kB │ gzip:   1.70 kB
+dist/assets/red-CYlAq2b0.js                           6.73 kB │ gzip:   1.70 kB
+dist/assets/solarized-light-DFPxpIYQ.js               6.93 kB │ gzip:   1.79 kB
+dist/assets/min-light-DDpmG2fV.js                     6.96 kB │ gzip:   1.88 kB
+dist/assets/solarized-dark-tmuNp_DC.js                7.32 kB │ gzip:   1.87 kB
+dist/assets/monokai-iLhwsEUh.js                       8.28 kB │ gzip:   1.97 kB
+dist/assets/horizon-CE9ld1lL.js                       8.77 kB │ gzip:   1.94 kB
+dist/assets/horizon-bright-DSNQnXHK.js                8.78 kB │ gzip:   1.96 kB
+dist/assets/andromeeda-vGVdxbeo.js                    9.01 kB │ gzip:   2.35 kB
+dist/assets/dark-plus-Cs2F2srj.js                     9.09 kB │ gzip:   2.10 kB
+dist/assets/slack-dark-DnToyrRv.js                    9.11 kB │ gzip:   1.96 kB
+dist/assets/plastic-DoEqgYid.js                       9.29 kB │ gzip:   1.97 kB
+dist/assets/slack-ochin-B2OO5cIa.js                   9.42 kB │ gzip:   2.08 kB
+dist/assets/light-plus-DVQuIRkW.js                    9.93 kB │ gzip:   2.27 kB
+dist/assets/github-light-EUqPIrTm.js                 11.18 kB │ gzip:   2.49 kB
+dist/assets/github-dark-C-LZuMrd.js                  11.40 kB │ gzip:   2.53 kB
+dist/assets/laserwave-C_8bwKvT.js                    11.49 kB │ gzip:   2.57 kB
+dist/assets/vesper-DdrHHSXu.js                       12.73 kB │ gzip:   1.99 kB
+dist/assets/vitesse-light-VbXTXTou.js                13.61 kB │ gzip:   3.03 kB
+dist/assets/aurora-x-CDeNXAV0.js                     13.65 kB │ gzip:   2.28 kB
+dist/assets/vitesse-black-fwtXNY1n.js                13.67 kB │ gzip:   3.05 kB
+dist/assets/vitesse-dark-BZCL-v6S.js                 13.75 kB │ gzip:   3.06 kB
+dist/assets/synthwave-84-nFMaYfgc.js                 14.03 kB │ gzip:   2.85 kB
+dist/assets/github-light-high-contrast-BLcuNGla.js   16.18 kB │ gzip:   3.28 kB
+dist/assets/github-light-default-Bd7eu39v.js         16.19 kB │ gzip:   3.28 kB
+dist/assets/github-dark-dimmed-zZ7kO1mN.js           16.37 kB │ gzip:   3.33 kB
+dist/assets/github-dark-default-CD4CLr_u.js          16.37 kB │ gzip:   3.31 kB
+dist/assets/github-dark-high-contrast-Bic8PAkd.js    16.40 kB │ gzip:   3.29 kB
+dist/assets/material-theme-Bm3Qr25_.js               18.61 kB │ gzip:   3.10 kB
+dist/assets/material-theme-darker-2IIEA8gg.js        18.62 kB │ gzip:   3.10 kB
+dist/assets/material-theme-ocean-CHQ94UKr.js         18.62 kB │ gzip:   3.12 kB
+dist/assets/material-theme-lighter-uhdI0v04.js       18.63 kB │ gzip:   3.10 kB
+dist/assets/material-theme-palenight-B5W6OYN7.js     18.63 kB │ gzip:   3.11 kB
+dist/assets/snazzy-light-4G7pJPwS.js                 20.77 kB │ gzip:   3.80 kB
+dist/assets/dracula-BHWKrbxM.js                      21.06 kB │ gzip:   3.99 kB
+dist/assets/ayu-dark-D7ZPOIaU.js                     21.07 kB │ gzip:   4.06 kB
+dist/assets/dracula-soft-5eyTD99u.js                 21.07 kB │ gzip:   4.02 kB
+dist/assets/ayu-mirage-BR55-UNn.js                   21.07 kB │ gzip:   4.05 kB
+dist/assets/ayu-light-DjvNlJa0.js                    21.18 kB │ gzip:   4.04 kB
+dist/assets/rose-pine-aMsaMD1D.js                    21.73 kB │ gzip:   3.88 kB
+dist/assets/rose-pine-moon-DO-qXg-I.js               21.74 kB │ gzip:   3.89 kB
+dist/assets/rose-pine-dawn-8PwUyIlP.js               21.74 kB │ gzip:   3.89 kB
+dist/assets/gruvbox-dark-hard-C820rvS2.js            22.63 kB │ gzip:   4.15 kB
+dist/assets/gruvbox-dark-soft-MrdJrrXF.js            22.63 kB │ gzip:   4.15 kB
+dist/assets/gruvbox-light-hard-BC_s9l72.js           22.63 kB │ gzip:   4.16 kB
+dist/assets/gruvbox-light-soft-BSMLrYjP.js           22.63 kB │ gzip:   4.16 kB
+dist/assets/gruvbox-dark-medium-BPjhmG05.js          22.63 kB │ gzip:   4.15 kB
+dist/assets/gruvbox-light-medium-BAWPOn9u.js         22.63 kB │ gzip:   4.16 kB
+dist/assets/one-light-D7Lr4KcI.js                    25.29 kB │ gzip:   3.63 kB
+dist/assets/night-owl-light-eJ-hLW7d.js              25.89 kB │ gzip:   4.23 kB
+dist/assets/nord-Cb4Vim4T.js                         26.72 kB │ gzip:   4.35 kB
+dist/assets/night-owl-DhmEMT88.js                    28.91 kB │ gzip:   5.14 kB
+dist/assets/poimandres-DRFjx7u4.js                   33.49 kB │ gzip:   5.49 kB
+dist/assets/houston-CsvMBhTu.js                      35.41 kB │ gzip:   5.76 kB
+dist/assets/tokyo-night-oM2G3aXe.js                  35.66 kB │ gzip:   6.22 kB
+dist/assets/one-dark-pro-BDOhcGlB.js                 37.74 kB │ gzip:   6.21 kB
+dist/assets/kanagawa-wave-wpDI7ZKj.js                44.33 kB │ gzip:   7.32 kB
+dist/assets/kanagawa-lotus-BmS-hLHW.js               44.34 kB │ gzip:   7.32 kB
+dist/assets/kanagawa-dragon-Bzzt5agx.js              44.34 kB │ gzip:   7.34 kB
+dist/assets/catppuccin-mocha-DjuaAJKi.js             50.84 kB │ gzip:   8.47 kB
+dist/assets/catppuccin-latte-CtsyrtPq.js             50.84 kB │ gzip:   8.48 kB
+dist/assets/catppuccin-frappe-C9Q5zVZY.js            50.85 kB │ gzip:   8.48 kB
+dist/assets/catppuccin-macchiato-R8nAf1vR.js         50.85 kB │ gzip:   8.48 kB
+dist/assets/everforest-dark-sB-x3p7T.js              53.74 kB │ gzip:   8.37 kB
+dist/assets/everforest-light-Df2xbC6M.js             53.74 kB │ gzip:   8.36 kB
+dist/assets/index-Diul6_5-.js                       170.35 kB │ gzip:  68.02 kB
+dist/assets/wasm-4KdTHw0F.js                        211.96 kB │ gzip: 158.87 kB
+dist/assets/dist-BqvxAOuw.js                        234.62 kB │ gzip:  72.63 kB
+
+[31m✗[39m Build failed in 2.97s
+[31merror during build:
+  [31mBuild failed with 1 error:
+  
+  Error: [vite]: Rolldown failed to resolve import "@shikijs/langs/abap" from "H:/MyCodeSpace/FitUI/.worktrees/q03/v2/node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/shiki@4.8.2/node_modules/shiki/dist/langs-bundle-full-6f8d1deb.mjs".
+  This is most likely unintended because it can break your application at runtime.
+  If you do want to externalize this module explicitly add it to
+  `build.rolldownOptions.external`
+      at viteLog (file:///H:/MyCodeSpace/FitUI/.worktrees/q03/v2/node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/vite@8.4.5/node_modules/vite/dist/node/chunks/node.js:36225:57)
+      at onRollupLog (file:///H:/MyCodeSpace/FitUI/.worktrees/q03/v2/node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/vite@8.4.5/node_modules/vite/dist/node/chunks/node.js:36258:7)
+      at onLog (file:///H:/MyCodeSpace/FitUI/.worktrees/q03/v2/node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/vite@8.4.5/node_modules/vite/dist/node/chunks/node.js:36017:4)
+      at file:///H:/MyCodeSpace/FitUI/.worktrees/q03/v2/node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/rolldown@1.5.1/node_modules/rolldown/dist/shared/create-bundler-option-BpnDeInM.mjs:71:26
+      at logger (file:///H:/MyCodeSpace/FitUI/.worktrees/q03/v2/node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/rolldown@1.5.1/node_modules/rolldown/dist/shared/create-bundler-option-BpnDeInM.mjs:62:3)
+      at onLog (file:///H:/MyCodeSpace/FitUI/.worktrees/q03/v2/node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/rolldown@1.5.1/node_modules/rolldown/dist/shared/create-bundler-option-BpnDeInM.mjs:2949:9)[31m
+      at aggregateBindingErrorsIntoJsError (file:///H:/MyCodeSpace/FitUI/.worktrees/q03/v2/node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/rolldown@1.5.1/node_modules/rolldown/dist/shared/error-CU4ae_tH.mjs:142:18)
+      at unwrapBindingResult (file:///H:/MyCodeSpace/FitUI/.worktrees/q03/v2/node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/rolldown@1.5.1/node_modules/rolldown/dist/shared/error-CU4ae_tH.mjs:110:128)
+      at #build (file:///H:/MyCodeSpace/FitUI/.worktrees/q03/v2/node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/rolldown@1.5.1/node_modules/rolldown/dist/shared/rolldown-B338efnl.mjs:120:26)
+      at async buildEnvironment (file:///H:/MyCodeSpace/FitUI/.worktrees/q03/v2/node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/vite@8.4.5/node_modules/vite/dist/node/chunks/node.js:36132:66)
+      at async Object.build (file:///H:/MyCodeSpace/FitUI/.worktrees/q03/v2/node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/vite@8.4.5/node_modules/vite/dist/node/chunks/node.js:36594:19)
+      at async Object.buildApp (file:///H:/MyCodeSpace/FitUI/.worktrees/q03/v2/node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/vite@8.4.5/node_modules/vite/dist/node/chunks/node.js:36591:153)
+      at async CAC.<anonymous> (file:///H:/MyCodeSpace/FitUI/.worktrees/q03/v2/node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/vite@8.4.5/node_modules/vite/dist/node/cli.js:1045:3) {
+    errors: [Getter/Setter]
+  }[39m
+
+[90m [2m❯[22m viteLog node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/vite@8.4.5/node_modules/vite/dist/node/chunks/node.js:[2m36225:57[22m[39m
+[90m [2m❯[22m onRollupLog node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/vite@8.4.5/node_modules/vite/dist/node/chunks/node.js:[2m36258:7[22m[39m
+[90m [2m❯[22m onLog node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/vite@8.4.5/node_modules/vite/dist/node/chunks/node.js:[2m36017:4[22m[39m
+[90m [2m❯[22m node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/rolldown@1.5.1/node_modules/rolldown/dist/shared/create-bundler-option-BpnDeInM.mjs:[2m71:26[22m[39m
+[90m [2m❯[22m logger node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/rolldown@1.5.1/node_modules/rolldown/dist/shared/create-bundler-option-BpnDeInM.mjs:[2m62:3[22m[39m
+[90m [2m❯[22m aggregateBindingErrorsIntoJsError node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/rolldown@1.5.1/node_modules/rolldown/dist/shared/error-CU4ae_tH.mjs:[2m142:18[22m[39m
+[90m [2m❯[22m unwrapBindingResult node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/rolldown@1.5.1/node_modules/rolldown/dist/shared/error-CU4ae_tH.mjs:[2m110:128[22m[39m
+[90m [2m❯[22m #build node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/rolldown@1.5.1/node_modules/rolldown/dist/shared/rolldown-B338efnl.mjs:[2m120:26[22m[39m
+[90m [2m❯[22m buildEnvironment node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/vite@8.4.5/node_modules/vite/dist/node/chunks/node.js:[2m36132:66[22m[39m
+[90m [2m❯[22m Object.build node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/vite@8.4.5/node_modules/vite/dist/node/chunks/node.js:[2m36594:19[22m[39m
+[90m [2m❯[22m Object.buildApp node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/vite@8.4.5/node_modules/vite/dist/node/chunks/node.js:[2m36591:153[22m[39m
+[36m [2m❯[22m buildScenario tests/treeshake/real-consumer.ts:[2m244:34[22m[39m
+    [90m242|[39m   [35mif[39m (opts[33m?.[39mconfig) args[33m.[39m[34mpush[39m([32m'--config'[39m[33m,[39m opts[33m.[39mconfig)
+    [90m243|[39m   [35mconst[39m result [33m=[39m [34mrunInConsumer[39m(appDir[33m,[39m args)
+    [90m244|[39m   [35mif[39m (result[33m.[39mstatus [33m!==[39m [34m0[39m) [35mthrow[39m [35mnew[39m [33mError[39m([32m`场景构建失败:\n[39m[36m${[39mresult[33m.[39moutput[36m}[39m[32m`[39m)
+    [90m   |[39m                                  [31m^[39m
+    [90m245|[39m   [35mconst[39m dist [33m=[39m [34mresolve[39m(appDir[33m,[39m [32m'dist'[39m)
+    [90m246|[39m   [35mconst[39m html [33m=[39m [34mreadUtf8[39m([34mresolve[39m(dist[33m,[39m [32m'index.html'[39m))
+[90m [2m❯[22m measureScenario tests/treeshake/size-audit.test.ts:[2m110:3[22m[39m
+[90m [2m❯[22m tests/treeshake/size-audit.test.ts:[2m158:30[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/treeshake/size-audit.test.ts[2m > [22m构建体积审计（minify 开启，tarball 消费侧）[2m > [22m场景 ai-full：AI 全量入口 app.use
+[31m[1mError[22m[39m: 场景构建失败:
+[36mvite v8.4.5 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 186 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                       0.30 kB │ gzip:   0.23 kB
+dist/assets/index-D3qwz2On.css                       17.77 kB │ gzip:   3.14 kB
+dist/assets/min-dark-BSWPekZh.js                      6.28 kB │ gzip:   1.70 kB
+dist/assets/red-CYlAq2b0.js                           6.73 kB │ gzip:   1.70 kB
+dist/assets/solarized-light-DFPxpIYQ.js               6.93 kB │ gzip:   1.79 kB
+dist/assets/min-light-DDpmG2fV.js                     6.96 kB │ gzip:   1.88 kB
+dist/assets/solarized-dark-tmuNp_DC.js                7.32 kB │ gzip:   1.87 kB
+dist/assets/monokai-iLhwsEUh.js                       8.28 kB │ gzip:   1.97 kB
+dist/assets/horizon-CE9ld1lL.js                       8.77 kB │ gzip:   1.94 kB
+dist/assets/horizon-bright-DSNQnXHK.js                8.78 kB │ gzip:   1.96 kB
+dist/assets/andromeeda-vGVdxbeo.js                    9.01 kB │ gzip:   2.35 kB
+dist/assets/dark-plus-Cs2F2srj.js                     9.09 kB │ gzip:   2.10 kB
+dist/assets/slack-dark-DnToyrRv.js                    9.11 kB │ gzip:   1.96 kB
+dist/assets/plastic-DoEqgYid.js                       9.29 kB │ gzip:   1.97 kB
+dist/assets/slack-ochin-B2OO5cIa.js                   9.42 kB │ gzip:   2.08 kB
+dist/assets/light-plus-DVQuIRkW.js                    9.93 kB │ gzip:   2.27 kB
+dist/assets/github-light-EUqPIrTm.js                 11.18 kB │ gzip:   2.49 kB
+dist/assets/github-dark-C-LZuMrd.js                  11.40 kB │ gzip:   2.53 kB
+dist/assets/laserwave-C_8bwKvT.js                    11.49 kB │ gzip:   2.57 kB
+dist/assets/vesper-DdrHHSXu.js                       12.73 kB │ gzip:   1.99 kB
+dist/assets/vitesse-light-VbXTXTou.js                13.61 kB │ gzip:   3.03 kB
+dist/assets/aurora-x-CDeNXAV0.js                     13.65 kB │ gzip:   2.28 kB
+dist/assets/vitesse-black-fwtXNY1n.js                13.67 kB │ gzip:   3.05 kB
+dist/assets/vitesse-dark-BZCL-v6S.js                 13.75 kB │ gzip:   3.06 kB
+dist/assets/synthwave-84-nFMaYfgc.js                 14.03 kB │ gzip:   2.85 kB
+dist/assets/github-light-high-contrast-BLcuNGla.js   16.18 kB │ gzip:   3.28 kB
+dist/assets/github-light-default-Bd7eu39v.js         16.19 kB │ gzip:   3.28 kB
+dist/assets/github-dark-dimmed-zZ7kO1mN.js           16.37 kB │ gzip:   3.33 kB
+dist/assets/github-dark-default-CD4CLr_u.js          16.37 kB │ gzip:   3.31 kB
+dist/assets/github-dark-high-contrast-Bic8PAkd.js    16.40 kB │ gzip:   3.29 kB
+dist/assets/material-theme-Bm3Qr25_.js               18.61 kB │ gzip:   3.10 kB
+dist/assets/material-theme-darker-2IIEA8gg.js        18.62 kB │ gzip:   3.10 kB
+dist/assets/material-theme-ocean-CHQ94UKr.js         18.62 kB │ gzip:   3.12 kB
+dist/assets/material-theme-lighter-uhdI0v04.js       18.63 kB │ gzip:   3.10 kB
+dist/assets/material-theme-palenight-B5W6OYN7.js     18.63 kB │ gzip:   3.11 kB
+dist/assets/snazzy-light-4G7pJPwS.js                 20.77 kB │ gzip:   3.80 kB
+dist/assets/dracula-BHWKrbxM.js                      21.06 kB │ gzip:   3.99 kB
+dist/assets/ayu-dark-D7ZPOIaU.js                     21.07 kB │ gzip:   4.06 kB
+dist/assets/dracula-soft-5eyTD99u.js                 21.07 kB │ gzip:   4.02 kB
+dist/assets/ayu-mirage-BR55-UNn.js                   21.07 kB │ gzip:   4.05 kB
+dist/assets/ayu-light-DjvNlJa0.js                    21.18 kB │ gzip:   4.04 kB
+dist/assets/rose-pine-aMsaMD1D.js                    21.73 kB │ gzip:   3.88 kB
+dist/assets/rose-pine-moon-DO-qXg-I.js               21.74 kB │ gzip:   3.89 kB
+dist/assets/rose-pine-dawn-8PwUyIlP.js               21.74 kB │ gzip:   3.89 kB
+dist/assets/gruvbox-dark-hard-C820rvS2.js            22.63 kB │ gzip:   4.15 kB
+dist/assets/gruvbox-dark-soft-MrdJrrXF.js            22.63 kB │ gzip:   4.15 kB
+dist/assets/gruvbox-light-hard-BC_s9l72.js           22.63 kB │ gzip:   4.16 kB
+dist/assets/gruvbox-light-soft-BSMLrYjP.js           22.63 kB │ gzip:   4.16 kB
+dist/assets/gruvbox-dark-medium-BPjhmG05.js          22.63 kB │ gzip:   4.15 kB
+dist/assets/gruvbox-light-medium-BAWPOn9u.js         22.63 kB │ gzip:   4.16 kB
+dist/assets/one-light-D7Lr4KcI.js                    25.29 kB │ gzip:   3.63 kB
+dist/assets/night-owl-light-eJ-hLW7d.js              25.89 kB │ gzip:   4.23 kB
+dist/assets/nord-Cb4Vim4T.js                         26.72 kB │ gzip:   4.35 kB
+dist/assets/night-owl-DhmEMT88.js                    28.91 kB │ gzip:   5.14 kB
+dist/assets/poimandres-DRFjx7u4.js                   33.49 kB │ gzip:   5.49 kB
+dist/assets/houston-CsvMBhTu.js                      35.41 kB │ gzip:   5.76 kB
+dist/assets/tokyo-night-oM2G3aXe.js                  35.66 kB │ gzip:   6.22 kB
+dist/assets/one-dark-pro-BDOhcGlB.js                 37.74 kB │ gzip:   6.21 kB
+dist/assets/kanagawa-wave-wpDI7ZKj.js                44.33 kB │ gzip:   7.32 kB
+dist/assets/kanagawa-lotus-BmS-hLHW.js               44.34 kB │ gzip:   7.32 kB
+dist/assets/kanagawa-dragon-Bzzt5agx.js              44.34 kB │ gzip:   7.34 kB
+dist/assets/catppuccin-mocha-DjuaAJKi.js             50.84 kB │ gzip:   8.47 kB
+dist/assets/catppuccin-latte-CtsyrtPq.js             50.84 kB │ gzip:   8.48 kB
+dist/assets/catppuccin-frappe-C9Q5zVZY.js            50.85 kB │ gzip:   8.48 kB
+dist/assets/catppuccin-macchiato-R8nAf1vR.js         50.85 kB │ gzip:   8.48 kB
+dist/assets/everforest-dark-sB-x3p7T.js              53.74 kB │ gzip:   8.37 kB
+dist/assets/everforest-light-Df2xbC6M.js             53.74 kB │ gzip:   8.36 kB
+dist/assets/index-DwDqrAyl.js                       185.04 kB │ gzip:  73.66 kB
+dist/assets/wasm-4KdTHw0F.js                        211.96 kB │ gzip: 158.87 kB
+dist/assets/dist-Cn8yCH8K.js                        234.62 kB │ gzip:  72.63 kB
+
+[31m✗[39m Build failed in 2.56s
+[31merror during build:
+  [31mBuild failed with 1 error:
+  
+  Error: [vite]: Rolldown failed to resolve import "@shikijs/langs/abap" from "H:/MyCodeSpace/FitUI/.worktrees/q03/v2/node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/shiki@4.8.2/node_modules/shiki/dist/langs-bundle-full-6f8d1deb.mjs".
+  This is most likely unintended because it can break your application at runtime.
+  If you do want to externalize this module explicitly add it to
+  `build.rolldownOptions.external`
+      at viteLog (file:///H:/MyCodeSpace/FitUI/.worktrees/q03/v2/node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/vite@8.4.5/node_modules/vite/dist/node/chunks/node.js:36225:57)
+      at onRollupLog (file:///H:/MyCodeSpace/FitUI/.worktrees/q03/v2/node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/vite@8.4.5/node_modules/vite/dist/node/chunks/node.js:36258:7)
+      at onLog (file:///H:/MyCodeSpace/FitUI/.worktrees/q03/v2/node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/vite@8.4.5/node_modules/vite/dist/node/chunks/node.js:36017:4)
+      at file:///H:/MyCodeSpace/FitUI/.worktrees/q03/v2/node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/rolldown@1.5.1/node_modules/rolldown/dist/shared/create-bundler-option-BpnDeInM.mjs:71:26
+      at logger (file:///H:/MyCodeSpace/FitUI/.worktrees/q03/v2/node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/rolldown@1.5.1/node_modules/rolldown/dist/shared/create-bundler-option-BpnDeInM.mjs:62:3)
+      at onLog (file:///H:/MyCodeSpace/FitUI/.worktrees/q03/v2/node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/rolldown@1.5.1/node_modules/rolldown/dist/shared/create-bundler-option-BpnDeInM.mjs:2949:9)[31m
+      at aggregateBindingErrorsIntoJsError (file:///H:/MyCodeSpace/FitUI/.worktrees/q03/v2/node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/rolldown@1.5.1/node_modules/rolldown/dist/shared/error-CU4ae_tH.mjs:142:18)
+      at unwrapBindingResult (file:///H:/MyCodeSpace/FitUI/.worktrees/q03/v2/node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/rolldown@1.5.1/node_modules/rolldown/dist/shared/error-CU4ae_tH.mjs:110:128)
+      at #build (file:///H:/MyCodeSpace/FitUI/.worktrees/q03/v2/node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/rolldown@1.5.1/node_modules/rolldown/dist/shared/rolldown-B338efnl.mjs:120:26)
+      at async buildEnvironment (file:///H:/MyCodeSpace/FitUI/.worktrees/q03/v2/node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/vite@8.4.5/node_modules/vite/dist/node/chunks/node.js:36132:66)
+      at async Object.build (file:///H:/MyCodeSpace/FitUI/.worktrees/q03/v2/node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/vite@8.4.5/node_modules/vite/dist/node/chunks/node.js:36594:19)
+      at async Object.buildApp (file:///H:/MyCodeSpace/FitUI/.worktrees/q03/v2/node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/vite@8.4.5/node_modules/vite/dist/node/chunks/node.js:36591:153)
+      at async CAC.<anonymous> (file:///H:/MyCodeSpace/FitUI/.worktrees/q03/v2/node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/vite@8.4.5/node_modules/vite/dist/node/cli.js:1045:3) {
+    errors: [Getter/Setter]
+  }[39m
+
+[90m [2m❯[22m viteLog node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/vite@8.4.5/node_modules/vite/dist/node/chunks/node.js:[2m36225:57[22m[39m
+[90m [2m❯[22m onRollupLog node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/vite@8.4.5/node_modules/vite/dist/node/chunks/node.js:[2m36258:7[22m[39m
+[90m [2m❯[22m onLog node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/vite@8.4.5/node_modules/vite/dist/node/chunks/node.js:[2m36017:4[22m[39m
+[90m [2m❯[22m node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/rolldown@1.5.1/node_modules/rolldown/dist/shared/create-bundler-option-BpnDeInM.mjs:[2m71:26[22m[39m
+[90m [2m❯[22m logger node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/rolldown@1.5.1/node_modules/rolldown/dist/shared/create-bundler-option-BpnDeInM.mjs:[2m62:3[22m[39m
+[90m [2m❯[22m aggregateBindingErrorsIntoJsError node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/rolldown@1.5.1/node_modules/rolldown/dist/shared/error-CU4ae_tH.mjs:[2m142:18[22m[39m
+[90m [2m❯[22m unwrapBindingResult node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/rolldown@1.5.1/node_modules/rolldown/dist/shared/error-CU4ae_tH.mjs:[2m110:128[22m[39m
+[90m [2m❯[22m #build node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/rolldown@1.5.1/node_modules/rolldown/dist/shared/rolldown-B338efnl.mjs:[2m120:26[22m[39m
+[90m [2m❯[22m buildEnvironment node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/vite@8.4.5/node_modules/vite/dist/node/chunks/node.js:[2m36132:66[22m[39m
+[90m [2m❯[22m Object.build node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/vite@8.4.5/node_modules/vite/dist/node/chunks/node.js:[2m36594:19[22m[39m
+[90m [2m❯[22m Object.buildApp node_modules/.cache/q02-ai-consumer/app/node_modules/.pnpm/vite@8.4.5/node_modules/vite/dist/node/chunks/node.js:[2m36591:153[22m[39m
+[36m [2m❯[22m buildScenario tests/treeshake/real-consumer.ts:[2m244:34[22m[39m
+    [90m242|[39m   [35mif[39m (opts[33m?.[39mconfig) args[33m.[39m[34mpush[39m([32m'--config'[39m[33m,[39m opts[33m.[39mconfig)
+    [90m243|[39m   [35mconst[39m result [33m=[39m [34mrunInConsumer[39m(appDir[33m,[39m args)
+    [90m244|[39m   [35mif[39m (result[33m.[39mstatus [33m!==[39m [34m0[39m) [35mthrow[39m [35mnew[39m [33mError[39m([32m`场景构建失败:\n[39m[36m${[39mresult[33m.[39moutput[36m}[39m[32m`[39m)
+    [90m   |[39m                                  [31m^[39m
+    [90m245|[39m   [35mconst[39m dist [33m=[39m [34mresolve[39m(appDir[33m,[39m [32m'dist'[39m)
+    [90m246|[39m   [35mconst[39m html [33m=[39m [34mreadUtf8[39m([34mresolve[39m(dist[33m,[39m [32m'index.html'[39m))
+[90m [2m❯[22m measureScenario tests/treeshake/size-audit.test.ts:[2m110:3[22m[39m
+[90m [2m❯[22m tests/treeshake/size-audit.test.ts:[2m166:28[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/treeshake/size-audit.test.ts[2m > [22m构建体积审计（minify 开启，tarball 消费侧）[2m > [22m体积排序断言 + 结果落盘 size-audit.json
+[31m[1mTypeError[22m: Cannot read properties of undefined (reading 'entryJs')[39m
+[36m [2m❯[22m tests/treeshake/size-audit.test.ts:[2m194:35[22m[39m
+    [90m192|[39m     expect(scenarios['button-only'].entryJs.raw).toBeLessThan(scenario…
+    [90m193|[39m     expect(scenarios['button-only'].entryJs.raw).toBeLessThan(scenario…
+    [90m194|[39m     expect(scenarios['ai-bubble'].entryJs.raw).toBeLessThan(scenarios[…
+    [90m   |[39m                                   [31m^[39m
+    [90m195|[39m     [90m// gzip 必须小于原始体积（所有非空产物）[39m
+    [90m196|[39m     [35mfor[39m ([35mconst[39m [name[33m,[39m s] [35mof[39m [33mObject[39m[33m.[39m[34mentries[39m(scenarios)) {
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[31m5 failed[39m[22m[2m | [22m[1m[32m16 passed[39m[22m[90m (21)[39m
+[2m   Start at [22m 11:20:39
+[2m   Duration [22m 1657.56s[2m (transform 271ms, setup 0ms, import 963ms, tests 1645.91s, environment 0ms)[22m
+
