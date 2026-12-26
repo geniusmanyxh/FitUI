@@ -1,0 +1,399 @@
+[global-setup] 未选中 e2e 项目，跳过 docs 构建
+
+Running 23 tests using 1 worker
+
+  ok  1 [a11y-chromium] › ..\..\tests\accessibility\components\q04-manual.spec.ts:34:3 › 对比度抽测 light：主按钮文本 4.5:1、正文文本 4.5:1、输入框边界/底色 3:1 (1.1s)
+  ok  2 [a11y-chromium] › ..\..\tests\accessibility\components\q04-manual.spec.ts:75:3 › 焦点可见 light：键盘 Tab 聚焦按钮/输入框呈现焦点环 (845ms)
+  ok  3 [a11y-chromium] › ..\..\tests\accessibility\components\q04-manual.spec.ts:108:3 › Dialog light 焦点圈闭与关闭后焦点恢复 (1.0s)
+  ok  4 [a11y-chromium] › ..\..\tests\accessibility\components\q04-manual.spec.ts:130:3 › Drawer light 焦点圈闭与关闭后焦点恢复 (884ms)
+  ok  5 [a11y-chromium] › ..\..\tests\accessibility\components\q04-manual.spec.ts:34:3 › 对比度抽测 dark：主按钮文本 4.5:1、正文文本 4.5:1、输入框边界/底色 3:1 (704ms)
+  ok  6 [a11y-chromium] › ..\..\tests\accessibility\components\q04-manual.spec.ts:75:3 › 焦点可见 dark：键盘 Tab 聚焦按钮/输入框呈现焦点环 (781ms)
+  ok  7 [a11y-chromium] › ..\..\tests\accessibility\components\q04-manual.spec.ts:108:3 › Dialog dark 焦点圈闭与关闭后焦点恢复 (1.0s)
+  ok  8 [a11y-chromium] › ..\..\tests\accessibility\components\q04-manual.spec.ts:130:3 › Drawer dark 焦点圈闭与关闭后焦点恢复 (1.0s)
+  x   9 [a11y-chromium] › ..\..\tests\accessibility\components\q04-manual.spec.ts:152:1 › FitForm 错误关联：aria-describedby 指向 role=alert 错误文本 (5.6s)
+  x  10 [a11y-chromium] › ..\..\tests\accessibility\components\q04-manual.spec.ts:152:1 › FitForm 错误关联：aria-describedby 指向 role=alert 错误文本 (retry #1) (5.7s)
+  ok 11 [a11y-chromium] › ..\..\tests\accessibility\components\q04-manual.spec.ts:171:1 › Message live region：role=alert 且关闭按钮具可访问名称 (1.2s)
+  ok 12 [a11y-chromium] › ..\..\tests\accessibility\components\q04-manual.spec.ts:185:1 › 可点击图标可访问名称：Tag 关闭图标按钮可命名且键盘可操作 (604ms)
+(node:10584) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+  x  13 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:88:5 › 文档站 首页 light 无 serious/critical 无障碍违规 (692ms)
+(node:32348) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+  x  14 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:88:5 › 文档站 首页 light 无 serious/critical 无障碍违规 (retry #1) (999ms)
+(node:4552) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[q04-audit] docs /guide/quick-start.html light serious/critical=0 minor/moderate=[]
+  ok 15 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:88:5 › 文档站 快速开始 light 无 serious/critical 无障碍违规 (966ms)
+[q04-audit] docs /components/ light serious/critical=0 minor/moderate=[]
+  ok 16 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:88:5 › 文档站 基础组件总览 light 无 serious/critical 无障碍违规 (1.6s)
+  x  17 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:88:5 › 文档站 Button 文档页 light 无 serious/critical 无障碍违规 (2.6s)
+(node:15160) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+  x  18 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:88:5 › 文档站 Button 文档页 light 无 serious/critical 无障碍违规 (retry #1) (3.6s)
+  x  19 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:88:5 › 文档站 AI 组件总览 light 无 serious/critical 无障碍违规 (0ms)
+  -  20 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:88:5 › 文档站 主题编辑器 light 无 serious/critical 无障碍违规
+  -  21 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:88:5 › 文档站 首页 dark 无 serious/critical 无障碍违规
+  -  22 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:88:5 › 文档站 快速开始 dark 无 serious/critical 无障碍违规
+  -  23 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:88:5 › 文档站 基础组件总览 dark 无 serious/critical 无障碍违规
+  -  24 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:88:5 › 文档站 Button 文档页 dark 无 serious/critical 无障碍违规
+  -  25 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:88:5 › 文档站 AI 组件总览 dark 无 serious/critical 无障碍违规
+  -  26 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:88:5 › 文档站 主题编辑器 dark 无 serious/critical 无障碍违规
+(node:19544) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+  x  27 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:88:5 › 文档站 AI 组件总览 light 无 serious/critical 无障碍违规 (retry #1) (1.3s)
+(node:24616) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[q04-audit] docs /theme/editor.html light serious/critical=0 minor/moderate=[]
+  ok 28 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:88:5 › 文档站 主题编辑器 light 无 serious/critical 无障碍违规 (retry #1) (3.0s)
+  x  29 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:88:5 › 文档站 首页 dark 无 serious/critical 无障碍违规 (retry #1) (744ms)
+(node:22220) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[q04-audit] docs /guide/quick-start.html dark serious/critical=0 minor/moderate=[]
+  ok 30 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:88:5 › 文档站 快速开始 dark 无 serious/critical 无障碍违规 (retry #1) (1.1s)
+[q04-audit] docs /components/ dark serious/critical=0 minor/moderate=[]
+  ok 31 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:88:5 › 文档站 基础组件总览 dark 无 serious/critical 无障碍违规 (retry #1) (1.7s)
+[q04-audit] docs /components/button.html dark serious/critical=0 minor/moderate=[]
+  ok 32 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:88:5 › 文档站 Button 文档页 dark 无 serious/critical 无障碍违规 (retry #1) (3.0s)
+[q04-audit] docs /ai/ dark serious/critical=0 minor/moderate=[]
+  ok 33 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:88:5 › 文档站 AI 组件总览 dark 无 serious/critical 无障碍违规 (retry #1) (1.1s)
+[q04-audit] docs /theme/editor.html dark serious/critical=0 minor/moderate=[]
+  ok 34 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:88:5 › 文档站 主题编辑器 dark 无 serious/critical 无障碍违规 (retry #1) (2.7s)
+
+
+  1) [a11y-chromium] › ..\..\tests\accessibility\components\q04-manual.spec.ts:152:1 › FitForm 错误关联：aria-describedby 指向 role=alert 错误文本 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  getByTestId('form-validate-name')
+    Expected: "fit-form-item-error-1"
+    Received: ""
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" getByTestId('form-validate-name') with timeout 5000ms
+      - waiting for getByTestId('form-validate-name')
+        14 × locator resolved to <input id="form-validate-name" class="form-example__input" data-testid="form-validate-name"/>
+           - unexpected value "null"
+
+
+      161 |   // testid 直接位于 input 元素（validate.vue 示例），非包裹容器
+      162 |   const nameInput = page.getByTestId('form-validate-name')
+    > 163 |   await expect(nameInput).toHaveAttribute('aria-describedby', errorId!)
+          |                           ^
+      164 |   await expect(nameInput).toHaveAttribute('aria-invalid', 'true')
+      165 |   // 修正后错误关联解除
+      166 |   await nameInput.fill('张三')
+        at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\accessibility\components\q04-manual.spec.ts:163:27
+
+    Error Context: ..\..\test-results\accessibility-components-q-f9073-cribedby-指向-role-alert-错误文本-a11y-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\accessibility-components-q-f9073-cribedby-指向-role-alert-错误文本-a11y-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\accessibility-components-q-f9073-cribedby-指向-role-alert-错误文本-a11y-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  getByTestId('form-validate-name')
+    Expected: "fit-form-item-error-1"
+    Received: ""
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" getByTestId('form-validate-name') with timeout 5000ms
+      - waiting for getByTestId('form-validate-name')
+        14 × locator resolved to <input id="form-validate-name" class="form-example__input" data-testid="form-validate-name"/>
+           - unexpected value "null"
+
+
+      161 |   // testid 直接位于 input 元素（validate.vue 示例），非包裹容器
+      162 |   const nameInput = page.getByTestId('form-validate-name')
+    > 163 |   await expect(nameInput).toHaveAttribute('aria-describedby', errorId!)
+          |                           ^
+      164 |   await expect(nameInput).toHaveAttribute('aria-invalid', 'true')
+      165 |   // 修正后错误关联解除
+      166 |   await nameInput.fill('张三')
+        at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\accessibility\components\q04-manual.spec.ts:163:27
+
+    Error Context: ..\..\test-results\accessibility-components-q-f9073-cribedby-指向-role-alert-错误文本-a11y-chromium-retry1\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\accessibility-components-q-f9073-cribedby-指向-role-alert-错误文本-a11y-chromium-retry1\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\accessibility-components-q-f9073-cribedby-指向-role-alert-错误文本-a11y-chromium-retry1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:88:5 › 文档站 首页 light 无 serious/critical 无障碍违规 
+
+    Error: 存在 serious/critical 无障碍违规：color-contrast(serious)
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 0
+    Received length: 1
+    Received array:  [{"description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds", "help": "Elements must meet minimum color contrast ratio thresholds", "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI", "id": "color-contrast", "impact": "serious", "nodes": [{"all": [], "any": [{"data": {"bgColor": "#14b8a6", "colorParse": undefined, "contrastRatio": 2.48, "expectedContrastRatio": "4.5:1", "fgColor": "#ffffff", "fontSize": "10.5pt (14px)", "fontWeight": "normal", "messageKey": null, "shadowColor": undefined}, "id": "color-contrast", "impact": "serious", "message": "Element has insufficient color contrast of 2.48 (foreground color: #ffffff, background color: #14b8a6, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1", "relatedNodes": [{"html": "<a class=\"VPButton no-icon medium brand\" href=\"/components/\" data-v-36485678=\"\" data-v-53a5881a=\"\"><!--[-->基础组件<!--]--></a>", "target": [".brand"]}]}], "failureSummary": "Fix any of the following:
+      Element has insufficient color contrast of 2.48 (foreground color: #ffffff, background color: #14b8a6, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1", "html": "<a class=\"VPButton no-icon medium brand\" href=\"/components/\" data-v-36485678=\"\" data-v-53a5881a=\"\"><!--[-->基础组件<!--]--></a>", "impact": "serious", "none": [], "target": [".brand"]}], "tags": ["cat.color", "wcag2aa", "wcag143", "TTv5", "TT13.c", "EN-301-549", "EN-9.1.4.3", "ACT", "RGAAv4", "RGAA-3.2.1"]}]
+
+       at ..\internal\testing\src\playwright\a11y.ts:82
+
+      80 |     blocking,
+      81 |     `存在 serious/critical 无障碍违规：${blocking.map((v) => `${v.id}(${v.impact})`).join(', ')}`,
+    > 82 |   ).toHaveLength(0)
+         |     ^
+      83 |   return results
+      84 | }
+      85 |
+        at expectAccessible (H:\MyCodeSpace\FitUI\.worktrees\q04\v2\internal\testing\src\playwright\a11y.ts:82:5)
+        at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\accessibility\docs\q04-docs.spec.ts:106:23
+
+    Error Context: ..\..\test-results\accessibility-docs-q04-doc-ac354-ht-无-serious-critical-无障碍违规-a11y-chromium\error-context.md
+
+    Error Context: ..\..\test-results\accessibility-docs-q04-doc-ac354-ht-无-serious-critical-无障碍违规-a11y-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\accessibility-docs-q04-doc-ac354-ht-无-serious-critical-无障碍违规-a11y-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\accessibility-docs-q04-doc-ac354-ht-无-serious-critical-无障碍违规-a11y-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: 存在 serious/critical 无障碍违规：color-contrast(serious)
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 0
+    Received length: 1
+    Received array:  [{"description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds", "help": "Elements must meet minimum color contrast ratio thresholds", "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI", "id": "color-contrast", "impact": "serious", "nodes": [{"all": [], "any": [{"data": {"bgColor": "#14b8a6", "colorParse": undefined, "contrastRatio": 2.48, "expectedContrastRatio": "4.5:1", "fgColor": "#ffffff", "fontSize": "10.5pt (14px)", "fontWeight": "normal", "messageKey": null, "shadowColor": undefined}, "id": "color-contrast", "impact": "serious", "message": "Element has insufficient color contrast of 2.48 (foreground color: #ffffff, background color: #14b8a6, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1", "relatedNodes": [{"html": "<a class=\"VPButton no-icon medium brand\" href=\"/components/\" data-v-36485678=\"\" data-v-53a5881a=\"\"><!--[-->基础组件<!--]--></a>", "target": [".brand"]}]}], "failureSummary": "Fix any of the following:
+      Element has insufficient color contrast of 2.48 (foreground color: #ffffff, background color: #14b8a6, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1", "html": "<a class=\"VPButton no-icon medium brand\" href=\"/components/\" data-v-36485678=\"\" data-v-53a5881a=\"\"><!--[-->基础组件<!--]--></a>", "impact": "serious", "none": [], "target": [".brand"]}], "tags": ["cat.color", "wcag2aa", "wcag143", "TTv5", "TT13.c", "EN-301-549", "EN-9.1.4.3", "ACT", "RGAAv4", "RGAA-3.2.1"]}]
+
+       at ..\internal\testing\src\playwright\a11y.ts:82
+
+      80 |     blocking,
+      81 |     `存在 serious/critical 无障碍违规：${blocking.map((v) => `${v.id}(${v.impact})`).join(', ')}`,
+    > 82 |   ).toHaveLength(0)
+         |     ^
+      83 |   return results
+      84 | }
+      85 |
+        at expectAccessible (H:\MyCodeSpace\FitUI\.worktrees\q04\v2\internal\testing\src\playwright\a11y.ts:82:5)
+        at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\accessibility\docs\q04-docs.spec.ts:106:23
+
+    Error Context: ..\..\test-results\accessibility-docs-q04-doc-ac354-ht-无-serious-critical-无障碍违规-a11y-chromium-retry1\error-context.md
+
+    Error Context: ..\..\test-results\accessibility-docs-q04-doc-ac354-ht-无-serious-critical-无障碍违规-a11y-chromium-retry1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\accessibility-docs-q04-doc-ac354-ht-无-serious-critical-无障碍违规-a11y-chromium-retry1\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\accessibility-docs-q04-doc-ac354-ht-无-serious-critical-无障碍违规-a11y-chromium-retry1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:88:5 › 文档站 Button 文档页 light 无 serious/critical 无障碍违规 
+
+    Error: 存在 serious/critical 无障碍违规：color-contrast(serious)
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 0
+    Received length: 1
+    Received array:  [{"description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds", "help": "Elements must meet minimum color contrast ratio thresholds", "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI", "id": "color-contrast", "impact": "serious", "nodes": [{"all": [], "any": [[Object]], "failureSummary": "Fix any of the following:
+      Element has insufficient color contrast of 4.49 (foreground color: #0f766e, background color: #e7e9ec, font size: 9.2pt (12.25px), font weight: normal). Expected contrast ratio of 4.5:1", "html": "<code>'solid' | 'outline' | 'soft' | 'ghost' | 'text'</code>", "impact": "serious", "none": [], "target": ["table:nth-child(27) > tbody > tr:nth-child(2) > td:nth-child(3) > code"]}, {"all": [], "any": [[Object]], "failureSummary": "Fix any of the following:
+      Element has insufficient color contrast of 4.49 (foreground color: #0f766e, background color: #e7e9ec, font size: 9.2pt (12.25px), font weight: normal). Expected contrast ratio of 4.5:1", "html": "<code>'outline'</code>", "impact": "serious", "none": [], "target": ["tr:nth-child(2) > td:nth-child(4) > code"]}, {"all": [], "any": [[Object]], "failureSummary": "Fix any of the following:
+      Element has insufficient color contrast of 4.49 (foreground color: #0f766e, background color: #e7e9ec, font size: 9.2pt (12.25px), font weight: normal). Expected contrast ratio of 4.5:1", "html": "<code>'button' | 'submit' | 'reset'</code>", "impact": "serious", "none": [], "target": ["table:nth-child(27) > tbody > tr:nth-child(4) > td:nth-child(3) > code"]}, {"all": [], "any": [[Object]], "failureSummary": "Fix any of the following:
+      Element has insufficient color contrast of 4.49 (foreground color: #0f766e, background color: #e7e9ec, font size: 9.2pt (12.25px), font weight: normal). Expected contrast ratio of 4.5:1", "html": "<code>'button'</code>", "impact": "serious", "none": [], "target": ["table:nth-child(27) > tbody > tr:nth-child(4) > td:nth-child(4) > code"]}, {"all": [], "any": [[Object]], "failureSummary": "Fix any of the following:
+      Element has insufficient color contrast of 4.49 (foreground color: #0f766e, background color: #e7e9ec, font size: 9.2pt (12.25px), font weight: normal). Expected contrast ratio of 4.5:1", "html": "<code>boolean</code>", "impact": "serious", "none": [], "target": ["tr:nth-child(6) > td:nth-child(3) > code"]}, {"all": [], "any": [[Object]], "failureSummary": "Fix any of the following:
+      Element has insufficient color contrast of 4.49 (foreground color: #0f766e, background color: #e7e9ec, font size: 9.2pt (12.25px), font weight: normal). Expected contrast ratio of 4.5:1", "html": "<code>false</code>", "impact": "serious", "none": [], "target": ["tr:nth-child(6) > td:nth-child(4) > code"]}, {"all": [], "any": [[Object]], "failureSummary": "Fix any of the following:
+      Element has insufficient color contrast of 4.49 (foreground color: #0f766e, background color: #e7e9ec, font size: 9.2pt (12.25px), font weight: normal). Expected contrast ratio of 4.5:1", "html": "<code>boolean</code>", "impact": "serious", "none": [], "target": ["tr:nth-child(8) > td:nth-child(3) > code"]}, {"all": [], "any": [[Object]], "failureSummary": "Fix any of the following:
+      Element has insufficient color contrast of 4.49 (foreground color: #0f766e, background color: #e7e9ec, font size: 9.2pt (12.25px), font weight: normal). Expected contrast ratio of 4.5:1", "html": "<code>false</code>", "impact": "serious", "none": [], "target": ["tr:nth-child(8) > td:nth-child(4) > code"]}, {"all": [], "any": [[Object]], "failureSummary": "Fix any of the following:
+      Element has insufficient color contrast of 4.49 (foreground color: #0f766e, background color: #e7e9ec, font size: 9.2pt (12.25px), font weight: normal). Expected contrast ratio of 4.5:1", "html": "<code>FitColor</code>", "impact": "serious", "none": [], "target": ["table:nth-child(30) > tbody > tr:nth-child(2) > td:nth-child(3) > code"]}, {"all": [], "any": [[Object]], "failureSummary": "Fix any of the following:
+      Element has insufficient color contrast of 4.49 (foreground color: #0f766e, background color: #e7e9ec, font size: 9.2pt (12.25px), font weight: normal). Expected contrast ratio of 4.5:1", "html": "<code>boolean</code>", "impact": "serious", "none": [], "target": ["table:nth-child(30) > tbody > tr:nth-child(4) > td:nth-child(3) > code"]}, …], "tags": ["cat.color", "wcag2aa", "wcag143", "TTv5", "TT13.c", "EN-301-549", "EN-9.1.4.3", "ACT", "RGAAv4", "RGAA-3.2.1"]}]
+
+       at ..\internal\testing\src\playwright\a11y.ts:82
+
+      80 |     blocking,
+      81 |     `存在 serious/critical 无障碍违规：${blocking.map((v) => `${v.id}(${v.impact})`).join(', ')}`,
+    > 82 |   ).toHaveLength(0)
+         |     ^
+      83 |   return results
+      84 | }
+      85 |
+        at expectAccessible (H:\MyCodeSpace\FitUI\.worktrees\q04\v2\internal\testing\src\playwright\a11y.ts:82:5)
+        at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\accessibility\docs\q04-docs.spec.ts:106:23
+
+    Error Context: ..\..\test-results\accessibility-docs-q04-doc-c9537-ht-无-serious-critical-无障碍违规-a11y-chromium\error-context.md
+
+    Error Context: ..\..\test-results\accessibility-docs-q04-doc-c9537-ht-无-serious-critical-无障碍违规-a11y-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\accessibility-docs-q04-doc-c9537-ht-无-serious-critical-无障碍违规-a11y-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\accessibility-docs-q04-doc-c9537-ht-无-serious-critical-无障碍违规-a11y-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: 存在 serious/critical 无障碍违规：color-contrast(serious)
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 0
+    Received length: 1
+    Received array:  [{"description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds", "help": "Elements must meet minimum color contrast ratio thresholds", "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI", "id": "color-contrast", "impact": "serious", "nodes": [{"all": [], "any": [[Object]], "failureSummary": "Fix any of the following:
+      Element has insufficient color contrast of 4.49 (foreground color: #0f766e, background color: #e7e9ec, font size: 9.2pt (12.25px), font weight: normal). Expected contrast ratio of 4.5:1", "html": "<code>'solid' | 'outline' | 'soft' | 'ghost' | 'text'</code>", "impact": "serious", "none": [], "target": ["table:nth-child(27) > tbody > tr:nth-child(2) > td:nth-child(3) > code"]}, {"all": [], "any": [[Object]], "failureSummary": "Fix any of the following:
+      Element has insufficient color contrast of 4.49 (foreground color: #0f766e, background color: #e7e9ec, font size: 9.2pt (12.25px), font weight: normal). Expected contrast ratio of 4.5:1", "html": "<code>'outline'</code>", "impact": "serious", "none": [], "target": ["tr:nth-child(2) > td:nth-child(4) > code"]}, {"all": [], "any": [[Object]], "failureSummary": "Fix any of the following:
+      Element has insufficient color contrast of 4.49 (foreground color: #0f766e, background color: #e7e9ec, font size: 9.2pt (12.25px), font weight: normal). Expected contrast ratio of 4.5:1", "html": "<code>'button' | 'submit' | 'reset'</code>", "impact": "serious", "none": [], "target": ["table:nth-child(27) > tbody > tr:nth-child(4) > td:nth-child(3) > code"]}, {"all": [], "any": [[Object]], "failureSummary": "Fix any of the following:
+      Element has insufficient color contrast of 4.49 (foreground color: #0f766e, background color: #e7e9ec, font size: 9.2pt (12.25px), font weight: normal). Expected contrast ratio of 4.5:1", "html": "<code>'button'</code>", "impact": "serious", "none": [], "target": ["table:nth-child(27) > tbody > tr:nth-child(4) > td:nth-child(4) > code"]}, {"all": [], "any": [[Object]], "failureSummary": "Fix any of the following:
+      Element has insufficient color contrast of 4.49 (foreground color: #0f766e, background color: #e7e9ec, font size: 9.2pt (12.25px), font weight: normal). Expected contrast ratio of 4.5:1", "html": "<code>boolean</code>", "impact": "serious", "none": [], "target": ["tr:nth-child(6) > td:nth-child(3) > code"]}, {"all": [], "any": [[Object]], "failureSummary": "Fix any of the following:
+      Element has insufficient color contrast of 4.49 (foreground color: #0f766e, background color: #e7e9ec, font size: 9.2pt (12.25px), font weight: normal). Expected contrast ratio of 4.5:1", "html": "<code>false</code>", "impact": "serious", "none": [], "target": ["tr:nth-child(6) > td:nth-child(4) > code"]}, {"all": [], "any": [[Object]], "failureSummary": "Fix any of the following:
+      Element has insufficient color contrast of 4.49 (foreground color: #0f766e, background color: #e7e9ec, font size: 9.2pt (12.25px), font weight: normal). Expected contrast ratio of 4.5:1", "html": "<code>boolean</code>", "impact": "serious", "none": [], "target": ["tr:nth-child(8) > td:nth-child(3) > code"]}, {"all": [], "any": [[Object]], "failureSummary": "Fix any of the following:
+      Element has insufficient color contrast of 4.49 (foreground color: #0f766e, background color: #e7e9ec, font size: 9.2pt (12.25px), font weight: normal). Expected contrast ratio of 4.5:1", "html": "<code>false</code>", "impact": "serious", "none": [], "target": ["tr:nth-child(8) > td:nth-child(4) > code"]}, {"all": [], "any": [[Object]], "failureSummary": "Fix any of the following:
+      Element has insufficient color contrast of 4.49 (foreground color: #0f766e, background color: #e7e9ec, font size: 9.2pt (12.25px), font weight: normal). Expected contrast ratio of 4.5:1", "html": "<code>FitColor</code>", "impact": "serious", "none": [], "target": ["table:nth-child(30) > tbody > tr:nth-child(2) > td:nth-child(3) > code"]}, {"all": [], "any": [[Object]], "failureSummary": "Fix any of the following:
+      Element has insufficient color contrast of 4.49 (foreground color: #0f766e, background color: #e7e9ec, font size: 9.2pt (12.25px), font weight: normal). Expected contrast ratio of 4.5:1", "html": "<code>boolean</code>", "impact": "serious", "none": [], "target": ["table:nth-child(30) > tbody > tr:nth-child(4) > td:nth-child(3) > code"]}, …], "tags": ["cat.color", "wcag2aa", "wcag143", "TTv5", "TT13.c", "EN-301-549", "EN-9.1.4.3", "ACT", "RGAAv4", "RGAA-3.2.1"]}]
+
+       at ..\internal\testing\src\playwright\a11y.ts:82
+
+      80 |     blocking,
+      81 |     `存在 serious/critical 无障碍违规：${blocking.map((v) => `${v.id}(${v.impact})`).join(', ')}`,
+    > 82 |   ).toHaveLength(0)
+         |     ^
+      83 |   return results
+      84 | }
+      85 |
+        at expectAccessible (H:\MyCodeSpace\FitUI\.worktrees\q04\v2\internal\testing\src\playwright\a11y.ts:82:5)
+        at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\accessibility\docs\q04-docs.spec.ts:106:23
+
+    Error Context: ..\..\test-results\accessibility-docs-q04-doc-c9537-ht-无-serious-critical-无障碍违规-a11y-chromium-retry1\error-context.md
+
+    Error Context: ..\..\test-results\accessibility-docs-q04-doc-c9537-ht-无-serious-critical-无障碍违规-a11y-chromium-retry1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\accessibility-docs-q04-doc-c9537-ht-无-serious-critical-无障碍违规-a11y-chromium-retry1\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\accessibility-docs-q04-doc-c9537-ht-无-serious-critical-无障碍违规-a11y-chromium-retry1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:88:5 › 文档站 AI 组件总览 light 无 serious/critical 无障碍违规 
+
+    Error: docs preview 端口 5379 已被占用，请先清理残留服务再运行
+
+      42 |   )
+      43 |   if (occupied) {
+    > 44 |     throw new Error(`docs preview 端口 ${DOCS_PORT} 已被占用，请先清理残留服务再运行`)
+         |           ^
+      45 |   }
+      46 |   const build = spawnSync('pnpm', ['--filter', '@fit-apps/docs', 'build'], {
+      47 |     cwd: repoRoot,
+        at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\accessibility\docs\q04-docs.spec.ts:44:11
+
+    Error Context: ..\..\test-results\accessibility-docs-q04-doc-0396b-ht-无-serious-critical-无障碍违规-a11y-chromium\error-context.md
+
+    Error Context: ..\..\test-results\accessibility-docs-q04-doc-0396b-ht-无-serious-critical-无障碍违规-a11y-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\accessibility-docs-q04-doc-0396b-ht-无-serious-critical-无障碍违规-a11y-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\accessibility-docs-q04-doc-0396b-ht-无-serious-critical-无障碍违规-a11y-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: 存在 serious/critical 无障碍违规：color-contrast(serious)
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 0
+    Received length: 1
+    Received array:  [{"description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds", "help": "Elements must meet minimum color contrast ratio thresholds", "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI", "id": "color-contrast", "impact": "serious", "nodes": [{"all": [], "any": [{"data": {"bgColor": "#e7e9ec", "colorParse": undefined, "contrastRatio": 4.49, "expectedContrastRatio": "4.5:1", "fgColor": "#0f766e", "fontSize": "9.2pt (12.25px)", "fontWeight": "normal", "messageKey": null, "shadowColor": undefined}, "id": "color-contrast", "impact": "serious", "message": "Element has insufficient color contrast of 4.49 (foreground color: #0f766e, background color: #e7e9ec, font size: 9.2pt (12.25px), font weight: normal). Expected contrast ratio of 4.5:1", "relatedNodes": [{"html": "<code>ai/bubble</code>", "target": ["tr:nth-child(2) > td:nth-child(4) > code"]}, {"html": "<tr><td>FitAiBubble</td><td>消息气泡</td><td>数据展示</td><td><code>ai/bubble</code></td></tr>", "target": ["tr:nth-child(2)"]}]}], "failureSummary": "Fix any of the following:
+      Element has insufficient color contrast of 4.49 (foreground color: #0f766e, background color: #e7e9ec, font size: 9.2pt (12.25px), font weight: normal). Expected contrast ratio of 4.5:1", "html": "<code>ai/bubble</code>", "impact": "serious", "none": [], "target": ["tr:nth-child(2) > td:nth-child(4) > code"]}, {"all": [], "any": [{"data": {"bgColor": "#e7e9ec", "colorParse": undefined, "contrastRatio": 4.49, "expectedContrastRatio": "4.5:1", "fgColor": "#0f766e", "fontSize": "9.2pt (12.25px)", "fontWeight": "normal", "messageKey": null, "shadowColor": undefined}, "id": "color-contrast", "impact": "serious", "message": "Element has insufficient color contrast of 4.49 (foreground color: #0f766e, background color: #e7e9ec, font size: 9.2pt (12.25px), font weight: normal). Expected contrast ratio of 4.5:1", "relatedNodes": [{"html": "<code>ai/sender</code>", "target": ["tr:nth-child(4) > td:nth-child(4) > code"]}, {"html": "<tr><td>FitAiSender</td><td>输入发送器</td><td>表单</td><td><code>ai/sender</code></td></tr>", "target": ["tr:nth-child(4)"]}]}], "failureSummary": "Fix any of the following:
+      Element has insufficient color contrast of 4.49 (foreground color: #0f766e, background color: #e7e9ec, font size: 9.2pt (12.25px), font weight: normal). Expected contrast ratio of 4.5:1", "html": "<code>ai/sender</code>", "impact": "serious", "none": [], "target": ["tr:nth-child(4) > td:nth-child(4) > code"]}, {"all": [], "any": [{"data": {"bgColor": "#e7e9ec", "colorParse": undefined, "contrastRatio": 4.49, "expectedContrastRatio": "4.5:1", "fgColor": "#0f766e", "fontSize": "9.2pt (12.25px)", "fontWeight": "normal", "messageKey": null, "shadowColor": undefined}, "id": "color-contrast", "impact": "serious", "message": "Element has insufficient color contrast of 4.49 (foreground color: #0f766e, background color: #e7e9ec, font size: 9.2pt (12.25px), font weight: normal). Expected contrast ratio of 4.5:1", "relatedNodes": [{"html": "<code>ai/prompts</code>", "target": ["tr:nth-child(6) > td:nth-child(4) > code"]}, {"html": "<tr><td>FitAiPrompts</td><td>提示词集</td><td>导航</td><td><code>ai/prompts</code></td></tr>", "target": ["tr:nth-child(6)"]}]}], "failureSummary": "Fix any of the following:
+      Element has insufficient color contrast of 4.49 (foreground color: #0f766e, background color: #e7e9ec, font size: 9.2pt (12.25px), font weight: normal). Expected contrast ratio of 4.5:1", "html": "<code>ai/prompts</code>", "impact": "serious", "none": [], "target": ["tr:nth-child(6) > td:nth-child(4) > code"]}], "tags": ["cat.color", "wcag2aa", "wcag143", "TTv5", "TT13.c", "EN-301-549", "EN-9.1.4.3", "ACT", "RGAAv4", "RGAA-3.2.1"]}]
+
+       at ..\internal\testing\src\playwright\a11y.ts:82
+
+      80 |     blocking,
+      81 |     `存在 serious/critical 无障碍违规：${blocking.map((v) => `${v.id}(${v.impact})`).join(', ')}`,
+    > 82 |   ).toHaveLength(0)
+         |     ^
+      83 |   return results
+      84 | }
+      85 |
+        at expectAccessible (H:\MyCodeSpace\FitUI\.worktrees\q04\v2\internal\testing\src\playwright\a11y.ts:82:5)
+        at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\accessibility\docs\q04-docs.spec.ts:106:23
+
+    Error Context: ..\..\test-results\accessibility-docs-q04-doc-0396b-ht-无-serious-critical-无障碍违规-a11y-chromium-retry1\error-context.md
+
+    Error Context: ..\..\test-results\accessibility-docs-q04-doc-0396b-ht-无-serious-critical-无障碍违规-a11y-chromium-retry1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\accessibility-docs-q04-doc-0396b-ht-无-serious-critical-无障碍违规-a11y-chromium-retry1\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\accessibility-docs-q04-doc-0396b-ht-无-serious-critical-无障碍违规-a11y-chromium-retry1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:88:5 › 文档站 首页 dark 无 serious/critical 无障碍违规 
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: 存在 serious/critical 无障碍违规：color-contrast(serious)
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 0
+    Received length: 1
+    Received array:  [{"description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds", "help": "Elements must meet minimum color contrast ratio thresholds", "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI", "id": "color-contrast", "impact": "serious", "nodes": [{"all": [], "any": [{"data": {"bgColor": "#14b8a6", "colorParse": undefined, "contrastRatio": 2.48, "expectedContrastRatio": "4.5:1", "fgColor": "#ffffff", "fontSize": "10.5pt (14px)", "fontWeight": "normal", "messageKey": null, "shadowColor": undefined}, "id": "color-contrast", "impact": "serious", "message": "Element has insufficient color contrast of 2.48 (foreground color: #ffffff, background color: #14b8a6, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1", "relatedNodes": [{"html": "<a class=\"VPButton no-icon medium brand\" href=\"/components/\" data-v-36485678=\"\" data-v-53a5881a=\"\"><!--[-->基础组件<!--]--></a>", "target": [".brand"]}]}], "failureSummary": "Fix any of the following:
+      Element has insufficient color contrast of 2.48 (foreground color: #ffffff, background color: #14b8a6, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1", "html": "<a class=\"VPButton no-icon medium brand\" href=\"/components/\" data-v-36485678=\"\" data-v-53a5881a=\"\"><!--[-->基础组件<!--]--></a>", "impact": "serious", "none": [], "target": [".brand"]}], "tags": ["cat.color", "wcag2aa", "wcag143", "TTv5", "TT13.c", "EN-301-549", "EN-9.1.4.3", "ACT", "RGAAv4", "RGAA-3.2.1"]}]
+
+       at ..\internal\testing\src\playwright\a11y.ts:82
+
+      80 |     blocking,
+      81 |     `存在 serious/critical 无障碍违规：${blocking.map((v) => `${v.id}(${v.impact})`).join(', ')}`,
+    > 82 |   ).toHaveLength(0)
+         |     ^
+      83 |   return results
+      84 | }
+      85 |
+        at expectAccessible (H:\MyCodeSpace\FitUI\.worktrees\q04\v2\internal\testing\src\playwright\a11y.ts:82:5)
+        at H:\MyCodeSpace\FitUI\.worktrees\q04\v2\tests\accessibility\docs\q04-docs.spec.ts:106:23
+
+    Error Context: ..\..\test-results\accessibility-docs-q04-doc-a4395-rk-无-serious-critical-无障碍违规-a11y-chromium-retry1\error-context.md
+
+    Error Context: ..\..\test-results\accessibility-docs-q04-doc-a4395-rk-无-serious-critical-无障碍违规-a11y-chromium-retry1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\accessibility-docs-q04-doc-a4395-rk-无-serious-critical-无障碍违规-a11y-chromium-retry1\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\accessibility-docs-q04-doc-a4395-rk-无-serious-critical-无障碍违规-a11y-chromium-retry1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5 failed
+    [a11y-chromium] › ..\..\tests\accessibility\components\q04-manual.spec.ts:152:1 › FitForm 错误关联：aria-describedby 指向 role=alert 错误文本 
+    [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:88:5 › 文档站 首页 light 无 serious/critical 无障碍违规 
+    [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:88:5 › 文档站 Button 文档页 light 无 serious/critical 无障碍违规 
+    [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:88:5 › 文档站 AI 组件总览 light 无 serious/critical 无障碍违规 
+    [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:88:5 › 文档站 首页 dark 无 serious/critical 无障碍违规 
+  18 passed (5.0m)
+undefined
+H:\MyCodeSpace\FitUI\.worktrees\q04\v2\internal\testing:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command "playwright" not found
