@@ -2,6 +2,11 @@
   "name": "@geniusmanyxh/fit-ai",
   "version": "1.0.0-alpha.1",
   "description": "FitUI 2.0 AI 组件库（Vue Vapor，独立于基础组件库）",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/geniusmanyxh/FitUI.git"
+  },
   "files": [
     "dist"
   ],
@@ -89,7 +94,8 @@
       },
       "./sender/style.css": "./dist/sender/style.css",
       "./package.json": "./package.json"
-    }
+    },
+    "access": "public"
   },
   "dependencies": {
     "markdown-it": "catalog:",

@@ -89,4 +89,4 @@ pnpm verify             # 14 项门禁串行验证（lint/format/typecheck/unit/
 
 ## License
 
-[ISC](./LICENSE)
+[MIT](./LICENSE)

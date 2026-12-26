@@ -2,6 +2,11 @@
   "name": "@geniusmanyxh/fit-ui",
   "version": "2.0.0-alpha.1",
   "description": "FitUI 2.0 基础组件库（Vue Vapor）",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/geniusmanyxh/FitUI.git"
+  },
   "files": [
     "dist"
   ],
@@ -292,7 +297,8 @@
       },
       "./tooltip/style.css": "./dist/tooltip/style.css",
       "./package.json": "./package.json"
-    }
+    },
+    "access": "public"
   },
   "devDependencies": {
     "@fit-internal/composables": "workspace:*",
