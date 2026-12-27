@@ -1,0 +1,64 @@
+# FitUI 2.0 固定设备性能检查（Alpha.3 E01）：
+# 现有 8 场景（apps/benchmark/run.mjs + tests/perf 回归守卫）与新增专项场景
+# （E03 提供 test:perf:scenarios 后自动纳入）。
+# 固定设备：默认使用带 fitui-perf 标签的 self-hosted runner；可用仓库变量 FIT_PERF_RUNNER 覆盖。
+name: fit2-perf
+
+on:
+  push:
+    branches:
+      - dev-vite8
+  schedule:
+    - cron: '0 19 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: fit2-perf-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  FIT_PLAYGROUND_PORT: '5134'
+
+jobs:
+  perf:
+    name: 固定设备性能检查（8 现有场景 + 新增专项场景）
+    runs-on: ${{ vars.FIT_PERF_RUNNER || 'fitui-perf' }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.27.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+      - name: 安装依赖（冻结锁文件）
+        run: pnpm install --frozen-lockfile
+      - name: 安装 Playwright 1.66.1 浏览器与系统依赖（Chromium）
+        run: node scripts/ci-playwright.mjs --browsers=chromium --with-deps
+      - name: 固定设备性能检查（现有 8 场景 + 新增专项场景）
+        run: node scripts/ci.mjs --flow=perf
+      - name: 记录作业状态与步骤结果
+        if: always()
+        run: node scripts/ci-job-status.mjs
+        env:
+          FIT_CI_JOB: perf
+          FIT_CI_JOB_STATUS: ${{ job.status }}
+          FIT_CI_STEPS_JSON: ${{ toJSON(steps) }}
+      - name: 上传失败产物（基准结果/报告/退出码）
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: perf-artifacts
+          path: |
+            apps/benchmark/results/
+            gate-logs/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 14
+          include-hidden-files: true
