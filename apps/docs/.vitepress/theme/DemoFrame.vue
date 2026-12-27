@@ -28,24 +28,43 @@ const props = defineProps<{
   base?: string
 }>()
 
-// 示例源码 raw 动态导入（ADR-003 §2）：eager:false，仅在查看源码 / 复制时按演示 ID 加载。
-const uiSourceLoaders = import.meta.glob('../../../../packages/ui/src/*/examples/*.vue', {
-  query: '?raw',
-  import: 'default',
-}) as Record<string, () => Promise<string>>
-const aiSourceLoaders = import.meta.glob('../../../../packages/ai/src/*/examples/*.vue', {
-  query: '?raw',
-  import: 'default',
-}) as Record<string, () => Promise<string>>
-
-const sourceLoaders: Record<string, () => Promise<string>> = {}
-for (const [path, loader] of Object.entries(uiSourceLoaders)) {
-  const match = path.match(/packages\/ui\/src\/([^/]+)\/examples\/([^/]+)\.vue$/)
-  if (match) sourceLoaders[`core/${match[1]}/${match[2]}`] = loader
+// 公开示例源码（ADR-007 §4）：构建期由 @fit-internal/generators 从 examples/*.vue 转换生成，
+// 展示与复制共用同一份转换结果；按包懒加载，避免首屏打包全部示例源码。
+interface PublicExamplesFile {
+  package: string
+  kind: 'ui' | 'ai'
+  examples: Record<string, string>
 }
-for (const [path, loader] of Object.entries(aiSourceLoaders)) {
-  const match = path.match(/packages\/ai\/src\/([^/]+)\/examples\/([^/]+)\.vue$/)
-  if (match) sourceLoaders[`ai/${match[1]}/${match[2]}`] = loader
+
+const loadUiExamples = () =>
+  import('../../../../packages/ui/src/generated/examples.json') as Promise<{
+    default: PublicExamplesFile
+  }>
+const loadAiExamples = () =>
+  import('../../../../packages/ai/src/generated/examples.json') as Promise<{
+    default: PublicExamplesFile
+  }>
+
+let uiExamplesPromise: Promise<Record<string, string>> | null = null
+let aiExamplesPromise: Promise<Record<string, string>> | null = null
+
+function loadExamples(group: 'core' | 'ai'): Promise<Record<string, string>> {
+  if (group === 'core') {
+    uiExamplesPromise ??= loadUiExamples()
+      .then((mod) => mod.default.examples)
+      .catch((error: unknown) => {
+        uiExamplesPromise = null
+        throw error
+      })
+    return uiExamplesPromise
+  }
+  aiExamplesPromise ??= loadAiExamples()
+    .then((mod) => mod.default.examples)
+    .catch((error: unknown) => {
+      aiExamplesPromise = null
+      throw error
+    })
+  return aiExamplesPromise
 }
 
 const READY_TIMEOUT = 10_000
@@ -110,7 +129,7 @@ function retry() {
   startLoad()
 }
 
-// 按演示 ID 加载源码并缓存；返回 null 表示加载失败。
+// 按演示 ID 加载公开源码并缓存；返回 null 表示加载失败。
 async function loadSource(): Promise<string | null> {
   const id = props.demo
   const cached = sourceCache.get(id)
@@ -119,14 +138,19 @@ async function loadSource(): Promise<string | null> {
     sourceStatus.value = 'ready'
     return cached
   }
-  const loader = sourceLoaders[id]
-  if (!loader) {
+  const group = id.startsWith('core/') ? 'core' : id.startsWith('ai/') ? 'ai' : null
+  if (!group) {
     sourceStatus.value = 'error'
     return null
   }
   sourceStatus.value = 'loading'
   try {
-    const code = await loader()
+    const examples = await loadExamples(group)
+    const code = examples[id]
+    if (code === undefined) {
+      if (props.demo === id) sourceStatus.value = 'error'
+      return null
+    }
     sourceCache.set(id, code)
     if (props.demo !== id) return code
     sourceCode.value = code

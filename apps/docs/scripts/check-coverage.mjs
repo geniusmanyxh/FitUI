@@ -44,9 +44,8 @@ export function main() {
   const scriptDir = dirname(fileURLToPath(import.meta.url))
   const docsRoot = join(scriptDir, '..')
   const repoRoot = join(scriptDir, '..', '..', '..')
-  const workspaceRoot = join(repoRoot, '..')
   const inventory = readFileSync(
-    join(workspaceRoot, 'docs', 'superpowers', 'specs', 'migration-inventory.md'),
+    join(repoRoot, 'docs', 'superpowers', 'specs', 'migration-inventory.md'),
     'utf-8',
   )
   const nav = JSON.parse(
