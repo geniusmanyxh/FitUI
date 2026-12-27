@@ -155,7 +155,8 @@ U05 的目标是整合 U01–U04 成果，建立“构建 Core/AI → `pnpm pack
 
 - **性能验收**（`FIT_PLAYGROUND_PORT=5133 pnpm test:perf`，退出码 0，`gate-logs/u05-perf.log`）：
   - 环境：Intel i9-14900HX / 32 逻辑核 / 63.74GB / node v24.11.1 / chromium 161.0.8219.4 / vue 3.6.0-rc.20；基线来自 AMD Ryzen AI 9 365 / node v24.12.0（`tests/perf/baseline.json` 未修改）。
-  - 本次 8 场景中位数（ms）：button-mount 13.5（基线 14）、button-update 10.2（15.3）、input-update 4.0（7.9）、table-render 51.2（68.5）、table-sort 71.6（110.7）、bubble-list 31.6（46.9）、streaming 29.6（42.5）、dialog-cycle 2.8（4.4）；全部低于基线，回归守卫 3/3 通过。
+  - 独立运行 `gate-logs/u05-perf.log` 8 场景中位数（ms）：button-mount 11.3（基线 14）、button-update 7.6（15.3）、input-update 3.4（7.9）、table-render 49.3（68.5）、table-sort 54.6（110.7）、bubble-list 35.3（46.9）、streaming 35.2（42.5）、dialog-cycle 2.8（4.4）；全部低于基线，回归守卫 3/3 通过。
+  - `verify:release` 非 e2e 串行复跑（`gate-logs/u05-verify-release-non-e2e.log`）8 场景中位数（ms）：button-mount 13.5、button-update 10.2、input-update 4.0、table-render 51.2、table-sort 71.6、bubble-list 31.6、streaming 29.6、dialog-cycle 2.8；同样全部低于基线，回归守卫 3/3 通过。
   - 说明：U04 期间共享机器高负载时曾出现 8 场景整体超阈值（含 6 个未改动组件），判定为环境噪声；本次低负载复测全部通过，未修改基线。建议 Lead 在集成环境复跑确认。
 - **体积审计**（`tests/treeshake/size-audit.test.ts`，8/8 通过；minify 开启，tarball 消费侧，`apps/benchmark/results/size-audit.json` 不提交）：
   - plain：entry JS 37,275 B / gzip 14,640 B，CSS 0；
