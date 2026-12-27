@@ -146,9 +146,9 @@ test('更新日志页可达：导航入口存在、占位移除、2.0 摘要分�
   // 占位声明必须移除
   await expect(page.locator('.vp-doc')).not.toContainText('占位页面')
 
-  // 2.0 变更摘要分基础 / AI 两节
-  await expect(page.getByRole('heading', { name: /基础组件/ })).toBeAttached()
-  await expect(page.getByRole('heading', { name: /AI 组件/ })).toBeAttached()
+  // 2.0 变更摘要分基础 / AI 两节（alpha.2 起更新日志含多个版本节，取首个匹配避免严格模式冲突）
+  await expect(page.getByRole('heading', { name: /基础组件/ }).first()).toBeAttached()
+  await expect(page.getByRole('heading', { name: /AI 组件/ }).first()).toBeAttached()
   await expect(page.locator('.vp-doc')).toContainText('2.0.0-alpha.1')
 
   // 链接迁移指南与破坏性变更披露
