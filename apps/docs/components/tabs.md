@@ -63,18 +63,18 @@ import '@geniusmanyxh/fit-ui/style'
 
 ### FitTabs
 
-| 属性        | 说明                                               | 类型                                                | 默认值       |
-| ----------- | -------------------------------------------------- | --------------------------------------------------- | ------------ |
-| tabs        | 数据驱动模式的标签项；缺省走 FitTabPane 注册模式   | `FitTabItem[]`                                      | —            |
-| modelValue  | 当前激活标签名（v-model）                          | `string \| number`                                  | 首个可用标签 |
-| type        | 视觉类型                                           | `'line' \| 'card'`                                  | `'line'`     |
-| closable    | 标签是否可关闭（单项 `closable` 优先）             | `boolean`                                           | `false`      |
-| addable     | 是否显示新增按钮                                   | `boolean`                                           | `false`      |
-| editable    | 编辑态：同时启用 closable 与 addable               | `boolean`                                           | `false`      |
-| scrollable  | 导航是否横向滚动                                   | `boolean`                                           | `false`      |
-| stretch     | 标签是否等宽拉伸                                   | `boolean`                                           | `false`      |
-| ariaLabel   | tablist 无障碍名称                                 | `string`                                            | `'标签页'`   |
-| beforeLeave | 切换前钩子，返回 false（或 resolve false）阻断切换 | `(newName, oldName) => boolean \| Promise<boolean>` | —            |
+| 属性        | 说明                                               | 类型                                                | 默认值                                           |
+| ----------- | -------------------------------------------------- | --------------------------------------------------- | ------------------------------------------------ |
+| tabs        | 数据驱动模式的标签项；缺省走 FitTabPane 注册模式   | `FitTabItem[]`                                      | —                                                |
+| modelValue  | 当前激活标签名（v-model）                          | `string \| number`                                  | 首个可用标签                                     |
+| type        | 视觉类型                                           | `'line' \| 'card'`                                  | `'line'`                                         |
+| closable    | 标签是否可关闭（单项 `closable` 优先）             | `boolean`                                           | `false`                                          |
+| addable     | 是否显示新增按钮                                   | `boolean`                                           | `false`                                          |
+| editable    | 编辑态：同时启用 closable 与 addable               | `boolean`                                           | `false`                                          |
+| scrollable  | 导航是否横向滚动                                   | `boolean`                                           | `false`                                          |
+| stretch     | 标签是否等宽拉伸                                   | `boolean`                                           | `false`                                          |
+| ariaLabel   | tablist 无障碍名称                                 | `string`                                            | —（语言字典：zh-CN `'标签页'` / en-US `'Tabs'`） |
+| beforeLeave | 切换前钩子，返回 false（或 resolve false）阻断切换 | `(newName, oldName) => boolean \| Promise<boolean>` | —                                                |
 
 `FitTabItem`：`{ name: string | number; label: string; disabled?: boolean; closable?: boolean; lazy?: boolean }`。
 
@@ -140,6 +140,8 @@ FitTabPane：无。
 
 - `role="tablist"` / `"tab"` / `"tabpanel"` 完整语义；`aria-selected` 标注激活态，
   `aria-controls` / `aria-labelledby` 双向关联标签与面板（未激活的 lazy 面板暂不关联）。
+  tablist 的 `aria-label` 缺省取语言字典（zh-CN「标签页」/ en-US `Tabs`），新增按钮 `aria-label`
+  取语言字典（zh-CN「新增标签页」/ en-US `Add tab`）。
 - roving tabindex：激活标签 `tabindex="0"`，其余 `-1`，Tab 键只进入激活标签。
 - 键盘：`Left` / `Right` 循环切换（跳过 disabled）、`Home` / `End` 跳首尾、
   `Delete` / `Backspace` 移除可关闭标签；切换同时移动焦点。

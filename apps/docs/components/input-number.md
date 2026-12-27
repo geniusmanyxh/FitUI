@@ -125,7 +125,8 @@ import '@geniusmanyxh/fit-ui/style'
 - `label` prop 输出 `aria-label`；`status="error"` 标注 `aria-invalid="true"`；
   FormItem 错误提示 id 经 `aria-describedby` 关联。
 - ArrowUp / ArrowDown 键盘步进（阻止页面滚动）；步进按钮 `tabindex="-1"`
-  不进入 Tab 序列，带中文 `aria-label`（增加/减少），到达边界即原生 disabled。
+  不进入 Tab 序列，`aria-label` 取语言字典（zh-CN「增加」「减少」/ en-US `Increase` / `Decrease`），
+  到达边界即原生 disabled。
 - 聚焦时控件整体显示 2px 焦点环、外偏移 2px；装饰性 SVG `aria-hidden`。
 
 ## Vue 3.6 Vapor 使用说明

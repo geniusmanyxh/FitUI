@@ -146,8 +146,8 @@ function remove(index: number) {
 
 ## 无障碍
 
-- 关闭按钮为原生 `button`，可访问名称"关闭标签"，键盘可达（Tab + Enter/Space），
-  `:focus-visible` 焦点环随语义色。
+- 关闭按钮为原生 `button`，可访问名称取语言字典（zh-CN「关闭标签」/ en-US `Close tag`），
+  键盘可达（Tab + Enter/Space），`:focus-visible` 焦点环随语义色。
 - `disabled` 时关闭按钮原生禁用、根节点 `aria-disabled="true"`（非活动控件语义）；
   图标插槽装饰性 `aria-hidden`。
 - soft 变体前景向文字主色收敛 20%，保证 WCAG AA 对比度（C01 冻结规则）。

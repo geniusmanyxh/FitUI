@@ -119,30 +119,30 @@ FitPagination 经 `v-model:current-page` / `v-model:page-size` 受控。
 
 ## Props
 
-| 属性                | 说明                                                                                    | 类型                                                               | 默认值       |
-| ------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | ------------ |
-| data                | 行数据（浅响应式消费，替换数组引用触发更新）                                            | `FitTableRow[]`（`Record<string, unknown>[]`）                     | —            |
-| columns             | 列定义                                                                                  | `FitTableColumn[]`                                                 | —            |
-| rowKey              | 行主键字段名；当前行与选中集合按稳定行键管理；缺省按对象身份生成稳定键并开发期告警一次  | `string`                                                           | —            |
-| size                | 尺寸档位                                                                                | `'sm' \| 'md' \| 'lg'`                                             | `'md'`       |
-| stripe              | 斑马纹（偶数行底色）                                                                    | `boolean`                                                          | `false`      |
-| border              | 纵向边框（单元格分隔线 + 外框圆角）                                                     | `boolean`                                                          | `false`      |
-| fit                 | 固定表格布局（`table-layout: fixed`，列宽严格按 width）                                 | `boolean`                                                          | `false`      |
-| showHeader          | 是否显示表头                                                                            | `boolean`                                                          | `true`       |
-| height              | 固定高度（number 归一 px）：表体滚动、表头 sticky                                       | `string \| number`                                                 | —            |
-| maxHeight           | 最大高度（number 归一 px）：超出滚动、表头 sticky                                       | `string \| number`                                                 | —            |
-| defaultSort         | 初始排序状态（变化时同步应用）                                                          | `{ prop: string; order: 'ascending' \| 'descending' }`             | —            |
-| emptyText           | 空数据文案                                                                              | `string`                                                           | `'暂无数据'` |
-| loading             | 加载态（FitLoading 覆盖容器）                                                           | `boolean`                                                          | `false`      |
-| loadingText         | 加载文案                                                                                | `string`                                                           | —            |
-| highlightCurrentRow | 点击行高亮当前行（`is-current`）；非受控模式配合 `setCurrentRow()`                      | `boolean`                                                          | `false`      |
-| currentRowKey       | 受控当前行主键（配合 rowKey；以受控主键为准，同主键刷新保持、数据为空不显示、再现恢复） | `string \| number`                                                 | —            |
-| rowClassName        | 行附加类名                                                                              | `string \| (({ row, rowIndex }) => string)`                        | —            |
-| rowStyle            | 行内联样式                                                                              | `object \| (({ row, rowIndex }) => object)`                        | —            |
-| showSummary         | 显示合计行（仅有数据时渲染）                                                            | `boolean`                                                          | `false`      |
-| sumText             | 合计行首列文案                                                                          | `string`                                                           | `'合计'`     |
-| summaryMethod       | 合计方法：返回按列索引取值的数组（首列被 sumText 覆盖）                                 | `({ columns, data }) => (string \| number)[]`                      | —            |
-| spanMethod          | 合并单元格：返回元组/对象；0 值单元格隐藏                                               | `({ row, column, rowIndex, columnIndex }) => FitTableSpan \| null` | —            |
+| 属性                | 说明                                                                                    | 类型                                                               | 默认值                                                |
+| ------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | ----------------------------------------------------- |
+| data                | 行数据（浅响应式消费，替换数组引用触发更新）                                            | `FitTableRow[]`（`Record<string, unknown>[]`）                     | —                                                     |
+| columns             | 列定义                                                                                  | `FitTableColumn[]`                                                 | —                                                     |
+| rowKey              | 行主键字段名；当前行与选中集合按稳定行键管理；缺省按对象身份生成稳定键并开发期告警一次  | `string`                                                           | —                                                     |
+| size                | 尺寸档位                                                                                | `'sm' \| 'md' \| 'lg'`                                             | `'md'`                                                |
+| stripe              | 斑马纹（偶数行底色）                                                                    | `boolean`                                                          | `false`                                               |
+| border              | 纵向边框（单元格分隔线 + 外框圆角）                                                     | `boolean`                                                          | `false`                                               |
+| fit                 | 固定表格布局（`table-layout: fixed`，列宽严格按 width）                                 | `boolean`                                                          | `false`                                               |
+| showHeader          | 是否显示表头                                                                            | `boolean`                                                          | `true`                                                |
+| height              | 固定高度（number 归一 px）：表体滚动、表头 sticky                                       | `string \| number`                                                 | —                                                     |
+| maxHeight           | 最大高度（number 归一 px）：超出滚动、表头 sticky                                       | `string \| number`                                                 | —                                                     |
+| defaultSort         | 初始排序状态（变化时同步应用）                                                          | `{ prop: string; order: 'ascending' \| 'descending' }`             | —                                                     |
+| emptyText           | 空数据文案                                                                              | `string`                                                           | —（语言字典：zh-CN `'暂无数据'` / en-US `'No data'`） |
+| loading             | 加载态（FitLoading 覆盖容器）                                                           | `boolean`                                                          | `false`                                               |
+| loadingText         | 加载文案                                                                                | `string`                                                           | —（缺省用 FitLoading 语言字典文案）                   |
+| highlightCurrentRow | 点击行高亮当前行（`is-current`）；非受控模式配合 `setCurrentRow()`                      | `boolean`                                                          | `false`                                               |
+| currentRowKey       | 受控当前行主键（配合 rowKey；以受控主键为准，同主键刷新保持、数据为空不显示、再现恢复） | `string \| number`                                                 | —                                                     |
+| rowClassName        | 行附加类名                                                                              | `string \| (({ row, rowIndex }) => string)`                        | —                                                     |
+| rowStyle            | 行内联样式                                                                              | `object \| (({ row, rowIndex }) => object)`                        | —                                                     |
+| showSummary         | 显示合计行（仅有数据时渲染）                                                            | `boolean`                                                          | `false`                                               |
+| sumText             | 合计行首列文案                                                                          | `string`                                                           | —（语言字典：zh-CN `'合计'` / en-US `'Total'`）       |
+| summaryMethod       | 合计方法：返回按列索引取值的数组（首列被 sumText 覆盖）                                 | `({ columns, data }) => (string \| number)[]`                      | —                                                     |
+| spanMethod          | 合并单元格：返回元组/对象；0 值单元格隐藏                                               | `({ row, column, rowIndex, columnIndex }) => FitTableSpan \| null` | —                                                     |
 
 ### FitTableColumn
 
@@ -214,9 +214,10 @@ FitPagination 经 `v-model:current-page` / `v-model:page-size` 受控。
 
 - 原生 `<table>` / `<thead>` / `<tbody>` / `<tfoot>` 语义，表头 `<th scope="col">`。
 - 可排序列表头标注 `aria-sort="ascending" | "descending" | "none"`；排序触发器为原生
-  button，带 `aria-label="按{列名}排序"`，Tab 聚焦 + Enter/Space 触发，`focus-visible` 焦点环。
-- 选择列复用 FitCheckbox 原生语义；表头全选与行勾选分别带 sr-only 标签「全选」「选择第 N 行」，
-  半选态 `aria-checked="mixed"`。
+  button，`aria-label` 取语言字典（zh-CN「按{列名}排序」/ en-US `Sort by {列名}`），
+  Tab 聚焦 + Enter/Space 触发，`focus-visible` 焦点环。
+- 选择列复用 FitCheckbox 原生语义；表头全选与行勾选分别带 sr-only 标签（语言字典：
+  zh-CN「全选」「选择第 N 行」/ en-US `Select all` / `Select row N`），半选态 `aria-checked="mixed"`。
 - 排序箭头装饰 `aria-hidden`；空态由 FitEmpty 承载文案。
 
 ## Vue 3.6 Vapor 使用说明

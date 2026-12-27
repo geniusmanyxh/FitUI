@@ -54,11 +54,11 @@ import { FitEmpty } from '@geniusmanyxh/fit-ui/empty'
 
 ## Props
 
-| 属性        | 说明                                           | 类型     | 默认值       |
-| ----------- | ---------------------------------------------- | -------- | ------------ |
-| image       | 自定义插图地址（渲染 img，alt 为空视为装饰性） | `string` | —            |
-| description | 描述文案（可被 description 插槽覆盖）          | `string` | `'暂无数据'` |
-| imageSize   | 插图容器宽高（px）                             | `number` | `96`         |
+| 属性        | 说明                                           | 类型     | 默认值                                                |
+| ----------- | ---------------------------------------------- | -------- | ----------------------------------------------------- |
+| image       | 自定义插图地址（渲染 img，alt 为空视为装饰性） | `string` | —                                                     |
+| description | 描述文案（可被 description 插槽覆盖）          | `string` | —（语言字典：zh-CN `'暂无数据'` / en-US `'No data'`） |
+| imageSize   | 插图容器宽高（px）                             | `number` | `96`                                                  |
 
 ## Events
 

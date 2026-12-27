@@ -55,12 +55,12 @@ tokenizer chunk 动态加载完成前纯文本降级，完成后按 token 类型
 
 ## Props
 
-| 属性        | 说明                             | 类型                                             | 默认值       |
-| ----------- | -------------------------------- | ------------------------------------------------ | ------------ |
-| code        | 代码原文（复制与渲染均以此为准） | `string`                                         | `''`         |
-| language    | 语言（js/ts/html/css 异步高亮）  | `'js' \| 'ts' \| 'html' \| 'css' \| 'plaintext'` | `'js'`       |
-| title       | 头部标题                         | `string`                                         | `'代码示例'` |
-| lineNumbers | 显示行号（新增能力，旧版无行号） | `boolean`                                        | `false`      |
+| 属性        | 说明                             | 类型                                             | 默认值                                                     |
+| ----------- | -------------------------------- | ------------------------------------------------ | ---------------------------------------------------------- |
+| code        | 代码原文（复制与渲染均以此为准） | `string`                                         | `''`                                                       |
+| language    | 语言（js/ts/html/css 异步高亮）  | `'js' \| 'ts' \| 'html' \| 'css' \| 'plaintext'` | `'js'`                                                     |
+| title       | 头部标题                         | `string`                                         | —（语言字典：zh-CN `'代码示例'` / en-US `'Code example'`） |
+| lineNumbers | 显示行号（新增能力，旧版无行号） | `boolean`                                        | `false`                                                    |
 
 主题不提供 prop：明暗随祖先 `data-fit-theme` 语义变量自动切换。
 
@@ -97,8 +97,9 @@ tokenizer chunk 动态加载完成前纯文本降级，完成后按 token 类型
 
 ## 无障碍
 
-- 复制按钮为原生 `<button type="button">`，`aria-label="复制代码"`；
-  复制结果经 `role="status"` live region 播报（已复制/复制失败）。
+- 复制按钮为原生 `<button type="button">`，`aria-label` 取语言字典（zh-CN「复制代码」/
+  en-US `Copy code`）；复制结果经 `role="status"` live region 播报（语言字典：zh-CN「已复制」/
+  「复制失败」/ en-US `Copied` / `Copy failed`）。
 - 代码区 `<pre tabindex="0" role="group" aria-label="<title>">`：横向溢出时
   可聚焦后键盘滚动。
 - 行号 `aria-hidden="true"` 且 `user-select: none`，不干扰读屏与选择复制。

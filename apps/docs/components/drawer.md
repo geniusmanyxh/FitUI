@@ -104,8 +104,8 @@ top/bottom 控制高度。`mask` 关闭遮罩时面板不拦截背后交互（`i
   `aria-labelledby` 关联标题稳定 ID。
 - 打开时聚焦面板容器；Tab / Shift+Tab 面板内循环圈定；关闭后焦点还原触发元素。
 - ESC 顶层栈与 Dialog 共享：嵌套 Drawer/Dialog 时仅最顶层响应。
-- 关闭按钮 `aria-label="关闭"`；`focus-visible` 焦点环；
-  `prefers-reduced-motion: reduce` 时禁用动画。
+- 关闭按钮 `aria-label` 与默认 footer 文案取语言字典（zh-CN「关闭」/ en-US `Close`）；
+  `focus-visible` 焦点环；`prefers-reduced-motion: reduce` 时禁用动画。
 
 ## 从 1.x FDrawer 迁移
 

@@ -65,7 +65,7 @@ floor + 钳制 `[1, max(1, pageCount)]`、非法输入回退当前页后提交�
 | hideOnSinglePage | 单页时隐藏                                     | `boolean`                                                           | `false`                                                 |
 | size             | 尺寸档位                                       | `'sm' \| 'md' \| 'lg'`                                              | `'md'`                                                  |
 | background       | 页码背景模式                                   | `boolean`                                                           | `false`                                                 |
-| ariaLabel        | nav 无障碍名称                                 | `string`                                                            | `'分页'`                                                |
+| ariaLabel        | nav 无障碍名称                                 | `string`                                                            | —（语言字典：zh-CN `'分页'` / en-US `'Pagination'`）    |
 
 ## Events
 
@@ -111,12 +111,16 @@ floor + 钳制 `[1, max(1, pageCount)]`、非法输入回退当前页后提交�
 
 ## 无障碍
 
-- 根节点 `<nav :aria-label="ariaLabel">`（默认「分页」），页码为 `<ul>/<li>` 列表。
-- 当前页按钮标注 `aria-current="page"`；页码按钮带 `aria-label="第 N 页"`。
-- prev/next 为原生 button，带「上一页」「下一页」标签，Tab 聚焦 + Enter/Space 触发；
+- 根节点 `<nav :aria-label="ariaLabel">`（缺省取语言字典：zh-CN「分页」/ en-US `Pagination`），
+  页码为 `<ul>/<li>` 列表。
+- 当前页按钮标注 `aria-current="page"`；页码按钮 `aria-label` 取语言字典
+  （zh-CN「第 N 页」/ en-US `Page N`）。
+- prev/next 为原生 button，可访问名称取语言字典（zh-CN「上一页」「下一页」/
+  en-US `Previous page` / `Next page`），Tab 聚焦 + Enter/Space 触发；
   边界页与 `disabled` 走原生 disabled 属性。
-- jumper 输入 `aria-label="前往页码"`（number 输入，min/max 约束）；sizes 下拉
-  `aria-label="每页条数"`；`focus-visible` 显示焦点环。
+- jumper 输入 `aria-label` 取语言字典（zh-CN「前往页码」/ en-US `Go to page`，number 输入，
+  min/max 约束）；sizes 下拉 `aria-label` 取语言字典（zh-CN「每页条数」/ en-US `Items per page`）；
+  `focus-visible` 显示焦点环。
 
 ## Vue 3.6 Vapor 使用说明
 
