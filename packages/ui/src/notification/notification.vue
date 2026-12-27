@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { FitIcon } from '../icon'
 import type { FitIconData } from '../icon/types'
+import { useLocale } from '../locale'
 import {
   notificationDangerIcon,
   notificationInfoIcon,
@@ -19,6 +20,7 @@ const {
 } = defineProps<FitNotificationProps>()
 // click 不声明 emit：单根 attrs 透传，由宿主绑定 onClick（live region 在宿主象限容器上）
 const emit = defineEmits<{ close: [] }>()
+const { messages } = useLocale()
 
 const typeIcons: Record<NonNullable<FitNotificationProps['type']>, FitIconData> = {
   success: notificationSuccessIcon,
@@ -46,7 +48,7 @@ function onClose() {
       v-if="showClose"
       class="fit-notification__close"
       type="button"
-      aria-label="关闭通知"
+      :aria-label="messages.notification.close"
       @click.stop="onClose"
     >
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">

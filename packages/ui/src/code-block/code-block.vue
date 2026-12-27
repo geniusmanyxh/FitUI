@@ -1,14 +1,17 @@
 <script setup lang="ts" vapor>
 import { computed, onScopeDispose, ref, watch } from 'vue'
+import { useLocale } from '../locale'
 import type { FitCodeToken } from './highlight'
 import type { FitCodeBlockProps } from './types'
 
 const {
   code = '',
   language = 'js',
-  title = '代码示例',
+  title = undefined,
   lineNumbers = false,
 } = defineProps<FitCodeBlockProps>()
+const { messages } = useLocale()
+const resolvedTitle = computed(() => title ?? messages.value.codeBlock.title)
 
 // ---------- 高亮异步按需（首屏不背高亮包；未加载完成前纯文本降级） ----------
 
@@ -88,14 +91,18 @@ async function handleCopy(): Promise<void> {
 }
 
 const feedbackText = computed(() =>
-  copied.value === null ? '' : copied.value ? '已复制' : '复制失败',
+  copied.value === null
+    ? ''
+    : copied.value
+      ? messages.value.codeBlock.copied
+      : messages.value.codeBlock.copyFailed,
 )
 </script>
 
 <template>
   <div class="fit-code-block">
     <div class="fit-code-block__header">
-      <span class="fit-code-block__title">{{ title }}</span>
+      <span class="fit-code-block__title">{{ resolvedTitle }}</span>
       <span class="fit-code-block__lang">{{ language }}</span>
       <span
         class="fit-code-block__feedback"
@@ -103,7 +110,12 @@ const feedbackText = computed(() =>
         role="status"
         >{{ feedbackText }}</span
       >
-      <button type="button" class="fit-code-block__copy" aria-label="复制代码" @click="handleCopy">
+      <button
+        type="button"
+        class="fit-code-block__copy"
+        :aria-label="messages.codeBlock.copy"
+        @click="handleCopy"
+      >
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="2" />
           <path
@@ -119,7 +131,7 @@ const feedbackText = computed(() =>
       class="fit-code-block__pre"
       tabindex="0"
       role="group"
-      :aria-label="title"
+      :aria-label="resolvedTitle"
     ><code class="fit-code-block__code"><span
         v-for="(line, index) in lines"
         :key="index"

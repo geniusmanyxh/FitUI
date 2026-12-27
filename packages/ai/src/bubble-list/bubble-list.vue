@@ -1,9 +1,12 @@
 <script setup lang="ts" vapor>
-import { nextTick, onMounted, onScopeDispose, ref, useTemplateRef, watch } from 'vue'
+import { computed, nextTick, onMounted, onScopeDispose, ref, useTemplateRef, watch } from 'vue'
 import { FitAiBubble } from '../bubble'
+import { useFitAiLocale } from '../locale'
 import type { FitAiBubbleListProps } from './types'
 
-const { items, label = '消息列表', followThreshold = 24 } = defineProps<FitAiBubbleListProps>()
+const { items, label = undefined, followThreshold = 24 } = defineProps<FitAiBubbleListProps>()
+const { messages } = useFitAiLocale()
+const resolvedLabel = computed(() => label ?? messages.value.bubbleList.label)
 const emit = defineEmits<{
   'follow-change': [following: boolean]
 }>()
@@ -80,7 +83,7 @@ defineExpose({
       class="fit-ai-bubble-list__scroll"
       role="log"
       aria-live="polite"
-      :aria-label="label"
+      :aria-label="resolvedLabel"
       tabindex="0"
     >
       <ul class="fit-ai-bubble-list__list">
@@ -105,7 +108,7 @@ defineExpose({
           stroke-linejoin="round"
         />
       </svg>
-      新消息
+      {{ messages.bubbleList.newMessages }}
     </button>
   </div>
 </template>

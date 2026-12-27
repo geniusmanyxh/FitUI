@@ -2,6 +2,7 @@
 import { computed, ref, useSlots } from 'vue'
 import { FitIcon } from '../icon'
 import type { FitIconData } from '../icon/types'
+import { useLocale } from '../locale'
 import { alertDangerIcon, alertInfoIcon, alertSuccessIcon, alertWarningIcon } from './icons'
 import type { FitAlertProps } from './types'
 
@@ -15,6 +16,7 @@ const {
 } = defineProps<FitAlertProps>()
 const emit = defineEmits<{ close: [] }>()
 const slots = useSlots()
+const { messages } = useLocale()
 
 const typeIcons: Record<NonNullable<FitAlertProps['type']>, FitIconData> = {
   success: alertSuccessIcon,
@@ -60,7 +62,7 @@ function onClose() {
       v-if="closable"
       class="fit-alert__close"
       type="button"
-      aria-label="关闭提示"
+      :aria-label="messages.alert.close"
       @click="onClose"
     >
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">

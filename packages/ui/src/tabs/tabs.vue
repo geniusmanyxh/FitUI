@@ -1,6 +1,7 @@
 <script setup lang="ts" vapor>
 import { computed, provide, ref, shallowRef, watch } from 'vue'
 import { FitIcon } from '../icon'
+import { useLocale } from '../locale'
 import { TABS_CONTEXT_KEY, nextTabsId, type FitTabPaneEntry, type FitTabsContext } from './context'
 import { tabsAddIcon, tabsCloseIcon } from './icons'
 import type { FitTabItem, FitTabName, FitTabsProps } from './types'
@@ -14,9 +15,11 @@ const {
   editable = false,
   scrollable = false,
   stretch = false,
-  ariaLabel = '标签页',
+  ariaLabel = undefined,
   beforeLeave,
 } = defineProps<FitTabsProps>()
+const { messages } = useLocale()
+const resolvedAriaLabel = computed(() => ariaLabel ?? messages.value.tabs.ariaLabel)
 const emit = defineEmits<{
   'update:modelValue': [value: FitTabName]
   change: [name: FitTabName]
@@ -157,7 +160,7 @@ provide(TABS_CONTEXT_KEY, context)
         class="fit-tabs__nav"
         :class="{ 'is-scrollable': scrollable }"
         role="tablist"
-        :aria-label="ariaLabel"
+        :aria-label="resolvedAriaLabel"
         @keydown="onKeydown"
       >
         <button
@@ -189,7 +192,7 @@ provide(TABS_CONTEXT_KEY, context)
         v-if="addable || editable"
         type="button"
         class="fit-tabs__add"
-        aria-label="新增标签页"
+        :aria-label="messages.tabs.add"
         @click="emit('tab-add')"
       >
         <FitIcon :icon="tabsAddIcon" :size="14" />

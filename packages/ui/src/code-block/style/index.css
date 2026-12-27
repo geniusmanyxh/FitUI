@@ -29,20 +29,24 @@
   line-height: var(--fit-line-height-aux);
 }
 .fit-code-block__lang {
+  flex: none;
   color: var(--fit-color-text-secondary);
   font-family: var(--fit-font-family-code);
   font-size: var(--fit-font-size-aux);
   line-height: var(--fit-line-height-aux);
 }
 .fit-code-block__feedback {
+  flex: none;
   color: var(--fit-color-success);
   font-size: var(--fit-font-size-aux);
   line-height: var(--fit-line-height-aux);
+  white-space: nowrap;
 }
 .fit-code-block__feedback.is-error {
   color: var(--fit-color-danger);
 }
 .fit-code-block__copy {
+  flex: none;
   display: inline-flex;
   align-items: center;
   padding: var(--fit-space-4);

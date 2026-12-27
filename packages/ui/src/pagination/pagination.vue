@@ -1,5 +1,6 @@
 <script setup lang="ts" vapor>
 import { computed } from 'vue'
+import { useLocale } from '../locale'
 import type { FitPaginationEmits, FitPaginationProps } from './types'
 
 const {
@@ -14,8 +15,10 @@ const {
   hideOnSinglePage = false,
   size = 'md',
   background = false,
-  ariaLabel = '分页',
+  ariaLabel = undefined,
 } = defineProps<FitPaginationProps>()
+const { messages } = useLocale()
+const resolvedAriaLabel = computed(() => ariaLabel ?? messages.value.pagination.ariaLabel)
 const currentPage = defineModel<number>('currentPage', { default: 1 })
 const pageSize = defineModel<number>('pageSize', { default: 10 })
 const emit = defineEmits<FitPaginationEmits>()
@@ -86,15 +89,17 @@ defineExpose({ handlePrev, handleNext })
 </script>
 
 <template>
-  <nav v-if="!shouldHide" :class="rootClass" :aria-label="ariaLabel">
+  <nav v-if="!shouldHide" :class="rootClass" :aria-label="resolvedAriaLabel">
     <template v-for="item in layout" :key="item">
-      <span v-if="item === 'total'" class="fit-pagination__total">共 {{ total }} 条</span>
+      <span v-if="item === 'total'" class="fit-pagination__total">{{
+        messages.pagination.total(total)
+      }}</span>
       <button
         v-else-if="item === 'prev'"
         type="button"
         class="fit-pagination__prev"
         :disabled="currentPage <= 1 || disabled"
-        aria-label="上一页"
+        :aria-label="messages.pagination.prev"
         @click="handlePrev"
       >
         <slot name="prev">{{ prevText }}</slot>
@@ -106,7 +111,7 @@ defineExpose({ handlePrev, handleNext })
             class="fit-pagination__item"
             :class="{ 'is-active': page === currentPage }"
             :aria-current="page === currentPage ? 'page' : undefined"
-            :aria-label="`第 ${page} 页`"
+            :aria-label="messages.pagination.page(page)"
             :disabled="disabled"
             @click="handlePageClick(page)"
           >
@@ -119,13 +124,13 @@ defineExpose({ handlePrev, handleNext })
         type="button"
         class="fit-pagination__next"
         :disabled="currentPage >= pageCount || disabled"
-        aria-label="下一页"
+        :aria-label="messages.pagination.next"
         @click="handleNext"
       >
         <slot name="next">{{ nextText }}</slot>
       </button>
       <span v-else-if="item === 'jumper'" class="fit-pagination__jumper">
-        前往
+        {{ messages.pagination.jumperPrefix }}
         <input
           class="fit-pagination__input"
           type="number"
@@ -133,16 +138,16 @@ defineExpose({ handlePrev, handleNext })
           :min="1"
           :max="pageCount"
           :disabled="disabled"
-          aria-label="前往页码"
+          :aria-label="messages.pagination.jumperLabel"
           @change="onJumperCommit"
         />
-        页
+        {{ messages.pagination.jumperSuffix }}
       </span>
       <span v-else-if="item === 'sizes'" class="fit-pagination__sizes">
         <select
           class="fit-pagination__select"
           :disabled="disabled"
-          aria-label="每页条数"
+          :aria-label="messages.pagination.sizesLabel"
           @change="onSizeChange"
         >
           <option
@@ -151,7 +156,7 @@ defineExpose({ handlePrev, handleNext })
             :value="option"
             :selected="option === pageSize"
           >
-            {{ option }} 条/页
+            {{ messages.pagination.sizeOption(option) }}
           </option>
         </select>
       </span>

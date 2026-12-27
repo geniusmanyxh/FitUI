@@ -1,15 +1,18 @@
 <script setup lang="ts" vapor>
 import { computed } from 'vue'
 import { useConfig } from '@fit-internal/composables'
+import { useFitAiLocale } from '../locale'
 import type { FitAiPrompt } from '../types'
 import type { FitAiPromptGroup, FitAiPromptsProps } from './types'
 
 const {
   items = [],
   groups = undefined,
-  label = '提示词',
+  label = undefined,
   size: sizeProp = undefined,
 } = defineProps<FitAiPromptsProps>()
+const { messages } = useFitAiLocale()
+const resolvedLabel = computed(() => label ?? messages.value.prompts.label)
 const emit = defineEmits<{
   select: [item: FitAiPrompt]
 }>()
@@ -44,7 +47,11 @@ let promptsSeed = 0
 </script>
 
 <template>
-  <div :class="['fit-ai-prompts', `fit-ai-prompts--${size}`]" role="group" :aria-label="label">
+  <div
+    :class="['fit-ai-prompts', `fit-ai-prompts--${size}`]"
+    role="group"
+    :aria-label="resolvedLabel"
+  >
     <section v-for="g in resolvedGroups" :key="g.id" class="fit-ai-prompts__group">
       <h3 v-if="g.label" :id="groupTitleId(g.id)" class="fit-ai-prompts__group-title">
         {{ g.label }}
@@ -52,7 +59,7 @@ let promptsSeed = 0
       <ul
         class="fit-ai-prompts__list"
         :aria-labelledby="g.label ? groupTitleId(g.id) : undefined"
-        :aria-label="g.label ? undefined : label"
+        :aria-label="g.label ? undefined : resolvedLabel"
       >
         <li v-for="item in g.items" :key="item.id" class="fit-ai-prompts__entry">
           <button

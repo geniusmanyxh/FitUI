@@ -4,6 +4,7 @@ import { CONFIG_CONTEXT_KEY } from '@fit-internal/composables'
 import type { FitSize } from '@fit-internal/theme'
 import { FORM_ITEM_CONTEXT_KEY } from '../form/context'
 import type { FitFormRuleTrigger } from '../form/types'
+import { useLocale } from '../locale'
 import type { FitInputNumberProps } from './types'
 
 // boolean prop 显式 default: undefined，绕过 Boolean casting（缺省铸 false 会吞掉上下文回退）
@@ -36,6 +37,7 @@ const emit = defineEmits<{
 
 const formItem = hasInjectionContext() ? inject(FORM_ITEM_CONTEXT_KEY, null) : null
 const config = hasInjectionContext() ? inject(CONFIG_CONTEXT_KEY, null) : null
+const { messages } = useLocale()
 
 // 生效值优先级：显式 props > FormItem > ConfigProvider（仅 size）> 组件默认
 const size = computed<FitSize>(() => sizeProp ?? formItem?.size.value ?? config?.size.value ?? 'md')
@@ -225,7 +227,7 @@ let inputNumberSeed = 0
       :class="{ 'is-disabled': minDisabled }"
       :disabled="minDisabled"
       tabindex="-1"
-      aria-label="减少"
+      :aria-label="messages.inputNumber.decrease"
       @click="decrease"
     >
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -263,7 +265,7 @@ let inputNumberSeed = 0
       :class="{ 'is-disabled': maxDisabled }"
       :disabled="maxDisabled"
       tabindex="-1"
-      aria-label="增加"
+      :aria-label="messages.inputNumber.increase"
       @click="increase"
     >
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">

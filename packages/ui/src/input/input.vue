@@ -5,6 +5,7 @@ import type { FitSize } from '@fit-internal/theme'
 import { FORM_ITEM_CONTEXT_KEY } from '../form/context'
 import type { FitFormRuleTrigger } from '../form/types'
 import { FitIcon } from '../icon'
+import { useLocale } from '../locale'
 import type { FitInputProps } from './types'
 
 // boolean prop 显式 default: undefined，绕过 Boolean casting（缺省铸 false 会吞掉上下文回退）
@@ -48,6 +49,7 @@ const slots = useSlots()
 
 const formItem = hasInjectionContext() ? inject(FORM_ITEM_CONTEXT_KEY, null) : null
 const config = hasInjectionContext() ? inject(CONFIG_CONTEXT_KEY, null) : null
+const { messages } = useLocale()
 
 // 生效值优先级：显式 props > FormItem > ConfigProvider（仅 size）> 组件默认
 const size = computed<FitSize>(() => sizeProp ?? formItem?.size.value ?? config?.size.value ?? 'md')
@@ -236,7 +238,7 @@ let inputSeed = 0
           type="button"
           class="fit-input__clear"
           tabindex="-1"
-          aria-label="清空"
+          :aria-label="messages.input.clear"
           @mousedown.prevent
           @click.stop="clear"
         >
@@ -254,7 +256,7 @@ let inputSeed = 0
           type="button"
           class="fit-input__password"
           tabindex="-1"
-          :aria-label="passwordVisible ? '隐藏密码' : '显示密码'"
+          :aria-label="passwordVisible ? messages.input.hidePassword : messages.input.showPassword"
           @mousedown.prevent
           @click.stop="togglePassword"
         >

@@ -27,7 +27,7 @@ export interface FitSelectProps {
   multiple?: boolean
   /** 多选数量上限，0 表示不限制；超限不截断已选值。 */
   multipleLimit?: number
-  /** 占位文本，默认「请选择」。 */
+  /** 占位文本，默认语言字典（zh-CN：「请选择」/ en-US：Please select）。 */
   placeholder?: string
   /** 禁用。 */
   disabled?: boolean
@@ -41,9 +41,9 @@ export interface FitSelectProps {
   filterable?: boolean
   /** 自定义过滤方法（缺省按 label 包含、忽略大小写）。 */
   filterMethod?: (query: string, option: FitSelectOption) => boolean
-  /** 无选项数据时的提示文本。 */
+  /** 无选项数据时的提示文本，默认语言字典（zh-CN：「暂无数据」/ en-US：No data）。 */
   noDataText?: string
-  /** 搜索无匹配时的提示文本。 */
+  /** 搜索无匹配时的提示文本，默认语言字典（zh-CN：「无匹配数据」/ en-US：No matching data）。 */
   noMatchText?: string
   /** 浮层弹出方位，默认 bottom-start。 */
   placement?: FitPlacement

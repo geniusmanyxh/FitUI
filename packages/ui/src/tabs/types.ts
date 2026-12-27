@@ -36,7 +36,7 @@ export interface FitTabsProps {
   scrollable?: boolean
   /** 标签是否等宽拉伸。 */
   stretch?: boolean
-  /** tablist 无障碍名称。 */
+  /** tablist 无障碍名称，默认语言字典（zh-CN：「标签页」/ en-US：Tabs）。 */
   ariaLabel?: string
   /** 切换前钩子：返回 false（或 resolve false）阻断切换。 */
   beforeLeave?: (newName: FitTabName, oldName: FitTabName) => boolean | Promise<boolean>

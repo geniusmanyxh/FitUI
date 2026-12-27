@@ -129,11 +129,21 @@
 
 .fit-dialog__footer {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
   gap: var(--fit-space-12);
   padding: var(--fit-space-16) var(--fit-space-20);
   border-top: var(--fit-border-width) solid var(--fit-color-border);
+}
+.fit-dialog__cancel,
+.fit-dialog__confirm {
+  max-width: 100%;
+  height: auto;
+  min-height: var(--fit-control-height-md);
+  padding-top: var(--fit-space-4);
+  padding-bottom: var(--fit-space-4);
+  white-space: normal;
 }
 
 @keyframes fit-dialog-fade {

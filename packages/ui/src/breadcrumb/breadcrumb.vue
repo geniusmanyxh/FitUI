@@ -1,5 +1,6 @@
 <script setup lang="ts" vapor>
 import { computed, defineVaporComponent, provide, shallowRef, useSlots } from 'vue'
+import { useLocale } from '../locale'
 import FitBreadcrumbItem from './breadcrumb-item.vue'
 import {
   BREADCRUMB_CONTEXT_KEY,
@@ -9,7 +10,9 @@ import {
 } from './context'
 import type { FitBreadcrumbItemData, FitBreadcrumbProps } from './types'
 
-const { separator = '/', items, router, ariaLabel = '面包屑' } = defineProps<FitBreadcrumbProps>()
+const { separator = '/', items, router, ariaLabel = undefined } = defineProps<FitBreadcrumbProps>()
+const { messages } = useLocale()
+const resolvedAriaLabel = computed(() => ariaLabel ?? messages.value.breadcrumb.ariaLabel)
 const emit = defineEmits<{
   click: [item: FitBreadcrumbItemData, index: number]
 }>()
@@ -69,7 +72,7 @@ provide(BREADCRUMB_CONTEXT_KEY, context)
 </script>
 
 <template>
-  <nav class="fit-breadcrumb" :aria-label="ariaLabel">
+  <nav class="fit-breadcrumb" :aria-label="resolvedAriaLabel">
     <ol class="fit-breadcrumb__list" role="list">
       <template v-if="items?.length">
         <li

@@ -26,7 +26,7 @@ export interface FitBreadcrumbProps {
   items?: FitBreadcrumbItemData[]
   /** 可选路由集成注入；缺省时 to 对象降级为纯文本。 */
   router?: FitBreadcrumbRouter
-  /** nav 无障碍名称。 */
+  /** nav 无障碍名称，默认语言字典（zh-CN：「面包屑」/ en-US：Breadcrumb）。 */
   ariaLabel?: string
 }
 

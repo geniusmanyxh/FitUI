@@ -3,6 +3,7 @@ import { computed, shallowRef, toRaw, watch } from 'vue'
 import type { FitSize } from '@fit-internal/theme'
 import { FitCheckbox } from '../checkbox/index'
 import { FitEmpty } from '../empty/index'
+import { useLocale } from '../locale'
 import { FitLoading } from '../loading/index'
 import { createRowKeyResolver } from './row-key'
 import type { FitTableRowKey } from './row-key'
@@ -27,7 +28,7 @@ const {
   maxHeight = undefined,
   rowKey = undefined,
   defaultSort = undefined,
-  emptyText = '暂无数据',
+  emptyText = undefined,
   loading = false,
   loadingText = undefined,
   highlightCurrentRow = false,
@@ -35,11 +36,14 @@ const {
   rowClassName = undefined,
   rowStyle = undefined,
   showSummary = false,
-  sumText = '合计',
+  sumText = undefined,
   summaryMethod = undefined,
   spanMethod = undefined,
 } = defineProps<FitTableProps>()
 const emit = defineEmits<FitTableEmits>()
+const { messages } = useLocale()
+const resolvedEmptyText = computed(() => emptyText ?? messages.value.table.empty)
+const resolvedSumText = computed(() => sumText ?? messages.value.table.sum)
 
 // 浅响应式纪律：props 源为深层 reactive，toRaw 剥代理保证事件载荷为原始行/列引用，
 // 组件内部状态一律 shallowRef，不做整份数据深层转换。
@@ -351,7 +355,7 @@ defineExpose({
                 :indeterminate="someSelected"
                 @update:model-value="toggleAllSelection()"
               >
-                <span class="fit-table__sr-only">全选</span>
+                <span class="fit-table__sr-only">{{ messages.table.selectAll }}</span>
               </FitCheckbox>
               <template v-else-if="column.type !== 'selection'">
                 <slot name="header" :column="column" :index="columnIndex">{{
@@ -361,7 +365,7 @@ defineExpose({
                   v-if="column.sortable"
                   type="button"
                   class="fit-table__sort-trigger"
-                  :aria-label="`按${column.label ?? column.key}排序`"
+                  :aria-label="messages.table.sortBy(column.label ?? column.key)"
                   @click.stop="onHeaderClick(column, $event)"
                 >
                   <span
@@ -405,7 +409,9 @@ defineExpose({
                   (value: unknown) => toggleRowSelection(item.row, Boolean(value))
                 "
               >
-                <span class="fit-table__sr-only">选择第 {{ item.rowIndex + 1 }} 行</span>
+                <span class="fit-table__sr-only">{{
+                  messages.table.selectRow(item.rowIndex + 1)
+                }}</span>
               </FitCheckbox>
               <slot v-else :row="item.row" :column="cell.column" :index="item.rowIndex">{{
                 cell.column.type === 'index'
@@ -416,7 +422,7 @@ defineExpose({
           </tr>
           <tr v-if="displayData.length === 0" class="fit-table__empty-row">
             <td class="fit-table__empty" :colspan="cols.length">
-              <slot name="empty"><FitEmpty :description="emptyText" /></slot>
+              <slot name="empty"><FitEmpty :description="resolvedEmptyText" /></slot>
             </td>
           </tr>
         </tbody>
@@ -424,7 +430,7 @@ defineExpose({
           <tr class="fit-table__summary-row">
             <td v-for="(column, columnIndex) in cols" :key="column.key" :class="cellClass(column)">
               <slot name="summary" :column="column" :columns="cols" :data="displayData">{{
-                columnIndex === 0 ? sumText : String(summaryValues[columnIndex] ?? '')
+                columnIndex === 0 ? resolvedSumText : String(summaryValues[columnIndex] ?? '')
               }}</slot>
             </td>
           </tr>

@@ -1,14 +1,14 @@
 import { watchEffect } from 'vue'
 import type { VaporDirective } from 'vue'
 import { useConfig } from '@fit-internal/composables'
+import { useLocale } from '../locale'
 import { nextZIndex, useScrollLock } from '../overlay/index'
 
-// 静态 spin 指示器 DOM（与 spinner.vue spin 形态一致；指令不挂载组件树）
-const SPINNER_HTML =
-  '<div class="fit-loading__spinner" role="status" aria-live="polite" aria-label="加载中">' +
+// 静态 spin 指示器 SVG（与 spinner.vue spin 形态一致；指令不挂载组件树）
+const SPINNER_SVG_HTML =
   '<svg class="fit-loading__indicator fit-loading__indicator--spin fit-loading__indicator--md" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
   '<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="42 18"/>' +
-  '</svg></div>'
+  '</svg>'
 
 /**
  * vLoading — Vapor 函数指令（ADR-005 第 4 节）。
@@ -23,16 +23,24 @@ const loadingDirective: VaporDirective<HTMLElement, boolean | undefined, 'fullsc
   modifiers,
 ) => {
   const config = useConfig()
+  const { messages } = useLocale()
   const scrollLock = useScrollLock()
   const fullscreen = Boolean(modifiers?.fullscreen)
   let mask: HTMLElement | null = null
+  let spinner: HTMLElement | null = null
   let originalPosition = ''
 
-  function mountMask(): void {
+  function mountMask(label: string): void {
     if (mask) return
     mask = document.createElement('div')
     mask.className = 'fit-loading-mask'
-    mask.innerHTML = SPINNER_HTML
+    spinner = document.createElement('div')
+    spinner.className = 'fit-loading__spinner'
+    spinner.setAttribute('role', 'status')
+    spinner.setAttribute('aria-live', 'polite')
+    spinner.setAttribute('aria-label', label)
+    spinner.innerHTML = SPINNER_SVG_HTML
+    mask.appendChild(spinner)
     if (fullscreen) {
       mask.classList.add('fit-loading-mask--fullscreen')
       mask.style.zIndex = String(nextZIndex())
@@ -56,6 +64,7 @@ const loadingDirective: VaporDirective<HTMLElement, boolean | undefined, 'fullsc
     if (!mask) return
     mask.remove()
     mask = null
+    spinner = null
     if (fullscreen) {
       scrollLock.unlock()
     } else {
@@ -66,8 +75,13 @@ const loadingDirective: VaporDirective<HTMLElement, boolean | undefined, 'fullsc
 
   const stop = watchEffect(() => {
     const active = value ? Boolean(value()) : true
-    if (active) mountMask()
-    else unmountMask()
+    const label = messages.value.loading.text
+    if (active) {
+      mountMask(label)
+      spinner!.setAttribute('aria-label', label)
+    } else {
+      unmountMask()
+    }
   })
 
   return () => {

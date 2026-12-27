@@ -19,7 +19,7 @@ export interface FitAiPromptsProps {
   items?: FitAiPrompt[]
   /** 分组展示：提供时优先于 items。 */
   groups?: FitAiPromptGroup[]
-  /** 可访问名称（根节点 aria-label），默认"提示词"。 */
+  /** 可访问名称（根节点 aria-label），默认语言字典（zh-CN：「提示词」/ en-US：Prompts）。 */
   label?: string
   /** 尺寸档位（sm/md/lg），默认 md（可继承 ConfigProvider）。 */
   size?: FitAiPromptsSize

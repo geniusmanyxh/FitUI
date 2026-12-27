@@ -6,6 +6,7 @@
   --_fit-pg-height: var(--fit-control-height-md);
 
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--fit-space-8);
   color: var(--fit-color-text-primary);

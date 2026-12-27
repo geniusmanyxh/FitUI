@@ -82,11 +82,11 @@ export interface FitTableProps {
   rowKey?: string
   /** 初始排序状态（变化时同步应用）。 */
   defaultSort?: FitTableSortState
-  /** 空数据文案，默认「暂无数据」。 */
+  /** 空数据文案，默认语言字典（zh-CN：「暂无数据」/ en-US：No data）。 */
   emptyText?: string
   /** 加载态：FitLoading 覆盖容器形态。 */
   loading?: boolean
-  /** 加载文案。 */
+  /** 加载文案；缺省时加载指示器使用语言字典 aria-label。 */
   loadingText?: string
   /** 点击行高亮当前行（is-current）；非受控模式配合点击行与 setCurrentRow()。 */
   highlightCurrentRow?: boolean
@@ -103,7 +103,7 @@ export interface FitTableProps {
     | ((data: { row: FitTableRow; rowIndex: number }) => Record<string, string | number>)
   /** 显示合计行（tfoot，仅有数据时渲染）。 */
   showSummary?: boolean
-  /** 合计行首列文案，默认「合计」。 */
+  /** 合计行首列文案，默认语言字典（zh-CN：「合计」/ en-US：Total）。 */
   sumText?: string
   /** 合计方法：返回按列索引取值的数组（首列被 sumText 覆盖，旧版契约）。 */
   summaryMethod?: (data: { columns: FitTableColumn[]; data: FitTableRow[] }) => (string | number)[]
