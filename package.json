@@ -18,6 +18,8 @@
     "test:unit": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "pnpm --filter @fit-internal/testing exec playwright test --config=../../playwright.config.ts --project=chromium-* --project=firefox-* --project=webkit-*",
+    "test:e2e:smoke": "pnpm --filter @fit-internal/testing exec playwright test --config=../../playwright.config.ts --project=chromium-desktop-1440 tests/e2e/smoke.spec.ts",
+    "test:e2e:chromium": "pnpm --filter @fit-internal/testing exec playwright test --config=../../playwright.config.ts --project=chromium-*",
     "test:visual": "pnpm --filter @fit-internal/testing exec playwright test --config=../../playwright.config.ts --project=visual-chromium",
     "test:a11y": "pnpm --filter @fit-internal/testing exec playwright test --config=../../playwright.config.ts --project=a11y-chromium",
     "test:package": "vitest run --config tests/package/vitest.config.ts tests/package",
@@ -30,7 +32,10 @@
     "probe:build": "pnpm --filter @fit-fixtures/vapor-probe build",
     "playground:build": "pnpm --filter @fit-apps/playground build",
     "verify": "node scripts/verify.mjs",
-    "verify:release": "node scripts/verify-release.mjs"
+    "verify:release": "node scripts/verify-release.mjs",
+    "ci:changes": "node scripts/ci-changes.mjs",
+    "ci:playwright": "node scripts/ci-playwright.mjs",
+    "ci:flow": "node scripts/ci.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "catalog:",

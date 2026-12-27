@@ -1,0 +1,76 @@
+# FitUI 2.0 发布候选检查（Alpha.3 E01）：执行 verify:release 全部项目（串行）。
+name: fit2-release
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: '要验证的分支、标签或提交（留空使用触发 ref）'
+        required: false
+        type: string
+  push:
+    tags:
+      - 'v*'
+      - '@geniusmanyxh/fit-ui@*'
+      - '@geniusmanyxh/fit-ai@*'
+
+concurrency:
+  group: fit2-release-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  FIT_PLAYGROUND_PORT: '5134'
+  FIT_TEST_PORT: '5386'
+  FIT_GALLERY_TEST_PORT: '5396'
+  FIT_CONSUMER_BROWSER_PORT: '5386'
+
+jobs:
+  release-candidate:
+    name: 发布候选检查（verify:release 全部项目）
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.ref }}
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.27.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+      - name: 安装依赖（冻结锁文件）
+        run: pnpm install --frozen-lockfile
+      - name: 安装 Playwright 1.66.1 浏览器与系统依赖（Chromium/Firefox/WebKit）
+        run: node scripts/ci-playwright.mjs --browsers=all --with-deps
+      - name: 发布候选检查（verify:release 全部项目）
+        run: node scripts/ci.mjs --flow=release
+      - name: 记录作业状态与步骤结果
+        if: always()
+        run: node scripts/ci-job-status.mjs
+        env:
+          FIT_CI_JOB: release-candidate
+          FIT_CI_JOB_STATUS: ${{ job.status }}
+          FIT_CI_STEPS_JSON: ${{ toJSON(steps) }}
+      - name: 上传失败产物（报告/截图/trace/退出码）
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-candidate-artifacts
+          path: |
+            test-results/
+            playwright-report/
+            coverage/
+            gate-logs/
+            apps/benchmark/results/
+            node_modules/.cache/u05-consumer-browser/
+            node_modules/.cache/u02-style-browser/
+          if-no-files-found: ignore
+          retention-days: 14
+          include-hidden-files: true
