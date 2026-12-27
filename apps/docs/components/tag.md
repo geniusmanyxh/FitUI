@@ -7,10 +7,15 @@
 ## 安装及导入
 
 ```ts
-import { FitTag } from '@geniusmanyxh/fit-ui'
+import { FitTag } from '@geniusmanyxh/fit-ui/tag'
 ```
 
-样式随组件按需自动注入；全量引入时使用 `import '@geniusmanyxh/fit-ui/style'`。
+子路径入口自动加载公共主题、自身及依赖组件样式；全量引入时使用根入口并显式引入全量样式：
+
+```ts
+import { FitTag } from '@geniusmanyxh/fit-ui'
+import '@geniusmanyxh/fit-ui/style'
+```
 
 ## 基础用法
 
@@ -21,7 +26,7 @@ import { FitTag } from '@geniusmanyxh/fit-ui'
 
 ```vue
 <script setup lang="ts" vapor>
-import { FitTag } from '@geniusmanyxh/fit-ui'
+import { FitTag } from '@geniusmanyxh/fit-ui/tag'
 </script>
 
 <template>
@@ -51,7 +56,7 @@ import { FitTag } from '@geniusmanyxh/fit-ui'
 ```vue
 <script setup lang="ts" vapor>
 import { ref } from 'vue'
-import { FitTag } from '@geniusmanyxh/fit-ui'
+import { FitTag } from '@geniusmanyxh/fit-ui/tag'
 
 const tags = ref(['标签一', '标签二', '标签三'])
 function remove(index: number) {

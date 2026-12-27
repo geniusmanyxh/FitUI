@@ -7,7 +7,7 @@
 ## 安装及导入
 
 ```ts
-import { FitIcon, registerIcons } from '@geniusmanyxh/fit-ui'
+import { FitIcon, registerIcons } from '@geniusmanyxh/fit-ui/icon'
 import type { FitIconData } from '@geniusmanyxh/fit-ui'
 ```
 
@@ -16,7 +16,12 @@ import type { FitIconData } from '@geniusmanyxh/fit-ui'
 整理而来。仓库内的 `@fit-internal/icons` 为 **private 内部数据包，未发布到
 npm**，仅供组件源码与本仓库示例消费，外部项目无法安装；公开图标数据集的
 发布路径属后续决策项，当前请以自备图标对象方式消费。
-样式随组件按需自动注入；全量引入时使用 `import '@geniusmanyxh/fit-ui/style'`。
+子路径入口自动加载公共主题、自身及依赖组件样式；全量引入时使用根入口并显式引入全量样式：
+
+```ts
+import { FitIcon, registerIcons } from '@geniusmanyxh/fit-ui'
+import '@geniusmanyxh/fit-ui/style'
+```
 
 ## 基础用法
 
@@ -27,7 +32,7 @@ npm**，仅供组件源码与本仓库示例消费，外部项目无法安装；
 
 ```vue
 <script setup lang="ts" vapor>
-import { FitIcon } from '@geniusmanyxh/fit-ui'
+import { FitIcon } from '@geniusmanyxh/fit-ui/icon'
 import type { FitIconData } from '@geniusmanyxh/fit-ui'
 
 // 自备图标数据：viewBox + 不含 <svg> 外壳的内部标记
@@ -48,7 +53,7 @@ const checkIcon: FitIconData = {
 ## 字符串名与显式注册表
 
 ```ts
-import { registerIcons } from '@geniusmanyxh/fit-ui'
+import { registerIcons } from '@geniusmanyxh/fit-ui/icon'
 import type { FitIconData } from '@geniusmanyxh/fit-ui'
 
 const searchIcon: FitIconData = {

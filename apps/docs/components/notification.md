@@ -15,7 +15,8 @@
 
 ```vue
 <script setup lang="ts" vapor>
-import { FitConfigProvider, FitNotificationHost, useNotification } from '@geniusmanyxh/fit-ui'
+import { FitConfigProvider } from '@geniusmanyxh/fit-ui/config-provider'
+import { FitNotificationHost, useNotification } from '@geniusmanyxh/fit-ui/notification'
 
 const { notification } = useNotification()
 </script>
@@ -49,10 +50,19 @@ const { notification } = useNotification()
 ## 安装及导入
 
 ```ts
-import { FitNotification, FitNotificationHost, useNotification } from '@geniusmanyxh/fit-ui'
+import {
+  FitNotification,
+  FitNotificationHost,
+  useNotification,
+} from '@geniusmanyxh/fit-ui/notification'
 ```
 
-样式随组件按需自动注入；全量引入时使用 `import '@geniusmanyxh/fit-ui/style'`。
+子路径入口自动加载公共主题、自身及依赖组件样式；全量引入时使用根入口并显式引入全量样式：
+
+```ts
+import { FitNotification, FitNotificationHost, useNotification } from '@geniusmanyxh/fit-ui'
+import '@geniusmanyxh/fit-ui/style'
+```
 
 ## 基础用法
 
@@ -60,12 +70,9 @@ import { FitNotification, FitNotificationHost, useNotification } from '@geniusma
 
 ```vue
 <script setup lang="ts" vapor>
-import {
-  FitButton,
-  FitConfigProvider,
-  FitNotificationHost,
-  useNotification,
-} from '@geniusmanyxh/fit-ui'
+import { FitButton } from '@geniusmanyxh/fit-ui/button'
+import { FitConfigProvider } from '@geniusmanyxh/fit-ui/config-provider'
+import { FitNotificationHost, useNotification } from '@geniusmanyxh/fit-ui/notification'
 
 const { notification, success, closeAll } = useNotification()
 </script>

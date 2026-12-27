@@ -10,10 +10,15 @@
 ## 安装及导入
 
 ```ts
-import { FitAlert } from '@geniusmanyxh/fit-ui'
+import { FitAlert } from '@geniusmanyxh/fit-ui/alert'
 ```
 
-样式随组件按需自动注入；全量引入时使用 `import '@geniusmanyxh/fit-ui/style'`。
+子路径入口自动加载公共主题、自身及依赖组件样式；全量引入时使用根入口并显式引入全量样式：
+
+```ts
+import { FitAlert } from '@geniusmanyxh/fit-ui'
+import '@geniusmanyxh/fit-ui/style'
+```
 
 ## 基础用法
 
@@ -24,7 +29,7 @@ import { FitAlert } from '@geniusmanyxh/fit-ui'
 
 ```vue
 <script setup lang="ts" vapor>
-import { FitAlert } from '@geniusmanyxh/fit-ui'
+import { FitAlert } from '@geniusmanyxh/fit-ui/alert'
 </script>
 
 <template>
