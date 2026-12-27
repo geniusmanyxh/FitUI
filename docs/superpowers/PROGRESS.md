@@ -9,7 +9,7 @@
 B04 5142/5404/5414（docs 5382）、B05 5143/5405/5415（docs 5383）、B06 5144/5406/5416（docs 5384）。
 串行顺序 B01（FitDatePicker）→ B02（FitDateRangePicker）→ B03（FitTimePicker）→ B04（FitUpload）→ B05（FitSpace）→ B06（FitGrid/FitGridItem）；
 B07–B10（FitTree/FitTreeSelect/FitCascader/FitLayout，P2）待 Beta.2 C15 订单管理参考应用需求验证后派发。
-B01 已派发（`fit2/b01-date-picker`，worktree `.worktrees/b01`）。禁推送禁发布禁部署；交付停留本地 `fit2/b00-integration`。
+B01 完成并合并：`fit2/b01-date-picker`（64fbec8，报告 28fb9d2）→ `--no-ff` 合并 `d6d22ac` → 评审 `reports/B01-review.md` ACCEPTED（Lead 复跑 `gate-logs/b01-lead-verify.log` 15 项全绿：lint/format/typecheck/unit 97 文件 1399 用例/coverage 99.1-95.25-99.28-99.79 + 公共工具 100%/build/package 93/treeshake 37/consumer 35/docs 构建+API 36 组件 0 差异+覆盖 35/35/定向 e2e 16/visual 98/a11y 311）。集成 tip = `d6d22ac`。B02 已派发（`fit2/b02-date-range-picker`，worktree `.worktrees/b02`）。禁推送禁发布禁部署；交付停留本地 `fit2/b00-integration`。
 
 ## Alpha.3 工程体系升级（2026-12-27 起，已完成）
 

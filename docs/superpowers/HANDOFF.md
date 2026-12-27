@@ -9,6 +9,7 @@
   B04 5142/5404/5414（docs 5382）、B05 5143/5405/5415（docs 5383）、B06 5144/5406/5416（docs 5384）。
 - 串行顺序：B01（FitDatePicker）→ B02（FitDateRangePicker）→ B03（FitTimePicker）→ B04（FitUpload）→
   B05（FitSpace）→ B06（FitGrid/FitGridItem）。B07–B10（P2）待 Beta.2 C15 订单管理参考应用需求验证后派发。
+- B01 完成并合并：`fit2/b01-date-picker`（64fbec8）→ `d6d22ac`（`--no-ff`）→ `reports/B01-review.md` ACCEPTED（Lead 复跑 15 项全绿：unit 97/1399、coverage 99.1-95.25-99.28-99.79、package 93、treeshake 37、consumer 35、check:api 36/0/0、e2e 16、visual 98、a11y 311）。集成 tip = `d6d22ac`。B02 已派发（`.worktrees/b02`，`fit2/b02-date-range-picker`）。
 - 每任务流程沿用 Alpha.3：crew 线程开发（TDD、两轮评审、报告 `reports/B0X-report.md`）→ Lead 磁盘核验 +
   复跑关键检查 → `--no-ff` 合并入 `fit2/b00-integration` → `reports/B0X-review.md` → TASKS/PROGRESS/HANDOFF 更新 →
   下一任务 worktree 从最新 tip 创建。
