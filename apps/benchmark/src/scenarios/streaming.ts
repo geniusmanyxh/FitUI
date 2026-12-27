@@ -3,6 +3,7 @@
 // 挂载不计入。数据为等价确定性片段（ai-mock interval 计时器 4ms 钳制会污染计时，见报告口径）。
 import { createVaporApp, nextTick } from 'vue'
 import StreamingView from '../components/streaming-view.vue'
+import { assertIncludes } from './assertions'
 import { makeStreamChunks } from './data'
 import { streamMessage } from './state'
 
@@ -22,9 +23,7 @@ export async function runStreaming(): Promise<number> {
   }
   const elapsed = performance.now() - start
   // 负载自检：末片段必须已渲染（防止响应性断链导致空转计时）
-  if (!host.textContent?.includes('片段1000')) {
-    throw new Error('Streaming 自检失败：最终增量未渲染到 DOM')
-  }
+  assertIncludes(host.textContent, '片段1000', 'Streaming 最终增量')
   app.unmount()
   host.remove()
   return elapsed
