@@ -30,6 +30,7 @@
     "test:consumer:examples": "vitest run --config tests/consumer/vitest.config.ts tests/package/examples.test.ts",
     "test:consumer": "pnpm test:consumer:types && pnpm test:consumer:styles && pnpm test:consumer:examples && vitest run --config tests/consumer/vitest.config.ts tests/treeshake/size-audit.test.ts",
     "test:perf": "node apps/benchmark/run.mjs && vitest run --config tests/perf/vitest.config.ts",
+    "test:perf:scenarios": "node apps/benchmark/run-scenarios.mjs && vitest run --config tests/perf/vitest.scenarios.config.ts",
     "probe:build": "pnpm --filter @fit-fixtures/vapor-probe build",
     "playground:build": "pnpm --filter @fit-apps/playground build",
     "verify": "node scripts/verify.mjs",

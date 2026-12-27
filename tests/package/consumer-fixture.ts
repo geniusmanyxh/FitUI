@@ -151,6 +151,8 @@ export interface ConsumerFixtureOptions {
   installTimeout?: number
   /** 测试注入：替换真实 pnpm install */
   runInstall?: (dir: string, timeout: number) => void
+  /** 测试注入：替换真实文件删除（用于模拟清理失败） */
+  removePath?: (path: string) => void
 }
 
 export interface ConsumerFixture {
@@ -177,11 +179,33 @@ function defaultRunInstall(dir: string, timeout: number): void {
   }
 }
 
-function removePath(path: string): void {
+function defaultRemovePath(path: string): void {
   rmSync(path, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 })
 }
 
-/** 准备独立消费项目并按缓存键安装；安装失败时清理本轮不完整缓存。 */
+const INSTALL_ARTIFACTS = [
+  'node_modules',
+  'pnpm-lock.yaml',
+  '.install-marker',
+  'pnpm-debug.log',
+  '.pnpm-debug.log',
+] as const
+
+/** 清理安装产物（半残 node_modules / 锁文件 / marker / pnpm 调试日志），返回失败明细。 */
+function cleanInstallArtifacts(dir: string, remove: (path: string) => void): string[] {
+  const failures: string[] = []
+  for (const artifact of INSTALL_ARTIFACTS) {
+    try {
+      remove(resolve(dir, artifact))
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error)
+      failures.push(`${artifact}: ${message}`)
+    }
+  }
+  return failures
+}
+
+/** 准备独立消费项目并按缓存键安装；安装失败时清理本轮不完整缓存，下一次调用可干净重装。 */
 export function ensureConsumerFixture(options: ConsumerFixtureOptions): ConsumerFixture {
   const root = options.cacheRoot ?? consumerCacheRoot
   const dir = resolve(root, options.cacheKey)
@@ -216,16 +240,25 @@ export function ensureConsumerFixture(options: ConsumerFixtureOptions): Consumer
     existsSync(resolve(dir, 'node_modules'))
   if (installed) return { dir, digest }
 
-  const clean = (): void => {
-    removePath(resolve(dir, 'node_modules'))
-    removePath(resolve(dir, 'pnpm-lock.yaml'))
-    removePath(marker)
+  const remove = options.removePath ?? defaultRemovePath
+  const preCleanFailures = cleanInstallArtifacts(dir, remove)
+  if (preCleanFailures.length > 0) {
+    throw new Error(`消费夹具缓存清理失败（dir=${dir}）：${preCleanFailures.join('；')}`)
   }
-  clean()
   try {
     ;(options.runInstall ?? defaultRunInstall)(dir, options.installTimeout ?? 200_000)
+    if (!existsSync(resolve(dir, 'node_modules'))) {
+      throw new Error(`安装完成但未生成 node_modules（dir=${dir}）`)
+    }
   } catch (error) {
-    clean()
+    const cleanupFailures = cleanInstallArtifacts(dir, remove)
+    const installMessage = error instanceof Error ? error.message : String(error)
+    if (cleanupFailures.length > 0) {
+      throw new Error(
+        `消费夹具安装失败且缓存清理失败（dir=${dir}）：${installMessage}；清理失败：${cleanupFailures.join('；')}`,
+        { cause: error },
+      )
+    }
     throw error
   }
   writeFileSync(marker, digest, 'utf-8')

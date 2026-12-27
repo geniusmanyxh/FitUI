@@ -1,0 +1,36 @@
+
+> fitui@ test:perf:scenarios F:\CodeSpace\FitUI\.worktrees\e03
+> node apps/benchmark/run-scenarios.mjs && vitest run --config tests/perf/vitest.scenarios.config.ts
+
+[scenarios] table-large-render-1000: median=26ms min=22.2ms normalizedMin=7.9286 controlMedian=2.9ms
+[scenarios] table-large-render-5000: median=146.2ms min=127.2ms normalizedMin=42.4 controlMedian=3.2ms
+[scenarios] table-large-render-10000: median=252ms min=231.4ms normalizedMin=84.25 controlMedian=2.7ms
+[scenarios] table-large-sort-1000: median=19.4ms min=18.2ms normalizedMin=7 controlMedian=2.7ms
+[scenarios] table-large-sort-5000: median=417.1ms min=245.7ms normalizedMin=96.4333 controlMedian=2.6ms
+[scenarios] table-large-sort-10000: median=964.2ms min=510.5ms normalizedMin=214.2917 controlMedian=2.3ms
+[scenarios] table-batch-select: median=31.9ms min=26.7ms normalizedMin=10.96 controlMedian=2.5ms
+[scenarios] table-batch-select-all: median=1.9ms min=1.7ms normalizedMin=0.7083 controlMedian=2.4ms
+[scenarios] table-batch-refresh: median=3.8ms min=3.5ms normalizedMin=1.3333 controlMedian=2.4ms
+[scenarios] table-batch-cross-page: median=25.9ms min=20.9ms normalizedMin=8.5 controlMedian=2.4ms
+[scenarios] select-filter-1000: median=1ms min=0.9ms normalizedMin=0.36 controlMedian=2.4ms
+[scenarios] select-filter-10000: median=8.7ms min=8ms normalizedMin=3.28 controlMedian=2.4ms
+[scenarios] select-keyboard-1000: median=43.4ms min=41.9ms normalizedMin=17.0385 controlMedian=2.4ms
+[scenarios] select-keyboard-10000: median=490.8ms min=452.5ms normalizedMin=181.7778 controlMedian=2.5ms
+[scenarios] form-validate-100: median=0.9ms min=0.7ms normalizedMin=0.2593 controlMedian=2.7ms
+[scenarios] form-update-100: median=0.1ms min=0ms normalizedMin=0 controlMedian=2.7ms
+[scenarios] ai-markdown-streaming: median=5.6ms min=5.2ms normalizedMin=2 controlMedian=2.6ms
+[scenarios] ai-bubble-list-100: median=6.6ms min=6ms normalizedMin=2.3846 controlMedian=2.7ms
+[scenarios] ai-bubble-list-500: median=28.7ms min=25.5ms normalizedMin=9.8077 controlMedian=2.6ms
+[scenarios] ai-bubble-list-1000: median=55.1ms min=51.5ms normalizedMin=20.2692 controlMedian=2.6ms
+结果已写入 F:\CodeSpace\FitUI\.worktrees\e03\apps\benchmark\results（scenarios-2026-12-27T13-15-12-285Z.json / scenarios-latest.json）
+(node:22088) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/e03
+
+ ✓ tests/perf/scenarios/regression.test.ts (3 tests) 14ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  21:15:14
+   Duration  276ms (transform 37ms, setup 0ms, import 112ms, tests 14ms, environment 0ms)

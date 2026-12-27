@@ -12,3 +12,4 @@ export const streamMessage = reactive<FitAiMessage>({
   content: '',
   status: 'streaming',
 })
+export const markdownContent = ref('')

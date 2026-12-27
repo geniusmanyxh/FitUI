@@ -2,6 +2,7 @@
 // 计时口径：mount + nextTick 完成（消息构造不计入；每条消息经 FitAiBubble → Markdown 渲染）。
 import { createVaporApp, nextTick } from 'vue'
 import BubbleListView from '../components/bubble-list-view.vue'
+import { assertCount } from './assertions'
 
 export async function runBubbleList(): Promise<number> {
   const host = document.createElement('div')
@@ -12,8 +13,7 @@ export async function runBubbleList(): Promise<number> {
   await nextTick()
   const elapsed = performance.now() - start
   // 负载自检：500 条消息必须全部渲染
-  const bubbles = host.querySelectorAll('.fit-ai-bubble').length
-  if (bubbles !== 500) throw new Error(`BubbleList 自检失败：渲染 ${bubbles} 条（期望 500）`)
+  assertCount(host.querySelectorAll('.fit-ai-bubble').length, 500, 'BubbleList 渲染')
   app.unmount()
   host.remove()
   return elapsed
