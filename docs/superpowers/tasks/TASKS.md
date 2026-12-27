@@ -77,8 +77,8 @@ Alpha.3 按负责人方案采用串行顺序：E01 → E02 → E03 → E04 → E
 | --- | --- | --- | --- | --- | --- | --- |
 | B01 | FitDatePicker 日期选择器 | fit2/b01-date-picker | .worktrees/b01 | — | Beta.1 | ACCEPTED |
 | B02 | FitDateRangePicker 日期区间选择器 | fit2/b02-date-range-picker | .worktrees/b02 | B01 | Beta.1 | ACCEPTED |
-| B03 | FitTimePicker 时间选择器 | fit2/b03-time-picker | .worktrees/b03 | B01、B02 | Beta.1 | IN_PROGRESS |
-| B04 | FitUpload 上传 | fit2/b04-upload | .worktrees/b04 | B03 | Beta.1 | PENDING |
+| B03 | FitTimePicker 时间选择器 | fit2/b03-time-picker | .worktrees/b03 | B01、B02 | Beta.1 | ACCEPTED |
+| B04 | FitUpload 上传 | fit2/b04-upload | .worktrees/b04 | B03 | Beta.1 | IN_PROGRESS |
 | B05 | FitSpace 间距 | fit2/b05-space | .worktrees/b05 | B04 | Beta.1 | PENDING |
 | B06 | FitGrid / FitGridItem 栅格 | fit2/b06-grid | .worktrees/b06 | B05 | Beta.1 | PENDING |
 | B07 | FitTree 树形控件 | fit2/b07-tree | .worktrees/b07 | Beta.2 C15 | Beta.1 | BACKLOG |
