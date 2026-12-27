@@ -115,7 +115,7 @@ import { FitAlert } from '@geniusmanyxh/fit-ui/alert'
 - 根节点 `role="alert"`：适用于页面内重要的静态提示。即时插入的轻量反馈请改用
   FitMessage（宿主队列渲染），避免对非即时内容滥用 alert 语义。
 - 状态图标与关闭图标为装饰性 SVG（`aria-hidden="true"`），语义由真实文本承载；
-  关闭按钮带 `aria-label="关闭提示"` 与 `:focus-visible` 焦点环。
+  关闭按钮 `aria-label` 取语言字典（zh-CN「关闭提示」/ en-US `Close alert`）与 `:focus-visible` 焦点环。
 - 浅底 12% + 图标前景向文字主色收敛 20%，保证明暗两套对比度。
 
 ## Vue 3.6 Vapor 使用说明

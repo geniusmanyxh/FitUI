@@ -2,6 +2,7 @@
 import { computed, nextTick, ref, useAttrs, useSlots, useTemplateRef, watch } from 'vue'
 import { useConfig } from '@fit-internal/composables'
 import FitButton from '../button/button.vue'
+import { useLocale } from '../locale'
 import { nextZIndex, useScrollLock } from '../overlay/index'
 import { nextOverlayId, useEscapeStack, useFocusTrap } from '../dialog/use-overlay'
 import type { FitDrawerCloseReason, FitDrawerProps } from './types'
@@ -28,6 +29,7 @@ const emit = defineEmits<{
 const slots = useSlots()
 const attrs = useAttrs()
 const config = useConfig()
+const { messages } = useLocale()
 
 const titleId = nextOverlayId('fit-drawer-title')
 const labelledBy = computed(() => (title && !slots.header ? titleId : undefined))
@@ -130,7 +132,7 @@ watch(
             v-if="closable"
             type="button"
             class="fit-drawer__close"
-            aria-label="关闭"
+            :aria-label="messages.drawer.close"
             @click="requestClose('close-button')"
           >
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -149,7 +151,7 @@ watch(
         <div v-if="hasFooter" class="fit-drawer__footer">
           <slot name="footer">
             <FitButton class="fit-drawer__footer-close" @click="requestClose('close-button')">
-              关闭
+              {{ messages.drawer.close }}
             </FitButton>
           </slot>
         </div>

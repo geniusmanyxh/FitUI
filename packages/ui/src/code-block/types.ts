@@ -7,7 +7,7 @@ export interface FitCodeBlockProps {
   code?: string
   /** 语言，默认 js。 */
   language?: FitCodeLanguage
-  /** 头部标题，默认「代码示例」。 */
+  /** 头部标题，默认语言字典（zh-CN：「代码示例」/ en-US：Code example）。 */
   title?: string
   /** 显示行号（新增能力，旧版无行号）。 */
   lineNumbers?: boolean

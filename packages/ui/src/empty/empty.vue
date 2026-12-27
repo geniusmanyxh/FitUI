@@ -1,8 +1,11 @@
 <script setup lang="ts" vapor>
 import { computed, useSlots } from 'vue'
+import { useLocale } from '../locale'
 import type { FitEmptyProps } from './types'
 
-const { image, description = '暂无数据', imageSize } = defineProps<FitEmptyProps>()
+const { image, description = undefined, imageSize } = defineProps<FitEmptyProps>()
+const { messages } = useLocale()
+const resolvedDescription = computed(() => description ?? messages.value.empty.description)
 const emit = defineEmits<{ click: [event: MouseEvent] }>()
 const slots = useSlots()
 
@@ -42,7 +45,7 @@ function onClick(event: MouseEvent) {
     </div>
     <div class="fit-empty__description">
       <slot name="description">
-        <p>{{ description }}</p>
+        <p>{{ resolvedDescription }}</p>
       </slot>
     </div>
     <div v-if="slots.default" class="fit-empty__default">

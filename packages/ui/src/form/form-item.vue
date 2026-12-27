@@ -6,6 +6,7 @@ import {
   onUnmounted,
   provide,
   ref,
+  shallowRef,
   toRaw,
   useSlots,
   watch,
@@ -17,8 +18,13 @@ import {
   nextFormItemErrorId,
   type FitFormField,
 } from './context'
+import { useLocale } from '../locale'
 import type { FitFormItemProps, FitFormRule, FitFormRuleTrigger, FitFormStatus } from './types'
-import { validateRule } from './validate'
+import {
+  resolveBuiltinRuleMessage,
+  validateRuleDetailed,
+  type FitRuleValidationSource,
+} from './validate'
 
 // boolean prop 显式 default: undefined，绕过 Boolean casting（缺省铸 false 会吞掉上下文回退）
 const {
@@ -34,6 +40,7 @@ const {
   showMessage: showMessageProp = undefined,
 } = defineProps<FitFormItemProps>()
 const slots = useSlots()
+const { messages } = useLocale()
 
 const form = hasInjectionContext() ? inject(FORM_CONTEXT_KEY, null) : null
 
@@ -51,19 +58,36 @@ const labelSuffix = computed(() => labelSuffixProp ?? form?.labelSuffix.value)
 const showMessage = computed(() => showMessageProp ?? form?.showMessage.value ?? true)
 const hideAsterisk = computed(() => form?.hideRequiredAsterisk.value ?? false)
 
-// 外部 error 覆盖内部校验结果；内部校验直接写 internalMessage
-const internalMessage = ref('')
+interface InternalErrorState {
+  rule: FitFormRule
+  value: unknown
+  source: FitRuleValidationSource
+  message: string
+}
+
+// 外部 error 覆盖内部校验结果；内部校验状态含来源，语言切换时默认文案响应式重算
+const externalMessage = ref('')
+const errorState = shallowRef<InternalErrorState | null>(null)
 // 错误来源规则（O-1）：null 表示外部 error prop 或无错误；
 // trigger 过滤校验通过仅清除来自本次 active 规则集的错误，不误清其他 trigger 的错误
-let errorRule: FitFormRule | null = null
 watch(
   () => error,
   (value) => {
-    internalMessage.value = value ?? ''
-    errorRule = null
+    externalMessage.value = value ?? ''
+    errorState.value = null
   },
   { immediate: true },
 )
+const internalMessage = computed(() => {
+  const state = errorState.value
+  if (!state) return externalMessage.value
+  if (state.source === 'rule-message' || state.source === 'validator-custom') {
+    return state.message
+  }
+  if (state.source === 'validator-default') return messages.value.form.validateFailed
+  const builtin = resolveBuiltinRuleMessage(state.rule, state.value, messages.value.form)
+  return typeof builtin === 'string' ? builtin : state.message
+})
 const hasError = computed(() => internalMessage.value !== '')
 const errorId = nextFormItemErrorId()
 const describedBy = computed(() => (hasError.value && showMessage.value ? errorId : undefined))
@@ -106,17 +130,22 @@ async function validate(trigger?: FitFormRuleTrigger): Promise<boolean> {
   })
   const value = fieldValue()
   for (const rule of active) {
-    const message = await validateRule(rule, value)
+    const result = await validateRuleDetailed(rule, value, messages.value.form)
     if (seq !== validateSeq) return false
-    if (message) {
-      internalMessage.value = message
-      errorRule = rule
+    if (result.message) {
+      errorState.value = {
+        rule,
+        value,
+        source: result.source,
+        message: result.message,
+      }
       return false
     }
   }
-  if (trigger === undefined || (errorRule !== null && active.includes(errorRule))) {
-    internalMessage.value = ''
-    errorRule = null
+  const current = errorState.value
+  if (trigger === undefined || (current !== null && active.includes(current.rule))) {
+    errorState.value = null
+    externalMessage.value = ''
   }
   return true
 }
@@ -126,14 +155,14 @@ function resetField() {
     form.model.value[prop] = cloneSnapshot(initialValue)
   }
   validateSeq++
-  internalMessage.value = ''
-  errorRule = null
+  errorState.value = null
+  externalMessage.value = ''
 }
 
 function clearValidate() {
   validateSeq++
-  internalMessage.value = ''
-  errorRule = null
+  errorState.value = null
+  externalMessage.value = ''
 }
 
 const field: FitFormField = {

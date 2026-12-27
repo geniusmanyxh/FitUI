@@ -58,14 +58,14 @@ import '@geniusmanyxh/fit-ui/style'
 
 ## Props（FitLoading 组件）
 
-| 属性       | 说明                                              | 类型                          | 默认值   |
-| ---------- | ------------------------------------------------- | ----------------------------- | -------- |
-| text       | 加载文案（无文案时以 aria-label 兜底）            | `string`                      | —        |
-| type       | 指示器形态                                        | `'spin' \| 'pulse' \| 'dots'` | `'spin'` |
-| size       | 指示器尺寸（sm=16 / md=24 / lg=32）               | `'sm' \| 'md' \| 'lg'`        | `'md'`   |
-| fullscreen | 全屏遮罩（Teleport body + nextZIndex + 主题继承） | `boolean`                     | `false`  |
-| lock       | fullscreen 时锁定 body 滚动（计数锁）             | `boolean`                     | `false`  |
-| loading    | 是否加载中：独立/全屏控制显隐，覆盖容器控制覆盖层 | `boolean`                     | `true`   |
+| 属性       | 说明                                              | 类型                          | 默认值                                                |
+| ---------- | ------------------------------------------------- | ----------------------------- | ----------------------------------------------------- |
+| text       | 加载文案（无文案时以 aria-label 兜底）            | `string`                      | —（缺省用语言字典：zh-CN「加载中」/ en-US `Loading`） |
+| type       | 指示器形态                                        | `'spin' \| 'pulse' \| 'dots'` | `'spin'`                                              |
+| size       | 指示器尺寸（sm=16 / md=24 / lg=32）               | `'sm' \| 'md' \| 'lg'`        | `'md'`                                                |
+| fullscreen | 全屏遮罩（Teleport body + nextZIndex + 主题继承） | `boolean`                     | `false`                                               |
+| lock       | fullscreen 时锁定 body 滚动（计数锁）             | `boolean`                     | `false`                                               |
+| loading    | 是否加载中：独立/全屏控制显隐，覆盖容器控制覆盖层 | `boolean`                     | `true`                                                |
 
 ## vLoading 指令签名（破坏性变更）
 
@@ -111,7 +111,8 @@ fullscreen 层级经 `nextZIndex()` 内联分配，禁硬编码 z-index。
 
 ## 无障碍
 
-- 指示器容器 `role="status"` + `aria-live="polite"`；无文案时 `aria-label="加载中"` 兜底。
+- 指示器容器 `role="status"` + `aria-live="polite"`；无文案时 `aria-label` 取语言字典
+  （zh-CN「加载中」/ en-US `Loading`）兜底。
 - 装饰性指示器（SVG / 脉冲 / 三点）`aria-hidden`。
 - 容器指令激活时宿主标注 `aria-busy="true"`，卸载时移除。
 - `prefers-reduced-motion: reduce` 时停用旋转/脉冲/跳动动画。

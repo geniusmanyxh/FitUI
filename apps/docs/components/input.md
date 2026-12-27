@@ -147,8 +147,9 @@ import '@geniusmanyxh/fit-ui/style'
   `for` 关联标签。
 - `required` 标注 `aria-required="true"`；`status="error"` 标注 `aria-invalid="true"`。
 - `describedBy` 与 FormItem 错误提示 id 合并输出 `aria-describedby`。
-- 清空/密码按钮为原生 `<button type="button">`，带中文 `aria-label`（清空/显示密码/隐藏密码），
-  `tabindex="-1"` 不进入 Tab 序列，`mousedown` 阻止默认行为保持输入焦点。
+- 清空/密码按钮为原生 `<button type="button">`，`aria-label` 取语言字典（zh-CN「清空」「显示密码」
+  「隐藏密码」/ en-US `Clear` / `Show password` / `Hide password`），`tabindex="-1"` 不进入 Tab 序列，
+  `mousedown` 阻止默认行为保持输入焦点。
 - 聚焦时 wrapper 显示 2px 焦点环、外偏移 2px；装饰性 SVG `aria-hidden`。
 - IME 组合期间不更新 model、不触发校验，`compositionend` 一次性提交。
 

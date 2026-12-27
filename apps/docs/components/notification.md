@@ -183,8 +183,8 @@ import {
 
 - 四象限容器**恒渲染**并带 `aria-live="polite"`（persistent live region）：
   live region 先于内容存在，读屏才能可靠播报插入的通知。
-- 关闭按钮带 `aria-label="关闭通知"` 与 `:focus-visible` 焦点环；
-  状态图标为装饰性 SVG（`aria-hidden="true"`）。
+- 关闭按钮 `aria-label` 取语言字典（zh-CN「关闭通知」/ en-US `Close notification`）与
+  `:focus-visible` 焦点环；状态图标为装饰性 SVG（`aria-hidden="true"`）。
 - 计数徽标为状态色底 + elevated 前景，明暗两套对比度均 ≥5:1。
 - 入场动画尊重 `prefers-reduced-motion: reduce`（直接禁用动画）。
 

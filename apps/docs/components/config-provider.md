@@ -49,6 +49,32 @@ import { FitConfigProvider } from '@geniusmanyxh/fit-ui/config-provider'
 `theme="light|dark"` 强制生效；`theme="system"` 跟随 OS；未设置时继承上层 / 全局用户设置。
 同一页面内可明暗混排：嵌套 Provider 只覆盖本子树，不影响兄弟子树与全局状态。
 
+## 国际化与语言切换
+
+<DemoFrame demo="core/config-provider/locale" title="语言切换与嵌套 Provider" />
+
+内置 `zh-CN`（默认）与 `en-US` 两套类型化文案字典，覆盖组件文案、占位提示、表单校验消息与
+ARIA 标签；未识别语言（如 `fr-FR`）回退 `zh-CN`。`locale` 可继承上层 Provider，也可在任意
+子树嵌套覆盖；运行时切换后已渲染文案与校验错误响应式更新。显式传入的组件文案 props 始终优先于
+字典。完整说明与覆盖清单见 [国际化](/guide/i18n)。
+
+```ts
+import {
+  fitLocaleMessages,
+  getFitLocaleMessages,
+  resolveFitLocale,
+  useLocale,
+  type FitLocale,
+  type FitLocaleMessages,
+} from '@geniusmanyxh/fit-ui/config-provider'
+
+const { locale, messages } = useLocale()
+```
+
+`useLocale()` 返回当前生效语言的 `ComputedRef`（`locale` 与 `messages`），供自定义组件读取字典；
+`resolveFitLocale(locale?)` 解析语言标记，`getFitLocaleMessages(locale?)` 返回对应字典。
+`FitLocale`、`FitLocaleMessages` 等类型同时从根入口 `@geniusmanyxh/fit-ui` 导出。
+
 ## 实时 Props 调试
 
 <DemoPanel
@@ -72,7 +98,7 @@ import { FitConfigProvider } from '@geniusmanyxh/fit-ui/config-provider'
 | theme        | 局部主题覆盖：light/dark 强制，system 跟随 OS                | `'light' \| 'dark' \| 'system'` | —（继承上层 / 全局设置） |
 | size         | 控件尺寸档位（sm 28 / md 36 / lg 44px）                      | `'sm' \| 'md' \| 'lg'`          | `'md'`（可继承上层）     |
 | primaryColor | 自定义品牌主色（hex），派生交互态并以 CSS 变量注入子树       | `string`                        | —                        |
-| locale       | 语言标记                                                     | `string`                        | `'zh-CN'`（可继承上层）  |
+| locale       | 语言标记：`zh-CN` / `en-US`，其余回退 `zh-CN`                | `string`                        | `'zh-CN'`（可继承上层）  |
 | storageKey   | 根 Provider 主题持久化的 localStorage 键；嵌套 Provider 忽略 | `string`                        | `'fit-theme'`            |
 
 ## Events
@@ -118,5 +144,6 @@ import { FitConfigProvider } from '@geniusmanyxh/fit-ui/config-provider'
 
 - 组件：`packages/ui/src/config-provider/config-provider.vue`
 - 类型：`packages/ui/src/config-provider/types.ts`
+- 文案字典：`packages/ui/src/locale/messages.ts`、`packages/ui/src/locale/index.ts`
 - 样式：`packages/ui/src/config-provider/style/index.css`
 - 示例：`packages/ui/src/config-provider/examples/`

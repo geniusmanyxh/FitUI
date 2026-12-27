@@ -25,7 +25,7 @@ export interface FitAiSenderProps {
   autosize?: boolean | FitAiSenderAutosize
   /** 最大输入长度（原生 maxlength 硬限制）。 */
   maxlength?: number
-  /** 可访问名称：经隐藏 label 元素 for 关联 textarea，默认"消息输入"。 */
+  /** 可访问名称：经隐藏 label 元素 for 关联 textarea，默认语言字典（zh-CN：「消息输入」/ en-US：Message input）。 */
   label?: string
   /** 原生 textarea id；缺省生成稳定 id（fit-ai-sender-N，禁实例 UID）。 */
   id?: string

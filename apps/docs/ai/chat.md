@@ -41,6 +41,34 @@ pending 期取消（cancelled，已产出内容保留）、错误（error，已�
 （SSE / fetch 流），把增量写入末条消息 `content` 并驱动 `status` / `loading`，
 停止按钮接 `AbortController.abort()` 即可。
 
+## 语言配置（FitAiConfigProvider）
+
+<DemoFrame demo="ai/chat/locale" title="AI 独立语言配置与嵌套 Provider" />
+
+AI 包内置独立语言配置入口 `FitAiConfigProvider`（不依赖基础包），支持 `zh-CN`（默认）与
+`en-US`，未识别语言回退 `zh-CN`。`locale` 可继承上层 Provider，也可在任意子树嵌套覆盖；
+运行时切换后组件文案、状态播报与 ARIA 标签响应式更新。显式传入的 `label` 等 props 优先于字典。
+
+```ts
+import { FitAiConfigProvider, useFitAiLocale } from '@geniusmanyxh/fit-ai/chat'
+import type { FitAiLocale, FitAiLocaleMessages } from '@geniusmanyxh/fit-ai'
+
+// 根入口同样导出 FitAiConfigProvider，需显式引入全量样式：
+// import { FitAiConfigProvider } from '@geniusmanyxh/fit-ai'
+// import '@geniusmanyxh/fit-ai/style'
+```
+
+| 属性   | 说明                                          | 类型     | 默认值                   |
+| ------ | --------------------------------------------- | -------- | ------------------------ |
+| locale | 语言标记：`zh-CN` / `en-US`，其余回退 `zh-CN` | `string` | 继承上层，缺省 `'zh-CN'` |
+
+`useFitAiLocale()` 返回当前生效语言的 `{ locale, messages }`（均为 `ComputedRef`）；
+`resolveFitAiLocale(locale?)` / `getFitAiLocaleMessages(locale?)` 与字典 `fitAiLocaleMessages`、
+`zhCNAiLocaleMessages`、`enUSAiLocaleMessages` 从 `@geniusmanyxh/fit-ai/chat` 导出。
+同时安装基础包时，`FitAiConfigProvider` 嵌套在 `FitConfigProvider` 内会继承主题、尺寸、
+品牌色与 Teleport 配置，仅覆盖语言；配置上下文使用全局 Symbol 键，Core 的 `FitConfigProvider`
+也可直接为 AI 组件提供语言。完整说明见 [国际化](/guide/i18n)。
+
 ## 区域插槽
 
 三区均可替换：`messages` / `prompts` / `sender` 分别替换对应区域；
@@ -50,13 +78,13 @@ pending 期取消（cancelled，已产出内容保留）、错误（error，已�
 
 ## Props
 
-| 属性       | 说明                                                      | 类型             | 默认值      |
-| ---------- | --------------------------------------------------------- | ---------------- | ----------- |
-| items      | 消息列表（透传 FitAiBubbleList；messages 插槽替换时忽略） | `FitAiMessage[]` | —           |
-| prompts    | 提示词列表（提供且非空时渲染提示词区，透传 FitAiPrompts） | `FitAiPrompt[]`  | —           |
-| modelValue | 输入文本（受控 v-model，透传 FitAiSender）                | `string`         | —           |
-| loading    | 生成中（受控，透传 FitAiSender）：true 显示停止按钮       | `boolean`        | `false`     |
-| label      | 可访问名称（根 section aria-label）                       | `string`         | `'AI 会话'` |
+| 属性       | 说明                                                      | 类型             | 默认值                                                          |
+| ---------- | --------------------------------------------------------- | ---------------- | --------------------------------------------------------------- |
+| items      | 消息列表（透传 FitAiBubbleList；messages 插槽替换时忽略） | `FitAiMessage[]` | —                                                               |
+| prompts    | 提示词列表（提供且非空时渲染提示词区，透传 FitAiPrompts） | `FitAiPrompt[]`  | —                                                               |
+| modelValue | 输入文本（受控 v-model，透传 FitAiSender）                | `string`         | —                                                               |
+| loading    | 生成中（受控，透传 FitAiSender）：true 显示停止按钮       | `boolean`        | `false`                                                         |
+| label      | 可访问名称（根 section aria-label）                       | `string`         | —（AI 语言字典：zh-CN `'AI 会话'` / en-US `'AI conversation'`） |
 
 主题不提供 prop：明暗随祖先 `data-fit-theme` 语义变量自动切换。
 
@@ -99,7 +127,8 @@ pending 期取消（cancelled，已产出内容保留）、错误（error，已�
 
 ## 无障碍
 
-- 根元素为 `<section>` + `aria-label`（`label` prop），构成可导航的地标区域。
+- 根元素为 `<section>` + `aria-label`（`label` prop，缺省取 AI 语言字典：zh-CN「AI 会话」/
+  en-US `AI conversation`），构成可导航的地标区域。
 - 消息区继承 FitAiBubbleList 的 `role="log"` + `aria-live="polite"` 与键盘
   可达滚动；输入区继承 FitAiSender 的 label 关联、IME 保护与状态播报；
   提示词区继承 FitAiPrompts 的原生按钮语义。
@@ -119,4 +148,6 @@ pending 期取消（cancelled，已产出内容保留）、错误（error，已�
 - 组件：`packages/ai/src/chat/chat.vue`
 - 类型：`packages/ai/src/chat/types.ts`（共享模型 `packages/ai/src/types.ts`）
 - 样式：`packages/ai/src/chat/style/index.css`
-- 示例：`packages/ai/src/chat/examples/`（含 `full-chat.vue` 全链路演示）
+- 示例：`packages/ai/src/chat/examples/`（含 `full-chat.vue` 全链路演示与 `locale.vue` 语言切换示例）
+- 文案字典：`packages/ai/src/locale/messages.ts`、`packages/ai/src/locale/index.ts`
+- 语言 Provider：`packages/ai/src/locale/config-provider.vue`

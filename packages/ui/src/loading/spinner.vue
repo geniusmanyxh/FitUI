@@ -1,5 +1,6 @@
 <script setup lang="ts" vapor>
 import { computed } from 'vue'
+import { useLocale } from '../locale'
 import type { FitLoadingSize, FitLoadingType } from './types'
 
 const {
@@ -11,6 +12,7 @@ const {
   size?: FitLoadingSize
   text?: string
 }>()
+const { messages } = useLocale()
 
 const indicatorClass = computed(() => [
   'fit-loading__indicator',
@@ -24,7 +26,7 @@ const indicatorClass = computed(() => [
     class="fit-loading__spinner"
     role="status"
     aria-live="polite"
-    :aria-label="text ? undefined : '加载中'"
+    :aria-label="text ? undefined : messages.loading.text"
   >
     <svg
       v-if="type === 'spin'"

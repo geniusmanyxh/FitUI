@@ -5,6 +5,7 @@ import type { FitSize } from '@fit-internal/theme'
 import { nextOverlayId, useEscapeStack } from '../dialog/use-overlay'
 import { FORM_ITEM_CONTEXT_KEY } from '../form/context'
 import type { FitFormRuleTrigger } from '../form/types'
+import { useLocale } from '../locale'
 import { useOutsideClose } from '../popover/use-outside-close'
 import { useFloating } from '../tooltip/use-floating'
 import type { FitSelectOption, FitSelectProps } from './types'
@@ -15,15 +16,15 @@ const {
   options = [],
   multiple = false,
   multipleLimit = 0,
-  placeholder = '请选择',
+  placeholder = undefined,
   disabled: disabledProp = undefined,
   size: sizeProp = undefined,
   status: statusProp = undefined,
   clearable = false,
   filterable = false,
   filterMethod = undefined,
-  noDataText = '暂无数据',
-  noMatchText = '无匹配数据',
+  noDataText = undefined,
+  noMatchText = undefined,
   placement = 'bottom-start',
   teleport = true,
   name = undefined,
@@ -45,6 +46,10 @@ const emit = defineEmits<{
 
 const formItem = hasInjectionContext() ? inject(FORM_ITEM_CONTEXT_KEY, null) : null
 const config = useConfig()
+const { messages } = useLocale()
+const resolvedPlaceholder = computed(() => placeholder ?? messages.value.select.placeholder)
+const resolvedNoDataText = computed(() => noDataText ?? messages.value.select.noData)
+const resolvedNoMatchText = computed(() => noMatchText ?? messages.value.select.noMatch)
 
 // 生效值优先级：显式 props > FormItem > ConfigProvider（仅 size）> 组件默认
 const size = computed<FitSize>(() => sizeProp ?? formItem?.size.value ?? config.size.value ?? 'md')
@@ -150,7 +155,9 @@ const renderEntries = computed<(OptionEntry | GroupEntry)[]>(() => {
 const flatOptions = computed<OptionEntry[]>(() =>
   renderEntries.value.flatMap((entry) => (entry.kind === 'group' ? entry.children : [entry])),
 )
-const emptyText = computed(() => (query.value ? noMatchText : noDataText))
+const emptyText = computed(() =>
+  query.value ? resolvedNoMatchText.value : resolvedNoDataText.value,
+)
 
 function isSelected(option: FitSelectOption): boolean {
   return multiple ? selectedValues.value.includes(option.value) : modelValue === option.value
@@ -343,7 +350,13 @@ function handleCompositionEnd(event: CompositionEvent): void {
 
 const inputValue = computed(() => (open.value ? query.value : multiple ? '' : displayText.value))
 const inputPlaceholder = computed(() =>
-  multiple ? (hasValue.value ? '' : placeholder) : hasValue.value ? displayText.value : placeholder,
+  multiple
+    ? hasValue.value
+      ? ''
+      : resolvedPlaceholder.value
+    : hasValue.value
+      ? displayText.value
+      : resolvedPlaceholder.value,
 )
 
 function handleFocus(event: FocusEvent): void {
@@ -501,7 +514,7 @@ defineExpose({
             type="button"
             class="fit-select__tag-close"
             tabindex="-1"
-            :aria-label="`移除 ${opt.label}`"
+            :aria-label="messages.select.removeTag(opt.label)"
             @mousedown.prevent
             @click.stop="removeTag(opt.value)"
           >
@@ -535,7 +548,7 @@ defineExpose({
         v-else-if="!multiple || !hasValue"
         class="fit-select__label"
         :class="{ 'is-placeholder': !hasValue }"
-        >{{ hasValue ? displayText : placeholder }}</span
+        >{{ hasValue ? displayText : resolvedPlaceholder }}</span
       >
       <span class="fit-select__suffix">
         <button
@@ -543,7 +556,7 @@ defineExpose({
           type="button"
           class="fit-select__clear"
           tabindex="-1"
-          aria-label="清空"
+          :aria-label="messages.select.clear"
           @mousedown.prevent
           @click.stop="clear"
         >

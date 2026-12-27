@@ -32,7 +32,7 @@
         "dir": "config-provider",
         "docs": "components/config-provider",
         "description": "全局配置提供者：主题模式、控件尺寸、品牌主色与语言注入",
-        "examples": ["basic", "dark"],
+        "examples": ["basic", "dark", "locale"],
         "status": "stable"
       },
       {

@@ -169,7 +169,7 @@ import {
 ## 无障碍
 
 - 单条消息根节点 `role="alert"`，插入即被读屏播报。
-- 关闭按钮带 `aria-label="关闭消息"` 与 `:focus-visible` 焦点环。
+- 关闭按钮 `aria-label` 取语言字典（zh-CN「关闭消息」/ en-US `Close message`）与 `:focus-visible` 焦点环。
 - 计数徽标为状态色底 + elevated 前景，明暗两套对比度均 ≥5:1。
 - 入场动画尊重 `prefers-reduced-motion: reduce`（直接禁用动画）。
 

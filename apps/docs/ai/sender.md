@@ -49,18 +49,18 @@ import '@geniusmanyxh/fit-ai/style'
 
 ## Props
 
-| 属性        | 说明                                                        | 类型                                                | 默认值                   |
-| ----------- | ----------------------------------------------------------- | --------------------------------------------------- | ------------------------ |
-| modelValue  | 输入文本（v-model）                                         | `string`                                            | `''`                     |
-| placeholder | 占位文本                                                    | `string`                                            | —                        |
-| disabled    | 禁用（原生 disabled，发送/停止一并禁用）                    | `boolean`                                           | `false`                  |
-| loading     | 发送中（受控）：true 显示停止按钮，false 显示发送按钮       | `boolean`                                           | `false`                  |
-| size        | 尺寸档位                                                    | `'sm' \| 'md' \| 'lg'`                              | `'md'`（可继承全局配置） |
-| autosize    | 自适应高度：true 或 `{ minRows, maxRows }`；false 固定 2 行 | `boolean \| { minRows?: number; maxRows?: number }` | `true`（1–6 行）         |
-| maxlength   | 最大输入长度（原生 maxlength 硬限制）                       | `number`                                            | —                        |
-| label       | 可访问名称（隐藏 label 元素 `for` 关联 textarea）           | `string`                                            | `'消息输入'`             |
-| id          | 原生 textarea id；缺省生成稳定 id（fit-ai-sender-N）        | `string`                                            | —                        |
-| error       | 错误信息（role=alert 播报 + aria 接线）                     | `string`                                            | —                        |
+| 属性        | 说明                                                        | 类型                                                | 默认值                                                         |
+| ----------- | ----------------------------------------------------------- | --------------------------------------------------- | -------------------------------------------------------------- |
+| modelValue  | 输入文本（v-model）                                         | `string`                                            | `''`                                                           |
+| placeholder | 占位文本                                                    | `string`                                            | —                                                              |
+| disabled    | 禁用（原生 disabled，发送/停止一并禁用）                    | `boolean`                                           | `false`                                                        |
+| loading     | 发送中（受控）：true 显示停止按钮，false 显示发送按钮       | `boolean`                                           | `false`                                                        |
+| size        | 尺寸档位                                                    | `'sm' \| 'md' \| 'lg'`                              | `'md'`（可继承全局配置）                                       |
+| autosize    | 自适应高度：true 或 `{ minRows, maxRows }`；false 固定 2 行 | `boolean \| { minRows?: number; maxRows?: number }` | `true`（1–6 行）                                               |
+| maxlength   | 最大输入长度（原生 maxlength 硬限制）                       | `number`                                            | —                                                              |
+| label       | 可访问名称（隐藏 label 元素 `for` 关联 textarea）           | `string`                                            | —（AI 语言字典：zh-CN `'消息输入'` / en-US `'Message input'`） |
+| id          | 原生 textarea id；缺省生成稳定 id（fit-ai-sender-N）        | `string`                                            | —                                                              |
+| error       | 错误信息（role=alert 播报 + aria 接线）                     | `string`                                            | —                                                              |
 
 生效值优先级：显式 props > FitConfigProvider（仅 size）> 组件默认。
 
@@ -107,12 +107,12 @@ import '@geniusmanyxh/fit-ai/style'
   AT 可读、视觉不占位。
 - Enter 发送、Shift+Enter 换行；IME 组合期间（compositionstart → compositionend）
   不更新 model、Enter 不发送（组合态 ref + 事件 `isComposing` 双守卫）。
-- 发送/停止按钮为原生 `<button type="button">`，带中文 `aria-label`（发送 / 停止生成）；
-  空文本时发送按钮禁用；装饰性 SVG `aria-hidden`。
+- 发送/停止按钮为原生 `<button type="button">`，`aria-label` 取 AI 语言字典（zh-CN「发送」/
+  「停止生成」/ en-US `Send` / `Stop generating`）；空文本时发送按钮禁用；装饰性 SVG `aria-hidden`。
 - `error` 输出 `role="alert"` 错误提示，textarea 标注 `aria-invalid="true"` 并经
   `aria-describedby` 关联错误 id。
-- 生成态经 `role="status"` 播报「正在生成回复」；点击停止后播报「已停止生成」，
-  重新进入生成态清除。
+- 生成态经 `role="status"` 播报（AI 语言字典：zh-CN「正在生成回复」/ en-US `Generating response`）；
+  点击停止后播报（zh-CN「已停止生成」/ en-US `Generation stopped`），重新进入生成态清除。
 - 聚焦时输入框显示焦点环（`--fit-focus-ring-width` / `--fit-focus-ring-offset`）。
 
 ## Vue 3.6 Vapor 使用说明

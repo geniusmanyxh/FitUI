@@ -46,8 +46,9 @@
   display: inline-flex;
   align-items: center;
   gap: var(--fit-space-4);
-  height: var(--fit-control-height-sm);
-  padding: 0 var(--fit-space-12);
+  max-width: calc(100% - var(--fit-space-32));
+  min-height: var(--fit-control-height-sm);
+  padding: var(--fit-space-4) var(--fit-space-12);
   border: none;
   border-radius: var(--fit-radius-md);
   background: var(--fit-color-primary);

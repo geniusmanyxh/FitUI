@@ -1,0 +1,138 @@
+import type { FitAiMessageStatus, FitAiRole } from '../types'
+
+/** AI 包内置语言标记（首批支持 zh-CN / en-US，未识别值回退 zh-CN）。 */
+export type FitAiLocale = 'zh-CN' | 'en-US'
+
+/** 消息气泡文案。 */
+export interface FitAiBubbleLocaleMessages {
+  /** 角色显示名。 */
+  role: Record<FitAiRole, string>
+  /** 默认头像无障碍名称。 */
+  avatarLabel: Record<FitAiRole, string>
+  /** 默认头像字符。 */
+  avatarChar: Record<FitAiRole, string>
+  /** 状态播报文案（completed 为空串）。 */
+  status: Record<FitAiMessageStatus, string>
+}
+
+/** 消息列表文案。 */
+export interface FitAiBubbleListLocaleMessages {
+  /** 滚动容器无障碍名称。 */
+  label: string
+  /** 新消息回底按钮文案。 */
+  newMessages: string
+}
+
+/** 会话布局文案。 */
+export interface FitAiChatLocaleMessages {
+  /** 根 section 无障碍名称。 */
+  label: string
+}
+
+/** Markdown 文案。 */
+export interface FitAiMarkdownLocaleMessages {
+  /** 带语言代码块的无障碍名称。 */
+  codeBlock: (lang: string) => string
+  /** 无语言代码块的无障碍名称。 */
+  codeBlockPlain: string
+}
+
+/** 提示词文案。 */
+export interface FitAiPromptsLocaleMessages {
+  /** 根节点无障碍名称。 */
+  label: string
+}
+
+/** 输入发送器文案。 */
+export interface FitAiSenderLocaleMessages {
+  /** 隐藏 label 文案（关联 textarea）。 */
+  label: string
+  /** 生成中状态播报。 */
+  generating: string
+  /** 已停止状态播报。 */
+  stopped: string
+  /** 停止按钮无障碍名称。 */
+  stop: string
+  /** 发送按钮无障碍名称。 */
+  send: string
+}
+
+/** FitAI 组件文案字典（按组件分组，函数项用于插值）。 */
+export interface FitAiLocaleMessages {
+  bubble: FitAiBubbleLocaleMessages
+  bubbleList: FitAiBubbleListLocaleMessages
+  chat: FitAiChatLocaleMessages
+  markdown: FitAiMarkdownLocaleMessages
+  prompts: FitAiPromptsLocaleMessages
+  sender: FitAiSenderLocaleMessages
+}
+
+/** 简体中文文案（默认语言）。 */
+export const zhCNAiLocaleMessages: FitAiLocaleMessages = {
+  bubble: {
+    role: { user: '我', assistant: '助手', system: '系统' },
+    avatarLabel: { user: '用户头像', assistant: '助手头像', system: '系统头像' },
+    avatarChar: { user: '我', assistant: 'AI', system: '系' },
+    status: {
+      pending: '等待响应…',
+      streaming: '正在生成…',
+      completed: '',
+      cancelled: '已取消生成',
+      error: '生成失败',
+    },
+  },
+  bubbleList: { label: '消息列表', newMessages: '新消息' },
+  chat: { label: 'AI 会话' },
+  markdown: { codeBlock: (lang) => `${lang} 代码块`, codeBlockPlain: '代码块' },
+  prompts: { label: '提示词' },
+  sender: {
+    label: '消息输入',
+    generating: '正在生成回复',
+    stopped: '已停止生成',
+    stop: '停止生成',
+    send: '发送',
+  },
+}
+
+/** 美式英文文案。 */
+export const enUSAiLocaleMessages: FitAiLocaleMessages = {
+  bubble: {
+    role: { user: 'You', assistant: 'Assistant', system: 'System' },
+    avatarLabel: { user: 'User avatar', assistant: 'Assistant avatar', system: 'System avatar' },
+    avatarChar: { user: 'U', assistant: 'AI', system: 'S' },
+    status: {
+      pending: 'Waiting for response…',
+      streaming: 'Generating…',
+      completed: '',
+      cancelled: 'Generation cancelled',
+      error: 'Generation failed',
+    },
+  },
+  bubbleList: { label: 'Message list', newMessages: 'New messages' },
+  chat: { label: 'AI conversation' },
+  markdown: { codeBlock: (lang) => `${lang} code block`, codeBlockPlain: 'Code block' },
+  prompts: { label: 'Prompts' },
+  sender: {
+    label: 'Message input',
+    generating: 'Generating response',
+    stopped: 'Generation stopped',
+    stop: 'Stop generating',
+    send: 'Send',
+  },
+}
+
+/** 内置语言文案字典映射。 */
+export const fitAiLocaleMessages: Record<FitAiLocale, FitAiLocaleMessages> = {
+  'zh-CN': zhCNAiLocaleMessages,
+  'en-US': enUSAiLocaleMessages,
+}
+
+/** 解析语言标记：仅识别内置语言，其余（含空串/非法值）回退 zh-CN。 */
+export function resolveFitAiLocale(locale?: string): FitAiLocale {
+  return locale === 'en-US' ? 'en-US' : 'zh-CN'
+}
+
+/** 按语言标记取文案字典，未识别语言回退 zh-CN。 */
+export function getFitAiLocaleMessages(locale?: string): FitAiLocaleMessages {
+  return fitAiLocaleMessages[resolveFitAiLocale(locale)]
+}

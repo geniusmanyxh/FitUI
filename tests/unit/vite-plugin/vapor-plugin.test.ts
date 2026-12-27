@@ -417,6 +417,10 @@ describe('resolver 入口（生成产物）', () => {
       name: 'FitAiSender',
       from: '@geniusmanyxh/fit-ai/sender',
     })
+    expect(resolve('FitAiConfigProvider')).toEqual({
+      name: 'FitAiConfigProvider',
+      from: '@geniusmanyxh/fit-ai/chat',
+    })
     expect(resolve('FitButton')).toBeUndefined()
     expect(resolve('FitAiUnknown')).toBeUndefined()
   })
@@ -500,14 +504,16 @@ describe('full 入口（生成产物）', () => {
       'FitAiBubble',
       'FitAiBubbleList',
       'FitAiChat',
+      'FitAiConfigProvider',
       'FitAiMarkdown',
       'FitAiPrompts',
       'FitAiSender',
     ])
     expect(aiFull.FitAiChat).toBeDefined()
+    expect(aiFull.FitAiConfigProvider).toBeDefined()
     expect(aiFull.default.install).toBe(aiFull.install)
     const app2 = { component: vi.fn() } as unknown as App
     aiFull.default.install(app2)
-    expect(vi.mocked(app2.component)).toHaveBeenCalledTimes(6)
+    expect(vi.mocked(app2.component)).toHaveBeenCalledTimes(7)
   })
 })

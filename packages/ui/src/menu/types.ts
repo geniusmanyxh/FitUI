@@ -36,7 +36,7 @@ export interface FitMenuProps {
   uniqueOpened?: boolean
   /** 子菜单触发方式，默认 click；hover 仅 horizontal 生效。 */
   menuTrigger?: FitMenuTrigger
-  /** nav 无障碍名称。 */
+  /** nav 无障碍名称，默认语言字典（zh-CN：「导航菜单」/ en-US：Navigation menu）。 */
   ariaLabel?: string
 }
 

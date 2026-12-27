@@ -83,10 +83,27 @@ createVaporApp(App).use(FitAi).mount('#app')
 仅包含公共主题令牌，用于主题定制，不包含组件样式；根入口命名导入需配合
 `@geniusmanyxh/fit-ai/style` 全量样式。
 
+### 语言配置（FitAiConfigProvider）
+
+AI 包内置独立语言配置入口 `FitAiConfigProvider`，无需安装基础包即可切换 `zh-CN` / `en-US`：
+
+```vue
+<script setup lang="ts" vapor>
+import { FitAiChat, FitAiConfigProvider } from '@geniusmanyxh/fit-ai/chat'
+</script>
+
+<template>
+  <FitAiConfigProvider locale="en-US">
+    <FitAiChat :items="items" />
+  </FitAiConfigProvider>
+</template>
+```
+
 ### 与基础组件共存（FitConfigProvider 跨包用法）
 
-`FitConfigProvider` 属于基础包 `@geniusmanyxh/fit-ui`（AI 包不重复提供）。
-需要统一控制主题 / 尺寸 / 语言时，同时安装基础包并用它包裹 AI 组件：
+同时安装基础包 `@geniusmanyxh/fit-ui` 时，可用 `FitConfigProvider` 统一控制主题 / 尺寸 /
+品牌色 / 语言；`FitAiConfigProvider` 嵌套其中会继承主题、尺寸、品牌色与 Teleport 配置，
+仅覆盖语言。配置上下文使用全局 Symbol 键，Core 的 `FitConfigProvider` 也可直接为 AI 组件提供语言：
 
 ```sh
 pnpm add @geniusmanyxh/fit-ui

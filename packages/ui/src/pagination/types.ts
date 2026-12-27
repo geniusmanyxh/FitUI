@@ -27,7 +27,7 @@ export interface FitPaginationProps {
   size?: FitSize
   /** 页码背景模式。 */
   background?: boolean
-  /** nav 无障碍名称，默认「分页」。 */
+  /** nav 无障碍名称，默认语言字典（zh-CN：「分页」/ en-US：Pagination）。 */
   ariaLabel?: string
 }
 

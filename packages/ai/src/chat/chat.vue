@@ -1,6 +1,7 @@
 <script setup lang="ts" vapor>
-import { useSlots } from 'vue'
+import { computed, useSlots } from 'vue'
 import { FitAiBubbleList } from '../bubble-list'
+import { useFitAiLocale } from '../locale'
 import { FitAiPrompts } from '../prompts'
 import { FitAiSender } from '../sender'
 import type { FitAiPrompt } from '../types'
@@ -11,8 +12,10 @@ const {
   prompts = undefined,
   modelValue = undefined,
   loading = false,
-  label = 'AI 会话',
+  label = undefined,
 } = defineProps<FitAiChatProps>()
+const { messages } = useFitAiLocale()
+const resolvedLabel = computed(() => label ?? messages.value.chat.label)
 const emit = defineEmits<{
   'update:modelValue': [value: string]
   submit: [value: string]
@@ -28,7 +31,7 @@ function onPromptSelect(item: FitAiPrompt) {
 </script>
 
 <template>
-  <section class="fit-ai-chat" :aria-label="label">
+  <section class="fit-ai-chat" :aria-label="resolvedLabel">
     <!-- default 插槽：整体替换默认三区组合（自由组合用法，布局由业务负责） -->
     <slot v-if="slots.default" />
     <template v-else>

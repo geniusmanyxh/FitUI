@@ -75,29 +75,29 @@ import '@geniusmanyxh/fit-ui/style'
 
 ## Props
 
-| 属性          | 说明                                            | 类型                                                  | 默认值                               |
-| ------------- | ----------------------------------------------- | ----------------------------------------------------- | ------------------------------------ |
-| modelValue    | 绑定值（v-model）：单选标量、多选数组           | `string \| number \| (string \| number)[]`            | `''`                                 |
-| options       | 选项数据（label/value/disabled/children 分组）  | `FitSelectOption[]`                                   | `[]`                                 |
-| multiple      | 多选模式：标签展示，选中后浮层保持打开          | `boolean`                                             | `false`                              |
-| multipleLimit | 多选数量上限，0 不限制；超限不截断已选值        | `number`                                              | `0`                                  |
-| placeholder   | 占位文本                                        | `string`                                              | `'请选择'`                           |
-| disabled      | 禁用                                            | `boolean`                                             | `false`（可继承 FormItem）           |
-| size          | 尺寸档位                                        | `'sm' \| 'md' \| 'lg'`                                | `'md'`（可继承 FormItem / 全局配置） |
-| status        | 校验状态（边框着色）                            | `'error' \| 'success' \| 'warning'`                   | —（可继承 FormItem）                 |
-| clearable     | 可清空：有值且悬停/聚焦时显示清空按钮           | `boolean`                                             | `false`                              |
-| filterable    | 可搜索：内嵌输入框过滤（IME 组合期间不过滤）    | `boolean`                                             | `false`                              |
-| filterMethod  | 自定义过滤方法                                  | `(query: string, option: FitSelectOption) => boolean` | —（按 label 包含、忽略大小写）       |
-| noDataText    | 无选项数据提示                                  | `string`                                              | `'暂无数据'`                         |
-| noMatchText   | 搜索无匹配提示                                  | `string`                                              | `'无匹配数据'`                       |
-| placement     | 浮层弹出方位（统一 FitPlacement）               | `FitPlacement`                                        | `'bottom-start'`                     |
-| teleport      | 浮层传送到 body（fixed），false 时内联 absolute | `boolean`                                             | `true`                               |
-| name          | 原生表单字段名（渲染 hidden input）             | `string`                                              | —                                    |
-| id            | 组合框元素 id；缺省生成稳定 id（禁实例 UID）    | `string`                                              | —                                    |
-| label         | 可访问名称（aria-label）                        | `string`                                              | —                                    |
-| required      | 必填语义（aria-required）                       | `boolean`                                             | `false`                              |
-| describedBy   | 说明元素 id（与 FormItem 错误 id 合并）         | `string`                                              | —                                    |
-| validateEvent | 值变化/失焦时回报 FormItem 校验                 | `boolean`                                             | `true`                               |
+| 属性          | 说明                                            | 类型                                                  | 默认值                                                           |
+| ------------- | ----------------------------------------------- | ----------------------------------------------------- | ---------------------------------------------------------------- |
+| modelValue    | 绑定值（v-model）：单选标量、多选数组           | `string \| number \| (string \| number)[]`            | `''`                                                             |
+| options       | 选项数据（label/value/disabled/children 分组）  | `FitSelectOption[]`                                   | `[]`                                                             |
+| multiple      | 多选模式：标签展示，选中后浮层保持打开          | `boolean`                                             | `false`                                                          |
+| multipleLimit | 多选数量上限，0 不限制；超限不截断已选值        | `number`                                              | `0`                                                              |
+| placeholder   | 占位文本                                        | `string`                                              | —（语言字典：zh-CN `'请选择'` / en-US `'Please select'`）        |
+| disabled      | 禁用                                            | `boolean`                                             | `false`（可继承 FormItem）                                       |
+| size          | 尺寸档位                                        | `'sm' \| 'md' \| 'lg'`                                | `'md'`（可继承 FormItem / 全局配置）                             |
+| status        | 校验状态（边框着色）                            | `'error' \| 'success' \| 'warning'`                   | —（可继承 FormItem）                                             |
+| clearable     | 可清空：有值且悬停/聚焦时显示清空按钮           | `boolean`                                             | `false`                                                          |
+| filterable    | 可搜索：内嵌输入框过滤（IME 组合期间不过滤）    | `boolean`                                             | `false`                                                          |
+| filterMethod  | 自定义过滤方法                                  | `(query: string, option: FitSelectOption) => boolean` | —（按 label 包含、忽略大小写）                                   |
+| noDataText    | 无选项数据提示                                  | `string`                                              | —（语言字典：zh-CN `'暂无数据'` / en-US `'No data'`）            |
+| noMatchText   | 搜索无匹配提示                                  | `string`                                              | —（语言字典：zh-CN `'无匹配数据'` / en-US `'No matching data'`） |
+| placement     | 浮层弹出方位（统一 FitPlacement）               | `FitPlacement`                                        | `'bottom-start'`                                                 |
+| teleport      | 浮层传送到 body（fixed），false 时内联 absolute | `boolean`                                             | `true`                                                           |
+| name          | 原生表单字段名（渲染 hidden input）             | `string`                                              | —                                                                |
+| id            | 组合框元素 id；缺省生成稳定 id（禁实例 UID）    | `string`                                              | —                                                                |
+| label         | 可访问名称（aria-label）                        | `string`                                              | —                                                                |
+| required      | 必填语义（aria-required）                       | `boolean`                                             | `false`                                                          |
+| describedBy   | 说明元素 id（与 FormItem 错误 id 合并）         | `string`                                              | —                                                                |
+| validateEvent | 值变化/失焦时回报 FormItem 校验                 | `boolean`                                             | `true`                                                           |
 
 生效值优先级：显式 props > FormItem 上下文 > FitConfigProvider（仅 size）> 组件默认。
 
@@ -158,6 +158,8 @@ import '@geniusmanyxh/fit-ui/style'
 - `label` 输出 `aria-label`；`required`/`status="error"` 分别标注
   `aria-required`/`aria-invalid`；`describedBy` 与 FormItem 错误 id 合并输出
   `aria-describedby`。
+- 清空按钮与多选标签移除按钮的可访问名称取语言字典（zh-CN「清空」/「移除 {label}」，
+  en-US `Clear` / `Remove {label}`）。
 - 清空/标签关闭为原生 `<button type="button">`，中文 `aria-label`
   （「清空」/「移除 {label}」），`tabindex="-1"` 不进入 Tab 序列。
 - IME 组合期间不过滤不提交，`compositionend` 一次性生效。

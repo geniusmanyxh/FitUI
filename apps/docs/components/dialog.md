@@ -59,26 +59,26 @@ Dialog / Drawer 可任意嵌套：z-index 经 `nextZIndex()` 单调递增；ESC 
 
 ## Props
 
-| 属性                | 说明                                                        | 类型                                | 默认值    |
-| ------------------- | ----------------------------------------------------------- | ----------------------------------- | --------- |
-| open                | 显隐（`v-model:open`）                                      | `boolean`                           | `false`   |
-| title               | 标题（`title` 插槽优先）                                    | `string`                            | —         |
-| width               | 宽度：数字为 px，字符串原样使用                             | `string \| number`                  | `'500px'` |
-| center              | 垂直水平居中（忽略 top）                                    | `boolean`                           | `false`   |
-| top                 | 距顶部距离（center / fullscreen 时忽略）                    | `string`                            | `'15vh'`  |
-| fullscreen          | 全屏铺满视口                                                | `boolean`                           | `false`   |
-| closable            | 显示关闭按钮                                                | `boolean`                           | `true`    |
-| closeOnClickOverlay | 点击遮罩关闭                                                | `boolean`                           | `true`    |
-| closeOnPressEscape  | ESC 关闭（仅最顶层浮层响应）                                | `boolean`                           | `true`    |
-| showHeader          | 显示头部                                                    | `boolean`                           | `true`    |
-| showFooter          | 显示底部（默认取消/确定按钮）                               | `boolean`                           | `true`    |
-| cancelText          | 取消按钮文本                                                | `string`                            | `'取消'`  |
-| confirmText         | 确认按钮文本                                                | `string`                            | `'确定'`  |
-| beforeClose         | 关闭前回调；false / resolve false 阻止关闭                  | `() => boolean \| Promise<boolean>` | —         |
-| destroyOnClose      | 关闭时销毁正文内容                                          | `boolean`                           | `false`   |
-| lockScroll          | 锁定 body 滚动（计数锁，多层叠加安全）                      | `boolean`                           | `true`    |
-| draggable           | 头部拖拽移动                                                | `boolean`                           | `false`   |
-| teleport            | Teleport 到 body；false 时内联于相对定位容器（画廊/演示用） | `boolean`                           | `true`    |
+| 属性                | 说明                                                        | 类型                                | 默认值                                            |
+| ------------------- | ----------------------------------------------------------- | ----------------------------------- | ------------------------------------------------- |
+| open                | 显隐（`v-model:open`）                                      | `boolean`                           | `false`                                           |
+| title               | 标题（`title` 插槽优先）                                    | `string`                            | —                                                 |
+| width               | 宽度：数字为 px，字符串原样使用                             | `string \| number`                  | `'500px'`                                         |
+| center              | 垂直水平居中（忽略 top）                                    | `boolean`                           | `false`                                           |
+| top                 | 距顶部距离（center / fullscreen 时忽略）                    | `string`                            | `'15vh'`                                          |
+| fullscreen          | 全屏铺满视口                                                | `boolean`                           | `false`                                           |
+| closable            | 显示关闭按钮                                                | `boolean`                           | `true`                                            |
+| closeOnClickOverlay | 点击遮罩关闭                                                | `boolean`                           | `true`                                            |
+| closeOnPressEscape  | ESC 关闭（仅最顶层浮层响应）                                | `boolean`                           | `true`                                            |
+| showHeader          | 显示头部                                                    | `boolean`                           | `true`                                            |
+| showFooter          | 显示底部（默认取消/确定按钮）                               | `boolean`                           | `true`                                            |
+| cancelText          | 取消按钮文本                                                | `string`                            | —（语言字典：zh-CN `'取消'` / en-US `'Cancel'`）  |
+| confirmText         | 确认按钮文本                                                | `string`                            | —（语言字典：zh-CN `'确定'` / en-US `'Confirm'`） |
+| beforeClose         | 关闭前回调；false / resolve false 阻止关闭                  | `() => boolean \| Promise<boolean>` | —                                                 |
+| destroyOnClose      | 关闭时销毁正文内容                                          | `boolean`                           | `false`                                           |
+| lockScroll          | 锁定 body 滚动（计数锁，多层叠加安全）                      | `boolean`                           | `true`                                            |
+| draggable           | 头部拖拽移动                                                | `boolean`                           | `false`                                           |
+| teleport            | Teleport 到 body；false 时内联于相对定位容器（画廊/演示用） | `boolean`                           | `true`                                            |
 
 ## Events
 
@@ -121,7 +121,9 @@ Dialog / Drawer 可任意嵌套：z-index 经 `nextZIndex()` 单调递增；ESC 
 - 打开时聚焦面板容器；Tab / Shift+Tab 在面板内循环圈定（含关闭/取消/确定按钮）；
   关闭后焦点还原到打开前的触发元素。
 - ESC 经模块级顶层栈分发：多层浮层叠加时仅最顶层响应。
-- 关闭按钮 `aria-label="关闭"`，装饰 SVG `aria-hidden`；`focus-visible` 显示焦点环。
+- 关闭按钮 `aria-label` 取语言字典（zh-CN「关闭」/ en-US `Close`），装饰 SVG `aria-hidden`；
+  `focus-visible` 显示焦点环。默认取消/确定按钮文案同样取语言字典，显式 `cancelText` /
+  `confirmText` 优先。
 - `prefers-reduced-motion: reduce` 时禁用遮罩/面板动画。
 
 ## Vue 3.6 Vapor 使用说明

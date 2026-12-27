@@ -36,6 +36,9 @@ import '@geniusmanyxh/fit-ui/style'
 
 内置规则字段：`required` / `message` / `trigger` / `min` / `max` / `len` / `pattern` /
 `type` / `validator`。`min` / `max` 对数值型为数值界限，对 string/array 为长度界限。
+未显式设置 `message` 时，内置规则与 `validator` 默认失败文案取当前语言字典
+（`FitConfigProvider` 的 `locale`）；切换语言时内置错误响应式重算，显式 `message` 与
+自定义 validator 返回的错误文案保持原文。`validateRule(rule, value, messages?)` 可传入自定义字典。
 
 ## 异步校验
 
@@ -90,7 +93,7 @@ callback(Error) 均判失败）。每个字段维护校验序号：异步等待�
 | 字段      | 说明                                               | 类型                                                                                                                                     |
 | --------- | -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | required  | 必填：undefined / null / ''（数组为空）视为未填    | `boolean`                                                                                                                                |
-| message   | 校验失败提示文案                                   | `string`                                                                                                                                 |
+| message   | 校验失败提示文案（缺省用语言字典内置文案）         | `string`                                                                                                                                 |
 | trigger   | 触发时机；缺省在任意触发下都执行                   | `'change' \| 'blur' \| ('change' \| 'blur')[]`                                                                                           |
 | min / max | 数值型为数值界限；string / array 为长度界限        | `number`                                                                                                                                 |
 | len       | string / array 的精确长度                          | `number`                                                                                                                                 |

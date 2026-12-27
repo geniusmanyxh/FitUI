@@ -28,7 +28,7 @@ export type FitFormRuleType =
 export interface FitFormRule {
   /** 必填：undefined/null/''（数组为空）视为未填。 */
   required?: boolean
-  /** 校验失败提示文案。 */
+  /** 校验失败提示文案；缺省使用当前语言字典（显式设置优先）。 */
   message?: string
   /** 触发时机；缺省在任意触发下都执行。 */
   trigger?: FitFormRuleTrigger | FitFormRuleTrigger[]

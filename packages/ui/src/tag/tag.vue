@@ -2,6 +2,7 @@
 import { computed, hasInjectionContext, inject, useSlots } from 'vue'
 import { CONFIG_CONTEXT_KEY } from '@fit-internal/composables'
 import type { FitSize } from '@fit-internal/theme'
+import { useLocale } from '../locale'
 import type { FitTagProps } from './types'
 
 const {
@@ -17,6 +18,7 @@ const {
 } = defineProps<FitTagProps>()
 const emit = defineEmits<{ close: []; click: [event: MouseEvent] }>()
 const slots = useSlots()
+const { messages } = useLocale()
 
 const config = hasInjectionContext() ? inject(CONFIG_CONTEXT_KEY, null) : null
 // 生效尺寸优先级：显式 props > ConfigProvider size > 默认 md（C01 设计参考第 3 条）
@@ -89,7 +91,7 @@ function onClose() {
       v-if="closable"
       class="fit-tag__close"
       type="button"
-      aria-label="关闭标签"
+      :aria-label="messages.tag.close"
       :disabled="disabled"
       @click.stop="onClose"
     >

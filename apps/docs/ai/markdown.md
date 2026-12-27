@@ -111,7 +111,8 @@ http/https 与相对地址，其余降级为 alt 文本。
 ## 无障碍
 
 - 链接为真实 `<a>`（外链 `rel="noopener noreferrer"`），焦点环可见。
-- 代码块 `<pre tabindex="0" role="group" aria-label="<语言> 代码块">`：
+- 代码块 `<pre tabindex="0" role="group" aria-label="...">`：`aria-label` 取 AI 语言字典
+  （zh-CN「{语言} 代码块」/ 无语言「代码块」；en-US `{lang} code block` / `Code block`），
   横向溢出时可聚焦后键盘滚动。
 - 图片带 alt（markdown-it 从 `![alt]` 提取）；不安全图片降级为 alt 文本。
 - 高亮 token 为文本节点 `<span>`；非代码块 HTML 由 markdown-it 在

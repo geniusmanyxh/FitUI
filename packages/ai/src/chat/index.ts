@@ -5,4 +5,7 @@
 import './style/index.css'
 
 export { default as FitAiChat } from './chat.vue'
+export { FitAiConfigProvider, useFitAiLocale } from '../locale'
 export type { FitAiChatProps } from './types'
+export type { FitAiConfigProviderProps } from '../locale/types'
+export type { FitAiLocale, FitAiLocaleMessages } from '../locale/messages'
