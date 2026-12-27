@@ -1,0 +1,22 @@
+[WebServer] (node:47864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:43640) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:48964) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:8208) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] 未选中 e2e 项目，跳过 docs 构建
+
+Running 4 tests using 1 worker
+
+(node:70924) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [visual-chromium] › ..\..\tests\visual\components\b02.spec.ts:11:1 › B02 状态示例亮色基准 (1.8s)
+  ok 2 [visual-chromium] › ..\..\tests\visual\components\b02.spec.ts:21:1 › B02 状态示例暗色基准 (419ms)
+F:\CodeSpace\FitUI\.worktrees\b02\tests\visual\__snapshots__\visual-chromium\b02-panel-light.png is re-generated, writing actual.
+  ok 3 [visual-chromium] › ..\..\tests\visual\components\b02.spec.ts:31:1 › B02 双面板浮层亮色基准 (608ms)
+F:\CodeSpace\FitUI\.worktrees\b02\tests\visual\__snapshots__\visual-chromium\b02-panel-dark.png is re-generated, writing actual.
+  ok 4 [visual-chromium] › ..\..\tests\visual\components\b02.spec.ts:45:1 › B02 双面板浮层暗色基准 (568ms)
+
+  4 passed (10.9s)

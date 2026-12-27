@@ -39,6 +39,7 @@ export type {
   FitBreadcrumbLocaleMessages,
   FitCodeBlockLocaleMessages,
   FitDatePickerLocaleMessages,
+  FitDateRangePickerLocaleMessages,
   FitDialogLocaleMessages,
   FitDrawerLocaleMessages,
   FitEmptyLocaleMessages,

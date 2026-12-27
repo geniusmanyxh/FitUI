@@ -193,6 +193,28 @@ export interface FitDatePickerLocaleMessages {
   weekdays: string[]
 }
 
+/** 日期区间选择器文案。 */
+export interface FitDateRangePickerLocaleMessages {
+  /** 占位文本。 */
+  placeholder: string
+  /** 清空按钮无障碍名称。 */
+  clear: string
+  /** 上一月按钮无障碍名称。 */
+  prevMonth: string
+  /** 下一月按钮无障碍名称。 */
+  nextMonth: string
+  /** 浮层对话框无障碍名称。 */
+  dialogLabel: string
+  /** 起止日期显示分隔符（如 至 / to）。 */
+  separator: string
+  /** 月份标题（如 2026年12月 / December 2026）。 */
+  monthLabel: (year: number, month: number) => string
+  /** 日期按钮无障碍名称（如 2026年12月1日 / 12/1/2026）。 */
+  dayLabel: (year: number, month: number, day: number) => string
+  /** 星期标题（周一起始，7 项）。 */
+  weekdays: string[]
+}
+
 /** 代码块文案。 */
 export interface FitCodeBlockLocaleMessages {
   /** 默认标题。 */
@@ -227,6 +249,7 @@ export interface FitLocaleMessages {
   breadcrumb: FitBreadcrumbLocaleMessages
   codeBlock: FitCodeBlockLocaleMessages
   datePicker: FitDatePickerLocaleMessages
+  dateRangePicker: FitDateRangePickerLocaleMessages
 }
 
 const EN_MONTH_NAMES = [
@@ -326,6 +349,17 @@ export const zhCNLocaleMessages: FitLocaleMessages = {
     dayLabel: (year, month, day) => `${year}年${month}月${day}日`,
     weekdays: ['一', '二', '三', '四', '五', '六', '日'],
   },
+  dateRangePicker: {
+    placeholder: '请选择日期范围',
+    clear: '清空',
+    prevMonth: '上一月',
+    nextMonth: '下一月',
+    dialogLabel: '选择日期范围',
+    separator: '至',
+    monthLabel: (year, month) => `${year}年${month}月`,
+    dayLabel: (year, month, day) => `${year}年${month}月${day}日`,
+    weekdays: ['一', '二', '三', '四', '五', '六', '日'],
+  },
 }
 
 /** 美式英文文案。 */
@@ -406,6 +440,17 @@ export const enUSLocaleMessages: FitLocaleMessages = {
     prevMonth: 'Previous month',
     nextMonth: 'Next month',
     dialogLabel: 'Choose date',
+    monthLabel: (year, month) => `${EN_MONTH_NAMES[month - 1] ?? month} ${year}`,
+    dayLabel: (year, month, day) => `${month}/${day}/${year}`,
+    weekdays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+  },
+  dateRangePicker: {
+    placeholder: 'Select date range',
+    clear: 'Clear',
+    prevMonth: 'Previous month',
+    nextMonth: 'Next month',
+    dialogLabel: 'Choose date range',
+    separator: 'to',
     monthLabel: (year, month) => `${EN_MONTH_NAMES[month - 1] ?? month} ${year}`,
     dayLabel: (year, month, day) => `${month}/${day}/${year}`,
     weekdays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],

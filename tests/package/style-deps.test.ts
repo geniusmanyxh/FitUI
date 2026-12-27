@@ -63,7 +63,7 @@ describe('组件样式依赖图：真实包', () => {
     const graph = await buildStyleDependencyGraph(resolve(v2Root, 'packages/ui'))
     expect(graph.package).toBe('@geniusmanyxh/fit-ui')
     expect(graph.kind).toBe('ui')
-    expect(graph.components).toHaveLength(36)
+    expect(graph.components).toHaveLength(37)
     const byDir = new Map(graph.components.map((node) => [node.dir, node]))
 
     expect(byDir.get('table')?.direct).toEqual(['checkbox', 'empty', 'loading'])
@@ -89,6 +89,7 @@ describe('组件样式依赖图：真实包', () => {
       'code-block',
       'config-provider',
       'date-picker',
+      'date-range-picker',
       'divider',
       'dropdown',
       'empty',

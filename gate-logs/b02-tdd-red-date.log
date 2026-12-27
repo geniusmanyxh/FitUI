@@ -1,0 +1,69 @@
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/b02
+
+ ❯ |unit| packages/ui/src/date/__tests__/date.test.ts (20 tests | 3 failed) 13ms
+     ✓ isLeapYear：4 年一闰、100 年不闰、400 年再闰 2ms
+     ✓ daysInMonth：大小月、闰年二月与非法年月 0ms
+     ✓ parseDate：严格 YYYY-MM-DD 与真实日历校验 1ms
+     ✓ isValidDate：合法与非法输入 0ms
+     ✓ formatDate：补零与非法分量返回空串 0ms
+     ✓ formatLocalDate / todayString：按本地日历分量输出，不经过 UTC 转换 0ms
+     ✓ compareDate：按本地日期先后比较，非法输入按字典序稳定兜底 0ms
+     ✓ addDays：闰年二月、跨月、跨年、负向与 0 0ms
+     ✓ addDays：非法输入与越界返回 null 0ms
+     ✓ addMonths：月末收敛、跨年与负向 0ms
+     ✓ addMonths：非法输入与越界返回 null 0ms
+     ✓ startOfMonth / endOfMonth：月初、月末与非法输入 0ms
+     ✓ isDateInRange：闭区间、无界、非法边界忽略与非法值 0ms
+     ✓ getWeekday：0=周日 … 6=周六，非法输入返回 null 0ms
+     ✓ getMonthGrid：周一起始 6×7 网格，含跨月补齐与 inMonth 标记 1ms
+     ✓ getMonthGrid：周日起始与平年二月 0ms
+     ✓ getMonthGrid：非法年月返回空数组；超出支持年份的补齐格日期为空串 0ms
+     × isValidDateRange：合法区间（同日、跨月、跨年、闰年、月末） 3ms
+     × isValidDateRange：结束早于开始、非法日期、非法结构与非字符串一律拒绝 0ms
+     × normalizeDateRange：合法返回新数组副本，非法返回 null 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| packages/ui/src/date/__tests__/date.test.ts > date：日期区间校验与归一化 > isValidDateRange：合法区间（同日、跨月、跨年、闰年、月末）
+TypeError: isValidDateRange is not a function
+ ❯ packages/ui/src/date/__tests__/date.test.ts:212:12
+    210| describe('date：日期区间校验与归一化', () => {
+    211|   it('isValidDateRange：合法区间（同日、跨月、跨年、闰年、月末）', () => {
+    212|     expect(isValidDateRange(['2024-02-29', '2024-02-29'])).toBe(true)
+       |            ^
+    213|     expect(isValidDateRange(['2024-01-31', '2024-02-29'])).toBe(true)
+    214|     expect(isValidDateRange(['2024-12-31', '2025-01-01'])).toBe(true)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |unit| packages/ui/src/date/__tests__/date.test.ts > date：日期区间校验与归一化 > isValidDateRange：结束早于开始、非法日期、非法结构与非字符串一律拒绝
+TypeError: isValidDateRange is not a function
+ ❯ packages/ui/src/date/__tests__/date.test.ts:220:12
+    218|
+    219|   it('isValidDateRange：结束早于开始、非法日期、非法结构与非字符串一律拒绝', () => {
+    220|     expect(isValidDateRange(['2024-03-01', '2024-02-29'])).toBe(false)
+       |            ^
+    221|     expect(isValidDateRange(['2024-12-31', '2024-12-30'])).toBe(false)
+    222|     expect(isValidDateRange(['2023-02-29', '2023-03-01'])).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |unit| packages/ui/src/date/__tests__/date.test.ts > date：日期区间校验与归一化 > normalizeDateRange：合法返回新数组副本，非法返回 null
+TypeError: normalizeDateRange is not a function
+ ❯ packages/ui/src/date/__tests__/date.test.ts:238:24
+    236|   it('normalizeDateRange：合法返回新数组副本，非法返回 null', () => {
+    237|     const source: [string, string] = ['2024-02-29', '2024-03-01']
+    238|     const normalized = normalizeDateRange(source)
+       |                        ^
+    239|     expect(normalized).toEqual(['2024-02-29', '2024-03-01'])
+    240|     expect(normalized).not.toBe(source)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 17 passed (20)
+   Start at  05:25:44
+   Duration  1.23s (transform 45ms, setup 0ms, import 110ms, tests 13ms, environment 889ms)
+

@@ -1,0 +1,29 @@
+[WebServer] (node:13588) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:37576) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:35172) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:50168) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] 未选中 e2e 项目，跳过 docs 构建
+
+Running 13 tests using 1 worker
+
+(node:25540) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [a11y-chromium] › ..\..\tests\accessibility\components\b02.spec.ts:17:5 › date-range-picker/basic light 无 serious/critical 无障碍违规 (752ms)
+  ok  2 [a11y-chromium] › ..\..\tests\accessibility\components\b02.spec.ts:17:5 › date-range-picker/features light 无 serious/critical 无障碍违规 (450ms)
+  ok  3 [a11y-chromium] › ..\..\tests\accessibility\components\b02.spec.ts:17:5 › date-range-picker/states light 无 serious/critical 无障碍违规 (549ms)
+  ok  4 [a11y-chromium] › ..\..\tests\accessibility\components\b02.spec.ts:17:5 › date-range-picker/basic dark 无 serious/critical 无障碍违规 (392ms)
+  ok  5 [a11y-chromium] › ..\..\tests\accessibility\components\b02.spec.ts:17:5 › date-range-picker/features dark 无 serious/critical 无障碍违规 (465ms)
+  ok  6 [a11y-chromium] › ..\..\tests\accessibility\components\b02.spec.ts:17:5 › date-range-picker/states dark 无 serious/critical 无障碍违规 (643ms)
+  ok  7 [a11y-chromium] › ..\..\tests\accessibility\components\b02.spec.ts:27:5 › 动态交互态 › DateRangePicker 双面板展开态 light 无障碍违规为零 (649ms)
+  ok  8 [a11y-chromium] › ..\..\tests\accessibility\components\b02.spec.ts:38:5 › 动态交互态 › DateRangePicker 快捷范围展开态 light 无障碍违规为零 (622ms)
+  ok  9 [a11y-chromium] › ..\..\tests\accessibility\components\b02.spec.ts:49:5 › 动态交互态 › DateRangePicker 草稿选择态 light 无障碍违规为零 (612ms)
+  ok 10 [a11y-chromium] › ..\..\tests\accessibility\components\b02.spec.ts:27:5 › 动态交互态 › DateRangePicker 双面板展开态 dark 无障碍违规为零 (572ms)
+  ok 11 [a11y-chromium] › ..\..\tests\accessibility\components\b02.spec.ts:38:5 › 动态交互态 › DateRangePicker 快捷范围展开态 dark 无障碍违规为零 (612ms)
+  ok 12 [a11y-chromium] › ..\..\tests\accessibility\components\b02.spec.ts:49:5 › 动态交互态 › DateRangePicker 草稿选择态 dark 无障碍违规为零 (621ms)
+  ok 13 [a11y-chromium] › ..\..\tests\accessibility\components\b02.spec.ts:68:3 › 动态交互态 › DateRangePicker 表单错误态无障碍违规为零 (593ms)
+
+  13 passed (11.7s)
