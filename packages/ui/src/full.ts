@@ -12,6 +12,7 @@ import { FitCheckbox, FitCheckboxGroup } from './checkbox/index'
 import { FitCodeBlock } from './code-block/index'
 import { FitConfigProvider } from './config-provider/index'
 import { FitDatePicker } from './date-picker/index'
+import { FitDateRangePicker } from './date-range-picker/index'
 import { FitDialog } from './dialog/index'
 import { FitDivider } from './divider/index'
 import { FitDrawer } from './drawer/index'
@@ -55,6 +56,7 @@ export function install(app: App): void {
   app.component('FitCodeBlock', FitCodeBlock)
   app.component('FitConfigProvider', FitConfigProvider)
   app.component('FitDatePicker', FitDatePicker)
+  app.component('FitDateRangePicker', FitDateRangePicker)
   app.component('FitDialog', FitDialog)
   app.component('FitDivider', FitDivider)
   app.component('FitDrawer', FitDrawer)

@@ -12,6 +12,8 @@ import {
   isDateInRange,
   isLeapYear,
   isValidDate,
+  isValidDateRange,
+  normalizeDateRange,
   parseDate,
   startOfMonth,
   todayString,
@@ -202,5 +204,43 @@ describe('date：区间、星期与日历网格', () => {
     const edge = getMonthGrid(9999, 12)
     expect(edge).toHaveLength(42)
     expect(edge.some((cell) => cell.date === '')).toBe(true)
+  })
+})
+
+describe('date：日期区间校验与归一化', () => {
+  it('isValidDateRange：合法区间（同日、跨月、跨年、闰年、月末）', () => {
+    expect(isValidDateRange(['2024-02-29', '2024-02-29'])).toBe(true)
+    expect(isValidDateRange(['2024-01-31', '2024-02-29'])).toBe(true)
+    expect(isValidDateRange(['2024-12-31', '2025-01-01'])).toBe(true)
+    expect(isValidDateRange(['2023-02-28', '2023-03-01'])).toBe(true)
+    expect(isValidDateRange(['0001-01-01', '9999-12-31'])).toBe(true)
+  })
+
+  it('isValidDateRange：结束早于开始、非法日期、非法结构与非字符串一律拒绝', () => {
+    expect(isValidDateRange(['2024-03-01', '2024-02-29'])).toBe(false)
+    expect(isValidDateRange(['2024-12-31', '2024-12-30'])).toBe(false)
+    expect(isValidDateRange(['2023-02-29', '2023-03-01'])).toBe(false)
+    expect(isValidDateRange(['2024-02-30', '2024-03-01'])).toBe(false)
+    expect(isValidDateRange(['2024-01-01', '2024-13-01'])).toBe(false)
+    expect(isValidDateRange(['2024-01-01'])).toBe(false)
+    expect(isValidDateRange(['2024-01-01', '2024-01-02', '2024-01-03'])).toBe(false)
+    expect(isValidDateRange([])).toBe(false)
+    expect(isValidDateRange(null)).toBe(false)
+    expect(isValidDateRange(undefined)).toBe(false)
+    expect(isValidDateRange('2024-01-01')).toBe(false)
+    expect(isValidDateRange([20240101, 20240102])).toBe(false)
+    expect(isValidDateRange(['2024-01-01', null])).toBe(false)
+    expect(isValidDateRange({ start: '2024-01-01', end: '2024-01-02' })).toBe(false)
+  })
+
+  it('normalizeDateRange：合法返回新数组副本，非法返回 null', () => {
+    const source: [string, string] = ['2024-02-29', '2024-03-01']
+    const normalized = normalizeDateRange(source)
+    expect(normalized).toEqual(['2024-02-29', '2024-03-01'])
+    expect(normalized).not.toBe(source)
+    expect(normalizeDateRange(['2024-03-01', '2024-02-29'])).toBeNull()
+    expect(normalizeDateRange(['bad', '2024-03-01'])).toBeNull()
+    expect(normalizeDateRange(null)).toBeNull()
+    expect(normalizeDateRange(['2024-01-01', '2024-01-01'])).toEqual(['2024-01-01', '2024-01-01'])
   })
 })

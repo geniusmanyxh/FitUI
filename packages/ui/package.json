@@ -49,6 +49,8 @@
     "./config-provider/style.css": "./src/config-provider/style/index.css",
     "./date-picker": "./src/date-picker/index.ts",
     "./date-picker/style.css": "./src/date-picker/style/index.css",
+    "./date-range-picker": "./src/date-range-picker/index.ts",
+    "./date-range-picker/style.css": "./src/date-range-picker/style/index.css",
     "./dialog": "./src/dialog/index.ts",
     "./dialog/style.css": "./src/dialog/style/index.css",
     "./divider": "./src/divider/index.ts",
@@ -173,6 +175,11 @@
         "import": "./dist/date-picker/index.js"
       },
       "./date-picker/style.css": "./dist/date-picker/style.css",
+      "./date-range-picker": {
+        "types": "./dist/date-range-picker/index.d.ts",
+        "import": "./dist/date-range-picker/index.js"
+      },
+      "./date-range-picker/style.css": "./dist/date-range-picker/style.css",
       "./dialog": {
         "types": "./dist/dialog/index.d.ts",
         "import": "./dist/dialog/index.js"

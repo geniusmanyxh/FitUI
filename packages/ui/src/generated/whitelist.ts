@@ -13,6 +13,7 @@ export const whitelist: Record<string, string> = {
   FitCodeBlock: 'code-block',
   FitConfigProvider: 'config-provider',
   FitDatePicker: 'date-picker',
+  FitDateRangePicker: 'date-range-picker',
   FitDialog: 'dialog',
   FitDivider: 'divider',
   FitDrawer: 'drawer',

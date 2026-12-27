@@ -1,0 +1,36 @@
+[WebServer] (node:41700) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:1828) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:35136) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:33168) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] docs 构建完成，用时 4.7s
+(node:28896) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+Running 16 tests using 1 worker
+
+(node:6020) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium-desktop-1440] › ..\..\tests\e2e\components\b02.spec.ts:21:1 › DateRangePicker：点击打开双面板、选择区间、关闭并回显 (2.1s)
+  ok  2 [chromium-desktop-1440] › ..\..\tests\e2e\components\b02.spec.ts:72:1 › DateRangePicker：键盘导航（方向键/PageUp/PageDown/Home/End/Enter/Escape）与焦点还原 (490ms)
+  ok  3 [chromium-desktop-1440] › ..\..\tests\e2e\components\b02.spec.ts:139:1 › DateRangePicker：清空、快捷范围与 v-model:open 受控 (541ms)
+  ok  4 [chromium-desktop-1440] › ..\..\tests\e2e\components\b02.spec.ts:170:1 › DateRangePicker：禁用日期、min/max 边界与区间内禁用策略 (503ms)
+  ok  5 [chromium-desktop-1440] › ..\..\tests\e2e\components\b02.spec.ts:203:1 › DateRangePicker：状态类与表单校验联动 (613ms)
+  ok  6 [chromium-desktop-1440] › ..\..\tests\e2e\components\b02.spec.ts:239:1 › DateRangePicker：暗色主题浮层继承 data-fit-theme 与真实配色切换 (494ms)
+  ok  7 [chromium-desktop-1440] › ..\..\tests\e2e\components\b02.spec.ts:260:1 › DateRangePicker：浮层不超出视口、双面板布局与触控尺寸 (326ms)
+  ok  8 [chromium-desktop-1440] › ..\..\tests\e2e\components\b02.spec.ts:292:1 › DateRangePicker：外部点击关闭与 Tab 焦点圈定 (363ms)
+(node:49588) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  9 [chromium-mobile-390] › ..\..\tests\e2e\components\b02.spec.ts:21:1 › DateRangePicker：点击打开双面板、选择区间、关闭并回显 (1.0s)
+  ok 10 [chromium-mobile-390] › ..\..\tests\e2e\components\b02.spec.ts:72:1 › DateRangePicker：键盘导航（方向键/PageUp/PageDown/Home/End/Enter/Escape）与焦点还原 (447ms)
+  ok 11 [chromium-mobile-390] › ..\..\tests\e2e\components\b02.spec.ts:139:1 › DateRangePicker：清空、快捷范围与 v-model:open 受控 (558ms)
+  ok 12 [chromium-mobile-390] › ..\..\tests\e2e\components\b02.spec.ts:170:1 › DateRangePicker：禁用日期、min/max 边界与区间内禁用策略 (500ms)
+  ok 13 [chromium-mobile-390] › ..\..\tests\e2e\components\b02.spec.ts:203:1 › DateRangePicker：状态类与表单校验联动 (596ms)
+  ok 14 [chromium-mobile-390] › ..\..\tests\e2e\components\b02.spec.ts:239:1 › DateRangePicker：暗色主题浮层继承 data-fit-theme 与真实配色切换 (490ms)
+  ok 15 [chromium-mobile-390] › ..\..\tests\e2e\components\b02.spec.ts:260:1 › DateRangePicker：浮层不超出视口、双面板布局与触控尺寸 (312ms)
+  ok 16 [chromium-mobile-390] › ..\..\tests\e2e\components\b02.spec.ts:292:1 › DateRangePicker：外部点击关闭与 Tab 焦点圈定 (340ms)
+
+  16 passed (19.4s)

@@ -103,6 +103,19 @@ describe('FitUI 文案字典', () => {
     })
     expect(zh.datePicker.monthLabel(2026, 12)).toBe('2026年12月')
     expect(zh.datePicker.dayLabel(2026, 12, 1)).toBe('2026年12月1日')
+    expect(zh.dateRangePicker).toEqual({
+      placeholder: '请选择日期范围',
+      clear: '清空',
+      prevMonth: '上一月',
+      nextMonth: '下一月',
+      dialogLabel: '选择日期范围',
+      separator: '至',
+      monthLabel: zh.dateRangePicker.monthLabel,
+      dayLabel: zh.dateRangePicker.dayLabel,
+      weekdays: ['一', '二', '三', '四', '五', '六', '日'],
+    })
+    expect(zh.dateRangePicker.monthLabel(2026, 12)).toBe('2026年12月')
+    expect(zh.dateRangePicker.dayLabel(2026, 12, 1)).toBe('2026年12月1日')
   })
 
   it('en-US 文案完整且插值正确（含单复数）', () => {
@@ -175,6 +188,20 @@ describe('FitUI 文案字典', () => {
     expect(en.datePicker.monthLabel(2026, 12)).toBe('December 2026')
     expect(en.datePicker.monthLabel(2026, 1)).toBe('January 2026')
     expect(en.datePicker.dayLabel(2026, 12, 1)).toBe('12/1/2026')
+    expect(en.dateRangePicker).toEqual({
+      placeholder: 'Select date range',
+      clear: 'Clear',
+      prevMonth: 'Previous month',
+      nextMonth: 'Next month',
+      dialogLabel: 'Choose date range',
+      separator: 'to',
+      monthLabel: en.dateRangePicker.monthLabel,
+      dayLabel: en.dateRangePicker.dayLabel,
+      weekdays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+    })
+    expect(en.dateRangePicker.monthLabel(2026, 12)).toBe('December 2026')
+    expect(en.dateRangePicker.monthLabel(2026, 1)).toBe('January 2026')
+    expect(en.dateRangePicker.dayLabel(2026, 12, 1)).toBe('12/1/2026')
   })
 
   it('字典内全部插值函数可调用且返回非空字符串', () => {

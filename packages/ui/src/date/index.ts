@@ -162,6 +162,27 @@ export function isDateInRange(value: string, min?: string | null, max?: string |
   return true
 }
 
+/**
+ * 校验日期区间：必须是长度为 2 的数组，起止均为合法 YYYY-MM-DD 且开始不晚于结束。
+ * 结束早于开始、非法日期、非法结构或非字符串一律返回 false。
+ */
+export function isValidDateRange(value: unknown): value is [string, string] {
+  if (!Array.isArray(value) || value.length !== 2) return false
+  const start: unknown = value[0]
+  const end: unknown = value[1]
+  if (typeof start !== 'string' || typeof end !== 'string') return false
+  if (!isValidDate(start) || !isValidDate(end)) return false
+  return compareDate(start, end) <= 0
+}
+
+/**
+ * 归一化日期区间：合法返回新的 [start, end] 副本，非法（含结束早于开始）返回 null。
+ * 供受控 modelValue 输入拒绝非法值并保持受控值一致。
+ */
+export function normalizeDateRange(value: unknown): [string, string] | null {
+  return isValidDateRange(value) ? [value[0], value[1]] : null
+}
+
 /** 返回星期几（0=周日 … 6=周六）；非法日期返回 null。 */
 export function getWeekday(value: string): number | null {
   const parts = parseDate(value)

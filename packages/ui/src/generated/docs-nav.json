@@ -86,6 +86,14 @@
         "status": "stable"
       },
       {
+        "name": "FitDateRangePicker",
+        "dir": "date-range-picker",
+        "docs": "components/date-range-picker",
+        "description": "日期区间选择器：双面板联动、快捷范围、禁用日期与边界、清空与键盘日历模式",
+        "examples": ["basic", "features", "states"],
+        "status": "stable"
+      },
+      {
         "name": "FitForm",
         "dir": "form",
         "docs": "components/form",
