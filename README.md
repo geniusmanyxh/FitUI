@@ -25,7 +25,7 @@
 
 FitUI 2.0 目前处于 **alpha 预发布阶段**：上游 Vue 3.6 仍为预发布版本
 （`vue: ^3.6.0-rc.20`），现阶段仅交付本地候选版本，**尚未发布 npm**。
-1.x 稳定版文档见 <http://fitui.itbooks.work>；1.x 源码保留在 `dev-vite8` 分支与 Git 历史中。
+1.x 稳定版文档见 <http://fitui.itbooks.work>；1.x 源码保留在 Git 历史中（参考提交 `7959d1f`，可用 `git show 7959d1f:<path>` 或 `git worktree add` 检出查阅）。
 
 ## 快速开始
 

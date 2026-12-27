@@ -2,7 +2,7 @@
 import { FitIcon } from '../index'
 import type { FitIconData } from '../types'
 
-// 示例内联图标对象（真实使用按需导入 @fit-internal/icons 单图标模块）
+// 示例内联图标对象（业务侧可自备图标数据，或按需引入自有图标库）
 const checkIcon: FitIconData = {
   viewBox: '0 0 24 24',
   body: '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-11"/></g>',
