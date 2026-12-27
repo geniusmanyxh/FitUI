@@ -22,10 +22,15 @@
     "test:a11y": "pnpm --filter @fit-internal/testing exec playwright test --config=../../playwright.config.ts --project=a11y-chromium",
     "test:package": "vitest run --config tests/package/vitest.config.ts tests/package",
     "test:treeshake": "vitest run --config tests/package/vitest.config.ts tests/treeshake",
+    "test:consumer:types": "vitest run --config tests/consumer/vitest.config.ts tests/consumer/types.test.ts tests/consumer/fixture.test.ts",
+    "test:consumer:styles": "vitest run --config tests/consumer/vitest.config.ts tests/treeshake/style-consumption.test.ts tests/treeshake/style-browser.test.ts tests/consumer/styles.test.ts tests/consumer/browser.test.ts",
+    "test:consumer:examples": "vitest run --config tests/consumer/vitest.config.ts tests/package/examples.test.ts",
+    "test:consumer": "pnpm test:consumer:types && pnpm test:consumer:styles && pnpm test:consumer:examples && vitest run --config tests/consumer/vitest.config.ts tests/treeshake/size-audit.test.ts",
     "test:perf": "node apps/benchmark/run.mjs && vitest run --config tests/perf/vitest.config.ts",
     "probe:build": "pnpm --filter @fit-fixtures/vapor-probe build",
     "playground:build": "pnpm --filter @fit-apps/playground build",
-    "verify": "node scripts/verify.mjs"
+    "verify": "node scripts/verify.mjs",
+    "verify:release": "node scripts/verify-release.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "catalog:",

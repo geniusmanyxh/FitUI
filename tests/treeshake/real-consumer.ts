@@ -1,23 +1,15 @@
 // 真实包消费夹具（ui/ai tarball 独立消费项目）：构建 + pack + 安装 + 逐场景真实 vite build。
-// 由 ai-isolation.test.ts 抽取共享（Q03），供 real-matrix / size-audit 复用；
-// 产物与安装落在 node_modules/.cache（gitignore），按 tgz + package.json 哈希缓存安装结果。
+// 由 ai-isolation.test.ts 抽取共享（Q03），供 real-matrix / size-audit / style-* / U05 消费验收复用；
+// 安装目录位于仓库外临时缓存（脱离 monorepo 模块解析），按 tarball + 消费清单 + 工具版本哈希缓存。
 import { spawnSync } from 'node:child_process'
-import { createHash } from 'node:crypto'
-import {
-  cpSync,
-  existsSync,
-  mkdirSync,
-  readFileSync,
-  readdirSync,
-  rmSync,
-  writeFileSync,
-} from 'node:fs'
-import { join, resolve } from 'node:path'
+import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { runInConsumer } from '../package/consumer'
+import { consumerCacheRoot, ensureConsumerFixture } from '../package/consumer-fixture'
 import { readUtf8, runCli, v2Root } from '../package/helpers'
 
-const cacheRoot = resolve(v2Root, 'node_modules/.cache/q02-ai-consumer')
-export const appDir = resolve(cacheRoot, 'app')
+const packCacheRoot = resolve(v2Root, 'node_modules/.cache/fitui-pack')
+export const appDir = resolve(consumerCacheRoot, 'runtime-app')
 
 function run(command: string, args: string[], cwd: string, timeout = 200_000): string {
   const result = spawnSync(command, args, {
@@ -48,17 +40,17 @@ export function ensurePacked(): { uiTgz: string; aiTgz: string } {
     }
   }
   // 2) pnpm pack（pnpm 将 publishConfig.exports 与 catalog: 版本应用到 tarball 清单）
-  mkdirSync(cacheRoot, { recursive: true })
-  for (const file of readdirSync(cacheRoot)) {
-    if (file.endsWith('.tgz')) rmSync(resolve(cacheRoot, file))
+  mkdirSync(packCacheRoot, { recursive: true })
+  for (const file of readdirSync(packCacheRoot)) {
+    if (file.endsWith('.tgz')) rmSync(resolve(packCacheRoot, file))
   }
   for (const pkg of ['ui', 'ai']) {
-    run('pnpm', ['pack', '--pack-destination', cacheRoot], resolve(v2Root, 'packages', pkg))
+    run('pnpm', ['pack', '--pack-destination', packCacheRoot], resolve(v2Root, 'packages', pkg))
   }
   const find = (prefix: string): string => {
-    const name = readdirSync(cacheRoot).find((f) => f.startsWith(prefix) && f.endsWith('.tgz'))
-    if (!name) throw new Error(`pnpm pack 未产出 ${prefix}*.tgz（${cacheRoot}）`)
-    return resolve(cacheRoot, name)
+    const name = readdirSync(packCacheRoot).find((f) => f.startsWith(prefix) && f.endsWith('.tgz'))
+    if (!name) throw new Error(`pnpm pack 未产出 ${prefix}*.tgz（${packCacheRoot}）`)
+    return resolve(packCacheRoot, name)
   }
   packed = { uiTgz: find('geniusmanyxh-fit-ui-'), aiTgz: find('geniusmanyxh-fit-ai-') }
   return packed
@@ -73,162 +65,114 @@ const DEFAULT_MAIN = [
   '',
 ].join('\n')
 
+const TSCONFIG = `${JSON.stringify(
+  {
+    compilerOptions: {
+      target: 'ES2022',
+      lib: ['ES2022', 'DOM', 'DOM.Iterable'],
+      module: 'ESNext',
+      moduleResolution: 'bundler',
+      strict: true,
+      skipLibCheck: false,
+      noEmit: true,
+      types: ['vite/client'],
+    },
+    include: ['src'],
+  },
+  null,
+  2,
+)}\n`
+
+const VITE_CONFIG = [
+  "import vue from '@vitejs/plugin-vue'",
+  "import { defineConfig } from 'vite'",
+  '',
+  'export default defineConfig({',
+  '  plugins: [vue()],',
+  "  build: { outDir: 'dist', emptyOutDir: true, minify: false, cssMinify: false },",
+  '})',
+  '',
+].join('\n')
+
+const VITE_AUTO_CONFIG = [
+  "import vue from '@vitejs/plugin-vue'",
+  "import fitVaporPlugin from '@geniusmanyxh/fit-ui/vite'",
+  "import { defineConfig } from 'vite'",
+  '',
+  'export default defineConfig({',
+  '  plugins: [vue(), fitVaporPlugin()],',
+  "  build: { outDir: 'dist', emptyOutDir: true, minify: false, cssMinify: false },",
+  '})',
+  '',
+].join('\n')
+
+const VITE_AUTO_AI_CONFIG = [
+  "import vue from '@vitejs/plugin-vue'",
+  "import fitAiVaporPlugin from '@geniusmanyxh/fit-ai/vite'",
+  "import { defineConfig } from 'vite'",
+  '',
+  'export default defineConfig({',
+  '  plugins: [vue(), fitAiVaporPlugin()],',
+  "  build: { outDir: 'dist', emptyOutDir: true, minify: false, cssMinify: false },",
+  '})',
+  '',
+].join('\n')
+
+const VITE_SIZE_CONFIG = [
+  "import vue from '@vitejs/plugin-vue'",
+  "import { defineConfig } from 'vite'",
+  '',
+  'export default defineConfig({',
+  '  plugins: [vue()],',
+  "  build: { outDir: 'dist', emptyOutDir: true },",
+  '})',
+  '',
+].join('\n')
+
+const INDEX_HTML = [
+  '<!doctype html>',
+  '<html lang="zh-CN">',
+  '  <head><meta charset="UTF-8" /><title>consumer-runtime</title></head>',
+  '  <body>',
+  '    <div id="app"></div>',
+  '    <script type="module" src="/src/main.ts"></script>',
+  '  </body>',
+  '</html>',
+  '',
+].join('\n')
+
 let installed = false
 
 export function ensureInstalled(): void {
   const { uiTgz, aiTgz } = ensurePacked()
   if (installed) return
-  // 3) 独立消费项目（--ignore-workspace 脱离 v2 工作区；版本与 v2 catalog 对齐）
-  mkdirSync(resolve(appDir, 'src'), { recursive: true })
-  const pkgJson = `${JSON.stringify(
-    {
-      name: 'consumer-q02-ai',
-      version: '0.0.0',
-      private: true,
-      type: 'module',
-      dependencies: {
-        '@geniusmanyxh/fit-ui': 'file:./fit-ui.tgz',
-        '@geniusmanyxh/fit-ai': 'file:./fit-ai.tgz',
-        vue: '3.6.0-rc.20',
-      },
-      devDependencies: {
-        '@vitejs/plugin-vue': '6.1.2',
-        typescript: '5.9.3',
-        vite: '8.4.5',
-        'vue-tsc': '3.4.4',
-      },
+  // 独立消费项目（仓库外临时缓存 + --ignore-workspace；版本与 v2 catalog 对齐）
+  ensureConsumerFixture({
+    cacheKey: 'runtime-app',
+    name: 'consumer-u05-runtime',
+    dependencies: {
+      '@geniusmanyxh/fit-ui': 'file:./fit-ui.tgz',
+      '@geniusmanyxh/fit-ai': 'file:./fit-ai.tgz',
+      vue: '3.6.0-rc.20',
     },
-    null,
-    2,
-  )}\n`
-  writeFileSync(resolve(appDir, 'package.json'), pkgJson, 'utf-8')
-  // 场景全部显式子路径导入，不接自动导入插件；minify off 保证类名/标记可检索
-  writeFileSync(
-    resolve(appDir, 'vite.config.ts'),
-    [
-      "import vue from '@vitejs/plugin-vue'",
-      "import { defineConfig } from 'vite'",
-      '',
-      'export default defineConfig({',
-      '  plugins: [vue()],',
-      "  build: { outDir: 'dist', emptyOutDir: true, minify: false, cssMinify: false },",
-      '})',
-      '',
-    ].join('\n'),
-    'utf-8',
-  )
-  // 自动导入场景：包级 Vapor 插件（真实包 /vite 出口）注入组件 import
-  writeFileSync(
-    resolve(appDir, 'vite.auto.config.ts'),
-    [
-      "import vue from '@vitejs/plugin-vue'",
-      "import fitVaporPlugin from '@geniusmanyxh/fit-ui/vite'",
-      "import { defineConfig } from 'vite'",
-      '',
-      'export default defineConfig({',
-      '  plugins: [vue(), fitVaporPlugin()],',
-      "  build: { outDir: 'dist', emptyOutDir: true, minify: false, cssMinify: false },",
-      '})',
-      '',
-    ].join('\n'),
-    'utf-8',
-  )
-  // 自动导入场景（AI）：包级 Vapor 插件（真实包 /vite 出口）注入组件 import
-  writeFileSync(
-    resolve(appDir, 'vite.auto-ai.config.ts'),
-    [
-      "import vue from '@vitejs/plugin-vue'",
-      "import fitAiVaporPlugin from '@geniusmanyxh/fit-ai/vite'",
-      "import { defineConfig } from 'vite'",
-      '',
-      'export default defineConfig({',
-      '  plugins: [vue(), fitAiVaporPlugin()],',
-      "  build: { outDir: 'dist', emptyOutDir: true, minify: false, cssMinify: false },",
-      '})',
-      '',
-    ].join('\n'),
-    'utf-8',
-  )
-  // 体积审计场景：minify/cssMinify 走默认开启（发布口径）
-  writeFileSync(
-    resolve(appDir, 'vite.size.config.ts'),
-    [
-      "import vue from '@vitejs/plugin-vue'",
-      "import { defineConfig } from 'vite'",
-      '',
-      'export default defineConfig({',
-      '  plugins: [vue()],',
-      "  build: { outDir: 'dist', emptyOutDir: true },",
-      '})',
-      '',
-    ].join('\n'),
-    'utf-8',
-  )
-  // 消费侧类型检查（vue-tsc --noEmit）：独立 tsconfig，不 extends 工作区配置
-  writeFileSync(
-    resolve(appDir, 'tsconfig.json'),
-    `${JSON.stringify(
-      {
-        compilerOptions: {
-          target: 'ES2022',
-          lib: ['ES2022', 'DOM', 'DOM.Iterable'],
-          module: 'ESNext',
-          moduleResolution: 'bundler',
-          strict: true,
-          skipLibCheck: false,
-          noEmit: true,
-          types: ['vite/client'],
-        },
-        include: ['src'],
-      },
-      null,
-      2,
-    )}\n`,
-    'utf-8',
-  )
-  writeFileSync(
-    resolve(appDir, 'index.html'),
-    [
-      '<!doctype html>',
-      '<html lang="zh-CN">',
-      '  <head><meta charset="UTF-8" /><title>consumer-q02-ai</title></head>',
-      '  <body>',
-      '    <div id="app"></div>',
-      '    <script type="module" src="/src/main.ts"></script>',
-      '  </body>',
-      '</html>',
-      '',
-    ].join('\n'),
-    'utf-8',
-  )
-  writeFileSync(resolve(appDir, 'src/main.ts'), DEFAULT_MAIN, 'utf-8')
-  cpSync(uiTgz, resolve(appDir, 'fit-ui.tgz'))
-  cpSync(aiTgz, resolve(appDir, 'fit-ai.tgz'))
-  // 双 tgz + package.json 哈希缓存安装结果（devDeps 变化须触发重装）；
-  // tgz 变化须删锁强制重解析（pnpm 信任既有锁文件 integrity）
-  const hash = createHash('sha256')
-    .update(readFileSync(uiTgz))
-    .update(readFileSync(aiTgz))
-    .update(pkgJson)
-    .digest('hex')
-  const marker = resolve(appDir, '.install-marker')
-  if (!existsSync(marker) || readFileSync(marker, 'utf-8') !== hash) {
-    rmSync(resolve(appDir, 'pnpm-lock.yaml'), { force: true })
-    // 消费侧独立安装显式走 npmjs（镜像可能缺 catalog pinned 版本），仅影响缓存目录。
-    // shiki 语法文件量大，Windows 硬链接落盘慢，安装预算放宽到 400s。
-    run(
-      'pnpm',
-      [
-        'install',
-        '--ignore-workspace',
-        '--prefer-offline',
-        '--registry=https://registry.npmjs.org',
-      ],
-      appDir,
-      400_000,
-    )
-    writeFileSync(marker, hash, 'utf-8')
-  }
+    devDependencies: {
+      '@vitejs/plugin-vue': '6.1.2',
+      typescript: '5.9.3',
+      vite: '8.4.5',
+      'vue-tsc': '3.4.4',
+    },
+    files: {
+      'vite.config.ts': VITE_CONFIG,
+      'vite.auto.config.ts': VITE_AUTO_CONFIG,
+      'vite.auto-ai.config.ts': VITE_AUTO_AI_CONFIG,
+      'vite.size.config.ts': VITE_SIZE_CONFIG,
+      'tsconfig.json': TSCONFIG,
+      'index.html': INDEX_HTML,
+      'src/main.ts': DEFAULT_MAIN,
+    },
+    tarballs: { 'fit-ui.tgz': uiTgz, 'fit-ai.tgz': aiTgz },
+    installTimeout: 400_000,
+  })
   installed = true
 }
 
@@ -244,7 +188,7 @@ export interface BuildOutput {
 function collect(dir: string, ext: string, filter?: (file: string) => boolean): string {
   let text = ''
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    const full = join(dir, entry.name)
+    const full = resolve(dir, entry.name)
     if (entry.isDirectory()) text += collect(full, ext, filter)
     else if (entry.name.endsWith(ext) && (!filter || filter(full))) text += readUtf8(full)
   }
