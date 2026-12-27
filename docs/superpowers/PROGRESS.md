@@ -2,7 +2,7 @@
 
 ## 当前阶段（Alpha.2 升级，2026-12-27 起）
 
-**U00 完成（9f57093/46a4cce）→ U01 完成并合并（e2a12dc/409ca25）→ U02 完成并合并（6771a9a）→ U03 派发中**：按负责人方案
+**U00 完成（9f57093/46a4cce）→ U01 完成并合并（e2a12dc/409ca25）→ U02 完成并合并（6771a9a）→ U03 完成并合并（e5a463a）→ U04 派发中**：按负责人方案
 《FitUI 2.0 组件库全面优化升级与后续开发计划》（归档 `docs/superpowers/plans/fitui-2.0-upgrade-plan.md`，
 基准 `625a4a4`）启动 Alpha.2（U00–U05 串行）。U00：ADR-007、任务卡、方案归档、TASKS 状态纠正、
 基线 8 条命令 EXIT=0（`gate-logs/u00-baseline.log`：unit995/package48/treeshake29，覆盖率
@@ -11,7 +11,10 @@ Lead 复跑全绿（`gate-logs/u01-lead-verify.log`：lint/format/typecheck/buil
 评审 ACCEPTED（`reports/U01-review.md`）。U02：`fit2/u02-style-deps`（d745321）生成组件样式依赖图并注入按需样式，
 41 组件组样式消费 + 明暗浏览器验证通过；Lead 复跑全绿（`gate-logs/u02-lead-verify.log`：lint/format/typecheck/build/
 package63/treeshake37/unit995/docs:build/playground:build），评审 ACCEPTED（`reports/U02-review.md`）。
-下一步：建 `.worktrees/u03` → 派发 U03（文档示例复制与检查脚本）。禁推送禁发布禁部署；交付停留本地 `fit2/u00-integration`。
+U03：`fit2/u03-doc-examples`（9bfa707）生成公开示例源码（105 示例）、DemoFrame 展示/复制共用、check-api/check-coverage 修复、
+FitProgress ariaLabel、README 1.x 位置；Lead 复跑全绿（`gate-logs/u03-lead-verify.log`：lint/format/typecheck/build/package88/
+treeshake37/unit995/docs:build/playground:build/check:api/check:coverage），评审 ACCEPTED（`reports/U03-review.md`）。
+下一步：建 `.worktrees/u04` → 派发 U04（Table 状态）。禁推送禁发布禁部署；交付停留本地 `fit2/u00-integration`。
 
 ## 阶段 6 收官（历史）
 

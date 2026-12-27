@@ -11,7 +11,8 @@
 - 基线命令日志 `gate-logs/u00-baseline.log`（退出码逐条记录）。
 - 进度：U00 完成（9f57093/46a4cce）；U01 完成并合并（e2a12dc/409ca25，`reports/U01-review.md` ACCEPTED）；
   U02 完成并合并（6771a9a，`reports/U02-review.md` ACCEPTED，Lead 复跑 `gate-logs/u02-lead-verify.log` 全绿）；
-  U03 派发中（`.worktrees/u03`）。
+  U03 完成并合并（e5a463a，`reports/U03-review.md` ACCEPTED，Lead 复跑 `gate-logs/u03-lead-verify.log` 全绿）；
+  U04 派发中（`.worktrees/u04`）。
 - 禁推送、禁 npm 发布、禁正式 tag、禁部署；不合并至 `dev-vite8`（除非负责人指示）。
 - 恢复必读：本文件 + PROGRESS 当前阶段 + ADR-007 + 任务卡 + 实际 git 状态。
 
