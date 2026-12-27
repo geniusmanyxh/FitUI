@@ -1,6 +1,22 @@
 # HANDOFF — FitUI 2.0 会话交接
 
-## Alpha.2 升级启动（2026-12-27，当前）
+## Alpha.3 工程体系升级（2026-12-27，当前）
+
+- 负责人说「继续」后启动 Alpha.3（E01 CI / E02 覆盖率 / E03 性能 / E04 国际化 / E05 设计系统），串行。
+- 集成分支 `fit2/e00-integration`（从 Alpha.2 验收 tip `157ac0d` 创建），worktree `.worktrees/integration`。
+- 契约 `docs/superpowers/decisions/ADR-008-alpha3-engineering-contracts.md`；任务卡 `tasks/E01.md`–`E05.md`；
+  端口 E01 5134/5386/5396、E02 5135/5387/5397、E03 5136/5388/5398、E04 5137/5389/5399（docs 5358）、
+  E05 5138/5390/5400（docs 5359）。
+- 状态：E01 READY（worktree `.worktrees/e01` 分支 `fit2/e01-ci` 预建，待派发）；E02–E05 BACKLOG。
+- 每任务流程沿用 Alpha.2：crew 线程开发（TDD、两轮评审、报告 `reports/E0X-report.md`）→ Lead 磁盘核验 +
+  复跑关键检查 → `--no-ff` 合并入 `fit2/e00-integration` → `reports/E0X-review.md` → TASKS/PROGRESS/HANDOFF 更新 →
+  下一任务 worktree 从最新 tip 创建。
+- 阶段验收：`pnpm test:coverage`（Statements/Lines ≥95%、Functions ≥97%、Branches ≥90%、公共工具 Lines ≥95%）、
+  `pnpm verify`、`pnpm test:perf`（环境限制如实记录）→ `reports/alpha3-acceptance.md`。
+- 禁推送、禁 npm 发布、禁正式 tag、禁部署；不合并至 `dev-vite8`（除非负责人指示）。
+- 恢复必读：本文件 + PROGRESS 当前阶段 + ADR-008 + 任务卡 + 实际 git 状态。
+
+## Alpha.2 升级（2026-12-27，已完成）
 
 - 负责人交付《FitUI 2.0 组件库全面优化升级与后续开发计划》，归档
   `docs/superpowers/plans/fitui-2.0-upgrade-plan.md`；基准 `dev-vite8` @ `625a4a4`。

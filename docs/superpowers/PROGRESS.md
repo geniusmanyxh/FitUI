@@ -1,6 +1,15 @@
 # PROGRESS — FitUI 2.0 开发进度（Lead 维护）
 
-## 当前阶段（Alpha.2 升级，2026-12-27 起）
+## 当前阶段（Alpha.3 工程体系升级，2026-12-27 起）
+
+**Alpha.3 启动（E01–E05 串行）**：按负责人方案第四章（归档 `docs/superpowers/plans/fitui-2.0-upgrade-plan.md`），
+从 Alpha.2 验收 tip `157ac0d` 创建集成分支 `fit2/e00-integration`（worktree `.worktrees/integration`）。
+契约 `docs/superpowers/decisions/ADR-008-alpha3-engineering-contracts.md`；任务卡 `tasks/E01.md`–`E05.md`；
+端口 E01 5134/5386/5396、E02 5135/5387/5397、E03 5136/5388/5398、E04 5137/5389/5399（docs 5358）、
+E05 5138/5390/5400（docs 5359）。串行顺序 E01（CI）→ E02（覆盖率）→ E03（性能）→ E04（国际化）→ E05（设计系统）。
+状态：E01 READY（worktree 预建，待派发）；E02–E05 BACKLOG。禁推送禁发布禁部署；交付停留本地 `fit2/e00-integration`。
+
+## Alpha.2 升级（2026-12-27，已完成）
 
 **Alpha.2 阶段验收通过（2026-12-27）→ 本地候选 fit-ui 2.0.0-alpha.2 / fit-ai 1.0.0-alpha.2**：按负责人方案
 《FitUI 2.0 组件库全面优化升级与后续开发计划》（归档 `docs/superpowers/plans/fitui-2.0-upgrade-plan.md`，

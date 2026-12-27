@@ -52,6 +52,21 @@
 | U04 | 修复 FitTable 核心状态管理        | fit2/u04-table-state | .worktrees/u04           | U00             | Alpha.2 | ACCEPTED    |
 | U05 | 建立真实发布包消费验收体系        | fit2/u05-consumer    | .worktrees/u05           | U01～U04        | Alpha.2 | ACCEPTED    |
 
+## Alpha.3 工程体系升级任务（2026-12-27 起）
+
+契约：`docs/superpowers/decisions/ADR-008-alpha3-engineering-contracts.md`；集成分支 `fit2/e00-integration`（从 Alpha.2 验收 tip `157ac0d` 创建）。
+
+| ID  | 标题             | 分支                  | Worktree               | 依赖     | 阶段    | 状态    |
+| --- | ---------------- | --------------------- | ---------------------- | -------- | ------- | ------- |
+| E01 | 优化 CI 持续集成 | fit2/e01-ci           | .worktrees/e01         | —        | Alpha.3 | READY   |
+| E02 | 提高测试覆盖质量 | fit2/e02-coverage     | .worktrees/e02         | E01      | Alpha.3 | BACKLOG |
+| E03 | 性能基准制度化   | fit2/e03-perf         | .worktrees/e03         | E01      | Alpha.3 | BACKLOG |
+| E04 | 国际化体系       | fit2/e04-i18n         | .worktrees/e04         | E02、E03 | Alpha.3 | BACKLOG |
+| E05 | 设计系统完善     | fit2/e05-design-system | .worktrees/e05        | E04      | Alpha.3 | BACKLOG |
+
+Alpha.3 按负责人方案采用串行顺序：E01 → E02 → E03 → E04 → E05（设备 worker 单线程；E04/E05 同改组件源码与样式，串行避免冲突）。
+端口分配：E01 5134/5386/5396、E02 5135/5387/5397、E03 5136/5388/5398、E04 5137/5389/5399（docs 5358）、E05 5138/5390/5400（docs 5359）。
+
 批次并行规则：同一批次 ≤3 开发智能体；评审智能体占名额；依赖未满足不派发。
 Alpha.2 按负责人方案采用串行顺序：U00 → U01 → U02 → U03 → U04 → U05。
 每批次集成后 Lead 跑 `pnpm verify` + 受影响模块测试；阶段门槛见计划第十二章与 ADR-007 §5。
