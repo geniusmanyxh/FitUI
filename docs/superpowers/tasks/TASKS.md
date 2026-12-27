@@ -49,7 +49,7 @@
 | U01 | 修复发布包 TypeScript 声明        | fit2/u01-public-types | .worktrees/u01          | U00             | Alpha.2 | ACCEPTED    |
 | U02 | 修复按需样式与依赖关系            | fit2/u02-style-deps  | .worktrees/u02           | U01             | Alpha.2 | ACCEPTED    |
 | U03 | 修复文档示例复制与文档质量检查    | fit2/u03-doc-examples | .worktrees/u03          | U01、U02        | Alpha.2 | ACCEPTED    |
-| U04 | 修复 FitTable 核心状态管理        | fit2/u04-table-state | .worktrees/u04           | U00             | Alpha.2 | BACKLOG     |
+| U04 | 修复 FitTable 核心状态管理        | fit2/u04-table-state | .worktrees/u04           | U00             | Alpha.2 | ACCEPTED    |
 | U05 | 建立真实发布包消费验收体系        | fit2/u05-consumer    | .worktrees/u05           | U01～U04        | Alpha.2 | BACKLOG     |
 
 批次并行规则：同一批次 ≤3 开发智能体；评审智能体占名额；依赖未满足不派发。
