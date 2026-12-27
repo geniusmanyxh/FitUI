@@ -52,7 +52,11 @@ export interface FitTableColumn {
 
 /** FitTable 属性。 */
 export interface FitTableProps {
-  /** 行数据（浅响应式消费，组件内部不做深层 reactive 转换）。 */
+  /**
+   * 行数据（浅响应式消费，组件内部不做深层 reactive 转换）。
+   * 数据刷新须替换数组引用（如 `rows.value = rows.value.map(...)` / `[...rows.value, row]`）；
+   * 深层字段原地修改与 `push()` 不属于支持的数据刷新契约。
+   */
   data?: FitTableRow[]
   /** 列定义。 */
   columns?: FitTableColumn[]
@@ -71,7 +75,8 @@ export interface FitTableProps {
   /** 最大高度（number 归一为 px）：超出滚动、表头 sticky。 */
   maxHeight?: string | number
   /**
-   * 行主键字段名。缺省时按对象身份（WeakMap）生成稳定键并在开发期告警一次；
+   * 行主键字段名。当前行与选中集合均按稳定行键管理：同主键替换行对象后保持高亮/选中，
+   * 选中集合静默更新为最新行引用。缺省时按对象身份（WeakMap）生成稳定键并在开发期告警一次；
    * 不再使用旧版 'id' 默认值与索引兜底（破坏性变更，见迁移报告）。
    */
   rowKey?: string
@@ -83,9 +88,12 @@ export interface FitTableProps {
   loading?: boolean
   /** 加载文案。 */
   loadingText?: string
-  /** 点击行高亮当前行（is-current）。 */
+  /** 点击行高亮当前行（is-current）；非受控模式配合点击行与 setCurrentRow()。 */
   highlightCurrentRow?: boolean
-  /** 受控当前行主键（配合 rowKey；变化时定位当前行）。 */
+  /**
+   * 受控当前行主键（配合 rowKey）。设置后以受控主键为准（点击行与 setCurrentRow 不覆盖）；
+   * 同主键替换对象保持高亮，数据为空不显示、主键再次出现恢复，支持异步加载后定位。
+   */
   currentRowKey?: string | number
   /** 行附加类名：字符串或 ({ row, rowIndex }) => 类名。 */
   rowClassName?: string | ((data: { row: FitTableRow; rowIndex: number }) => string)
@@ -112,11 +120,11 @@ export interface FitTableProps {
 export interface FitTableEmits {
   /** 排序变化（取消排序不发出，旧版契约）。 */
   (e: 'sort', prop: string, order: FitTableSortOrder): void
-  /** 选中集合变化。 */
+  /** 选中集合变化（仅主键集合/顺序变化时发出；同主键数据刷新静默更新引用）。 */
   (e: 'selection-change', selection: FitTableRow[]): void
-  /** 单行勾选变化。 */
+  /** 单行勾选变化（集合未变化时不重复发出；载荷为最新原始行引用）。 */
   (e: 'select', selection: FitTableRow[], row: FitTableRow): void
-  /** 表头全选变化。 */
+  /** 表头全选变化（当前页全选合并/取消仅影响当前页；集合未变化时不重复发出）。 */
   (e: 'select-all', selection: FitTableRow[]): void
   /** 行点击。 */
   (e: 'row-click', row: FitTableRow, index: number): void
@@ -142,12 +150,15 @@ export interface FitTableExpose {
   sort: (prop: string, order: FitTableSortOrder) => void
   /** 清除排序。 */
   clearSort: () => void
-  /** 切换行选中（selected 缺省取反；行不在数据中时忽略）。 */
+  /**
+   * 切换行选中（selected 缺省取反；行不在当前数据中时忽略）。
+   * 重复选中/取消幂等且不重复发事件；禁用行不可新增；单选模式新选择替换旧选择。
+   */
   toggleRowSelection: (row: FitTableRow, selected?: boolean) => void
-  /** 清空选中。 */
+  /** 清空全部选中（含其他页）；集合为空时不发事件。 */
   clearSelection: () => void
-  /** 切换全选。 */
+  /** 切换当前页全选：全选合并当前页可选行，取消全选仅移除当前页并保留其他页选中。 */
   toggleAllSelection: () => void
-  /** 设置当前行（null 清除）。 */
+  /** 设置当前行（null 清除）；受控 currentRowKey 生效时以受控主键为准。 */
   setCurrentRow: (row: FitTableRow | null) => void
 }

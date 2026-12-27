@@ -5,6 +5,7 @@ import { FitCheckbox } from '../checkbox/index'
 import { FitEmpty } from '../empty/index'
 import { FitLoading } from '../loading/index'
 import { createRowKeyResolver } from './row-key'
+import type { FitTableRowKey } from './row-key'
 import type {
   FitTableColumn,
   FitTableEmits,
@@ -46,8 +47,14 @@ const cols = computed<FitTableColumn[]>(() => toRaw(columns) ?? [])
 const rowKeyOf = createRowKeyResolver(() => rowKey)
 
 const sortState = shallowRef<FitTableSortState | null>(null)
-const currentRow = shallowRef<FitTableRow | null>(null)
-const selection = shallowRef<FitTableRow[]>([])
+// 当前行与选中集合均按稳定行键索引：同主键替换行对象后仍能定位/保持选中，
+// 事件载荷始终取最新原始行引用（浅响应式纪律，不做深层转换）。
+const currentKey = shallowRef<FitTableRowKey | null>(null)
+const selectionMap = shallowRef(new Map<FitTableRowKey, FitTableRow>())
+const controlledCurrentKey = computed<FitTableRowKey | null>(() => currentRowKey ?? null)
+const activeCurrentKey = computed<FitTableRowKey | null>(
+  () => controlledCurrentKey.value ?? currentKey.value,
+)
 
 const displayData = computed<FitTableRow[]>(() => {
   const rows = toRaw(data) ?? []
@@ -73,19 +80,6 @@ watch(
   },
   { immediate: true },
 )
-watch(
-  () => currentRowKey,
-  (key) => {
-    if (key === undefined || key === null) {
-      currentRow.value = null
-      return
-    }
-    if (rowKey === undefined) return
-    currentRow.value = displayData.value.find((row) => row[rowKey] === key) ?? null
-  },
-  { immediate: true },
-)
-
 /** number 归一 px，字符串原样透传。 */
 function normalizeSize(value: string | number | undefined): string | undefined {
   if (value === undefined) return undefined
@@ -153,9 +147,12 @@ function indexText(column: FitTableColumn, rowIndex: number): string {
   return String(value)
 }
 function rowClass(row: FitTableRow, rowIndex: number) {
+  const activeKey = activeCurrentKey.value
   return [
     'fit-table__row',
-    { 'is-current': highlightCurrentRow && currentRow.value === row },
+    {
+      'is-current': highlightCurrentRow && activeKey !== null && rowKeyOf(row) === activeKey,
+    },
     typeof rowClassName === 'string' ? rowClassName : rowClassName?.({ row, rowIndex }),
   ]
 }
@@ -208,70 +205,110 @@ function onHeaderClick(column: FitTableColumn, event: MouseEvent) {
   onSort(column)
 }
 
-/* ---------- 选择（rowKey 匹配，选中集合 shallowRef 整体替换） ---------- */
+/* ---------- 选择（按行键索引的 Map，保留原始行对象作为事件载荷） ---------- */
 const selectionColumn = computed(() => cols.value.find((column) => column.type === 'selection'))
 function isRowSelectable(row: FitTableRow, rowIndex: number): boolean {
   return selectionColumn.value?.selectable?.(row, rowIndex) ?? true
 }
 function isSelected(row: FitTableRow): boolean {
-  const key = rowKeyOf(row)
-  return selection.value.some((item) => rowKeyOf(item) === key)
+  return selectionMap.value.has(rowKeyOf(row))
 }
 const selectableRows = computed(() => displayData.value.filter(isRowSelectable))
-const allSelected = computed(
-  () => selectableRows.value.length > 0 && selectableRows.value.every(isSelected),
-)
-const someSelected = computed(() => !allSelected.value && selectableRows.value.some(isSelected))
+const allSelected = computed(() => {
+  const rows = selectableRows.value
+  if (rows.length === 0) return false
+  const map = selectionMap.value
+  return rows.every((row) => map.has(rowKeyOf(row)))
+})
+const someSelected = computed(() => {
+  if (allSelected.value) return false
+  const map = selectionMap.value
+  return selectableRows.value.some((row) => map.has(rowKeyOf(row)))
+})
 
-/** 无变化不 emit；有变化整体替换并广播 selection-change。 */
-function applySelection(next: FitTableRow[]): boolean {
-  const prev = selection.value
-  if (
-    prev.length === next.length &&
-    prev.every((item, i) => rowKeyOf(item) === rowKeyOf(next[i]!))
-  ) {
-    return false
+/** 仅行内容刷新（主键集合不变）时静默更新选中行对象引用，不触发任何选择事件。 */
+function syncSelectionReferences(rows: FitTableRow[]) {
+  const current = selectionMap.value
+  if (current.size === 0) return
+  let next: Map<FitTableRowKey, FitTableRow> | null = null
+  for (const row of rows) {
+    const key = rowKeyOf(row)
+    if (!current.has(key) || current.get(key) === row) continue
+    if (next === null) next = new Map(current)
+    next.set(key, row)
   }
-  selection.value = next
-  emit('selection-change', [...next])
+  if (next !== null) selectionMap.value = next
+}
+watch(displayData, syncSelectionReferences, { flush: 'sync' })
+
+function sameSelectionKeys(
+  a: Map<FitTableRowKey, FitTableRow>,
+  b: Map<FitTableRowKey, FitTableRow>,
+): boolean {
+  if (a.size !== b.size) return false
+  const iterA = a.keys()
+  const iterB = b.keys()
+  for (;;) {
+    const nextA = iterA.next()
+    const nextB = iterB.next()
+    if (nextA.done || nextB.done) return nextA.done === nextB.done
+    if (nextA.value !== nextB.value) return false
+  }
+}
+
+/** 主键集合/顺序变化才广播 selection-change；引用刷新由 syncSelectionReferences 静默完成。 */
+function applySelection(next: Map<FitTableRowKey, FitTableRow>): boolean {
+  if (sameSelectionKeys(selectionMap.value, next)) return false
+  selectionMap.value = next
+  emit('selection-change', [...next.values()])
   return true
 }
 
 function toggleRowSelection(row: FitTableRow, selected?: boolean) {
   const key = rowKeyOf(row)
-  const target = displayData.value.find((item) => rowKeyOf(item) === key)
-  if (!target) return
-  const has = isSelected(target)
+  const rows = displayData.value
+  const index = rows.findIndex((item) => rowKeyOf(item) === key)
+  if (index < 0) return
+  const target = rows[index]!
+  const current = selectionMap.value
+  const has = current.has(key)
   const next = selected ?? !has
+  if (next === has) return
+  if (next && !isRowSelectable(target, index)) return
   const single = selectionColumn.value?.multiple === false
-  const nextSelection = single
-    ? next
-      ? [target]
-      : has
-        ? []
-        : selection.value
-    : next
-      ? [...selection.value, target]
-      : selection.value.filter((item) => rowKeyOf(item) !== key)
-  if (applySelection(nextSelection)) emit('select', [...nextSelection], target)
+  let nextMap: Map<FitTableRowKey, FitTableRow>
+  if (single) {
+    nextMap = next ? new Map([[key, target]]) : new Map()
+  } else {
+    nextMap = new Map(current)
+    if (next) nextMap.set(key, target)
+    else nextMap.delete(key)
+  }
+  if (applySelection(nextMap)) emit('select', [...nextMap.values()], target)
 }
 
 function toggleAllSelection() {
-  const next = allSelected.value ? [] : [...selectableRows.value]
-  if (applySelection(next)) emit('select-all', [...next])
+  const next = new Map(selectionMap.value)
+  if (allSelected.value) {
+    for (const row of displayData.value) next.delete(rowKeyOf(row))
+  } else {
+    for (const row of selectableRows.value) next.set(rowKeyOf(row), row)
+  }
+  if (applySelection(next)) emit('select-all', [...next.values()])
 }
 
 function clearSelection() {
-  applySelection([])
+  applySelection(new Map())
 }
 
 /* ---------- 行交互 ---------- */
 function onRowClick(row: FitTableRow, rowIndex: number) {
-  currentRow.value = row
+  if (controlledCurrentKey.value === null) currentKey.value = rowKeyOf(row)
   emit('row-click', row, rowIndex)
 }
 function setCurrentRow(row: FitTableRow | null) {
-  currentRow.value = row
+  if (controlledCurrentKey.value !== null) return
+  currentKey.value = row ? rowKeyOf(row) : null
 }
 
 defineExpose({

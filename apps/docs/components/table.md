@@ -1,9 +1,9 @@
 # FitTable 表格
 
 表格用于展示结构化行列数据。FitTable 基于原生 `<table>` 语义，提供稳定 rowKey、单列排序、
-选择列（单选/多选 + 表头全选半选）、合并单元格、合计行、斑马纹/边框/尺寸、固定高度滚动，
-以及空态（FitEmpty）与加载态（FitLoading）。数据按浅响应式消费，组件内部不做整份数据的
-深层 reactive 转换；分页切片由外层完成（见「与分页组合」）。
+当前行高亮、选择列（单选/多选 + 表头全选半选）、合并单元格、合计行、斑马纹/边框/尺寸、
+固定高度滚动，以及空态（FitEmpty）与加载态（FitLoading）。数据按浅响应式消费，组件内部不做
+整份数据的深层 reactive 转换（见「数据更新契约」）；分页切片由外层完成（见「与分页组合」）。
 
 ## 安装及导入
 
@@ -26,14 +26,61 @@ import '@geniusmanyxh/fit-ui/style'
 缺省时按对象身份生成稳定键并在开发期告警一次（不再使用旧版 `'id'` 默认值与索引兜底，
 属破坏性变更，建议始终显式传入）。`stripe` / `border` / `size` / `showHeader` 控制外观。
 
+## 数据更新契约
+
+FitTable 以浅响应式消费 `data`：内部状态使用 `shallowRef`，通过**替换数组引用**触发更新，
+不做整份数据的深层 reactive 转换，事件载荷保留原始行/列引用。推荐业务写法：
+
+```ts
+import { shallowRef } from 'vue'
+
+const rows = shallowRef<Order[]>([])
+
+function updateOrder(updated: Order) {
+  rows.value = rows.value.map((row) => (row.id === updated.id ? updated : row))
+}
+
+function addOrder(order: Order) {
+  rows.value = [...rows.value, order]
+}
+```
+
+- 支持：`rows.value = rows.value.map(...)`、`rows.value = [...rows.value, row]`、整体替换数组。
+- 不支持：深层字段原地修改（如 `rows.value[0].name = '新值'`）与 `rows.value.push(row)`——
+  它们不会触发浅响应式更新，不属于当前支持的数据刷新契约。
+- 当前行与选中集合按稳定行键（`rowKey`）管理：同主键替换为新对象后高亮/选中保持，
+  选中集合静默更新为最新行引用（不重复发出选择事件），后续事件载荷返回最新原始对象。
+- 仅行内容刷新且主键集合不变时静默更新引用；业务切换查询条件时，由业务调用
+  `clearSelection()` 明确重置选择范围。
+
+## 当前行
+
+- 非受控模式：开启 `highlightCurrentRow` 后，点击行或调用 `setCurrentRow(row)` 高亮当前行
+  （`is-current`），`setCurrentRow(null)` 清除。
+- 受控模式：传入 `currentRowKey`（配合 `rowKey`）后以受控主键为准，点击行与 `setCurrentRow()`
+  不覆盖受控高亮；同主键替换行对象后保持高亮；数据暂时为空时不显示，主键再次出现后恢复；
+  异步加载数据后自动定位。
+- 未提供 `rowKey` 时回退为对象身份键（WeakMap）并在开发期告警一次：同一对象重排保持高亮，
+  替换为新对象后不再匹配。
+
 ## 选择列
 
 <DemoFrame demo="core/table/selection" title="单选 / 多选与表头全选" />
 
 列定义 `type: 'selection'` 渲染选择列：多选时表头为全选 FitCheckbox（部分选中呈
 indeterminate 半选）；`multiple: false` 为单选（选中替换，表头无全选框）。
-`selectable(row, index)` 返回 false 的行禁用勾选且不参与全选。选中集合经
-`selection-change` 广播，载荷为原始行引用数组。
+`selectable(row, index)` 返回 false 的行禁用勾选且不参与全选，用户点击与命令式
+`toggleRowSelection` 均不可新增该行。
+
+选中集合按行键索引并保留原始行对象作为事件载荷：
+
+- 连续两次选中同一行仅保留一条记录；连续两次取消同一行第二次不触发事件；集合未变化时不重复
+  发出 `selection-change`、`select` 或 `select-all`。
+- 同主键数据刷新时静默更新为最新行引用（不重复发事件），后续事件返回最新原始对象。
+- 切换分页保留其他页选中记录；当前页全选合并当前页可选行；当前页取消全选仅移除当前页，
+  保留其他页已选记录；`clearSelection()` 清空全部选择（含其他页）。
+- 单选模式新选择替换旧选择。
+- 业务切换查询条件时，由业务调用 `clearSelection()` 明确重置选择范围。
 
 ## 排序、合并单元格与合计行
 
@@ -55,6 +102,7 @@ indeterminate 半选）；`multiple: false` 为单选（选中替换，表头无
 FitTable 不内置分页数据源：外层以 `currentPage` / `pageSize` 计算切片传入 `data`，
 FitPagination 经 `v-model:current-page` / `v-model:page-size` 受控。
 旧版内置分页假设的用法属破坏性变更，迁移时把切片逻辑上移。
+选择集合按 `rowKey` 跨页保留；切换查询条件时调用 `clearSelection()` 重置选择范围。
 
 ## 实时 Props 调试
 
@@ -71,30 +119,30 @@ FitPagination 经 `v-model:current-page` / `v-model:page-size` 受控。
 
 ## Props
 
-| 属性                | 说明                                                    | 类型                                                               | 默认值       |
-| ------------------- | ------------------------------------------------------- | ------------------------------------------------------------------ | ------------ |
-| data                | 行数据（浅响应式消费）                                  | `FitTableRow[]`（`Record<string, unknown>[]`）                     | —            |
-| columns             | 列定义                                                  | `FitTableColumn[]`                                                 | —            |
-| rowKey              | 行主键字段名；缺省按对象身份生成稳定键并开发期告警一次  | `string`                                                           | —            |
-| size                | 尺寸档位                                                | `'sm' \| 'md' \| 'lg'`                                             | `'md'`       |
-| stripe              | 斑马纹（偶数行底色）                                    | `boolean`                                                          | `false`      |
-| border              | 纵向边框（单元格分隔线 + 外框圆角）                     | `boolean`                                                          | `false`      |
-| fit                 | 固定表格布局（`table-layout: fixed`，列宽严格按 width） | `boolean`                                                          | `false`      |
-| showHeader          | 是否显示表头                                            | `boolean`                                                          | `true`       |
-| height              | 固定高度（number 归一 px）：表体滚动、表头 sticky       | `string \| number`                                                 | —            |
-| maxHeight           | 最大高度（number 归一 px）：超出滚动、表头 sticky       | `string \| number`                                                 | —            |
-| defaultSort         | 初始排序状态（变化时同步应用）                          | `{ prop: string; order: 'ascending' \| 'descending' }`             | —            |
-| emptyText           | 空数据文案                                              | `string`                                                           | `'暂无数据'` |
-| loading             | 加载态（FitLoading 覆盖容器）                           | `boolean`                                                          | `false`      |
-| loadingText         | 加载文案                                                | `string`                                                           | —            |
-| highlightCurrentRow | 点击行高亮当前行（`is-current`）                        | `boolean`                                                          | `false`      |
-| currentRowKey       | 受控当前行主键（配合 rowKey）                           | `string \| number`                                                 | —            |
-| rowClassName        | 行附加类名                                              | `string \| (({ row, rowIndex }) => string)`                        | —            |
-| rowStyle            | 行内联样式                                              | `object \| (({ row, rowIndex }) => object)`                        | —            |
-| showSummary         | 显示合计行（仅有数据时渲染）                            | `boolean`                                                          | `false`      |
-| sumText             | 合计行首列文案                                          | `string`                                                           | `'合计'`     |
-| summaryMethod       | 合计方法：返回按列索引取值的数组（首列被 sumText 覆盖） | `({ columns, data }) => (string \| number)[]`                      | —            |
-| spanMethod          | 合并单元格：返回元组/对象；0 值单元格隐藏               | `({ row, column, rowIndex, columnIndex }) => FitTableSpan \| null` | —            |
+| 属性                | 说明                                                                                    | 类型                                                               | 默认值       |
+| ------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | ------------ |
+| data                | 行数据（浅响应式消费，替换数组引用触发更新）                                            | `FitTableRow[]`（`Record<string, unknown>[]`）                     | —            |
+| columns             | 列定义                                                                                  | `FitTableColumn[]`                                                 | —            |
+| rowKey              | 行主键字段名；当前行与选中集合按稳定行键管理；缺省按对象身份生成稳定键并开发期告警一次  | `string`                                                           | —            |
+| size                | 尺寸档位                                                                                | `'sm' \| 'md' \| 'lg'`                                             | `'md'`       |
+| stripe              | 斑马纹（偶数行底色）                                                                    | `boolean`                                                          | `false`      |
+| border              | 纵向边框（单元格分隔线 + 外框圆角）                                                     | `boolean`                                                          | `false`      |
+| fit                 | 固定表格布局（`table-layout: fixed`，列宽严格按 width）                                 | `boolean`                                                          | `false`      |
+| showHeader          | 是否显示表头                                                                            | `boolean`                                                          | `true`       |
+| height              | 固定高度（number 归一 px）：表体滚动、表头 sticky                                       | `string \| number`                                                 | —            |
+| maxHeight           | 最大高度（number 归一 px）：超出滚动、表头 sticky                                       | `string \| number`                                                 | —            |
+| defaultSort         | 初始排序状态（变化时同步应用）                                                          | `{ prop: string; order: 'ascending' \| 'descending' }`             | —            |
+| emptyText           | 空数据文案                                                                              | `string`                                                           | `'暂无数据'` |
+| loading             | 加载态（FitLoading 覆盖容器）                                                           | `boolean`                                                          | `false`      |
+| loadingText         | 加载文案                                                                                | `string`                                                           | —            |
+| highlightCurrentRow | 点击行高亮当前行（`is-current`）；非受控模式配合 `setCurrentRow()`                      | `boolean`                                                          | `false`      |
+| currentRowKey       | 受控当前行主键（配合 rowKey；以受控主键为准，同主键刷新保持、数据为空不显示、再现恢复） | `string \| number`                                                 | —            |
+| rowClassName        | 行附加类名                                                                              | `string \| (({ row, rowIndex }) => string)`                        | —            |
+| rowStyle            | 行内联样式                                                                              | `object \| (({ row, rowIndex }) => object)`                        | —            |
+| showSummary         | 显示合计行（仅有数据时渲染）                                                            | `boolean`                                                          | `false`      |
+| sumText             | 合计行首列文案                                                                          | `string`                                                           | `'合计'`     |
+| summaryMethod       | 合计方法：返回按列索引取值的数组（首列被 sumText 覆盖）                                 | `({ columns, data }) => (string \| number)[]`                      | —            |
+| spanMethod          | 合并单元格：返回元组/对象；0 值单元格隐藏                                               | `({ row, column, rowIndex, columnIndex }) => FitTableSpan \| null` | —            |
 
 ### FitTableColumn
 
@@ -113,17 +161,17 @@ FitPagination 经 `v-model:current-page` / `v-model:page-size` 受控。
 
 ## Events
 
-| 事件             | 说明                                 | 回调参数                                       |
-| ---------------- | ------------------------------------ | ---------------------------------------------- |
-| sort             | 排序变化（取消排序不发出，旧版契约） | `(prop: string, order: FitTableSortOrder)`     |
-| selection-change | 选中集合变化                         | `(selection: FitTableRow[])`                   |
-| select           | 单行勾选变化                         | `(selection: FitTableRow[], row: FitTableRow)` |
-| select-all       | 表头全选变化                         | `(selection: FitTableRow[])`                   |
-| row-click        | 行点击                               | `(row, index)`                                 |
-| row-dblclick     | 行双击                               | `(row, index)`                                 |
-| row-contextmenu  | 行右键菜单                           | `(row, column, event)`                         |
-| header-click     | 表头点击                             | `(column, event)`                              |
-| cell-click       | 单元格点击                           | `(row, column, value, event)`                  |
+| 事件             | 说明                                                              | 回调参数                                       |
+| ---------------- | ----------------------------------------------------------------- | ---------------------------------------------- |
+| sort             | 排序变化（取消排序不发出，旧版契约）                              | `(prop: string, order: FitTableSortOrder)`     |
+| selection-change | 选中集合变化（仅主键集合/顺序变化时发出；同主键刷新静默更新引用） | `(selection: FitTableRow[])`                   |
+| select           | 单行勾选变化（集合未变化不重复发出；载荷为最新原始行引用）        | `(selection: FitTableRow[], row: FitTableRow)` |
+| select-all       | 表头全选变化（当前页全选合并/取消仅影响当前页）                   | `(selection: FitTableRow[])`                   |
+| row-click        | 行点击                                                            | `(row, index)`                                 |
+| row-dblclick     | 行双击                                                            | `(row, index)`                                 |
+| row-contextmenu  | 行右键菜单                                                        | `(row, column, event)`                         |
+| header-click     | 表头点击                                                          | `(column, event)`                              |
+| cell-click       | 单元格点击                                                        | `(row, column, value, event)`                  |
 
 ## Slots
 
@@ -136,14 +184,14 @@ FitPagination 经 `v-model:current-page` / `v-model:page-size` 受控。
 
 ## Exposes
 
-| 方法                               | 说明                                         |
-| ---------------------------------- | -------------------------------------------- |
-| sort(prop, order)                  | 设置单列排序（命令式入口，不重复 emit sort） |
-| clearSort()                        | 清除排序                                     |
-| toggleRowSelection(row, selected?) | 切换行选中（缺省取反；行不在数据中时忽略）   |
-| clearSelection()                   | 清空选中                                     |
-| toggleAllSelection()               | 切换全选                                     |
-| setCurrentRow(row \| null)         | 设置当前行（null 清除）                      |
+| 方法                               | 说明                                                                       |
+| ---------------------------------- | -------------------------------------------------------------------------- |
+| sort(prop, order)                  | 设置单列排序（命令式入口，不重复 emit sort）                               |
+| clearSort()                        | 清除排序                                                                   |
+| toggleRowSelection(row, selected?) | 切换行选中（缺省取反；行不在当前数据中忽略；禁用行不可新增；重复调用幂等） |
+| clearSelection()                   | 清空全部选中（含其他页）                                                   |
+| toggleAllSelection()               | 切换当前页全选（全选合并当前页可选行；取消仅移除当前页，保留其他页）       |
+| setCurrentRow(row \| null)         | 设置当前行（null 清除；受控 currentRowKey 生效时以受控主键为准）           |
 
 ## CSS Variables
 
@@ -175,9 +223,10 @@ FitPagination 经 `v-model:current-page` / `v-model:page-size` 受控。
 
 - 组件为纯 Vapor SFC（`<script setup lang="ts" vapor>`），应用须使用 `createVaporApp()`。
 - 浅响应式纪律：内部状态一律 `shallowRef`，`data` / `columns` 经 `toRaw` 剥代理消费，
-  事件载荷为原始行/列引用；排序仅复制数组排序，不改动源数据。
-- 稳定 rowKey：缺省时以 WeakMap 按对象身份分配键（同对象重排不销毁重建行），
-  开发期告警一次提示显式传入 `rowKey`。
+  事件载荷为原始行/列引用；排序仅复制数组排序，不改动源数据。数据刷新须替换数组引用，
+  深层字段原地修改与 `push()` 不属于支持的数据刷新契约（见「数据更新契约」）。
+- 稳定 rowKey：当前行与选中集合按稳定行键管理；缺省时以 WeakMap 按对象身份分配键
+  （同对象重排不销毁重建行），开发期告警一次提示显式传入 `rowKey`。
 
 ## 源码链接
 
