@@ -173,6 +173,26 @@ export interface FitBreadcrumbLocaleMessages {
   ariaLabel: string
 }
 
+/** 日期选择器文案。 */
+export interface FitDatePickerLocaleMessages {
+  /** 占位文本。 */
+  placeholder: string
+  /** 清空按钮无障碍名称。 */
+  clear: string
+  /** 上一月按钮无障碍名称。 */
+  prevMonth: string
+  /** 下一月按钮无障碍名称。 */
+  nextMonth: string
+  /** 浮层对话框无障碍名称。 */
+  dialogLabel: string
+  /** 月份标题（如 2026年12月 / December 2026）。 */
+  monthLabel: (year: number, month: number) => string
+  /** 日期按钮无障碍名称（如 2026年12月1日 / 12/1/2026）。 */
+  dayLabel: (year: number, month: number, day: number) => string
+  /** 星期标题（周一起始，7 项）。 */
+  weekdays: string[]
+}
+
 /** 代码块文案。 */
 export interface FitCodeBlockLocaleMessages {
   /** 默认标题。 */
@@ -206,7 +226,23 @@ export interface FitLocaleMessages {
   progress: FitProgressLocaleMessages
   breadcrumb: FitBreadcrumbLocaleMessages
   codeBlock: FitCodeBlockLocaleMessages
+  datePicker: FitDatePickerLocaleMessages
 }
+
+const EN_MONTH_NAMES = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+] as const
 
 /** 简体中文文案（默认语言）。 */
 export const zhCNLocaleMessages: FitLocaleMessages = {
@@ -279,6 +315,16 @@ export const zhCNLocaleMessages: FitLocaleMessages = {
     copy: '复制代码',
     copied: '已复制',
     copyFailed: '复制失败',
+  },
+  datePicker: {
+    placeholder: '请选择日期',
+    clear: '清空',
+    prevMonth: '上一月',
+    nextMonth: '下一月',
+    dialogLabel: '选择日期',
+    monthLabel: (year, month) => `${year}年${month}月`,
+    dayLabel: (year, month, day) => `${year}年${month}月${day}日`,
+    weekdays: ['一', '二', '三', '四', '五', '六', '日'],
   },
 }
 
@@ -353,6 +399,16 @@ export const enUSLocaleMessages: FitLocaleMessages = {
     copy: 'Copy code',
     copied: 'Copied',
     copyFailed: 'Copy failed',
+  },
+  datePicker: {
+    placeholder: 'Select date',
+    clear: 'Clear',
+    prevMonth: 'Previous month',
+    nextMonth: 'Next month',
+    dialogLabel: 'Choose date',
+    monthLabel: (year, month) => `${EN_MONTH_NAMES[month - 1] ?? month} ${year}`,
+    dayLabel: (year, month, day) => `${month}/${day}/${year}`,
+    weekdays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
   },
 }
 

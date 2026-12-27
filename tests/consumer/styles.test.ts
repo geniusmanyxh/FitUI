@@ -1,4 +1,4 @@
-// U05 真实发布包样式产物验收：41 组组件（UI 35 + AI 6）按需样式、依赖顺序、
+// U05 真实发布包样式产物验收：42 组组件（UI 36 + AI 6）按需样式、依赖顺序、
 // 公共主题、全量/按需入口与 tarball 清单完整性；与 style-consumption / style-browser 互补。
 import { existsSync, readdirSync, statSync } from 'node:fs'
 import { join, resolve } from 'node:path'
@@ -80,13 +80,13 @@ describe('真实发布包样式产物（tarball 独立消费）', () => {
     }
   })
 
-  it('41 组组件（UI 35 + AI 6）样式产物齐全且与依赖图一致', () => {
+  it('42 组组件（UI 36 + AI 6）样式产物齐全且与依赖图一致', () => {
     ensureInstalled()
     for (const kind of ['ui', 'ai'] as const) {
       const manifest = loadManifest(kind)
       const graph = loadGraph(kind)
       const dist = installedDist(kind)
-      expect(manifest.components.length, `${kind} 组件组数量`).toBe(kind === 'ui' ? 35 : 6)
+      expect(manifest.components.length, `${kind} 组件组数量`).toBe(kind === 'ui' ? 36 : 6)
       expect(graph.components.map((node) => node.dir).sort()).toEqual(
         manifest.components.map((component) => component.dir).sort(),
       )

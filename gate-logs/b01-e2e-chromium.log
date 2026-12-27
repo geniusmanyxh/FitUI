@@ -1,0 +1,32 @@
+[WebServer] (node:15400) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:41880) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] docs 构建完成，用时 4.8s
+(node:25124) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+Running 16 tests using 1 worker
+
+(node:63832) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium-desktop-1440] › ..\..\tests\e2e\components\b01.spec.ts:16:1 › DatePicker：点击打开、选择日期、关闭并回显 (2.3s)
+  ok  2 [chromium-desktop-1440] › ..\..\tests\e2e\components\b01.spec.ts:50:1 › DatePicker：键盘导航（方向键/PageUp/PageDown/Home/End/Enter/Escape）与焦点还原 (1.2s)
+  ok  3 [chromium-desktop-1440] › ..\..\tests\e2e\components\b01.spec.ts:99:1 › DatePicker：清空、快捷选择与 v-model:open 受控 (701ms)
+  ok  4 [chromium-desktop-1440] › ..\..\tests\e2e\components\b01.spec.ts:129:1 › DatePicker：禁用日期与 min/max 边界不可选 (456ms)
+  ok  5 [chromium-desktop-1440] › ..\..\tests\e2e\components\b01.spec.ts:154:1 › DatePicker：状态类与表单校验联动 (1.0s)
+  ok  6 [chromium-desktop-1440] › ..\..\tests\e2e\components\b01.spec.ts:185:1 › DatePicker：暗色主题浮层继承 data-fit-theme 与真实配色切换 (1.2s)
+  ok  7 [chromium-desktop-1440] › ..\..\tests\e2e\components\b01.spec.ts:200:1 › DatePicker：浮层不超出视口且日期格满足触控尺寸 (845ms)
+  ok  8 [chromium-desktop-1440] › ..\..\tests\e2e\components\b01.spec.ts:218:1 › DatePicker：外部点击关闭与 Tab 焦点圈定 (1.0s)
+(node:26920) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  9 [chromium-mobile-390] › ..\..\tests\e2e\components\b01.spec.ts:16:1 › DatePicker：点击打开、选择日期、关闭并回显 (1.6s)
+  ok 10 [chromium-mobile-390] › ..\..\tests\e2e\components\b01.spec.ts:50:1 › DatePicker：键盘导航（方向键/PageUp/PageDown/Home/End/Enter/Escape）与焦点还原 (793ms)
+  ok 11 [chromium-mobile-390] › ..\..\tests\e2e\components\b01.spec.ts:99:1 › DatePicker：清空、快捷选择与 v-model:open 受控 (581ms)
+  ok 12 [chromium-mobile-390] › ..\..\tests\e2e\components\b01.spec.ts:129:1 › DatePicker：禁用日期与 min/max 边界不可选 (380ms)
+  ok 13 [chromium-mobile-390] › ..\..\tests\e2e\components\b01.spec.ts:154:1 › DatePicker：状态类与表单校验联动 (513ms)
+  ok 14 [chromium-mobile-390] › ..\..\tests\e2e\components\b01.spec.ts:185:1 › DatePicker：暗色主题浮层继承 data-fit-theme 与真实配色切换 (550ms)
+  ok 15 [chromium-mobile-390] › ..\..\tests\e2e\components\b01.spec.ts:200:1 › DatePicker：浮层不超出视口且日期格满足触控尺寸 (332ms)
+  ok 16 [chromium-mobile-390] › ..\..\tests\e2e\components\b01.spec.ts:218:1 › DatePicker：外部点击关闭与 Tab 焦点圈定 (364ms)
+
+  16 passed (26.3s)

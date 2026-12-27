@@ -91,6 +91,18 @@ describe('FitUI 文案字典', () => {
       copied: '已复制',
       copyFailed: '复制失败',
     })
+    expect(zh.datePicker).toEqual({
+      placeholder: '请选择日期',
+      clear: '清空',
+      prevMonth: '上一月',
+      nextMonth: '下一月',
+      dialogLabel: '选择日期',
+      monthLabel: zh.datePicker.monthLabel,
+      dayLabel: zh.datePicker.dayLabel,
+      weekdays: ['一', '二', '三', '四', '五', '六', '日'],
+    })
+    expect(zh.datePicker.monthLabel(2026, 12)).toBe('2026年12月')
+    expect(zh.datePicker.dayLabel(2026, 12, 1)).toBe('2026年12月1日')
   })
 
   it('en-US 文案完整且插值正确（含单复数）', () => {
@@ -150,6 +162,19 @@ describe('FitUI 文案字典', () => {
       copied: 'Copied',
       copyFailed: 'Copy failed',
     })
+    expect(en.datePicker).toEqual({
+      placeholder: 'Select date',
+      clear: 'Clear',
+      prevMonth: 'Previous month',
+      nextMonth: 'Next month',
+      dialogLabel: 'Choose date',
+      monthLabel: en.datePicker.monthLabel,
+      dayLabel: en.datePicker.dayLabel,
+      weekdays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+    })
+    expect(en.datePicker.monthLabel(2026, 12)).toBe('December 2026')
+    expect(en.datePicker.monthLabel(2026, 1)).toBe('January 2026')
+    expect(en.datePicker.dayLabel(2026, 12, 1)).toBe('12/1/2026')
   })
 
   it('字典内全部插值函数可调用且返回非空字符串', () => {

@@ -78,6 +78,14 @@
         "status": "stable"
       },
       {
+        "name": "FitDatePicker",
+        "dir": "date-picker",
+        "docs": "components/date-picker",
+        "description": "日期选择器：受控 v-model（YYYY-MM-DD 本地日期）、禁用日期与边界、快捷选择、清空与日历键盘模式",
+        "examples": ["basic", "features", "states"],
+        "status": "stable"
+      },
+      {
         "name": "FitForm",
         "dir": "form",
         "docs": "components/form",
