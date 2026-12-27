@@ -62,7 +62,7 @@
 | E02 | 提高测试覆盖质量 | fit2/e02-coverage     | .worktrees/e02         | E01      | Alpha.3 | ACCEPTED |
 | E03 | 性能基准制度化   | fit2/e03-perf         | .worktrees/e03         | E01      | Alpha.3 | ACCEPTED |
 | E04 | 国际化体系       | fit2/e04-i18n         | .worktrees/e04         | E02、E03 | Alpha.3 | ACCEPTED |
-| E05 | 设计系统完善     | fit2/e05-design-system | .worktrees/e05        | E04      | Alpha.3 | BACKLOG |
+| E05 | 设计系统完善     | fit2/e05-design-system | .worktrees/e05        | E04      | Alpha.3 | IN_PROGRESS |
 
 Alpha.3 按负责人方案采用串行顺序：E01 → E02 → E03 → E04 → E05（设备 worker 单线程；E04/E05 同改组件源码与样式，串行避免冲突）。
 端口分配：E01 5134/5386/5396、E02 5135/5387/5397、E03 5136/5388/5398、E04 5137/5389/5399（docs 5358）、E05 5138/5390/5400（docs 5359）。
