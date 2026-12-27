@@ -138,7 +138,7 @@ pnpm exec vitest run --config tests/perf/vitest.config.ts
 **未运行项（如实记录）**：
 
 - `node apps/benchmark/run.mjs --legacy`：退出 1，提示「未找到 1.x 预构建产物 packages/fit-ui/dist/es」；主工作区当前无 1.x dist，属环境限制。legacy 别名逻辑仅重构进 `runner-lib.mjs`，口径未改。
-- 全量 `pnpm test:consumer`（约 2–7 分钟）：未跑；已跑 `pnpm test:package`（93 用例）与 `tests/consumer/fixture.test.ts`（6 用例）覆盖消费夹具真实安装/清理路径。
+- 全量 `pnpm test:consumer`（约 2–7 分钟）：本轮未跑；第一版已跑 `tests/consumer/fixture.test.ts`（6 用例），本轮已跑 `pnpm test:package`（93 用例）覆盖消费夹具真实安装/清理路径。
 - `pnpm test:treeshake`：未跑；本次未改 `packages/**`、依赖或构建配置，无体积/摇树影响。
 - Lead 复跑（第一版交付）已确认其余 13 项门禁全绿（含 `test:treeshake` 37、`test:consumer` 35、docs 构建/check:api/check:coverage）；本轮修改仅涉及 `apps/benchmark/`、`tests/perf/` 与报告，未触及这些路径，未重复运行。
 
@@ -197,7 +197,7 @@ git show 61bab50:tests/perf/baseline.json | sha256sum   => 86babe381cc996e139ba8
 **稳定性与门槛依据**：
 
 - 局部负载对照：每个正式样本前后各执行一次确定性 DOM 表格（100 行 × 5 列）+ JS 循环（25 万次）对照函数（不依赖 FitUI 组件，避免掩盖组件回归）；取前后两次对照的较小值作为该样本局部对照（忽略单侧瞬时 GC/调度尖峰；整机持续变慢时前后对照同时变慢）；归一化样本 = 样本耗时 / 局部对照耗时，守卫比较归一化最小样本（`table-large-sort-10000` 使用归一化中位数，`form-update-100` 使用原始中位数 + minDeltaMs 0.5）。
-- 本机 7 轮完整运行（run1–run5、24 线程压力运行、64 线程压力运行）相对基线（run5）的原始负载因子 / 对照因子依次为 `0.99/0.96、1.00/1.02、1.10/1.09、2.38/2.48、0.95/0.92、1.00/1.00、2.61/2.88`；64 线程压力运行耗时 378s、原始退化 +100%–267%，全部 20 场景归一化后退化在 `-39.5%` 至 `+9.3%` 区间，全部 PASS（`form-update-100` 原始 +100% 但 minDeltaMs 0.5 保护）。
+- 本机 7 轮完整运行（run1–run5、24 线程压力运行、64 线程压力运行）相对基线（run5）的原始负载因子 / 对照因子依次为 `0.99/0.96、1.00/1.02、1.10/1.09、2.38/2.48、0.95/0.92、1.00/1.00、2.61/2.88`；64 线程压力运行耗时 378s、原始退化 +100%–267%，除 `form-update-100`（原始 +100%，minDeltaMs 0.5 保护）外，其余 19 场景归一化后退化在 `-39.5%` 至 `+9.3%` 区间，全部 20 场景 PASS。
 - 归一化后跨运行最大正偏差：多数场景 ≤8%；`table-large-sort-5000` 18.4%、`table-large-sort-10000`（median）12.1%、`table-batch-select` 23.0%、`form-validate-100` 3.6%（Lead 复跑慢窗口估算可达 ~54%）。默认门槛 0.25；逐场景门槛按观测最大正偏差 × 1.5–2 向上取整到 0.05：`render-1000` 0.50、`sort-1000` 0.35、`sort-5000` 0.35、`sort-10000` 0.35、`batch-select` 0.45、`batch-refresh` 0.30、`cross-page` 0.35、`keyboard-10000` 0.35、`form-validate` 0.60、`markdown` 0.35、`bubble-100` 0.35、`bubble-500` 0.30；全部门槛 < 1.0，单场景 ×2 注入（+100%）仍判违规（见 §6.3）。
 - 微基准/小场景设置 `minDeltaMs` 绝对下限（0.5–100ms）：`select-filter-1000` 0.5ms、`form-validate-100` 0.5ms、`form-update-100` 0.5ms、`table-batch-select-all` 1ms、`table-batch-refresh` 1ms、`select-filter-10000` 1ms、`ai-markdown-streaming` 1ms、`ai-bubble-list-100` 2ms、`table-batch-select` 3ms、`select-keyboard-1000` 5ms、`table-large-sort-1000` 5ms、`table-batch-cross-page` 5ms、`ai-bubble-list-1000` 5ms、`table-large-render-1000` 10ms、`ai-bubble-list-500` 10ms、`table-large-render-5000` 15ms、`table-large-sort-5000` 20ms、`select-keyboard-10000` 20ms、`table-large-render-10000` 30ms、`table-large-sort-10000` 100ms。
 - 既有 8 场景守卫保持绝对 10% 中位数口径不变；专项场景使用独立基线文件与上述门槛。
@@ -283,7 +283,7 @@ git show 61bab50:tests/perf/baseline.json | sha256sum   => 86babe381cc996e139ba8
 3. **PERF-02**：Table 10 列 × 10000 行排序 14.5s / P95 38.3s（5 列 2.8s），疑似 Vapor keyed diff / 行重建；组件源码未改，交 Lead/Owner 归因。
 4. **微基准灵敏度**：`form-update-100`（0.1ms）、`form-validate-100`（0.8ms）、`select-filter-1000`（1.1ms）受 0.1ms 计时量化影响，使用 `minDeltaMs` 绝对下限；`form-update-100` 保持原始中位数 + minDeltaMs 0.5，×2（0.1ms）低于噪声下限，回归检出灵敏度有限（已如实记录）。
 5. **AI Markdown 高亮口径**：场景使用 `text` 代码块避免 shiki 异步 chunk 污染流式计时；shiki 高亮性能/体积未纳入本场景（Q03 OBS-03 已立案）。
-6. **未运行项**：`run.mjs --legacy`（主工作区无 1.x dist）、全量 `test:consumer`、`test:treeshake` 未在本轮重跑；Lead 复跑已确认其余 13 项门禁全绿（含 `test:treeshake` 37、`test:consumer` 35、docs 构建/check:api/check:coverage），本轮修改未触及 `packages/**`、依赖或文档构建配置。已用 `test:package`（93 用例）、`tests/consumer/fixture.test.ts`（6 用例）、`test:coverage`（1231 用例）覆盖受影响路径。
+6. **未运行项**：`run.mjs --legacy`（主工作区无 1.x dist）、全量 `test:consumer`、`test:treeshake` 未在本轮重跑；Lead 复跑已确认其余 13 项门禁全绿（含 `test:treeshake` 37、`test:consumer` 35、docs 构建/check:api/check:coverage），本轮修改未触及 `packages/**`、依赖或文档构建配置。已用 `test:package`（93 用例）、第一版 `tests/consumer/fixture.test.ts`（6 用例）、`test:coverage`（1231 用例）覆盖受影响路径。
 
 ## 11. 提交列表
 
