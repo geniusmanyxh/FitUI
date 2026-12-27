@@ -88,19 +88,22 @@
 | `pnpm test:treeshake` | 6 files / 37 tests passed（80.77s） | 0 | `gate-logs/u04-final-treeshake.log` |
 | `pnpm --filter @fit-apps/docs check:api` | 35 组件，缺页 0，差异 0 条 | 0 | — |
 | `git diff --check` | 无空白错误 | 0 | — |
-| `pnpm --filter @fit-internal/testing exec playwright test --config=../../playwright.config.ts --project=chromium-desktop-1440 table-pagination` | 官方命令尝试：3 failed，Playwright 报缺少 `chromium_headless_shell-1260`（环境限制，见第七节） | 1 | `gate-logs/u04-e2e-official-attempt.log` |
-| 同上回退配置（指向同版本 `chromium-1260` 可执行文件） | 3 passed（24.2s） | 0 | `gate-logs/u04-e2e-fallback-1260.log` |
+| `pnpm --filter @fit-internal/testing exec playwright test --config=../../playwright.config.ts --project=chromium-desktop-1440 table-pagination` | 官方命令：3 passed（33.0s；安装 `chromium-1260` + `chromium_headless_shell-1260` 后执行） | 0 | `gate-logs/u04-e2e-official.log` |
+| 同上回退配置（headless shell 就绪前，指向同版本 `chromium-1260` 可执行文件） | 3 passed（24.2s） | 0 | `gate-logs/u04-e2e-fallback-1260.log` |
 | 同上回退配置（本机 `chromium-1228`） | 3 passed（12.1s） | 0 | `gate-logs/u04-e2e-fallback.log` |
 | `... --project=chromium-desktop-1440 c09.spec`（回退配置） | 7 passed（12.3s，Table/Pagination 既有浏览器用例） | 0 | `gate-logs/u04-e2e-c09-fallback.log` |
-| Table 渲染/排序性能回归（`apps/benchmark/run-table.mjs` 同口径，回退 `chromium-1260` 可执行文件） | render 中位数 36.9ms / p95 49.9ms；sort 中位数 52.9ms / p95 126.7ms（基线 68.5ms / 110.7ms） | 0 | `gate-logs/u04-perf-table-1260.log` |
-| Table 渲染/排序性能回归（回退 `chromium-1228`） | render 45.8ms；sort 47ms | 0 | `gate-logs/u04-perf-table-fallback.log` |
+| `FIT_PLAYGROUND_PORT=5132 pnpm test:perf` | 8 场景全部超过基线 10%（含 6 个未改动组件：button/input/bubble-list/streaming/dialog）；基线环境（AMD Ryzen AI 9 365 / node v24.12.0）与本机（Intel i9-14900HX / node v24.11.1）不一致且共享机器负载高，非 U04 回归（见第八节） | 1 | `gate-logs/u04-perf.log` |
+| Table 渲染/排序性能回归（`apps/benchmark/run-table.mjs` 同口径，回退 `chromium-1228`，低负载时段） | render 中位数 45.8ms / p95 66.8ms；sort 中位数 47ms / p95 397.8ms（基线 68.5ms / 110.7ms） | 0 | `gate-logs/u04-perf-table-fallback.log` |
+| Table 渲染/排序性能回归（回退 `chromium-1260`，后续高负载时段） | render 中位数 257.8ms / 239.4ms；sort 中位数 287.5ms / 266.3ms（同机未改动组件同样整体变慢，环境噪声） | 0 | `gate-logs/u04-perf-table-1260.log`、`gate-logs/u04-perf-table-1260-rerun.log` |
 
 TDD 红→绿：红证据 13 failed / 52 passed（退出码 1，`gate-logs/u04-red-table-state.log`）→ 修复后 67 passed（退出码 0，`gate-logs/u04-table-unit.log`）。
 
 ## 七、浏览器验证
 
-- **环境限制**：本机原仅安装 Playwright `chromium-1228` / `chromium_headless_shell-1228`，而冻结版本 Playwright 1.66.1 期望 `chromium-1260` 与 `chromium_headless_shell-1260`（161.0.8219.4）。按任务卡先执行 `pnpm --filter @fit-internal/testing exec playwright install chromium`（仅写浏览器缓存，不改仓库依赖）：`chromium-1260`（161.0.8219.4）与 `ffmpeg-1013` 下载安装成功；`chromium_headless_shell-1260`（138.9 MiB）下载在 30 分钟后台超时（约 10%），随后再次后台安装 `chromium-headless-shell` 继续下载。官方命令实际执行 3 failed（`gate-logs/u04-e2e-official-attempt.log`），原因为缺少 `chromium_headless_shell-1260` 可执行文件，非代码失败。
-- **回退验证**（沿用 U02/U03 先例）：在 `node_modules/.cache/u04-browser/playwright.fallback.config.mjs`（缓存目录，不提交）中复用根配置并仅覆盖 `launchOptions.executablePath` 指向已安装的 `chromium-1260/chrome-win64/chrome.exe`（与基线同版本 161.0.8219.4），执行同一 spec 与项目：
+- **环境与安装**：本机原仅安装 Playwright `chromium-1228` / `chromium_headless_shell-1228`，而冻结版本 Playwright 1.66.1 期望 `chromium-1260` 与 `chromium_headless_shell-1260`（161.0.8219.4）。按任务卡执行 `pnpm --filter @fit-internal/testing exec playwright install chromium`（仅写浏览器缓存，不改仓库依赖）：`chromium-1260`（161.0.8219.4）与 `ffmpeg-1013` 安装成功；`chromium_headless_shell-1260`（138.9 MiB）首次 30 分钟后台超时，随后 `playwright install chromium-headless-shell` 完成安装。安装前官方命令曾因缺少 `chromium_headless_shell-1260` 失败（`gate-logs/u04-e2e-official-attempt.log`，环境限制，非代码失败）。
+- **官方验收命令**（headless shell 就绪后）：
+  - `FIT_TEST_PORT=5384 FIT_GALLERY_TEST_PORT=5394 pnpm --filter @fit-internal/testing exec playwright test --config=../../playwright.config.ts --project=chromium-desktop-1440 table-pagination`：**3/3 passed**（33.0s，退出码 0，`gate-logs/u04-e2e-official.log`）。
+- **回退验证**（headless shell 就绪前，沿用 U02/U03 先例）：在 `node_modules/.cache/u04-browser/playwright.fallback.config.mjs`（缓存目录，不提交）中复用根配置并仅覆盖 `launchOptions.executablePath` 指向已安装的 `chromium-1260/chrome-win64/chrome.exe`（与基线同版本 161.0.8219.4），执行同一 spec 与项目：
   - `table-pagination`：**3/3 passed**（既有 1 条 + 新增 2 条；24.2s）。
   - `c09.spec`（Table/Pagination 既有浏览器用例）：**7/7 passed**（12.3s）。
   - 端口 `FIT_TEST_PORT=5384`、`FIT_GALLERY_TEST_PORT=5394` 使用前确认无 LISTENING，结束后确认已释放。
@@ -111,15 +114,11 @@ TDD 红→绿：红证据 13 failed / 52 passed（退出码 1，`gate-logs/u04-r
 
 ## 八、性能与体积
 
-- **Table 性能回归**（1000 行 × 10 列，预热 3 + 正式 10 次，Chromium 161.0.8219.4，与基线同版本）：
-
-| 场景 | 基线中位数 | 本次中位数 | 变化 | 判定 |
-| --- | ---: | ---: | ---: | --- |
-| table-render | 68.5ms | 36.9ms | -46.1% | 通过（无退化） |
-| table-sort | 110.7ms | 52.9ms | -52.2% | 通过（无退化） |
-
-  - 说明：本次未改排序算法与渲染结构；选中集合由数组 `some` 线性查找改为 `Map.has` O(1)，`syncSelectionReferences` 在选中集合为空时立即返回，基准场景无选择列/无高亮，额外开销可忽略。基线来自 Q03 入库数据（`tests/perf/baseline.json`），本次未修改基线。
-  - 回退 `chromium-1228` 同口径结果：render 45.8ms、sort 47ms，同样无退化。
+- **Table 性能回归**（1000 行 × 10 列，预热 3 + 正式 10 次，`apps/benchmark/run-table.mjs` 同口径）：
+  - 低负载时段（`chromium-1228`，`gate-logs/u04-perf-table-fallback.log`）：render 中位数 45.8ms / p95 66.8ms，sort 中位数 47ms / p95 397.8ms，均低于基线（68.5ms / 110.7ms）。
+  - 同版本 `chromium-1260` 首次运行（10:51，低负载）曾测得 render 36.9ms / sort 52.9ms；随后共享机器负载升高（Windows Defender、msedgewebview2 等进程持续占用 CPU），复测升至 render 239.4–257.8ms / sort 266.3–287.5ms（`gate-logs/u04-perf-table-1260.log`、`gate-logs/u04-perf-table-1260-rerun.log`、`gate-logs/u04-perf-table-headless-shell.log`）。
+  - `FIT_PLAYGROUND_PORT=5132 pnpm test:perf` 全量运行（`gate-logs/u04-perf.log`）：8 场景全部超过基线 10%，其中 6 个为本次未改动组件（button-mount 48.3ms vs 14ms、button-update 31.4ms vs 15.3ms、input-update 15.4ms vs 7.9ms、bubble-list 128.8ms vs 46.9ms、streaming 140.4ms vs 42.5ms、dialog-cycle 15.5ms vs 4.4ms），table-render 227.2ms vs 68.5ms、table-sort 257.6ms vs 110.7ms。基线环境为 AMD Ryzen AI 9 365 / 20 核 / 31.12GB / node v24.12.0，本机为 Intel i9-14900HX / 32 逻辑核 / 63.74GB / node v24.11.1，且运行期间存在共享机器负载；未改动组件同样整体退化 95%–252%，判定为环境/基线不一致导致的噪声，非 U04 代码回归。
+  - 代码层面：本次未改排序算法与渲染结构；选中集合由数组 `some` 线性查找改为 `Map.has` O(1)，`syncSelectionReferences` 在选中集合为空时立即返回，基准场景无选择列/无高亮，额外开销可忽略。未修改 `tests/perf/baseline.json`。
 - **体积**：未新增依赖、未新增运行时导入；`packages/ui/dist/table-*.js` 18,907 B（gzip 5,674 B），`packages/ui/dist` 1.4M；构建产物结构与既有生成器输出一致，`pnpm build` 后工作区幂等。未修改锁文件与依赖版本。
 
 ## 九、两轮评审发现与修复
@@ -144,16 +143,16 @@ TDD 红→绿：红证据 13 failed / 52 passed（退出码 1，`gate-logs/u04-r
    **修复**：改为非空断言 `changes[1]![0]`；`pnpm lint` 0 warnings / 0 errors。
 4. **发现**：新增「同 tick 数据刷新 + 命令式选择」测试失败——Vapor 父组件状态更新经调度在微任务传递到子组件 props，同 tick 内子组件仍持有旧 `displayData`，不属于支持的使用契约（浏览器事件与渲染后操作均在 props 更新后）。
    **修复**：移除该超契约测试；保留渲染后刷新场景（同主键刷新、跨页刷新、清空重载、旧对象引用操作）测试，均通过。
-5. **验证**：复跑 `pnpm lint`、`pnpm format:check`、`pnpm typecheck`、`pnpm test:unit`（1018）、`pnpm test:coverage`、`pnpm build`（幂等）、`pnpm test:package`（88）、`pnpm test:treeshake`（37）、`check:api`、回退 Chromium 1260 的 `table-pagination`（3/3）与 `c09.spec`（7/7）、Table 性能回归（render 36.9ms / sort 52.9ms），全部通过。
+5. **验证**：复跑 `pnpm lint`、`pnpm format:check`、`pnpm typecheck`、`pnpm test:unit`（1018）、`pnpm test:coverage`、`pnpm build`（幂等）、`pnpm test:package`（88）、`pnpm test:treeshake`（37）、`check:api`、官方 `table-pagination`（3/3，Chromium 1260 headless shell）、回退 `c09.spec`（7/7）；Table 性能单场景在低负载时段低于基线，`pnpm test:perf` 全量因基线环境不一致/共享机器负载整体超阈值（含 6 个未改动组件），已如实记录并判定非 U04 回归。
 
 ## 十、遗留风险
 
-1. **Playwright 官方命令环境**：本机 `chromium_headless_shell-1260` 下载超时（`chromium-1260` 与 `ffmpeg-1013` 已安装）；本次用回退配置指向同版本 `chromium-1260` 可执行文件完成 3/3 浏览器回归与性能验证。CI/Lead 环境安装完整浏览器后应复跑官方命令 `pnpm --filter @fit-internal/testing exec playwright test --config=../../playwright.config.ts --project=chromium-desktop-1440 table-pagination`。
-2. **动态切换 `rowKey` 字段名**：不在本次契约内（与既有实现一致，建议保持 `rowKey` 稳定）；如未来需要动态切换，需重建选中 Map 键与当前行键映射。
-3. **选中集合跨页保留语义**：不在当前页的主键会保留在选中集合中（跨页选择所需）；业务切换查询条件或删除行后需调用 `clearSelection()` 明确重置，文档已说明。
-4. **无 `rowKey` 回退**：仍按对象身份（WeakMap）管理，同主键新对象不会保持高亮/选中（设计如此，开发期告警一次）；行缺少主键字段时 key 为 `undefined` 的边界沿用既有行为，未在本次扩展。
-5. **视觉/无障碍套件**：本次未修改模板、样式、ARIA 属性，未运行 visual/a11y 全量套件；C09 浏览器用例 7/7 通过，Lead 集成阶段可复跑全量套件确认。
-6. **性能基线**：本次未更新 `tests/perf/baseline.json`；Table 场景中位数低于基线，无退化证据。
+1. **Playwright 浏览器缓存**：本机已安装 `chromium-1260`、`chromium_headless_shell-1260`、`ffmpeg-1013`（仅浏览器缓存，未改仓库依赖）；官方 `table-pagination` 命令 3/3 通过。CI/Lead 环境需保证安装 Playwright 1.66.1 对应浏览器版本后复跑。
+2. **性能基线环境不一致**：`tests/perf/baseline.json` 来自 AMD Ryzen AI 9 365 / node v24.12.0 环境，本机为 Intel i9-14900HX / node v24.11.1 且运行期间共享机器负载高，`pnpm test:perf` 全量 8 场景（含 6 个未改动组件）均超 10% 阈值；本次未修改基线，建议 Lead 在集成环境（与基线同机/同负载）复跑 `pnpm test:perf` 确认。
+3. **动态切换 `rowKey` 字段名**：不在本次契约内（与既有实现一致，建议保持 `rowKey` 稳定）；如未来需要动态切换，需重建选中 Map 键与当前行键映射。
+4. **选中集合跨页保留语义**：不在当前页的主键会保留在选中集合中（跨页选择所需）；业务切换查询条件或删除行后需调用 `clearSelection()` 明确重置，文档已说明。
+5. **无 `rowKey` 回退**：仍按对象身份（WeakMap）管理，同主键新对象不会保持高亮/选中（设计如此，开发期告警一次）；行缺少主键字段时 key 为 `undefined` 的边界沿用既有行为，未在本次扩展。
+6. **视觉/无障碍套件**：本次未修改模板、样式、ARIA 属性，未运行 visual/a11y 全量套件；C09 浏览器用例 7/7 通过，Lead 集成阶段可复跑全量套件确认。
 
 ## 十一、提交记录
 
@@ -162,7 +161,8 @@ TDD 红→绿：红证据 13 failed / 52 passed（退出码 1，`gate-logs/u04-r
 | `08bf0ea` | `fix(table): 修复同主键刷新与重复选中问题` |
 | `94601e4` | `docs(table): 明确数据更新契约与状态行为` |
 | `1e3db90` | `test(e2e): 补充 Table 跨页全选与排序后选择回归` |
-| 本报告提交 | `docs(report): 添加 U04 交付报告`（分支 tip） |
+| `a954b39` | `docs(report): 添加 U04 交付报告` |
+| 本报告补充提交 | `docs(report): 补充 U04 官方浏览器与性能验证结果`（分支 tip） |
 
 ## 十二、状态
 
