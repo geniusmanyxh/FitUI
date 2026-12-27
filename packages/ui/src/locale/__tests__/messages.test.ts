@@ -116,6 +116,14 @@ describe('FitUI 文案字典', () => {
     })
     expect(zh.dateRangePicker.monthLabel(2026, 12)).toBe('2026年12月')
     expect(zh.dateRangePicker.dayLabel(2026, 12, 1)).toBe('2026年12月1日')
+    expect(zh.timePicker).toEqual({
+      placeholder: '请选择时间',
+      clear: '清空',
+      dialogLabel: '选择时间',
+      hourLabel: '时',
+      minuteLabel: '分',
+      secondLabel: '秒',
+    })
   })
 
   it('en-US 文案完整且插值正确（含单复数）', () => {
@@ -202,6 +210,14 @@ describe('FitUI 文案字典', () => {
     expect(en.dateRangePicker.monthLabel(2026, 12)).toBe('December 2026')
     expect(en.dateRangePicker.monthLabel(2026, 1)).toBe('January 2026')
     expect(en.dateRangePicker.dayLabel(2026, 12, 1)).toBe('12/1/2026')
+    expect(en.timePicker).toEqual({
+      placeholder: 'Select time',
+      clear: 'Clear',
+      dialogLabel: 'Choose time',
+      hourLabel: 'Hour',
+      minuteLabel: 'Minute',
+      secondLabel: 'Second',
+    })
   })
 
   it('字典内全部插值函数可调用且返回非空字符串', () => {

@@ -1,0 +1,96 @@
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/b03
+
+ ❯ |unit| packages/ui/src/time-picker/__tests__/time-picker.test.ts (0 test)
+ ❯ |unit| packages/ui/src/locale/__tests__/messages.test.ts (6 tests | 2 failed) 17ms
+     ✓ 内置 zh-CN 与 en-US 结构完全一致（键类型安全） 8ms
+     × zh-CN 默认文案保持既有中文契约 5ms
+     × en-US 文案完整且插值正确（含单复数） 1ms
+     ✓ 字典内全部插值函数可调用且返回非空字符串 1ms
+     ✓ resolveFitLocale：仅识别 zh-CN / en-US，其余回退 zh-CN 0ms
+     ✓ getFitLocaleMessages：按语言取字典，未知回退中文 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| packages/ui/src/time-picker/__tests__/time-picker.test.ts [ packages/ui/src/time-picker/__tests__/time-picker.test.ts ]
+Error: Failed to resolve import "../time-picker.vue" from "packages/ui/src/time-picker/__tests__/time-picker.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: F:/CodeSpace/FitUI/.worktrees/b03/packages/ui/src/time-picker/__tests__/time-picker.test.ts:10:26
+  7  |  import { mountVapor } from "../../../../../internal/testing/src/mount";
+  8  |  import { FORM_ITEM_CONTEXT_KEY } from "../../form/context";
+  9  |  import FitTimePicker from "../time-picker.vue";
+     |                             ^
+  10 |  import ExposeHost from "./time-picker-expose-host.vue";
+  11 |  import FormHost from "./time-picker-form-host.vue";
+ ❯ TransformPluginContext._formatLog node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9372:39
+ ❯ TransformPluginContext.error node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9369:14
+ ❯ resolveId node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28604:18
+ ❯ node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28703:23
+ ❯ TransformPluginContext.transform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28676:4
+ ❯ EnvironmentPluginContainer.transform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9138:14
+ ❯ loadAndTransform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:19892:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| packages/ui/src/locale/__tests__/messages.test.ts > FitUI 文案字典 > zh-CN 默认文案保持既有中文契约
+AssertionError: expected undefined to deeply equal { placeholder: '请选择时间', …(5) }
+
+- Expected:
+{
+  "clear": "清空",
+  "dialogLabel": "选择时间",
+  "hourLabel": "时",
+  "minuteLabel": "分",
+  "placeholder": "请选择时间",
+  "secondLabel": "秒",
+}
+
++ Received:
+undefined
+
+ ❯ packages/ui/src/locale/__tests__/messages.test.ts:119:27
+    117|     expect(zh.dateRangePicker.monthLabel(2026, 12)).toBe('2026年12月')
+    118|     expect(zh.dateRangePicker.dayLabel(2026, 12, 1)).toBe('2026年12月1日')
+    119|     expect(zh.timePicker).toEqual({
+       |                           ^
+    120|       placeholder: '请选择时间',
+    121|       clear: '清空',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |unit| packages/ui/src/locale/__tests__/messages.test.ts > FitUI 文案字典 > en-US 文案完整且插值正确（含单复数）
+AssertionError: expected undefined to deeply equal { placeholder: 'Select time', …(5) }
+
+- Expected:
+{
+  "clear": "Clear",
+  "dialogLabel": "Choose time",
+  "hourLabel": "Hour",
+  "minuteLabel": "Minute",
+  "placeholder": "Select time",
+  "secondLabel": "Second",
+}
+
++ Received:
+undefined
+
+ ❯ packages/ui/src/locale/__tests__/messages.test.ts:213:27
+    211|     expect(en.dateRangePicker.monthLabel(2026, 1)).toBe('January 2026')
+    212|     expect(en.dateRangePicker.dayLabel(2026, 12, 1)).toBe('12/1/2026')
+    213|     expect(en.timePicker).toEqual({
+       |                           ^
+    214|       placeholder: 'Select time',
+    215|       clear: 'Clear',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 4 passed (6)
+   Start at  06:24:14
+   Duration  912ms (transform 46ms, setup 0ms, import 114ms, tests 17ms, environment 1.23s)
+
+EXIT:1

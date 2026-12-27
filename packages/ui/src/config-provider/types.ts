@@ -24,6 +24,7 @@ export type {
   FitTableLocaleMessages,
   FitTabsLocaleMessages,
   FitTagLocaleMessages,
+  FitTimePickerLocaleMessages,
 } from '../locale/messages'
 
 /** FitConfigProvider 属性（均可选，未设置项继承上层 Provider 或全局默认）。 */

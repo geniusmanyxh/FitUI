@@ -101,6 +101,8 @@
     "./tag/style.css": "./src/tag/style/index.css",
     "./textarea": "./src/textarea/index.ts",
     "./textarea/style.css": "./src/textarea/style/index.css",
+    "./time-picker": "./src/time-picker/index.ts",
+    "./time-picker/style.css": "./src/time-picker/style/index.css",
     "./tooltip": "./src/tooltip/index.ts",
     "./tooltip/style.css": "./src/tooltip/style/index.css",
     "./package.json": "./package.json"
@@ -305,6 +307,11 @@
         "import": "./dist/textarea/index.js"
       },
       "./textarea/style.css": "./dist/textarea/style.css",
+      "./time-picker": {
+        "types": "./dist/time-picker/index.d.ts",
+        "import": "./dist/time-picker/index.js"
+      },
+      "./time-picker/style.css": "./dist/time-picker/style.css",
       "./tooltip": {
         "types": "./dist/tooltip/index.d.ts",
         "import": "./dist/tooltip/index.js"
