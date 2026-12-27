@@ -7,7 +7,7 @@ import { createRequire } from 'node:module'
 import os from 'node:os'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { RUNS, WARMUP, roundMs, summarizeSamples } from './methodology.mjs'
+import { RUNS, WARMUP, roundMs, summarizeRatios, summarizeSamples } from './methodology.mjs'
 
 /** 从工作区根与 internal/testing 解析 vite / @vitejs/plugin-vue / @playwright/test（不新增依赖）。 */
 export async function loadBenchTooling(v2Root) {
@@ -88,18 +88,58 @@ export function buildEnvironment(browser, rootRequire) {
   }
 }
 
+/** 局部负载对照：确定性 DOM 表格创建 + JS 循环，返回耗时毫秒（不依赖被测组件）。 */
+export async function measureControl(page) {
+  const result = await page.evaluate(() => {
+    const t0 = performance.now()
+    const host = document.createElement('div')
+    host.style.cssText =
+      'all: initial; position: absolute; left: -9999px; top: 0; width: 100px; height: 100px; overflow: hidden;'
+    const table = document.createElement('table')
+    const tbody = document.createElement('tbody')
+    for (let i = 0; i < 100; i++) {
+      const tr = document.createElement('tr')
+      for (let j = 0; j < 5; j++) {
+        const td = document.createElement('td')
+        td.textContent = String((i * 31 + j * 17) % 1000)
+        tr.appendChild(td)
+      }
+      tbody.appendChild(tr)
+    }
+    table.appendChild(tbody)
+    host.appendChild(table)
+    document.body.appendChild(host)
+    const height = host.offsetHeight
+    host.remove()
+    let sum = 0
+    for (let i = 0; i < 250_000; i++) sum += (i * 31) % 1000
+    const t1 = performance.now()
+    return { ms: t1 - t0, height, sum }
+  })
+  return result.ms
+}
+
 /** 预热 warmup 次 + 正式 runs 次，按统一口径汇总中位数/P95/样本与内存趋势。 */
 export async function measureScenario(
   page,
   { id, url },
-  { port, warmup = WARMUP, runs = RUNS } = {},
+  { port, warmup = WARMUP, runs = RUNS, control = false } = {},
 ) {
   await page.goto(`http://localhost:${port}${url}`)
   await page.waitForFunction('window.__FIT_BENCH_READY__ === true')
+  if (control) {
+    for (let i = 0; i < 3; i++) await measureControl(page)
+  }
   const samples = []
+  const controlBeforeSamples = []
+  const controlAfterSamples = []
+  const controlSamples = []
+  const normalizedSamples = []
   const heapSamples = []
   for (let i = 0; i < warmup + runs; i++) {
+    const controlBefore = control ? await measureControl(page) : null
     const ms = await page.evaluate('window.__FIT_BENCH_RUN__()')
+    const controlAfter = control ? await measureControl(page) : null
     const heap = await page.evaluate(() =>
       typeof performance.memory === 'object' && performance.memory
         ? performance.memory.usedJSHeapSize
@@ -107,15 +147,25 @@ export async function measureScenario(
     )
     if (i >= warmup) {
       samples.push(ms)
+      if (control && controlBefore !== null && controlAfter !== null) {
+        // 取前后两次对照的较小值：忽略单侧瞬时尖峰（GC/调度抖动），
+        // 整机持续变慢时前后对照同时变慢，仍能正确归一化。
+        const controlMs = Math.min(controlBefore, controlAfter)
+        controlBeforeSamples.push(controlBefore)
+        controlAfterSamples.push(controlAfter)
+        controlSamples.push(controlMs)
+        normalizedSamples.push(ms / controlMs)
+      }
       heapSamples.push(heap)
     }
   }
   const summary = summarizeSamples(samples)
   const heapKnown = heapSamples.filter((h) => h !== null)
-  return {
+  const result = {
     scenario: id,
     warmup,
     runs,
+    minMs: summary.minMs,
     medianMs: summary.medianMs,
     p95Ms: summary.p95Ms,
     samplesMs: summary.samplesMs,
@@ -126,6 +176,23 @@ export async function measureScenario(
       trendBytes: heapKnown.length > 1 ? heapKnown[heapKnown.length - 1] - heapKnown[0] : null,
     },
   }
+  if (control) {
+    const ratioSummary = summarizeRatios(normalizedSamples)
+    const controlSummary = summarizeSamples(controlSamples)
+    return {
+      ...result,
+      controlBeforeSamplesMs: controlBeforeSamples.map(roundMs),
+      controlAfterSamplesMs: controlAfterSamples.map(roundMs),
+      controlSamplesMs: controlSamples.map(roundMs),
+      controlMinMs: controlSummary.minMs,
+      controlMedianMs: controlSummary.medianMs,
+      normalizedSamples: ratioSummary.samplesRatio,
+      normalizedMin: ratioSummary.minRatio,
+      normalizedMedian: ratioSummary.medianRatio,
+      normalizedP95: ratioSummary.p95Ratio,
+    }
+  }
+  return result
 }
 
 /** 落盘时间戳结果与 latest 文件，并统一经 oxfmt 格式化（format:check 门禁稳定）。 */

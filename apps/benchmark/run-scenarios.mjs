@@ -36,9 +36,11 @@ try {
   const page = await browser.newPage()
   const results = []
   for (const scenario of SPECIAL_SCENARIOS) {
-    const result = await measureScenario(page, scenario, { port })
+    const result = await measureScenario(page, scenario, { port, control: true })
     results.push(result)
-    console.log(`[scenarios] ${result.scenario}: median=${result.medianMs}ms p95=${result.p95Ms}ms`)
+    console.log(
+      `[scenarios] ${result.scenario}: median=${result.medianMs}ms min=${result.minMs}ms normalizedMin=${result.normalizedMin} controlMedian=${result.controlMedianMs}ms`,
+    )
   }
   const output = {
     kind: 'v2-vapor-scenarios',

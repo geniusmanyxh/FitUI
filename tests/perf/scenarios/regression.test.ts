@@ -24,6 +24,8 @@ interface ScenarioBaseline extends PerfBaseline {
     runs: number
     median: string
     p95: string
+    min: string
+    control: string
     animationsDisabled: boolean
     fontsAwaited: boolean
     deterministicData: boolean
@@ -32,10 +34,16 @@ interface ScenarioBaseline extends PerfBaseline {
   scenarios: Record<
     string,
     {
+      minMs?: number
       medianMs: number
       p95Ms: number
       samplesMs: number[]
+      normalizedMin?: number
+      normalizedMedian?: number
+      controlMedianMs?: number
       dataScale: string
+      guardMetric?: 'median' | 'min'
+      normalize?: boolean
       threshold?: number
       minDeltaMs?: number
     }
@@ -47,9 +55,19 @@ interface ScenarioRunOutput extends PerfRunOutput {
     scenario: string
     warmup: number
     runs: number
+    minMs?: number
     medianMs: number
     p95Ms: number
     samplesMs: number[]
+    controlBeforeSamplesMs?: number[]
+    controlAfterSamplesMs?: number[]
+    controlSamplesMs?: number[]
+    controlMinMs?: number
+    controlMedianMs?: number
+    normalizedSamples?: number[]
+    normalizedMin?: number
+    normalizedMedian?: number
+    normalizedP95?: number
   }>
 }
 
@@ -73,13 +91,14 @@ function readLatest(): ScenarioRunOutput {
   )
 }
 
-describe('专项性能场景回归守卫（中位数退化超过门槛阻止集成）', () => {
-  it('基线覆盖全部 20 个专项场景并记录环境、口径与门槛依据', () => {
+describe('专项性能场景回归守卫（最小样本退化超过门槛阻止集成）', () => {
+  it('基线覆盖全部 20 个专项场景并记录环境、口径、最小样本与门槛依据', () => {
     const baseline = readBaseline()
     expect(Object.keys(baseline.scenarios).sort()).toEqual([...REQUIRED_SCENARIOS].sort())
     expect(REQUIRED_SCENARIOS).toHaveLength(20)
     expect(baseline.threshold).toBeGreaterThan(0)
     expect(baseline.threshold).toBeLessThanOrEqual(1)
+    expect(baseline.guardMetric).toBe('min')
     expect(baseline.thresholdRationale.length).toBeGreaterThan(20)
     expect(baseline.environment.browser).toMatch(/chromium/)
     expect(baseline.environment.cpu.length).toBeGreaterThan(0)
@@ -88,12 +107,22 @@ describe('专项性能场景回归守卫（中位数退化超过门槛阻止集�
     expect(baseline.methodology.runs).toBe(10)
     expect(baseline.methodology.median).toContain('upper-median')
     expect(baseline.methodology.p95).toContain('nearest-rank')
+    expect(baseline.methodology.min).toContain('best-of-n')
+    expect(baseline.methodology.control).toContain('局部负载对照')
     for (const id of REQUIRED_SCENARIOS) {
       const scenario = baseline.scenarios[id]
       expect(scenario, `基线缺少场景 ${id}`).toBeDefined()
       expect(scenario?.medianMs).toBeGreaterThan(0)
       expect(scenario?.p95Ms).toBeGreaterThanOrEqual(scenario?.medianMs ?? 0)
       expect(scenario?.samplesMs).toHaveLength(10)
+      expect(scenario?.minMs).toBeDefined()
+      expect(scenario?.minMs).toBeGreaterThanOrEqual(0)
+      if (scenario?.guardMetric !== 'median') expect(scenario?.minMs).toBeGreaterThan(0)
+      expect(scenario?.controlMedianMs).toBeGreaterThan(0)
+      if (scenario?.normalize !== false) {
+        expect(scenario?.normalizedMedian).toBeGreaterThan(0)
+        if (scenario?.guardMetric !== 'median') expect(scenario?.normalizedMin).toBeGreaterThan(0)
+      }
       expect(scenario?.dataScale.length).toBeGreaterThan(0)
       if (scenario?.threshold !== undefined) {
         expect(scenario.threshold).toBeGreaterThan(0)
@@ -101,6 +130,9 @@ describe('专项性能场景回归守卫（中位数退化超过门槛阻止集�
       }
       if (scenario?.minDeltaMs !== undefined) expect(scenario.minDeltaMs).toBeGreaterThan(0)
     }
+    expect(baseline.scenarios['form-update-100']?.guardMetric).toBe('median')
+    expect(baseline.scenarios['form-update-100']?.normalize).toBe(false)
+    expect(baseline.scenarios['form-update-100']?.medianMs).toBeGreaterThan(0)
   })
 
   it('最近一次专项运行覆盖全部 20 场景（缺结果显式失败提示先跑 test:perf:scenarios）', () => {
@@ -113,21 +145,30 @@ describe('专项性能场景回归守卫（中位数退化超过门槛阻止集�
       expect(result.warmup).toBe(3)
       expect(result.runs).toBe(10)
       expect(result.samplesMs).toHaveLength(10)
+      expect(Number.isFinite(result.minMs)).toBe(true)
       expect(Number.isFinite(result.medianMs)).toBe(true)
       expect(Number.isFinite(result.p95Ms)).toBe(true)
+      expect(result.controlBeforeSamplesMs).toHaveLength(10)
+      expect(result.controlAfterSamplesMs).toHaveLength(10)
+      expect(result.controlSamplesMs).toHaveLength(10)
+      expect(result.normalizedSamples).toHaveLength(10)
+      expect(Number.isFinite(result.normalizedMin)).toBe(true)
+      expect(Number.isFinite(result.normalizedMedian)).toBe(true)
+      expect(result.controlMedianMs).toBeGreaterThan(0)
     }
   })
 
-  it('逐场景中位数退化不超过基线门槛（负载因子归一化相对守卫 + 逐场景门槛 + 微基准绝对下限）', () => {
+  it('逐场景退化不超过基线门槛（最小样本 best-of-n + 局部对照归一化 + 逐场景门槛 + 微基准绝对下限）', () => {
     const baseline = readBaseline()
     const latest = readLatest()
-    const { checked, violations, loadFactor } = evaluateRegression(
+    const { checked, violations, loadFactor, normalization } = evaluateRegression(
       baseline,
       latest,
       REQUIRED_SCENARIOS,
       { normalize: true },
     )
     expect(checked).toBe(20)
+    expect(normalization).toBe('local')
     expect(loadFactor).toBeGreaterThan(0)
     expect(Number.isFinite(loadFactor)).toBe(true)
     expect(violations).toEqual([])

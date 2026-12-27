@@ -1,0 +1,23 @@
+[scenarios] table-large-render-1000: median=26.1ms min=22.7ms normalizedMin=7.8276 controlMedian=3ms
+[scenarios] table-large-render-5000: median=130.7ms min=117.1ms normalizedMin=41.8214 controlMedian=2.95ms
+[scenarios] table-large-render-10000: median=259.2ms min=251.5ms normalizedMin=84.918 controlMedian=2.95ms
+[scenarios] table-large-sort-1000: median=21.4ms min=20.6ms normalizedMin=6.7419 controlMedian=3.05ms
+[scenarios] table-large-sort-5000: median=419ms min=261ms normalizedMin=90 controlMedian=2.85ms
+[scenarios] table-large-sort-10000: median=3312.1ms min=1355.4ms normalizedMin=437.2258 controlMedian=2.5ms
+[scenarios] table-batch-select: median=27.8ms min=25.6ms normalizedMin=10.449 controlMedian=2.5ms
+[scenarios] table-batch-select-all: median=1.9ms min=1.7ms normalizedMin=0.6667 controlMedian=2.55ms
+[scenarios] table-batch-refresh: median=3.8ms min=3.6ms normalizedMin=1.4074 controlMedian=2.55ms
+[scenarios] table-batch-cross-page: median=26.5ms min=22ms normalizedMin=8.3774 controlMedian=2.55ms
+[scenarios] select-filter-1000: median=1.1ms min=0.9ms normalizedMin=0.3673 controlMedian=2.5ms
+[scenarios] select-filter-10000: median=8.3ms min=7.9ms normalizedMin=3.1373 controlMedian=2.45ms
+[scenarios] select-keyboard-1000: median=43.5ms min=41.9ms normalizedMin=15.6364 controlMedian=2.55ms
+[scenarios] select-keyboard-10000: median=521.3ms min=491.7ms normalizedMin=178.0351 controlMedian=2.7ms
+[scenarios] form-validate-100: median=0.9ms min=0.8ms normalizedMin=0.2857 controlMedian=2.7ms
+[scenarios] form-update-100: median=0.1ms min=0ms normalizedMin=0 controlMedian=2.6ms
+[scenarios] ai-markdown-streaming: median=5.3ms min=4.7ms normalizedMin=1.8431 controlMedian=2.5ms
+[scenarios] ai-bubble-list-100: median=6ms min=5.6ms normalizedMin=2.2857 controlMedian=2.5ms
+[scenarios] ai-bubble-list-500: median=26.3ms min=25.3ms normalizedMin=10.4082 controlMedian=2.45ms
+[scenarios] ai-bubble-list-1000: median=56.9ms min=52.4ms normalizedMin=20.1923 controlMedian=2.6ms
+结果已写入 F:\CodeSpace\FitUI\.worktrees\e03\apps\benchmark\results（scenarios-2026-12-27T11-44-30-920Z.json / scenarios-latest.json）
+(node:12912) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)

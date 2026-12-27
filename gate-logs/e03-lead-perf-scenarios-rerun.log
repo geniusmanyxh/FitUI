@@ -1,0 +1,66 @@
+
+> fitui@ test:perf:scenarios F:\CodeSpace\FitUI\.worktrees\e03
+> node apps/benchmark/run-scenarios.mjs && vitest run --config tests/perf/vitest.scenarios.config.ts
+
+[scenarios] table-large-render-1000: median=40.7ms p95=63.7ms
+[scenarios] table-large-render-5000: median=122.1ms p95=195.9ms
+[scenarios] table-large-render-10000: median=255.2ms p95=608.5ms
+[scenarios] table-large-sort-1000: median=23.5ms p95=48.3ms
+[scenarios] table-large-sort-5000: median=421.5ms p95=962.4ms
+[scenarios] table-large-sort-10000: median=2367.4ms p95=2513ms
+[scenarios] table-batch-select: median=27ms p95=28.6ms
+[scenarios] table-batch-select-all: median=1.6ms p95=2ms
+[scenarios] table-batch-refresh: median=3.4ms p95=3.9ms
+[scenarios] table-batch-cross-page: median=24ms p95=27.1ms
+[scenarios] select-filter-1000: median=0.9ms p95=1ms
+[scenarios] select-filter-10000: median=8.1ms p95=9.8ms
+[scenarios] select-keyboard-1000: median=39.7ms p95=49.2ms
+[scenarios] select-keyboard-10000: median=429.8ms p95=462.2ms
+[scenarios] form-validate-100: median=0.7ms p95=0.9ms
+[scenarios] form-update-100: median=0.1ms p95=0.1ms
+[scenarios] ai-markdown-streaming: median=4.6ms p95=9.1ms
+[scenarios] ai-bubble-list-100: median=5ms p95=6.2ms
+[scenarios] ai-bubble-list-500: median=24ms p95=87.6ms
+[scenarios] ai-bubble-list-1000: median=47.7ms p95=62.9ms
+结果已写入 F:\CodeSpace\FitUI\.worktrees\e03\apps\benchmark\results（scenarios-2026-12-27T10-40-35-930Z.json / scenarios-latest.json）
+(node:70800) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/e03
+
+ ❯ tests/perf/scenarios/regression.test.ts (3 tests | 1 failed) 11ms
+     ✓ 基线覆盖全部 20 个专项场景并记录环境、口径与门槛依据 5ms
+     ✓ 最近一次专项运行覆盖全部 20 场景（缺结果显式失败提示先跑 test:perf:scenarios） 1ms
+     × 逐场景中位数退化不超过基线门槛（负载因子归一化相对守卫 + 逐场景门槛 + 微基准绝对下限） 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/perf/scenarios/regression.test.ts > 专项性能场景回归守卫（中位数退化超过门槛阻止集成） > 逐场景中位数退化不超过基线门槛（负载因子归一化相对守卫 + 逐场景门槛 + 微基准绝对下限）
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "table-large-render-1000: 中位数 40.7ms 对基线 20.1ms 原始退化 102.5%，负载归一化后退化 87.3%（>25%，负载因子 1.08）",
++   "table-large-sort-1000: 中位数 23.5ms 对基线 16.8ms 原始退化 39.9%，负载归一化后退化 29.4%（>25%，负载因子 1.08）",
++ ]
+
+ ❯ tests/perf/scenarios/regression.test.ts:133:24
+    131|     expect(loadFactor).toBeGreaterThan(0)
+    132|     expect(Number.isFinite(loadFactor)).toBe(true)
+    133|     expect(violations).toEqual([])
+       |                        ^
+    134|   })
+    135| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  18:40:38
+   Duration  265ms (transform 44ms, setup 0ms, import 121ms, tests 11ms, environment 0ms)
+
+ ELIFECYCLE  Command failed with exit code 1.
