@@ -7,7 +7,9 @@ import {
   CONTROL_HEIGHTS,
   DEFAULT_STATE,
   EDITOR_DEMOS,
+  STATE_PREVIEW_ITEMS,
   buildDemoProps,
+  buildStatePreviewVars,
   clampRadius,
   serializeThemeCss,
   themeCssFileName,
@@ -35,6 +37,7 @@ let exportTimer: ReturnType<typeof setTimeout> | null = null
 let pendingExportUrl: string | null = null
 
 const cssPreview = computed(() => serializeThemeCss(state))
+const statePreviewVars = computed(() => buildStatePreviewVars(state))
 const sizeOptions = (Object.keys(CONTROL_HEIGHTS) as (keyof typeof CONTROL_HEIGHTS)[]).map(
   (size) => ({ value: size, label: `${size}（${CONTROL_HEIGHTS[size]}px）` }),
 )
@@ -255,6 +258,29 @@ onBeforeUnmount(() => {
         >
           导出主题 CSS
         </button>
+      </div>
+    </div>
+
+    <div
+      class="fit-theme-editor__state-preview"
+      data-testid="theme-editor-state-preview"
+      :style="statePreviewVars"
+    >
+      <span class="fit-theme-editor__state-preview-title">
+        状态预览（随品牌色 / 明暗 / 圆角联动）
+      </span>
+      <div class="fit-theme-editor__state-preview-grid">
+        <div
+          v-for="item in STATE_PREVIEW_ITEMS"
+          :key="item.state"
+          class="fit-theme-editor__state-item"
+          :data-testid="`theme-editor-state-${item.state}`"
+        >
+          <span class="fit-theme-editor__state-chip" :class="`is-${item.state}`">
+            {{ item.label }}
+          </span>
+          <span class="fit-theme-editor__state-desc">{{ item.description }}</span>
+        </div>
       </div>
     </div>
 

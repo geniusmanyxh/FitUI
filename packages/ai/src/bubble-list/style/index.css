@@ -10,8 +10,8 @@
   min-height: 0;
   color: var(--fit-color-text-primary);
   font-family: var(--fit-font-family);
-  font-size: var(--fit-font-size-body);
-  line-height: var(--fit-line-height-body);
+  font-size: var(--fit-text-body-size);
+  line-height: var(--fit-text-body-line-height);
 }
 
 /* ---------- 滚动容器（role=log，键盘可聚焦滚动） ---------- */
@@ -54,15 +54,31 @@
   background: var(--fit-color-primary);
   color: var(--fit-color-on-primary);
   font-family: inherit;
-  font-size: var(--fit-font-size-aux);
-  line-height: var(--fit-line-height-aux);
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
   cursor: pointer;
+  transition: background-color var(--fit-motion-duration-fast) var(--fit-motion-ease-standard);
+}
+.fit-ai-bubble-list__new:hover:not(:disabled) {
+  background: var(--fit-color-primary-hover);
+}
+.fit-ai-bubble-list__new:active:not(:disabled) {
+  background: var(--fit-color-primary-active);
+}
+.fit-ai-bubble-list__new:disabled {
+  opacity: var(--fit-opacity-disabled);
+  cursor: not-allowed;
 }
 .fit-ai-bubble-list__new:focus-visible {
   outline: var(--fit-focus-ring-width) solid var(--fit-color-primary);
   outline-offset: var(--fit-focus-ring-offset);
 }
 .fit-ai-bubble-list__new svg {
-  width: 14px;
-  height: 14px;
+  width: var(--fit-icon-size-14);
+  height: var(--fit-icon-size-14);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fit-ai-bubble-list__new {
+    transition: none;
+  }
 }

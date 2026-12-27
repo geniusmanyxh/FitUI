@@ -5,8 +5,8 @@
 .fit-ai-markdown {
   color: var(--fit-color-text-primary);
   font-family: var(--fit-font-family);
-  font-size: var(--fit-font-size-body);
-  line-height: var(--fit-line-height-body);
+  font-size: var(--fit-text-body-size);
+  line-height: var(--fit-text-body-line-height);
   overflow-wrap: break-word;
 }
 
@@ -23,16 +23,16 @@
 .fit-ai-markdown__block h1,
 .fit-ai-markdown__block h2 {
   margin: var(--fit-space-16) 0 var(--fit-space-8);
-  font-size: var(--fit-font-size-title);
-  line-height: var(--fit-line-height-title);
+  font-size: var(--fit-text-title-size);
+  line-height: var(--fit-text-title-line-height);
 }
 .fit-ai-markdown__block h3,
 .fit-ai-markdown__block h4,
 .fit-ai-markdown__block h5,
 .fit-ai-markdown__block h6 {
   margin: var(--fit-space-12) 0 var(--fit-space-8);
-  font-size: var(--fit-font-size-body);
-  line-height: var(--fit-line-height-body);
+  font-size: var(--fit-text-body-size);
+  line-height: var(--fit-text-body-line-height);
 }
 .fit-ai-markdown__block ul,
 .fit-ai-markdown__block ol {
@@ -75,6 +75,9 @@
 .fit-ai-markdown__block a:hover {
   color: var(--fit-color-primary-hover);
 }
+.fit-ai-markdown__block a:active {
+  color: var(--fit-color-primary-active);
+}
 .fit-ai-markdown__block a:focus-visible {
   outline: var(--fit-focus-ring-width) solid var(--fit-color-primary);
   outline-offset: var(--fit-focus-ring-offset);
@@ -84,7 +87,7 @@
   border-radius: var(--fit-radius-sm);
   background: var(--fit-color-bg-page);
   font-family: var(--fit-font-family-code);
-  font-size: var(--fit-font-size-aux);
+  font-size: var(--fit-text-aux-size);
 }
 
 /* ---------- 代码块（加载前等宽纯文本降级同结构） ---------- */
@@ -96,8 +99,8 @@
   background: var(--fit-color-bg-page);
   overflow-x: auto;
   font-family: var(--fit-font-family-code);
-  font-size: var(--fit-font-size-aux);
-  line-height: var(--fit-line-height-body);
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-body-line-height);
 }
 .fit-ai-markdown__pre:last-child {
   margin-bottom: 0;

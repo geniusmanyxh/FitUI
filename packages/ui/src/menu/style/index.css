@@ -6,14 +6,13 @@
  */
 .fit-menu {
   --_fit-menu-indent: var(--fit-space-16);
-  --_fit-menu-hover-bg: color-mix(in srgb, var(--fit-color-text-primary) 6%, transparent);
+  --_fit-menu-hover-bg: var(--fit-state-hover-bg);
   --_fit-menu-active-bg: color-mix(in srgb, var(--fit-color-primary) 10%, transparent);
-  --_fit-menu-dropdown-shadow: 0 4px 16px
-    color-mix(in srgb, var(--fit-color-text-primary) 14%, transparent);
+  --_fit-menu-dropdown-shadow: var(--fit-shadow-md);
 
   font-family: var(--fit-font-family);
-  font-size: var(--fit-font-size-body);
-  line-height: var(--fit-line-height-body);
+  font-size: var(--fit-text-body-size);
+  line-height: var(--fit-text-body-line-height);
   color: var(--fit-color-text-primary);
   background: var(--fit-color-bg-surface);
 }
@@ -50,8 +49,8 @@
   cursor: pointer;
   user-select: none;
   transition:
-    color var(--fit-duration-fast) ease,
-    background-color var(--fit-duration-fast) ease;
+    color var(--fit-motion-duration-fast) var(--fit-motion-ease-standard),
+    background-color var(--fit-motion-duration-fast) var(--fit-motion-ease-standard);
 }
 .fit-menu__item:hover:not(:disabled) {
   color: var(--fit-color-primary-hover);
@@ -61,9 +60,13 @@
   color: var(--fit-color-primary);
   background: var(--_fit-menu-active-bg);
 }
+.fit-menu__item:active:not(:disabled) {
+  color: var(--fit-color-primary-active);
+  background: var(--fit-state-active-bg);
+}
 .fit-menu__item:disabled,
 .fit-menu__item.is-disabled {
-  opacity: 0.5;
+  opacity: var(--fit-opacity-disabled);
   cursor: not-allowed;
 }
 .fit-menu__item:focus-visible {
@@ -90,7 +93,7 @@
   flex: none;
   align-items: center;
   color: var(--fit-color-text-secondary);
-  transition: transform var(--fit-duration-fast) ease;
+  transition: transform var(--fit-motion-duration-fast) var(--fit-motion-ease-standard);
 }
 .fit-menu--vertical .fit-menu__submenu-title.is-opened .fit-menu__arrow {
   transform: rotate(90deg);
@@ -145,4 +148,10 @@
 .fit-menu.is-collapsed .fit-menu__item {
   justify-content: center;
   padding: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fit-menu__item,
+  .fit-menu__arrow {
+    transition: none;
+  }
 }

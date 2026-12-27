@@ -8,13 +8,14 @@
   --fit-loading-size-sm: var(--fit-icon-size-16);
   --fit-loading-size-md: var(--fit-icon-size-24);
   --fit-loading-size-lg: calc(var(--fit-icon-size-16) * 2);
+  --_fit-loading-delay: 150ms;
   display: flex;
   align-items: center;
   justify-content: center;
   color: var(--fit-color-primary);
   font-family: var(--fit-font-family);
-  font-size: var(--fit-font-size-body);
-  line-height: var(--fit-line-height-body);
+  font-size: var(--fit-text-body-size);
+  line-height: var(--fit-text-body-line-height);
 }
 
 .fit-loading--fullscreen,
@@ -42,7 +43,7 @@
 }
 .fit-loading__text {
   color: var(--fit-color-primary);
-  font-size: var(--fit-font-size-aux);
+  font-size: var(--fit-text-aux-size);
 }
 
 .fit-loading__indicator {
@@ -63,12 +64,14 @@
 }
 
 .fit-loading__indicator--spin {
-  animation: fit-loading-rotate 0.8s linear infinite;
+  animation: fit-loading-rotate var(--fit-motion-duration-spin) var(--fit-motion-ease-linear)
+    infinite;
 }
 .fit-loading__indicator--pulse {
-  border-radius: 50%;
+  border-radius: var(--fit-radius-circle);
   background: currentColor;
-  animation: fit-loading-pulse 1.2s ease-in-out infinite;
+  animation: fit-loading-pulse var(--fit-motion-duration-pulse) var(--fit-motion-ease-in-out)
+    infinite;
 }
 .fit-loading__indicator--dots {
   display: inline-flex;
@@ -78,15 +81,16 @@
 .fit-loading__indicator--dots i {
   width: 25%;
   height: 25%;
-  border-radius: 50%;
+  border-radius: var(--fit-radius-circle);
   background: currentColor;
-  animation: fit-loading-bounce 1s ease-in-out infinite;
+  animation: fit-loading-bounce var(--fit-motion-duration-bounce) var(--fit-motion-ease-in-out)
+    infinite;
 }
 .fit-loading__indicator--dots i:nth-child(2) {
-  animation-delay: 0.15s;
+  animation-delay: var(--_fit-loading-delay);
 }
 .fit-loading__indicator--dots i:nth-child(3) {
-  animation-delay: 0.3s;
+  animation-delay: calc(var(--_fit-loading-delay) * 2);
 }
 
 @keyframes fit-loading-rotate {

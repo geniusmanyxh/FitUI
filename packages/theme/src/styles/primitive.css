@@ -45,16 +45,33 @@
   --fit-radius-md: 6px;
   --fit-radius-card: 10px;
   --fit-radius-dialog: 12px;
+  --fit-radius-pill: 999px;
+  --fit-radius-circle: 50%;
 
   /* 边框与焦点轮廓 */
   --fit-border-width: 1px;
   --fit-focus-ring-width: 2px;
   --fit-focus-ring-offset: 2px;
 
-  /* 动效时长：快/默认/浮层 */
+  /* 动效时长：快/默认/浮层 + 专用循环时长 */
   --fit-duration-fast: 120ms;
   --fit-duration-base: 180ms;
   --fit-duration-overlay: 240ms;
+  --fit-duration-spin: 800ms;
+  --fit-duration-pulse: 1200ms;
+  --fit-duration-bounce: 1000ms;
+  --fit-duration-indeterminate: 1500ms;
+  --fit-duration-progress: 300ms;
+
+  /* 动效缓动 */
+  --fit-ease-standard: ease;
+  --fit-ease-linear: linear;
+  --fit-ease-in-out: ease-in-out;
+
+  /* 字重 */
+  --fit-font-weight-regular: 400;
+  --fit-font-weight-medium: 500;
+  --fit-font-weight-semibold: 600;
 
   /* 图标尺寸 */
   --fit-icon-size-14: 14px;

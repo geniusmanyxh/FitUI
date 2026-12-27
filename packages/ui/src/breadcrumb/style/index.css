@@ -4,8 +4,8 @@
  */
 .fit-breadcrumb {
   font-family: var(--fit-font-family);
-  font-size: var(--fit-font-size-body);
-  line-height: var(--fit-line-height-body);
+  font-size: var(--fit-text-body-size);
+  line-height: var(--fit-text-body-line-height);
   color: var(--fit-color-text-secondary);
 }
 
@@ -29,13 +29,16 @@
   align-items: center;
   color: var(--fit-color-text-secondary);
   text-decoration: none;
-  transition: color var(--fit-duration-fast) ease;
+  transition: color var(--fit-motion-duration-fast) var(--fit-motion-ease-standard);
 }
 .fit-breadcrumb__link {
   cursor: pointer;
 }
 .fit-breadcrumb__link:hover {
   color: var(--fit-color-primary-hover);
+}
+.fit-breadcrumb__link:active {
+  color: var(--fit-color-primary-active);
 }
 .fit-breadcrumb__link:focus-visible {
   outline: var(--fit-focus-ring-width) solid var(--fit-color-primary);
@@ -47,7 +50,7 @@
 .fit-breadcrumb__item.is-last .fit-breadcrumb__link,
 .fit-breadcrumb__item.is-last .fit-breadcrumb__text {
   color: var(--fit-color-text-primary);
-  font-weight: 500;
+  font-weight: var(--fit-font-weight-medium);
 }
 .fit-breadcrumb__item.is-last .fit-breadcrumb__link {
   cursor: default;
@@ -56,7 +59,7 @@
 /* 禁用项 */
 .fit-breadcrumb__item.is-disabled .fit-breadcrumb__link,
 .fit-breadcrumb__item.is-disabled .fit-breadcrumb__text {
-  opacity: 0.5;
+  opacity: var(--fit-opacity-disabled);
   cursor: not-allowed;
 }
 .fit-breadcrumb__item.is-disabled .fit-breadcrumb__link:hover {
@@ -69,4 +72,9 @@
   margin: 0 var(--fit-space-8);
   color: var(--fit-color-text-secondary);
   user-select: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fit-breadcrumb__link {
+    transition: none;
+  }
 }

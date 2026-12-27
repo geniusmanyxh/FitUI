@@ -12,6 +12,7 @@
   --_fit-skeleton-bg-active: color-mix(in srgb, var(--fit-color-text-primary) 12%, transparent);
   --_fit-skeleton-shimmer: color-mix(in srgb, var(--fit-color-text-primary) 14%, transparent);
   --_fit-skeleton-radius: var(--fit-radius-sm);
+  --_fit-skeleton-rect-height: 128px;
 }
 
 .fit-skeleton {
@@ -47,13 +48,13 @@
   border-radius: var(--fit-radius-md);
 }
 .fit-skeleton-item--rect {
-  height: 128px;
+  height: var(--_fit-skeleton-rect-height);
   border-radius: var(--fit-radius-md);
 }
 .fit-skeleton-item--circle {
   width: var(--fit-space-40);
   height: var(--fit-space-40);
-  border-radius: 50%;
+  border-radius: var(--fit-radius-circle);
   flex-shrink: 0;
 }
 .fit-skeleton-item--image {
@@ -100,7 +101,8 @@
     transparent 63%
   );
   background-size: 400% 100%;
-  animation: fit-skeleton-shimmer calc(var(--fit-duration-base) * 8) ease infinite;
+  animation: fit-skeleton-shimmer var(--fit-motion-duration-shimmer) var(--fit-motion-ease-standard)
+    infinite;
 }
 @keyframes fit-skeleton-shimmer {
   0% {

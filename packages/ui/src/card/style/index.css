@@ -4,9 +4,9 @@
  * 组件内部变量以 --_fit-card- 前缀，须在本选择器作用域内解析。
  */
 .fit-card {
-  --_fit-card-shadow: 0 2px 8px color-mix(in srgb, var(--fit-color-text-primary) 8%, transparent);
-  --_fit-card-shadow-hover: 0 4px 16px
-    color-mix(in srgb, var(--fit-color-text-primary) 14%, transparent);
+  --_fit-card-shadow: var(--fit-shadow-xs);
+  --_fit-card-shadow-hover: var(--fit-shadow-md);
+  --_fit-card-hover-lift: -2px;
 
   box-sizing: border-box;
   border: var(--fit-border-width) solid var(--fit-color-border);
@@ -14,12 +14,12 @@
   background: var(--fit-color-bg-surface);
   color: var(--fit-color-text-primary);
   font-family: var(--fit-font-family);
-  font-size: var(--fit-font-size-body);
-  line-height: var(--fit-line-height-body);
+  font-size: var(--fit-text-body-size);
+  line-height: var(--fit-text-body-line-height);
   overflow: hidden;
   transition:
-    box-shadow var(--fit-duration-base) ease,
-    transform var(--fit-duration-base) ease;
+    box-shadow var(--fit-motion-duration-base) var(--fit-motion-ease-standard),
+    transform var(--fit-motion-duration-base) var(--fit-motion-ease-standard);
 }
 
 /* ---------- 阴影时机 ---------- */
@@ -38,7 +38,7 @@
   cursor: pointer;
 }
 .fit-card.is-hoverable:hover {
-  transform: translateY(-2px);
+  transform: translateY(var(--_fit-card-hover-lift));
   box-shadow: var(--_fit-card-shadow-hover);
 }
 @media (prefers-reduced-motion: reduce) {
@@ -67,14 +67,14 @@
   border-bottom: var(--fit-border-width) solid var(--fit-color-border);
 }
 .fit-card__title {
-  font-size: var(--fit-font-size-title);
-  line-height: var(--fit-line-height-title);
-  font-weight: 600;
+  font-size: var(--fit-text-title-size);
+  line-height: var(--fit-text-title-line-height);
+  font-weight: var(--fit-font-weight-semibold);
 }
 .fit-card__extra {
   color: var(--fit-color-text-secondary);
-  font-size: var(--fit-font-size-aux);
-  line-height: var(--fit-line-height-aux);
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
 }
 .fit-card__body {
   padding: var(--fit-space-20);

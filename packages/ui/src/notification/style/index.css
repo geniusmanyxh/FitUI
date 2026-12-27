@@ -43,7 +43,7 @@
   --_fit-notification-color: var(--fit-color-info);
   --_fit-notification-width: 336px;
   --_fit-notification-icon-size: var(--fit-icon-size-20);
-  --_fit-notification-first-line: var(--fit-line-height-body);
+  --_fit-notification-first-line: var(--fit-text-body-line-height);
 
   display: flex;
   align-items: flex-start;
@@ -54,13 +54,13 @@
   padding: var(--fit-space-16);
   border-radius: var(--fit-radius-card);
   background: var(--fit-color-bg-elevated);
-  box-shadow: 0 4px 16px color-mix(in srgb, var(--fit-color-text-primary) 14%, transparent);
+  box-shadow: var(--fit-shadow-md);
   color: var(--fit-color-text-primary);
   font-family: var(--fit-font-family);
-  font-size: var(--fit-font-size-body);
-  line-height: var(--fit-line-height-body);
+  font-size: var(--fit-text-body-size);
+  line-height: var(--fit-text-body-line-height);
   pointer-events: auto;
-  animation: fit-notification-in var(--fit-duration-overlay) ease;
+  animation: fit-notification-in var(--fit-motion-duration-overlay) var(--fit-motion-ease-standard);
 }
 
 /* ---------- 语义色 ---------- */
@@ -88,7 +88,7 @@
   min-width: 0;
 }
 .fit-notification__title {
-  font-weight: 600;
+  font-weight: var(--fit-font-weight-semibold);
   overflow-wrap: anywhere;
 }
 .fit-notification__content {
@@ -103,14 +103,14 @@
 .fit-notification__count {
   display: inline-block;
   box-sizing: border-box;
-  min-width: var(--fit-line-height-aux);
+  min-width: var(--fit-text-aux-line-height);
   margin-top: var(--fit-space-4);
   padding: 0 var(--fit-space-4);
-  border-radius: 999px;
+  border-radius: var(--fit-radius-pill);
   background: var(--_fit-notification-color);
   color: var(--fit-color-bg-elevated);
-  font-size: var(--fit-font-size-aux);
-  line-height: var(--fit-line-height-aux);
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
   text-align: center;
 }
 
@@ -126,11 +126,11 @@
   margin-top: calc((var(--_fit-notification-first-line) - var(--fit-icon-size-14)) / 2);
   padding: 0;
   border: none;
-  border-radius: 50%;
+  border-radius: var(--fit-radius-circle);
   background: transparent;
   color: inherit;
   cursor: pointer;
-  transition: background-color var(--fit-duration-fast) ease;
+  transition: background-color var(--fit-motion-duration-fast) var(--fit-motion-ease-standard);
 }
 .fit-notification__close > svg {
   width: 100%;
@@ -138,6 +138,9 @@
 }
 .fit-notification__close:hover {
   background: color-mix(in srgb, currentColor 16%, transparent);
+}
+.fit-notification__close:active {
+  background: color-mix(in srgb, currentColor 24%, transparent);
 }
 .fit-notification__close:focus-visible {
   outline: var(--fit-focus-ring-width) solid currentColor;
@@ -148,7 +151,7 @@
 @keyframes fit-notification-in {
   from {
     opacity: 0;
-    transform: translateY(-8px);
+    transform: translateY(calc(-1 * var(--fit-space-8)));
   }
   to {
     opacity: 1;
@@ -158,5 +161,8 @@
 @media (prefers-reduced-motion: reduce) {
   .fit-notification {
     animation: none;
+  }
+  .fit-notification__close {
+    transition: none;
   }
 }

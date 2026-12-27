@@ -1,0 +1,69 @@
+/**
+ * FitUI 2.0 Semantic Tokens（第二级补充）：排版 / 动效 / 状态层 / 阴影 / 遮罩。
+ * 颜色语义见 semantic.css；本文件补齐与主题无关的语义别名与明暗两套阴影、遮罩、状态层。
+ * 组件只引用语义令牌，禁止硬编码阴影、缓动、透明度与状态色。
+ */
+:root {
+  /* 排版语义（别名 primitive 刻度） */
+  --fit-text-aux-size: var(--fit-font-size-aux);
+  --fit-text-aux-line-height: var(--fit-line-height-aux);
+  --fit-text-body-size: var(--fit-font-size-body);
+  --fit-text-body-line-height: var(--fit-line-height-body);
+  --fit-text-title-size: var(--fit-font-size-title);
+  --fit-text-title-line-height: var(--fit-line-height-title);
+  --fit-text-page-title-size: var(--fit-font-size-page-title);
+  --fit-text-page-title-line-height: var(--fit-line-height-page-title);
+
+  /* 动效语义：时长 + 缓动 */
+  --fit-motion-duration-fast: var(--fit-duration-fast);
+  --fit-motion-duration-base: var(--fit-duration-base);
+  --fit-motion-duration-overlay: var(--fit-duration-overlay);
+  --fit-motion-duration-spin: var(--fit-duration-spin);
+  --fit-motion-duration-pulse: var(--fit-duration-pulse);
+  --fit-motion-duration-bounce: var(--fit-duration-bounce);
+  --fit-motion-duration-indeterminate: var(--fit-duration-indeterminate);
+  --fit-motion-duration-progress: var(--fit-duration-progress);
+  --fit-motion-duration-shimmer: calc(var(--fit-duration-base) * 8);
+  --fit-motion-ease-standard: var(--fit-ease-standard);
+  --fit-motion-ease-linear: var(--fit-ease-linear);
+  --fit-motion-ease-in-out: var(--fit-ease-in-out);
+
+  /* 状态层：禁用 / 加载透明度与焦点环尺寸别名 */
+  --fit-opacity-disabled: 0.5;
+  --fit-opacity-loading: 0.7;
+}
+
+/* 明暗两套阴影 / 遮罩 / 状态层：在主题属性所在元素解析，嵌套 Provider 局部覆盖可传递 */
+:root,
+[data-fit-theme='light'] {
+  --fit-shadow-xs: 0 2px 8px color-mix(in srgb, var(--fit-color-text-primary) 8%, transparent);
+  --fit-shadow-sm: 0 4px 12px color-mix(in srgb, var(--fit-color-text-primary) 12%, transparent);
+  --fit-shadow-md: 0 4px 16px color-mix(in srgb, var(--fit-color-text-primary) 14%, transparent);
+  --fit-shadow-lg: 0 12px 32px color-mix(in srgb, var(--fit-color-text-primary) 16%, transparent);
+  --fit-color-overlay-mask: color-mix(in srgb, var(--fit-color-text-primary) 45%, transparent);
+  --fit-state-hover-bg: color-mix(in srgb, var(--fit-color-text-primary) 6%, transparent);
+  --fit-state-active-bg: color-mix(in srgb, var(--fit-color-text-primary) 10%, transparent);
+}
+
+[data-fit-theme='dark'] {
+  --fit-shadow-xs: 0 2px 8px color-mix(in srgb, var(--fit-color-bg-page) 60%, transparent);
+  --fit-shadow-sm: 0 4px 12px color-mix(in srgb, var(--fit-color-bg-page) 60%, transparent);
+  --fit-shadow-md: 0 4px 16px color-mix(in srgb, var(--fit-color-bg-page) 60%, transparent);
+  --fit-shadow-lg: 0 12px 32px color-mix(in srgb, var(--fit-color-bg-page) 60%, transparent);
+  --fit-color-overlay-mask: color-mix(in srgb, var(--fit-color-bg-page) 72%, transparent);
+  --fit-state-hover-bg: color-mix(in srgb, var(--fit-color-text-primary) 6%, transparent);
+  --fit-state-active-bg: color-mix(in srgb, var(--fit-color-text-primary) 10%, transparent);
+}
+
+/* 无 JS/脚本未执行时的暗色兜底：跟随 OS 偏好 */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-fit-theme]) {
+    --fit-shadow-xs: 0 2px 8px color-mix(in srgb, var(--fit-color-bg-page) 60%, transparent);
+    --fit-shadow-sm: 0 4px 12px color-mix(in srgb, var(--fit-color-bg-page) 60%, transparent);
+    --fit-shadow-md: 0 4px 16px color-mix(in srgb, var(--fit-color-bg-page) 60%, transparent);
+    --fit-shadow-lg: 0 12px 32px color-mix(in srgb, var(--fit-color-bg-page) 60%, transparent);
+    --fit-color-overlay-mask: color-mix(in srgb, var(--fit-color-bg-page) 72%, transparent);
+    --fit-state-hover-bg: color-mix(in srgb, var(--fit-color-text-primary) 6%, transparent);
+    --fit-state-active-bg: color-mix(in srgb, var(--fit-color-text-primary) 10%, transparent);
+  }
+}

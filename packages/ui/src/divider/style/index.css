@@ -40,8 +40,8 @@
   flex: none;
   padding: 0 var(--fit-space-16);
   color: var(--fit-color-text-primary);
-  font-size: var(--fit-font-size-body);
-  line-height: var(--fit-line-height-body);
+  font-size: var(--fit-text-body-size);
+  line-height: var(--fit-text-body-line-height);
 }
 
 /* ---------- 垂直 ---------- */

@@ -14,8 +14,8 @@
   background: var(--fit-color-bg-page);
   color: var(--fit-color-text-primary);
   font-family: var(--fit-font-family);
-  font-size: var(--fit-font-size-body);
-  line-height: var(--fit-line-height-body);
+  font-size: var(--fit-text-body-size);
+  line-height: var(--fit-text-body-line-height);
 }
 
 /* ---------- 消息区：弹性占满，滚动交给 FitAiBubbleList ---------- */

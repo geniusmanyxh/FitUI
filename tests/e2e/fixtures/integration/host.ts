@@ -13,6 +13,7 @@ const scenes: Record<string, () => Promise<{ default: Component }>> = {
   'tabs-keyboard': () => import('./scenes/tabs-keyboard.vue'),
   'message-lifecycle': () => import('./scenes/message-lifecycle.vue'),
   'theme-nested': () => import('./scenes/theme-nested.vue'),
+  'brand-teleport': () => import('./scenes/brand-teleport.vue'),
 }
 
 const params = new URLSearchParams(window.location.search)

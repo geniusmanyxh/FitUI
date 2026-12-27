@@ -131,6 +131,7 @@ export default defineConfig({
             { text: '色彩', link: '/theme/colors' },
             { text: '暗色模式', link: '/theme/dark-mode' },
             { text: '设计令牌', link: '/theme/tokens' },
+            { text: '组件状态矩阵', link: '/theme/states' },
             { text: '主题编辑器', link: '/theme/editor' },
           ],
         },

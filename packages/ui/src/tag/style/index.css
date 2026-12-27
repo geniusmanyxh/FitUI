@@ -20,8 +20,8 @@
   background: transparent;
   color: var(--fit-color-text-primary);
   font-family: var(--fit-font-family);
-  font-size: var(--fit-font-size-aux);
-  line-height: var(--fit-line-height-aux);
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
   white-space: nowrap;
 }
 
@@ -53,8 +53,8 @@
   --_fit-tag-icon-size: var(--fit-icon-size-16);
   height: var(--fit-control-height-lg);
   padding: 0 var(--fit-space-16);
-  font-size: var(--fit-font-size-body);
-  line-height: var(--fit-line-height-body);
+  font-size: var(--fit-text-body-size);
+  line-height: var(--fit-text-body-line-height);
 }
 
 /* ---------- 变体 ---------- */
@@ -113,11 +113,11 @@
   height: var(--_fit-tag-icon-size);
   padding: 0;
   border: none;
-  border-radius: 50%;
+  border-radius: var(--fit-radius-circle);
   background: transparent;
   color: inherit;
   cursor: pointer;
-  transition: background-color var(--fit-duration-fast) ease;
+  transition: background-color var(--fit-motion-duration-fast) var(--fit-motion-ease-standard);
 }
 .fit-tag__close > svg {
   width: 100%;
@@ -125,6 +125,9 @@
 }
 .fit-tag__close:not(:disabled):hover {
   background: color-mix(in srgb, currentColor 16%, transparent);
+}
+.fit-tag__close:not(:disabled):active {
+  background: color-mix(in srgb, currentColor 24%, transparent);
 }
 .fit-tag__close:disabled {
   cursor: not-allowed;
@@ -136,12 +139,17 @@
 
 /* ---------- 状态 ---------- */
 .fit-tag.is-round {
-  border-radius: 999px;
+  border-radius: var(--fit-radius-pill);
 }
 /* 高亮边框：提亮为语义基色（置于变体之后覆盖 neutral outline 弱边框） */
 .fit-tag.is-hit {
   border-color: var(--_fit-tag-color);
 }
 .fit-tag.is-disabled {
-  opacity: 0.5;
+  opacity: var(--fit-opacity-disabled);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fit-tag__close {
+    transition: none;
+  }
 }

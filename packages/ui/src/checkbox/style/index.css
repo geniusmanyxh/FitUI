@@ -12,8 +12,8 @@
   gap: var(--fit-space-8);
   color: var(--fit-color-text-primary);
   font-family: var(--fit-font-family);
-  font-size: var(--fit-font-size-body);
-  line-height: var(--fit-line-height-body);
+  font-size: var(--fit-text-body-size);
+  line-height: var(--fit-text-body-line-height);
   cursor: pointer;
   user-select: none;
 }
@@ -44,8 +44,8 @@
   background: var(--fit-color-bg-surface);
   color: var(--fit-color-on-primary);
   transition:
-    background-color var(--fit-duration-fast) ease,
-    border-color var(--fit-duration-fast) ease;
+    background-color var(--fit-motion-duration-fast) var(--fit-motion-ease-standard),
+    border-color var(--fit-motion-duration-fast) var(--fit-motion-ease-standard);
 }
 .fit-checkbox__box > svg {
   width: 100%;
@@ -53,7 +53,10 @@
 }
 
 /* ---------- 交互态 ---------- */
-.fit-checkbox:not(.is-disabled):not(.is-readonly):hover .fit-checkbox__box {
+.fit-checkbox:where(
+    :not(.is-disabled):not(.is-readonly):not(.is-error):not(.is-success):not(.is-warning)
+  ):hover
+  .fit-checkbox__box {
   border-color: var(--fit-color-primary-hover);
 }
 .fit-checkbox.is-checked .fit-checkbox__box,
@@ -78,8 +81,8 @@
 /* ---------- 尺寸（md 即基样式） ---------- */
 .fit-checkbox--sm {
   --_fit-cb-box: var(--fit-icon-size-14);
-  font-size: var(--fit-font-size-aux);
-  line-height: var(--fit-line-height-aux);
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
 }
 .fit-checkbox--lg {
   --_fit-cb-box: var(--fit-icon-size-20);
@@ -92,7 +95,7 @@
   padding: 0 var(--fit-space-12);
   border: var(--fit-border-width) solid var(--fit-color-border-control);
   border-radius: var(--fit-radius-md);
-  transition: border-color var(--fit-duration-fast) ease;
+  transition: border-color var(--fit-motion-duration-fast) var(--fit-motion-ease-standard);
 }
 .fit-checkbox--sm.is-bordered {
   height: var(--fit-control-height-sm);
@@ -123,11 +126,17 @@
 
 /* ---------- 禁用 / 只读 ---------- */
 .fit-checkbox.is-disabled {
-  opacity: 0.5;
+  opacity: var(--fit-opacity-disabled);
   cursor: not-allowed;
 }
 .fit-checkbox.is-readonly {
   cursor: default;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fit-checkbox__box,
+  .fit-checkbox.is-bordered {
+    transition: none;
+  }
 }
 
 /* ---------- 复选框组 ---------- */
