@@ -13,6 +13,7 @@
 - **基础圆角**：联动派生 `--fit-radius-sm / md / card / dialog`（r-2 / r / r+4 / r+6，r 钳制 0–16）。
 - **重置主题**：恢复默认变量并重置演示内部状态。
 - **复制 / 导出**：复制完整 CSS 变量片段到剪贴板（失败时按钮短暂提示）；导出文件名含主题模式（`fit-theme-light.css` / `fit-theme-dark.css`）。
+- **状态预览**：编辑器内置状态预览条，与 [组件状态矩阵](/theme/states) 共享同一份状态定义（`packages/theme/src/state-matrix.ts`），随品牌色、明暗与圆角变量实时联动。
 
 ## 已知边界
 
