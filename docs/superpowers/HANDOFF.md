@@ -13,7 +13,9 @@
   U02 完成并合并（6771a9a，`reports/U02-review.md` ACCEPTED，Lead 复跑 `gate-logs/u02-lead-verify.log` 全绿）；
   U03 完成并合并（e5a463a，`reports/U03-review.md` ACCEPTED，Lead 复跑 `gate-logs/u03-lead-verify.log` 全绿）；
   U04 完成并合并（d6439e0，`reports/U04-review.md` ACCEPTED，Lead 复跑 `gate-logs/u04-lead-verify.log` 全绿）；
-  U05 派发中（`.worktrees/u05`）。
+  U05 完成并合并（8cbfeb2，`reports/U05-review.md` ACCEPTED，Lead 复跑 `gate-logs/u05-lead-verify.log` 15/16 非 e2e PASS +
+  table-pagination 3/3；`test:perf` 高负载环境噪声，线程低负载全过）；
+  Alpha.2 阶段验收与本地候选 alpha.2 进行中。
 - 禁推送、禁 npm 发布、禁正式 tag、禁部署；不合并至 `dev-vite8`（除非负责人指示）。
 - 恢复必读：本文件 + PROGRESS 当前阶段 + ADR-007 + 任务卡 + 实际 git 状态。
 

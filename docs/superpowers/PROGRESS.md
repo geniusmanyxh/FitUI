@@ -2,7 +2,7 @@
 
 ## 当前阶段（Alpha.2 升级，2026-12-27 起）
 
-**U00 完成（9f57093/46a4cce）→ U01 完成并合并（e2a12dc/409ca25）→ U02 完成并合并（6771a9a）→ U03 完成并合并（e5a463a）→ U04 完成并合并（d6439e0）→ U05 派发中**：按负责人方案
+**Alpha.2 全部任务完成（U00–U05 均 ACCEPTED）→ 阶段验收/本地候选 alpha.2**：按负责人方案
 《FitUI 2.0 组件库全面优化升级与后续开发计划》（归档 `docs/superpowers/plans/fitui-2.0-upgrade-plan.md`，
 基准 `625a4a4`）启动 Alpha.2（U00–U05 串行）。U00：ADR-007、任务卡、方案归档、TASKS 状态纠正、
 基线 8 条命令 EXIT=0（`gate-logs/u00-baseline.log`：unit995/package48/treeshake29，覆盖率
@@ -17,7 +17,10 @@ treeshake37/unit995/docs:build/playground:build/check:api/check:coverage），�
 U04：`fit2/u04-table-state`（ab0d58a）当前行/选中集合按行键管理、浅响应式契约文档化、23 单测 + 2 e2e；
 Lead 复跑全绿（`gate-logs/u04-lead-verify.log`：lint/format/typecheck/build/package88/treeshake37/unit1018/coverage
 93.11-85.97-96.64-93.49/check:api/table-pagination 3 passed），评审 ACCEPTED（`reports/U04-review.md`）。
-下一步：建 `.worktrees/u05` → 派发 U05（真实 tarball 消费验收 + 本地候选 alpha.2）。禁推送禁发布禁部署；交付停留本地 `fit2/u00-integration`。
+U05：`fit2/u05-consumer`（75e8887）真实 tarball 独立消费验收体系（`test:consumer:types/styles/examples`、`test:consumer`、
+`verify:release`）+ alpha.2 Changeset；Lead 复跑 `gate-logs/u05-lead-verify.log` 15/16 非 e2e 步骤 PASS + table-pagination 3/3，
+`test:perf` 在集成机高负载下全场景超阈值（含 6 个未改动组件，环境噪声；线程低负载运行全过），评审 ACCEPTED（`reports/U05-review.md`）。
+下一步：`changeset version` 产出本地候选 2.0.0-alpha.2 / 1.0.0-alpha.2 + 阶段总结报告。禁推送禁发布禁部署；交付停留本地 `fit2/u00-integration`。
 
 ## 阶段 6 收官（历史）
 
