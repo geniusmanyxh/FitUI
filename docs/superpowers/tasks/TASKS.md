@@ -60,7 +60,7 @@
 | --- | ---------------- | --------------------- | ---------------------- | -------- | ------- | ------- |
 | E01 | 优化 CI 持续集成 | fit2/e01-ci           | .worktrees/e01         | —        | Alpha.3 | ACCEPTED |
 | E02 | 提高测试覆盖质量 | fit2/e02-coverage     | .worktrees/e02         | E01      | Alpha.3 | ACCEPTED |
-| E03 | 性能基准制度化   | fit2/e03-perf         | .worktrees/e03         | E01      | Alpha.3 | BACKLOG |
+| E03 | 性能基准制度化   | fit2/e03-perf         | .worktrees/e03         | E01      | Alpha.3 | IN_PROGRESS |
 | E04 | 国际化体系       | fit2/e04-i18n         | .worktrees/e04         | E02、E03 | Alpha.3 | BACKLOG |
 | E05 | 设计系统完善     | fit2/e05-design-system | .worktrees/e05        | E04      | Alpha.3 | BACKLOG |
 

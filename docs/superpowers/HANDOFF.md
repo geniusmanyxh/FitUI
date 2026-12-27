@@ -9,7 +9,7 @@
   E05 5138/5390/5400（docs 5359）。
 - E01 完成并合并：`fit2/e01-ci`（5628e50）→ `d8c9785`（`--no-ff`）→ `reports/E01-review.md` ACCEPTED。
 E02 完成并合并：`fit2/e02-coverage`（1a70706）→ `78146d3`（`--no-ff`）→ `reports/E02-review.md` ACCEPTED。
-状态：E03 READY（待派发，worktree `.worktrees/e03` 分支 `fit2/e03-perf`，base `78146d3`）；E04–E05 BACKLOG。
+状态：E03 IN_PROGRESS（crew 线程 FITU-10，worktree `.worktrees/e03` 分支 `fit2/e03-perf`，base `61bab50`）；E04–E05 BACKLOG。
 - 每任务流程沿用 Alpha.2：crew 线程开发（TDD、两轮评审、报告 `reports/E0X-report.md`）→ Lead 磁盘核验 +
   复跑关键检查 → `--no-ff` 合并入 `fit2/e00-integration` → `reports/E0X-review.md` → TASKS/PROGRESS/HANDOFF 更新 →
   下一任务 worktree 从最新 tip 创建。
