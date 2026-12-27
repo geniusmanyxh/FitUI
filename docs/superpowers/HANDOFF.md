@@ -15,7 +15,9 @@
   U04 完成并合并（d6439e0，`reports/U04-review.md` ACCEPTED，Lead 复跑 `gate-logs/u04-lead-verify.log` 全绿）；
   U05 完成并合并（8cbfeb2，`reports/U05-review.md` ACCEPTED，Lead 复跑 `gate-logs/u05-lead-verify.log` 15/16 非 e2e PASS +
   table-pagination 3/3；`test:perf` 高负载环境噪声，线程低负载全过）；
-  Alpha.2 阶段验收与本地候选 alpha.2 进行中。
+  Alpha.2 阶段验收通过（`reports/alpha2-acceptance.md`）；本地候选 `7cb112c`：fit-ui 2.0.0-alpha.2 / fit-ai 1.0.0-alpha.2
+  （Changeset 已消费入 `.changeset/pre/`，changelog 已更新）。未执行：全量 e2e/visual/a11y（无 firefox/webkit，约 1.8h）、
+  `test:perf` 高负载环境噪声（线程低负载全过，baseline 未改）。下一步 Alpha.3 另行建卡。
 - 禁推送、禁 npm 发布、禁正式 tag、禁部署；不合并至 `dev-vite8`（除非负责人指示）。
 - 恢复必读：本文件 + PROGRESS 当前阶段 + ADR-007 + 任务卡 + 实际 git 状态。
 

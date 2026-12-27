@@ -2,7 +2,7 @@
 
 ## 当前阶段（Alpha.2 升级，2026-12-27 起）
 
-**Alpha.2 全部任务完成（U00–U05 均 ACCEPTED）→ 阶段验收/本地候选 alpha.2**：按负责人方案
+**Alpha.2 阶段验收通过（2026-12-27）→ 本地候选 fit-ui 2.0.0-alpha.2 / fit-ai 1.0.0-alpha.2**：按负责人方案
 《FitUI 2.0 组件库全面优化升级与后续开发计划》（归档 `docs/superpowers/plans/fitui-2.0-upgrade-plan.md`，
 基准 `625a4a4`）启动 Alpha.2（U00–U05 串行）。U00：ADR-007、任务卡、方案归档、TASKS 状态纠正、
 基线 8 条命令 EXIT=0（`gate-logs/u00-baseline.log`：unit995/package48/treeshake29，覆盖率
@@ -20,7 +20,10 @@ Lead 复跑全绿（`gate-logs/u04-lead-verify.log`：lint/format/typecheck/buil
 U05：`fit2/u05-consumer`（75e8887）真实 tarball 独立消费验收体系（`test:consumer:types/styles/examples`、`test:consumer`、
 `verify:release`）+ alpha.2 Changeset；Lead 复跑 `gate-logs/u05-lead-verify.log` 15/16 非 e2e 步骤 PASS + table-pagination 3/3，
 `test:perf` 在集成机高负载下全场景超阈值（含 6 个未改动组件，环境噪声；线程低负载运行全过），评审 ACCEPTED（`reports/U05-review.md`）。
-下一步：`changeset version` 产出本地候选 2.0.0-alpha.2 / 1.0.0-alpha.2 + 阶段总结报告。禁推送禁发布禁部署；交付停留本地 `fit2/u00-integration`。
+阶段验收：`reports/alpha2-acceptance.md`（验收表 10/10 达标；本地候选 `7cb112c`：fit-ui 2.0.0-alpha.2 / fit-ai 1.0.0-alpha.2，
+Changeset 已消费入 `.changeset/pre/`，changelog 已更新）。未执行项：全量 e2e/visual/a11y（本机无 firefox/webkit，约 1.8h；
+历史 I06 矩阵仅作对照）、`test:perf` 在集成机高负载下超阈值（环境噪声，线程低负载全过，baseline 未改）。
+下一步：Alpha.3（E01 CI / E02 覆盖率 / E03 性能 / E04 国际化 / E05 设计系统）另行建卡。禁推送禁发布禁部署；交付停留本地 `fit2/u00-integration`。
 
 ## 阶段 6 收官（历史）
 
