@@ -11,7 +11,8 @@
 E02 完成并合并：`fit2/e02-coverage`（1a70706）→ `78146d3`（`--no-ff`）→ `reports/E02-review.md` ACCEPTED。
 E03 完成并合并：`fit2/e03-perf`（6b1d5ca）→ `f944582`（`--no-ff`）→ `reports/E03-review.md` ACCEPTED（三轮修复：专项守卫稳定性）。
 E04 完成并合并：`fit2/e04-i18n`（8c54a78）→ `45fe3fe`（`--no-ff`）→ `reports/E04-review.md` ACCEPTED。
-状态：E05 IN_PROGRESS（crew 线程 FITU-12，worktree `.worktrees/e05` 分支 `fit2/e05-design-system`，base `b05188e`）。
+E05 完成并合并：`fit2/e05-design-system`（5df4b72）→ `f7f4cf9`（`--no-ff`）→ `reports/E05-review.md` ACCEPTED。
+状态：E01–E05 全部 ACCEPTED；进入 Alpha.3 阶段验收（`reports/alpha3-acceptance.md`）。
 - 每任务流程沿用 Alpha.2：crew 线程开发（TDD、两轮评审、报告 `reports/E0X-report.md`）→ Lead 磁盘核验 +
   复跑关键检查 → `--no-ff` 合并入 `fit2/e00-integration` → `reports/E0X-review.md` → TASKS/PROGRESS/HANDOFF 更新 →
   下一任务 worktree 从最新 tip 创建。
