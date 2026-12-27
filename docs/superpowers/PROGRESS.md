@@ -7,7 +7,7 @@
 契约 `docs/superpowers/decisions/ADR-008-alpha3-engineering-contracts.md`；任务卡 `tasks/E01.md`–`E05.md`；
 端口 E01 5134/5386/5396、E02 5135/5387/5397、E03 5136/5388/5398、E04 5137/5389/5399（docs 5358）、
 E05 5138/5390/5400（docs 5359）。串行顺序 E01（CI）→ E02（覆盖率）→ E03（性能）→ E04（国际化）→ E05（设计系统）。
-状态：E01 READY（worktree 预建，待派发）；E02–E05 BACKLOG。禁推送禁发布禁部署；交付停留本地 `fit2/e00-integration`。
+状态：E01 IN_PROGRESS（crew 线程 FITU-8，worktree `.worktrees/e01`，base `15f30b0`）；E02–E05 BACKLOG。禁推送禁发布禁部署；交付停留本地 `fit2/e00-integration`。
 
 ## Alpha.2 升级（2026-12-27，已完成）
 

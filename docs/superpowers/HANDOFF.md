@@ -7,7 +7,7 @@
 - 契约 `docs/superpowers/decisions/ADR-008-alpha3-engineering-contracts.md`；任务卡 `tasks/E01.md`–`E05.md`；
   端口 E01 5134/5386/5396、E02 5135/5387/5397、E03 5136/5388/5398、E04 5137/5389/5399（docs 5358）、
   E05 5138/5390/5400（docs 5359）。
-- 状态：E01 READY（worktree `.worktrees/e01` 分支 `fit2/e01-ci` 预建，待派发）；E02–E05 BACKLOG。
+- 状态：E01 IN_PROGRESS（crew 线程 FITU-8，worktree `.worktrees/e01` 分支 `fit2/e01-ci`，base `15f30b0`）；E02–E05 BACKLOG。
 - 每任务流程沿用 Alpha.2：crew 线程开发（TDD、两轮评审、报告 `reports/E0X-report.md`）→ Lead 磁盘核验 +
   复跑关键检查 → `--no-ff` 合并入 `fit2/e00-integration` → `reports/E0X-review.md` → TASKS/PROGRESS/HANDOFF 更新 →
   下一任务 worktree 从最新 tip 创建。
