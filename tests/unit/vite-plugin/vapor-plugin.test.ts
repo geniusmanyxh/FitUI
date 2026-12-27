@@ -438,6 +438,7 @@ describe('full 入口（生成产物）', () => {
       'FitCheckbox',
       'FitCheckboxGroup',
       'FitConfigProvider',
+      'FitDatePicker',
       'FitDialog',
       'FitDrawer',
       'FitDropdown',
@@ -488,12 +489,12 @@ describe('full 入口（生成产物）', () => {
     ]) {
       expect(names, name).toContain(name)
     }
-    expect(names).toHaveLength(53)
+    expect(names).toHaveLength(54)
     expect(uiFull.FitButton).toBeDefined()
     expect(uiFull.default.install).toBe(uiFull.install)
     const app2 = { component: vi.fn() } as unknown as App
     uiFull.default.install(app2)
-    expect(vi.mocked(app2.component)).toHaveBeenCalledTimes(53)
+    expect(vi.mocked(app2.component)).toHaveBeenCalledTimes(54)
   })
 
   it('AI full 注册全部 AI 组件并重新导出公共入口', () => {

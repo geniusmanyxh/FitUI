@@ -4,6 +4,7 @@ export type {
   FitAlertLocaleMessages,
   FitBreadcrumbLocaleMessages,
   FitCodeBlockLocaleMessages,
+  FitDatePickerLocaleMessages,
   FitDialogLocaleMessages,
   FitDrawerLocaleMessages,
   FitEmptyLocaleMessages,
