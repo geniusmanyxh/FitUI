@@ -1,6 +1,17 @@
 # PROGRESS — FitUI 2.0 开发进度（Lead 维护）
 
-## 当前阶段（Alpha.3 工程体系升级，2026-12-27 起）
+## 当前阶段（Beta.1 基础组件能力补齐，2026-12-28 起）
+
+**Beta.1 启动（B01–B06 串行；B07–B10 BACKLOG）**：按负责人方案第五章（归档 `docs/superpowers/plans/fitui-2.0-upgrade-plan.md`），
+负责人回复「启动」后从 Alpha.3 验收 tip `659af09` 创建集成分支 `fit2/b00-integration`（worktree `.worktrees/integration`）。
+契约 `docs/superpowers/decisions/ADR-009-beta1-component-contracts.md`；任务卡 `tasks/B01.md`–`B10.md`；
+端口 B01 5139/5401/5411（docs 5379）、B02 5140/5402/5412（docs 5380）、B03 5141/5403/5413（docs 5381）、
+B04 5142/5404/5414（docs 5382）、B05 5143/5405/5415（docs 5383）、B06 5144/5406/5416（docs 5384）。
+串行顺序 B01（FitDatePicker）→ B02（FitDateRangePicker）→ B03（FitTimePicker）→ B04（FitUpload）→ B05（FitSpace）→ B06（FitGrid/FitGridItem）；
+B07–B10（FitTree/FitTreeSelect/FitCascader/FitLayout，P2）待 Beta.2 C15 订单管理参考应用需求验证后派发。
+B01 已派发（`fit2/b01-date-picker`，worktree `.worktrees/b01`）。禁推送禁发布禁部署；交付停留本地 `fit2/b00-integration`。
+
+## Alpha.3 工程体系升级（2026-12-27 起，已完成）
 
 **Alpha.3 启动（E01–E05 串行）**：按负责人方案第四章（归档 `docs/superpowers/plans/fitui-2.0-upgrade-plan.md`），
 从 Alpha.2 验收 tip `157ac0d` 创建集成分支 `fit2/e00-integration`（worktree `.worktrees/integration`）。

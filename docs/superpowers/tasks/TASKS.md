@@ -69,6 +69,26 @@ Alpha.3 按负责人方案采用串行顺序：E01 → E02 → E03 → E04 → E
 
 阶段验收：`reports/alpha3-acceptance.md`（2026-12-28 通过；集成 tip `f2cde56`；E01–E05 全部 ACCEPTED）。
 
+## Beta.1 基础组件能力补齐任务（2026-12-28 起）
+
+契约：`docs/superpowers/decisions/ADR-009-beta1-component-contracts.md`；集成分支 `fit2/b00-integration`（从 Alpha.3 验收 tip `659af09` 创建）。
+
+| ID  | 标题 | 分支 | Worktree | 依赖 | 阶段 | 状态 |
+| --- | --- | --- | --- | --- | --- | --- |
+| B01 | FitDatePicker 日期选择器 | fit2/b01-date-picker | .worktrees/b01 | — | Beta.1 | IN_PROGRESS |
+| B02 | FitDateRangePicker 日期区间选择器 | fit2/b02-date-range-picker | .worktrees/b02 | B01 | Beta.1 | PENDING |
+| B03 | FitTimePicker 时间选择器 | fit2/b03-time-picker | .worktrees/b03 | B01、B02 | Beta.1 | PENDING |
+| B04 | FitUpload 上传 | fit2/b04-upload | .worktrees/b04 | B03 | Beta.1 | PENDING |
+| B05 | FitSpace 间距 | fit2/b05-space | .worktrees/b05 | B04 | Beta.1 | PENDING |
+| B06 | FitGrid / FitGridItem 栅格 | fit2/b06-grid | .worktrees/b06 | B05 | Beta.1 | PENDING |
+| B07 | FitTree 树形控件 | fit2/b07-tree | .worktrees/b07 | Beta.2 C15 | Beta.1 | BACKLOG |
+| B08 | FitTreeSelect 树形选择 | fit2/b08-tree-select | .worktrees/b08 | Beta.2 C15 | Beta.1 | BACKLOG |
+| B09 | FitCascader 级联选择 | fit2/b09-cascader | .worktrees/b09 | Beta.2 C15 | Beta.1 | BACKLOG |
+| B10 | FitLayout 布局 | fit2/b10-layout | .worktrees/b10 | Beta.2 C15 | Beta.1 | BACKLOG |
+
+Beta.1 按负责人方案采用串行顺序：B01 → B02 → B03 → B04 → B05 → B06（设备 worker 单线程；B01–B03 共享日期/时间工具与弹层模式，串行避免冲突）。B07–B10（P2）待 Beta.2 C15 订单管理参考应用需求验证后另行派发。
+端口分配：B01 5139/5401/5411（docs 5379）、B02 5140/5402/5412（docs 5380）、B03 5141/5403/5413（docs 5381）、B04 5142/5404/5414（docs 5382）、B05 5143/5405/5415（docs 5383）、B06 5144/5406/5416（docs 5384）；B07–B10 待分配。
+
 批次并行规则：同一批次 ≤3 开发智能体；评审智能体占名额；依赖未满足不派发。
 Alpha.2 按负责人方案采用串行顺序：U00 → U01 → U02 → U03 → U04 → U05。
 每批次集成后 Lead 跑 `pnpm verify` + 受影响模块测试；阶段门槛见计划第十二章与 ADR-007 §5。

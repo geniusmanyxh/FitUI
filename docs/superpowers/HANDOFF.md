@@ -1,6 +1,22 @@
 # HANDOFF — FitUI 2.0 会话交接
 
-## Alpha.3 工程体系升级（2026-12-27，当前）
+## Beta.1 基础组件能力补齐（2026-12-28，当前）
+
+- 负责人回复「启动」后启动 Beta.1（B01–B06 串行；B07–B10 BACKLOG），按方案第五章。
+- 集成分支 `fit2/b00-integration`（从 Alpha.3 验收 tip `659af09` 创建），worktree `.worktrees/integration`。
+- 契约 `docs/superpowers/decisions/ADR-009-beta1-component-contracts.md`；任务卡 `tasks/B01.md`–`B10.md`；
+  端口 B01 5139/5401/5411（docs 5379）、B02 5140/5402/5412（docs 5380）、B03 5141/5403/5413（docs 5381）、
+  B04 5142/5404/5414（docs 5382）、B05 5143/5405/5415（docs 5383）、B06 5144/5406/5416（docs 5384）。
+- 串行顺序：B01（FitDatePicker）→ B02（FitDateRangePicker）→ B03（FitTimePicker）→ B04（FitUpload）→
+  B05（FitSpace）→ B06（FitGrid/FitGridItem）。B07–B10（P2）待 Beta.2 C15 订单管理参考应用需求验证后派发。
+- 每任务流程沿用 Alpha.3：crew 线程开发（TDD、两轮评审、报告 `reports/B0X-report.md`）→ Lead 磁盘核验 +
+  复跑关键检查 → `--no-ff` 合并入 `fit2/b00-integration` → `reports/B0X-review.md` → TASKS/PROGRESS/HANDOFF 更新 →
+  下一任务 worktree 从最新 tip 创建。
+- 阶段验收：`pnpm test:coverage`、`pnpm verify`（非浏览器步骤 + Chromium e2e/visual/a11y）、`pnpm test:perf`（环境限制如实记录）→ `reports/beta1-acceptance.md`。
+- 禁推送、禁 npm 发布、禁正式 tag、禁部署；不合并至 `dev-vite8`（除非负责人指示）。
+- 恢复必读：本文件 + PROGRESS 当前阶段 + ADR-009 + 任务卡 + 实际 git 状态。
+
+## Alpha.3 工程体系升级（2026-12-27，已完成）
 
 - 负责人说「继续」后启动 Alpha.3（E01 CI / E02 覆盖率 / E03 性能 / E04 国际化 / E05 设计系统），串行。
 - 集成分支 `fit2/e00-integration`（从 Alpha.2 验收 tip `157ac0d` 创建），worktree `.worktrees/integration`。
