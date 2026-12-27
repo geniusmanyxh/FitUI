@@ -7,12 +7,13 @@ AI 输入框用于承载对话消息输入。FitAiSender 基于原生 `<textarea
 ## 安装及导入
 
 ```ts
-import { FitAiSender } from '@geniusmanyxh/fit-ai'
+import { FitAiSender } from '@geniusmanyxh/fit-ai/sender'
 ```
 
-样式随组件按需自动注入（自动导入 resolver 已接线）；全量引入时使用：
+子路径入口自动加载公共主题、自身及依赖组件样式；全量引入时使用根入口并显式引入全量样式：
 
 ```ts
+import { FitAiSender } from '@geniusmanyxh/fit-ai'
 import '@geniusmanyxh/fit-ai/style'
 ```
 

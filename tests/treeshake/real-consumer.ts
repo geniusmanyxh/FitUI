@@ -133,6 +133,22 @@ export function ensureInstalled(): void {
     ].join('\n'),
     'utf-8',
   )
+  // 自动导入场景（AI）：包级 Vapor 插件（真实包 /vite 出口）注入组件 import
+  writeFileSync(
+    resolve(appDir, 'vite.auto-ai.config.ts'),
+    [
+      "import vue from '@vitejs/plugin-vue'",
+      "import fitAiVaporPlugin from '@geniusmanyxh/fit-ai/vite'",
+      "import { defineConfig } from 'vite'",
+      '',
+      'export default defineConfig({',
+      '  plugins: [vue(), fitAiVaporPlugin()],',
+      "  build: { outDir: 'dist', emptyOutDir: true, minify: false, cssMinify: false },",
+      '})',
+      '',
+    ].join('\n'),
+    'utf-8',
+  )
   // 体积审计场景：minify/cssMinify 走默认开启（发布口径）
   writeFileSync(
     resolve(appDir, 'vite.size.config.ts'),

@@ -9,13 +9,14 @@ AI 会话消息列表：受控 `items` 渲染 [FitAiBubble](/ai/bubble) 列表�
 ## 安装及导入
 
 ```ts
-import { FitAiBubbleList } from '@geniusmanyxh/fit-ai'
+import { FitAiBubbleList } from '@geniusmanyxh/fit-ai/bubble-list'
 import type { FitAiMessage } from '@geniusmanyxh/fit-ai'
 ```
 
-样式随组件按需自动注入（自动导入 resolver 已接线）；全量引入时使用：
+子路径入口自动加载公共主题、自身及依赖组件样式；全量引入时使用根入口并显式引入全量样式：
 
 ```ts
+import { FitAiBubbleList } from '@geniusmanyxh/fit-ai'
 import '@geniusmanyxh/fit-ai/style'
 ```
 

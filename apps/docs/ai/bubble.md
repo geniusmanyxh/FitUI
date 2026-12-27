@@ -10,13 +10,14 @@ streaming 光标指示、error/cancelled 语义色提示，completed 无提示�
 ## 安装及导入
 
 ```ts
-import { FitAiBubble } from '@geniusmanyxh/fit-ai'
+import { FitAiBubble } from '@geniusmanyxh/fit-ai/bubble'
 import type { FitAiMessage } from '@geniusmanyxh/fit-ai'
 ```
 
-样式随组件按需自动注入（自动导入 resolver 已接线）；全量引入时使用：
+子路径入口自动加载公共主题、自身及依赖组件样式；全量引入时使用根入口并显式引入全量样式：
 
 ```ts
+import { FitAiBubble } from '@geniusmanyxh/fit-ai'
 import '@geniusmanyxh/fit-ai/style'
 ```
 

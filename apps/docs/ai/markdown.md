@@ -11,12 +11,13 @@ http/https/mailto/tel（其余渲染为纯文本），外链自动加
 ## 安装及导入
 
 ```ts
-import { FitAiMarkdown } from '@geniusmanyxh/fit-ai'
+import { FitAiMarkdown } from '@geniusmanyxh/fit-ai/markdown'
 ```
 
-样式随组件按需自动注入（自动导入 resolver 已接线）；全量引入时使用：
+子路径入口自动加载公共主题、自身及依赖组件样式；全量引入时使用根入口并显式引入全量样式：
 
 ```ts
+import { FitAiMarkdown } from '@geniusmanyxh/fit-ai'
 import '@geniusmanyxh/fit-ai/style'
 ```
 

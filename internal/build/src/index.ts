@@ -3,11 +3,12 @@
 // 实验结论（Vite 8.4.5 rolldown）：lib 多入口 + cssCodeSplit 下组件入口不产出 CSS、
 // JS 不注入 CSS import，故 CSS 产物由本管线基于源码经 preprocessCSS 确定性生成。
 import { spawnSync } from 'node:child_process'
-import { existsSync } from 'node:fs'
+import { existsSync, statSync } from 'node:fs'
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
-import { dirname, join, relative, resolve, sep } from 'node:path'
+import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import vue from '@vitejs/plugin-vue'
+import { parse as parseSfc } from '@vue/compiler-sfc'
 import ts from 'typescript'
 import { build, preprocessCSS, resolveConfig } from 'vite'
 
@@ -29,6 +30,430 @@ interface Manifest {
 
 type ExportValue = string | { types: string; import: string }
 type ExportsMap = Record<string, ExportValue>
+
+export interface StyleDependencyNode {
+  dir: string
+  name: string
+  direct: string[]
+  styles: string[]
+}
+
+export interface StyleDependencyGraph {
+  package: string
+  kind: 'ui' | 'ai'
+  components: StyleDependencyNode[]
+}
+
+interface ComponentInfo {
+  dir: string
+  name: string
+  exports: Set<string>
+}
+
+interface RuntimeBinding {
+  imported: string
+  local: string
+}
+
+interface RuntimeModuleRef {
+  specifier: string
+  bindings: RuntimeBinding[]
+  defaultBinding?: string
+  namespaceBinding?: string
+  sideEffect: boolean
+  reexport: boolean
+  importedNames: string[]
+}
+
+interface FileAnalysis {
+  refs: RuntimeModuleRef[]
+  scriptIdentifiers: Set<string>
+  templateTags: Set<string>
+  templateExpressions: string[]
+  isVue: boolean
+}
+
+interface ResolvedComponentTarget {
+  componentDir: string
+  kind: 'entry' | 'vue' | 'other'
+}
+
+function compareStrings(a: string, b: string): number {
+  return a < b ? -1 : a > b ? 1 : 0
+}
+
+function isFile(path: string): boolean {
+  try {
+    return statSync(path).isFile()
+  } catch {
+    return false
+  }
+}
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+}
+
+function collectRuntimeRefs(source: ts.SourceFile): RuntimeModuleRef[] {
+  const refs: RuntimeModuleRef[] = []
+  for (const statement of source.statements) {
+    if (ts.isImportDeclaration(statement) && ts.isStringLiteral(statement.moduleSpecifier)) {
+      const clause = statement.importClause
+      if (!clause) {
+        refs.push({
+          specifier: statement.moduleSpecifier.text,
+          bindings: [],
+          sideEffect: true,
+          reexport: false,
+          importedNames: [],
+        })
+        continue
+      }
+      if (clause.isTypeOnly) continue
+      const bindings: RuntimeBinding[] = []
+      let defaultBinding: string | undefined
+      let namespaceBinding: string | undefined
+      if (clause.name) defaultBinding = clause.name.text
+      if (clause.namedBindings) {
+        if (ts.isNamedImports(clause.namedBindings)) {
+          for (const element of clause.namedBindings.elements) {
+            if (element.isTypeOnly) continue
+            bindings.push({
+              imported: element.propertyName?.text ?? element.name.text,
+              local: element.name.text,
+            })
+          }
+        } else {
+          namespaceBinding = clause.namedBindings.name.text
+        }
+      }
+      if (!defaultBinding && !namespaceBinding && bindings.length === 0) continue
+      refs.push({
+        specifier: statement.moduleSpecifier.text,
+        bindings,
+        ...(defaultBinding ? { defaultBinding } : {}),
+        ...(namespaceBinding ? { namespaceBinding } : {}),
+        sideEffect: false,
+        reexport: false,
+        importedNames: [],
+      })
+    } else if (
+      ts.isExportDeclaration(statement) &&
+      statement.moduleSpecifier &&
+      ts.isStringLiteral(statement.moduleSpecifier)
+    ) {
+      if (statement.isTypeOnly) continue
+      const importedNames: string[] = []
+      if (statement.exportClause && ts.isNamedExports(statement.exportClause)) {
+        for (const element of statement.exportClause.elements) {
+          if (element.isTypeOnly) continue
+          importedNames.push(element.propertyName?.text ?? element.name.text)
+        }
+        if (importedNames.length === 0) continue
+      } else {
+        importedNames.push('*')
+      }
+      refs.push({
+        specifier: statement.moduleSpecifier.text,
+        bindings: [],
+        sideEffect: false,
+        reexport: true,
+        importedNames,
+      })
+    }
+  }
+  return refs
+}
+
+function collectScriptIdentifiers(source: ts.SourceFile): Set<string> {
+  const names = new Set<string>()
+  const visit = (node: ts.Node): void => {
+    if (ts.isImportDeclaration(node)) return
+    if (ts.isExportDeclaration(node)) {
+      if (node.isTypeOnly) return
+      if (!node.moduleSpecifier && node.exportClause && ts.isNamedExports(node.exportClause)) {
+        for (const element of node.exportClause.elements) {
+          if (element.isTypeOnly) continue
+          names.add((element.propertyName ?? element.name).text)
+        }
+      }
+      return
+    }
+    if (ts.isIdentifier(node)) {
+      const parent = node.parent
+      if (parent && ts.isPropertyAccessExpression(parent) && parent.name === node) return
+      if (parent && ts.isPropertyAssignment(parent) && parent.name === node) return
+      if (parent && ts.isMethodDeclaration(parent) && parent.name === node) return
+      if (parent && ts.isPropertyDeclaration(parent) && parent.name === node) return
+      names.add(node.text)
+    }
+    ts.forEachChild(node, visit)
+  }
+  visit(source)
+  return names
+}
+
+function collectTemplateUsage(ast: unknown): { tags: Set<string>; expressions: string[] } {
+  const tags = new Set<string>()
+  const expressions: string[] = []
+  const walk = (node: unknown): void => {
+    if (Array.isArray(node)) {
+      for (const item of node) walk(item)
+      return
+    }
+    if (!node || typeof node !== 'object') return
+    const record = node as Record<string, unknown>
+    if (record.type === 1 && typeof record.tag === 'string') tags.add(record.tag)
+    if (record.type === 4 && typeof record.content === 'string') expressions.push(record.content)
+    for (const key of [
+      'children',
+      'props',
+      'branches',
+      'source',
+      'valueAlias',
+      'keyAlias',
+      'indexAlias',
+      'condition',
+      'content',
+      'exp',
+      'arg',
+    ]) {
+      if (key in record) walk(record[key])
+    }
+  }
+  walk(ast)
+  return { tags, expressions }
+}
+
+function analyzeSourceFile(file: string, text: string): FileAnalysis {
+  if (file.endsWith('.vue')) {
+    let descriptor: ReturnType<typeof parseSfc>['descriptor']
+    try {
+      const parsed = parseSfc(text, { filename: file })
+      if (parsed.errors.length > 0) {
+        const messages = parsed.errors.map((error) => error.message).join('; ')
+        throw new Error(messages)
+      }
+      descriptor = parsed.descriptor
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error)
+      throw new Error(`解析 SFC 失败: ${file}: ${message}`)
+    }
+    const refs: RuntimeModuleRef[] = []
+    const scriptIdentifiers = new Set<string>()
+    for (const block of [descriptor.script, descriptor.scriptSetup]) {
+      if (!block) continue
+      const source = ts.createSourceFile(
+        `${file}.${block.lang ?? 'ts'}`,
+        block.content,
+        ts.ScriptTarget.Latest,
+        true,
+        ts.ScriptKind.TS,
+      )
+      refs.push(...collectRuntimeRefs(source))
+      for (const name of collectScriptIdentifiers(source)) scriptIdentifiers.add(name)
+    }
+    const template = descriptor.template?.ast
+      ? collectTemplateUsage(descriptor.template.ast)
+      : { tags: new Set<string>(), expressions: [] as string[] }
+    return {
+      refs,
+      scriptIdentifiers,
+      templateTags: template.tags,
+      templateExpressions: template.expressions,
+      isVue: true,
+    }
+  }
+  const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS)
+  return {
+    refs: collectRuntimeRefs(source),
+    scriptIdentifiers: collectScriptIdentifiers(source),
+    templateTags: new Set<string>(),
+    templateExpressions: [],
+    isVue: false,
+  }
+}
+
+function isBindingUsed(analysis: FileAnalysis, binding: string): boolean {
+  if (analysis.scriptIdentifiers.has(binding)) return true
+  if (!analysis.isVue) return false
+  const normalized = binding.toLowerCase()
+  for (const tag of analysis.templateTags) {
+    if (tag.replace(/-/g, '').toLowerCase() === normalized) return true
+  }
+  const pattern = new RegExp(`\\b${escapeRegExp(binding)}\\b`)
+  return analysis.templateExpressions.some((expression) => pattern.test(expression))
+}
+
+function resolveRelativeModule(fromFile: string, specifier: string): string | null {
+  if (!specifier.startsWith('.')) return null
+  const clean = specifier.split(/[?#]/)[0] ?? ''
+  if (clean.endsWith('.css') || clean.endsWith('.json') || clean.endsWith('.d.ts')) return null
+  const base = resolve(dirname(fromFile), clean)
+  const candidates: string[] = []
+  if (/\.[a-z0-9]+$/i.test(clean)) {
+    candidates.push(base)
+  } else {
+    for (const ext of ['.ts', '.tsx', '.vue', '.js', '.mjs']) candidates.push(`${base}${ext}`)
+    for (const ext of ['.ts', '.tsx', '.vue', '.js', '.mjs']) {
+      candidates.push(join(base, `index${ext}`))
+    }
+  }
+  for (const candidate of candidates) {
+    if (isFile(candidate)) return candidate
+  }
+  return null
+}
+
+function classifyComponentTarget(
+  resolvedFile: string,
+  srcDir: string,
+  componentsByDir: Map<string, ComponentInfo>,
+): ResolvedComponentTarget | null {
+  const rel = relative(srcDir, resolvedFile).split(sep).join('/')
+  if (rel.startsWith('..') || rel.startsWith('/') || isAbsolute(rel)) return null
+  const parts = rel.split('/')
+  const dir = parts[0]
+  if (!dir) return null
+  if (!componentsByDir.has(dir)) return null
+  if (resolvedFile.endsWith('.vue')) return { componentDir: dir, kind: 'vue' }
+  if (parts.length === 2 && /^index\.(ts|tsx|js|mjs)$/.test(parts[1] ?? '')) {
+    return { componentDir: dir, kind: 'entry' }
+  }
+  return { componentDir: dir, kind: 'other' }
+}
+
+function refMatchesComponent(
+  ref: RuntimeModuleRef,
+  target: ResolvedComponentTarget,
+  analysis: FileAnalysis,
+  targetExports: ReadonlySet<string>,
+): boolean {
+  if (target.kind === 'other') return false
+  if (ref.reexport) {
+    if (target.kind === 'vue') return true
+    if (ref.importedNames.includes('*')) return true
+    return ref.importedNames.some((name) => targetExports.has(name))
+  }
+  if (ref.sideEffect) return true
+  if (target.kind === 'vue') {
+    const bindings = [
+      ...ref.bindings.map((binding) => binding.local),
+      ...(ref.defaultBinding ? [ref.defaultBinding] : []),
+      ...(ref.namespaceBinding ? [ref.namespaceBinding] : []),
+    ]
+    return bindings.some((binding) => isBindingUsed(analysis, binding))
+  }
+  if (ref.namespaceBinding) return isBindingUsed(analysis, ref.namespaceBinding)
+  const matched = ref.bindings.filter((binding) => targetExports.has(binding.imported))
+  return matched.some((binding) => isBindingUsed(analysis, binding.local))
+}
+
+async function analyzeComponentDependencies(
+  component: ComponentInfo,
+  srcDir: string,
+  componentsByDir: Map<string, ComponentInfo>,
+): Promise<Set<string>> {
+  const deps = new Set<string>()
+  const componentRoot = join(srcDir, component.dir)
+  const entryFile = join(componentRoot, 'index.ts')
+  if (!isFile(entryFile)) throw new Error(`组件 ${component.dir} 缺少入口 index.ts`)
+  const visited = new Set<string>()
+  const queue: string[] = [entryFile]
+  while (queue.length > 0) {
+    const file = queue.shift()!
+    if (visited.has(file)) continue
+    visited.add(file)
+    const text = await readFile(file, 'utf-8')
+    const analysis = analyzeSourceFile(file, text)
+    for (const ref of analysis.refs) {
+      if (!ref.specifier.startsWith('.')) continue
+      const resolved = resolveRelativeModule(file, ref.specifier)
+      if (!resolved) continue
+      const relToComponent = relative(componentRoot, resolved)
+      const inSameComponent =
+        relToComponent !== '' && !relToComponent.startsWith('..') && !isAbsolute(relToComponent)
+      if (inSameComponent) {
+        if (!visited.has(resolved)) queue.push(resolved)
+        continue
+      }
+      const target = classifyComponentTarget(resolved, srcDir, componentsByDir)
+      if (!target || target.kind === 'other') continue
+      if (target.componentDir === component.dir) continue
+      const targetComponent = componentsByDir.get(target.componentDir)
+      if (!targetComponent) continue
+      if (refMatchesComponent(ref, target, analysis, targetComponent.exports)) {
+        deps.add(target.componentDir)
+      }
+    }
+  }
+  return deps
+}
+
+/** 构建期分析组件入口、SFC 与静态运行时导入，生成确定性的组件样式依赖图。 */
+export async function buildStyleDependencyGraph(root: string): Promise<StyleDependencyGraph> {
+  const pkgRoot = resolve(root)
+  const srcDir = join(pkgRoot, 'src')
+  const manifest = JSON.parse(
+    await readFile(join(srcDir, 'generated/manifest.json'), 'utf-8'),
+  ) as Manifest
+  const componentsByDir = new Map<string, ComponentInfo>()
+  for (const component of manifest.components) {
+    componentsByDir.set(component.dir, {
+      dir: component.dir,
+      name: component.name,
+      exports: new Set(component.exports),
+    })
+  }
+  const directByDir = new Map<string, string[]>()
+  for (const component of manifest.components) {
+    const info = componentsByDir.get(component.dir)!
+    const deps = await analyzeComponentDependencies(info, srcDir, componentsByDir)
+    directByDir.set(component.dir, [...deps].sort(compareStrings))
+  }
+
+  const state = new Map<string, 'visiting' | 'visited'>()
+  const stack: string[] = []
+  const globalOrder: string[] = []
+  const visit = (dir: string): void => {
+    const current = state.get(dir)
+    if (current === 'visited') return
+    if (current === 'visiting') {
+      const start = stack.indexOf(dir)
+      const cycle = [...stack.slice(start === -1 ? 0 : start), dir]
+      throw new Error(`组件样式依赖存在循环: ${cycle.join(' -> ')}`)
+    }
+    state.set(dir, 'visiting')
+    stack.push(dir)
+    for (const dep of directByDir.get(dir) ?? []) visit(dep)
+    stack.pop()
+    state.set(dir, 'visited')
+    globalOrder.push(dir)
+  }
+  for (const component of manifest.components) visit(component.dir)
+
+  const reachable = (dir: string): Set<string> => {
+    const set = new Set<string>()
+    const walk = (current: string): void => {
+      if (set.has(current)) return
+      set.add(current)
+      for (const dep of directByDir.get(current) ?? []) walk(dep)
+    }
+    walk(dir)
+    return set
+  }
+
+  const components: StyleDependencyNode[] = manifest.components.map((component) => {
+    const set = reachable(component.dir)
+    return {
+      dir: component.dir,
+      name: component.name,
+      direct: directByDir.get(component.dir) ?? [],
+      styles: globalOrder.filter((dir) => set.has(dir)),
+    }
+  })
+  return { package: manifest.package, kind: manifest.kind, components }
+}
 
 const CSS_IMPORT_ORDER = ['tokens.css', 'index.css']
 
@@ -510,6 +935,8 @@ export async function buildPackage(options: BuildOptions): Promise<{ components:
     await readFile(join(src, 'generated/manifest.json'), 'utf-8'),
   ) as Manifest
   const components = manifest.components
+  const styleGraph = await buildStyleDependencyGraph(root)
+  const styleNodeByDir = new Map(styleGraph.components.map((node) => [node.dir, node]))
   const pkgFile = join(root, 'package.json')
   const pkg = JSON.parse(await readFile(pkgFile, 'utf-8')) as Record<string, unknown>
   const internalTypeDeps = ['@fit-internal/theme', '@fit-internal/composables']
@@ -592,14 +1019,27 @@ export async function buildPackage(options: BuildOptions): Promise<{ components:
     // style.css 仅含组件自身样式；主题经 JS 副作用以共享模块引入，
     // 避免 @import 在每个 CSS 产物内各自内联导致主题重复。
     await writeFile(join(dist, c.dir, 'style.css'), processed.code, 'utf-8')
-    // 组件 JS 副作用关联公共主题 + 自身 CSS
+    // 组件 JS 副作用关联公共主题 + 依赖组件 CSS（依赖在前）+ 自身 CSS（最后）
+    const styleNode = styleNodeByDir.get(c.dir)
+    if (!styleNode) throw new Error(`样式依赖图缺少组件 ${c.dir}`)
+    const cssImports = ["import '../theme.css'"]
+    for (const styleDir of styleNode.styles) {
+      cssImports.push(
+        styleDir === c.dir ? "import './style.css'" : `import '../${styleDir}/style.css'`,
+      )
+    }
+    const header = `${cssImports.join('\n')}\n`
     const jsFile = join(dist, c.dir, 'index.js')
     const js = await readFile(jsFile, 'utf-8')
-    if (!js.startsWith("import '../theme.css'")) {
-      await writeFile(jsFile, `import '../theme.css'\nimport './style.css'\n${js}`, 'utf-8')
-    }
+    const jsBody = js.replace(/^(?:import ['"][^'"]+\.css['"]\n)+/, '')
+    await writeFile(jsFile, `${header}${jsBody}`, 'utf-8')
   }
   await writeFile(join(dist, 'style.css'), [theme.code, ...componentCss].join('\n'), 'utf-8')
+  await writeFile(
+    join(dist, 'style-deps.json'),
+    `${JSON.stringify(styleGraph, null, 2)}\n`,
+    'utf-8',
+  )
   await writeFile(join(dist, 'theme.js'), "import './theme.css'\n", 'utf-8')
   await writeFile(join(dist, 'style.js'), "import './style.css'\n", 'utf-8')
   // full 入口全量语义：关联汇总样式（根入口保持纯 JS 再导出以支持按需摇树）
