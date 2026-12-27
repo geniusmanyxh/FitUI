@@ -70,3 +70,31 @@ describe('事件工具：真实 DOM 事件派发', () => {
     expect(received!.bubbles).toBe(true)
   })
 })
+
+describe('事件工具边界补充（E02）', () => {
+  it('typeText 支持 textarea 原生 setter 写值', async () => {
+    const textarea = document.createElement('textarea')
+    document.body.appendChild(textarea)
+    const received: InputEvent[] = []
+    textarea.addEventListener('input', (event) => {
+      received.push(event as InputEvent)
+    })
+    await typeText(textarea, '多行文本')
+    expect(textarea.value).toBe('多行文本')
+    expect(received[0]).toBeInstanceOf(InputEvent)
+    expect(received[0]?.data).toBe('多行文本')
+    textarea.remove()
+  })
+
+  it('trigger 自定义事件 init 已存在字段时不覆盖原生属性', async () => {
+    const el = document.createElement('div')
+    let received: Event | null = null
+    el.addEventListener('fit-custom', (event) => {
+      received = event
+    })
+    await trigger(el, 'fit-custom', { bubbles: false, detail: 7 })
+    expect(received).not.toBeNull()
+    expect(received!.bubbles).toBe(false)
+    expect((received as unknown as { detail: number }).detail).toBe(7)
+  })
+})

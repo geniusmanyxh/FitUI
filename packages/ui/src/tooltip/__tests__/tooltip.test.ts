@@ -318,3 +318,47 @@ describe('FitTooltip', () => {
     h.unmount()
   })
 })
+
+describe('FitTooltip 边界补充（E02）', () => {
+  it('manual 模式 focusout 不排程关闭；非 hover 模式浮层 mouseenter/leave 无副作用', async () => {
+    vi.useFakeTimers()
+    const manual = mountVapor(FitTooltip, {
+      props: { trigger: 'manual', content: '提示' },
+      slots: { default: '触发' },
+    })
+    focus(wrapper(manual), 'focusout')
+    vi.advanceTimersByTime(500)
+    await nextTick()
+    expect(popper().style.display).toBe('none')
+    expect(manual.emitted().close).toBeUndefined()
+    manual.unmount()
+
+    const click = mountVapor(FitTooltip, {
+      props: { trigger: 'click', content: '提示' },
+      slots: { default: '触发' },
+    })
+    await click.setProps({ open: true })
+    mouse(popper(), 'mouseenter')
+    mouse(popper(), 'mouseleave')
+    vi.advanceTimersByTime(500)
+    await nextTick()
+    expect(popper().style.display).not.toBe('none')
+    expect(click.emitted().close).toBeUndefined()
+    click.unmount()
+  })
+
+  it('初始关闭时置 disabled 不产生多余 close；恢复 enabled 后可打开', async () => {
+    const h = mountVapor(FitTooltip, {
+      props: { content: '提示' },
+      slots: { default: '触发' },
+    })
+    await h.setProps({ disabled: true })
+    expect(h.emitted().close).toBeUndefined()
+    await h.setProps({ disabled: false })
+    mouse(wrapper(h), 'mouseenter')
+    await nextTick()
+    expect(popper().style.display).not.toBe('none')
+    expect(h.emitted().open).toHaveLength(1)
+    h.unmount()
+  })
+})

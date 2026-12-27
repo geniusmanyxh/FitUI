@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { CONFIG_CONTEXT_KEY, type FitConfigContext } from '@fit-internal/composables'
 import { mountVapor } from '../../../../../internal/testing/src/mount'
 import FitAiSender from '../sender.vue'
+import ExposeHost from './expose-host.vue'
 
 function root(container: HTMLElement): HTMLElement {
   const el = container.querySelector('.fit-ai-sender')
@@ -281,6 +282,52 @@ describe('FitAiSender', () => {
   it('自定义 label 覆盖默认可访问名称', () => {
     const h = mountVapor(FitAiSender, { props: { modelValue: '', label: '向 AI 提问' } })
     expect(h.container.querySelector('label.fit-ai-sender__label')?.textContent).toBe('向 AI 提问')
+    h.unmount()
+  })
+})
+
+describe('FitAiSender 边界补充（E02）', () => {
+  it('autosize：仅 maxRows 时 minRows 回退 1；内容超出 maxRows 固定高度并纵向滚动', async () => {
+    const h = mountVapor(FitAiSender, {
+      props: { modelValue: '', autosize: { maxRows: 2 } },
+    })
+    const ta = textarea(h.container)
+    await h.rerender()
+    expect(ta.style.height).toBe('20px')
+    Object.defineProperty(ta, 'scrollHeight', { configurable: true, get: () => 200 })
+    await h.setProps({ modelValue: '多行内容' })
+    await h.rerender()
+    expect(ta.style.height).toBe('40px')
+    expect(ta.style.overflowY).toBe('auto')
+    h.unmount()
+  })
+
+  it('autosize=false 时 model 变化不触发高度计算', async () => {
+    const h = mountVapor(FitAiSender, { props: { modelValue: '', autosize: false } })
+    await h.setProps({ modelValue: 'abc' })
+    await h.rerender()
+    expect(textarea(h.container).style.height).toBe('')
+    h.unmount()
+  })
+
+  it('loading 且 disabled 时停止按钮禁用，点击不发出 stop', () => {
+    const h = mountVapor(FitAiSender, {
+      props: { modelValue: '', loading: true, disabled: true },
+    })
+    const stop = action(h.container)
+    expect(stop.disabled).toBe(true)
+    stop.click()
+    expect(h.emitted().stop).toBeUndefined()
+    h.unmount()
+  })
+
+  it('defineExpose：focus/blur 操作原生 textarea', () => {
+    const h = mountVapor(ExposeHost)
+    const ta = textarea(h.container)
+    h.container.querySelector<HTMLButtonElement>('.focus-trigger')!.click()
+    expect(document.activeElement).toBe(ta)
+    h.container.querySelector<HTMLButtonElement>('.blur-trigger')!.click()
+    expect(document.activeElement).not.toBe(ta)
     h.unmount()
   })
 })
