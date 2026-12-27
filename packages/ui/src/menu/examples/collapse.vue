@@ -1,7 +1,13 @@
 <script setup lang="ts" vapor>
 import { ref } from 'vue'
+import type { FitIconData } from '../../icon/types'
 import { FitMenu, FitMenuItem, FitSubMenu } from '../index'
-import { menuArrowIcon } from '../icons'
+
+// 内联箭头图标数据（示例不依赖内部图标包）
+const menuArrowIcon: FitIconData = {
+  viewBox: '0 0 24 24',
+  body: '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></g>',
+}
 
 // 组件注册模式 + 折叠切换（折叠时原生 title 提示）
 const collapse = ref(false)

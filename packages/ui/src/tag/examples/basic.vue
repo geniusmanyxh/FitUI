@@ -1,6 +1,6 @@
 <script setup lang="ts" vapor>
 import { FitTag } from '../index'
-import type { FitColor } from '@fit-internal/theme'
+import type { FitColor } from '@geniusmanyxh/fit-ui'
 
 const colors: FitColor[] = ['neutral', 'primary', 'success', 'warning', 'danger', 'info']
 </script>

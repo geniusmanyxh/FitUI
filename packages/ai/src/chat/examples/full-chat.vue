@@ -1,7 +1,7 @@
 <script setup lang="ts" vapor>
-// 组合聊天全链路演示（ADR-006 §4 内联自包含模拟流，禁 import playground 内部文件）：
+// 组合聊天全链路演示（内联自包含模拟流，不依赖外部文件）：
 // 发送 → pending → streaming 增量 → completed / 停止(cancelled) / 错误(内容保留)，
-// abort-aware delay：句柄 + abort 监听 clearTimeout，卸载 abort 无悬空计时器（O-4 范式）。
+// abort-aware delay：句柄 + abort 监听 clearTimeout，卸载 abort 无悬空计时器。
 import { computed, onUnmounted, reactive, ref } from 'vue'
 import { FitAiChat } from '../index'
 import type { FitAiMessage, FitAiPrompt } from '../../types'
