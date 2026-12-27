@@ -16,9 +16,9 @@
 .fit-ai-prompts__group-title {
   margin: 0 0 var(--fit-space-8);
   color: var(--fit-color-text-secondary);
-  font-size: var(--fit-font-size-aux);
-  line-height: var(--fit-line-height-aux);
-  font-weight: 500;
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
+  font-weight: var(--fit-font-weight-medium);
 }
 
 .fit-ai-prompts__list {
@@ -44,13 +44,13 @@
   background: var(--fit-color-bg-surface);
   color: var(--fit-color-text-primary);
   font-family: var(--fit-font-family);
-  font-size: var(--fit-font-size-body);
-  line-height: var(--fit-line-height-body);
+  font-size: var(--fit-text-body-size);
+  line-height: var(--fit-text-body-line-height);
   text-align: left;
   cursor: pointer;
   transition:
-    border-color var(--fit-duration-fast) ease,
-    background-color var(--fit-duration-fast) ease;
+    border-color var(--fit-motion-duration-fast) var(--fit-motion-ease-standard),
+    background-color var(--fit-motion-duration-fast) var(--fit-motion-ease-standard);
 }
 .fit-ai-prompts__item:hover:not(.is-disabled) {
   border-color: var(--fit-color-primary-hover);
@@ -65,14 +65,14 @@
   outline-offset: var(--fit-focus-ring-offset);
 }
 .fit-ai-prompts__item.is-disabled {
-  opacity: 0.5;
+  opacity: var(--fit-opacity-disabled);
   cursor: not-allowed;
 }
 
 .fit-ai-prompts__item-desc {
   color: var(--fit-color-text-secondary);
-  font-size: var(--fit-font-size-aux);
-  line-height: var(--fit-line-height-aux);
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
 }
 
 /* ---------- 尺寸（md 即基样式） ---------- */
@@ -81,12 +81,17 @@
 }
 .fit-ai-prompts--sm .fit-ai-prompts__item {
   padding: var(--fit-space-4) var(--fit-space-8);
-  font-size: var(--fit-font-size-aux);
-  line-height: var(--fit-line-height-aux);
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
 }
 .fit-ai-prompts--lg {
   --_fit-ai-prompts-min-height: var(--fit-control-height-lg);
 }
 .fit-ai-prompts--lg .fit-ai-prompts__item {
   padding: var(--fit-space-12) var(--fit-space-16);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fit-ai-prompts__item {
+    transition: none;
+  }
 }

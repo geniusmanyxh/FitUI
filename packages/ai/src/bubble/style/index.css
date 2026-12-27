@@ -3,13 +3,18 @@
  * status 语义色提示；颜色一律走语义 tokens（data-fit-theme 明暗自适应）。
  */
 .fit-ai-bubble {
+  --_fit-bubble-max-width: 80%;
+  --_fit-bubble-dot-size: 6px;
+  --_fit-bubble-cursor-width: 2px;
+  --_fit-bubble-delay: 200ms;
+
   display: flex;
   align-items: flex-start;
   gap: var(--fit-space-8);
   color: var(--fit-color-text-primary);
   font-family: var(--fit-font-family);
-  font-size: var(--fit-font-size-body);
-  line-height: var(--fit-line-height-body);
+  font-size: var(--fit-text-body-size);
+  line-height: var(--fit-text-body-line-height);
 }
 .fit-ai-bubble--user {
   flex-direction: row-reverse;
@@ -34,11 +39,11 @@
   justify-content: center;
   width: 100%;
   height: 100%;
-  border-radius: 50%;
+  border-radius: var(--fit-radius-circle);
   background: var(--fit-color-bg-elevated);
   color: var(--fit-color-text-secondary);
-  font-size: var(--fit-font-size-aux);
-  line-height: var(--fit-line-height-aux);
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
   user-select: none;
 }
 .fit-ai-bubble--user .fit-ai-bubble__avatar-default {
@@ -50,7 +55,7 @@
   flex-direction: column;
   gap: var(--fit-space-4);
   min-width: 0;
-  max-width: 80%;
+  max-width: var(--_fit-bubble-max-width);
 }
 .fit-ai-bubble--user .fit-ai-bubble__main {
   align-items: flex-end;
@@ -61,8 +66,8 @@
 }
 .fit-ai-bubble__name {
   color: var(--fit-color-text-secondary);
-  font-size: var(--fit-font-size-aux);
-  line-height: var(--fit-line-height-aux);
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
 }
 
 /* ---------- 内容气泡 ---------- */
@@ -89,8 +94,8 @@
   border-radius: var(--fit-radius-md);
   background: var(--fit-color-bg-page);
   color: var(--fit-color-text-secondary);
-  font-size: var(--fit-font-size-aux);
-  line-height: var(--fit-line-height-aux);
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
 }
 .fit-ai-bubble.is-error .fit-ai-bubble__content {
   border-color: var(--fit-color-danger);
@@ -101,20 +106,21 @@
   display: inline-flex;
   align-items: center;
   gap: var(--fit-space-4);
-  height: var(--fit-line-height-body);
+  height: var(--fit-text-body-line-height);
 }
 .fit-ai-bubble__dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
+  width: var(--_fit-bubble-dot-size);
+  height: var(--_fit-bubble-dot-size);
+  border-radius: var(--fit-radius-circle);
   background: var(--fit-color-text-secondary);
-  animation: fit-ai-bubble-breathe 1.2s ease-in-out infinite;
+  animation: fit-ai-bubble-breathe var(--fit-motion-duration-pulse) var(--fit-motion-ease-in-out)
+    infinite;
 }
 .fit-ai-bubble__dot:nth-child(2) {
-  animation-delay: 0.2s;
+  animation-delay: var(--_fit-bubble-delay);
 }
 .fit-ai-bubble__dot:nth-child(3) {
-  animation-delay: 0.4s;
+  animation-delay: calc(var(--_fit-bubble-delay) * 2);
 }
 @keyframes fit-ai-bubble-breathe {
   0%,
@@ -129,12 +135,12 @@
 /* ---------- streaming 光标 ---------- */
 .fit-ai-bubble__cursor {
   display: inline-block;
-  width: 2px;
+  width: var(--_fit-bubble-cursor-width);
   height: 1em;
   margin-left: var(--fit-space-4);
   vertical-align: text-bottom;
   background: var(--fit-color-primary);
-  animation: fit-ai-bubble-blink 1s steps(2, start) infinite;
+  animation: fit-ai-bubble-blink var(--fit-motion-duration-bounce) steps(2, start) infinite;
 }
 .fit-ai-bubble--user .fit-ai-bubble__cursor {
   background: var(--fit-color-on-primary);
@@ -150,8 +156,8 @@
 .fit-ai-bubble__status {
   margin: 0;
   color: var(--fit-color-text-secondary);
-  font-size: var(--fit-font-size-aux);
-  line-height: var(--fit-line-height-aux);
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
 }
 /* 空态（completed/缺省）：绝对定位脱离 flex 流，不产生 gap 空隙，视觉与条件渲染一致。 */
 .fit-ai-bubble__status.is-empty {
@@ -162,4 +168,10 @@
 }
 .fit-ai-bubble__status--cancelled {
   color: var(--fit-color-text-secondary);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fit-ai-bubble__dot,
+  .fit-ai-bubble__cursor {
+    animation: none;
+  }
 }
