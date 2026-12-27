@@ -166,6 +166,7 @@ export async function measureScenario(
     warmup,
     runs,
     minMs: summary.minMs,
+    best3Ms: summary.best3Ms,
     medianMs: summary.medianMs,
     p95Ms: summary.p95Ms,
     samplesMs: summary.samplesMs,
@@ -188,6 +189,7 @@ export async function measureScenario(
       controlMedianMs: controlSummary.medianMs,
       normalizedSamples: ratioSummary.samplesRatio,
       normalizedMin: ratioSummary.minRatio,
+      normalizedBest3: ratioSummary.best3Ratio,
       normalizedMedian: ratioSummary.medianRatio,
       normalizedP95: ratioSummary.p95Ratio,
     }

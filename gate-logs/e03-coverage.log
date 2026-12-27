@@ -6,24 +6,22 @@
  RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/e03
       Coverage enabled with v8
 
- ✓ |docs-bridge| .vitepress/theme/__tests__/demo-bridge.test.ts (17 tests) 14ms
- ✓ |unit| packages/ui/src/form/__tests__/form.test.ts (14 tests) 907ms
- ✓ |unit| packages/ui/src/form/__tests__/form-async.test.ts (12 tests) 783ms
- ✓ |unit| packages/ai/src/markdown/__tests__/markdown.test.ts (14 tests) 3099ms
-     ✓ 代码块：受支持语言异步高亮（js 别名），token 语义类出现且空行占位  2435ms
-(node:48180) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+ ✓ |docs-bridge| .vitepress/theme/__tests__/demo-bridge.test.ts (17 tests) 10ms
+ ✓ |unit| tests/unit/scripts/coverage-tools.test.ts (11 tests) 453ms
+(node:49556) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
 (Use `node --trace-deprecation ...` to show where the warning was created)
- ✓ |unit| tests/unit/ci/ci-changes.test.ts (9 tests) 839ms
-     ✓ 在真实 git 仓库中按 --base/--head 计算变更；零 SHA 回退 full  717ms
- ✓ |unit| packages/ui/src/code-block/__tests__/code-block.test.ts (30 tests) 663ms
- ✓ |unit| packages/ai/src/markdown/__tests__/markdown-async.test.ts (5 tests) 619ms
- ✓ |unit| tests/unit/scripts/coverage-tools.test.ts (11 tests) 487ms
- ✓ |unit| packages/ui/src/select/__tests__/select.test.ts (48 tests) 457ms
-stderr | packages/ui/src/table/__tests__/table-state.test.ts > FitTable 数据响应式与排序契约（4.3 / 4.4） > defaultSort 置空清除排序；spanMethod 返回 undefined 默认 1×1
+ ✓ |unit| tests/unit/ci/ci-changes.test.ts (9 tests) 827ms
+     ✓ 在真实 git 仓库中按 --base/--head 计算变更；零 SHA 回退 full  702ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/markdown.test.ts (14 tests) 775ms
+ ✓ |unit| packages/ui/src/form/__tests__/form.test.ts (14 tests) 888ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-async.test.ts (12 tests) 790ms
+ ✓ |unit| packages/ui/src/select/__tests__/select.test.ts (48 tests) 317ms
+ ✓ |unit| packages/ui/src/code-block/__tests__/code-block.test.ts (30 tests) 633ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/markdown-async.test.ts (5 tests) 622ms
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T01 mount default：fit-table 根节点与默认 md 尺寸
 [FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
 
- ✓ |unit| packages/ui/src/table/__tests__/table-state.test.ts (32 tests) 354ms
-stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T01 mount default：fit-table 根节点与默认 md 尺寸
+stderr | packages/ui/src/table/__tests__/table-state.test.ts > FitTable 数据响应式与排序契约（4.3 / 4.4） > defaultSort 置空清除排序；spanMethod 返回 undefined 默认 1×1
 [FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
 
 stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T02 render data：按数据渲染行
@@ -45,6 +43,7 @@ stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T06 b
 stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T07 fit mode：is-fit 根类（table-layout: fixed 由 CSS 驱动）
 [FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
 
+ ✓ |unit| packages/ui/src/table/__tests__/table-state.test.ts (32 tests) 320ms
 stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T08 highlight current row：点击行加 is-current，未开启时不加
 [FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
 
@@ -130,16 +129,16 @@ stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 列宽：wid
 stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 暗色主题容器下正常渲染
 [FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
 
- ✓ |unit| packages/ui/src/table/__tests__/table.test.ts (44 tests) 326ms
- ✓ |unit| packages/ui/src/menu/__tests__/menu.test.ts (33 tests) 279ms
- ✓ |unit| packages/ui/src/form/__tests__/form-item.test.ts (15 tests) 255ms
- ✓ |unit| packages/ai/src/markdown/__tests__/shiki-fallback.test.ts (2 tests) 251ms
- ✓ |unit| packages/ui/src/tabs/__tests__/tabs.test.ts (25 tests) 247ms
- ✓ |unit| packages/ui/src/dialog/__tests__/dialog.test.ts (22 tests) 222ms
- ✓ |unit| packages/ui/src/popover/__tests__/popover.test.ts (18 tests) 169ms
- ✓ |unit| tests/unit/ci/ci-workflows.test.ts (10 tests) 231ms
- ✓ |unit| packages/ui/src/input-number/__tests__/input-number.test.ts (33 tests) 146ms
- ✓ |unit| packages/ui/src/drawer/__tests__/drawer.test.ts (21 tests) 194ms
+ ✓ |unit| packages/ui/src/table/__tests__/table.test.ts (44 tests) 317ms
+ ✓ |unit| packages/ui/src/input/__tests__/input.test.ts (30 tests) 141ms
+ ✓ |unit| tests/unit/ci/ci-workflows.test.ts (10 tests) 196ms
+ ✓ |unit| packages/ui/src/menu/__tests__/menu.test.ts (33 tests) 253ms
+ ✓ |unit| packages/ai/src/chat/__tests__/full-chat.test.ts (6 tests) 164ms
+ ✓ |unit| packages/ui/src/tabs/__tests__/tabs.test.ts (25 tests) 215ms
+ ✓ |unit| packages/ui/src/dialog/__tests__/dialog.test.ts (22 tests) 187ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-item.test.ts (15 tests) 250ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/shiki-fallback.test.ts (2 tests) 236ms
+ ✓ |unit| packages/ui/src/drawer/__tests__/drawer.test.ts (21 tests) 183ms
 stderr | packages/ui/src/dropdown/__tests__/dropdown.test.ts > FitDropdown > Menu/Item 脱离 FitDropdown 使用时抛错
 [Vue warn]: Unhandled error during execution of setup function
   at <DropdownMenu >
@@ -148,79 +147,79 @@ stderr | packages/ui/src/dropdown/__tests__/dropdown.test.ts > FitDropdown > Men
   at <DropdownItem disabled=false divided=false command=undefined >
   at <App >
 
- ✓ |unit| packages/ui/src/dropdown/__tests__/dropdown.test.ts (20 tests) 240ms
- ✓ |unit| tests/unit/ci/ci-playwright.test.ts (5 tests) 194ms
- ✓ |unit| packages/ui/src/input/__tests__/input.test.ts (30 tests) 224ms
- ✓ |unit| packages/ai/src/chat/__tests__/full-chat.test.ts (6 tests) 218ms
- ✓ |unit| packages/ui/src/overlay/__tests__/overlay-nesting.test.ts (5 tests) 185ms
- ✓ |unit| packages/ui/src/tooltip/__tests__/tooltip.test.ts (16 tests) 167ms
- ✓ |unit| packages/ui/src/pagination/__tests__/pagination.test.ts (28 tests) 223ms
- ✓ |unit| packages/ui/src/notification/__tests__/notification.test.ts (13 tests) 173ms
- ✓ |unit| packages/ai/src/sender/__tests__/sender.test.ts (22 tests) 206ms
- ✓ |unit| tests/unit/ci/ci-flows.test.ts (7 tests) 121ms
- ✓ |unit| packages/ui/src/skeleton/__tests__/skeleton-item.test.ts (6 tests) 264ms
- ✓ |unit| packages/ui/src/popover/__tests__/use-outside-close.test.ts (6 tests) 119ms
- ✓ |unit| packages/ai/src/chat/__tests__/chat.test.ts (8 tests) 128ms
- ✓ |unit| packages/ui/src/overlay/__tests__/overlay.test.ts (7 tests) 120ms
- ✓ |unit| packages/ui/src/checkbox/__tests__/checkbox.test.ts (26 tests) 136ms
- ✓ |unit| packages/ui/src/message/__tests__/message.test.ts (14 tests) 98ms
- ✓ |unit| packages/ui/src/textarea/__tests__/textarea.test.ts (22 tests) 114ms
- ✓ |unit| packages/ui/src/radio/__tests__/radio.test.ts (19 tests) 107ms
+ ✓ |unit| packages/ui/src/dropdown/__tests__/dropdown.test.ts (20 tests) 176ms
+ ✓ |unit| packages/ai/src/chat/__tests__/chat.test.ts (8 tests) 125ms
+ ✓ |unit| packages/ai/src/sender/__tests__/sender.test.ts (22 tests) 140ms
+ ✓ |unit| tests/unit/ci/ci-playwright.test.ts (5 tests) 177ms
+ ✓ |unit| packages/ui/src/switch/__tests__/switch.test.ts (16 tests) 89ms
+ ✓ |unit| packages/ui/src/textarea/__tests__/textarea.test.ts (22 tests) 109ms
+ ✓ |unit| packages/ui/src/pagination/__tests__/pagination.test.ts (28 tests) 122ms
+ ✓ |unit| packages/ui/src/overlay/__tests__/overlay-nesting.test.ts (5 tests) 148ms
+ ✓ |unit| packages/ui/src/popover/__tests__/popover.test.ts (18 tests) 168ms
+ ✓ |unit| packages/ui/src/skeleton/__tests__/skeleton-item.test.ts (6 tests) 110ms
+ ✓ |unit| packages/ui/src/input-number/__tests__/input-number.test.ts (33 tests) 146ms
+ ✓ |unit| packages/ui/src/popover/__tests__/use-outside-close.test.ts (6 tests) 108ms
+ ✓ |unit| packages/ui/src/tooltip/__tests__/tooltip.test.ts (16 tests) 137ms
+ ✓ |unit| packages/ui/src/checkbox/__tests__/checkbox.test.ts (26 tests) 110ms
+ ✓ |unit| packages/ui/src/overlay/__tests__/overlay.test.ts (7 tests) 107ms
 Not implemented: navigation to another Document
 Not implemented: navigation to another Document
 Not implemented: navigation to another Document
 Not implemented: navigation to another Document
- ✓ |unit| packages/ui/src/breadcrumb/__tests__/breadcrumb.test.ts (24 tests) 117ms
- ✓ |unit| packages/ai/src/bubble-list/__tests__/bubble-list.test.ts (11 tests) 85ms
- ✓ |unit| packages/ai/src/prompts/__tests__/prompts.test.ts (9 tests) 77ms
- ✓ |unit| packages/ui/src/switch/__tests__/switch.test.ts (16 tests) 122ms
- ✓ |unit| tests/unit/config-provider/config-provider.test.ts (22 tests) 111ms
- ✓ |unit| packages/ui/src/progress/__tests__/progress.test.ts (17 tests) 92ms
- ✓ |unit| packages/ui/src/button/__tests__/button.test.ts (14 tests) 90ms
- ✓ |unit| packages/ui/src/loading/__tests__/directive.test.ts (6 tests) 59ms
- ✓ |unit| packages/ui/src/tag/__tests__/tag.test.ts (18 tests) 75ms
- ✓ |unit| packages/ui/src/result/__tests__/result.test.ts (13 tests) 70ms
- ✓ |unit| packages/ui/src/skeleton/__tests__/skeleton.test.ts (14 tests) 70ms
- ✓ |unit| packages/ai/src/bubble/__tests__/bubble.test.ts (11 tests) 78ms
- ✓ |unit| packages/ui/src/loading/__tests__/loading.test.ts (8 tests) 74ms
- ✓ |unit| packages/ui/src/avatar/__tests__/avatar.test.ts (15 tests) 64ms
- ✓ |unit| tests/unit/ci/ci-job-status.test.ts (3 tests) 56ms
- ✓ |unit| packages/ui/src/empty/__tests__/empty.test.ts (10 tests) 49ms
- ✓ |unit| packages/ui/src/alert/__tests__/alert.test.ts (10 tests) 53ms
- ✓ |unit| packages/ui/src/dialog/__tests__/use-overlay.test.ts (8 tests) 53ms
- ✓ |unit| packages/ui/src/icon/__tests__/icon.test.ts (16 tests) 48ms
- ✓ |unit| packages/ui/src/card/__tests__/card.test.ts (12 tests) 45ms
+ ✓ |unit| packages/ui/src/breadcrumb/__tests__/breadcrumb.test.ts (24 tests) 94ms
+ ✓ |unit| packages/ui/src/notification/__tests__/notification.test.ts (13 tests) 114ms
+ ✓ |unit| tests/unit/ci/ci-flows.test.ts (7 tests) 105ms
+ ✓ |unit| packages/ui/src/radio/__tests__/radio.test.ts (19 tests) 99ms
+ ✓ |unit| packages/ui/src/message/__tests__/message.test.ts (14 tests) 103ms
+ ✓ |unit| packages/ui/src/loading/__tests__/loading.test.ts (8 tests) 62ms
+ ✓ |unit| packages/ai/src/bubble/__tests__/bubble.test.ts (11 tests) 60ms
+ ✓ |unit| packages/ai/src/prompts/__tests__/prompts.test.ts (9 tests) 79ms
+ ✓ |unit| packages/ui/src/tag/__tests__/tag.test.ts (18 tests) 66ms
+ ✓ |unit| packages/ui/src/button/__tests__/button.test.ts (14 tests) 78ms
+ ✓ |unit| tests/unit/config-provider/config-provider.test.ts (22 tests) 89ms
+ ✓ |unit| packages/ai/src/bubble-list/__tests__/bubble-list.test.ts (11 tests) 96ms
+ ✓ |unit| packages/ui/src/result/__tests__/result.test.ts (13 tests) 62ms
+ ✓ |unit| packages/ui/src/progress/__tests__/progress.test.ts (17 tests) 73ms
+ ✓ |unit| tests/unit/ci/ci-job-status.test.ts (3 tests) 59ms
+ ✓ |unit| packages/ui/src/icon/__tests__/icon.test.ts (16 tests) 57ms
+ ✓ |unit| packages/ui/src/avatar/__tests__/avatar.test.ts (15 tests) 68ms
+ ✓ |unit| packages/ui/src/loading/__tests__/directive.test.ts (6 tests) 60ms
+ ✓ |unit| packages/ui/src/skeleton/__tests__/skeleton.test.ts (14 tests) 77ms
+ ✓ |unit| packages/ui/src/dialog/__tests__/use-overlay.test.ts (8 tests) 59ms
+ ✓ |unit| packages/ui/src/empty/__tests__/empty.test.ts (10 tests) 63ms
+ ✓ |unit| packages/ui/src/alert/__tests__/alert.test.ts (10 tests) 65ms
+ ✓ |unit| packages/ui/src/divider/__tests__/divider.test.ts (5 tests) 30ms
+ ✓ |unit| packages/ui/src/card/__tests__/card.test.ts (12 tests) 53ms
+ ✓ |unit| packages/ui/src/badge/__tests__/badge.test.ts (11 tests) 38ms
  ✓ |unit| tests/unit/testing-host/mount.test.ts (8 tests) 40ms
- ✓ |unit| tests/unit/testing-host/events.test.ts (7 tests) 37ms
- ✓ |unit| packages/ui/src/badge/__tests__/badge.test.ts (11 tests) 40ms
- ✓ |unit| tests/unit/vapor-probe.test.ts (4 tests) 30ms
- ✓ |unit| packages/ui/src/divider/__tests__/divider.test.ts (5 tests) 31ms
- ✓ |unit| tests/unit/vite-plugin/vapor-plugin.test.ts (52 tests) 34ms
- ✓ |unit| tests/unit/ci/ci-runner.test.ts (6 tests) 19ms
- ✓ |unit| packages/ai/src/markdown/__tests__/parse.test.ts (14 tests) 13ms
- ✓ |unit| tests/unit/theme/use-theme.test.ts (14 tests) 16ms
- ✓ |unit| packages/ui/src/message/__tests__/queue.test.ts (9 tests) 14ms
- ✓ |unit| tests/unit/docs-api-check/check-api.test.ts (37 tests) 11ms
- ✓ |unit| tests/unit/ai-mock/ai-mock.test.ts (8 tests) 11ms
+ ✓ |unit| tests/unit/testing-host/events.test.ts (7 tests) 36ms
+ ✓ |unit| tests/unit/vapor-probe.test.ts (4 tests) 37ms
+ ✓ |unit| tests/unit/ci/ci-runner.test.ts (6 tests) 23ms
+ ✓ |unit| tests/unit/theme/use-theme.test.ts (14 tests) 13ms
+ ✓ |unit| tests/unit/vite-plugin/vapor-plugin.test.ts (52 tests) 28ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/parse.test.ts (14 tests) 14ms
+ ✓ |unit| packages/ui/src/message/__tests__/queue.test.ts (9 tests) 7ms
+ ✓ |unit| tests/unit/theme-editor.test.ts (19 tests) 8ms
  ✓ |unit| tests/unit/theme/tokens.test.ts (12 tests) 10ms
- ✓ |unit| packages/ui/src/form/__tests__/validate.test.ts (18 tests) 9ms
- ✓ |unit| packages/ai/src/markdown/__tests__/link-target.test.ts (3 tests) 9ms
- ✓ |unit| tests/unit/theme-editor.test.ts (19 tests) 9ms
- ✓ |unit| tests/unit/theme/color.test.ts (10 tests) 8ms
- ✓ |unit| packages/ui/src/notification/__tests__/queue.test.ts (7 tests) 10ms
- ✓ |unit| tests/unit/theme/init-script.test.ts (7 tests) 8ms
- ✓ |unit| packages/icons/src/__tests__/icons.test.ts (4 tests) 7ms
+ ✓ |unit| packages/ui/src/notification/__tests__/queue.test.ts (7 tests) 8ms
+ ✓ |unit| tests/unit/ai-mock/ai-mock.test.ts (8 tests) 14ms
+ ✓ |unit| tests/unit/docs-api-check/check-api.test.ts (37 tests) 11ms
+ ✓ |unit| packages/icons/src/__tests__/icons.test.ts (4 tests) 6ms
+ ✓ |unit| packages/ui/src/form/__tests__/validate.test.ts (18 tests) 8ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/link-target.test.ts (3 tests) 8ms
+ ✓ |unit| tests/unit/theme/init-script.test.ts (7 tests) 6ms
+ ✓ |unit| tests/unit/theme/color.test.ts (10 tests) 7ms
  ✓ |unit| packages/shared/src/__tests__/demo-protocol.test.ts (20 tests) 6ms
- ✓ |unit| tests/unit/testing-host/contrast.test.ts (4 tests) 7ms
- ✓ |unit| packages/ui/src/overlay/__tests__/position.test.ts (7 tests) 6ms
+ ✓ |unit| packages/ui/src/overlay/__tests__/position.test.ts (7 tests) 5ms
  ✓ |unit| tests/unit/docs-api-check/check-coverage.test.ts (5 tests) 5ms
+ ✓ |unit| tests/unit/testing-host/contrast.test.ts (4 tests) 5ms
  ✓ |unit| packages/ui/src/result/__tests__/icons.test.ts (4 tests) 4ms
  ✓ |unit| tests/unit/theme/types.test.ts (4 tests) 3ms
 
  Test Files  84 passed (84)
       Tests  1231 passed (1231)
-   Start at  20:26:57
-   Duration  88.08s (transform 4.24s, setup 0ms, import 19.67s, tests 15.46s, environment 118.46s)
+   Start at  21:16:50
+   Duration  51.00s (transform 2.90s, setup 0ms, import 14.73s, tests 11.87s, environment 56.45s)
 
  % Coverage report from v8
 -------------------|---------|----------|---------|---------|-------------------

@@ -35,14 +35,16 @@ interface ScenarioBaseline extends PerfBaseline {
     string,
     {
       minMs?: number
+      best3Ms?: number
       medianMs: number
       p95Ms: number
       samplesMs: number[]
       normalizedMin?: number
+      normalizedBest3?: number
       normalizedMedian?: number
       controlMedianMs?: number
       dataScale: string
-      guardMetric?: 'median' | 'min'
+      guardMetric?: 'median' | 'min' | 'best3'
       normalize?: boolean
       threshold?: number
       minDeltaMs?: number
@@ -56,6 +58,7 @@ interface ScenarioRunOutput extends PerfRunOutput {
     warmup: number
     runs: number
     minMs?: number
+    best3Ms?: number
     medianMs: number
     p95Ms: number
     samplesMs: number[]
@@ -66,6 +69,7 @@ interface ScenarioRunOutput extends PerfRunOutput {
     controlMedianMs?: number
     normalizedSamples?: number[]
     normalizedMin?: number
+    normalizedBest3?: number
     normalizedMedian?: number
     normalizedP95?: number
   }>
@@ -108,6 +112,7 @@ describe('专项性能场景回归守卫（最小样本退化超过门槛阻止�
     expect(baseline.methodology.median).toContain('upper-median')
     expect(baseline.methodology.p95).toContain('nearest-rank')
     expect(baseline.methodology.min).toContain('best-of-n')
+    expect(baseline.methodology.best3).toContain('best-of-3')
     expect(baseline.methodology.control).toContain('局部负载对照')
     for (const id of REQUIRED_SCENARIOS) {
       const scenario = baseline.scenarios[id]
@@ -117,11 +122,15 @@ describe('专项性能场景回归守卫（最小样本退化超过门槛阻止�
       expect(scenario?.samplesMs).toHaveLength(10)
       expect(scenario?.minMs).toBeDefined()
       expect(scenario?.minMs).toBeGreaterThanOrEqual(0)
-      if (scenario?.guardMetric !== 'median') expect(scenario?.minMs).toBeGreaterThan(0)
+      expect(scenario?.best3Ms).toBeDefined()
+      expect(scenario?.best3Ms).toBeGreaterThanOrEqual(0)
+      if (scenario?.guardMetric === 'min') expect(scenario?.minMs).toBeGreaterThan(0)
+      if (scenario?.guardMetric === 'best3') expect(scenario?.best3Ms).toBeGreaterThan(0)
       expect(scenario?.controlMedianMs).toBeGreaterThan(0)
       if (scenario?.normalize !== false) {
         expect(scenario?.normalizedMedian).toBeGreaterThan(0)
-        if (scenario?.guardMetric !== 'median') expect(scenario?.normalizedMin).toBeGreaterThan(0)
+        if (scenario?.guardMetric === 'min') expect(scenario?.normalizedMin).toBeGreaterThan(0)
+        if (scenario?.guardMetric === 'best3') expect(scenario?.normalizedBest3).toBeGreaterThan(0)
       }
       expect(scenario?.dataScale.length).toBeGreaterThan(0)
       if (scenario?.threshold !== undefined) {
@@ -133,6 +142,9 @@ describe('专项性能场景回归守卫（最小样本退化超过门槛阻止�
     expect(baseline.scenarios['form-update-100']?.guardMetric).toBe('median')
     expect(baseline.scenarios['form-update-100']?.normalize).toBe(false)
     expect(baseline.scenarios['form-update-100']?.medianMs).toBeGreaterThan(0)
+    expect(baseline.scenarios['table-large-sort-10000']?.guardMetric).toBe('best3')
+    expect(baseline.scenarios['table-large-sort-10000']?.best3Ms).toBeGreaterThan(0)
+    expect(baseline.scenarios['table-large-sort-10000']?.normalizedBest3).toBeGreaterThan(0)
   })
 
   it('最近一次专项运行覆盖全部 20 场景（缺结果显式失败提示先跑 test:perf:scenarios）', () => {
@@ -146,6 +158,7 @@ describe('专项性能场景回归守卫（最小样本退化超过门槛阻止�
       expect(result.runs).toBe(10)
       expect(result.samplesMs).toHaveLength(10)
       expect(Number.isFinite(result.minMs)).toBe(true)
+      expect(Number.isFinite(result.best3Ms)).toBe(true)
       expect(Number.isFinite(result.medianMs)).toBe(true)
       expect(Number.isFinite(result.p95Ms)).toBe(true)
       expect(result.controlBeforeSamplesMs).toHaveLength(10)
@@ -153,6 +166,7 @@ describe('专项性能场景回归守卫（最小样本退化超过门槛阻止�
       expect(result.controlSamplesMs).toHaveLength(10)
       expect(result.normalizedSamples).toHaveLength(10)
       expect(Number.isFinite(result.normalizedMin)).toBe(true)
+      expect(Number.isFinite(result.normalizedBest3)).toBe(true)
       expect(Number.isFinite(result.normalizedMedian)).toBe(true)
       expect(result.controlMedianMs).toBeGreaterThan(0)
     }

@@ -5,6 +5,7 @@ import {
   METHODOLOGY,
   RUNS,
   WARMUP,
+  bestOf3Median,
   nearestRankP95,
   roundMs,
   roundRatio,
@@ -23,6 +24,8 @@ describe('性能测量口径（M2）', () => {
     expect(METHODOLOGY.p95).toContain('nearest-rank')
     expect(METHODOLOGY.min).toContain('best-of-n')
     expect(METHODOLOGY.min).toContain('sorted[0]')
+    expect(METHODOLOGY.best3).toContain('best-of-3')
+    expect(METHODOLOGY.best3).toContain('sorted[1]')
     expect(METHODOLOGY.control).toContain('局部负载对照')
     expect(METHODOLOGY.control).toContain('归一化样本')
     expect(METHODOLOGY.animationsDisabled).toBe(true)
@@ -43,10 +46,19 @@ describe('性能测量口径（M2）', () => {
     expect(nearestRankP95([42])).toBe(42)
   })
 
-  it('summarizeSamples 输出最小样本、中位数、P95 与原始顺序样本（保留两位小数）', () => {
+  it('bestOf3Median 取前 3 个最小样本的中位数，样本不足 3 个时取可用样本上中位', () => {
+    expect(bestOf3Median([1, 2, 3, 4, 5])).toBe(2)
+    expect(bestOf3Median([1, 3, 5])).toBe(3)
+    expect(bestOf3Median([10, 20])).toBe(20)
+    expect(bestOf3Median([42])).toBe(42)
+    expect(() => bestOf3Median([])).toThrow()
+  })
+
+  it('summarizeSamples 输出最小样本、best-of-3 中位数、中位数、P95 与原始顺序样本（保留两位小数）', () => {
     const samples = [10.126, 5.554, 8, 9, 7, 6, 4, 3, 2, 1]
     const summary = summarizeSamples(samples)
     expect(summary.minMs).toBe(1)
+    expect(summary.best3Ms).toBe(2)
     expect(summary.medianMs).toBe(6)
     expect(summary.p95Ms).toBe(10.13)
     expect(summary.samplesMs).toEqual([10.13, 5.55, 8, 9, 7, 6, 4, 3, 2, 1])
@@ -60,10 +72,11 @@ describe('性能测量口径（M2）', () => {
     expect(() => nearestRankP95([])).toThrow()
   })
 
-  it('summarizeRatios 输出最小比值、上中位比值、P95 比值与原始顺序样本（保留四位小数）', () => {
+  it('summarizeRatios 输出最小比值、best-of-3 中位比值、上中位比值、P95 比值与原始顺序样本（保留四位小数）', () => {
     const ratios = [1.23456, 0.98765, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8]
     const summary = summarizeRatios(ratios)
     expect(summary.minRatio).toBe(0.9877)
+    expect(summary.best3Ratio).toBe(1.1)
     expect(summary.medianRatio).toBe(1.4)
     expect(summary.p95Ratio).toBe(1.8)
     expect(summary.samplesRatio).toEqual([1.2346, 0.9877, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8])

@@ -2,30 +2,30 @@
 > fitui@ test:perf F:\CodeSpace\FitUI\.worktrees\e03
 > node apps/benchmark/run.mjs && vitest run --config tests/perf/vitest.config.ts
 
-[v2] button-mount: median=11.1ms p95=13.9ms
-[v2] button-update: median=7.9ms p95=13.7ms
-[v2] input-update: median=4.2ms p95=4.7ms
-[v2] table-render: median=70.6ms p95=122.5ms
-[v2] table-sort: median=65.4ms p95=176.9ms
-[v2] bubble-list: median=27.7ms p95=30.1ms
-[v2] streaming: median=26ms p95=28ms
-[v2] dialog-cycle: median=2.3ms p95=2.8ms
-结果已写入 F:\CodeSpace\FitUI\.worktrees\e03\apps\benchmark\results（2026-12-27T12-36-44-436Z.json / latest.json）
-(node:61280) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+[v2] button-mount: median=9.7ms p95=13ms
+[v2] button-update: median=7.4ms p95=12.7ms
+[v2] input-update: median=3.5ms p95=3.7ms
+[v2] table-render: median=42.3ms p95=47.4ms
+[v2] table-sort: median=57.9ms p95=199.9ms
+[v2] bubble-list: median=26ms p95=30.4ms
+[v2] streaming: median=24.5ms p95=25.2ms
+[v2] dialog-cycle: median=2.1ms p95=2.7ms
+结果已写入 F:\CodeSpace\FitUI\.worktrees\e03\apps\benchmark\results（2026-12-27T13-16-45-200Z.json / latest.json）
+(node:34420) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
 (Use `node --trace-deprecation ...` to show where the warning was created)
 
  RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/e03
 
  ✓ tests/perf/regression.test.ts (3 tests) 5ms
- ✓ tests/perf/scenario-assertions.test.ts (4 tests) 7ms
- ✓ tests/perf/guard.test.ts (16 tests) 13ms
- ✓ tests/perf/baseline-integrity.test.ts (3 tests) 7ms
- ✓ tests/perf/methodology.test.ts (8 tests) 7ms
-(node:44440) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+ ✓ tests/perf/baseline-integrity.test.ts (3 tests) 6ms
+ ✓ tests/perf/guard.test.ts (17 tests) 16ms
+ ✓ tests/perf/scenario-assertions.test.ts (4 tests) 8ms
+ ✓ tests/perf/methodology.test.ts (9 tests) 7ms
+(node:7328) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
 (Use `node --trace-deprecation ...` to show where the warning was created)
- ✓ tests/perf/consumer-fixture.test.ts (4 tests) 315ms
+ ✓ tests/perf/consumer-fixture.test.ts (4 tests) 321ms
 
  Test Files  6 passed (6)
-      Tests  38 passed (38)
-   Start at  20:36:45
-   Duration  652ms (transform 268ms, setup 0ms, import 573ms, tests 353ms, environment 1ms)
+      Tests  40 passed (40)
+   Start at  21:16:46
+   Duration  641ms (transform 199ms, setup 0ms, import 568ms, tests 362ms, environment 1ms)

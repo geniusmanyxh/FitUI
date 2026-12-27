@@ -3,15 +3,17 @@
 // 中位数/最小样本退化超过门槛（默认 10%，可按场景覆盖）判违规；基线/结果缺失显式记为违规。
 import { existsSync, readFileSync } from 'node:fs'
 
-export type PerfGuardMetric = 'median' | 'min'
+export type PerfGuardMetric = 'median' | 'min' | 'best3'
 export type PerfNormalization = 'none' | 'local' | 'global'
 
 export interface PerfScenarioResult {
   scenario: string
   minMs?: number
+  best3Ms?: number
   medianMs: number
   p95Ms?: number
   normalizedMin?: number
+  normalizedBest3?: number
   normalizedMedian?: number
   controlMedianMs?: number
 }
@@ -23,8 +25,10 @@ export interface PerfRunOutput {
 
 export interface PerfBaselineScenario {
   minMs?: number
+  best3Ms?: number
   medianMs: number
   normalizedMin?: number
+  normalizedBest3?: number
   normalizedMedian?: number
   controlMedianMs?: number
   /** 是否使用局部对照归一化；缺省 true。0.1ms 量化微基准可设为 false 保持原始中位数 + minDeltaMs。 */
@@ -67,7 +71,9 @@ function upperMedianOf(values: readonly number[]): number {
 }
 
 function metricLabel(metric: PerfGuardMetric): string {
-  return metric === 'min' ? '最小样本' : '中位数'
+  if (metric === 'min') return '最小样本'
+  if (metric === 'best3') return 'best-of-3 中位数'
+  return '中位数'
 }
 
 /** 逐场景比较最近一次运行与基线，返回违规列表（空数组表示通过）。 */
@@ -96,14 +102,26 @@ export function evaluateRegression(
       continue
     }
     const metric = base.guardMetric ?? baseline.guardMetric ?? 'median'
-    const rawBaseValue = metric === 'min' ? base.minMs : base.medianMs
-    const rawRunValue = metric === 'min' ? run.minMs : run.medianMs
+    const rawBaseValue =
+      metric === 'min' ? base.minMs : metric === 'best3' ? base.best3Ms : base.medianMs
+    const rawRunValue =
+      metric === 'min' ? run.minMs : metric === 'best3' ? run.best3Ms : run.medianMs
     if (rawBaseValue === undefined || rawRunValue === undefined) {
       violations.push(`${id}: 基线或结果缺少${metricLabel(metric)}指标`)
       continue
     }
-    const baseNorm = metric === 'min' ? base.normalizedMin : base.normalizedMedian
-    const runNorm = metric === 'min' ? run.normalizedMin : run.normalizedMedian
+    const baseNorm =
+      metric === 'min'
+        ? base.normalizedMin
+        : metric === 'best3'
+          ? base.normalizedBest3
+          : base.normalizedMedian
+    const runNorm =
+      metric === 'min'
+        ? run.normalizedMin
+        : metric === 'best3'
+          ? run.normalizedBest3
+          : run.normalizedMedian
     pairs.push({ id, base, run, metric, rawBaseValue, rawRunValue, baseNorm, runNorm })
   }
 

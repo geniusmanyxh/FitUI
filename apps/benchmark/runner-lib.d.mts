@@ -44,6 +44,7 @@ export interface ScenarioMeasurement {
   warmup: number
   runs: number
   minMs: number
+  best3Ms: number
   medianMs: number
   p95Ms: number
   samplesMs: number[]
@@ -54,6 +55,7 @@ export interface ScenarioMeasurement {
   controlMedianMs?: number
   normalizedSamples?: number[]
   normalizedMin?: number
+  normalizedBest3?: number
   normalizedMedian?: number
   normalizedP95?: number
   memory: ScenarioMemory

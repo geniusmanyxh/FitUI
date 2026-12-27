@@ -195,6 +195,60 @@ describe('性能回归守卫共享逻辑', () => {
     ])
   })
 
+  it('guardMetric=best3 使用 best-of-3 中位数，缺失 best3 指标显式记为违规', () => {
+    const best3Baseline: PerfBaseline = {
+      threshold: 0.25,
+      guardMetric: 'best3',
+      scenarios: {
+        a: {
+          best3Ms: 100,
+          medianMs: 200,
+          normalizedBest3: 1,
+          normalizedMedian: 2,
+        },
+      },
+    }
+    const latest: PerfRunOutput = {
+      kind: 'v2-vapor-scenarios',
+      results: [
+        {
+          scenario: 'a',
+          best3Ms: 110,
+          medianMs: 300,
+          normalizedBest3: 1.1,
+          normalizedMedian: 3,
+        },
+      ],
+    }
+    const result = evaluateRegression(best3Baseline, latest, ['a'], { normalize: true })
+    expect(result.normalization).toBe('local')
+    expect(result.violations).toEqual([])
+    const regressed: PerfRunOutput = {
+      kind: 'v2-vapor-scenarios',
+      results: [
+        {
+          scenario: 'a',
+          best3Ms: 200,
+          medianMs: 300,
+          normalizedBest3: 2,
+          normalizedMedian: 3,
+        },
+      ],
+    }
+    const violations = evaluateRegression(best3Baseline, regressed, ['a'], {
+      normalize: true,
+    }).violations
+    expect(violations).toHaveLength(1)
+    expect(violations[0]).toContain('a: best-of-3 中位数 原始 200ms 对基线 100ms')
+    const missing: PerfRunOutput = {
+      kind: 'v2-vapor-scenarios',
+      results: [{ scenario: 'a', medianMs: 200 }],
+    }
+    expect(
+      evaluateRegression(best3Baseline, missing, ['a'], { normalize: true }).violations,
+    ).toEqual(['a: 基线或结果缺少best-of-3 中位数指标'])
+  })
+
   it('局部对照归一化：整机 5 倍慢但归一化值稳定时不判违规', () => {
     const localBaseline: PerfBaseline = {
       threshold: 0.25,
