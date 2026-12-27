@@ -349,3 +349,22 @@ describe('FitTabPane 独立挂载（无 FitTabs 上下文）', () => {
     h.unmount()
   })
 })
+
+describe('FitTabs 边界补充（E02）', () => {
+  it('全部标签禁用时方向键不切换、不抛错', () => {
+    const h = mountVapor(FitTabs, {
+      props: {
+        tabs: [
+          { name: 'a', label: 'A', disabled: true },
+          { name: 'b', label: 'B', disabled: true },
+        ],
+      },
+    })
+    const nav = h.container.querySelector('.fit-tabs__nav') as HTMLElement
+    key(nav, 'ArrowRight')
+    key(nav, 'Home')
+    expect(h.emitted()['update:modelValue']).toBeUndefined()
+    expect(h.emitted().change).toBeUndefined()
+    h.unmount()
+  })
+})

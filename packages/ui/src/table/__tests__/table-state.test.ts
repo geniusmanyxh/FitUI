@@ -3,6 +3,7 @@ import { isReactive } from 'vue'
 import { mountVapor } from '../../../../../internal/testing/src/mount'
 import FitTable from '../table.vue'
 import StateHost from './state-host.vue'
+import TableExtraHost from './table-extra-host.vue'
 import type { FitTableColumn, FitTableRow } from '../types'
 
 // U04 状态管理回归：当前行按稳定行键管理、选中集合按行键索引、浅响应式数据契约。
@@ -526,6 +527,197 @@ describe('FitTable 数据响应式与排序契约（4.3 / 4.4）', () => {
     await h.rerender()
     expect(rowsOf(h.container)).toHaveLength(4)
     expect(rowsOf(h.container)[3]!.textContent).toContain('赵六')
+    h.unmount()
+  })
+
+  it('缺省 data/columns：空表渲染、空态 colspan 0、无行无表头单元格', () => {
+    const h = mountVapor(FitTable, { props: {} })
+    expect(rowsOf(h.container)).toHaveLength(0)
+    expect(h.container.querySelectorAll('.fit-table__header-cell')).toHaveLength(0)
+    const empty = h.container.querySelector('.fit-table__empty')
+    expect(empty).not.toBeNull()
+    expect(empty?.getAttribute('colspan')).toBe('0')
+    h.unmount()
+  })
+
+  it('单元格空值（null/undefined）渲染为空串；sortable 无 label 时 aria-label 回退 key', async () => {
+    const cols: FitTableColumn[] = [
+      { key: 'name', label: '姓名' },
+      { key: 'age', sortable: true },
+    ]
+    const rows: FitTableRow[] = [
+      { id: 1, name: null, age: 20 },
+      { id: 2, name: undefined, age: 10 },
+    ]
+    const h = mountVapor(FitTable, { props: { data: rows, columns: cols, rowKey: 'id' } })
+    const first = cellsOf(rowsOf(h.container)[0]!)
+    expect(first[0]!.textContent).toBe('')
+    expect(cellsOf(rowsOf(h.container)[1]!)[0]!.textContent).toBe('')
+    const trigger = h.container.querySelector('.fit-table__sort-trigger')
+    expect(trigger?.getAttribute('aria-label')).toBe('按age排序')
+    click(trigger)
+    await h.rerender()
+    expect(rowsOf(h.container).map((r) => cellsOf(r)[1]!.textContent)).toEqual(['10', '20'])
+    h.unmount()
+  })
+
+  it('字符串排序相等值比较返回 0（稳定排序不抛错）', async () => {
+    const cols: FitTableColumn[] = [{ key: 'v', label: 'V', sortable: true }]
+    const rows: FitTableRow[] = [
+      { id: 1, v: 'same' },
+      { id: 2, v: 'same' },
+      { id: 3, v: 'alpha' },
+    ]
+    const h = mountVapor(FitTable, { props: { data: rows, columns: cols, rowKey: 'id' } })
+    click(h.container.querySelector('.fit-table__sort-trigger'))
+    await h.rerender()
+    expect(rowsOf(h.container).map((r) => cellsOf(r)[0]!.textContent)).toEqual([
+      'alpha',
+      'same',
+      'same',
+    ])
+    click(h.container.querySelector('.fit-table__sort-trigger'))
+    await h.rerender()
+    expect(rowsOf(h.container).map((r) => cellsOf(r)[0]!.textContent)).toEqual([
+      'same',
+      'same',
+      'alpha',
+    ])
+    h.unmount()
+  })
+
+  it('同主键刷新多行选中：全部选中引用静默更新，不重复发事件', async () => {
+    const h = mountVapor(StateHost, { props: { data, columns: selectionColumns, rowKey: 'id' } })
+    click(h.container.querySelector('.toggle-first-true'))
+    click(h.container.querySelector('.toggle-second-true'))
+    await h.rerender()
+    expect(h.emitted()['selection-change']).toHaveLength(2)
+    click(h.container.querySelector('.refresh-same-keys'))
+    await h.rerender()
+    const latest = h.emitted()['rows-change']?.[0]?.[0] as FitTableRow[]
+    expect(h.emitted()['selection-change']).toHaveLength(2)
+    expect(isChecked(rowsOf(h.container)[0]!)).toBe(true)
+    expect(isChecked(rowsOf(h.container)[1]!)).toBe(true)
+    click(h.container.querySelector('.toggle-first-true'))
+    await h.rerender()
+    expect(h.emitted()['selection-change']).toHaveLength(2)
+    click(h.container.querySelector('.toggle-second-false'))
+    await h.rerender()
+    const changes = h.emitted()['selection-change']!
+    expect(changes).toHaveLength(3)
+    expect(changes[2]?.[0]).toEqual([latest[0]!])
+    expect((changes[2]![0] as FitTableRow[])[0]).toBe(latest[0]!)
+    expect(isChecked(rowsOf(h.container)[1]!)).toBe(false)
+    h.unmount()
+  })
+
+  it('同大小不同主键的选择集合：正常广播 selection-change', async () => {
+    const h = mountVapor(StateHost, { props: { data, columns: selectionColumns, rowKey: 'id' } })
+    click(h.container.querySelector('.toggle-first-true'))
+    await h.rerender()
+    expect(h.emitted()['selection-change']).toEqual([[[data[0]!]]])
+    await h.setProps({ data: [data[1]!] })
+    click(rowsOf(h.container)[0]!.querySelector('.fit-checkbox'))
+    await h.rerender()
+    expect(h.emitted()['selection-change']).toHaveLength(2)
+    expect(h.emitted()['selection-change']?.[1]).toEqual([[data[0]!, data[1]!]])
+    h.unmount()
+  })
+
+  it('toggleRowSelection 传入不在当前数据的行：忽略且不发出事件', async () => {
+    const h = mountVapor(TableExtraHost, {
+      props: { data, columns: selectionColumns, rowKey: 'id' },
+    })
+    click(h.container.querySelector('.toggle-unknown'))
+    await h.rerender()
+    expect(h.emitted()['selection-change']).toBeUndefined()
+    expect(h.emitted().select).toBeUndefined()
+    expect(isChecked(rowsOf(h.container)[0]!)).toBe(false)
+    h.unmount()
+  })
+
+  it('跨页操作：全选合并、取消全选保留他页、清空跨页、排序后选中保持', async () => {
+    const page1 = data.slice(0, 2)
+    const page2 = [data[2]!, { id: 4, name: '赵六', age: 22, address: '成都市' }]
+    const sortColumns: FitTableColumn[] = [
+      { key: 'sel', type: 'selection' },
+      { key: 'name', label: '姓名' },
+      { key: 'age', label: '年龄', sortable: true },
+    ]
+    const h = mountVapor(TableExtraHost, {
+      props: { data: page1, columns: sortColumns, rowKey: 'id' },
+    })
+    click(rowsOf(h.container)[0]!.querySelector('.fit-checkbox'))
+    await h.rerender()
+    await h.setProps({ data: page2 })
+    click(h.container.querySelector('.toggle-all'))
+    await h.rerender()
+    expect(h.emitted()['select-all']?.at(-1)).toEqual([[page1[0]!, page2[0]!, page2[1]!]])
+    // 排序后选中态跟随主键移动
+    click(h.container.querySelector('.fit-table__sort-trigger'))
+    await h.rerender()
+    expect(rowsOf(h.container)[0]!.textContent).toContain('赵六')
+    expect(isChecked(rowsOf(h.container)[0]!)).toBe(true)
+    expect(isChecked(rowsOf(h.container)[1]!)).toBe(true)
+    // 再次全选（当前页已全选）→ 取消当前页全选，保留其他页
+    click(h.container.querySelector('.toggle-all'))
+    await h.rerender()
+    expect(h.emitted()['select-all']?.at(-1)).toEqual([[page1[0]!]])
+    expect(isChecked(rowsOf(h.container)[0]!)).toBe(false)
+    expect(isChecked(rowsOf(h.container)[1]!)).toBe(false)
+    // 返回第 1 页：第 1 页选中保留
+    await h.setProps({ data: page1 })
+    expect(isChecked(rowsOf(h.container)[0]!)).toBe(true)
+    expect(isChecked(rowsOf(h.container)[1]!)).toBe(false)
+    // 跨页清空
+    click(h.container.querySelector('.clear-selection'))
+    await h.rerender()
+    expect(h.emitted()['selection-change']?.at(-1)).toEqual([[]])
+    await h.setProps({ data: page2 })
+    expect(isChecked(rowsOf(h.container)[0]!)).toBe(false)
+    expect(isChecked(rowsOf(h.container)[1]!)).toBe(false)
+    h.unmount()
+  })
+
+  it('setCurrentRow 未知主键：数据加载后恢复高亮；命令式排序与清除排序', async () => {
+    const h = mountVapor(TableExtraHost, {
+      props: { data: [], columns, rowKey: 'id', highlightCurrentRow: true },
+    })
+    click(h.container.querySelector('.set-current-unknown'))
+    await h.rerender()
+    expect(h.container.querySelector('.is-current')).toBeNull()
+    await h.setProps({ data })
+    expect(h.container.querySelector('.is-current')).toBeNull()
+    click(h.container.querySelector('.set-current-first'))
+    await h.rerender()
+    expect(isCurrent(rowsOf(h.container)[0]!)).toBe(true)
+    click(h.container.querySelector('.sort-desc'))
+    await h.rerender()
+    expect(rowsOf(h.container).map((r) => cellsOf(r)[1]!.textContent)).toEqual(['30', '28', '25'])
+    expect(isCurrent(rowsOf(h.container)[2]!)).toBe(true)
+    click(h.container.querySelector('.sort-asc'))
+    await h.rerender()
+    expect(rowsOf(h.container).map((r) => cellsOf(r)[1]!.textContent)).toEqual(['25', '28', '30'])
+    click(h.container.querySelector('.clear-sort'))
+    await h.rerender()
+    expect(rowsOf(h.container).map((r) => cellsOf(r)[1]!.textContent)).toEqual(['25', '30', '28'])
+    h.unmount()
+  })
+
+  it('defaultSort 置空清除排序；spanMethod 返回 undefined 默认 1×1', async () => {
+    const h = mountVapor(FitTable, {
+      props: {
+        data,
+        columns,
+        defaultSort: { prop: 'age', order: 'ascending' },
+        spanMethod: () => undefined,
+      },
+    })
+    expect(rowsOf(h.container).map((r) => cellsOf(r)[1]!.textContent)).toEqual(['25', '28', '30'])
+    expect(cellsOf(rowsOf(h.container)[0]!)[0]!.getAttribute('rowspan')).toBe('1')
+    expect(cellsOf(rowsOf(h.container)[0]!)[0]!.getAttribute('colspan')).toBe('1')
+    await h.setProps({ defaultSort: undefined })
+    expect(rowsOf(h.container).map((r) => cellsOf(r)[1]!.textContent)).toEqual(['25', '30', '28'])
     h.unmount()
   })
 

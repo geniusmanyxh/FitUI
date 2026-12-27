@@ -159,3 +159,27 @@ describe('useTheme/createThemeContext：清理、SSR 与多实例隔离', () => 
     window.localStorage.removeItem(FIT_THEME_STORAGE_KEY)
   })
 })
+
+describe('useTheme 边界补充（E02）', () => {
+  it('localStorage 读取抛错时静默回退 defaultTheme', () => {
+    const spy = vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new Error('storage blocked')
+    })
+    try {
+      const ctx = makeContext({ defaultTheme: 'dark' })
+      expect(ctx.theme.value).toBe('dark')
+      expect(ctx.resolvedTheme.value).toBe('dark')
+    } finally {
+      spy.mockRestore()
+    }
+  })
+
+  it('无当前 effectScope 时 useTheme 返回可用上下文且可手动 dispose', () => {
+    const ctx = useTheme()
+    expect(ctx.theme.value).toBe('system')
+    ctx.setTheme('dark')
+    expect(ctx.resolvedTheme.value).toBe('dark')
+    expect(() => ctx.dispose()).not.toThrow()
+    document.documentElement.removeAttribute(FIT_THEME_ATTRIBUTE)
+  })
+})
