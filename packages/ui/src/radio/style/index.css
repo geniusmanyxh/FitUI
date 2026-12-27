@@ -12,8 +12,8 @@
   gap: var(--fit-space-8);
   color: var(--fit-color-text-primary);
   font-family: var(--fit-font-family);
-  font-size: var(--fit-font-size-body);
-  line-height: var(--fit-line-height-body);
+  font-size: var(--fit-text-body-size);
+  line-height: var(--fit-text-body-line-height);
   cursor: pointer;
   user-select: none;
 }
@@ -40,24 +40,27 @@
   width: var(--_fit-rd-dot);
   height: var(--_fit-rd-dot);
   border: var(--fit-border-width) solid var(--fit-color-border-control);
-  border-radius: 50%;
+  border-radius: var(--fit-radius-circle);
   background: var(--fit-color-bg-surface);
   transition:
-    background-color var(--fit-duration-fast) ease,
-    border-color var(--fit-duration-fast) ease;
+    background-color var(--fit-motion-duration-fast) var(--fit-motion-ease-standard),
+    border-color var(--fit-motion-duration-fast) var(--fit-motion-ease-standard);
 }
 .fit-radio__dot::after {
   content: '';
   width: calc(var(--_fit-rd-dot) / 2);
   height: calc(var(--_fit-rd-dot) / 2);
-  border-radius: 50%;
+  border-radius: var(--fit-radius-circle);
   background: var(--fit-color-on-primary);
   transform: scale(0);
-  transition: transform var(--fit-duration-fast) ease;
+  transition: transform var(--fit-motion-duration-fast) var(--fit-motion-ease-standard);
 }
 
 /* ---------- 交互态 ---------- */
-.fit-radio:not(.is-disabled):not(.is-readonly):hover .fit-radio__dot {
+.fit-radio:where(
+    :not(.is-disabled):not(.is-readonly):not(.is-error):not(.is-success):not(.is-warning)
+  ):hover
+  .fit-radio__dot {
   border-color: var(--fit-color-primary-hover);
 }
 .fit-radio.is-checked .fit-radio__dot {
@@ -83,8 +86,8 @@
 /* ---------- 尺寸（md 即基样式） ---------- */
 .fit-radio--sm {
   --_fit-rd-dot: var(--fit-icon-size-14);
-  font-size: var(--fit-font-size-aux);
-  line-height: var(--fit-line-height-aux);
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
 }
 .fit-radio--lg {
   --_fit-rd-dot: var(--fit-icon-size-20);
@@ -103,11 +106,17 @@
 
 /* ---------- 禁用 / 只读 ---------- */
 .fit-radio.is-disabled {
-  opacity: 0.5;
+  opacity: var(--fit-opacity-disabled);
   cursor: not-allowed;
 }
 .fit-radio.is-readonly {
   cursor: default;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fit-radio__dot,
+  .fit-radio__dot::after {
+    transition: none;
+  }
 }
 
 /* ---------- 单选框组 ---------- */

@@ -8,8 +8,8 @@
   overflow: auto;
   color: var(--fit-color-text-primary);
   font-family: var(--fit-font-family);
-  font-size: var(--fit-font-size-body);
-  line-height: var(--fit-line-height-body);
+  font-size: var(--fit-text-body-size);
+  line-height: var(--fit-text-body-line-height);
   background: var(--fit-color-bg-surface);
 }
 
@@ -47,16 +47,19 @@
   z-index: 1;
   background: var(--fit-color-bg-page);
   color: var(--fit-color-text-secondary);
-  font-weight: 600;
+  font-weight: var(--fit-font-weight-semibold);
   white-space: nowrap;
 }
 
 /* ---------- 行交互 ---------- */
 .fit-table__row {
-  transition: background-color var(--fit-duration-fast) ease;
+  transition: background-color var(--fit-motion-duration-fast) var(--fit-motion-ease-standard);
 }
 .fit-table__row:hover > .fit-table__cell {
   background: var(--fit-color-bg-page);
+}
+.fit-table__row:active > .fit-table__cell {
+  background: var(--fit-state-active-bg);
 }
 .fit-table__row.is-current > .fit-table__cell {
   background: var(--fit-color-bg-page);
@@ -86,7 +89,7 @@
   user-select: none;
 }
 .fit-table__header-cell.is-sortable:hover {
-  background: color-mix(in srgb, var(--fit-color-text-primary) 5%, var(--fit-color-bg-page));
+  background: var(--fit-state-hover-bg);
 }
 .fit-table__sort-trigger {
   display: inline-flex;
@@ -98,6 +101,12 @@
   color: var(--fit-color-text-secondary);
   cursor: pointer;
   vertical-align: middle;
+}
+.fit-table__sort-trigger:hover {
+  color: var(--fit-color-primary);
+}
+.fit-table__sort-trigger:active {
+  color: var(--fit-color-primary-active);
 }
 .fit-table__sort-trigger:focus-visible {
   outline: var(--fit-focus-ring-width) solid var(--fit-color-primary);
@@ -128,7 +137,7 @@
 }
 .fit-table__summary-row > .fit-table__cell {
   background: var(--fit-color-bg-page);
-  font-weight: 600;
+  font-weight: var(--fit-font-weight-semibold);
   border-bottom: 0;
 }
 
@@ -136,12 +145,18 @@
 .fit-table--sm .fit-table__cell,
 .fit-table--sm .fit-table__header-cell {
   padding: var(--fit-space-4) var(--fit-space-8);
-  font-size: var(--fit-font-size-aux);
-  line-height: var(--fit-line-height-aux);
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
 }
 .fit-table--lg .fit-table__cell,
 .fit-table--lg .fit-table__header-cell {
   padding: var(--fit-space-16) var(--fit-space-20);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fit-table__row {
+    transition: none;
+  }
 }
 
 /* ---------- 无障碍辅助 ---------- */

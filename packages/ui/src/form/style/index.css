@@ -6,8 +6,8 @@
 .fit-form {
   color: var(--fit-color-text-primary);
   font-family: var(--fit-font-family);
-  font-size: var(--fit-font-size-body);
-  line-height: var(--fit-line-height-body);
+  font-size: var(--fit-text-body-size);
+  line-height: var(--fit-text-body-line-height);
 }
 
 /* ---------- 行内表单 ---------- */
@@ -44,14 +44,17 @@
   align-items: flex-start;
   gap: var(--fit-space-4);
 }
+.fit-form-item.is-error .fit-form-item__label {
+  color: var(--fit-color-danger);
+}
 .fit-form-item__asterisk {
   color: var(--fit-color-danger);
 }
 .fit-form-item__error {
   margin: 0;
   color: var(--fit-color-danger);
-  font-size: var(--fit-font-size-aux);
-  line-height: var(--fit-line-height-aux);
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
 }
 
 /* ---------- 标签位 ---------- */
@@ -75,8 +78,8 @@
 .fit-form--sm .fit-form-item__label,
 .fit-form-item--sm .fit-form-item__label {
   min-height: var(--fit-control-height-sm);
-  font-size: var(--fit-font-size-aux);
-  line-height: var(--fit-line-height-aux);
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
 }
 .fit-form--lg .fit-form-item__label,
 .fit-form-item--lg .fit-form-item__label {

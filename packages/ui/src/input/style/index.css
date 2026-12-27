@@ -4,7 +4,7 @@
  */
 .fit-input {
   --_fit-input-height: var(--fit-control-height-md);
-  --_fit-input-font-size: var(--fit-font-size-body);
+  --_fit-input-font-size: var(--fit-text-body-size);
   --_fit-input-padding: var(--fit-space-12);
 
   display: inline-flex;
@@ -14,7 +14,7 @@
   color: var(--fit-color-text-primary);
   font-family: var(--fit-font-family);
   font-size: var(--_fit-input-font-size);
-  line-height: var(--fit-line-height-body);
+  line-height: var(--fit-text-body-line-height);
 }
 
 .fit-input__wrapper {
@@ -29,9 +29,14 @@
   border-radius: var(--fit-radius-md);
   background: var(--fit-color-bg-surface);
   cursor: text;
-  transition: border-color var(--fit-duration-fast) ease;
+  transition: border-color var(--fit-motion-duration-fast) var(--fit-motion-ease-standard);
 }
-.fit-input:not(.is-disabled):not(.is-readonly) .fit-input__wrapper:hover {
+.fit-input:where(
+    :not(.is-disabled):not(.is-readonly):not(.is-error):not(.is-success):not(.is-warning):not(
+        :focus-within
+      )
+  )
+  .fit-input__wrapper:hover {
   border-color: var(--fit-color-primary-hover);
 }
 .fit-input__wrapper:focus-within {
@@ -85,8 +90,8 @@
 }
 .fit-input__count {
   color: var(--fit-color-text-secondary);
-  font-size: var(--fit-font-size-aux);
-  line-height: var(--fit-line-height-aux);
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
   white-space: nowrap;
 }
 
@@ -123,7 +128,7 @@
 /* ---------- 尺寸（md 即基样式） ---------- */
 .fit-input--sm {
   --_fit-input-height: var(--fit-control-height-sm);
-  --_fit-input-font-size: var(--fit-font-size-aux);
+  --_fit-input-font-size: var(--fit-text-aux-size);
   --_fit-input-padding: var(--fit-space-8);
 }
 .fit-input--lg {
@@ -135,21 +140,42 @@
 .fit-input.is-error .fit-input__wrapper {
   border-color: var(--fit-color-danger);
 }
+.fit-input.is-error .fit-input__wrapper:focus-within {
+  border-color: var(--fit-color-danger);
+  outline-color: var(--fit-color-danger);
+}
 .fit-input.is-success .fit-input__wrapper {
   border-color: var(--fit-color-success);
+}
+.fit-input.is-success .fit-input__wrapper:focus-within {
+  border-color: var(--fit-color-success);
+  outline-color: var(--fit-color-success);
 }
 .fit-input.is-warning .fit-input__wrapper {
   border-color: var(--fit-color-warning);
 }
+.fit-input.is-warning .fit-input__wrapper:focus-within {
+  border-color: var(--fit-color-warning);
+  outline-color: var(--fit-color-warning);
+}
 
 /* ---------- 禁用 / 只读 ---------- */
 .fit-input.is-disabled {
-  opacity: 0.5;
+  opacity: var(--fit-opacity-disabled);
 }
 .fit-input.is-disabled .fit-input__wrapper,
 .fit-input.is-disabled .fit-input__inner {
   cursor: not-allowed;
 }
+.fit-input.is-readonly .fit-input__wrapper {
+  border-color: var(--fit-color-border);
+  background: var(--fit-color-bg-page);
+}
 .fit-input.is-readonly .fit-input__inner {
   cursor: default;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fit-input__wrapper {
+    transition: none;
+  }
 }

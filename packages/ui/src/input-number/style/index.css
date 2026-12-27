@@ -5,7 +5,7 @@
 .fit-input-number {
   --_fit-in-height: var(--fit-control-height-md);
   --_fit-in-btn: var(--fit-control-height-md);
-  --_fit-in-font-size: var(--fit-font-size-body);
+  --_fit-in-font-size: var(--fit-text-body-size);
 
   display: inline-grid;
   grid-template-areas: 'dec input inc';
@@ -16,7 +16,7 @@
   color: var(--fit-color-text-primary);
   font-family: var(--fit-font-family);
   font-size: var(--_fit-in-font-size);
-  line-height: var(--fit-line-height-body);
+  line-height: var(--fit-text-body-line-height);
 }
 .fit-input-number:focus-within {
   outline: var(--fit-focus-ring-width) solid var(--fit-color-primary);
@@ -54,7 +54,7 @@
   background: var(--fit-color-bg-page);
   color: var(--fit-color-text-secondary);
   cursor: pointer;
-  transition: color var(--fit-duration-fast) ease;
+  transition: color var(--fit-motion-duration-fast) var(--fit-motion-ease-standard);
 }
 .fit-input-number__decrease {
   grid-area: dec;
@@ -66,9 +66,22 @@
   border-left: 0;
   border-radius: 0 var(--fit-radius-md) var(--fit-radius-md) 0;
 }
+.fit-input-number:where(
+    :not(.is-disabled):not(.is-readonly):not(.is-error):not(.is-success):not(.is-warning):not(
+        :focus-within
+      )
+  ):hover
+  .fit-input-number__inner {
+  border-color: var(--fit-color-primary-hover);
+}
 .fit-input-number__decrease:not(:disabled):hover,
 .fit-input-number__increase:not(:disabled):hover {
+  border-color: var(--fit-color-primary-hover);
   color: var(--fit-color-primary);
+}
+.fit-input-number__decrease:active:not(:disabled),
+.fit-input-number__increase:active:not(:disabled) {
+  color: var(--fit-color-primary-active);
 }
 .fit-input-number__decrease:disabled,
 .fit-input-number__increase:disabled {
@@ -118,7 +131,7 @@
 .fit-input-number--sm {
   --_fit-in-height: var(--fit-control-height-sm);
   --_fit-in-btn: var(--fit-control-height-sm);
-  --_fit-in-font-size: var(--fit-font-size-aux);
+  --_fit-in-font-size: var(--fit-text-aux-size);
 }
 .fit-input-number--lg {
   --_fit-in-height: var(--fit-control-height-lg);
@@ -130,6 +143,15 @@
 .fit-input-number.is-error .fit-input-number__decrease,
 .fit-input-number.is-error .fit-input-number__increase {
   border-color: var(--fit-color-danger);
+}
+.fit-input-number.is-error:focus-within {
+  outline-color: var(--fit-color-danger);
+}
+.fit-input-number.is-success:focus-within {
+  outline-color: var(--fit-color-success);
+}
+.fit-input-number.is-warning:focus-within {
+  outline-color: var(--fit-color-warning);
 }
 .fit-input-number.is-success .fit-input-number__inner,
 .fit-input-number.is-success .fit-input-number__decrease,
@@ -144,11 +166,25 @@
 
 /* ---------- 禁用 / 只读 ---------- */
 .fit-input-number.is-disabled {
-  opacity: 0.5;
+  opacity: var(--fit-opacity-disabled);
 }
 .fit-input-number.is-disabled .fit-input-number__inner {
   cursor: not-allowed;
 }
 .fit-input-number.is-readonly .fit-input-number__inner {
+  border-color: var(--fit-color-border);
+  background: var(--fit-color-bg-page);
   cursor: default;
+}
+.fit-input-number.is-readonly .fit-input-number__decrease,
+.fit-input-number.is-readonly .fit-input-number__increase {
+  background: var(--fit-color-bg-page);
+  border-color: var(--fit-color-border);
+  cursor: default;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fit-input-number__decrease,
+  .fit-input-number__increase {
+    transition: none;
+  }
 }

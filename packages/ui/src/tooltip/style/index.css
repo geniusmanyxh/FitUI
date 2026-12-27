@@ -8,22 +8,19 @@
 }
 
 .fit-tooltip__popper {
+  --_fit-tooltip-max-width: 320px;
+
   box-sizing: border-box;
-  max-width: 320px;
+  max-width: var(--_fit-tooltip-max-width);
   padding: var(--fit-space-4) var(--fit-space-8);
   background: var(--fit-color-text-primary);
   color: var(--fit-color-bg-page);
   border-radius: var(--fit-radius-sm);
   font-family: var(--fit-font-family);
-  font-size: var(--fit-font-size-aux);
-  line-height: var(--fit-line-height-aux);
-  --fit-tooltip-shadow: color-mix(in srgb, var(--fit-color-text-primary) 16%, transparent);
-  box-shadow: 0 4px 12px var(--fit-tooltip-shadow);
-  animation: fit-tooltip-fade var(--fit-duration-fast) ease;
-}
-[data-fit-theme='dark'] .fit-tooltip__popper,
-.fit-tooltip__popper[data-fit-theme='dark'] {
-  --fit-tooltip-shadow: color-mix(in srgb, var(--fit-color-bg-page) 60%, transparent);
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
+  box-shadow: var(--fit-shadow-sm);
+  animation: fit-tooltip-fade var(--fit-motion-duration-fast) var(--fit-motion-ease-standard);
 }
 /* 内联静态展示无“入场”语义：关闭动画，避免画廊/文档截图扫到半透明中间帧 */
 .fit-tooltip.is-inline .fit-tooltip__popper {

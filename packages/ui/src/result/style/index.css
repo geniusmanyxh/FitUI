@@ -13,8 +13,8 @@
   padding: var(--fit-space-32) var(--fit-space-24);
   color: var(--fit-color-text-primary);
   font-family: var(--fit-font-family);
-  font-size: var(--fit-font-size-body);
-  line-height: var(--fit-line-height-body);
+  font-size: var(--fit-text-body-size);
+  line-height: var(--fit-text-body-line-height);
   text-align: center;
 }
 
@@ -40,7 +40,7 @@
   width: calc(var(--fit-space-48) * 1.5);
   height: calc(var(--fit-space-48) * 1.5);
   margin-bottom: var(--fit-space-16);
-  border-radius: 50%;
+  border-radius: var(--fit-radius-circle);
   /* 浅底 12% + 前景向文字主色收敛 20%，保证明暗两套对比度 */
   background: color-mix(in srgb, var(--_fit-result-color) 12%, transparent);
   color: color-mix(in srgb, var(--_fit-result-color) 80%, var(--fit-color-text-primary));
@@ -51,9 +51,9 @@
   height: var(--fit-space-48);
 }
 .fit-result__title {
-  font-size: var(--fit-font-size-title);
-  line-height: var(--fit-line-height-title);
-  font-weight: 600;
+  font-size: var(--fit-text-title-size);
+  line-height: var(--fit-text-title-line-height);
+  font-weight: var(--fit-font-weight-semibold);
 }
 .fit-result__subtitle {
   margin-top: var(--fit-space-8);
