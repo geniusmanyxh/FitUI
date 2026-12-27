@@ -10,7 +10,7 @@ E05 5138/5390/5400（docs 5359）。串行顺序 E01（CI）→ E02（覆盖率�
 E01 完成并合并：`fit2/e01-ci`（5628e50）→ `--no-ff` 合并 `d8c9785` → 评审 `reports/E01-review.md` ACCEPTED（Lead 复跑 `gate-logs/e01-lead-verify.log` 18 项全绿：lint/format/typecheck/ci-unit 40/unit 1058/build/package 89/treeshake 37/consumer 35/docs 构建+API 0 差异+覆盖 35/35/ci-changes/ci-playwright/verify+verify-release+ci 静态步骤/Chromium 冒烟 1 passed/YAML 解析 4 文件）。集成 tip = `d8c9785`。
 E02 完成并合并：`fit2/e02-coverage`（1a70706）→ `--no-ff` 合并 `78146d3` → 评审 `reports/E02-review.md` ACCEPTED（Lead 复跑 `gate-logs/e02-lead-verify.log` 12 项全绿：lint/format/typecheck/coverage 84 文件 1231 用例 Statements 99.18% Branches 95.43% Functions 99.32% Lines 99.84%/coverage:tools 13/13 100%/build/package 93/treeshake 37/consumer 35/docs 构建+API 0 差异+覆盖 35/35）。集成 tip = `78146d3`。
 E03 完成并合并：`fit2/e03-perf`（6b1d5ca）→ `--no-ff` 合并 `f944582` → 评审 `reports/E03-review.md` ACCEPTED（三轮：首轮 13/14 专项守卫失败 → 局部对照归一化 `08b1236` 9/10 → sort-10000 改 3 列 + best-of-3 `6b1d5ca` 9/9 全绿；Lead 复跑 `gate-logs/e03-lead-verify3.log`：lint/format/typecheck/perf 40 用例/perf:scenarios 连续 3 次/coverage 99.18-95.43-99.32-99.84/package 93；首轮已过 treeshake 37/consumer 35/docs 35）。集成 tip = `f944582`。
-状态：E04 READY（待派发）；E05 BACKLOG。禁推送禁发布禁部署；交付停留本地 `fit2/e00-integration`。
+状态：E04 IN_PROGRESS（crew 线程 FITU-11，worktree `.worktrees/e04`，base `85409e8`）；E05 BACKLOG。禁推送禁发布禁部署；交付停留本地 `fit2/e00-integration`。
 
 ## Alpha.2 升级（2026-12-27，已完成）
 
