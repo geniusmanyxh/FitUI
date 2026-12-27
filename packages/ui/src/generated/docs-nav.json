@@ -148,6 +148,14 @@
         "description": "文本域：受控 v-model、IME 保护、字数统计、手动缩放与自适应高度",
         "examples": ["basic", "autosize", "form"],
         "status": "stable"
+      },
+      {
+        "name": "FitTimePicker",
+        "dir": "time-picker",
+        "docs": "components/time-picker",
+        "description": "时间选择器：时分秒三列、步长、min/max 与 disabledTime 限制、清空与键盘操作",
+        "examples": ["basic", "features", "states"],
+        "status": "stable"
       }
     ],
     "data": [

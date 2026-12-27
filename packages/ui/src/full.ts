@@ -38,6 +38,7 @@ import { FitTable } from './table/index'
 import { FitTabs, FitTabPane } from './tabs/index'
 import { FitTag } from './tag/index'
 import { FitTextarea } from './textarea/index'
+import { FitTimePicker } from './time-picker/index'
 import { FitTooltip } from './tooltip/index'
 
 export * from './index'
@@ -97,6 +98,7 @@ export function install(app: App): void {
   app.component('FitTabPane', FitTabPane)
   app.component('FitTag', FitTag)
   app.component('FitTextarea', FitTextarea)
+  app.component('FitTimePicker', FitTimePicker)
   app.component('FitTooltip', FitTooltip)
 }
 

@@ -215,6 +215,22 @@ export interface FitDateRangePickerLocaleMessages {
   weekdays: string[]
 }
 
+/** 时间选择器文案。 */
+export interface FitTimePickerLocaleMessages {
+  /** 占位文本。 */
+  placeholder: string
+  /** 清空按钮无障碍名称。 */
+  clear: string
+  /** 浮层对话框无障碍名称。 */
+  dialogLabel: string
+  /** 小时列无障碍名称。 */
+  hourLabel: string
+  /** 分钟列无障碍名称。 */
+  minuteLabel: string
+  /** 秒列无障碍名称。 */
+  secondLabel: string
+}
+
 /** 代码块文案。 */
 export interface FitCodeBlockLocaleMessages {
   /** 默认标题。 */
@@ -250,6 +266,7 @@ export interface FitLocaleMessages {
   codeBlock: FitCodeBlockLocaleMessages
   datePicker: FitDatePickerLocaleMessages
   dateRangePicker: FitDateRangePickerLocaleMessages
+  timePicker: FitTimePickerLocaleMessages
 }
 
 const EN_MONTH_NAMES = [
@@ -360,6 +377,14 @@ export const zhCNLocaleMessages: FitLocaleMessages = {
     dayLabel: (year, month, day) => `${year}年${month}月${day}日`,
     weekdays: ['一', '二', '三', '四', '五', '六', '日'],
   },
+  timePicker: {
+    placeholder: '请选择时间',
+    clear: '清空',
+    dialogLabel: '选择时间',
+    hourLabel: '时',
+    minuteLabel: '分',
+    secondLabel: '秒',
+  },
 }
 
 /** 美式英文文案。 */
@@ -454,6 +479,14 @@ export const enUSLocaleMessages: FitLocaleMessages = {
     monthLabel: (year, month) => `${EN_MONTH_NAMES[month - 1] ?? month} ${year}`,
     dayLabel: (year, month, day) => `${month}/${day}/${year}`,
     weekdays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+  },
+  timePicker: {
+    placeholder: 'Select time',
+    clear: 'Clear',
+    dialogLabel: 'Choose time',
+    hourLabel: 'Hour',
+    minuteLabel: 'Minute',
+    secondLabel: 'Second',
   },
 }
 

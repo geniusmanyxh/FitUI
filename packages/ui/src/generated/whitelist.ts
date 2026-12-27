@@ -54,5 +54,6 @@ export const whitelist: Record<string, string> = {
   FitTabPane: 'tabs',
   FitTag: 'tag',
   FitTextarea: 'textarea',
+  FitTimePicker: 'time-picker',
   FitTooltip: 'tooltip',
 }

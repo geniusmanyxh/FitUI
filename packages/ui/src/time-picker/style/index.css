@@ -1,0 +1,286 @@
+/**
+ * FitTimePicker 样式：语义 token 明暗自适应（data-fit-theme 驱动）。
+ * 触发器对齐 FitInput/FitSelect 控件外观；浮层对齐 FitSelect 浮层（bg-elevated + border + shadow）。
+ * 禁硬编码色值与 z-index（层级经 nextZIndex 内联）。
+ */
+.fit-time-picker {
+  --_fit-time-picker-height: var(--fit-control-height-md);
+  --_fit-time-picker-font-size: var(--fit-text-body-size);
+  --_fit-time-picker-padding: var(--fit-space-12);
+  --_fit-time-picker-icon-size: var(--fit-icon-size-16);
+
+  position: relative;
+  display: inline-flex;
+  width: 100%;
+  color: var(--fit-color-text-primary);
+  font-family: var(--fit-font-family);
+  font-size: var(--_fit-time-picker-font-size);
+  line-height: var(--fit-text-body-line-height);
+}
+
+.fit-time-picker__control {
+  position: relative;
+  display: flex;
+  width: 100%;
+}
+
+.fit-time-picker__trigger {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--fit-space-8);
+  box-sizing: border-box;
+  min-width: 0;
+  height: var(--_fit-time-picker-height);
+  padding: 0 var(--_fit-time-picker-padding);
+  border: var(--fit-border-width) solid var(--fit-color-border-control);
+  border-radius: var(--fit-radius-md);
+  background: var(--fit-color-bg-surface);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--fit-motion-duration-fast) var(--fit-motion-ease-standard);
+}
+.fit-time-picker:where(
+    :not(.is-disabled):not(.is-readonly):not(.is-error):not(.is-success):not(.is-warning):not(
+        .is-open
+      ):not(:focus-within)
+  )
+  .fit-time-picker__trigger:hover {
+  border-color: var(--fit-color-primary-hover);
+}
+.fit-time-picker:where(:not(.is-disabled):not(.is-readonly)) .fit-time-picker__trigger:active {
+  border-color: var(--fit-color-primary-active);
+}
+.fit-time-picker__trigger:focus-visible,
+.fit-time-picker.is-open .fit-time-picker__trigger {
+  border-color: var(--fit-color-primary);
+  outline: var(--fit-focus-ring-width) solid var(--fit-color-primary);
+  outline-offset: var(--fit-focus-ring-offset);
+}
+
+.fit-time-picker__value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fit-time-picker__value.is-placeholder {
+  color: var(--fit-color-text-secondary);
+}
+
+.fit-time-picker__icon {
+  flex: none;
+  width: var(--_fit-time-picker-icon-size);
+  height: var(--_fit-time-picker-icon-size);
+  color: var(--fit-color-text-secondary);
+}
+
+.fit-time-picker__clear {
+  position: absolute;
+  top: 50%;
+  right: calc(
+    var(--_fit-time-picker-padding) + var(--_fit-time-picker-icon-size) + var(--fit-space-4)
+  );
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--fit-radius-sm);
+  background: transparent;
+  color: var(--fit-color-text-secondary);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: color var(--fit-motion-duration-fast) var(--fit-motion-ease-standard);
+}
+.fit-time-picker__clear:hover {
+  color: var(--fit-color-text-primary);
+}
+.fit-time-picker__clear:active {
+  background: var(--fit-state-active-bg);
+}
+.fit-time-picker__clear:focus-visible {
+  outline: var(--fit-focus-ring-width) solid var(--fit-color-primary);
+  outline-offset: var(--fit-focus-ring-offset);
+}
+.fit-time-picker__clear svg {
+  width: var(--fit-icon-size-14);
+  height: var(--fit-icon-size-14);
+}
+
+/* ---------- 尺寸（md 即基样式） ---------- */
+.fit-time-picker--sm {
+  --_fit-time-picker-height: var(--fit-control-height-sm);
+  --_fit-time-picker-font-size: var(--fit-text-aux-size);
+  --_fit-time-picker-padding: var(--fit-space-8);
+  --_fit-time-picker-icon-size: var(--fit-icon-size-14);
+}
+.fit-time-picker--lg {
+  --_fit-time-picker-height: var(--fit-control-height-lg);
+  --_fit-time-picker-padding: var(--fit-space-16);
+}
+
+/* ---------- 校验状态 ---------- */
+.fit-time-picker.is-error .fit-time-picker__trigger {
+  border-color: var(--fit-color-danger);
+}
+.fit-time-picker.is-error .fit-time-picker__trigger:focus-visible,
+.fit-time-picker.is-error.is-open .fit-time-picker__trigger {
+  border-color: var(--fit-color-danger);
+  outline-color: var(--fit-color-danger);
+}
+.fit-time-picker.is-success .fit-time-picker__trigger {
+  border-color: var(--fit-color-success);
+}
+.fit-time-picker.is-success .fit-time-picker__trigger:focus-visible,
+.fit-time-picker.is-success.is-open .fit-time-picker__trigger {
+  border-color: var(--fit-color-success);
+  outline-color: var(--fit-color-success);
+}
+.fit-time-picker.is-warning .fit-time-picker__trigger {
+  border-color: var(--fit-color-warning);
+}
+.fit-time-picker.is-warning .fit-time-picker__trigger:focus-visible,
+.fit-time-picker.is-warning.is-open .fit-time-picker__trigger {
+  border-color: var(--fit-color-warning);
+  outline-color: var(--fit-color-warning);
+}
+
+/* ---------- 禁用 / 只读 ---------- */
+.fit-time-picker.is-disabled {
+  opacity: var(--fit-opacity-disabled);
+}
+.fit-time-picker.is-disabled .fit-time-picker__trigger {
+  cursor: not-allowed;
+}
+.fit-time-picker.is-readonly .fit-time-picker__trigger {
+  border-color: var(--fit-color-border);
+  background: var(--fit-color-bg-page);
+  cursor: default;
+}
+
+/* ---------- 浮层 ---------- */
+.fit-time-picker__panel {
+  --_fit-time-picker-column-width: 56px;
+  --_fit-time-picker-list-height: 200px;
+  --_fit-time-picker-option-height: 32px;
+
+  box-sizing: border-box;
+  min-width: calc(
+    var(--_fit-time-picker-column-width) * 3 + var(--fit-space-8) * 2 + var(--fit-space-12) * 2
+  );
+  max-width: min(280px, calc(100vw - 16px));
+  padding: var(--fit-space-12);
+  background: var(--fit-color-bg-elevated);
+  border: var(--fit-border-width) solid var(--fit-color-border);
+  border-radius: var(--fit-radius-md);
+  box-shadow: var(--fit-shadow-sm);
+  color: var(--fit-color-text-primary);
+  font-family: var(--fit-font-family);
+  font-size: var(--fit-text-body-size);
+  line-height: var(--fit-text-body-line-height);
+  animation: fit-time-picker-fade var(--fit-motion-duration-fast) var(--fit-motion-ease-standard);
+}
+.fit-time-picker__columns {
+  display: flex;
+  gap: var(--fit-space-8);
+}
+.fit-time-picker__column {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--fit-space-4);
+  width: var(--_fit-time-picker-column-width);
+}
+.fit-time-picker__column-label {
+  color: var(--fit-color-text-secondary);
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
+  text-align: center;
+}
+.fit-time-picker__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fit-space-4);
+  box-sizing: border-box;
+  height: var(--_fit-time-picker-list-height);
+  padding: var(--fit-space-4);
+  overflow-y: auto;
+  border: var(--fit-border-width) solid var(--fit-color-border);
+  border-radius: var(--fit-radius-sm);
+  background: var(--fit-color-bg-surface);
+  scrollbar-width: thin;
+}
+.fit-time-picker__option {
+  flex: none;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--_fit-time-picker-option-height);
+  padding: 0;
+  border: 0;
+  border-radius: var(--fit-radius-sm);
+  background: transparent;
+  color: var(--fit-color-text-primary);
+  font-family: inherit;
+  font-size: var(--fit-text-body-size);
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color var(--fit-motion-duration-fast) var(--fit-motion-ease-standard),
+    color var(--fit-motion-duration-fast) var(--fit-motion-ease-standard);
+}
+.fit-time-picker__option:hover {
+  background: var(--fit-state-hover-bg);
+}
+.fit-time-picker__option:active {
+  background: var(--fit-state-active-bg);
+}
+.fit-time-picker__option:focus-visible {
+  outline: var(--fit-focus-ring-width) solid var(--fit-color-primary);
+  outline-offset: calc(var(--fit-focus-ring-offset) * -1);
+}
+.fit-time-picker__option.is-disabled {
+  color: var(--fit-color-text-secondary);
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+.fit-time-picker__option.is-disabled:hover {
+  background: transparent;
+}
+.fit-time-picker__option.is-selected {
+  background: var(--fit-color-primary);
+  color: var(--fit-color-on-primary);
+  font-weight: var(--fit-font-weight-semibold);
+}
+.fit-time-picker__option.is-selected:hover {
+  background: var(--fit-color-primary-hover);
+}
+.fit-time-picker__option.is-selected:active {
+  background: var(--fit-color-primary-active);
+}
+
+/* 内联静态展示无“入场”语义：关闭动画，避免画廊/文档截图扫到半透明中间帧 */
+.fit-time-picker__panel.is-inline {
+  animation: none;
+}
+
+@keyframes fit-time-picker-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fit-time-picker__panel,
+  .fit-time-picker__trigger,
+  .fit-time-picker__clear,
+  .fit-time-picker__option {
+    animation: none;
+    transition: none;
+  }
+}
