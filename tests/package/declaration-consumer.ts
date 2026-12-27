@@ -1,12 +1,11 @@
-// U01 发布声明消费夹具：真实 tarball（pnpm pack）安装到独立消费项目，
+// U01/U05 发布声明消费夹具：真实 tarball（pnpm pack）安装到仓库外独立消费项目，
 // 统一 strict:true + skipLibCheck:false，覆盖 Core 单独 / AI 单独 / 两包共同三种场景。
 import { spawnSync } from 'node:child_process'
-import { createHash } from 'node:crypto'
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { ensurePacked } from '../treeshake/real-consumer'
 import { readPackedManifest } from './consumer'
-import { v2Root } from './helpers'
+import { consumerEnv, ensureConsumerFixture } from './consumer-fixture'
 
 export type DeclarationScenario = 'core' | 'ai' | 'both'
 
@@ -17,99 +16,61 @@ export interface DeclarationConsumer {
   aiTgz?: string
 }
 
-const cacheRoot = resolve(v2Root, 'node_modules/.cache/u01-declarations')
-
-function run(command: string, args: string[], cwd: string, timeout = 200_000): string {
-  const result = spawnSync(command, args, {
-    cwd,
-    encoding: 'utf-8',
-    shell: true,
-    env: { ...process.env, LANG: 'en_US.UTF-8', LC_ALL: 'en_US.UTF-8' },
-    timeout,
-  })
-  if (result.status !== 0) {
-    throw new Error(
-      `${command} ${args.join(' ')} 失败（cwd=${cwd}）:\n${result.stdout}\n${result.stderr}`,
-    )
-  }
-  return result.stdout ?? ''
-}
+const TSCONFIG = `${JSON.stringify(
+  {
+    compilerOptions: {
+      target: 'ES2022',
+      lib: ['ES2022', 'DOM', 'DOM.Iterable'],
+      module: 'ESNext',
+      moduleResolution: 'bundler',
+      strict: true,
+      noUncheckedIndexedAccess: true,
+      noEmit: true,
+      skipLibCheck: false,
+      types: ['vite/client', 'node'],
+    },
+    include: ['src'],
+  },
+  null,
+  2,
+)}\n`
 
 export function ensureDeclarationConsumer(scenario: DeclarationScenario): DeclarationConsumer {
   const { uiTgz, aiTgz } = ensurePacked()
-  const dir = resolve(cacheRoot, scenario)
-  mkdirSync(resolve(dir, 'src'), { recursive: true })
   const hasUi = scenario === 'core' || scenario === 'both'
   const hasAi = scenario === 'ai' || scenario === 'both'
   const dependencies: Record<string, string> = { vue: '3.6.0-rc.20' }
-  if (hasUi) dependencies['@geniusmanyxh/fit-ui'] = 'file:./fit-ui.tgz'
-  if (hasAi) dependencies['@geniusmanyxh/fit-ai'] = 'file:./fit-ai.tgz'
-  const pkgJson = `${JSON.stringify(
-    {
-      name: `consumer-u01-${scenario}`,
-      version: '0.0.0',
-      private: true,
-      type: 'module',
-      dependencies,
-      devDependencies: {
-        '@types/node': '24.19.5',
-        typescript: '5.9.3',
-        vite: '8.4.5',
-        'vue-tsc': '3.4.4',
-      },
-    },
-    null,
-    2,
-  )}\n`
-  writeFileSync(resolve(dir, 'package.json'), pkgJson, 'utf-8')
-  writeFileSync(
-    resolve(dir, 'tsconfig.json'),
-    `${JSON.stringify(
-      {
-        compilerOptions: {
-          target: 'ES2022',
-          lib: ['ES2022', 'DOM', 'DOM.Iterable'],
-          module: 'ESNext',
-          moduleResolution: 'bundler',
-          strict: true,
-          noUncheckedIndexedAccess: true,
-          noEmit: true,
-          skipLibCheck: false,
-          types: ['vite/client', 'node'],
-        },
-        include: ['src'],
-      },
-      null,
-      2,
-    )}\n`,
-    'utf-8',
-  )
-  if (hasUi) cpSync(uiTgz, resolve(dir, 'fit-ui.tgz'))
-  if (hasAi) cpSync(aiTgz, resolve(dir, 'fit-ai.tgz'))
-  const hash = createHash('sha256')
-  if (hasUi) hash.update(readFileSync(uiTgz))
-  if (hasAi) hash.update(readFileSync(aiTgz))
-  hash.update(pkgJson)
-  const digest = hash.digest('hex')
-  const marker = resolve(dir, '.install-marker')
-  if (!existsSync(marker) || readFileSync(marker, 'utf-8') !== digest) {
-    rmSync(resolve(dir, 'pnpm-lock.yaml'), { force: true })
-    // 消费侧独立安装显式走 npmjs（镜像可能缺 catalog pinned 版本），仅影响缓存目录。
-    // AI 场景含 shiki 语法文件，Windows 落盘慢，安装预算放宽到 400s。
-    run(
-      'pnpm',
-      [
-        'install',
-        '--ignore-workspace',
-        '--prefer-offline',
-        '--registry=https://registry.npmjs.org',
-      ],
-      dir,
-      400_000,
-    )
-    writeFileSync(marker, digest, 'utf-8')
+  const tarballs: Record<string, string> = {}
+  if (hasUi) {
+    dependencies['@geniusmanyxh/fit-ui'] = 'file:./fit-ui.tgz'
+    tarballs['fit-ui.tgz'] = uiTgz
   }
-  return { dir, scenario, uiTgz: hasUi ? uiTgz : undefined, aiTgz: hasAi ? aiTgz : undefined }
+  if (hasAi) {
+    dependencies['@geniusmanyxh/fit-ai'] = 'file:./fit-ai.tgz'
+    tarballs['fit-ai.tgz'] = aiTgz
+  }
+  const fixture = ensureConsumerFixture({
+    cacheKey: `declarations/${scenario}`,
+    name: `consumer-u05-${scenario}`,
+    dependencies,
+    devDependencies: {
+      '@types/node': '24.19.5',
+      typescript: '5.9.3',
+      vite: '8.4.5',
+      'vue-tsc': '3.4.4',
+    },
+    files: { 'tsconfig.json': TSCONFIG },
+    tarballs,
+    installTimeout: 400_000,
+  })
+  const consumer: DeclarationConsumer = {
+    dir: fixture.dir,
+    scenario,
+    uiTgz: hasUi ? uiTgz : undefined,
+    aiTgz: hasAi ? aiTgz : undefined,
+  }
+  writeDeclarationSources(consumer)
+  return consumer
 }
 
 function entryImports(pkg: string, tgz: string, prefix: string): string[] {
@@ -138,6 +99,13 @@ const CORE_REGRESSION = [
   '  FitVariant,',
   "} from '@geniusmanyxh/fit-ui'",
   '',
+  '// @ts-expect-error 私有内部包不可解析',
+  "type PrivateThemeSize = import('@fit-internal/theme').FitSize",
+  '// @ts-expect-error 私有内部包不可解析',
+  "type PrivateComposablesTeleport = import('@fit-internal/composables').FitTeleportProps",
+  '// @ts-expect-error 未公开源码子路径不可解析',
+  "type PrivateSrcSize = import('@geniusmanyxh/fit-ui/src/theme').FitSize",
+  '',
   "const size: FitSize = 'md'",
   "const color: FitColor = 'primary'",
   "const variant: FitVariant = 'solid'",
@@ -157,7 +125,29 @@ const CORE_REGRESSION = [
   '// @ts-expect-error 非法变体必须被拒绝',
   "const invalidVariant: FitButtonProps = { variant: 'custom' }",
   '',
-  'export { valid, validSub, mode, resolved, teleport, invalidSize, invalidColor, invalidVariant }',
+  '// @ts-expect-error 非法主题模式必须被拒绝',
+  "const invalidMode: FitThemeMode = 'auto'",
+  '',
+  '// @ts-expect-error 非法解析主题必须被拒绝',
+  "const invalidResolved: FitResolvedTheme = 'system'",
+  '',
+  '// @ts-expect-error 缺少 data-fit-theme 必须被拒绝',
+  'const invalidTeleport: FitTeleportProps = {}',
+  '',
+  'export {',
+  '  valid,',
+  '  validSub,',
+  '  mode,',
+  '  resolved,',
+  '  teleport,',
+  '  invalidSize,',
+  '  invalidColor,',
+  '  invalidVariant,',
+  '  invalidMode,',
+  '  invalidResolved,',
+  '  invalidTeleport,',
+  '}',
+  'export type { PrivateThemeSize, PrivateComposablesTeleport, PrivateSrcSize }',
   '',
 ].join('\n')
 
@@ -177,7 +167,13 @@ const AI_REGRESSION = [
   '// @ts-expect-error 非法角色必须被拒绝',
   "const invalidRole: FitAiMessage = { id: 'm2', role: 'robot', content: 'x' }",
   '',
-  'export { chat, invalidRole }',
+  '// @ts-expect-error 非法 items 必须被拒绝',
+  "const invalidChat: FitAiChatProps = { items: 'x' }",
+  '',
+  '// @ts-expect-error 缺少 content 必须被拒绝',
+  "const invalidMessage: FitAiMessage = { id: 'm3', role: 'user' }",
+  '',
+  'export { chat, invalidRole, invalidChat, invalidMessage }',
   '',
 ].join('\n')
 
@@ -221,6 +217,7 @@ export function writeDeclarationSources(consumer: DeclarationConsumer): void {
   const { dir, scenario, uiTgz, aiTgz } = consumer
   const hasUi = scenario === 'core' || scenario === 'both'
   const hasAi = scenario === 'ai' || scenario === 'both'
+  mkdirSync(resolve(dir, 'src'), { recursive: true })
   if (hasUi) writeFileSync(resolve(dir, 'src/regression-core.ts'), CORE_REGRESSION, 'utf-8')
   if (hasAi) writeFileSync(resolve(dir, 'src/regression-ai.ts'), AI_REGRESSION, 'utf-8')
   const entries: string[] = []
@@ -241,12 +238,7 @@ export function runConsumerVueTsc(dir: string): { status: number | null; output:
     {
       cwd: dir,
       encoding: 'utf-8',
-      env: {
-        ...process.env,
-        NODE_ENV: 'production',
-        LANG: 'en_US.UTF-8',
-        LC_ALL: 'en_US.UTF-8',
-      },
+      env: consumerEnv({ NODE_ENV: 'production' }),
       timeout: 200_000,
     },
   )

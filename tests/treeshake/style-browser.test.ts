@@ -1,139 +1,13 @@
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
-import { createServer, type Server } from 'node:http'
-import { createRequire } from 'node:module'
-import { homedir } from 'node:os'
-import { extname, join, resolve } from 'node:path'
+import { mkdirSync, writeFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { closePage, collectStyles, openStaticPage, setTheme } from '../package/browser-harness'
 import { countOccurrences, v2Root } from '../package/helpers'
 import { appDir, buildScenario, ensureInstalled } from './real-consumer'
 
 const THEME_MARKER = '--fit-teal-600:'
-const BROWSER_PORT = 5382
+const BROWSER_PORT = Number(process.env.FIT_CONSUMER_BROWSER_PORT ?? 5385)
 const SCREENSHOT_DIR = resolve(v2Root, 'node_modules/.cache/u02-style-browser')
-
-interface PlaywrightPage {
-  goto(url: string): Promise<unknown>
-  waitForSelector(selector: string, options?: { timeout?: number }): Promise<unknown>
-  evaluate<T>(fn: () => T): Promise<T>
-  evaluate<T, A>(fn: (arg: A) => T, arg: A): Promise<T>
-  screenshot(options: { path: string; fullPage?: boolean }): Promise<Buffer>
-  close(): Promise<void>
-}
-
-interface PlaywrightBrowser {
-  newPage(options?: { viewport?: { width: number; height: number } }): Promise<PlaywrightPage>
-  close(): Promise<void>
-}
-
-interface PlaywrightChromium {
-  launch(options?: { headless?: boolean; executablePath?: string }): Promise<PlaywrightBrowser>
-}
-
-interface ElementStyle {
-  display: string
-  height: string
-  width: string
-  backgroundColor: string
-  color: string
-  borderColor: string
-  borderStyle: string
-  paddingTop: string
-  position: string
-  flexDirection: string
-  flexWrap: string
-  fontFamily: string
-  lineHeight: string
-}
-
-const requireFromTesting = createRequire(resolve(v2Root, 'internal/testing/package.json'))
-const { chromium } = requireFromTesting('@playwright/test') as { chromium: PlaywrightChromium }
-
-function findChromiumExecutable(): string | undefined {
-  const browsersDir =
-    process.env.PLAYWRIGHT_BROWSERS_PATH ??
-    (process.platform === 'win32'
-      ? join(process.env.LOCALAPPDATA ?? join(homedir(), 'AppData/Local'), 'ms-playwright')
-      : process.platform === 'darwin'
-        ? join(homedir(), 'Library/Caches/ms-playwright')
-        : join(homedir(), '.cache/ms-playwright'))
-  if (!existsSync(browsersDir)) return undefined
-  const entries = readdirSync(browsersDir, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory() && /^chromium(_headless_shell)?-\d+$/.test(entry.name))
-    .map((entry) => entry.name)
-    .sort((a, b) => {
-      const na = Number(a.split('-').pop())
-      const nb = Number(b.split('-').pop())
-      return nb - na
-    })
-  for (const name of entries) {
-    const base = join(browsersDir, name)
-    const candidates =
-      process.platform === 'win32'
-        ? name.startsWith('chromium_headless_shell')
-          ? [join(base, 'chrome-headless-shell-win64', 'chrome-headless-shell.exe')]
-          : [join(base, 'chrome-win64', 'chrome.exe'), join(base, 'chrome-win', 'chrome.exe')]
-        : process.platform === 'darwin'
-          ? [join(base, 'chrome-mac', 'Chromium.app', 'Contents', 'MacOS', 'Chromium')]
-          : name.startsWith('chromium_headless_shell')
-            ? [join(base, 'chrome-headless-shell-linux64', 'chrome-headless-shell')]
-            : [join(base, 'chrome-linux64', 'chrome'), join(base, 'chrome-linux', 'chrome')]
-    for (const candidate of candidates) {
-      if (existsSync(candidate)) return candidate
-    }
-  }
-  return undefined
-}
-
-async function launchChromium(): Promise<PlaywrightBrowser> {
-  try {
-    return await chromium.launch({ headless: true })
-  } catch (error) {
-    const executablePath = findChromiumExecutable()
-    if (!executablePath) throw error
-    return await chromium.launch({ headless: true, executablePath })
-  }
-}
-
-const MIME: Record<string, string> = {
-  '.html': 'text/html; charset=utf-8',
-  '.js': 'text/javascript; charset=utf-8',
-  '.css': 'text/css; charset=utf-8',
-  '.svg': 'image/svg+xml',
-  '.png': 'image/png',
-  '.json': 'application/json; charset=utf-8',
-}
-
-function startStaticServer(rootDir: string, port: number): Promise<Server> {
-  const resolvedRoot = resolve(rootDir)
-  return new Promise((resolvePromise, reject) => {
-    const server = createServer((req, res) => {
-      const urlPath = (req.url ?? '/').split('?')[0] ?? '/'
-      const relativePath = urlPath === '/' ? 'index.html' : urlPath.replace(/^\/+/, '')
-      const file = resolve(resolvedRoot, relativePath)
-      if (!file.startsWith(resolvedRoot) || !existsSync(file) || !statSync(file).isFile()) {
-        res.statusCode = 404
-        res.end('not found')
-        return
-      }
-      res.setHeader('Content-Type', MIME[extname(file)] ?? 'application/octet-stream')
-      res.end(readFileSync(file))
-    })
-    server.once('error', (error: NodeJS.ErrnoException) => {
-      if (error.code === 'EADDRINUSE') {
-        reject(new Error(`端口 ${port} 已被占用，无法启动样式浏览器验证服务`))
-      } else {
-        reject(error)
-      }
-    })
-    server.listen(port, '127.0.0.1', () => resolvePromise(server))
-  })
-}
-
-function closeServer(server: Server): Promise<void> {
-  return new Promise((resolvePromise, reject) => {
-    server.close((error) => (error ? reject(error) : resolvePromise()))
-  })
-}
 
 const uiApp = [
   '<script setup lang="ts" vapor>',
@@ -195,88 +69,13 @@ const aiApp = [
   '',
 ].join('\n')
 
-async function collectStyles(
-  page: PlaywrightPage,
-  selectors: Record<string, string>,
-): Promise<Record<string, ElementStyle>> {
-  return page.evaluate((entries) => {
-    const result: Record<string, ElementStyle> = {}
-    for (const [key, selector] of Object.entries(entries)) {
-      const element = document.querySelector(selector)
-      if (!element) throw new Error(`缺少元素 ${selector}`)
-      const style = getComputedStyle(element)
-      result[key] = {
-        display: style.display,
-        height: style.height,
-        width: style.width,
-        backgroundColor: style.backgroundColor,
-        color: style.color,
-        borderColor: style.borderColor,
-        borderStyle: style.borderStyle,
-        paddingTop: style.paddingTop,
-        position: style.position,
-        flexDirection: style.flexDirection,
-        flexWrap: style.flexWrap,
-        fontFamily: style.fontFamily,
-        lineHeight: style.lineHeight,
-      }
-    }
-    return result
-  }, selectors)
-}
-
-async function setTheme(page: PlaywrightPage, theme: 'light' | 'dark'): Promise<void> {
-  await page.evaluate((mode) => {
-    document.documentElement.setAttribute('data-fit-theme', mode)
-  }, theme)
-  await new Promise((resolve) => setTimeout(resolve, 50))
-}
-
-async function disableMotion(page: PlaywrightPage): Promise<void> {
-  await page.evaluate(() => {
-    const style = document.createElement('style')
-    style.textContent =
-      '*, *::before, *::after { transition: none !important; animation: none !important; }'
-    document.head.appendChild(style)
+async function openPage(selectors: string[]) {
+  return openStaticPage({
+    distDir: resolve(appDir, 'dist'),
+    port: BROWSER_PORT,
+    selectors,
+    screenshotDir: SCREENSHOT_DIR,
   })
-}
-
-async function openPage(
-  selectors: string[],
-): Promise<{ browser: PlaywrightBrowser; page: PlaywrightPage; server: Server }> {
-  mkdirSync(SCREENSHOT_DIR, { recursive: true })
-  const server = await startStaticServer(resolve(appDir, 'dist'), BROWSER_PORT)
-  let browser: PlaywrightBrowser | undefined
-  try {
-    browser = await launchChromium()
-    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } })
-    await page.goto(`http://127.0.0.1:${BROWSER_PORT}/`)
-    for (const selector of selectors) {
-      await page.waitForSelector(selector, { timeout: 15_000 })
-    }
-    await disableMotion(page)
-    return { browser, page, server }
-  } catch (error) {
-    if (browser) await browser.close()
-    await closeServer(server)
-    throw error
-  }
-}
-
-async function closePage(
-  browser: PlaywrightBrowser,
-  page: PlaywrightPage,
-  server: Server,
-): Promise<void> {
-  try {
-    await page.close()
-  } finally {
-    try {
-      await browser.close()
-    } finally {
-      await closeServer(server)
-    }
-  }
 }
 
 describe('按需样式浏览器验证（Playwright Chromium）', () => {
@@ -290,13 +89,15 @@ describe('按需样式浏览器验证（Playwright Chromium）', () => {
     expect(out.css).not.toContain('.fit-pagination')
     expect(countOccurrences(out.css, THEME_MARKER)).toBe(1)
 
-    const { browser, page, server } = await openPage([
+    mkdirSync(SCREENSHOT_DIR, { recursive: true })
+    const session = await openPage([
       '.fit-button',
       '.fit-table',
       '.fit-checkbox__box',
       '.fit-empty',
       '.fit-loading--cover',
     ])
+    const { page } = session
     try {
       const selectors = {
         button: '.fit-button',
@@ -367,7 +168,7 @@ describe('按需样式浏览器验证（Playwright Chromium）', () => {
         'utf-8',
       )
     } finally {
-      await closePage(browser, page, server)
+      await closePage(session)
     }
   }, 480_000)
 
@@ -382,7 +183,8 @@ describe('按需样式浏览器验证（Playwright Chromium）', () => {
     expect(out.css).not.toContain('.fit-loading')
     expect(countOccurrences(out.css, THEME_MARKER)).toBe(1)
 
-    const { browser, page, server } = await openPage([
+    mkdirSync(SCREENSHOT_DIR, { recursive: true })
+    const session = await openPage([
       '.fit-ai-chat',
       '.fit-ai-bubble-list',
       '.fit-ai-bubble',
@@ -391,6 +193,7 @@ describe('按需样式浏览器验证（Playwright Chromium）', () => {
       '.fit-ai-sender',
       '.fit-ai-prompts',
     ])
+    const { page } = session
     try {
       const selectors = {
         chat: '.fit-ai-chat',
@@ -459,7 +262,7 @@ describe('按需样式浏览器验证（Playwright Chromium）', () => {
         'utf-8',
       )
     } finally {
-      await closePage(browser, page, server)
+      await closePage(session)
     }
   }, 480_000)
 })
