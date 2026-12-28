@@ -1,0 +1,237 @@
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/c12
+
+ ❯ |unit| packages/ui/src/table/__tests__/table-tree-expand.test.ts (13 tests | 13 failed) 92ms
+     × 展开/收起、子节点缩进与 expand-change；默认仅显示顶层行 42ms
+     × 受控 expandedRowKeys（v-model:expandedRowKeys）：外部键集合驱动展开态 9ms
+     × 非受控 defaultExpandedRowKeys 初始展开；prop 变化同步内部状态 6ms
+     × 自定义 childrenKey 与 hasChildrenKey 2ms
+     × 懒加载：展开立即进入行内加载态，Promise 完成后渲染子节点并缓存；收起再展开不重复加载 3ms
+     × 懒加载同步返回数组立即生效；加载失败清理加载态且不产生未处理拒绝 2ms
+     × 懒加载中卸载组件：迟到响应被忽略且不抛错 2ms
+     × 树形选择与行点击作用于可见行：全选仅当前可见行，隐藏子节点不可命令式选中 5ms
+     × 树形本地排序作用于每一层级；remoteSort 下不重排 5ms
+     × 展开列按钮、#expand 插槽跨全部列、rowExpandable 禁用与 expand-change 4ms
+     × 受控 expandedRowKeys 驱动行展开；rowExpandable=false 的行即使键存在也不渲染详情 3ms
+     × 非受控 defaultExpandedRowKeys 初始展开详情行 3ms
+     × 树形与行展开共用 expandedRowKeys：展开同一行同时显示子节点与详情行 5ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-tree-expand.test.ts > FitTable 树形数据 > 展开/收起、子节点缩进与 expand-change；默认仅显示顶层行
+AssertionError: expected [ '', '', '' ] to deeply equal [ '总部', '分部', '独立' ]
+
+- Expected
++ Received
+
+  [
+-   "总部",
+-   "分部",
+-   "独立",
++   "",
++   "",
++   "",
+  ]
+
+ ❯ packages/ui/src/table/__tests__/table-tree-expand.test.ts:87:35
+     85|     })
+     86|     expect(rowsOf(h.container)).toHaveLength(3)
+     87|     expect(rowNames(h.container)).toEqual(['总部', '分部', '独立'])
+       |                                   ^
+     88|     const firstToggle = rowsOf(h.container)[0]!.querySelector<HTMLElem…
+     89|       '.fit-table__tree-toggle',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-tree-expand.test.ts > FitTable 树形数据 > 受控 expandedRowKeys（v-model:expandedRowKeys）：外部键集合驱动展开态
+AssertionError: expected [ …(3) ] to have a length of 5 but got 3
+
+- Expected
++ Received
+
+- 5
++ 3
+
+ ❯ packages/ui/src/table/__tests__/table-tree-expand.test.ts:156:33
+    154|       },
+    155|     })
+    156|     expect(rowsOf(h.container)).toHaveLength(5)
+       |                                 ^
+    157|     expect(h.container.querySelector('.keys-state')?.textContent).toBe…
+    158|     click(rowsOf(h.container)[1]!.querySelector('.fit-table__tree-togg…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-tree-expand.test.ts > FitTable 树形数据 > 非受控 defaultExpandedRowKeys 初始展开；prop 变化同步内部状态
+AssertionError: expected [ '', '', '' ] to deeply equal [ '总部', '分部', '销售部', '独立' ]
+
+- Expected
++ Received
+
+  [
+-   "总部",
+-   "分部",
+-   "销售部",
+-   "独立",
++   "",
++   "",
++   "",
+  ]
+
+ ❯ packages/ui/src/table/__tests__/table-tree-expand.test.ts:186:35
+    184|       },
+    185|     })
+    186|     expect(rowNames(h.container)).toEqual(['总部', '分部', '销售部', '独立'])
+       |                                   ^
+    187|     click(rowsOf(h.container)[0]!.querySelector('.fit-table__tree-togg…
+    188|     await h.rerender()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-tree-expand.test.ts > FitTable 树形数据 > 自定义 childrenKey 与 hasChildrenKey
+TypeError: Cannot read properties of null (reading 'click')
+ ❯ click packages/ui/src/table/__tests__/table-tree-expand.test.ts:64:26
+     62| }
+     63| function click(node: Element | null | undefined): void {
+     64|   ;(node as HTMLElement).click()
+       |                          ^
+     65| }
+     66| function el(tag: string, text: string): Block {
+ ❯ packages/ui/src/table/__tests__/table-tree-expand.test.ts:209:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-tree-expand.test.ts > FitTable 树形数据 > 懒加载：展开立即进入行内加载态，Promise 完成后渲染子节点并缓存；收起再展开不重复加载
+TypeError: Cannot read properties of null (reading 'click')
+ ❯ click packages/ui/src/table/__tests__/table-tree-expand.test.ts:64:26
+     62| }
+     63| function click(node: Element | null | undefined): void {
+     64|   ;(node as HTMLElement).click()
+       |                          ^
+     65| }
+     66| function el(tag: string, text: string): Block {
+ ❯ packages/ui/src/table/__tests__/table-tree-expand.test.ts:234:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-tree-expand.test.ts > FitTable 树形数据 > 懒加载同步返回数组立即生效；加载失败清理加载态且不产生未处理拒绝
+TypeError: Cannot read properties of null (reading 'click')
+ ❯ click packages/ui/src/table/__tests__/table-tree-expand.test.ts:64:26
+     62| }
+     63| function click(node: Element | null | undefined): void {
+     64|   ;(node as HTMLElement).click()
+       |                          ^
+     65| }
+     66| function el(tag: string, text: string): Block {
+ ❯ packages/ui/src/table/__tests__/table-tree-expand.test.ts:283:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-tree-expand.test.ts > FitTable 树形数据 > 懒加载中卸载组件：迟到响应被忽略且不抛错
+TypeError: Cannot read properties of null (reading 'click')
+ ❯ click packages/ui/src/table/__tests__/table-tree-expand.test.ts:64:26
+     62| }
+     63| function click(node: Element | null | undefined): void {
+     64|   ;(node as HTMLElement).click()
+       |                          ^
+     65| }
+     66| function el(tag: string, text: string): Block {
+ ❯ packages/ui/src/table/__tests__/table-tree-expand.test.ts:324:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-tree-expand.test.ts > FitTable 树形数据 > 树形选择与行点击作用于可见行：全选仅当前可见行，隐藏子节点不可命令式选中
+TypeError: Cannot read properties of null (reading 'click')
+ ❯ click packages/ui/src/table/__tests__/table-tree-expand.test.ts:64:26
+     62| }
+     63| function click(node: Element | null | undefined): void {
+     64|   ;(node as HTMLElement).click()
+       |                          ^
+     65| }
+     66| function el(tag: string, text: string): Block {
+ ❯ packages/ui/src/table/__tests__/table-tree-expand.test.ts:336:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-tree-expand.test.ts > FitTable 树形数据 > 树形本地排序作用于每一层级；remoteSort 下不重排
+TypeError: Cannot read properties of null (reading 'click')
+ ❯ click packages/ui/src/table/__tests__/table-tree-expand.test.ts:64:26
+     62| }
+     63| function click(node: Element | null | undefined): void {
+     64|   ;(node as HTMLElement).click()
+       |                          ^
+     65| }
+     66| function el(tag: string, text: string): Block {
+ ❯ packages/ui/src/table/__tests__/table-tree-expand.test.ts:358:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-tree-expand.test.ts > FitTable 行展开 > 展开列按钮、#expand 插槽跨全部列、rowExpandable 禁用与 expand-change
+AssertionError: expected [] to have a length of 3 but got +0
+
+- Expected
++ Received
+
+- 3
++ 0
+
+ ❯ packages/ui/src/table/__tests__/table-tree-expand.test.ts:406:24
+    404|     const triggers = () =>
+    405|       Array.from(h.container.querySelectorAll<HTMLElement>('.fit-table…
+    406|     expect(triggers()).toHaveLength(3)
+       |                        ^
+    407|     expect(triggers()[0]!.getAttribute('aria-expanded')).toBe('false')
+    408|     expect(triggers()[0]!.getAttribute('aria-label')).toBe('展开第 1 行')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-tree-expand.test.ts > FitTable 行展开 > 受控 expandedRowKeys 驱动行展开；rowExpandable=false 的行即使键存在也不渲染详情
+AssertionError: expected  to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ packages/ui/src/table/__tests__/table-tree-expand.test.ts:444:68
+    442|       },
+    443|     })
+    444|     expect(h.container.querySelectorAll('.fit-table__expand-row')).toH…
+       |                                                                    ^
+    445|     expect(h.container.querySelector('.fit-table__expand-row')?.textCo…
+    446|     click(rowsOf(h.container)[1]!.querySelector<HTMLElement>('.fit-tab…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/13]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-tree-expand.test.ts > FitTable 行展开 > 非受控 defaultExpandedRowKeys 初始展开详情行
+AssertionError: the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string
+ ❯ packages/ui/src/table/__tests__/table-tree-expand.test.ts:495:33
+    493|     })
+    494|     const detail = h.container.querySelector('.fit-table__expand-row')
+    495|     expect(detail?.textContent).toContain('详情:李四')
+       |                                 ^
+    496|     expect(
+    497|       rowsOf(h.container)[1]!
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/13]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-tree-expand.test.ts > FitTable 行展开 > 树形与行展开共用 expandedRowKeys：展开同一行同时显示子节点与详情行
+TypeError: Cannot read properties of null (reading 'click')
+ ❯ click packages/ui/src/table/__tests__/table-tree-expand.test.ts:64:26
+     62| }
+     63| function click(node: Element | null | undefined): void {
+     64|   ;(node as HTMLElement).click()
+       |                          ^
+     65| }
+     66| function el(tag: string, text: string): Block {
+ ❯ packages/ui/src/table/__tests__/table-tree-expand.test.ts:515:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/13]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  13 failed (13)
+   Start at  16:12:18
+   Duration  1.84s (transform 624ms, setup 0ms, import 1.06s, tests 92ms, environment 524ms)
+

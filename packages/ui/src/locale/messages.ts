@@ -39,6 +39,12 @@ export interface FitTableLocaleMessages {
   selectRow: (index: number) => string
   /** 排序按钮无障碍名称。 */
   sortBy: (label: string) => string
+  /** 列宽调整手柄无障碍名称。 */
+  resizeColumn: (label: string) => string
+  /** 展开行按钮无障碍名称。 */
+  expandRow: (index: number) => string
+  /** 收起行按钮无障碍名称。 */
+  collapseRow: (index: number) => string
 }
 
 /** 选择器文案。 */
@@ -335,6 +341,9 @@ export const zhCNLocaleMessages: FitLocaleMessages = {
     selectAll: '全选',
     selectRow: (index) => `选择第 ${index} 行`,
     sortBy: (label) => `按${label}排序`,
+    resizeColumn: (label) => `调整${label}列宽`,
+    expandRow: (index) => `展开第 ${index} 行`,
+    collapseRow: (index) => `收起第 ${index} 行`,
   },
   select: {
     placeholder: '请选择',
@@ -453,6 +462,9 @@ export const enUSLocaleMessages: FitLocaleMessages = {
     selectAll: 'Select all',
     selectRow: (index) => `Select row ${index}`,
     sortBy: (label) => `Sort by ${label}`,
+    resizeColumn: (label) => `Resize ${label} column`,
+    expandRow: (index) => `Expand row ${index}`,
+    collapseRow: (index) => `Collapse row ${index}`,
   },
   select: {
     placeholder: 'Please select',

@@ -1,0 +1,315 @@
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/c12
+
+ ❯ |unit| packages/ui/src/table/__tests__/table-sort-selection.test.ts (13 tests | 13 failed) 124ms
+     × remoteSort：点击表头仅通知业务，不对当前页数据本地重排；asc → desc → 取消循环 44ms
+     × 本地排序：sort-change 与 sort 同步发出，取消排序 sort-change 传 null 且 sort 不发出 6ms
+     × sort()/clearSort() 触发排序状态变化时发出 sort-change（不重复 emit sort，幂等不重复发） 7ms
+     × remoteSort 下 sort()/clearSort() 同样发出 sort-change 且不本地重排 5ms
+     × defaultSort：初始挂载不触发 sort-change，后续变化触发；remoteSort 下不本地重排 5ms
+     × 受控模式：点击发出 update:selectedRowKeys 与 selection-change/select，显示以 prop 为准 10ms
+     × 受控模式：外部更新 selectedRowKeys 驱动勾选态与表头半选/全选 9ms
+     × 受控跨页勾选：不在当前页的键保持，数据回到当前页恢复勾选，全选合并/取消仅影响当前页 7ms
+     × 受控单选（multiple=false）：新选择替换旧选择 5ms
+     × 受控模式 selectable：禁用行不可新增、不参与全选；命令式取消已选禁用行可用 6ms
+     × 受控模式命令式入口：toggleRowSelection / clearSelection / toggleAllSelection 与未知行忽略 6ms
+     × 受控模式：未知键保留在 update 载荷，selection-change 仅包含可解析行 7ms
+     × 非受控模式保持既有行为，同时发出 update:selectedRowKeys 便于 v-model 初始 undefined 6ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-sort-selection.test.ts > FitTable 远程排序与 sort-change > remoteSort：点击表头仅通知业务，不对当前页数据本地重排；asc → desc → 取消循环
+AssertionError: expected undefined to deeply equal [ [ { prop: 'age', …(1) } ] ]
+
+- Expected:
+[
+  [
+    {
+      "order": "ascending",
+      "prop": "age",
+    },
+  ],
+]
+
++ Received:
+undefined
+
+ ❯ packages/ui/src/table/__tests__/table-sort-selection.test.ts:49:40
+     47|     expect(th.getAttribute('aria-sort')).toBe('ascending')
+     48|     expect(h.emitted().sort).toEqual([['age', 'ascending']])
+     49|     expect(h.emitted()['sort-change']).toEqual([[{ prop: 'age', order:…
+       |                                        ^
+     50|     expect(ages()).toEqual(['25', '30', '28'])
+     51|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-sort-selection.test.ts > FitTable 远程排序与 sort-change > 本地排序：sort-change 与 sort 同步发出，取消排序 sort-change 传 null 且 sort 不发出
+AssertionError: expected undefined to deeply equal [ [ { prop: 'age', …(1) } ] ]
+
+- Expected:
+[
+  [
+    {
+      "order": "ascending",
+      "prop": "age",
+    },
+  ],
+]
+
++ Received:
+undefined
+
+ ❯ packages/ui/src/table/__tests__/table-sort-selection.test.ts:87:40
+     85|     expect(ages()).toEqual(['25', '28', '30'])
+     86|     expect(h.emitted().sort).toEqual([['age', 'ascending']])
+     87|     expect(h.emitted()['sort-change']).toEqual([[{ prop: 'age', order:…
+       |                                        ^
+     88|
+     89|     click(th)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-sort-selection.test.ts > FitTable 远程排序与 sort-change > sort()/clearSort() 触发排序状态变化时发出 sort-change（不重复 emit sort，幂等不重复发）
+AssertionError: expected undefined to deeply equal [ [ { prop: 'age', …(1) } ] ]
+
+- Expected:
+[
+  [
+    {
+      "order": "ascending",
+      "prop": "age",
+    },
+  ],
+]
+
++ Received:
+undefined
+
+ ❯ packages/ui/src/table/__tests__/table-sort-selection.test.ts:117:40
+    115|     click(h.container.querySelector('.sort-asc'))
+    116|     await h.rerender()
+    117|     expect(h.emitted()['sort-change']).toEqual([[{ prop: 'age', order:…
+       |                                        ^
+    118|     expect(h.emitted().sort).toBeUndefined()
+    119|     expect(rowsOf(h.container).map((r) => cellsOf(r)[1]!.textContent))…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-sort-selection.test.ts > FitTable 远程排序与 sort-change > remoteSort 下 sort()/clearSort() 同样发出 sort-change 且不本地重排
+AssertionError: expected undefined to deeply equal [ [ { prop: 'age', …(1) } ] ]
+
+- Expected:
+[
+  [
+    {
+      "order": "ascending",
+      "prop": "age",
+    },
+  ],
+]
+
++ Received:
+undefined
+
+ ❯ packages/ui/src/table/__tests__/table-sort-selection.test.ts:153:40
+    151|     click(h.container.querySelector('.sort-asc'))
+    152|     await h.rerender()
+    153|     expect(h.emitted()['sort-change']).toEqual([[{ prop: 'age', order:…
+       |                                        ^
+    154|     expect(rowsOf(h.container).map((r) => cellsOf(r)[1]!.textContent))…
+    155|     click(h.container.querySelector('.clear-sort'))
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-sort-selection.test.ts > FitTable 远程排序与 sort-change > defaultSort：初始挂载不触发 sort-change，后续变化触发；remoteSort 下不本地重排
+AssertionError: expected [ '30', '28', '25' ] to deeply equal [ '25', '30', '28' ]
+
+- Expected
++ Received
+
+  [
+-   "25",
+    "30",
+    "28",
++   "25",
+  ]
+
+ ❯ packages/ui/src/table/__tests__/table-sort-selection.test.ts:176:72
+    174|     })
+    175|     expect(h.emitted()['sort-change']).toBeUndefined()
+    176|     expect(rowsOf(h.container).map((r) => cellsOf(r)[1]!.textContent))…
+       |                                                                        ^
+    177|     const th = h.container.querySelectorAll<HTMLElement>('.fit-table__…
+    178|     expect(th.getAttribute('aria-sort')).toBe('descending')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-sort-selection.test.ts > FitTable 受控选择（selectedRowKeys） > 受控模式：点击发出 update:selectedRowKeys 与 selection-change/select，显示以 prop 为准
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/ui/src/table/__tests__/table-sort-selection.test.ts:199:48
+    197|       props: { data, columns: selectionColumns, rowKey: 'id', selected…
+    198|     })
+    199|     expect(isChecked(rowsOf(h.container)[0]!)).toBe(true)
+       |                                                ^
+    200|     expect(isChecked(rowsOf(h.container)[1]!)).toBe(false)
+    201|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-sort-selection.test.ts > FitTable 受控选择（selectedRowKeys） > 受控模式：外部更新 selectedRowKeys 驱动勾选态与表头半选/全选
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/ui/src/table/__tests__/table-sort-selection.test.ts:225:48
+    223|     expect(headerBox(h.container).classList.contains('is-checked')).to…
+    224|     await h.setProps({ selectedRowKeys: [2] })
+    225|     expect(isChecked(rowsOf(h.container)[1]!)).toBe(true)
+       |                                                ^
+    226|     expect(headerBox(h.container).classList.contains('is-indeterminate…
+    227|     await h.setProps({ selectedRowKeys: [1, 2, 3] })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-sort-selection.test.ts > FitTable 受控选择（selectedRowKeys） > 受控跨页勾选：不在当前页的键保持，数据回到当前页恢复勾选，全选合并/取消仅影响当前页
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/ui/src/table/__tests__/table-sort-selection.test.ts:242:48
+    240|       props: { data: page1, columns: selectionColumns, initialKeys: [1…
+    241|     })
+    242|     expect(isChecked(rowsOf(h.container)[0]!)).toBe(true)
+       |                                                ^
+    243|     expect(isChecked(rowsOf(h.container)[1]!)).toBe(false)
+    244|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-sort-selection.test.ts > FitTable 受控选择（selectedRowKeys） > 受控单选（multiple=false）：新选择替换旧选择
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/ui/src/table/__tests__/table-sort-selection.test.ts:285:48
+    283|     })
+    284|     expect(h.container.querySelector('thead .fit-checkbox')).toBeNull()
+    285|     expect(isChecked(rowsOf(h.container)[0]!)).toBe(true)
+       |                                                ^
+    286|     click(rowsOf(h.container)[2]!.querySelector('.fit-checkbox'))
+    287|     await h.rerender()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-sort-selection.test.ts > FitTable 受控选择（selectedRowKeys） > 受控模式 selectable：禁用行不可新增、不参与全选；命令式取消已选禁用行可用
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/ui/src/table/__tests__/table-sort-selection.test.ts:304:48
+    302|       props: { data, columns: disabledColumns, initialKeys: [2] },
+    303|     })
+    304|     expect(isChecked(rowsOf(h.container)[1]!)).toBe(true)
+       |                                                ^
+    305|     click(rowsOf(h.container)[1]!.querySelector('.fit-checkbox'))
+    306|     await h.rerender()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-sort-selection.test.ts > FitTable 受控选择（selectedRowKeys） > 受控模式命令式入口：toggleRowSelection / clearSelection / toggleAllSelection 与未知行忽略
+AssertionError: expected '1,2' to be '2' // Object.is equality
+
+Expected: "2"
+Received: "1,2"
+
+ ❯ packages/ui/src/table/__tests__/table-sort-selection.test.ts:333:67
+    331|     click(h.container.querySelector('.toggle-first-false'))
+    332|     await h.rerender()
+    333|     expect(h.container.querySelector('.keys-state')?.textContent).toBe…
+       |                                                                   ^
+    334|     expect(h.emitted()['update:selectedRowKeys']?.at(-1)).toEqual([[2]…
+    335|     expect(h.emitted()['selection-change']?.at(-1)).toEqual([[data[1]!…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/13]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-sort-selection.test.ts > FitTable 受控选择（selectedRowKeys） > 受控模式：未知键保留在 update 载荷，selection-change 仅包含可解析行
+AssertionError: expected undefined to deeply equal [ [ [ 999, 1 ] ] ]
+
+- Expected:
+[
+  [
+    [
+      999,
+      1,
+    ],
+  ],
+]
+
++ Received:
+undefined
+
+ ❯ packages/ui/src/table/__tests__/table-sort-selection.test.ts:379:51
+    377|     click(rowsOf(h.container)[0]!.querySelector('.fit-checkbox'))
+    378|     await h.rerender()
+    379|     expect(h.emitted()['update:selectedRowKeys']).toEqual([[[999, 1]]])
+       |                                                   ^
+    380|     expect(h.emitted()['selection-change']).toEqual([[[data[0]!]]])
+    381|     expect(h.emitted().select).toEqual([[[data[0]!], data[0]!]])
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/13]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-sort-selection.test.ts > FitTable 受控选择（selectedRowKeys） > 非受控模式保持既有行为，同时发出 update:selectedRowKeys 便于 v-model 初始 undefined
+AssertionError: expected undefined to deeply equal [ [ [ 1 ] ] ]
+
+- Expected:
+[
+  [
+    [
+      1,
+    ],
+  ],
+]
+
++ Received:
+undefined
+
+ ❯ packages/ui/src/table/__tests__/table-sort-selection.test.ts:393:51
+    391|     expect(h.emitted()['selection-change']).toEqual([[[data[0]!]]])
+    392|     expect(h.emitted().select).toEqual([[[data[0]!], data[0]!]])
+    393|     expect(h.emitted()['update:selectedRowKeys']).toEqual([[[1]]])
+       |                                                   ^
+    394|     expect(isChecked(rowsOf(h.container)[0]!)).toBe(true)
+    395|     h.unmount()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/13]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  13 failed (13)
+   Start at  16:00:38
+   Duration  2.34s (transform 764ms, setup 0ms, import 1.34s, tests 124ms, environment 701ms)
+
