@@ -44,6 +44,14 @@
         "status": "stable"
       },
       {
+        "name": "FitGrid",
+        "dir": "grid",
+        "docs": "components/grid",
+        "description": "栅格：响应式列数、跨列与偏移、行列间距与嵌套布局",
+        "examples": ["basic", "features", "states"],
+        "status": "stable"
+      },
+      {
         "name": "FitIcon",
         "dir": "icon",
         "docs": "components/icon",

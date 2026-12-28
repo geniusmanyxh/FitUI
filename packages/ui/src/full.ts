@@ -19,6 +19,7 @@ import { FitDrawer } from './drawer/index'
 import { FitDropdown, FitDropdownMenu, FitDropdownItem } from './dropdown/index'
 import { FitEmpty } from './empty/index'
 import { FitForm, FitFormItem } from './form/index'
+import { FitGrid, FitGridItem } from './grid/index'
 import { FitIcon, registerIcons, getRegisteredIcon } from './icon/index'
 import { FitInput } from './input/index'
 import { FitInputNumber } from './input-number/index'
@@ -69,6 +70,8 @@ export function install(app: App): void {
   app.component('FitEmpty', FitEmpty)
   app.component('FitForm', FitForm)
   app.component('FitFormItem', FitFormItem)
+  app.component('FitGrid', FitGrid)
+  app.component('FitGridItem', FitGridItem)
   app.component('FitIcon', FitIcon)
   app.component('registerIcons', registerIcons)
   app.component('getRegisteredIcon', getRegisteredIcon)
