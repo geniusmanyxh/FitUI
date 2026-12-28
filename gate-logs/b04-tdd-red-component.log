@@ -1,0 +1,68 @@
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/b04
+
+ ❯ |unit| packages/ui/src/upload/__tests__/upload.test.ts (0 test)
+ ❯ |unit| packages/ui/src/locale/__tests__/messages.test.ts (6 tests | 2 failed) 20ms
+     ✓ 内置 zh-CN 与 en-US 结构完全一致（键类型安全） 10ms
+     × zh-CN 默认文案保持既有中文契约 5ms
+     × en-US 文案完整且插值正确（含单复数） 2ms
+     ✓ 字典内全部插值函数可调用且返回非空字符串 1ms
+     ✓ resolveFitLocale：仅识别 zh-CN / en-US，其余回退 zh-CN 0ms
+     ✓ getFitLocaleMessages：按语言取字典，未知回退中文 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| packages/ui/src/upload/__tests__/upload.test.ts [ packages/ui/src/upload/__tests__/upload.test.ts ]
+Error: Failed to resolve import "../upload.vue" from "packages/ui/src/upload/__tests__/upload.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: F:/CodeSpace/FitUI/.worktrees/b04/packages/ui/src/upload/__tests__/upload.test.ts:10:22
+  7  |  import { mountVapor } from "../../../../../internal/testing/src/mount";
+  8  |  import { FORM_ITEM_CONTEXT_KEY } from "../../form/context";
+  9  |  import FitUpload from "../upload.vue";
+     |                         ^
+  10 |  import ExposeHost from "./upload-expose-host.vue";
+  11 |  import FormHost from "./upload-form-host.vue";
+ ❯ TransformPluginContext._formatLog node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9372:39
+ ❯ TransformPluginContext.error node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9369:14
+ ❯ resolveId node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28604:18
+ ❯ node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28703:23
+ ❯ TransformPluginContext.transform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28676:4
+ ❯ EnvironmentPluginContainer.transform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9138:14
+ ❯ loadAndTransform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:19892:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| packages/ui/src/locale/__tests__/messages.test.ts > FitUI 文案字典 > zh-CN 默认文案保持既有中文契约
+TypeError: Cannot read properties of undefined (reading 'remove')
+ ❯ packages/ui/src/locale/__tests__/messages.test.ts:132:25
+    130|       dropText: '将文件拖到此处，或点击选择',
+    131|       dropHint: '支持拖拽上传',
+    132|       remove: zh.upload.remove,
+       |                         ^
+    133|       cancel: zh.upload.cancel,
+    134|       retry: zh.upload.retry,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |unit| packages/ui/src/locale/__tests__/messages.test.ts > FitUI 文案字典 > en-US 文案完整且插值正确（含单复数）
+TypeError: Cannot read properties of undefined (reading 'remove')
+ ❯ packages/ui/src/locale/__tests__/messages.test.ts:245:25
+    243|       dropText: 'Drop files here or click to select',
+    244|       dropHint: 'Drag and drop supported',
+    245|       remove: en.upload.remove,
+       |                         ^
+    246|       cancel: en.upload.cancel,
+    247|       retry: en.upload.retry,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 4 passed (6)
+   Start at  07:11:26
+   Duration  1.02s (transform 105ms, setup 0ms, import 137ms, tests 20ms, environment 1.37s)
+
+EXIT:1

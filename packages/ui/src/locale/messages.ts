@@ -231,6 +231,36 @@ export interface FitTimePickerLocaleMessages {
   secondLabel: string
 }
 
+/** 文件上传文案。 */
+export interface FitUploadLocaleMessages {
+  /** 根区域无障碍名称。 */
+  ariaLabel: string
+  /** 选择文件按钮文案。 */
+  selectFile: string
+  /** 拖拽区主文案。 */
+  dropText: string
+  /** 拖拽区提示文案。 */
+  dropHint: string
+  /** 移除文件按钮无障碍名称。 */
+  remove: (name: string) => string
+  /** 取消上传按钮无障碍名称。 */
+  cancel: (name: string) => string
+  /** 重试上传按钮无障碍名称。 */
+  retry: (name: string) => string
+  /** 上传进度条无障碍名称。 */
+  progressLabel: (name: string) => string
+  /** 待上传状态文案。 */
+  ready: string
+  /** 上传中状态文案。 */
+  uploading: string
+  /** 上传成功状态文案。 */
+  success: string
+  /** 上传失败状态文案。 */
+  error: string
+  /** 已取消状态文案。 */
+  cancelled: string
+}
+
 /** 代码块文案。 */
 export interface FitCodeBlockLocaleMessages {
   /** 默认标题。 */
@@ -267,6 +297,7 @@ export interface FitLocaleMessages {
   datePicker: FitDatePickerLocaleMessages
   dateRangePicker: FitDateRangePickerLocaleMessages
   timePicker: FitTimePickerLocaleMessages
+  upload: FitUploadLocaleMessages
 }
 
 const EN_MONTH_NAMES = [
@@ -385,6 +416,21 @@ export const zhCNLocaleMessages: FitLocaleMessages = {
     minuteLabel: '分',
     secondLabel: '秒',
   },
+  upload: {
+    ariaLabel: '文件上传',
+    selectFile: '选择文件',
+    dropText: '将文件拖到此处，或点击选择',
+    dropHint: '支持拖拽上传',
+    remove: (name) => `移除 ${name}`,
+    cancel: (name) => `取消上传 ${name}`,
+    retry: (name) => `重试上传 ${name}`,
+    progressLabel: (name) => `上传进度：${name}`,
+    ready: '待上传',
+    uploading: '上传中',
+    success: '上传成功',
+    error: '上传失败',
+    cancelled: '已取消',
+  },
 }
 
 /** 美式英文文案。 */
@@ -487,6 +533,21 @@ export const enUSLocaleMessages: FitLocaleMessages = {
     hourLabel: 'Hour',
     minuteLabel: 'Minute',
     secondLabel: 'Second',
+  },
+  upload: {
+    ariaLabel: 'File upload',
+    selectFile: 'Choose file',
+    dropText: 'Drop files here or click to select',
+    dropHint: 'Drag and drop supported',
+    remove: (name) => `Remove ${name}`,
+    cancel: (name) => `Cancel upload ${name}`,
+    retry: (name) => `Retry upload ${name}`,
+    progressLabel: (name) => `Upload progress: ${name}`,
+    ready: 'Ready',
+    uploading: 'Uploading',
+    success: 'Uploaded',
+    error: 'Upload failed',
+    cancelled: 'Cancelled',
   },
 }
 

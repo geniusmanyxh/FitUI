@@ -40,6 +40,7 @@ import { FitTag } from './tag/index'
 import { FitTextarea } from './textarea/index'
 import { FitTimePicker } from './time-picker/index'
 import { FitTooltip } from './tooltip/index'
+import { FitUpload } from './upload/index'
 
 export * from './index'
 
@@ -100,6 +101,7 @@ export function install(app: App): void {
   app.component('FitTextarea', FitTextarea)
   app.component('FitTimePicker', FitTimePicker)
   app.component('FitTooltip', FitTooltip)
+  app.component('FitUpload', FitUpload)
 }
 
 export default { install }

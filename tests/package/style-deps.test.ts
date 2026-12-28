@@ -63,7 +63,7 @@ describe('组件样式依赖图：真实包', () => {
     const graph = await buildStyleDependencyGraph(resolve(v2Root, 'packages/ui'))
     expect(graph.package).toBe('@geniusmanyxh/fit-ui')
     expect(graph.kind).toBe('ui')
-    expect(graph.components).toHaveLength(38)
+    expect(graph.components).toHaveLength(39)
     const byDir = new Map(graph.components.map((node) => [node.dir, node]))
 
     expect(byDir.get('table')?.direct).toEqual(['checkbox', 'empty', 'loading'])
@@ -108,6 +108,7 @@ describe('组件样式依赖图：真实包', () => {
       'textarea',
       'time-picker',
       'tooltip',
+      'upload',
     ]) {
       expect(byDir.get(dir)?.direct, dir).toEqual([])
       expect(byDir.get(dir)?.styles, dir).toEqual([dir])
