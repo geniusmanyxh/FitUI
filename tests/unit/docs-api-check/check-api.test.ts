@@ -619,3 +619,52 @@ describe('compareComponent', () => {
     expect(compareComponent('FitWidgetHost', undefined, empty)).toEqual([])
   })
 })
+
+describe('parsePropsInterface / parseEmitsInterface：泛型与 extends 继承', () => {
+  const genericSource = `export interface FitBaseProps {
+  /** 远程排序：默认 false。 */
+  remoteSort?: boolean
+  /** 行键。 */
+  rowKey?: string
+}
+
+export interface FitChildProps<Row = Record<string, unknown>> extends FitBaseProps {
+  /** 数据。 */
+  data?: Row[]
+  /** 覆盖父级说明。 */
+  rowKey?: string
+}
+
+export interface FitGenericEmits<Row = Record<string, unknown>> {
+  /** 选中。 */
+  (e: 'select', row: Row): void
+  /** 排序状态变化。 */
+  (e: 'sort-change', state: { prop: string } | null): void
+}`
+
+  it('泛型 Props 接口解析并合并 extends 父接口（子接口覆盖父级）', () => {
+    const props = parsePropsInterface(genericSource, 'FitChildProps')!
+    expect(props.remoteSort).toEqual({ optional: true, default: 'false' })
+    expect(props.rowKey).toEqual({ optional: true, default: null })
+    expect(props.data).toEqual({ optional: true, default: null })
+    expect(Object.keys(props)).toEqual(['remoteSort', 'rowKey', 'data'])
+  })
+
+  it('泛型 Emits 接口解析调用签名事件名', () => {
+    expect(parseEmitsInterface(genericSource, 'FitGenericEmits')).toEqual(['select', 'sort-change'])
+  })
+
+  it('buildImplApi 支持泛型 Props/Emits 接口引用', () => {
+    const impl = buildImplApi('FitChild', {
+      typesSource: genericSource,
+      sfcSource: `<script setup lang="ts" vapor>
+const { remoteSort = false } = defineProps<FitChildProps>()
+const emit = defineEmits<FitGenericEmits>()
+</script>
+<template><div /></template>`,
+    })
+    expect(impl.props.remoteSort).toEqual({ required: false, default: 'false', prose: false })
+    expect(impl.props.rowKey).toEqual({ required: false, default: null, prose: false })
+    expect(impl.events.sort()).toEqual(['select', 'sort-change'])
+  })
+})

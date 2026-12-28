@@ -1,0 +1,368 @@
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/c12
+
+stderr | packages/ui/src/table/__tests__/table-virtual-config.test.ts > FitTable 列配置 > expose setColumnOrder：按 keys 排序、未列出列追加、未知 key 忽略、恢复默认顺序
+[Vue warn]: Unhandled error during execution of native event handler 
+  at <ColumnConfigHost data= [
+  { id: 1, name: '张三', age: 25, city: '北京' },
+  { id: 2, name: '李四', age: 30, city: '上海' }
+] columns= [
+  { key: 'id', label: '编号', width: 80, hidden: false },
+  { key: 'name', label: '姓名', width: 120, hidden: false },
+  { key: 'age', label: '年龄', width: 80, hidden: false },
+  { key: 'city', label: '城市', width: 100, hidden: false }
+] > 
+  at <App >
+
+stderr | packages/ui/src/table/__tests__/table-virtual-config.test.ts > FitTable 列配置 > 隐藏列与顺序调整组合：隐藏列保留顺序位置，显示后回到指定位置
+[Vue warn]: Unhandled error during execution of native event handler 
+  at <ColumnConfigHost data= [
+  { id: 1, name: '张三', age: 25, city: '北京' },
+  { id: 2, name: '李四', age: 30, city: '上海' }
+] columns= [
+  { key: 'id', label: '编号', width: 80 },
+  { key: 'name', label: '姓名', width: 120 },
+  { key: 'age', label: '年龄', width: 80 },
+  { key: 'city', label: '城市', width: 100, hidden: true }
+] > 
+  at <App >
+
+ ❯ |unit| packages/ui/src/table/__tests__/table-virtual-config.test.ts (14 tests | 14 failed) 381ms
+     × 仅渲染可视区 + overscan，滚动更新渲染窗口与上下占位高度 59ms
+     × maxHeight 同样作为滚动容器；缺省 height/maxHeight 时开发期告警并回退普通渲染 27ms
+     × spanMethod 与不定高展开行回退普通渲染并告警；无展开行时虚拟滚动仍生效 22ms
+     × rowHeight 非法值开发期告警并回退默认 44px 22ms
+     × 虚拟模式键盘滚动：ArrowDown/ArrowUp/PageDown/PageUp/Home/End，仅根节点聚焦时生效 20ms
+     × 虚拟模式选择与排序正确：选择作用于全量可见行，排序后渲染窗口同步 81ms
+     × 虚拟模式固定列与树形数据：固定偏移/类名保持，展开后可见行与占位高度同步 91ms
+     × 虚拟模式无表头时仍可测量表体列宽（showHeader=false 分支） 20ms
+     × hidden 列默认不渲染（表头/表体/colgroup/空态 colspan 同步） 4ms
+     × expose setColumnVisible：显示/隐藏切换、幂等、未知 key 忽略 4ms
+     × expose setColumnOrder：按 keys 排序、未列出列追加、未知 key 忽略、恢复默认顺序 19ms
+     × 隐藏列与顺序调整组合：隐藏列保留顺序位置，显示后回到指定位置 4ms
+     × 隐藏列后 summaryMethod 与 spanMethod 使用可见列索引 4ms
+     × 隐藏固定列后固定偏移重新计算 3ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 14 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-virtual-config.test.ts > FitTable 虚拟滚动 > 仅渲染可视区 + overscan，滚动更新渲染窗口与上下占位高度
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/ui/src/table/__tests__/table-virtual-config.test.ts:61:51
+     59|     })
+     60|     const root = h.container.querySelector<HTMLElement>('.fit-table')!
+     61|     expect(root.classList.contains('is-virtual')).toBe(true)
+       |                                                   ^
+     62|     expect(root.style.height).toBe('200px')
+     63|     expect(root.style.getPropertyValue('--_fit-table-row-height')).toB…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/14]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-virtual-config.test.ts > FitTable 虚拟滚动 > maxHeight 同样作为滚动容器；缺省 height/maxHeight 时开发期告警并回退普通渲染
+AssertionError: expected null not to be null
+ ❯ packages/ui/src/table/__tests__/table-virtual-config.test.ts:101:69
+     99|       props: { data: rows, columns, rowKey: 'id', virtual: true, maxHe…
+    100|     })
+    101|     expect(ok.container.querySelector('.fit-table.is-virtual')).not.to…
+       |                                                                     ^
+    102|     expect(rowsOf(ok.container)).toHaveLength(10)
+    103|     ok.unmount()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/14]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-virtual-config.test.ts > FitTable 虚拟滚动 > spanMethod 与不定高展开行回退普通渲染并告警；无展开行时虚拟滚动仍生效
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/ui/src/table/__tests__/table-virtual-config.test.ts:129:84
+    127|       },
+    128|     })
+    129|     expect(warn.mock.calls.some((call) => String(call[0]).includes('sp…
+       |                                                                                    ^
+    130|     expect(span.container.querySelector('.fit-table.is-virtual')).toBe…
+    131|     expect(rowsOf(span.container)).toHaveLength(100)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/14]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-virtual-config.test.ts > FitTable 虚拟滚动 > rowHeight 非法值开发期告警并回退默认 44px
+AssertionError: expected "warn" to be called 1 times, but got 0 times
+ ❯ packages/ui/src/table/__tests__/table-virtual-config.test.ts:181:18
+    179|       props: { data: rows, columns, rowKey: 'id', virtual: true, heigh…
+    180|     })
+    181|     expect(warn).toHaveBeenCalledTimes(1)
+       |                  ^
+    182|     expect(warn.mock.calls[0]?.[0]).toContain('rowHeight')
+    183|     const root = h.container.querySelector<HTMLElement>('.fit-table')!
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/14]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-virtual-config.test.ts > FitTable 虚拟滚动 > 虚拟模式键盘滚动：ArrowDown/ArrowUp/PageDown/PageUp/Home/End，仅根节点聚焦时生效
+AssertionError: expected null to be '0' // Object.is equality
+
+- Expected:
+"0"
+
++ Received:
+null
+
+ ❯ packages/ui/src/table/__tests__/table-virtual-config.test.ts:194:43
+    192|     })
+    193|     const root = h.container.querySelector<HTMLElement>('.fit-table')!
+    194|     expect(root.getAttribute('tabindex')).toBe('0')
+       |                                           ^
+    195|     const scroll = mockScroll(root)
+    196|     root.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/14]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-virtual-config.test.ts > FitTable 虚拟滚动 > 虚拟模式选择与排序正确：选择作用于全量可见行，排序后渲染窗口同步
+AssertionError: expected '选择第 1 行1行 1100' to contain '行 21'
+
+Expected: "行 21"
+Received: "选择第 1 行1行 1100"
+
+ ❯ packages/ui/src/table/__tests__/table-virtual-config.test.ts:250:49
+    248|     scroll.set(1000)
+    249|     await h.rerender()
+    250|     expect(rowsOf(h.container)[0]!.textContent).toContain('行 21')
+       |                                                 ^
+    251|     const ageTh = h.container.querySelectorAll<HTMLElement>('.fit-tabl…
+    252|     click(ageTh)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/14]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-virtual-config.test.ts > FitTable 虚拟滚动 > 虚拟模式固定列与树形数据：固定偏移/类名保持，展开后可见行与占位高度同步
+AssertionError: expected [ …(50) ] to have a length of 10 but got 50
+
+- Expected
++ Received
+
+- 10
++ 50
+
+ ❯ packages/ui/src/table/__tests__/table-virtual-config.test.ts:310:36
+    308|       },
+    309|     })
+    310|     expect(rowsOf(tree.container)).toHaveLength(10)
+       |                                    ^
+    311|     click(rowsOf(tree.container)[0]!.querySelector('.fit-table__tree-t…
+    312|     await tree.rerender()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/14]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-virtual-config.test.ts > FitTable 虚拟滚动 > 虚拟模式无表头时仍可测量表体列宽（showHeader=false 分支）
+AssertionError: expected [ …(100) ] to have a length of 10 but got 100
+
+- Expected
++ Received
+
+- 10
++ 100
+
+ ❯ packages/ui/src/table/__tests__/table-virtual-config.test.ts:330:33
+    328|       },
+    329|     })
+    330|     expect(rowsOf(h.container)).toHaveLength(10)
+       |                                 ^
+    331|     expect(h.container.querySelector('thead')).toBeNull()
+    332|     h.unmount()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/14]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-virtual-config.test.ts > FitTable 列配置 > hidden 列默认不渲染（表头/表体/colgroup/空态 colspan 同步）
+AssertionError: expected [ '编号', '姓名', '年龄', '城市' ] to deeply equal [ '编号', '姓名', '年龄' ]
+
+- Expected
++ Received
+
+  [
+    "编号",
+    "姓名",
+    "年龄",
++   "城市",
+  ]
+
+ ❯ packages/ui/src/table/__tests__/table-virtual-config.test.ts:352:38
+    350|       props: { data: configData, columns: configColumns, rowKey: 'id' …
+    351|     })
+    352|     expect(headerTexts(h.container)).toEqual(['编号', '姓名', '年龄'])
+       |                                      ^
+    353|     expect(h.container.querySelectorAll('colgroup col')).toHaveLength(…
+    354|     expect(cellsOf(rowsOf(h.container)[0]!)).toHaveLength(3)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/14]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-virtual-config.test.ts > FitTable 列配置 > expose setColumnVisible：显示/隐藏切换、幂等、未知 key 忽略
+AssertionError: expected [ '编号', '姓名', '年龄', '城市' ] to deeply equal [ '编号', '姓名', '年龄' ]
+
+- Expected
++ Received
+
+  [
+    "编号",
+    "姓名",
+    "年龄",
++   "城市",
+  ]
+
+ ❯ packages/ui/src/table/__tests__/table-virtual-config.test.ts:368:38
+    366|       props: { data: configData, columns: configColumns },
+    367|     })
+    368|     expect(headerTexts(h.container)).toEqual(['编号', '姓名', '年龄'])
+       |                                      ^
+    369|     click(h.container.querySelector('.hide-age'))
+    370|     await h.rerender()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/14]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-virtual-config.test.ts > FitTable 列配置 > expose setColumnOrder：按 keys 排序、未列出列追加、未知 key 忽略、恢复默认顺序
+AssertionError: expected [ '编号', '姓名', '年龄', '城市' ] to deeply equal [ '城市', '姓名', '编号', '年龄' ]
+
+- Expected
++ Received
+
+  [
+-   "城市",
+-   "姓名",
+    "编号",
++   "姓名",
+    "年龄",
++   "城市",
+  ]
+
+ ❯ packages/ui/src/table/__tests__/table-virtual-config.test.ts:401:38
+    399|     click(h.container.querySelector('.order-city-first'))
+    400|     await h.rerender()
+    401|     expect(headerTexts(h.container)).toEqual(['城市', '姓名', '编号', '年龄'])
+       |                                      ^
+    402|     click(h.container.querySelector('.order-default'))
+    403|     await h.rerender()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/14]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-virtual-config.test.ts > FitTable 列配置 > 隐藏列与顺序调整组合：隐藏列保留顺序位置，显示后回到指定位置
+AssertionError: expected [ '编号', '姓名', '年龄', '城市' ] to deeply equal [ '姓名', '编号', '年龄' ]
+
+- Expected
++ Received
+
+  [
+-   "姓名",
+    "编号",
++   "姓名",
+    "年龄",
++   "城市",
+  ]
+
+ ❯ packages/ui/src/table/__tests__/table-virtual-config.test.ts:417:38
+    415|     click(h.container.querySelector('.order-city-first'))
+    416|     await h.rerender()
+    417|     expect(headerTexts(h.container)).toEqual(['姓名', '编号', '年龄'])
+       |                                      ^
+    418|     click(h.container.querySelector('.show-city'))
+    419|     await h.rerender()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/14]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-virtual-config.test.ts > FitTable 列配置 > 隐藏列后 summaryMethod 与 spanMethod 使用可见列索引
+AssertionError: expected [ 'id', 'name', 'age', 'city' ] to deeply equal [ 'id', 'name', 'age' ]
+
+- Expected
++ Received
+
+  [
+    "id",
+    "name",
+    "age",
++   "city",
+  ]
+
+ ❯ packages/ui/src/table/__tests__/table-virtual-config.test.ts:448:53
+    446|     })
+    447|     const summaryCols = summaryMethod.mock.calls[0]?.[0]?.columns as F…
+    448|     expect(summaryCols.map((column) => column.key)).toEqual(['id', 'na…
+       |                                                     ^
+    449|     const footCells = Array.from(h.container.querySelectorAll<HTMLElem…
+    450|     expect(footCells).toHaveLength(3)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/14]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-virtual-config.test.ts > FitTable 列配置 > 隐藏固定列后固定偏移重新计算
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/ui/src/table/__tests__/table-virtual-config.test.ts:470:81
+    468|     })
+    469|     expect(headersOf(h.container)[0]!.style.left).toBe('0px')
+    470|     expect(headersOf(h.container)[0]!.classList.contains('is-fixed-lef…
+       |                                                                                 ^
+    471|     click(h.container.querySelector('.show-age'))
+    472|     await h.rerender()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/14]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 2 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: $setup.table?.setColumnOrder is not a function
+ ❯ packages/ui/src/table/__tests__/column-config-host.vue:31:63
+ ❯ callWithErrorHandling node_modules/.pnpm/@vue+runtime-core@3.6.0-rc.20/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:191:17
+ ❯ callWithAsyncErrorHandling node_modules/.pnpm/@vue+runtime-core@3.6.0-rc.20/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:216:15
+ ❯ HTMLButtonElement.invoker node_modules/.pnpm/@vue+runtime-vapor@3.6.0-rc.20_@vue+runtime-dom@3.6.0-rc.20/node_modules/@vue/runtime-vapor/dist/runtime-vapor.esm-bundler.js:3539:31
+ ❯ HTMLButtonElement.callTheUserObjectsOperation node_modules/.pnpm/jsdom@31.3.0/node_modules/jsdom/lib/generated/idl/EventListener.js:26:30
+ ❯ innerInvokeEventListeners node_modules/.pnpm/jsdom@31.3.0/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:402:16
+ ❯ invokeEventListeners node_modules/.pnpm/jsdom@31.3.0/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:347:3
+ ❯ HTMLButtonElementImpl._dispatch node_modules/.pnpm/jsdom@31.3.0/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:296:9
+ ❯ fireAnEvent node_modules/.pnpm/jsdom@31.3.0/node_modules/jsdom/lib/jsdom/living/helpers/events.js:16:21
+ ❯ HTMLButtonElementImpl.click node_modules/.pnpm/jsdom@31.3.0/node_modules/jsdom/lib/jsdom/living/nodes/HTMLElement-impl.js:84:5
+
+This error originated in "packages/ui/src/table/__tests__/table-virtual-config.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "expose setColumnOrder：按 keys 排序、未列出列追加、未知 key 忽略、恢复默认顺序". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: $setup.table?.setColumnOrder is not a function
+ ❯ packages/ui/src/table/__tests__/column-config-host.vue:31:63
+ ❯ callWithErrorHandling node_modules/.pnpm/@vue+runtime-core@3.6.0-rc.20/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:191:17
+ ❯ callWithAsyncErrorHandling node_modules/.pnpm/@vue+runtime-core@3.6.0-rc.20/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:216:15
+ ❯ HTMLButtonElement.invoker node_modules/.pnpm/@vue+runtime-vapor@3.6.0-rc.20_@vue+runtime-dom@3.6.0-rc.20/node_modules/@vue/runtime-vapor/dist/runtime-vapor.esm-bundler.js:3539:31
+ ❯ HTMLButtonElement.callTheUserObjectsOperation node_modules/.pnpm/jsdom@31.3.0/node_modules/jsdom/lib/generated/idl/EventListener.js:26:30
+ ❯ innerInvokeEventListeners node_modules/.pnpm/jsdom@31.3.0/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:402:16
+ ❯ invokeEventListeners node_modules/.pnpm/jsdom@31.3.0/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:347:3
+ ❯ HTMLButtonElementImpl._dispatch node_modules/.pnpm/jsdom@31.3.0/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:296:9
+ ❯ fireAnEvent node_modules/.pnpm/jsdom@31.3.0/node_modules/jsdom/lib/jsdom/living/helpers/events.js:16:21
+ ❯ HTMLButtonElementImpl.click node_modules/.pnpm/jsdom@31.3.0/node_modules/jsdom/lib/jsdom/living/nodes/HTMLElement-impl.js:84:5
+
+This error originated in "packages/ui/src/table/__tests__/table-virtual-config.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "隐藏列与顺序调整组合：隐藏列保留顺序位置，显示后回到指定位置". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  1 failed (1)
+      Tests  14 failed (14)
+     Errors  2 errors
+   Start at  16:14:30
+   Duration  2.15s (transform 638ms, setup 0ms, import 1.09s, tests 381ms, environment 536ms)
+

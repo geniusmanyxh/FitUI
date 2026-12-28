@@ -1,0 +1,47 @@
+
+> fitui@ typecheck F:\CodeSpace\FitUI\.worktrees\c12
+> vue-tsc --noEmit -p tsconfig.json
+
+packages/ui/src/table/__tests__/column-config-host.vue(16,57): error TS2339: Property 'setColumnVisible' does not exist on type '{ sort: (prop: string, order: FitTableSortOrder) => void; clearSort: () => void; toggleRowSelection: (row: FitTableRow, selected?: boolean | undefined) => void; clearSelection: () => void; toggleAllSelection: () => void; setCurrentRow: (row: FitTableRow | null) => void; }'.
+packages/ui/src/table/__tests__/column-config-host.vue(17,57): error TS2339: Property 'setColumnVisible' does not exist on type '{ sort: (prop: string, order: FitTableSortOrder) => void; clearSort: () => void; toggleRowSelection: (row: FitTableRow, selected?: boolean | undefined) => void; clearSelection: () => void; toggleAllSelection: () => void; setCurrentRow: (row: FitTableRow | null) => void; }'.
+packages/ui/src/table/__tests__/column-config-host.vue(18,61): error TS2339: Property 'setColumnVisible' does not exist on type '{ sort: (prop: string, order: FitTableSortOrder) => void; clearSort: () => void; toggleRowSelection: (row: FitTableRow, selected?: boolean | undefined) => void; clearSelection: () => void; toggleAllSelection: () => void; setCurrentRow: (row: FitTableRow | null) => void; }'.
+packages/ui/src/table/__tests__/column-config-host.vue(24,20): error TS2339: Property 'setColumnOrder' does not exist on type '{ sort: (prop: string, order: FitTableSortOrder) => void; clearSort: () => void; toggleRowSelection: (row: FitTableRow, selected?: boolean | undefined) => void; clearSelection: () => void; toggleAllSelection: () => void; setCurrentRow: (row: FitTableRow | null) => void; }'.
+packages/ui/src/table/__tests__/column-config-host.vue(28,62): error TS2339: Property 'setColumnOrder' does not exist on type '{ sort: (prop: string, order: FitTableSortOrder) => void; clearSort: () => void; toggleRowSelection: (row: FitTableRow, selected?: boolean | undefined) => void; clearSelection: () => void; toggleAllSelection: () => void; setCurrentRow: (row: FitTableRow | null) => void; }'.
+packages/ui/src/table/__tests__/column-config-host.vue(31,62): error TS2339: Property 'setColumnOrder' does not exist on type '{ sort: (prop: string, order: FitTableSortOrder) => void; clearSort: () => void; toggleRowSelection: (row: FitTableRow, selected?: boolean | undefined) => void; clearSelection: () => void; toggleAllSelection: () => void; setCurrentRow: (row: FitTableRow | null) => void; }'.
+packages/ui/src/table/__tests__/controlled-selection-host.vue(54,33): error TS7006: Parameter 'next' implicitly has an 'any' type.
+packages/ui/src/table/__tests__/expand-host.vue(41,22): error TS7006: Parameter 'next' implicitly has an 'any' type.
+packages/ui/src/table/__tests__/expand-host.vue(41,28): error TS7006: Parameter 'row' implicitly has an 'any' type.
+packages/ui/src/table/__tests__/expand-host.vue(41,33): error TS7006: Parameter 'expanded' implicitly has an 'any' type.
+packages/ui/src/table/__tests__/expand-host.vue(42,33): error TS7006: Parameter 'next' implicitly has an 'any' type.
+packages/ui/src/table/__tests__/expand-host.vue(44,16): error TS2339: Property 'expand' does not exist on type '{ header?: ((props: { column: FitTableColumn; index: number; }) => any) | undefined; } & { default?: ((props: { row: FitTableRow; column: FitTableColumn; index: number; }) => any) | undefined; } & { ...; } & { ...; }'.
+packages/ui/src/table/__tests__/sort-host.vue(30,20): error TS7006: Parameter 'state' implicitly has an 'any' type.
+tests/unit/table-types.test.ts(5,3): error TS2305: Module '"../../packages/ui/src/table/types"' has no exported member 'FitTableEnhancement'.
+tests/unit/table-types.test.ts(10,3): error TS2305: Module '"../../packages/ui/src/table/types"' has no exported member 'FitTableTreeConfig'.
+tests/unit/table-types.test.ts(22,21): error TS2315: Type 'FitTableColumn' is not generic.
+tests/unit/table-types.test.ts(32,10): error TS7006: Parameter 'row' implicitly has an 'any' type.
+tests/unit/table-types.test.ts(35,19): error TS2315: Type 'FitTableProps' is not generic.
+tests/unit/table-types.test.ts(44,20): error TS7031: Binding element 'row' implicitly has an 'any' type.
+tests/unit/table-types.test.ts(45,16): error TS7031: Binding element 'row' implicitly has an 'any' type.
+tests/unit/table-types.test.ts(46,18): error TS7031: Binding element 'row' implicitly has an 'any' type.
+tests/unit/table-types.test.ts(46,23): error TS7031: Binding element 'column' implicitly has an 'any' type.
+tests/unit/table-types.test.ts(47,21): error TS7031: Binding element 'columns' implicitly has an 'any' type.
+tests/unit/table-types.test.ts(47,30): error TS7031: Binding element 'data' implicitly has an 'any' type.
+tests/unit/table-types.test.ts(48,18): error TS7006: Parameter 'column' implicitly has an 'any' type.
+tests/unit/table-types.test.ts(49,19): error TS7006: Parameter 'row' implicitly has an 'any' type.
+tests/unit/table-types.test.ts(70,20): error TS2315: Type 'FitTableExpose' is not generic.
+tests/unit/table-types.test.ts(73,24): error TS7006: Parameter 'row' implicitly has an 'any' type.
+tests/unit/table-types.test.ts(78,19): error TS7006: Parameter 'row' implicitly has an 'any' type.
+tests/unit/table-types.test.ts(85,27): error TS2315: Type 'FitTableEmits' is not generic.
+tests/unit/table-types.test.ts(111,20): error TS7031: Binding element 'row' implicitly has an 'any' type.
+tests/unit/table-types.test.ts(116,16): error TS7006: Parameter 'row' implicitly has an 'any' type.
+tests/unit/table-types.test.ts(124,18): error TS7031: Binding element 'row' implicitly has an 'any' type.
+tests/unit/table-types.test.ts(128,21): error TS7031: Binding element 'data' implicitly has an 'any' type.
+tests/unit/table-types.test.ts(132,19): error TS7006: Parameter 'row' implicitly has an 'any' type.
+tests/unit/table-types.test.ts(134,1): error TS2578: Unused '@ts-expect-error' directive.
+tests/unit/table-types.test.ts(136,1): error TS2578: Unused '@ts-expect-error' directive.
+tests/unit/table-types.test.ts(139,34): error TS2315: Type 'FitTableEmits' is not generic.
+tests/unit/table-types.test.ts(140,3): error TS2578: Unused '@ts-expect-error' directive.
+tests/unit/table-types.test.ts(142,3): error TS2578: Unused '@ts-expect-error' directive.
+tests/unit/table-types.test.ts(144,3): error TS2578: Unused '@ts-expect-error' directive.
+tests/unit/table-types.test.ts(146,3): error TS2578: Unused '@ts-expect-error' directive.
+ ELIFECYCLE  Command failed with exit code 2.

@@ -191,6 +191,26 @@ describe('FitTable 国际化', () => {
     h2.unmount()
   })
 
+  it('en-US 列宽手柄与展开/收起按钮 ARIA', async () => {
+    const h = mountWithLocale(FitTable, {
+      data: [{ id: 1, name: 'Alice' }],
+      columns: [
+        { key: 'expand', type: 'expand' },
+        { key: 'name', label: 'Name', resizable: true },
+      ],
+      rowKey: 'id',
+    })
+    expect(q(h.container, '.fit-table__resize-handle').getAttribute('aria-label')).toBe(
+      'Resize Name column',
+    )
+    const trigger = q(h.container, '.fit-table__expand-trigger')
+    expect(trigger.getAttribute('aria-label')).toBe('Expand row 1')
+    trigger.click()
+    await h.rerender()
+    expect(trigger.getAttribute('aria-label')).toBe('Collapse row 1')
+    h.unmount()
+  })
+
   it('运行时切换语言后空态与 ARIA 更新', async () => {
     const h = mountWithLocale(
       FitTable,
