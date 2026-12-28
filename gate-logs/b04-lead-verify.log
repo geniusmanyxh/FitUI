@@ -1,0 +1,1794 @@
+=== lint ===
+
+> fitui@ lint F:\CodeSpace\FitUI\.worktrees\b04
+> oxlint .
+
+Found 0 warnings and 0 errors.
+Finished in 23ms on 861 files with 96 rules using 32 threads.
+EXIT[lint]=0
+=== format-check ===
+
+> fitui@ format:check F:\CodeSpace\FitUI\.worktrees\b04
+> oxfmt --check .
+
+Checking formatting...
+
+All matched files use the correct format.
+Finished in 26ms on 1048 files using 32 threads.
+EXIT[format-check]=0
+=== typecheck ===
+
+> fitui@ typecheck F:\CodeSpace\FitUI\.worktrees\b04
+> vue-tsc --noEmit -p tsconfig.json
+
+EXIT[typecheck]=0
+=== test-unit ===
+
+> fitui@ test:unit F:\CodeSpace\FitUI\.worktrees\b04
+> vitest run
+
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/b04
+
+ ✓ |docs-bridge| .vitepress/theme/__tests__/demo-bridge.test.ts (17 tests) 9ms
+ ✓ |unit| packages/ui/src/time-picker/__tests__/time-picker.test.ts (57 tests) 1258ms
+ ✓ |unit| packages/ui/src/date-range-picker/__tests__/date-range-picker.test.ts (66 tests) 1354ms
+ ✓ |unit| packages/ui/src/date-picker/__tests__/date-picker.test.ts (56 tests) 830ms
+ ✓ |unit| packages/ui/src/form/__tests__/form.test.ts (14 tests) 890ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/markdown.test.ts (14 tests) 738ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-async.test.ts (12 tests) 775ms
+ ✓ |unit| packages/ui/src/code-block/__tests__/code-block.test.ts (30 tests) 643ms
+(node:26632) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ |unit| tests/unit/ci/ci-changes.test.ts (9 tests) 803ms
+     ✓ 在真实 git 仓库中按 --base/--head 计算变更；零 SHA 回退 full  696ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/markdown-async.test.ts (5 tests) 611ms
+ ✓ |unit| packages/ui/src/locale/__tests__/components.test.ts (22 tests) 447ms
+ ✓ |unit| packages/ui/src/upload/__tests__/upload.test.ts (52 tests) 402ms
+ ✓ |unit| tests/unit/scripts/coverage-tools.test.ts (11 tests) 451ms
+ ✓ |unit| packages/ui/src/menu/__tests__/menu.test.ts (33 tests) 226ms
+ ✓ |unit| packages/ui/src/tabs/__tests__/tabs.test.ts (25 tests) 194ms
+ ✓ |unit| packages/ui/src/select/__tests__/select.test.ts (48 tests) 249ms
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T01 mount default：fit-table 根节点与默认 md 尺寸
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T02 render data：按数据渲染行
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T03 render columns：表头单元格数量与文案
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T04 size classes：sm/lg 尺寸类（旧 small/large 改名）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T05 stripe mode：is-striped 根类（条纹由 CSS nth-child 驱动，视觉基准覆盖）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T06 border mode：is-bordered 根类
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T07 fit mode：is-fit 根类（table-layout: fixed 由 CSS 驱动）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T08 highlight current row：点击行加 is-current，未开启时不加
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T08 highlight current row：点击行加 is-current，未开启时不加
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T09 sortable column：点击 th 整格 asc → desc → 取消循环，取消不 emit sort（旧契约）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T09 sortable column：点击 th 整格 asc → desc → 取消循环，取消不 emit sort（旧契约）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 排序触发：th 整格与内部按钮均可触发，单次点击 header-click/sort 各一次（不双发）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T10 cell align：left/center/right 对齐类
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T13 hide header：showHeader=false 不渲染表头
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T14 maxHeight/height：归一 px 落到根样式
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T16 row dblclick：row-dblclick(row, index)
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T17 cell click：cell-click(row, column, value, event)
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T18 header click：header-click(column, event)
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T19 cell slot → default 插槽（破坏性改名）：作用域 { row, column, index }
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T20 header slot：作用域 { column, index }
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > spanMethod：rowspan/colspan 合并，0 跨单元格隐藏，每单元格只求值一次（按行缓存）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > summary：tfoot 合计行，首列 sumText，其余按 summaryMethod 列索引取值
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > summary 插槽与自定义 sumText
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > index 序号列：默认 1 起、数字偏移、函数自定义
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > index 列可经 default 插槽覆盖（恢复旧 cell 插槽契约），fallback 仍为序号
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > defaultSort：初始排序生效，prop 变化同步应用
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 排序比较：数字数值比较，非数字按字符串比较
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 排序比较：数字数值比较，非数字按字符串比较
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > loading：FitLoading 覆盖容器形态与 aria-busy，loadingText 透传
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > rowClassName / rowStyle：字符串与函数、对象与函数
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > row-contextmenu：右键单元格发出 (row, column, event)
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 浅响应式纪律：行对象不被深层 reactive 转换，事件载荷为原始引用
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 列宽：width/minWidth 归一 px 落到 colgroup，auto 布局 th min-width 兜底
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 暗色主题容器下正常渲染
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table-state.test.ts > FitTable 数据响应式与排序契约（4.3 / 4.4） > defaultSort 置空清除排序；spanMethod 返回 undefined 默认 1×1
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+ ✓ |unit| packages/ui/src/table/__tests__/table.test.ts (44 tests) 255ms
+ ✓ |unit| packages/ui/src/table/__tests__/table-state.test.ts (32 tests) 269ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/shiki-fallback.test.ts (2 tests) 244ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-item.test.ts (15 tests) 253ms
+ ✓ |unit| tests/unit/ci/ci-playwright.test.ts (5 tests) 155ms
+ ✓ |unit| tests/unit/ci/ci-workflows.test.ts (10 tests) 198ms
+ ✓ |unit| packages/ui/src/dialog/__tests__/dialog.test.ts (22 tests) 175ms
+ ✓ |unit| packages/ui/src/drawer/__tests__/drawer.test.ts (21 tests) 158ms
+ ✓ |unit| packages/ui/src/input/__tests__/input.test.ts (30 tests) 122ms
+ ✓ |unit| packages/ai/src/chat/__tests__/full-chat.test.ts (6 tests) 169ms
+ ✓ |unit| packages/ui/src/popover/__tests__/popover.test.ts (18 tests) 134ms
+stderr | packages/ui/src/dropdown/__tests__/dropdown.test.ts > FitDropdown > Menu/Item 脱离 FitDropdown 使用时抛错
+[Vue warn]: Unhandled error during execution of setup function 
+  at <DropdownMenu > 
+  at <App >
+[Vue warn]: Unhandled error during execution of setup function 
+  at <DropdownItem disabled=false divided=false command=undefined > 
+  at <App >
+
+ ✓ |unit| packages/ui/src/dropdown/__tests__/dropdown.test.ts (20 tests) 148ms
+ ✓ |unit| packages/ui/src/input-number/__tests__/input-number.test.ts (33 tests) 134ms
+ ✓ |unit| packages/ui/src/overlay/__tests__/overlay-nesting.test.ts (5 tests) 131ms
+ ✓ |unit| packages/ui/src/tooltip/__tests__/tooltip.test.ts (16 tests) 117ms
+ ✓ |unit| packages/ai/src/locale/__tests__/components.test.ts (7 tests) 110ms
+ ✓ |unit| packages/ui/src/pagination/__tests__/pagination.test.ts (28 tests) 115ms
+ ✓ |unit| packages/ai/src/sender/__tests__/sender.test.ts (22 tests) 132ms
+ ✓ |unit| packages/ui/src/notification/__tests__/notification.test.ts (13 tests) 112ms
+ ✓ |unit| packages/ui/src/overlay/__tests__/overlay.test.ts (7 tests) 93ms
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+ ✓ |unit| packages/ui/src/breadcrumb/__tests__/breadcrumb.test.ts (24 tests) 84ms
+ ✓ |unit| packages/ui/src/skeleton/__tests__/skeleton-item.test.ts (6 tests) 94ms
+ ✓ |unit| packages/ui/src/popover/__tests__/use-outside-close.test.ts (6 tests) 79ms
+ ✓ |unit| packages/ai/src/chat/__tests__/chat.test.ts (8 tests) 91ms
+ ✓ |unit| packages/ui/src/textarea/__tests__/textarea.test.ts (22 tests) 106ms
+ ✓ |unit| packages/ui/src/checkbox/__tests__/checkbox.test.ts (26 tests) 112ms
+ ✓ |unit| packages/ui/src/button/__tests__/button.test.ts (14 tests) 61ms
+ ✓ |unit| packages/ui/src/radio/__tests__/radio.test.ts (19 tests) 79ms
+ ✓ |unit| tests/unit/ci/ci-flows.test.ts (7 tests) 94ms
+ ✓ |unit| tests/unit/config-provider/config-provider.test.ts (22 tests) 64ms
+ ✓ |unit| packages/ui/src/message/__tests__/message.test.ts (14 tests) 82ms
+ ✓ |unit| packages/ui/src/switch/__tests__/switch.test.ts (16 tests) 68ms
+ ✓ |unit| packages/ai/src/bubble/__tests__/bubble.test.ts (11 tests) 52ms
+ ✓ |unit| tests/unit/ci/ci-job-status.test.ts (3 tests) 50ms
+ ✓ |unit| packages/ai/src/bubble-list/__tests__/bubble-list.test.ts (11 tests) 66ms
+ ✓ |unit| packages/ui/src/alert/__tests__/alert.test.ts (10 tests) 43ms
+ ✓ |unit| packages/ui/src/loading/__tests__/loading.test.ts (8 tests) 52ms
+ ✓ |unit| packages/ui/src/skeleton/__tests__/skeleton.test.ts (14 tests) 57ms
+ ✓ |unit| packages/ui/src/progress/__tests__/progress.test.ts (17 tests) 75ms
+ ✓ |unit| packages/ui/src/tag/__tests__/tag.test.ts (18 tests) 67ms
+ ✓ |unit| packages/ai/src/prompts/__tests__/prompts.test.ts (9 tests) 76ms
+ ✓ |unit| tests/unit/vapor-probe.test.ts (4 tests) 23ms
+ ✓ |unit| packages/ui/src/avatar/__tests__/avatar.test.ts (15 tests) 52ms
+ ✓ |unit| packages/ui/src/dialog/__tests__/use-overlay.test.ts (8 tests) 42ms
+ ✓ |unit| tests/unit/i18n/ai-core-interop.test.ts (4 tests) 55ms
+ ✓ |unit| packages/ui/src/loading/__tests__/directive.test.ts (6 tests) 45ms
+ ✓ |unit| packages/ui/src/result/__tests__/result.test.ts (13 tests) 58ms
+ ✓ |unit| packages/ui/src/card/__tests__/card.test.ts (12 tests) 39ms
+ ✓ |unit| packages/ui/src/empty/__tests__/empty.test.ts (10 tests) 44ms
+ ✓ |unit| packages/ui/src/icon/__tests__/icon.test.ts (16 tests) 45ms
+ ✓ |unit| tests/unit/testing-host/mount.test.ts (8 tests) 37ms
+ ✓ |unit| packages/ui/src/locale/__tests__/provider.test.ts (5 tests) 39ms
+ ✓ |unit| packages/ui/src/badge/__tests__/badge.test.ts (11 tests) 47ms
+ ✓ |unit| packages/ai/src/locale/__tests__/provider.test.ts (5 tests) 33ms
+ ✓ |unit| tests/unit/theme/state-matrix.test.ts (9 tests) 12ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/parse.test.ts (14 tests) 12ms
+ ✓ |unit| tests/unit/ci/ci-runner.test.ts (6 tests) 18ms
+ ✓ |unit| tests/unit/theme/semantic-tokens.test.ts (10 tests) 10ms
+ ✓ |unit| tests/unit/vite-plugin/vapor-plugin.test.ts (52 tests) 36ms
+ ✓ |unit| tests/unit/testing-host/events.test.ts (7 tests) 33ms
+ ✓ |unit| packages/ui/src/divider/__tests__/divider.test.ts (5 tests) 27ms
+ ✓ |unit| tests/unit/docs-api-check/check-api.test.ts (37 tests) 8ms
+ ✓ |unit| packages/ai/src/locale/__tests__/messages.test.ts (6 tests) 12ms
+ ✓ |unit| tests/unit/ai-mock/ai-mock.test.ts (8 tests) 10ms
+ ✓ |unit| packages/ui/src/message/__tests__/queue.test.ts (9 tests) 6ms
+ ✓ |unit| tests/unit/theme/use-theme.test.ts (14 tests) 14ms
+ ✓ |unit| packages/ui/src/form/__tests__/validate.test.ts (18 tests) 8ms
+ ✓ |unit| tests/unit/theme/tokens.test.ts (12 tests) 9ms
+ ✓ |unit| tests/unit/theme/component-states.test.ts (17 tests) 22ms
+ ✓ |unit| packages/ui/src/time/__tests__/time.test.ts (16 tests) 8ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/link-target.test.ts (3 tests) 7ms
+ ✓ |unit| packages/ui/src/date/__tests__/date.test.ts (20 tests) 8ms
+ ✓ |unit| packages/ui/src/notification/__tests__/queue.test.ts (7 tests) 11ms
+ ✓ |unit| packages/ui/src/locale/__tests__/messages.test.ts (6 tests) 13ms
+ ✓ |unit| tests/unit/theme/color.test.ts (10 tests) 6ms
+ ✓ |unit| tests/unit/theme-editor.test.ts (19 tests) 7ms
+ ✓ |unit| tests/unit/theme/init-script.test.ts (7 tests) 6ms
+ ✓ |unit| packages/ui/src/overlay/__tests__/position.test.ts (7 tests) 5ms
+ ✓ |unit| packages/icons/src/__tests__/icons.test.ts (4 tests) 5ms
+ ✓ |unit| tests/unit/theme-editor-states.test.ts (4 tests) 4ms
+ ✓ |unit| tests/unit/testing-host/contrast.test.ts (4 tests) 4ms
+ ✓ |unit| packages/shared/src/__tests__/demo-protocol.test.ts (20 tests) 5ms
+ ✓ |unit| tests/unit/docs-api-check/check-coverage.test.ts (5 tests) 4ms
+ ✓ |unit| packages/ui/src/result/__tests__/icons.test.ts (4 tests) 3ms
+ ✓ |unit| tests/unit/theme/types.test.ts (4 tests) 2ms
+
+ Test Files  101 passed (101)
+      Tests  1593 passed (1593)
+   Start at  08:21:14
+   Duration  56.40s (transform 3.25s, setup 0ms, import 17.79s, tests 15.55s, environment 63.94s)
+
+EXIT[test-unit]=0
+=== test-coverage ===
+
+> fitui@ test:coverage F:\CodeSpace\FitUI\.worktrees\b04
+> vitest run --coverage && node scripts/coverage-tools.mjs
+
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/b04
+      Coverage enabled with v8
+
+ ✓ |docs-bridge| .vitepress/theme/__tests__/demo-bridge.test.ts (17 tests) 10ms
+ ✓ |unit| packages/ui/src/time-picker/__tests__/time-picker.test.ts (57 tests) 1507ms
+ ✓ |unit| packages/ui/src/date-range-picker/__tests__/date-range-picker.test.ts (66 tests) 1626ms
+ ✓ |unit| packages/ui/src/form/__tests__/form.test.ts (14 tests) 880ms
+ ✓ |unit| packages/ui/src/date-picker/__tests__/date-picker.test.ts (56 tests) 959ms
+(node:58000) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ |unit| tests/unit/ci/ci-changes.test.ts (9 tests) 614ms
+     ✓ 在真实 git 仓库中按 --base/--head 计算变更；零 SHA 回退 full  517ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-async.test.ts (12 tests) 787ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/markdown.test.ts (14 tests) 759ms
+ ✓ |unit| packages/ui/src/code-block/__tests__/code-block.test.ts (30 tests) 614ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/markdown-async.test.ts (5 tests) 622ms
+ ✓ |unit| tests/unit/scripts/coverage-tools.test.ts (11 tests) 431ms
+ ✓ |unit| packages/ui/src/upload/__tests__/upload.test.ts (52 tests) 425ms
+ ✓ |unit| packages/ui/src/locale/__tests__/components.test.ts (22 tests) 486ms
+stderr | packages/ui/src/table/__tests__/table-state.test.ts > FitTable 数据响应式与排序契约（4.3 / 4.4） > defaultSort 置空清除排序；spanMethod 返回 undefined 默认 1×1
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+ ✓ |unit| packages/ui/src/table/__tests__/table-state.test.ts (32 tests) 298ms
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T01 mount default：fit-table 根节点与默认 md 尺寸
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T02 render data：按数据渲染行
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T03 render columns：表头单元格数量与文案
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T04 size classes：sm/lg 尺寸类（旧 small/large 改名）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T05 stripe mode：is-striped 根类（条纹由 CSS nth-child 驱动，视觉基准覆盖）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T06 border mode：is-bordered 根类
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T07 fit mode：is-fit 根类（table-layout: fixed 由 CSS 驱动）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T08 highlight current row：点击行加 is-current，未开启时不加
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T08 highlight current row：点击行加 is-current，未开启时不加
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T09 sortable column：点击 th 整格 asc → desc → 取消循环，取消不 emit sort（旧契约）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T09 sortable column：点击 th 整格 asc → desc → 取消循环，取消不 emit sort（旧契约）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 排序触发：th 整格与内部按钮均可触发，单次点击 header-click/sort 各一次（不双发）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T10 cell align：left/center/right 对齐类
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T13 hide header：showHeader=false 不渲染表头
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T14 maxHeight/height：归一 px 落到根样式
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T16 row dblclick：row-dblclick(row, index)
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T17 cell click：cell-click(row, column, value, event)
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T18 header click：header-click(column, event)
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T19 cell slot → default 插槽（破坏性改名）：作用域 { row, column, index }
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T20 header slot：作用域 { column, index }
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > spanMethod：rowspan/colspan 合并，0 跨单元格隐藏，每单元格只求值一次（按行缓存）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > summary：tfoot 合计行，首列 sumText，其余按 summaryMethod 列索引取值
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > summary 插槽与自定义 sumText
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > index 序号列：默认 1 起、数字偏移、函数自定义
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > index 列可经 default 插槽覆盖（恢复旧 cell 插槽契约），fallback 仍为序号
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > defaultSort：初始排序生效，prop 变化同步应用
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 排序比较：数字数值比较，非数字按字符串比较
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 排序比较：数字数值比较，非数字按字符串比较
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > loading：FitLoading 覆盖容器形态与 aria-busy，loadingText 透传
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > rowClassName / rowStyle：字符串与函数、对象与函数
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > row-contextmenu：右键单元格发出 (row, column, event)
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 浅响应式纪律：行对象不被深层 reactive 转换，事件载荷为原始引用
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 列宽：width/minWidth 归一 px 落到 colgroup，auto 布局 th min-width 兜底
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 暗色主题容器下正常渲染
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+ ✓ |unit| packages/ui/src/table/__tests__/table.test.ts (44 tests) 292ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-item.test.ts (15 tests) 257ms
+ ✓ |unit| packages/ui/src/select/__tests__/select.test.ts (48 tests) 316ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/shiki-fallback.test.ts (2 tests) 254ms
+ ✓ |unit| packages/ui/src/menu/__tests__/menu.test.ts (33 tests) 254ms
+ ✓ |unit| tests/unit/ci/ci-workflows.test.ts (10 tests) 192ms
+ ✓ |unit| packages/ui/src/tabs/__tests__/tabs.test.ts (25 tests) 201ms
+ ✓ |unit| packages/ui/src/dialog/__tests__/dialog.test.ts (22 tests) 191ms
+ ✓ |unit| packages/ui/src/drawer/__tests__/drawer.test.ts (21 tests) 159ms
+ ✓ |unit| packages/ai/src/chat/__tests__/full-chat.test.ts (6 tests) 156ms
+ ✓ |unit| tests/unit/ci/ci-playwright.test.ts (5 tests) 153ms
+stderr | packages/ui/src/dropdown/__tests__/dropdown.test.ts > FitDropdown > Menu/Item 脱离 FitDropdown 使用时抛错
+[Vue warn]: Unhandled error during execution of setup function 
+  at <DropdownMenu > 
+  at <App >
+[Vue warn]: Unhandled error during execution of setup function 
+  at <DropdownItem disabled=false divided=false command=undefined > 
+  at <App >
+
+ ✓ |unit| packages/ui/src/dropdown/__tests__/dropdown.test.ts (20 tests) 162ms
+ ✓ |unit| packages/ui/src/input-number/__tests__/input-number.test.ts (33 tests) 123ms
+ ✓ |unit| packages/ui/src/popover/__tests__/popover.test.ts (18 tests) 139ms
+ ✓ |unit| packages/ai/src/sender/__tests__/sender.test.ts (22 tests) 126ms
+ ✓ |unit| packages/ui/src/overlay/__tests__/overlay-nesting.test.ts (5 tests) 140ms
+ ✓ |unit| packages/ui/src/input/__tests__/input.test.ts (30 tests) 144ms
+ ✓ |unit| packages/ui/src/tooltip/__tests__/tooltip.test.ts (16 tests) 123ms
+ ✓ |unit| packages/ui/src/pagination/__tests__/pagination.test.ts (28 tests) 125ms
+ ✓ |unit| packages/ui/src/notification/__tests__/notification.test.ts (13 tests) 110ms
+ ✓ |unit| packages/ui/src/checkbox/__tests__/checkbox.test.ts (26 tests) 133ms
+ ✓ |unit| packages/ai/src/locale/__tests__/components.test.ts (7 tests) 142ms
+ ✓ |unit| packages/ui/src/textarea/__tests__/textarea.test.ts (22 tests) 123ms
+ ✓ |unit| tests/unit/ci/ci-flows.test.ts (7 tests) 113ms
+ ✓ |unit| packages/ui/src/skeleton/__tests__/skeleton-item.test.ts (6 tests) 122ms
+ ✓ |unit| packages/ui/src/overlay/__tests__/overlay.test.ts (7 tests) 129ms
+ ✓ |unit| packages/ai/src/chat/__tests__/chat.test.ts (8 tests) 121ms
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+ ✓ |unit| packages/ui/src/breadcrumb/__tests__/breadcrumb.test.ts (24 tests) 108ms
+ ✓ |unit| packages/ui/src/message/__tests__/message.test.ts (14 tests) 103ms
+ ✓ |unit| packages/ui/src/popover/__tests__/use-outside-close.test.ts (6 tests) 95ms
+ ✓ |unit| packages/ui/src/radio/__tests__/radio.test.ts (19 tests) 162ms
+ ✓ |unit| packages/ai/src/prompts/__tests__/prompts.test.ts (9 tests) 102ms
+ ✓ |unit| packages/ui/src/progress/__tests__/progress.test.ts (17 tests) 78ms
+ ✓ |unit| packages/ui/src/switch/__tests__/switch.test.ts (16 tests) 88ms
+ ✓ |unit| packages/ui/src/tag/__tests__/tag.test.ts (18 tests) 63ms
+ ✓ |unit| packages/ai/src/bubble-list/__tests__/bubble-list.test.ts (11 tests) 102ms
+ ✓ |unit| tests/unit/config-provider/config-provider.test.ts (22 tests) 84ms
+ ✓ |unit| packages/ui/src/button/__tests__/button.test.ts (14 tests) 85ms
+ ✓ |unit| packages/ui/src/result/__tests__/result.test.ts (13 tests) 75ms
+ ✓ |unit| packages/ui/src/skeleton/__tests__/skeleton.test.ts (14 tests) 70ms
+ ✓ |unit| tests/unit/i18n/ai-core-interop.test.ts (4 tests) 67ms
+ ✓ |unit| packages/ai/src/bubble/__tests__/bubble.test.ts (11 tests) 75ms
+ ✓ |unit| packages/ui/src/loading/__tests__/loading.test.ts (8 tests) 66ms
+ ✓ |unit| packages/ui/src/avatar/__tests__/avatar.test.ts (15 tests) 70ms
+ ✓ |unit| tests/unit/ci/ci-job-status.test.ts (3 tests) 51ms
+ ✓ |unit| packages/ui/src/badge/__tests__/badge.test.ts (11 tests) 37ms
+ ✓ |unit| packages/ui/src/loading/__tests__/directive.test.ts (6 tests) 57ms
+ ✓ |unit| packages/ui/src/icon/__tests__/icon.test.ts (16 tests) 46ms
+ ✓ |unit| packages/ui/src/empty/__tests__/empty.test.ts (10 tests) 48ms
+ ✓ |unit| packages/ui/src/alert/__tests__/alert.test.ts (10 tests) 55ms
+ ✓ |unit| packages/ui/src/dialog/__tests__/use-overlay.test.ts (8 tests) 49ms
+ ✓ |unit| packages/ui/src/card/__tests__/card.test.ts (12 tests) 49ms
+ ✓ |unit| packages/ui/src/locale/__tests__/provider.test.ts (5 tests) 46ms
+ ✓ |unit| tests/unit/testing-host/mount.test.ts (8 tests) 45ms
+ ✓ |unit| tests/unit/testing-host/events.test.ts (7 tests) 35ms
+ ✓ |unit| tests/unit/vite-plugin/vapor-plugin.test.ts (52 tests) 27ms
+ ✓ |unit| packages/ai/src/locale/__tests__/provider.test.ts (5 tests) 36ms
+ ✓ |unit| packages/ui/src/divider/__tests__/divider.test.ts (5 tests) 28ms
+ ✓ |unit| tests/unit/vapor-probe.test.ts (4 tests) 29ms
+ ✓ |unit| tests/unit/theme/component-states.test.ts (17 tests) 18ms
+ ✓ |unit| tests/unit/ci/ci-runner.test.ts (6 tests) 10ms
+ ✓ |unit| tests/unit/theme/use-theme.test.ts (14 tests) 16ms
+ ✓ |unit| packages/ui/src/locale/__tests__/messages.test.ts (6 tests) 15ms
+ ✓ |unit| packages/ai/src/locale/__tests__/messages.test.ts (6 tests) 13ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/parse.test.ts (14 tests) 13ms
+ ✓ |unit| tests/unit/theme/state-matrix.test.ts (9 tests) 12ms
+ ✓ |unit| packages/ui/src/notification/__tests__/queue.test.ts (7 tests) 7ms
+ ✓ |unit| tests/unit/theme/semantic-tokens.test.ts (10 tests) 10ms
+ ✓ |unit| tests/unit/ai-mock/ai-mock.test.ts (8 tests) 13ms
+ ✓ |unit| tests/unit/theme/tokens.test.ts (12 tests) 9ms
+ ✓ |unit| tests/unit/docs-api-check/check-api.test.ts (37 tests) 10ms
+ ✓ |unit| packages/ui/src/form/__tests__/validate.test.ts (18 tests) 8ms
+ ✓ |unit| packages/ui/src/time/__tests__/time.test.ts (16 tests) 9ms
+ ✓ |unit| packages/ui/src/date/__tests__/date.test.ts (20 tests) 9ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/link-target.test.ts (3 tests) 8ms
+ ✓ |unit| tests/unit/theme-editor.test.ts (19 tests) 8ms
+ ✓ |unit| packages/ui/src/message/__tests__/queue.test.ts (9 tests) 11ms
+ ✓ |unit| tests/unit/theme/init-script.test.ts (7 tests) 7ms
+ ✓ |unit| tests/unit/theme/color.test.ts (10 tests) 7ms
+ ✓ |unit| packages/icons/src/__tests__/icons.test.ts (4 tests) 6ms
+ ✓ |unit| packages/ui/src/overlay/__tests__/position.test.ts (7 tests) 5ms
+ ✓ |unit| packages/shared/src/__tests__/demo-protocol.test.ts (20 tests) 6ms
+ ✓ |unit| tests/unit/theme-editor-states.test.ts (4 tests) 5ms
+ ✓ |unit| tests/unit/docs-api-check/check-coverage.test.ts (5 tests) 5ms
+ ✓ |unit| tests/unit/testing-host/contrast.test.ts (4 tests) 5ms
+ ✓ |unit| packages/ui/src/result/__tests__/icons.test.ts (4 tests) 4ms
+ ✓ |unit| tests/unit/theme/types.test.ts (4 tests) 2ms
+
+ Test Files  101 passed (101)
+      Tests  1593 passed (1593)
+   Start at  08:22:11
+   Duration  58.44s (transform 3.16s, setup 0ms, import 15.26s, tests 16.90s, environment 63.03s)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   98.68 |    94.46 |   99.07 |   99.73 |                   
+ ...al/testing/src |   99.21 |    94.44 |     100 |   99.05 |                   
+  contrast.ts      |     100 |    93.33 |     100 |     100 | 20                
+  events.ts        |   96.77 |    94.73 |     100 |   96.15 | 53                
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  mount.ts         |     100 |    94.44 |     100 |     100 | 66,73             
+  theme.ts         |     100 |      100 |     100 |     100 |                   
+ packages/ai/src   |     100 |      100 |     100 |     100 |                   
+  full.ts          |     100 |      100 |     100 |     100 |                   
+  style.ts         |       0 |        0 |       0 |       0 |                   
+  theme.ts         |       0 |        0 |       0 |       0 |                   
+ .../ai/src/bubble |     100 |      100 |     100 |     100 |                   
+  bubble.vue       |     100 |      100 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+ ...rc/bubble-list |    93.1 |       80 |     100 |     100 |                   
+  bubble-list.vue  |    93.1 |       80 |     100 |     100 | 30-52,64          
+  index.ts         |       0 |        0 |       0 |       0 |                   
+ ...ble-list/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...c/bubble/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...es/ai/src/chat |     100 |      100 |     100 |     100 |                   
+  chat.vue         |     100 |      100 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+ ...src/chat/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ .../src/generated |     100 |      100 |     100 |     100 |                   
+  docs-nav.json    |       0 |        0 |       0 |       0 |                   
+  examples.json    |       0 |        0 |       0 |       0 |                   
+  manifest.json    |       0 |        0 |       0 |       0 |                   
+  whitelist.ts     |     100 |      100 |     100 |     100 |                   
+ .../ai/src/locale |     100 |    84.61 |     100 |     100 |                   
+  ...-provider.vue |     100 |    81.81 |     100 |     100 | 9-10              
+  index.ts         |     100 |      100 |     100 |     100 |                   
+  messages.ts      |     100 |      100 |     100 |     100 |                   
+ ...i/src/markdown |     100 |    96.77 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  markdown.vue     |     100 |      100 |     100 |     100 |                   
+  parse.ts         |     100 |    95.31 |     100 |     100 | 75-83             
+ ...markdown/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...ai/src/prompts |     100 |      100 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  prompts.vue      |     100 |      100 |     100 |     100 |                   
+ .../prompts/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...i/src/resolver |     100 |      100 |     100 |     100 |                   
+  index.ts         |     100 |      100 |     100 |     100 |                   
+ .../ai/src/sender |   98.36 |    96.82 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  sender.vue       |   98.36 |    96.82 |     100 |     100 | 76,132            
+ ...c/sender/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...s/ai/src/style |       0 |        0 |       0 |       0 |                   
+  theme.css        |       0 |        0 |       0 |       0 |                   
+ ...es/ai/src/vite |   97.72 |    93.24 |     100 |     100 |                   
+  index.ts         |     100 |      100 |     100 |     100 |                   
+  plugin.ts        |   97.61 |    93.24 |     100 |     100 | 38,47,62,76,139   
+ ...omposables/src |     100 |    97.61 |     100 |     100 |                   
+  ...ig-context.ts |     100 |       75 |     100 |     100 | 34                
+  keys.ts          |     100 |      100 |     100 |     100 |                   
+  theme-context.ts |     100 |      100 |     100 |     100 |                   
+ ...cons/src/icons |     100 |      100 |     100 |     100 |                   
+  arrow-left.ts    |     100 |      100 |     100 |     100 |                   
+  arrow-right.ts   |     100 |      100 |     100 |     100 |                   
+  check.ts         |     100 |      100 |     100 |     100 |                   
+  chevron-down.ts  |     100 |      100 |     100 |     100 |                   
+  chevron-left.ts  |     100 |      100 |     100 |     100 |                   
+  chevron-right.ts |     100 |      100 |     100 |     100 |                   
+  chevron-up.ts    |     100 |      100 |     100 |     100 |                   
+  close.ts         |     100 |      100 |     100 |     100 |                   
+  danger.ts        |     100 |      100 |     100 |     100 |                   
+  download.ts      |     100 |      100 |     100 |     100 |                   
+  edit.ts          |     100 |      100 |     100 |     100 |                   
+  eye-off.ts       |     100 |      100 |     100 |     100 |                   
+  eye.ts           |     100 |      100 |     100 |     100 |                   
+  info.ts          |     100 |      100 |     100 |     100 |                   
+  loading.ts       |     100 |      100 |     100 |     100 |                   
+  minus.ts         |     100 |      100 |     100 |     100 |                   
+  plus.ts          |     100 |      100 |     100 |     100 |                   
+  search.ts        |     100 |      100 |     100 |     100 |                   
+  settings.ts      |     100 |      100 |     100 |     100 |                   
+  trash.ts         |     100 |      100 |     100 |     100 |                   
+  user.ts          |     100 |      100 |     100 |     100 |                   
+  warning.ts       |     100 |      100 |     100 |     100 |                   
+ ...ges/shared/src |     100 |      100 |     100 |     100 |                   
+  demo-protocol.ts |     100 |      100 |     100 |     100 |                   
+ ...ages/theme/src |     100 |    97.95 |     100 |     100 |                   
+  color.ts         |     100 |    97.72 |     100 |     100 | 159               
+  constants.ts     |     100 |      100 |     100 |     100 |                   
+  init-script.ts   |     100 |      100 |     100 |     100 |                   
+  state-matrix.ts  |     100 |      100 |     100 |     100 |                   
+ ...eme/src/styles |       0 |        0 |       0 |       0 |                   
+  base.css         |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+  primitive.css    |       0 |        0 |       0 |       0 |                   
+  ...ic-tokens.css |       0 |        0 |       0 |       0 |                   
+  semantic.css     |       0 |        0 |       0 |       0 |                   
+ packages/ui/src   |     100 |      100 |     100 |     100 |                   
+  full.ts          |     100 |      100 |     100 |     100 |                   
+  style.ts         |       0 |        0 |       0 |       0 |                   
+  theme.ts         |       0 |        0 |       0 |       0 |                   
+ ...s/ui/src/alert |     100 |      100 |     100 |     100 |                   
+  alert.vue        |     100 |      100 |     100 |     100 |                   
+  icons.ts         |     100 |      100 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+ ...rc/alert/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ .../ui/src/avatar |     100 |     90.9 |     100 |     100 |                   
+  avatar.vue       |     100 |     90.9 |     100 |     100 | 29                
+  index.ts         |       0 |        0 |       0 |       0 |                   
+ ...c/avatar/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...s/ui/src/badge |     100 |      100 |     100 |     100 |                   
+  badge.vue        |     100 |      100 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+ ...rc/badge/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...src/breadcrumb |     100 |    95.91 |     100 |     100 |                   
+  ...rumb-item.vue |     100 |    91.11 |     100 |     100 | 11,20,65,73       
+  breadcrumb.vue   |     100 |      100 |     100 |     100 |                   
+  context.ts       |     100 |      100 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+ ...eadcrumb/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ .../ui/src/button |     100 |    92.59 |     100 |     100 |                   
+  button-group.vue |     100 |      100 |     100 |     100 |                   
+  button.vue       |     100 |       92 |     100 |     100 | 22-23             
+  context.ts       |     100 |      100 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+ ...c/button/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...es/ui/src/card |     100 |      100 |     100 |     100 |                   
+  card.vue         |     100 |      100 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+ ...src/card/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...i/src/checkbox |     100 |       90 |     100 |     100 |                   
+  ...box-group.vue |     100 |    91.66 |     100 |     100 | 12                
+  checkbox.vue     |     100 |    89.58 |     100 |     100 | 38-40,51,100      
+  context.ts       |     100 |      100 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+ ...checkbox/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...src/code-block |   98.85 |    95.09 |     100 |   98.77 |                   
+  code-block.vue   |     100 |    95.83 |     100 |     100 | 37                
+  highlight.ts     |   98.43 |    94.87 |     100 |   98.36 | 284-286           
+  index.ts         |       0 |        0 |       0 |       0 |                   
+ ...de-block/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...onfig-provider |     100 |    91.42 |     100 |     100 |                   
+  ...-provider.vue |     100 |    91.42 |     100 |     100 | 18-20             
+  index.ts         |       0 |        0 |       0 |       0 |                   
+ ...provider/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+  tokens.css       |       0 |        0 |       0 |       0 |                   
+ ...es/ui/src/date |     100 |      100 |     100 |     100 |                   
+  index.ts         |     100 |      100 |     100 |     100 |                   
+ ...rc/date-picker |    97.5 |    91.15 |   98.05 |   99.04 |                   
+  date-picker.vue  |    97.5 |    91.15 |   98.05 |   99.04 | 436-438           
+  index.ts         |       0 |        0 |       0 |       0 |                   
+ ...e-picker/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...e-range-picker |   97.17 |    90.27 |   96.47 |   99.29 |                   
+  ...ge-picker.vue |   97.17 |    90.27 |   96.47 |   99.29 | 582-584           
+  index.ts         |       0 |        0 |       0 |       0 |                   
+ ...e-picker/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ .../ui/src/dialog |   98.36 |    94.04 |     100 |     100 |                   
+  dialog.vue       |   97.65 |    94.11 |     100 |     100 | 90,150-160        
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  use-overlay.ts   |     100 |    93.93 |     100 |     100 | 42,64             
+ ...c/dialog/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...ui/src/divider |     100 |      100 |     100 |     100 |                   
+  divider.vue      |     100 |      100 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+ .../divider/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ .../ui/src/drawer |   98.97 |    94.87 |     100 |     100 |                   
+  drawer.vue       |   98.97 |    94.87 |     100 |     100 | 46,64             
+  index.ts         |       0 |        0 |       0 |       0 |                   
+ ...c/drawer/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...i/src/dropdown |   98.36 |    96.51 |   97.91 |   99.35 |                   
+  context.ts       |     100 |      100 |     100 |     100 |                   
+  ...down-item.vue |      95 |    83.33 |     100 |     100 | 20                
+  ...down-menu.vue |     100 |      100 |     100 |     100 |                   
+  dropdown.vue     |   98.57 |    97.36 |   97.22 |   99.15 | 237               
+  index.ts         |       0 |        0 |       0 |       0 |                   
+ ...dropdown/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...s/ui/src/empty |     100 |      100 |     100 |     100 |                   
+  empty.vue        |     100 |      100 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+ ...rc/empty/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...es/ui/src/form |    99.6 |     96.2 |     100 |     100 |                   
+  context.ts       |     100 |      100 |     100 |     100 |                   
+  form-item.vue    |     100 |    93.33 |     100 |     100 | ...1,55,59,89,118 
+  form.vue         |     100 |    95.23 |     100 |     100 | 24                
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  validate.ts      |   98.78 |    98.41 |     100 |     100 | 135,147           
+ ...src/form/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ .../src/generated |     100 |      100 |     100 |     100 |                   
+  docs-nav.json    |       0 |        0 |       0 |       0 |                   
+  examples.json    |       0 |        0 |       0 |       0 |                   
+  manifest.json    |       0 |        0 |       0 |       0 |                   
+  whitelist.ts     |     100 |      100 |     100 |     100 |                   
+ ...es/ui/src/icon |     100 |      100 |     100 |     100 |                   
+  icon.vue         |     100 |      100 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  registry.ts      |     100 |      100 |     100 |     100 |                   
+  sanitize.ts      |     100 |      100 |     100 |     100 |                   
+ ...src/icon/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...s/ui/src/input |     100 |    94.02 |   96.72 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  input.vue        |     100 |    94.02 |   96.72 |     100 | 50-51,134-141     
+ ...c/input-number |   99.29 |    96.74 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  input-number.vue |   99.29 |    96.74 |     100 |     100 | 38-39,110,122     
+ ...t-number/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...rc/input/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...ui/src/loading |     100 |    96.77 |     100 |     100 |                   
+  directive.ts     |     100 |      100 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  loading.vue      |     100 |     92.3 |     100 |     100 | 28                
+  spinner.vue      |     100 |      100 |     100 |     100 |                   
+ .../loading/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ .../ui/src/locale |     100 |      100 |     100 |     100 |                   
+  index.ts         |     100 |      100 |     100 |     100 |                   
+  messages.ts      |     100 |      100 |     100 |     100 |                   
+ ...es/ui/src/menu |     100 |     95.3 |     100 |     100 |                   
+  context.ts       |     100 |      100 |     100 |     100 |                   
+  icons.ts         |     100 |      100 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  menu-item.vue    |     100 |    91.66 |     100 |     100 | 10-11             
+  menu-items.vue   |     100 |      100 |     100 |     100 |                   
+  menu.vue         |     100 |    95.71 |     100 |     100 | 38,97,117         
+  sub-menu.vue     |     100 |    96.22 |     100 |     100 | 28-29             
+ ...src/menu/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...ui/src/message |   99.02 |    96.42 |   97.67 |     100 |                   
+  icons.ts         |     100 |      100 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  message-host.vue |     100 |      100 |     100 |     100 |                   
+  message.vue      |     100 |      100 |     100 |     100 |                   
+  queue.ts         |   96.15 |      100 |    87.5 |     100 |                   
+  use-message.ts   |     100 |       50 |     100 |     100 | 6                 
+ .../message/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...c/notification |   99.15 |    96.87 |   98.11 |     100 |                   
+  icons.ts         |     100 |      100 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  ...tion-host.vue |     100 |      100 |     100 |     100 |                   
+  notification.vue |     100 |      100 |     100 |     100 |                   
+  queue.ts         |   96.29 |      100 |    87.5 |     100 |                   
+  ...tification.ts |     100 |       50 |     100 |     100 | 6                 
+ ...fication/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...ui/src/overlay |     100 |      100 |     100 |     100 |                   
+  index.ts         |     100 |      100 |     100 |     100 |                   
+  position.ts      |     100 |      100 |     100 |     100 |                   
+ ...src/pagination |   98.29 |    91.17 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  pagination.vue   |   98.29 |    91.17 |     100 |     100 | 51-58,75          
+ ...gination/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...ui/src/popover |   97.57 |    93.67 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  popover.vue      |   98.44 |    96.61 |     100 |     100 | 67,136            
+  ...side-close.ts |   94.44 |       85 |     100 |     100 | 23-25,61          
+ .../popover/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...i/src/progress |     100 |     92.5 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  progress.vue     |     100 |     92.5 |     100 |     100 | 48,93,135         
+ ...progress/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...s/ui/src/radio |   98.63 |    88.09 |     100 |     100 |                   
+  context.ts       |     100 |      100 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  radio-group.vue  |   93.75 |       75 |     100 |     100 | 17                
+  radio.vue        |     100 |    89.47 |     100 |     100 | 34-36,87          
+ ...rc/radio/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...i/src/resolver |     100 |      100 |     100 |     100 |                   
+  index.ts         |     100 |      100 |     100 |     100 |                   
+ .../ui/src/result |     100 |      100 |     100 |     100 |                   
+  icons.ts         |     100 |      100 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  result.vue       |     100 |      100 |     100 |     100 |                   
+ ...c/result/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ .../ui/src/select |   99.15 |    97.24 |   96.49 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  select.vue       |   99.15 |    97.24 |   96.49 |     100 | ...54,396,402,479 
+ ...c/select/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...i/src/skeleton |     100 |      100 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  ...eton-item.vue |     100 |      100 |     100 |     100 |                   
+  skeleton.vue     |     100 |      100 |     100 |     100 |                   
+ ...skeleton/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...s/ui/src/style |       0 |        0 |       0 |       0 |                   
+  theme.css        |       0 |        0 |       0 |       0 |                   
+ .../ui/src/switch |     100 |    94.64 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  switch.vue       |     100 |    94.64 |     100 |     100 | 27-28,74          
+ ...c/switch/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...s/ui/src/table |     100 |    98.69 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  row-key.ts       |     100 |      100 |     100 |     100 |                   
+  table.vue        |     100 |    98.62 |     100 |     100 | 259,291           
+ ...rc/table/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...es/ui/src/tabs |   99.39 |    93.82 |     100 |     100 |                   
+  context.ts       |     100 |      100 |     100 |     100 |                   
+  icons.ts         |     100 |      100 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  tab-pane.vue     |     100 |    93.75 |     100 |     100 | 15                
+  tabs.vue         |   99.23 |    93.84 |     100 |     100 | 38,70,77,137      
+ ...src/tabs/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...ges/ui/src/tag |     100 |    95.23 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  tag.vue          |     100 |    95.23 |     100 |     100 | 23                
+ .../src/tag/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...i/src/textarea |   98.05 |    93.22 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  textarea.vue     |   98.05 |    93.22 |     100 |     100 | 47-48,99-101      
+ ...textarea/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...es/ui/src/time |     100 |      100 |     100 |     100 |                   
+  index.ts         |     100 |      100 |     100 |     100 |                   
+ ...rc/time-picker |   96.22 |    90.55 |   98.19 |    99.2 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  time-picker.vue  |   96.22 |    90.55 |   98.19 |    99.2 | 555-557           
+ ...e-picker/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...ui/src/tooltip |   97.52 |    94.23 |   96.87 |   98.98 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  tooltip.vue      |   98.88 |    97.36 |     100 |     100 | 103               
+  use-floating.ts  |   93.54 |    85.71 |   83.33 |   96.29 | 76                
+ .../tooltip/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ .../ui/src/upload |   97.07 |    92.14 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  upload.vue       |   97.07 |    92.14 |     100 |     100 | ...09,369-383,398 
+ ...c/upload/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...es/ui/src/vite |   97.72 |    93.24 |     100 |     100 |                   
+  index.ts         |     100 |      100 |     100 |     100 |                   
+  plugin.ts        |   97.61 |    93.24 |     100 |     100 | 38,47,62,76,139   
+-------------------|---------|----------|---------|---------|-------------------
+[coverage:tools] 公共工具行覆盖率（1 个文件）
+  packages/shared/src/demo-protocol.ts: 13/13 (100.00%)
+  合计: 13/13 (100.00%)
+  阈值: 95%（后续目标 98%）
+  结果: PASS
+EXIT[test-coverage]=0
+=== build ===
+
+> fitui@ build F:\CodeSpace\FitUI\.worktrees\b04
+> pnpm build:ui && pnpm build:ai
+
+
+> fitui@ build:ui F:\CodeSpace\FitUI\.worktrees\b04
+> node internal/build/bin/build.mjs ui
+
+[build] @geniusmanyxh/fit-ui: 生成 39 个组件入口
+[build] @geniusmanyxh/fit-ui: 构建完成（39 个组件）
+
+> fitui@ build:ai F:\CodeSpace\FitUI\.worktrees\b04
+> node internal/build/bin/build.mjs ai
+
+[build] @geniusmanyxh/fit-ai: 生成 6 个组件入口
+[build] @geniusmanyxh/fit-ai: 构建完成（6 个组件）
+EXIT[build]=0
+=== test-package ===
+
+> fitui@ test:package F:\CodeSpace\FitUI\.worktrees\b04
+> vitest run --config tests/package/vitest.config.ts tests/package
+
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/b04
+
+(node:51552) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/package/declarations.test.ts (3 tests) 16347ms
+     ✓ Core 单独安装：公开类型导出、正负类型断言与全部入口 vue-tsc 通过  11017ms
+     ✓ AI 单独安装：不依赖 Core，公开类型与全部入口 vue-tsc 通过  2488ms
+     ✓ 两包共同安装：Core + AI 公开类型与全部入口 vue-tsc 通过  2840ms
+stdout | tests/package/examples.test.ts > 公开示例消费（真实 tarball，独立项目生产构建 + 严格类型检查） > 生成产物覆盖全部示例文件（自动发现，不写死数量）且无内部引用
+[U05] 公开示例数量：121
+
+(node:56408) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/package/examples.test.ts (4 tests) 15981ms
+     ✓ 独立消费项目脱离仓库：不继承根 tsconfig/路径别名/隐式依赖，仅安装 tarball 包  2696ms
+     ✓ 全部公开示例在独立消费项目生产构建通过（逐示例入口）  1873ms
+     ✓ 全部公开示例通过严格类型检查（strict + skipLibCheck:false）  3461ms
+(node:19944) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/package/public-surface.test.ts (4 tests) 7858ms
+(node:45816) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/package/declaration-ast.test.ts (6 tests) 9169ms
+     ✓ 真实包发布声明通过 AST 依赖校验：无私有模块、相对引用可解析、公共类型模块自包含  9135ms
+(node:32296) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/package/tarball.test.ts (4 tests) 4861ms
+     ✓ 消费侧 vite build 成功：JS/CSS 产物含组件与主题，主题标记仅 1 次  507ms
+     ✓ 消费侧 vue-tsc 通过：d.ts 沿 exports types 条件解析  1642ms
+ ✓ tests/package/style-deps.test.ts (6 tests) 2148ms
+     ✓ 构建产物 dist/style-deps.json 与源码分析一致  1877ms
+ ✓ tests/package/build.test.ts (10 tests) 2091ms
+(node:30860) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/package/auto-import.test.ts (3 tests) 1053ms
+ ✓ tests/package/generator.test.ts (13 tests) 603ms
+ ✓ tests/package/example-source.test.ts (22 tests) 639ms
+     ✓ generatePackage 写入 examples.json；夹具示例含未支持内部引用时构建失败  458ms
+ ✓ tests/package/vapor-plugin.test.ts (18 tests) 11ms
+
+ Test Files  11 passed (11)
+      Tests  93 passed (93)
+   Start at  08:23:20
+   Duration  64.40s (transform 330ms, setup 0ms, import 2.11s, tests 60.76s, environment 1ms)
+
+EXIT[test-package]=0
+=== test-treeshake ===
+
+> fitui@ test:treeshake F:\CodeSpace\FitUI\.worktrees\b04
+> vitest run --config tests/package/vitest.config.ts tests/treeshake
+
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/b04
+
+(node:54048) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/treeshake/style-consumption.test.ts (6 tests) 33542ms
+     ✓ 45 个组件组子路径 JS 入口按依赖图导入 CSS（依赖在前、自身在后、去重、主题仅一次）  8097ms
+     ✓ 45 个组件组真实 Vite 构建：仅加载自身与依赖样式，主题仅 1 次，无全量样式预引入  22176ms
+     ✓ Vapor 自动导入插件：FitTable 与 FitAiChat 自动加载依赖样式，主题仅 1 次  1597ms
+     ✓ 单独导入 Button：不引入 Table/Dialog/AI/Shiki，主题仅 1 次  471ms
+     ✓ 异步导入 Table：首屏不含 Table 及依赖样式，异步 chunk 含 Checkbox/Empty/Loading/Table 样式  391ms
+     ✓ 根入口 + /style 全量样式；/theme 仅公共主题令牌；根入口保持纯 JS  807ms
+(node:65968) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/treeshake/real-matrix.test.ts (10 tests) 17167ms
+     ✓ 行 1：自动导入仅 FitButton，其余组件零残留，主题仅 1 次  9239ms
+     ✓ 行 2：Button+Input 子路径按需，公共主题去重仅 1 次  457ms
+     ✓ 行 3：未使用组件库时零残留（无 JS/CSS/主题泄漏）  433ms
+     ✓ 行 4：Resolver 返回路径可静态导入，JS+CSS 自动关联，类型检查通过  2128ms
+     ✓ 行 5：异步 import Table 独立 chunk，首屏 JS/CSS 不含 Table  397ms
+     ✓ 行 8：单图标 check 在、close 零残留（内联数据，真实包无 ./icons 子路径）  479ms
+     ✓ 行 9：full 全量注册入口包含全部组件与样式，主题仍仅 1 次  769ms
+     ✓ 行 10：多组件类型化应用 tarball 独立构建 + vue-tsc 类型检查通过  2397ms
+     ✓ C11a：FitSelect 子路径按需，Button/Table/CodeBlock 零残留  492ms
+     ✓ C11b：FitCodeBlock 自研 tokenizer 异步分离，首屏不含 highlight，零 shiki  376ms
+(node:49664) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/treeshake/style-browser.test.ts (2 tests) 12702ms
+     ✓ UI 子路径：Button 36px、Table 选择框/空态/加载态，明暗主题计算样式与截图  10883ms
+     ✓ AI Chat 单独导入：消息区/输入区/提示词/Markdown，明暗主题计算样式与截图  1817ms
+(node:55136) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/treeshake/size-audit.test.ts (8 tests) 12898ms
+     ✓ 场景 plain：未使用组件库的 vue 应用底噪  8824ms
+     ✓ 场景 button-only：仅 FitButton 子路径  482ms
+     ✓ 场景 button+input：Button+Input 子路径  482ms
+     ✓ 场景 ui-full：Core 全量入口 app.use  650ms
+     ✓ 场景 ai-bubble：仅 FitAiBubble（markdown-it 同步、shiki 异步）  1263ms
+     ✓ 场景 ai-full：AI 全量入口 app.use  1170ms
+(node:37400) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/treeshake/ai-isolation.test.ts (3 tests) 10355ms
+     ✓ tarball 清单：AI 依赖锁定具体版本，Core 零运行时依赖，exports 全部指向 dist  8610ms
+     ✓ 场景 A：仅 Core 单组件（FitButton）→ 零 AI/Markdown/Shiki 残留  741ms
+     ✓ 场景 B：仅 AI Bubble → 含 Markdown 不含其余 AI 组件与 Core，shiki 仅异步 chunk  1003ms
+(node:13252) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/treeshake/matrix.test.ts (8 tests) 6273ms
+     ✓ 场景 1：自动导入单组件 A，B/C 零残留，主题标记仅 1 次  507ms
+     ✓ 场景 2：子路径按需 A+B，C 零残留，主题去重仅 1 次  477ms
+     ✓ 场景 3：未使用组件库时零残留（无 JS/CSS/主题泄漏）  438ms
+     ✓ 场景 4：异步 import probe-c 独立 chunk，首屏 JS/CSS 不含 C  427ms
+     ✓ 场景 5：单图标 check 在、close 零残留  457ms
+     ✓ 场景 6：Resolver 返回路径可静态导入，JS 与 CSS 自动关联  470ms
+     ✓ 场景 7：full 全量注册入口包含全部组件与样式，主题仍仅 1 次  468ms
+     ✓ 场景 8：根入口纯 JS 再导出可静态摇树（按需样式走子路径/自动导入）  489ms
+
+ Test Files  6 passed (6)
+      Tests  37 passed (37)
+   Start at  08:24:25
+   Duration  94.45s (transform 106ms, setup 0ms, import 649ms, tests 92.94s, environment 0ms)
+
+EXIT[test-treeshake]=0
+=== test-consumer ===
+
+> fitui@ test:consumer F:\CodeSpace\FitUI\.worktrees\b04
+> pnpm test:consumer:types && pnpm test:consumer:styles && pnpm test:consumer:examples && vitest run --config tests/consumer/vitest.config.ts tests/treeshake/size-audit.test.ts
+
+
+> fitui@ test:consumer:types F:\CodeSpace\FitUI\.worktrees\b04
+> vitest run --config tests/consumer/vitest.config.ts tests/consumer/types.test.ts tests/consumer/fixture.test.ts
+
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/b04
+
+(node:8624) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/consumer/types.test.ts (3 tests) 20038ms
+     ✓ Core 单独安装：隔离消费、私有模块不可解析、全部入口与正负类型通过  12124ms
+     ✓ AI 单独安装：不依赖 Core、隔离消费、全部入口与正负类型通过  2576ms
+     ✓ 两包共同安装：隔离消费、全部入口与正负类型通过  5335ms
+(node:72612) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/consumer/fixture.test.ts (6 tests) 258ms
+
+ Test Files  2 passed (2)
+      Tests  9 passed (9)
+   Start at  08:26:01
+   Duration  20.82s (transform 65ms, setup 0ms, import 244ms, tests 20.30s, environment 0ms)
+
+
+> fitui@ test:consumer:styles F:\CodeSpace\FitUI\.worktrees\b04
+> vitest run --config tests/consumer/vitest.config.ts tests/treeshake/style-consumption.test.ts tests/treeshake/style-browser.test.ts tests/consumer/styles.test.ts tests/consumer/browser.test.ts
+
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/b04
+
+(node:52180) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/treeshake/style-consumption.test.ts (6 tests) 33977ms
+     ✓ 45 个组件组子路径 JS 入口按依赖图导入 CSS（依赖在前、自身在后、去重、主题仅一次）  9165ms
+     ✓ 45 个组件组真实 Vite 构建：仅加载自身与依赖样式，主题仅 1 次，无全量样式预引入  21754ms
+     ✓ Vapor 自动导入插件：FitTable 与 FitAiChat 自动加载依赖样式，主题仅 1 次  1404ms
+     ✓ 单独导入 Button：不引入 Table/Dialog/AI/Shiki，主题仅 1 次  376ms
+     ✓ 异步导入 Table：首屏不含 Table 及依赖样式，异步 chunk 含 Checkbox/Empty/Loading/Table 样式  418ms
+     ✓ 根入口 + /style 全量样式；/theme 仅公共主题令牌；根入口保持纯 JS  858ms
+(node:48492) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/consumer/browser.test.ts (2 tests) 14185ms
+     ✓ UI 子路径消费：点击/输入/勾选/弹窗/排序/选择/当前行与明暗主题  11824ms
+     ✓ AI Chat 子路径消费：发送消息/提示词选择/明暗主题与无页面错误  2360ms
+(node:20320) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/treeshake/style-browser.test.ts (2 tests) 11734ms
+     ✓ UI 子路径：Button 36px、Table 选择框/空态/加载态，明暗主题计算样式与截图  9721ms
+     ✓ AI Chat 单独导入：消息区/输入区/提示词/Markdown，明暗主题计算样式与截图  2012ms
+(node:41836) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/consumer/styles.test.ts (4 tests) 10818ms
+     ✓ 消费项目脱离仓库、仅安装 tarball 包且版本与打包清单一致  10721ms
+
+ Test Files  4 passed (4)
+      Tests  14 passed (14)
+   Start at  08:26:22
+   Duration  72.04s (transform 87ms, setup 0ms, import 791ms, tests 70.71s, environment 0ms)
+
+
+> fitui@ test:consumer:examples F:\CodeSpace\FitUI\.worktrees\b04
+> vitest run --config tests/consumer/vitest.config.ts tests/package/examples.test.ts
+
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/b04
+
+stdout | tests/package/examples.test.ts > 公开示例消费（真实 tarball，独立项目生产构建 + 严格类型检查） > 生成产物覆盖全部示例文件（自动发现，不写死数量）且无内部引用
+[U05] 公开示例数量：121
+
+(node:56360) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/package/examples.test.ts (4 tests) 17093ms
+     ✓ 独立消费项目脱离仓库：不继承根 tsconfig/路径别名/隐式依赖，仅安装 tarball 包  2885ms
+     ✓ 全部公开示例在独立消费项目生产构建通过（逐示例入口）  1962ms
+     ✓ 全部公开示例通过严格类型检查（strict + skipLibCheck:false）  3807ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  08:27:35
+   Duration  17.43s (transform 52ms, setup 0ms, import 201ms, tests 17.09s, environment 0ms)
+
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/b04
+
+(node:50268) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/treeshake/size-audit.test.ts (8 tests) 12214ms
+     ✓ 场景 plain：未使用组件库的 vue 应用底噪  8544ms
+     ✓ 场景 button-only：仅 FitButton 子路径  413ms
+     ✓ 场景 button+input：Button+Input 子路径  406ms
+     ✓ 场景 ui-full：Core 全量入口 app.use  573ms
+     ✓ 场景 ai-bubble：仅 FitAiBubble（markdown-it 同步、shiki 异步）  1078ms
+     ✓ 场景 ai-full：AI 全量入口 app.use  1164ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  08:27:53
+   Duration  12.51s (transform 45ms, setup 0ms, import 157ms, tests 12.21s, environment 0ms)
+
+EXIT[test-consumer]=0
+=== docs-build ===
+
+> fitui@ docs:build F:\CodeSpace\FitUI\.worktrees\b04
+> pnpm --filter @fit-apps/docs build
+
+
+> @fit-apps/docs@0.0.0 build F:\CodeSpace\FitUI\.worktrees\b04\apps\docs
+> vitepress build
+
+
+  vitepress 2.0.0-alpha.21  (using vite 8.4.5)
+
+- building client + server bundles...
+[32m✓[0m building client + server bundles...
+- rendering pages...
+[32m✓[0m rendering pages...
+build complete in 4.12s.
+EXIT[docs-build]=0
+=== check-api ===
+
+> @fit-apps/docs@0.0.0 check:api F:\CodeSpace\FitUI\.worktrees\b04\apps\docs
+> node scripts/check-api.mjs
+
+
+合计：39 组件，缺页 0，差异 0 条。
+EXIT[check-api]=0
+=== check-coverage ===
+
+> @fit-apps/docs@0.0.0 check:coverage F:\CodeSpace\FitUI\.worktrees\b04\apps\docs
+> node scripts/check-coverage.mjs
+
+covered  icon
+covered  button
+covered  divider
+covered  tag
+covered  badge
+covered  avatar
+covered  progress
+covered  card
+covered  empty
+covered  skeleton
+covered  result
+covered  checkbox
+covered  radio
+covered  switch
+covered  form
+covered  input
+covered  input-number
+covered  textarea
+covered  dialog
+covered  drawer
+covered  loading
+covered  tooltip
+covered  popover
+covered  dropdown
+covered  alert
+covered  message
+covered  notification
+covered  table
+covered  pagination
+covered  menu
+covered  tabs
+covered  breadcrumb
+covered  select
+covered  code-block
+covered  config-provider
+
+合计 35 目录：covered 35 / pending 0 / missing 0
+EXIT[check-coverage]=0
+=== e2e-b04 ===
+[WebServer] (node:14752) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:65232) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:40244) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:36720) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] docs 构建完成，用时 4.6s
+(node:63788) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+Running 10 tests using 1 worker
+
+(node:50348) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium-desktop-1440] › ..\..\tests\e2e\components\b04.spec.ts:6:1 › Upload：文件选择、自动上传进度、成功链接与移除 (2.7s)
+  ok  2 [chromium-desktop-1440] › ..\..\tests\e2e\components\b04.spec.ts:36:1 › Upload：拖拽上传、取消与重试、类型/重复拒绝与手动提交 (1.9s)
+  ok  3 [chromium-desktop-1440] › ..\..\tests\e2e\components\b04.spec.ts:98:1 › Upload：状态类、文件状态列表与表单校验联动（含上传中提交） (1.4s)
+  ok  4 [chromium-desktop-1440] › ..\..\tests\e2e\components\b04.spec.ts:155:1 › Upload：暗色主题真实配色切换 (480ms)
+  ok  5 [chromium-desktop-1440] › ..\..\tests\e2e\components\b04.spec.ts:171:1 › Upload：视口内布局、触控尺寸与移动端无横向溢出 (355ms)
+(node:54140) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  6 [chromium-mobile-390] › ..\..\tests\e2e\components\b04.spec.ts:6:1 › Upload：文件选择、自动上传进度、成功链接与移除 (1.6s)
+  ok  7 [chromium-mobile-390] › ..\..\tests\e2e\components\b04.spec.ts:36:1 › Upload：拖拽上传、取消与重试、类型/重复拒绝与手动提交 (1.8s)
+  ok  8 [chromium-mobile-390] › ..\..\tests\e2e\components\b04.spec.ts:98:1 › Upload：状态类、文件状态列表与表单校验联动（含上传中提交） (1.4s)
+  ok  9 [chromium-mobile-390] › ..\..\tests\e2e\components\b04.spec.ts:155:1 › Upload：暗色主题真实配色切换 (396ms)
+  ok 10 [chromium-mobile-390] › ..\..\tests\e2e\components\b04.spec.ts:171:1 › Upload：视口内布局、触控尺寸与移动端无横向溢出 (307ms)
+
+  10 passed (22.2s)
+EXIT[e2e-b04]=0
+=== test-visual ===
+
+> fitui@ test:visual F:\CodeSpace\FitUI\.worktrees\b04
+> pnpm --filter @fit-internal/testing exec playwright test --config=../../playwright.config.ts --project=visual-chromium
+
+[WebServer] (node:45092) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:6232) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:62864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:51076) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] 未选中 e2e 项目，跳过 docs 构建
+
+Running 108 tests using 1 worker
+
+(node:18912) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok   1 [visual-chromium] › ..\..\tests\visual\components\a01.spec.ts:13:1 › A01 画廊亮色基准 (1.2s)
+  ok   2 [visual-chromium] › ..\..\tests\visual\components\a01.spec.ts:28:1 › A01 画廊暗色基准 (944ms)
+  ok   3 [visual-chromium] › ..\..\tests\visual\components\a02.spec.ts:13:1 › A02 画廊亮色基准 (876ms)
+  ok   4 [visual-chromium] › ..\..\tests\visual\components\a02.spec.ts:24:1 › A02 画廊暗色基准 (800ms)
+  ok   5 [visual-chromium] › ..\..\tests\visual\components\a03.spec.ts:13:1 › A03 画廊亮色基准 (826ms)
+  ok   6 [visual-chromium] › ..\..\tests\visual\components\a03.spec.ts:24:1 › A03 画廊暗色基准 (816ms)
+  ok   7 [visual-chromium] › ..\..\tests\visual\components\b01.spec.ts:11:1 › B01 状态示例亮色基准 (428ms)
+  ok   8 [visual-chromium] › ..\..\tests\visual\components\b01.spec.ts:21:1 › B01 状态示例暗色基准 (354ms)
+  ok   9 [visual-chromium] › ..\..\tests\visual\components\b01.spec.ts:31:1 › B01 日历浮层亮色基准 (386ms)
+  ok  10 [visual-chromium] › ..\..\tests\visual\components\b01.spec.ts:42:1 › B01 日历浮层暗色基准 (366ms)
+  ok  11 [visual-chromium] › ..\..\tests\visual\components\b02.spec.ts:11:1 › B02 状态示例亮色基准 (456ms)
+  ok  12 [visual-chromium] › ..\..\tests\visual\components\b02.spec.ts:21:1 › B02 状态示例暗色基准 (412ms)
+  ok  13 [visual-chromium] › ..\..\tests\visual\components\b02.spec.ts:31:1 › B02 双面板浮层亮色基准 (377ms)
+  ok  14 [visual-chromium] › ..\..\tests\visual\components\b02.spec.ts:45:1 › B02 双面板浮层暗色基准 (379ms)
+  ok  15 [visual-chromium] › ..\..\tests\visual\components\b03.spec.ts:11:1 › B03 状态示例亮色基准 (392ms)
+  ok  16 [visual-chromium] › ..\..\tests\visual\components\b03.spec.ts:21:1 › B03 状态示例暗色基准 (414ms)
+  ok  17 [visual-chromium] › ..\..\tests\visual\components\b03.spec.ts:31:1 › B03 三列浮层亮色基准 (394ms)
+  ok  18 [visual-chromium] › ..\..\tests\visual\components\b03.spec.ts:42:1 › B03 三列浮层暗色基准 (382ms)
+  ok  19 [visual-chromium] › ..\..\tests\visual\components\b04.spec.ts:11:1 › B04 状态示例亮色基准 (371ms)
+  ok  20 [visual-chromium] › ..\..\tests\visual\components\b04.spec.ts:21:1 › B04 状态示例暗色基准 (379ms)
+  ok  21 [visual-chromium] › ..\..\tests\visual\components\c02.spec.ts:15:3 › C02 展示组件亮色基准 (1.1s)
+  ok  22 [visual-chromium] › ..\..\tests\visual\components\c02.spec.ts:15:3 › C02 展示组件暗色基准 (1.2s)
+  ok  23 [visual-chromium] › ..\..\tests\visual\components\c03.spec.ts:7:1 › C03 组件矩阵亮色基准 (892ms)
+  ok  24 [visual-chromium] › ..\..\tests\visual\components\c03.spec.ts:15:1 › C03 组件矩阵暗色基准 (894ms)
+  ok  25 [visual-chromium] › ..\..\tests\visual\components\c04.spec.ts:12:1 › C04 画廊亮色基准 (901ms)
+  ok  26 [visual-chromium] › ..\..\tests\visual\components\c04.spec.ts:22:1 › C04 画廊暗色基准 (907ms)
+  ok  27 [visual-chromium] › ..\..\tests\visual\components\c05.spec.ts:12:1 › C05 画廊亮色基准 (973ms)
+  ok  28 [visual-chromium] › ..\..\tests\visual\components\c05.spec.ts:22:1 › C05 画廊暗色基准 (938ms)
+  ok  29 [visual-chromium] › ..\..\tests\visual\components\c06.spec.ts:12:1 › C06 画廊亮色基准 (939ms)
+  ok  30 [visual-chromium] › ..\..\tests\visual\components\c06.spec.ts:22:1 › C06 画廊暗色基准 (901ms)
+  ok  31 [visual-chromium] › ..\..\tests\visual\components\c07.spec.ts:12:1 › C07 画廊亮色基准 (867ms)
+  ok  32 [visual-chromium] › ..\..\tests\visual\components\c07.spec.ts:22:1 › C07 画廊暗色基准 (792ms)
+  ok  33 [visual-chromium] › ..\..\tests\visual\components\c08.spec.ts:12:1 › C08 画廊亮色基准 (865ms)
+  ok  34 [visual-chromium] › ..\..\tests\visual\components\c08.spec.ts:22:1 › C08 画廊暗色基准 (919ms)
+  ok  35 [visual-chromium] › ..\..\tests\visual\components\c09.spec.ts:12:1 › C09 画廊亮色基准 (878ms)
+  ok  36 [visual-chromium] › ..\..\tests\visual\components\c09.spec.ts:23:1 › C09 画廊暗色基准 (868ms)
+  ok  37 [visual-chromium] › ..\..\tests\visual\components\c10.spec.ts:13:1 › C10 画廊亮色基准 (835ms)
+  ok  38 [visual-chromium] › ..\..\tests\visual\components\c10.spec.ts:24:1 › C10 画廊暗色基准 (866ms)
+  ok  39 [visual-chromium] › ..\..\tests\visual\components\c11.spec.ts:13:1 › C11 画廊亮色基准 (870ms)
+  ok  40 [visual-chromium] › ..\..\tests\visual\components\c11.spec.ts:28:1 › C11 画廊暗色基准 (862ms)
+  ok  41 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:46:5 › 状态矩阵 UI buttons light 基准 (480ms)
+  ok  42 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:46:5 › 状态矩阵 UI inputs light 基准 (488ms)
+  ok  43 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:46:5 › 状态矩阵 UI choices light 基准 (476ms)
+  ok  44 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:46:5 › 状态矩阵 UI selection light 基准 (477ms)
+  ok  45 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:46:5 › 状态矩阵 UI feedback light 基准 (496ms)
+  ok  46 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:46:5 › 状态矩阵 UI overlays light 基准 (455ms)
+  ok  47 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:46:5 › 状态矩阵 UI table-form light 基准 (476ms)
+  ok  48 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:61:5 › 状态矩阵 AI sender light 基准 (583ms)
+  ok  49 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:61:5 › 状态矩阵 AI prompts light 基准 (432ms)
+  ok  50 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:61:5 › 状态矩阵 AI bubble light 基准 (383ms)
+  ok  51 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:61:5 › 状态矩阵 AI chat light 基准 (379ms)
+  ok  52 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:46:5 › 状态矩阵 UI buttons dark 基准 (416ms)
+  ok  53 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:46:5 › 状态矩阵 UI inputs dark 基准 (433ms)
+  ok  54 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:46:5 › 状态矩阵 UI choices dark 基准 (435ms)
+  ok  55 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:46:5 › 状态矩阵 UI selection dark 基准 (450ms)
+  ok  56 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:46:5 › 状态矩阵 UI feedback dark 基准 (471ms)
+  ok  57 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:46:5 › 状态矩阵 UI overlays dark 基准 (423ms)
+  ok  58 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:46:5 › 状态矩阵 UI table-form dark 基准 (441ms)
+  ok  59 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:61:5 › 状态矩阵 AI sender dark 基准 (385ms)
+  ok  60 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:61:5 › 状态矩阵 AI prompts dark 基准 (363ms)
+  ok  61 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:61:5 › 状态矩阵 AI bubble dark 基准 (391ms)
+  ok  62 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:61:5 › 状态矩阵 AI chat dark 基准 (391ms)
+  ok  63 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:143:5 › 状态矩阵交互 button-hover light 基准 (493ms)
+  ok  64 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:143:5 › 状态矩阵交互 button-focus light 基准 (417ms)
+  ok  65 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:143:5 › 状态矩阵交互 input-hover light 基准 (467ms)
+  ok  66 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:143:5 › 状态矩阵交互 input-focus light 基准 (461ms)
+  ok  67 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:143:5 › 状态矩阵交互 select-focus light 基准 (433ms)
+  ok  68 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:143:5 › 状态矩阵交互 ai-sender-focus light 基准 (377ms)
+  ok  69 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:143:5 › 状态矩阵交互 button-hover dark 基准 (469ms)
+  ok  70 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:143:5 › 状态矩阵交互 button-focus dark 基准 (447ms)
+  ok  71 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:143:5 › 状态矩阵交互 input-hover dark 基准 (469ms)
+  ok  72 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:143:5 › 状态矩阵交互 input-focus dark 基准 (445ms)
+  ok  73 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:143:5 › 状态矩阵交互 select-focus dark 基准 (432ms)
+  ok  74 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:143:5 › 状态矩阵交互 ai-sender-focus dark 基准 (381ms)
+  ok  75 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:163:1 › 矩阵数据源覆盖的组件均在示例页有对应单元格 (358ms)
+  ok  76 [visual-chromium] › ..\..\tests\visual\components\gallery.spec.ts:12:1 › 画廊亮色基准 (2.1s)
+  ok  77 [visual-chromium] › ..\..\tests\visual\components\gallery.spec.ts:19:1 › 画廊暗色基准 (2.3s)
+  ok  78 [visual-chromium] › ..\..\tests\visual\components\q04-c01.spec.ts:22:5 › C01 button 画廊亮色基准 (799ms)
+  ok  79 [visual-chromium] › ..\..\tests\visual\components\q04-c01.spec.ts:22:5 › C01 icon 画廊亮色基准 (804ms)
+  ok  80 [visual-chromium] › ..\..\tests\visual\components\q04-c01.spec.ts:22:5 › C01 divider 画廊亮色基准 (776ms)
+  ok  81 [visual-chromium] › ..\..\tests\visual\components\q04-c01.spec.ts:22:5 › C01 button 画廊暗色基准 (766ms)
+  ok  82 [visual-chromium] › ..\..\tests\visual\components\q04-c01.spec.ts:22:5 › C01 icon 画廊暗色基准 (813ms)
+  ok  83 [visual-chromium] › ..\..\tests\visual\components\q04-c01.spec.ts:22:5 › C01 divider 画廊暗色基准 (797ms)
+  ok  84 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 button-hover light 基准 (839ms)
+  ok  85 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 button-focus light 基准 (813ms)
+  ok  86 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 button-disabled light 基准 (782ms)
+  ok  87 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 input-hover light 基准 (837ms)
+  ok  88 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 input-focus light 基准 (833ms)
+  ok  89 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 input-disabled light 基准 (797ms)
+  ok  90 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 checkbox-disabled light 基准 (795ms)
+  ok  91 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 switch-disabled light 基准 (800ms)
+  ok  92 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 select-focus light 基准 (812ms)
+  ok  93 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 select-disabled light 基准 (802ms)
+  ok  94 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 textarea-focus light 基准 (893ms)
+  ok  95 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 button-hover dark 基准 (831ms)
+  ok  96 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 button-focus dark 基准 (788ms)
+  ok  97 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 button-disabled dark 基准 (859ms)
+  ok  98 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 input-hover dark 基准 (804ms)
+  ok  99 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 input-focus dark 基准 (783ms)
+  ok 100 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 input-disabled dark 基准 (781ms)
+  ok 101 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 checkbox-disabled dark 基准 (867ms)
+  ok 102 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 switch-disabled dark 基准 (844ms)
+  ok 103 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 select-focus dark 基准 (781ms)
+  ok 104 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 select-disabled dark 基准 (781ms)
+  ok 105 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 textarea-focus dark 基准 (789ms)
+  ok 106 [visual-chromium] › ..\..\tests\visual\theme-baseline.spec.ts:14:1 › playground 亮色基准 (404ms)
+  ok 107 [visual-chromium] › ..\..\tests\visual\theme-baseline.spec.ts:21:1 › playground 暗色基准 (442ms)
+明暗基准差异像素数: 5945760
+  ok 108 [visual-chromium] › ..\..\tests\visual\theme-baseline.spec.ts:28:1 › 明暗基准确为不同渲染结果（差异像素数 > 0） (179ms)
+
+  108 passed (1.3m)
+EXIT[test-visual]=0
+=== test-a11y ===
+
+> fitui@ test:a11y F:\CodeSpace\FitUI\.worktrees\b04
+> pnpm --filter @fit-internal/testing exec playwright test --config=../../playwright.config.ts --project=a11y-chromium
+
+[WebServer] (node:8752) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:44060) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:16676) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:64780) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] 未选中 e2e 项目，跳过 docs 构建
+
+Running 345 tests using 1 worker
+
+(node:28680) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok   1 [a11y-chromium] › ..\..\tests\accessibility\ai\ai.spec.ts:15:3 › full-chat light 动态四态（streaming/cancelled/error/completed）无 serious/critical 违规 (2.7s)
+  ok   2 [a11y-chromium] › ..\..\tests\accessibility\ai\ai.spec.ts:15:3 › full-chat dark 动态四态（streaming/cancelled/error/completed）无 serious/critical 违规 (2.4s)
+  ok   3 [a11y-chromium] › ..\..\tests\accessibility\ai\ai.spec.ts:48:1 › full-chat：live region 语义、输入 label 关联与提示词键盘可达 (817ms)
+  ok   4 [a11y-chromium] › ..\..\tests\accessibility\ai\ai.spec.ts:86:5 › 画廊 AI 分片 › 画廊 AI 分片 light 无 serious/critical 无障碍违规 (1.2s)
+  ok   5 [a11y-chromium] › ..\..\tests\accessibility\ai\ai.spec.ts:86:5 › 画廊 AI 分片 › 画廊 AI 分片 dark 无 serious/critical 无障碍违规 (1.2s)
+  ok   6 [a11y-chromium] › ..\..\tests\accessibility\components\a01.spec.ts:20:5 › markdown/basic light 无 serious/critical 无障碍违规 (450ms)
+  ok   7 [a11y-chromium] › ..\..\tests\accessibility\components\a01.spec.ts:20:5 › markdown/code light 无 serious/critical 无障碍违规 (688ms)
+  ok   8 [a11y-chromium] › ..\..\tests\accessibility\components\a01.spec.ts:20:5 › markdown/security light 无 serious/critical 无障碍违规 (420ms)
+  ok   9 [a11y-chromium] › ..\..\tests\accessibility\components\a01.spec.ts:20:5 › bubble/roles light 无 serious/critical 无障碍违规 (464ms)
+  ok  10 [a11y-chromium] › ..\..\tests\accessibility\components\a01.spec.ts:20:5 › bubble/slots light 无 serious/critical 无障碍违规 (458ms)
+  ok  11 [a11y-chromium] › ..\..\tests\accessibility\components\a01.spec.ts:20:5 › markdown/basic dark 无 serious/critical 无障碍违规 (413ms)
+  ok  12 [a11y-chromium] › ..\..\tests\accessibility\components\a01.spec.ts:20:5 › markdown/code dark 无 serious/critical 无障碍违规 (655ms)
+  ok  13 [a11y-chromium] › ..\..\tests\accessibility\components\a01.spec.ts:20:5 › markdown/security dark 无 serious/critical 无障碍违规 (364ms)
+  ok  14 [a11y-chromium] › ..\..\tests\accessibility\components\a01.spec.ts:20:5 › bubble/roles dark 无 serious/critical 无障碍违规 (418ms)
+  ok  15 [a11y-chromium] › ..\..\tests\accessibility\components\a01.spec.ts:20:5 › bubble/slots dark 无 serious/critical 无障碍违规 (395ms)
+  ok  16 [a11y-chromium] › ..\..\tests\accessibility\components\a01.spec.ts:36:3 › 动态交互态 › Bubble 流式完成态 light 无障碍违规为零 (2.3s)
+  ok  17 [a11y-chromium] › ..\..\tests\accessibility\components\a01.spec.ts:44:3 › 动态交互态 › Bubble 失败态 dark 无障碍违规为零 (1.7s)
+  ok  18 [a11y-chromium] › ..\..\tests\accessibility\components\a01.spec.ts:57:5 › 画廊 A01 分片 › 画廊 light 无 serious/critical 无障碍违规 (1.7s)
+  ok  19 [a11y-chromium] › ..\..\tests\accessibility\components\a01.spec.ts:57:5 › 画廊 A01 分片 › 画廊 dark 无 serious/critical 无障碍违规 (1.7s)
+  ok  20 [a11y-chromium] › ..\..\tests\accessibility\components\a02.spec.ts:18:5 › sender/basic light 无 serious/critical 无障碍违规 (379ms)
+  ok  21 [a11y-chromium] › ..\..\tests\accessibility\components\a02.spec.ts:18:5 › sender/conversation light 无 serious/critical 无障碍违规 (356ms)
+  ok  22 [a11y-chromium] › ..\..\tests\accessibility\components\a02.spec.ts:18:5 › prompts/basic light 无 serious/critical 无障碍违规 (371ms)
+  ok  23 [a11y-chromium] › ..\..\tests\accessibility\components\a02.spec.ts:18:5 › prompts/groups light 无 serious/critical 无障碍违规 (361ms)
+  ok  24 [a11y-chromium] › ..\..\tests\accessibility\components\a02.spec.ts:18:5 › sender/basic dark 无 serious/critical 无障碍违规 (381ms)
+  ok  25 [a11y-chromium] › ..\..\tests\accessibility\components\a02.spec.ts:18:5 › sender/conversation dark 无 serious/critical 无障碍违规 (360ms)
+  ok  26 [a11y-chromium] › ..\..\tests\accessibility\components\a02.spec.ts:18:5 › prompts/basic dark 无 serious/critical 无障碍违规 (364ms)
+  ok  27 [a11y-chromium] › ..\..\tests\accessibility\components\a02.spec.ts:18:5 › prompts/groups dark 无 serious/critical 无障碍违规 (379ms)
+  ok  28 [a11y-chromium] › ..\..\tests\accessibility\components\a02.spec.ts:26:1 › Sender 生成态（停止按钮 + role=status 播报）无障碍违规为零 (431ms)
+  ok  29 [a11y-chromium] › ..\..\tests\accessibility\components\a02.spec.ts:40:5 › 画廊 A02 分片 › 画廊 light 无 serious/critical 无障碍违规 (1.8s)
+  ok  30 [a11y-chromium] › ..\..\tests\accessibility\components\a02.spec.ts:40:5 › 画廊 A02 分片 › 画廊 dark 无 serious/critical 无障碍违规 (1.7s)
+  ok  31 [a11y-chromium] › ..\..\tests\accessibility\components\a03.spec.ts:19:5 › bubble-list/basic light 无 serious/critical 无障碍违规 (428ms)
+  ok  32 [a11y-chromium] › ..\..\tests\accessibility\components\a03.spec.ts:19:5 › bubble-list/follow light 无 serious/critical 无障碍违规 (551ms)
+  ok  33 [a11y-chromium] › ..\..\tests\accessibility\components\a03.spec.ts:19:5 › chat/basic light 无 serious/critical 无障碍违规 (520ms)
+  ok  34 [a11y-chromium] › ..\..\tests\accessibility\components\a03.spec.ts:19:5 › chat/full-chat light 无 serious/critical 无障碍违规 (455ms)
+  ok  35 [a11y-chromium] › ..\..\tests\accessibility\components\a03.spec.ts:19:5 › bubble-list/basic dark 无 serious/critical 无障碍违规 (493ms)
+  ok  36 [a11y-chromium] › ..\..\tests\accessibility\components\a03.spec.ts:19:5 › bubble-list/follow dark 无 serious/critical 无障碍违规 (506ms)
+  ok  37 [a11y-chromium] › ..\..\tests\accessibility\components\a03.spec.ts:19:5 › chat/basic dark 无 serious/critical 无障碍违规 (435ms)
+  ok  38 [a11y-chromium] › ..\..\tests\accessibility\components\a03.spec.ts:19:5 › chat/full-chat dark 无 serious/critical 无障碍违规 (446ms)
+  ok  39 [a11y-chromium] › ..\..\tests\accessibility\components\a03.spec.ts:27:1 › BubbleList live region 语义：role=log + aria-live=polite + 键盘可达 (577ms)
+  ok  40 [a11y-chromium] › ..\..\tests\accessibility\components\a03.spec.ts:50:5 › 画廊 A03 分片 › 画廊 light 无 serious/critical 无障碍违规 (1.9s)
+  ok  41 [a11y-chromium] › ..\..\tests\accessibility\components\a03.spec.ts:50:5 › 画廊 A03 分片 › 画廊 dark 无 serious/critical 无障碍违规 (2.1s)
+  ok  42 [a11y-chromium] › ..\..\tests\accessibility\components\b01.spec.ts:17:5 › date-picker/basic light 无 serious/critical 无障碍违规 (441ms)
+  ok  43 [a11y-chromium] › ..\..\tests\accessibility\components\b01.spec.ts:17:5 › date-picker/features light 无 serious/critical 无障碍违规 (454ms)
+  ok  44 [a11y-chromium] › ..\..\tests\accessibility\components\b01.spec.ts:17:5 › date-picker/states light 无 serious/critical 无障碍违规 (556ms)
+  ok  45 [a11y-chromium] › ..\..\tests\accessibility\components\b01.spec.ts:17:5 › date-picker/basic dark 无 serious/critical 无障碍违规 (415ms)
+  ok  46 [a11y-chromium] › ..\..\tests\accessibility\components\b01.spec.ts:17:5 › date-picker/features dark 无 serious/critical 无障碍违规 (421ms)
+  ok  47 [a11y-chromium] › ..\..\tests\accessibility\components\b01.spec.ts:17:5 › date-picker/states dark 无 serious/critical 无障碍违规 (504ms)
+  ok  48 [a11y-chromium] › ..\..\tests\accessibility\components\b01.spec.ts:27:5 › 动态交互态 › DatePicker 日历展开态 light 无障碍违规为零 (512ms)
+  ok  49 [a11y-chromium] › ..\..\tests\accessibility\components\b01.spec.ts:35:5 › 动态交互态 › DatePicker 快捷选择展开态 light 无障碍违规为零 (556ms)
+  ok  50 [a11y-chromium] › ..\..\tests\accessibility\components\b01.spec.ts:27:5 › 动态交互态 › DatePicker 日历展开态 dark 无障碍违规为零 (530ms)
+  ok  51 [a11y-chromium] › ..\..\tests\accessibility\components\b01.spec.ts:35:5 › 动态交互态 › DatePicker 快捷选择展开态 dark 无障碍违规为零 (572ms)
+  ok  52 [a11y-chromium] › ..\..\tests\accessibility\components\b01.spec.ts:44:3 › 动态交互态 › DatePicker 表单错误态无障碍违规为零 (546ms)
+  ok  53 [a11y-chromium] › ..\..\tests\accessibility\components\b02.spec.ts:17:5 › date-range-picker/basic light 无 serious/critical 无障碍违规 (442ms)
+  ok  54 [a11y-chromium] › ..\..\tests\accessibility\components\b02.spec.ts:17:5 › date-range-picker/features light 无 serious/critical 无障碍违规 (437ms)
+  ok  55 [a11y-chromium] › ..\..\tests\accessibility\components\b02.spec.ts:17:5 › date-range-picker/states light 无 serious/critical 无障碍违规 (564ms)
+  ok  56 [a11y-chromium] › ..\..\tests\accessibility\components\b02.spec.ts:17:5 › date-range-picker/basic dark 无 serious/critical 无障碍违规 (406ms)
+  ok  57 [a11y-chromium] › ..\..\tests\accessibility\components\b02.spec.ts:17:5 › date-range-picker/features dark 无 serious/critical 无障碍违规 (457ms)
+  ok  58 [a11y-chromium] › ..\..\tests\accessibility\components\b02.spec.ts:17:5 › date-range-picker/states dark 无 serious/critical 无障碍违规 (548ms)
+  ok  59 [a11y-chromium] › ..\..\tests\accessibility\components\b02.spec.ts:27:5 › 动态交互态 › DateRangePicker 双面板展开态 light 无障碍违规为零 (586ms)
+  ok  60 [a11y-chromium] › ..\..\tests\accessibility\components\b02.spec.ts:38:5 › 动态交互态 › DateRangePicker 快捷范围展开态 light 无障碍违规为零 (646ms)
+  ok  61 [a11y-chromium] › ..\..\tests\accessibility\components\b02.spec.ts:49:5 › 动态交互态 › DateRangePicker 草稿选择态 light 无障碍违规为零 (671ms)
+  ok  62 [a11y-chromium] › ..\..\tests\accessibility\components\b02.spec.ts:27:5 › 动态交互态 › DateRangePicker 双面板展开态 dark 无障碍违规为零 (606ms)
+  ok  63 [a11y-chromium] › ..\..\tests\accessibility\components\b02.spec.ts:38:5 › 动态交互态 › DateRangePicker 快捷范围展开态 dark 无障碍违规为零 (600ms)
+  ok  64 [a11y-chromium] › ..\..\tests\accessibility\components\b02.spec.ts:49:5 › 动态交互态 › DateRangePicker 草稿选择态 dark 无障碍违规为零 (598ms)
+  ok  65 [a11y-chromium] › ..\..\tests\accessibility\components\b02.spec.ts:68:3 › 动态交互态 › DateRangePicker 表单错误态无障碍违规为零 (599ms)
+  ok  66 [a11y-chromium] › ..\..\tests\accessibility\components\b03.spec.ts:17:5 › time-picker/basic light 无 serious/critical 无障碍违规 (458ms)
+  ok  67 [a11y-chromium] › ..\..\tests\accessibility\components\b03.spec.ts:17:5 › time-picker/features light 无 serious/critical 无障碍违规 (513ms)
+  ok  68 [a11y-chromium] › ..\..\tests\accessibility\components\b03.spec.ts:17:5 › time-picker/states light 无 serious/critical 无障碍违规 (615ms)
+  ok  69 [a11y-chromium] › ..\..\tests\accessibility\components\b03.spec.ts:17:5 › time-picker/basic dark 无 serious/critical 无障碍违规 (403ms)
+  ok  70 [a11y-chromium] › ..\..\tests\accessibility\components\b03.spec.ts:17:5 › time-picker/features dark 无 serious/critical 无障碍违规 (443ms)
+  ok  71 [a11y-chromium] › ..\..\tests\accessibility\components\b03.spec.ts:17:5 › time-picker/states dark 无 serious/critical 无障碍违规 (602ms)
+  ok  72 [a11y-chromium] › ..\..\tests\accessibility\components\b03.spec.ts:27:5 › 动态交互态 › TimePicker 三列浮层展开态 light 无障碍违规为零 (598ms)
+  ok  73 [a11y-chromium] › ..\..\tests\accessibility\components\b03.spec.ts:35:5 › 动态交互态 › TimePicker 步长浮层展开态 light 无障碍违规为零 (556ms)
+  ok  74 [a11y-chromium] › ..\..\tests\accessibility\components\b03.spec.ts:27:5 › 动态交互态 › TimePicker 三列浮层展开态 dark 无障碍违规为零 (653ms)
+  ok  75 [a11y-chromium] › ..\..\tests\accessibility\components\b03.spec.ts:35:5 › 动态交互态 › TimePicker 步长浮层展开态 dark 无障碍违规为零 (585ms)
+  ok  76 [a11y-chromium] › ..\..\tests\accessibility\components\b03.spec.ts:44:3 › 动态交互态 › TimePicker 表单错误态无障碍违规为零 (643ms)
+  ok  77 [a11y-chromium] › ..\..\tests\accessibility\components\b04.spec.ts:17:5 › upload/basic light 无 serious/critical 无障碍违规 (357ms)
+  ok  78 [a11y-chromium] › ..\..\tests\accessibility\components\b04.spec.ts:17:5 › upload/features light 无 serious/critical 无障碍违规 (361ms)
+  ok  79 [a11y-chromium] › ..\..\tests\accessibility\components\b04.spec.ts:17:5 › upload/states light 无 serious/critical 无障碍违规 (452ms)
+  ok  80 [a11y-chromium] › ..\..\tests\accessibility\components\b04.spec.ts:17:5 › upload/basic dark 无 serious/critical 无障碍违规 (341ms)
+  ok  81 [a11y-chromium] › ..\..\tests\accessibility\components\b04.spec.ts:17:5 › upload/features dark 无 serious/critical 无障碍违规 (364ms)
+  ok  82 [a11y-chromium] › ..\..\tests\accessibility\components\b04.spec.ts:17:5 › upload/states dark 无 serious/critical 无障碍违规 (440ms)
+  ok  83 [a11y-chromium] › ..\..\tests\accessibility\components\b04.spec.ts:27:5 › 动态交互态 › Upload 表单错误态 light 无障碍违规为零 (491ms)
+  ok  84 [a11y-chromium] › ..\..\tests\accessibility\components\b04.spec.ts:35:5 › 动态交互态 › Upload 拒绝提示态 light 无障碍违规为零 (380ms)
+  ok  85 [a11y-chromium] › ..\..\tests\accessibility\components\b04.spec.ts:27:5 › 动态交互态 › Upload 表单错误态 dark 无障碍违规为零 (472ms)
+  ok  86 [a11y-chromium] › ..\..\tests\accessibility\components\b04.spec.ts:35:5 › 动态交互态 › Upload 拒绝提示态 dark 无障碍违规为零 (402ms)
+  ok  87 [a11y-chromium] › ..\..\tests\accessibility\components\c02.spec.ts:11:3 › C02 展示组件亮色 axe 零 serious/critical (1.1s)
+  ok  88 [a11y-chromium] › ..\..\tests\accessibility\components\c02.spec.ts:11:3 › C02 展示组件暗色 axe 零 serious/critical (1.0s)
+  ok  89 [a11y-chromium] › ..\..\tests\accessibility\components\c03.spec.ts:12:1 › C03 亮色无 serious/critical 无障碍违规 (1.7s)
+  ok  90 [a11y-chromium] › ..\..\tests\accessibility\components\c03.spec.ts:18:1 › C03 暗色无 serious/critical 无障碍违规 (1.8s)
+  ok  91 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:20:5 › checkbox/basic light 无 serious/critical 无障碍违规 (391ms)
+  ok  92 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:20:5 › checkbox/group light 无 serious/critical 无障碍违规 (352ms)
+  ok  93 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:20:5 › checkbox/indeterminate light 无 serious/critical 无障碍违规 (350ms)
+  ok  94 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:20:5 › radio/basic light 无 serious/critical 无障碍违规 (345ms)
+  ok  95 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:20:5 › radio/group light 无 serious/critical 无障碍违规 (351ms)
+  ok  96 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:20:5 › switch/basic light 无 serious/critical 无障碍违规 (372ms)
+  ok  97 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:20:5 › switch/features light 无 serious/critical 无障碍违规 (377ms)
+  ok  98 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:20:5 › form/basic light 无 serious/critical 无障碍违规 (363ms)
+  ok  99 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:20:5 › form/validate light 无 serious/critical 无障碍违规 (376ms)
+  ok 100 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:20:5 › form/async-validate light 无 serious/critical 无障碍违规 (378ms)
+  ok 101 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:20:5 › form/reset light 无 serious/critical 无障碍违规 (438ms)
+  ok 102 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:20:5 › checkbox/basic dark 无 serious/critical 无障碍违规 (428ms)
+  ok 103 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:20:5 › checkbox/group dark 无 serious/critical 无障碍违规 (434ms)
+  ok 104 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:20:5 › checkbox/indeterminate dark 无 serious/critical 无障碍违规 (436ms)
+  ok 105 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:20:5 › radio/basic dark 无 serious/critical 无障碍违规 (403ms)
+  ok 106 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:20:5 › radio/group dark 无 serious/critical 无障碍违规 (407ms)
+  ok 107 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:20:5 › switch/basic dark 无 serious/critical 无障碍违规 (426ms)
+  ok 108 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:20:5 › switch/features dark 无 serious/critical 无障碍违规 (389ms)
+  ok 109 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:20:5 › form/basic dark 无 serious/critical 无障碍违规 (404ms)
+  ok 110 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:20:5 › form/validate dark 无 serious/critical 无障碍违规 (401ms)
+  ok 111 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:20:5 › form/async-validate dark 无 serious/critical 无障碍违规 (386ms)
+  ok 112 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:20:5 › form/reset dark 无 serious/critical 无障碍违规 (392ms)
+  ok 113 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:28:1 › 表单错误态（role=alert 提示渲染后）无障碍违规为零 (397ms)
+  ok 114 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:40:5 › 画廊 C04 分片 › 画廊 light 无 serious/critical 无障碍违规 (2.1s)
+  ok 115 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:40:5 › 画廊 C04 分片 › 画廊 dark 无 serious/critical 无障碍违规 (1.9s)
+  ok 116 [a11y-chromium] › ..\..\tests\accessibility\components\c05.spec.ts:22:5 › input/basic light 无 serious/critical 无障碍违规 (356ms)
+  ok 117 [a11y-chromium] › ..\..\tests\accessibility\components\c05.spec.ts:22:5 › input/features light 无 serious/critical 无障碍违规 (369ms)
+  ok 118 [a11y-chromium] › ..\..\tests\accessibility\components\c05.spec.ts:22:5 › input/form light 无 serious/critical 无障碍违规 (358ms)
+  ok 119 [a11y-chromium] › ..\..\tests\accessibility\components\c05.spec.ts:22:5 › input-number/basic light 无 serious/critical 无障碍违规 (395ms)
+  ok 120 [a11y-chromium] › ..\..\tests\accessibility\components\c05.spec.ts:22:5 › input-number/form light 无 serious/critical 无障碍违规 (350ms)
+  ok 121 [a11y-chromium] › ..\..\tests\accessibility\components\c05.spec.ts:22:5 › textarea/basic light 无 serious/critical 无障碍违规 (381ms)
+  ok 122 [a11y-chromium] › ..\..\tests\accessibility\components\c05.spec.ts:22:5 › textarea/autosize light 无 serious/critical 无障碍违规 (353ms)
+  ok 123 [a11y-chromium] › ..\..\tests\accessibility\components\c05.spec.ts:22:5 › textarea/form light 无 serious/critical 无障碍违规 (359ms)
+  ok 124 [a11y-chromium] › ..\..\tests\accessibility\components\c05.spec.ts:22:5 › input/basic dark 无 serious/critical 无障碍违规 (344ms)
+  ok 125 [a11y-chromium] › ..\..\tests\accessibility\components\c05.spec.ts:22:5 › input/features dark 无 serious/critical 无障碍违规 (361ms)
+  ok 126 [a11y-chromium] › ..\..\tests\accessibility\components\c05.spec.ts:22:5 › input/form dark 无 serious/critical 无障碍违规 (346ms)
+  ok 127 [a11y-chromium] › ..\..\tests\accessibility\components\c05.spec.ts:22:5 › input-number/basic dark 无 serious/critical 无障碍违规 (403ms)
+  ok 128 [a11y-chromium] › ..\..\tests\accessibility\components\c05.spec.ts:22:5 › input-number/form dark 无 serious/critical 无障碍违规 (343ms)
+  ok 129 [a11y-chromium] › ..\..\tests\accessibility\components\c05.spec.ts:22:5 › textarea/basic dark 无 serious/critical 无障碍违规 (350ms)
+  ok 130 [a11y-chromium] › ..\..\tests\accessibility\components\c05.spec.ts:22:5 › textarea/autosize dark 无 serious/critical 无障碍违规 (364ms)
+  ok 131 [a11y-chromium] › ..\..\tests\accessibility\components\c05.spec.ts:22:5 › textarea/form dark 无 serious/critical 无障碍违规 (345ms)
+  ok 132 [a11y-chromium] › ..\..\tests\accessibility\components\c05.spec.ts:30:1 › 输入表单错误态（role=alert 提示渲染后）无障碍违规为零 (372ms)
+  ok 133 [a11y-chromium] › ..\..\tests\accessibility\components\c05.spec.ts:44:5 › 画廊 C05 分片 › 画廊 light 无 serious/critical 无障碍违规 (1.7s)
+  ok 134 [a11y-chromium] › ..\..\tests\accessibility\components\c05.spec.ts:44:5 › 画廊 C05 分片 › 画廊 dark 无 serious/critical 无障碍违规 (1.8s)
+  ok 135 [a11y-chromium] › ..\..\tests\accessibility\components\c06.spec.ts:23:5 › dialog/basic light 无 serious/critical 无障碍违规 (353ms)
+  ok 136 [a11y-chromium] › ..\..\tests\accessibility\components\c06.spec.ts:23:5 › dialog/nested light 无 serious/critical 无障碍违规 (348ms)
+  ok 137 [a11y-chromium] › ..\..\tests\accessibility\components\c06.spec.ts:23:5 › dialog/custom light 无 serious/critical 无障碍违规 (346ms)
+  ok 138 [a11y-chromium] › ..\..\tests\accessibility\components\c06.spec.ts:23:5 › drawer/basic light 无 serious/critical 无障碍违规 (349ms)
+  ok 139 [a11y-chromium] › ..\..\tests\accessibility\components\c06.spec.ts:23:5 › drawer/directions light 无 serious/critical 无障碍违规 (375ms)
+  ok 140 [a11y-chromium] › ..\..\tests\accessibility\components\c06.spec.ts:23:5 › loading/basic light 无 serious/critical 无障碍违规 (422ms)
+  ok 141 [a11y-chromium] › ..\..\tests\accessibility\components\c06.spec.ts:23:5 › loading/directive light 无 serious/critical 无障碍违规 (399ms)
+  ok 142 [a11y-chromium] › ..\..\tests\accessibility\components\c06.spec.ts:31:3 › Dialog 打开态 light（aria-modal）无障碍违规为零 (404ms)
+  ok 143 [a11y-chromium] › ..\..\tests\accessibility\components\c06.spec.ts:39:3 › Drawer 打开态 light（aria-modal）无障碍违规为零 (382ms)
+  ok 144 [a11y-chromium] › ..\..\tests\accessibility\components\c06.spec.ts:23:5 › dialog/basic dark 无 serious/critical 无障碍违规 (349ms)
+  ok 145 [a11y-chromium] › ..\..\tests\accessibility\components\c06.spec.ts:23:5 › dialog/nested dark 无 serious/critical 无障碍违规 (370ms)
+  ok 146 [a11y-chromium] › ..\..\tests\accessibility\components\c06.spec.ts:23:5 › dialog/custom dark 无 serious/critical 无障碍违规 (367ms)
+  ok 147 [a11y-chromium] › ..\..\tests\accessibility\components\c06.spec.ts:23:5 › drawer/basic dark 无 serious/critical 无障碍违规 (364ms)
+  ok 148 [a11y-chromium] › ..\..\tests\accessibility\components\c06.spec.ts:23:5 › drawer/directions dark 无 serious/critical 无障碍违规 (360ms)
+  ok 149 [a11y-chromium] › ..\..\tests\accessibility\components\c06.spec.ts:23:5 › loading/basic dark 无 serious/critical 无障碍违规 (375ms)
+  ok 150 [a11y-chromium] › ..\..\tests\accessibility\components\c06.spec.ts:23:5 › loading/directive dark 无 serious/critical 无障碍违规 (349ms)
+  ok 151 [a11y-chromium] › ..\..\tests\accessibility\components\c06.spec.ts:31:3 › Dialog 打开态 dark（aria-modal）无障碍违规为零 (385ms)
+  ok 152 [a11y-chromium] › ..\..\tests\accessibility\components\c06.spec.ts:39:3 › Drawer 打开态 dark（aria-modal）无障碍违规为零 (396ms)
+  ok 153 [a11y-chromium] › ..\..\tests\accessibility\components\c06.spec.ts:48:1 › 嵌套暗色浮层打开态（三层叠加）无障碍违规为零 (469ms)
+  ok 154 [a11y-chromium] › ..\..\tests\accessibility\components\c06.spec.ts:65:5 › 画廊 C06 分片 › 画廊 light 无 serious/critical 无障碍违规 (1.8s)
+  ok 155 [a11y-chromium] › ..\..\tests\accessibility\components\c06.spec.ts:65:5 › 画廊 C06 分片 › 画廊 dark 无 serious/critical 无障碍违规 (1.8s)
+  ok 156 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:25:5 › tooltip/basic light 无 serious/critical 无障碍违规 (367ms)
+  ok 157 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:25:5 › tooltip/placement light 无 serious/critical 无障碍违规 (387ms)
+  ok 158 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:25:5 › tooltip/edge light 无 serious/critical 无障碍违规 (375ms)
+  ok 159 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:25:5 › popover/basic light 无 serious/critical 无障碍违规 (366ms)
+  ok 160 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:25:5 › popover/trigger light 无 serious/critical 无障碍违规 (367ms)
+  ok 161 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:25:5 › popover/nested light 无 serious/critical 无障碍违规 (353ms)
+  ok 162 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:25:5 › dropdown/basic light 无 serious/critical 无障碍违规 (375ms)
+  ok 163 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:25:5 › dropdown/keyboard light 无 serious/critical 无障碍违规 (378ms)
+  ok 164 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:25:5 › dropdown/hover light 无 serious/critical 无障碍违规 (372ms)
+  ok 165 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:33:3 › Tooltip 打开态 light（role=tooltip + aria-describedby）无障碍违规为零 (417ms)
+  ok 166 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:43:3 › Popover 打开态 light（role=dialog + aria-labelledby）无障碍违规为零 (392ms)
+  ok 167 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:53:3 › Dropdown 打开态 light（role=menu/menuitem）无障碍违规为零 (384ms)
+  ok 168 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:25:5 › tooltip/basic dark 无 serious/critical 无障碍违规 (359ms)
+  ok 169 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:25:5 › tooltip/placement dark 无 serious/critical 无障碍违规 (363ms)
+  ok 170 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:25:5 › tooltip/edge dark 无 serious/critical 无障碍违规 (352ms)
+  ok 171 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:25:5 › popover/basic dark 无 serious/critical 无障碍违规 (364ms)
+  ok 172 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:25:5 › popover/trigger dark 无 serious/critical 无障碍违规 (371ms)
+  ok 173 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:25:5 › popover/nested dark 无 serious/critical 无障碍违规 (354ms)
+  ok 174 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:25:5 › dropdown/basic dark 无 serious/critical 无障碍违规 (347ms)
+  ok 175 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:25:5 › dropdown/keyboard dark 无 serious/critical 无障碍违规 (364ms)
+  ok 176 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:25:5 › dropdown/hover dark 无 serious/critical 无障碍违规 (364ms)
+  ok 177 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:33:3 › Tooltip 打开态 dark（role=tooltip + aria-describedby）无障碍违规为零 (386ms)
+  ok 178 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:43:3 › Popover 打开态 dark（role=dialog + aria-labelledby）无障碍违规为零 (387ms)
+  ok 179 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:53:3 › Dropdown 打开态 dark（role=menu/menuitem）无障碍违规为零 (385ms)
+  ok 180 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:62:1 › 嵌套暗色 Popover 打开态（两层叠加）无障碍违规为零 (421ms)
+  ok 181 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:78:5 › 画廊 C07 分片 › 画廊 light 无 serious/critical 无障碍违规 (1.7s)
+  ok 182 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:78:5 › 画廊 C07 分片 › 画廊 dark 无 serious/critical 无障碍违规 (1.7s)
+  ok 183 [a11y-chromium] › ..\..\tests\accessibility\components\c08.spec.ts:20:5 › alert/basic light 无 serious/critical 无障碍违规 (359ms)
+  ok 184 [a11y-chromium] › ..\..\tests\accessibility\components\c08.spec.ts:20:5 › alert/custom light 无 serious/critical 无障碍违规 (367ms)
+  ok 185 [a11y-chromium] › ..\..\tests\accessibility\components\c08.spec.ts:20:5 › message/basic light 无 serious/critical 无障碍违规 (350ms)
+  ok 186 [a11y-chromium] › ..\..\tests\accessibility\components\c08.spec.ts:20:5 › message/options light 无 serious/critical 无障碍违规 (350ms)
+  ok 187 [a11y-chromium] › ..\..\tests\accessibility\components\c08.spec.ts:20:5 › notification/basic light 无 serious/critical 无障碍违规 (376ms)
+  ok 188 [a11y-chromium] › ..\..\tests\accessibility\components\c08.spec.ts:20:5 › notification/position light 无 serious/critical 无障碍违规 (429ms)
+  ok 189 [a11y-chromium] › ..\..\tests\accessibility\components\c08.spec.ts:20:5 › alert/basic dark 无 serious/critical 无障碍违规 (420ms)
+  ok 190 [a11y-chromium] › ..\..\tests\accessibility\components\c08.spec.ts:20:5 › alert/custom dark 无 serious/critical 无障碍违规 (389ms)
+  ok 191 [a11y-chromium] › ..\..\tests\accessibility\components\c08.spec.ts:20:5 › message/basic dark 无 serious/critical 无障碍违规 (381ms)
+  ok 192 [a11y-chromium] › ..\..\tests\accessibility\components\c08.spec.ts:20:5 › message/options dark 无 serious/critical 无障碍违规 (378ms)
+  ok 193 [a11y-chromium] › ..\..\tests\accessibility\components\c08.spec.ts:20:5 › notification/basic dark 无 serious/critical 无障碍违规 (382ms)
+  ok 194 [a11y-chromium] › ..\..\tests\accessibility\components\c08.spec.ts:20:5 › notification/position dark 无 serious/critical 无障碍违规 (369ms)
+  ok 195 [a11y-chromium] › ..\..\tests\accessibility\components\c08.spec.ts:33:3 › 动态入队 › 消息入队后（role=alert 渲染到宿主）无障碍违规为零 (418ms)
+  ok 196 [a11y-chromium] › ..\..\tests\accessibility\components\c08.spec.ts:40:3 › 动态入队 › 通知入队后（aria-live 象限容器）无障碍违规为零 (412ms)
+  ok 197 [a11y-chromium] › ..\..\tests\accessibility\components\c08.spec.ts:53:5 › 画廊 C08 分片 › 画廊 light 无 serious/critical 无障碍违规 (1.8s)
+  ok 198 [a11y-chromium] › ..\..\tests\accessibility\components\c08.spec.ts:53:5 › 画廊 C08 分片 › 画廊 dark 无 serious/critical 无障碍违规 (2.1s)
+  ok 199 [a11y-chromium] › ..\..\tests\accessibility\components\c09.spec.ts:21:5 › table/basic light 无 serious/critical 无障碍违规 (401ms)
+  ok 200 [a11y-chromium] › ..\..\tests\accessibility\components\c09.spec.ts:21:5 › table/selection light 无 serious/critical 无障碍违规 (458ms)
+  ok 201 [a11y-chromium] › ..\..\tests\accessibility\components\c09.spec.ts:21:5 › table/advanced light 无 serious/critical 无障碍违规 (422ms)
+  ok 202 [a11y-chromium] › ..\..\tests\accessibility\components\c09.spec.ts:21:5 › table/composition light 无 serious/critical 无障碍违规 (402ms)
+  ok 203 [a11y-chromium] › ..\..\tests\accessibility\components\c09.spec.ts:21:5 › pagination/basic light 无 serious/critical 无障碍违规 (376ms)
+  ok 204 [a11y-chromium] › ..\..\tests\accessibility\components\c09.spec.ts:21:5 › pagination/full light 无 serious/critical 无障碍违规 (396ms)
+  ok 205 [a11y-chromium] › ..\..\tests\accessibility\components\c09.spec.ts:21:5 › table/basic dark 无 serious/critical 无障碍违规 (376ms)
+  ok 206 [a11y-chromium] › ..\..\tests\accessibility\components\c09.spec.ts:21:5 › table/selection dark 无 serious/critical 无障碍违规 (378ms)
+  ok 207 [a11y-chromium] › ..\..\tests\accessibility\components\c09.spec.ts:21:5 › table/advanced dark 无 serious/critical 无障碍违规 (381ms)
+  ok 208 [a11y-chromium] › ..\..\tests\accessibility\components\c09.spec.ts:21:5 › table/composition dark 无 serious/critical 无障碍违规 (382ms)
+  ok 209 [a11y-chromium] › ..\..\tests\accessibility\components\c09.spec.ts:21:5 › pagination/basic dark 无 serious/critical 无障碍违规 (367ms)
+  ok 210 [a11y-chromium] › ..\..\tests\accessibility\components\c09.spec.ts:21:5 › pagination/full dark 无 serious/critical 无障碍违规 (386ms)
+  ok 211 [a11y-chromium] › ..\..\tests\accessibility\components\c09.spec.ts:34:5 › 画廊 C09 分片 › 画廊 light 无 serious/critical 无障碍违规 (1.7s)
+  ok 212 [a11y-chromium] › ..\..\tests\accessibility\components\c09.spec.ts:34:5 › 画廊 C09 分片 › 画廊 dark 无 serious/critical 无障碍违规 (1.8s)
+  ok 213 [a11y-chromium] › ..\..\tests\accessibility\components\c10.spec.ts:22:5 › tabs/basic light 无 serious/critical 无障碍违规 (409ms)
+  ok 214 [a11y-chromium] › ..\..\tests\accessibility\components\c10.spec.ts:22:5 › tabs/card light 无 serious/critical 无障碍违规 (388ms)
+  ok 215 [a11y-chromium] › ..\..\tests\accessibility\components\c10.spec.ts:22:5 › tabs/features light 无 serious/critical 无障碍违规 (452ms)
+  ok 216 [a11y-chromium] › ..\..\tests\accessibility\components\c10.spec.ts:22:5 › menu/basic light 无 serious/critical 无障碍违规 (388ms)
+  ok 217 [a11y-chromium] › ..\..\tests\accessibility\components\c10.spec.ts:22:5 › menu/horizontal light 无 serious/critical 无障碍违规 (425ms)
+  ok 218 [a11y-chromium] › ..\..\tests\accessibility\components\c10.spec.ts:22:5 › menu/collapse light 无 serious/critical 无障碍违规 (412ms)
+  ok 219 [a11y-chromium] › ..\..\tests\accessibility\components\c10.spec.ts:22:5 › breadcrumb/basic light 无 serious/critical 无障碍违规 (408ms)
+  ok 220 [a11y-chromium] › ..\..\tests\accessibility\components\c10.spec.ts:22:5 › breadcrumb/custom light 无 serious/critical 无障碍违规 (390ms)
+  ok 221 [a11y-chromium] › ..\..\tests\accessibility\components\c10.spec.ts:22:5 › tabs/basic dark 无 serious/critical 无障碍违规 (378ms)
+  ok 222 [a11y-chromium] › ..\..\tests\accessibility\components\c10.spec.ts:22:5 › tabs/card dark 无 serious/critical 无障碍违规 (368ms)
+  ok 223 [a11y-chromium] › ..\..\tests\accessibility\components\c10.spec.ts:22:5 › tabs/features dark 无 serious/critical 无障碍违规 (376ms)
+  ok 224 [a11y-chromium] › ..\..\tests\accessibility\components\c10.spec.ts:22:5 › menu/basic dark 无 serious/critical 无障碍违规 (344ms)
+  ok 225 [a11y-chromium] › ..\..\tests\accessibility\components\c10.spec.ts:22:5 › menu/horizontal dark 无 serious/critical 无障碍违规 (359ms)
+  ok 226 [a11y-chromium] › ..\..\tests\accessibility\components\c10.spec.ts:22:5 › menu/collapse dark 无 serious/critical 无障碍违规 (341ms)
+  ok 227 [a11y-chromium] › ..\..\tests\accessibility\components\c10.spec.ts:22:5 › breadcrumb/basic dark 无 serious/critical 无障碍违规 (357ms)
+  ok 228 [a11y-chromium] › ..\..\tests\accessibility\components\c10.spec.ts:22:5 › breadcrumb/custom dark 无 serious/critical 无障碍违规 (387ms)
+  ok 229 [a11y-chromium] › ..\..\tests\accessibility\components\c10.spec.ts:32:3 › 动态交互态 › Menu horizontal 子菜单下拉开启后无障碍违规为零 (400ms)
+  ok 230 [a11y-chromium] › ..\..\tests\accessibility\components\c10.spec.ts:40:3 › 动态交互态 › Tabs lazy 面板激活后（tabpanel 关联建立）无障碍违规为零 (400ms)
+  ok 231 [a11y-chromium] › ..\..\tests\accessibility\components\c10.spec.ts:54:5 › 画廊 C10 分片 › 画廊 light 无 serious/critical 无障碍违规 (1.8s)
+  ok 232 [a11y-chromium] › ..\..\tests\accessibility\components\c10.spec.ts:54:5 › 画廊 C10 分片 › 画廊 dark 无 serious/critical 无障碍违规 (1.7s)
+  ok 233 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:20:5 › select/basic light 无 serious/critical 无障碍违规 (480ms)
+  ok 234 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:20:5 › select/multiple light 无 serious/critical 无障碍违规 (404ms)
+  ok 235 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:20:5 › select/filterable light 无 serious/critical 无障碍违规 (377ms)
+  ok 236 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:20:5 › select/form light 无 serious/critical 无障碍违规 (373ms)
+  ok 237 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:20:5 › code-block/basic light 无 serious/critical 无障碍违规 (438ms)
+  ok 238 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:20:5 › code-block/languages light 无 serious/critical 无障碍违规 (428ms)
+  ok 239 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:20:5 › select/basic dark 无 serious/critical 无障碍违规 (401ms)
+  ok 240 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:20:5 › select/multiple dark 无 serious/critical 无障碍违规 (372ms)
+  ok 241 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:20:5 › select/filterable dark 无 serious/critical 无障碍违规 (383ms)
+  ok 242 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:20:5 › select/form dark 无 serious/critical 无障碍违规 (372ms)
+  ok 243 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:20:5 › code-block/basic dark 无 serious/critical 无障碍违规 (426ms)
+  ok 244 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:20:5 › code-block/languages dark 无 serious/critical 无障碍违规 (434ms)
+  ok 245 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:31:5 › 动态交互态 › Select 单选展开态 light 无障碍违规为零 (436ms)
+  ok 246 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:31:5 › 动态交互态 › Select 单选展开态 dark 无障碍违规为零 (477ms)
+  ok 247 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:41:3 › 动态交互态 › Select 搜索过滤态（IME 提交后）无障碍违规为零 (560ms)
+  ok 248 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:50:3 › 动态交互态 › Select 表单错误态（aria-invalid/describedby 接线后）无障碍违规为零 (583ms)
+  ok 249 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:67:5 › 画廊 C11 分片 › 画廊 light 无 serious/critical 无障碍违规 (2.0s)
+  ok 250 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:67:5 › 画廊 C11 分片 › 画廊 dark 无 serious/critical 无障碍违规 (1.8s)
+  ok 251 [a11y-chromium] › ..\..\tests\accessibility\components\e05-state-matrix.spec.ts:20:5 › core/config-provider/state-matrix light 无 serious/critical 无障碍违规 (765ms)
+  ok 252 [a11y-chromium] › ..\..\tests\accessibility\components\e05-state-matrix.spec.ts:20:5 › ai/chat/state-matrix light 无 serious/critical 无障碍违规 (496ms)
+  ok 253 [a11y-chromium] › ..\..\tests\accessibility\components\e05-state-matrix.spec.ts:20:5 › core/config-provider/state-matrix dark 无 serious/critical 无障碍违规 (725ms)
+  ok 254 [a11y-chromium] › ..\..\tests\accessibility\components\e05-state-matrix.spec.ts:20:5 › ai/chat/state-matrix dark 无 serious/critical 无障碍违规 (478ms)
+  ok 255 [a11y-chromium] › ..\..\tests\accessibility\components\gallery.spec.ts:12:1 › 画廊亮色无 serious/critical 无障碍违规 (1.7s)
+  ok 256 [a11y-chromium] › ..\..\tests\accessibility\components\gallery.spec.ts:19:1 › 画廊暗色无 serious/critical 无障碍违规 (1.8s)
+  ok 257 [a11y-chromium] › ..\..\tests\accessibility\components\gallery.spec.ts:26:1 › 主要按钮实心配色对比度满足 WCAG AA (675ms)
+[q04-audit] core/button/basic light serious/critical=0 minor/moderate=[]
+  ok 258 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › button/basic light 无 serious/critical 无障碍违规 (412ms)
+[q04-audit] core/button/group light serious/critical=0 minor/moderate=[]
+  ok 259 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › button/group light 无 serious/critical 无障碍违规 (362ms)
+[q04-audit] core/button/loading light serious/critical=0 minor/moderate=[]
+  ok 260 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › button/loading light 无 serious/critical 无障碍违规 (382ms)
+[q04-audit] core/button/sizes light serious/critical=0 minor/moderate=[]
+  ok 261 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › button/sizes light 无 serious/critical 无障碍违规 (364ms)
+[q04-audit] core/button/variants light serious/critical=0 minor/moderate=[]
+  ok 262 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › button/variants light 无 serious/critical 无障碍违规 (376ms)
+[q04-audit] core/card/basic light serious/critical=0 minor/moderate=[]
+  ok 263 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › card/basic light 无 serious/critical 无障碍违规 (377ms)
+[q04-audit] core/card/slots light serious/critical=0 minor/moderate=[]
+  ok 264 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › card/slots light 无 serious/critical 无障碍违规 (379ms)
+[q04-audit] core/config-provider/basic light serious/critical=0 minor/moderate=[{"id":"heading-order","impact":"moderate","nodes":1}]
+  ok 265 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › config-provider/basic light 无 serious/critical 无障碍违规 (380ms)
+[q04-audit] core/config-provider/dark light serious/critical=0 minor/moderate=[{"id":"heading-order","impact":"moderate","nodes":1}]
+  ok 266 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › config-provider/dark light 无 serious/critical 无障碍违规 (379ms)
+[q04-audit] core/divider/basic light serious/critical=0 minor/moderate=[]
+  ok 267 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › divider/basic light 无 serious/critical 无障碍违规 (363ms)
+[q04-audit] core/empty/basic light serious/critical=0 minor/moderate=[]
+  ok 268 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › empty/basic light 无 serious/critical 无障碍违规 (352ms)
+[q04-audit] core/empty/custom light serious/critical=0 minor/moderate=[]
+  ok 269 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › empty/custom light 无 serious/critical 无障碍违规 (365ms)
+[q04-audit] core/icon/basic light serious/critical=0 minor/moderate=[]
+  ok 270 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › icon/basic light 无 serious/critical 无障碍违规 (370ms)
+[q04-audit] core/result/basic light serious/critical=0 minor/moderate=[]
+  ok 271 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › result/basic light 无 serious/critical 无障碍违规 (357ms)
+[q04-audit] core/result/actions light serious/critical=0 minor/moderate=[]
+  ok 272 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › result/actions light 无 serious/critical 无障碍违规 (380ms)
+[q04-audit] core/skeleton/basic light serious/critical=0 minor/moderate=[]
+  ok 273 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › skeleton/basic light 无 serious/critical 无障碍违规 (388ms)
+[q04-audit] core/skeleton/item light serious/critical=0 minor/moderate=[]
+  ok 274 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › skeleton/item light 无 serious/critical 无障碍违规 (442ms)
+[q04-audit] core/skeleton/toggle light serious/critical=0 minor/moderate=[]
+  ok 275 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › skeleton/toggle light 无 serious/critical 无障碍违规 (409ms)
+[q04-audit] core/avatar/basic light serious/critical=0 minor/moderate=[]
+  ok 276 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › avatar/basic light 无 serious/critical 无障碍违规 (404ms)
+[q04-audit] core/avatar/fallback light serious/critical=0 minor/moderate=[]
+  ok 277 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › avatar/fallback light 无 serious/critical 无障碍违规 (1.7s)
+[q04-audit] core/badge/basic light serious/critical=0 minor/moderate=[]
+  ok 278 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › badge/basic light 无 serious/critical 无障碍违规 (389ms)
+[q04-audit] core/badge/dot light serious/critical=0 minor/moderate=[]
+  ok 279 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › badge/dot light 无 serious/critical 无障碍违规 (390ms)
+[q04-audit] core/badge/max light serious/critical=0 minor/moderate=[]
+  ok 280 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › badge/max light 无 serious/critical 无障碍违规 (364ms)
+[q04-audit] core/progress/basic light serious/critical=0 minor/moderate=[]
+  ok 281 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › progress/basic light 无 serious/critical 无障碍违规 (383ms)
+[q04-audit] core/progress/circle light serious/critical=0 minor/moderate=[]
+  ok 282 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › progress/circle light 无 serious/critical 无障碍违规 (367ms)
+[q04-audit] core/progress/custom light serious/critical=0 minor/moderate=[]
+  ok 283 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › progress/custom light 无 serious/critical 无障碍违规 (405ms)
+[q04-audit] core/tag/basic light serious/critical=0 minor/moderate=[]
+  ok 284 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › tag/basic light 无 serious/critical 无障碍违规 (414ms)
+[q04-audit] core/tag/closable light serious/critical=0 minor/moderate=[]
+  ok 285 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › tag/closable light 无 serious/critical 无障碍违规 (512ms)
+[q04-audit] core/tag/variants light serious/critical=0 minor/moderate=[]
+  ok 286 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › tag/variants light 无 serious/critical 无障碍违规 (420ms)
+[q04-audit] core/button/basic dark serious/critical=0 minor/moderate=[]
+  ok 287 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › button/basic dark 无 serious/critical 无障碍违规 (393ms)
+[q04-audit] core/button/group dark serious/critical=0 minor/moderate=[]
+  ok 288 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › button/group dark 无 serious/critical 无障碍违规 (441ms)
+[q04-audit] core/button/loading dark serious/critical=0 minor/moderate=[]
+  ok 289 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › button/loading dark 无 serious/critical 无障碍违规 (358ms)
+[q04-audit] core/button/sizes dark serious/critical=0 minor/moderate=[]
+  ok 290 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › button/sizes dark 无 serious/critical 无障碍违规 (404ms)
+[q04-audit] core/button/variants dark serious/critical=0 minor/moderate=[]
+  ok 291 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › button/variants dark 无 serious/critical 无障碍违规 (433ms)
+[q04-audit] core/card/basic dark serious/critical=0 minor/moderate=[]
+  ok 292 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › card/basic dark 无 serious/critical 无障碍违规 (398ms)
+[q04-audit] core/card/slots dark serious/critical=0 minor/moderate=[]
+  ok 293 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › card/slots dark 无 serious/critical 无障碍违规 (372ms)
+[q04-audit] core/config-provider/basic dark serious/critical=0 minor/moderate=[{"id":"heading-order","impact":"moderate","nodes":1}]
+  ok 294 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › config-provider/basic dark 无 serious/critical 无障碍违规 (380ms)
+[q04-audit] core/config-provider/dark dark serious/critical=0 minor/moderate=[{"id":"heading-order","impact":"moderate","nodes":1}]
+  ok 295 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › config-provider/dark dark 无 serious/critical 无障碍违规 (356ms)
+[q04-audit] core/divider/basic dark serious/critical=0 minor/moderate=[]
+  ok 296 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › divider/basic dark 无 serious/critical 无障碍违规 (412ms)
+[q04-audit] core/empty/basic dark serious/critical=0 minor/moderate=[]
+  ok 297 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › empty/basic dark 无 serious/critical 无障碍违规 (360ms)
+[q04-audit] core/empty/custom dark serious/critical=0 minor/moderate=[]
+  ok 298 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › empty/custom dark 无 serious/critical 无障碍违规 (396ms)
+[q04-audit] core/icon/basic dark serious/critical=0 minor/moderate=[]
+  ok 299 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › icon/basic dark 无 serious/critical 无障碍违规 (383ms)
+[q04-audit] core/result/basic dark serious/critical=0 minor/moderate=[]
+  ok 300 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › result/basic dark 无 serious/critical 无障碍违规 (372ms)
+[q04-audit] core/result/actions dark serious/critical=0 minor/moderate=[]
+  ok 301 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › result/actions dark 无 serious/critical 无障碍违规 (366ms)
+[q04-audit] core/skeleton/basic dark serious/critical=0 minor/moderate=[]
+  ok 302 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › skeleton/basic dark 无 serious/critical 无障碍违规 (346ms)
+[q04-audit] core/skeleton/item dark serious/critical=0 minor/moderate=[]
+  ok 303 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › skeleton/item dark 无 serious/critical 无障碍违规 (341ms)
+[q04-audit] core/skeleton/toggle dark serious/critical=0 minor/moderate=[]
+  ok 304 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › skeleton/toggle dark 无 serious/critical 无障碍违规 (333ms)
+[q04-audit] core/avatar/basic dark serious/critical=0 minor/moderate=[]
+  ok 305 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › avatar/basic dark 无 serious/critical 无障碍违规 (330ms)
+[q04-audit] core/avatar/fallback dark serious/critical=0 minor/moderate=[]
+  ok 306 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › avatar/fallback dark 无 serious/critical 无障碍违规 (1.7s)
+[q04-audit] core/badge/basic dark serious/critical=0 minor/moderate=[]
+  ok 307 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › badge/basic dark 无 serious/critical 无障碍违规 (375ms)
+[q04-audit] core/badge/dot dark serious/critical=0 minor/moderate=[]
+  ok 308 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › badge/dot dark 无 serious/critical 无障碍违规 (393ms)
+[q04-audit] core/badge/max dark serious/critical=0 minor/moderate=[]
+  ok 309 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › badge/max dark 无 serious/critical 无障碍违规 (393ms)
+[q04-audit] core/progress/basic dark serious/critical=0 minor/moderate=[]
+  ok 310 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › progress/basic dark 无 serious/critical 无障碍违规 (382ms)
+[q04-audit] core/progress/circle dark serious/critical=0 minor/moderate=[]
+  ok 311 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › progress/circle dark 无 serious/critical 无障碍违规 (374ms)
+[q04-audit] core/progress/custom dark serious/critical=0 minor/moderate=[]
+  ok 312 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › progress/custom dark 无 serious/critical 无障碍违规 (348ms)
+[q04-audit] core/tag/basic dark serious/critical=0 minor/moderate=[]
+  ok 313 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › tag/basic dark 无 serious/critical 无障碍违规 (376ms)
+[q04-audit] core/tag/closable dark serious/critical=0 minor/moderate=[]
+  ok 314 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › tag/closable dark 无 serious/critical 无障碍违规 (356ms)
+[q04-audit] core/tag/variants dark serious/critical=0 minor/moderate=[]
+  ok 315 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › tag/variants dark 无 serious/critical 无障碍违规 (366ms)
+  ok 316 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:70:1 › skeleton/toggle 加载完成态 light 无障碍违规为零 (384ms)
+  ok 317 [a11y-chromium] › ..\..\tests\accessibility\components\q04-manual.spec.ts:34:3 › 对比度抽测 light：主按钮文本 4.5:1、正文文本 4.5:1、输入框边界/底色 3:1 (365ms)
+  ok 318 [a11y-chromium] › ..\..\tests\accessibility\components\q04-manual.spec.ts:75:3 › 焦点可见 light：键盘 Tab 聚焦按钮/输入框呈现焦点环 (456ms)
+  ok 319 [a11y-chromium] › ..\..\tests\accessibility\components\q04-manual.spec.ts:108:3 › Dialog light 焦点圈闭与关闭后焦点恢复 (708ms)
+  ok 320 [a11y-chromium] › ..\..\tests\accessibility\components\q04-manual.spec.ts:130:3 › Drawer light 焦点圈闭与关闭后焦点恢复 (475ms)
+  ok 321 [a11y-chromium] › ..\..\tests\accessibility\components\q04-manual.spec.ts:34:3 › 对比度抽测 dark：主按钮文本 4.5:1、正文文本 4.5:1、输入框边界/底色 3:1 (373ms)
+  ok 322 [a11y-chromium] › ..\..\tests\accessibility\components\q04-manual.spec.ts:75:3 › 焦点可见 dark：键盘 Tab 聚焦按钮/输入框呈现焦点环 (442ms)
+  ok 323 [a11y-chromium] › ..\..\tests\accessibility\components\q04-manual.spec.ts:108:3 › Dialog dark 焦点圈闭与关闭后焦点恢复 (740ms)
+  ok 324 [a11y-chromium] › ..\..\tests\accessibility\components\q04-manual.spec.ts:130:3 › Drawer dark 焦点圈闭与关闭后焦点恢复 (426ms)
+  ok 325 [a11y-chromium] › ..\..\tests\accessibility\components\q04-manual.spec.ts:152:1 › FitForm 错误关联：aria-describedby 指向 role=alert 错误文本 (771ms)
+  ok 326 [a11y-chromium] › ..\..\tests\accessibility\components\q04-manual.spec.ts:175:1 › Message live region：role=alert 且关闭按钮具可访问名称 (710ms)
+  ok 327 [a11y-chromium] › ..\..\tests\accessibility\components\q04-manual.spec.ts:189:1 › 可点击图标可访问名称：Tag 关闭图标按钮可命名且键盘可操作 (284ms)
+(node:28680) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+[q04-audit] docs / light serious/critical=0 minor/moderate=[{"id":"landmark-one-main","impact":"moderate","nodes":1},{"id":"region","impact":"moderate","nodes":1}]
+  ok 328 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:89:5 › 文档站 首页 light 无 serious/critical 无障碍违规 (389ms)
+[q04-audit] docs /guide/quick-start.html light serious/critical=0 minor/moderate=[]
+  ok 329 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:89:5 › 文档站 快速开始 light 无 serious/critical 无障碍违规 (564ms)
+[q04-audit] docs /components/ light serious/critical=0 minor/moderate=[]
+  ok 330 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:89:5 › 文档站 基础组件总览 light 无 serious/critical 无障碍违规 (1.1s)
+[q04-audit] docs /components/button.html light serious/critical=0 minor/moderate=[]
+  ok 331 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:89:5 › 文档站 Button 文档页 light 无 serious/critical 无障碍违规 (1.8s)
+[q04-audit] docs /ai/ light serious/critical=0 minor/moderate=[]
+  ok 332 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:89:5 › 文档站 AI 组件总览 light 无 serious/critical 无障碍违规 (590ms)
+[q04-audit] docs /theme/editor.html light serious/critical=0 minor/moderate=[]
+  ok 333 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:89:5 › 文档站 主题编辑器 light 无 serious/critical 无障碍违规 (1.8s)
+[q04-audit] docs /theme/states.html light serious/critical=0 minor/moderate=[]
+  ok 334 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:89:5 › 文档站 组件状态矩阵 light 无 serious/critical 无障碍违规 (1.4s)
+[q04-audit] docs / dark serious/critical=0 minor/moderate=[{"id":"landmark-one-main","impact":"moderate","nodes":1},{"id":"region","impact":"moderate","nodes":1}]
+  ok 335 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:89:5 › 文档站 首页 dark 无 serious/critical 无障碍违规 (386ms)
+[q04-audit] docs /guide/quick-start.html dark serious/critical=0 minor/moderate=[]
+  ok 336 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:89:5 › 文档站 快速开始 dark 无 serious/critical 无障碍违规 (546ms)
+[q04-audit] docs /components/ dark serious/critical=0 minor/moderate=[]
+  ok 337 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:89:5 › 文档站 基础组件总览 dark 无 serious/critical 无障碍违规 (1.2s)
+[q04-audit] docs /components/button.html dark serious/critical=0 minor/moderate=[]
+  ok 338 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:89:5 › 文档站 Button 文档页 dark 无 serious/critical 无障碍违规 (1.9s)
+[q04-audit] docs /ai/ dark serious/critical=0 minor/moderate=[]
+  ok 339 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:89:5 › 文档站 AI 组件总览 dark 无 serious/critical 无障碍违规 (623ms)
+[q04-audit] docs /theme/editor.html dark serious/critical=0 minor/moderate=[]
+  ok 340 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:89:5 › 文档站 主题编辑器 dark 无 serious/critical 无障碍违规 (1.7s)
+[q04-audit] docs /theme/states.html dark serious/critical=0 minor/moderate=[]
+  ok 341 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:89:5 › 文档站 组件状态矩阵 dark 无 serious/critical 无障碍违规 (1.8s)
+  ok 342 [a11y-chromium] › ..\..\tests\accessibility\playground.spec.ts:7:3 › playground light 主题无 serious/critical 无障碍违规 (542ms)
+  ok 343 [a11y-chromium] › ..\..\tests\accessibility\playground.spec.ts:14:3 › playground light 主题标题与背景对比度满足 WCAG AA (268ms)
+  ok 344 [a11y-chromium] › ..\..\tests\accessibility\playground.spec.ts:7:3 › playground dark 主题无 serious/critical 无障碍违规 (528ms)
+  ok 345 [a11y-chromium] › ..\..\tests\accessibility\playground.spec.ts:14:3 › playground dark 主题标题与背景对比度满足 WCAG AA (277ms)
+
+  345 passed (3.6m)
+EXIT[test-a11y]=0
+=== SUMMARY ===
