@@ -20,7 +20,7 @@ const {
   value,
   label = undefined,
   disabled: disabledProp = undefined,
-  readonly = false,
+  readonly: readonlyProp = undefined,
   size: sizeProp = undefined,
   status: statusProp = undefined,
   name: nameProp = undefined,
@@ -42,6 +42,7 @@ const size = computed<FitSize>(
 const disabled = computed(
   () => disabledProp ?? group?.disabled.value ?? formItem?.disabled.value ?? false,
 )
+const readonly = computed(() => readonlyProp ?? formItem?.readonly.value ?? false)
 const status = computed(() => statusProp ?? formItem?.status.value)
 const name = computed(() => group?.name.value ?? nameProp)
 const checked = computed(() => (group ? group.model.value === value : modelValue === value))
@@ -52,7 +53,7 @@ const rootClass = computed(() => [
   {
     'is-checked': checked.value,
     'is-disabled': disabled.value,
-    'is-readonly': readonly,
+    'is-readonly': readonly.value,
     'is-error': status.value === 'error',
     'is-success': status.value === 'success',
     'is-warning': status.value === 'warning',
@@ -65,7 +66,7 @@ const rootClass = computed(() => [
  * 已选中项再触发为 no-op（互斥语义）。
  */
 function onSelect() {
-  if (disabled.value || readonly || checked.value) return
+  if (disabled.value || readonly.value || checked.value) return
   if (group) {
     group.select(value)
   } else {

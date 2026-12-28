@@ -1,0 +1,34 @@
+[WebServer] (node:29040) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:31276) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:4148) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:15500) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] 未选中 e2e 项目，跳过 docs 构建
+
+Running 16 tests using 1 worker
+
+(node:46852) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [visual-chromium] › ..\..\tests\visual\components\c13.spec.ts:23:5 › C13 nested light 基准 (1.8s)
+F:\CodeSpace\FitUI\.worktrees\c13\tests\visual\__snapshots__\visual-chromium\c13-array-light.png is re-generated, writing actual.
+  ok  2 [visual-chromium] › ..\..\tests\visual\components\c13.spec.ts:23:5 › C13 array light 基准 (622ms)
+  ok  3 [visual-chromium] › ..\..\tests\visual\components\c13.spec.ts:23:5 › C13 dynamic-rules light 基准 (336ms)
+  ok  4 [visual-chromium] › ..\..\tests\visual\components\c13.spec.ts:23:5 › C13 dependencies light 基准 (368ms)
+  ok  5 [visual-chromium] › ..\..\tests\visual\components\c13.spec.ts:23:5 › C13 async-race light 基准 (372ms)
+  ok  6 [visual-chromium] › ..\..\tests\visual\components\c13.spec.ts:23:5 › C13 dialog-form light 基准 (371ms)
+  ok  7 [visual-chromium] › ..\..\tests\visual\components\c13.spec.ts:23:5 › C13 drawer-form light 基准 (362ms)
+  ok  8 [visual-chromium] › ..\..\tests\visual\components\c13.spec.ts:23:5 › C13 readonly light 基准 (407ms)
+  ok  9 [visual-chromium] › ..\..\tests\visual\components\c13.spec.ts:23:5 › C13 nested dark 基准 (341ms)
+F:\CodeSpace\FitUI\.worktrees\c13\tests\visual\__snapshots__\visual-chromium\c13-array-dark.png is re-generated, writing actual.
+  ok 10 [visual-chromium] › ..\..\tests\visual\components\c13.spec.ts:23:5 › C13 array dark 基准 (581ms)
+  ok 11 [visual-chromium] › ..\..\tests\visual\components\c13.spec.ts:23:5 › C13 dynamic-rules dark 基准 (366ms)
+  ok 12 [visual-chromium] › ..\..\tests\visual\components\c13.spec.ts:23:5 › C13 dependencies dark 基准 (365ms)
+  ok 13 [visual-chromium] › ..\..\tests\visual\components\c13.spec.ts:23:5 › C13 async-race dark 基准 (346ms)
+  ok 14 [visual-chromium] › ..\..\tests\visual\components\c13.spec.ts:23:5 › C13 dialog-form dark 基准 (359ms)
+  ok 15 [visual-chromium] › ..\..\tests\visual\components\c13.spec.ts:23:5 › C13 drawer-form dark 基准 (351ms)
+  ok 16 [visual-chromium] › ..\..\tests\visual\components\c13.spec.ts:23:5 › C13 readonly dark 基准 (395ms)
+
+  16 passed (11.9s)

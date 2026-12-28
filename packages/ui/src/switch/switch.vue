@@ -9,7 +9,7 @@ import type { FitSwitchProps, FitSwitchValue } from './types'
 const {
   modelValue = undefined,
   disabled: disabledProp = undefined,
-  readonly = false,
+  readonly: readonlyProp = undefined,
   size: sizeProp = undefined,
   status: statusProp = undefined,
   loading = false,
@@ -30,13 +30,14 @@ const config = hasInjectionContext() ? inject(CONFIG_CONTEXT_KEY, null) : null
 // 生效值优先级：显式 props > FormItem > ConfigProvider（仅 size）> 组件默认
 const size = computed<FitSize>(() => sizeProp ?? formItem?.size.value ?? config?.size.value ?? 'md')
 const disabled = computed(() => disabledProp ?? formItem?.disabled.value ?? false)
+const readonly = computed(() => readonlyProp ?? formItem?.readonly.value ?? false)
 const status = computed(() => statusProp ?? formItem?.status.value)
 const checked = computed(() => modelValue === (activeValue ?? true))
 
 /** beforeChange 异步等待期（与 loading 同样阻断并显示 spinner）。 */
 const pending = ref(false)
 const busy = computed(() => loading || pending.value)
-const blocked = computed(() => disabled.value || readonly || busy.value)
+const blocked = computed(() => disabled.value || readonly.value || busy.value)
 
 // 卸载后丢弃未决的 beforeChange 结果（异步任务清理）
 let active = true
@@ -81,7 +82,7 @@ const rootClass = computed(() => [
   {
     'is-checked': checked.value,
     'is-disabled': disabled.value,
-    'is-readonly': readonly,
+    'is-readonly': readonly.value,
     'is-loading': busy.value,
     'is-error': status.value === 'error',
     'is-success': status.value === 'success',

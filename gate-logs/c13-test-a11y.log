@@ -1,0 +1,585 @@
+
+> fitui@ test:a11y F:\CodeSpace\FitUI\.worktrees\c13
+> pnpm --filter @fit-internal/testing exec playwright test --config=../../playwright.config.ts --project=a11y-chromium
+
+[WebServer] (node:13956) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:3396) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:23012) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:24100) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] 未选中 e2e 项目，跳过 docs 构建
+
+Running 411 tests using 1 worker
+
+(node:25808) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok   1 [a11y-chromium] › ..\..\tests\accessibility\ai\ai.spec.ts:15:3 › full-chat light 动态四态（streaming/cancelled/error/completed）无 serious/critical 违规 (3.7s)
+  ok   2 [a11y-chromium] › ..\..\tests\accessibility\ai\ai.spec.ts:15:3 › full-chat dark 动态四态（streaming/cancelled/error/completed）无 serious/critical 违规 (2.4s)
+  ok   3 [a11y-chromium] › ..\..\tests\accessibility\ai\ai.spec.ts:48:1 › full-chat：live region 语义、输入 label 关联与提示词键盘可达 (764ms)
+  ok   4 [a11y-chromium] › ..\..\tests\accessibility\ai\ai.spec.ts:86:5 › 画廊 AI 分片 › 画廊 AI 分片 light 无 serious/critical 无障碍违规 (1.2s)
+  ok   5 [a11y-chromium] › ..\..\tests\accessibility\ai\ai.spec.ts:86:5 › 画廊 AI 分片 › 画廊 AI 分片 dark 无 serious/critical 无障碍违规 (1.2s)
+  ok   6 [a11y-chromium] › ..\..\tests\accessibility\components\a01.spec.ts:20:5 › markdown/basic light 无 serious/critical 无障碍违规 (447ms)
+  ok   7 [a11y-chromium] › ..\..\tests\accessibility\components\a01.spec.ts:20:5 › markdown/code light 无 serious/critical 无障碍违规 (723ms)
+  ok   8 [a11y-chromium] › ..\..\tests\accessibility\components\a01.spec.ts:20:5 › markdown/security light 无 serious/critical 无障碍违规 (447ms)
+  ok   9 [a11y-chromium] › ..\..\tests\accessibility\components\a01.spec.ts:20:5 › bubble/roles light 无 serious/critical 无障碍违规 (417ms)
+  ok  10 [a11y-chromium] › ..\..\tests\accessibility\components\a01.spec.ts:20:5 › bubble/slots light 无 serious/critical 无障碍违规 (546ms)
+  ok  11 [a11y-chromium] › ..\..\tests\accessibility\components\a01.spec.ts:20:5 › markdown/basic dark 无 serious/critical 无障碍违规 (508ms)
+  ok  12 [a11y-chromium] › ..\..\tests\accessibility\components\a01.spec.ts:20:5 › markdown/code dark 无 serious/critical 无障碍违规 (656ms)
+  ok  13 [a11y-chromium] › ..\..\tests\accessibility\components\a01.spec.ts:20:5 › markdown/security dark 无 serious/critical 无障碍违规 (406ms)
+  ok  14 [a11y-chromium] › ..\..\tests\accessibility\components\a01.spec.ts:20:5 › bubble/roles dark 无 serious/critical 无障碍违规 (445ms)
+  ok  15 [a11y-chromium] › ..\..\tests\accessibility\components\a01.spec.ts:20:5 › bubble/slots dark 无 serious/critical 无障碍违规 (384ms)
+  ok  16 [a11y-chromium] › ..\..\tests\accessibility\components\a01.spec.ts:36:3 › 动态交互态 › Bubble 流式完成态 light 无障碍违规为零 (2.2s)
+  ok  17 [a11y-chromium] › ..\..\tests\accessibility\components\a01.spec.ts:44:3 › 动态交互态 › Bubble 失败态 dark 无障碍违规为零 (1.7s)
+  ok  18 [a11y-chromium] › ..\..\tests\accessibility\components\a01.spec.ts:57:5 › 画廊 A01 分片 › 画廊 light 无 serious/critical 无障碍违规 (1.7s)
+  ok  19 [a11y-chromium] › ..\..\tests\accessibility\components\a01.spec.ts:57:5 › 画廊 A01 分片 › 画廊 dark 无 serious/critical 无障碍违规 (1.8s)
+  ok  20 [a11y-chromium] › ..\..\tests\accessibility\components\a02.spec.ts:18:5 › sender/basic light 无 serious/critical 无障碍违规 (391ms)
+  ok  21 [a11y-chromium] › ..\..\tests\accessibility\components\a02.spec.ts:18:5 › sender/conversation light 无 serious/critical 无障碍违规 (353ms)
+  ok  22 [a11y-chromium] › ..\..\tests\accessibility\components\a02.spec.ts:18:5 › prompts/basic light 无 serious/critical 无障碍违规 (386ms)
+  ok  23 [a11y-chromium] › ..\..\tests\accessibility\components\a02.spec.ts:18:5 › prompts/groups light 无 serious/critical 无障碍违规 (346ms)
+  ok  24 [a11y-chromium] › ..\..\tests\accessibility\components\a02.spec.ts:18:5 › sender/basic dark 无 serious/critical 无障碍违规 (379ms)
+  ok  25 [a11y-chromium] › ..\..\tests\accessibility\components\a02.spec.ts:18:5 › sender/conversation dark 无 serious/critical 无障碍违规 (336ms)
+  ok  26 [a11y-chromium] › ..\..\tests\accessibility\components\a02.spec.ts:18:5 › prompts/basic dark 无 serious/critical 无障碍违规 (350ms)
+  ok  27 [a11y-chromium] › ..\..\tests\accessibility\components\a02.spec.ts:18:5 › prompts/groups dark 无 serious/critical 无障碍违规 (353ms)
+  ok  28 [a11y-chromium] › ..\..\tests\accessibility\components\a02.spec.ts:26:1 › Sender 生成态（停止按钮 + role=status 播报）无障碍违规为零 (367ms)
+  ok  29 [a11y-chromium] › ..\..\tests\accessibility\components\a02.spec.ts:40:5 › 画廊 A02 分片 › 画廊 light 无 serious/critical 无障碍违规 (1.7s)
+  ok  30 [a11y-chromium] › ..\..\tests\accessibility\components\a02.spec.ts:40:5 › 画廊 A02 分片 › 画廊 dark 无 serious/critical 无障碍违规 (1.6s)
+  ok  31 [a11y-chromium] › ..\..\tests\accessibility\components\a03.spec.ts:19:5 › bubble-list/basic light 无 serious/critical 无障碍违规 (408ms)
+  ok  32 [a11y-chromium] › ..\..\tests\accessibility\components\a03.spec.ts:19:5 › bubble-list/follow light 无 serious/critical 无障碍违规 (422ms)
+  ok  33 [a11y-chromium] › ..\..\tests\accessibility\components\a03.spec.ts:19:5 › chat/basic light 无 serious/critical 无障碍违规 (359ms)
+  ok  34 [a11y-chromium] › ..\..\tests\accessibility\components\a03.spec.ts:19:5 › chat/full-chat light 无 serious/critical 无障碍违规 (373ms)
+  ok  35 [a11y-chromium] › ..\..\tests\accessibility\components\a03.spec.ts:19:5 › bubble-list/basic dark 无 serious/critical 无障碍违规 (403ms)
+  ok  36 [a11y-chromium] › ..\..\tests\accessibility\components\a03.spec.ts:19:5 › bubble-list/follow dark 无 serious/critical 无障碍违规 (422ms)
+  ok  37 [a11y-chromium] › ..\..\tests\accessibility\components\a03.spec.ts:19:5 › chat/basic dark 无 serious/critical 无障碍违规 (349ms)
+  ok  38 [a11y-chromium] › ..\..\tests\accessibility\components\a03.spec.ts:19:5 › chat/full-chat dark 无 serious/critical 无障碍违规 (367ms)
+  ok  39 [a11y-chromium] › ..\..\tests\accessibility\components\a03.spec.ts:27:1 › BubbleList live region 语义：role=log + aria-live=polite + 键盘可达 (501ms)
+  ok  40 [a11y-chromium] › ..\..\tests\accessibility\components\a03.spec.ts:50:5 › 画廊 A03 分片 › 画廊 light 无 serious/critical 无障碍违规 (1.6s)
+  ok  41 [a11y-chromium] › ..\..\tests\accessibility\components\a03.spec.ts:50:5 › 画廊 A03 分片 › 画廊 dark 无 serious/critical 无障碍违规 (1.6s)
+  ok  42 [a11y-chromium] › ..\..\tests\accessibility\components\b01.spec.ts:17:5 › date-picker/basic light 无 serious/critical 无障碍违规 (349ms)
+  ok  43 [a11y-chromium] › ..\..\tests\accessibility\components\b01.spec.ts:17:5 › date-picker/features light 无 serious/critical 无障碍违规 (373ms)
+  ok  44 [a11y-chromium] › ..\..\tests\accessibility\components\b01.spec.ts:17:5 › date-picker/states light 无 serious/critical 无障碍违规 (431ms)
+  ok  45 [a11y-chromium] › ..\..\tests\accessibility\components\b01.spec.ts:17:5 › date-picker/basic dark 无 serious/critical 无障碍违规 (396ms)
+  ok  46 [a11y-chromium] › ..\..\tests\accessibility\components\b01.spec.ts:17:5 › date-picker/features dark 无 serious/critical 无障碍违规 (410ms)
+  ok  47 [a11y-chromium] › ..\..\tests\accessibility\components\b01.spec.ts:17:5 › date-picker/states dark 无 serious/critical 无障碍违规 (451ms)
+  ok  48 [a11y-chromium] › ..\..\tests\accessibility\components\b01.spec.ts:27:5 › 动态交互态 › DatePicker 日历展开态 light 无障碍违规为零 (476ms)
+  ok  49 [a11y-chromium] › ..\..\tests\accessibility\components\b01.spec.ts:35:5 › 动态交互态 › DatePicker 快捷选择展开态 light 无障碍违规为零 (485ms)
+  ok  50 [a11y-chromium] › ..\..\tests\accessibility\components\b01.spec.ts:27:5 › 动态交互态 › DatePicker 日历展开态 dark 无障碍违规为零 (474ms)
+  ok  51 [a11y-chromium] › ..\..\tests\accessibility\components\b01.spec.ts:35:5 › 动态交互态 › DatePicker 快捷选择展开态 dark 无障碍违规为零 (495ms)
+  ok  52 [a11y-chromium] › ..\..\tests\accessibility\components\b01.spec.ts:44:3 › 动态交互态 › DatePicker 表单错误态无障碍违规为零 (484ms)
+  ok  53 [a11y-chromium] › ..\..\tests\accessibility\components\b02.spec.ts:17:5 › date-range-picker/basic light 无 serious/critical 无障碍违规 (382ms)
+  ok  54 [a11y-chromium] › ..\..\tests\accessibility\components\b02.spec.ts:17:5 › date-range-picker/features light 无 serious/critical 无障碍违规 (411ms)
+  ok  55 [a11y-chromium] › ..\..\tests\accessibility\components\b02.spec.ts:17:5 › date-range-picker/states light 无 serious/critical 无障碍违规 (534ms)
+  ok  56 [a11y-chromium] › ..\..\tests\accessibility\components\b02.spec.ts:17:5 › date-range-picker/basic dark 无 serious/critical 无障碍违规 (384ms)
+  ok  57 [a11y-chromium] › ..\..\tests\accessibility\components\b02.spec.ts:17:5 › date-range-picker/features dark 无 serious/critical 无障碍违规 (458ms)
+  ok  58 [a11y-chromium] › ..\..\tests\accessibility\components\b02.spec.ts:17:5 › date-range-picker/states dark 无 serious/critical 无障碍违规 (527ms)
+  ok  59 [a11y-chromium] › ..\..\tests\accessibility\components\b02.spec.ts:27:5 › 动态交互态 › DateRangePicker 双面板展开态 light 无障碍违规为零 (564ms)
+  ok  60 [a11y-chromium] › ..\..\tests\accessibility\components\b02.spec.ts:38:5 › 动态交互态 › DateRangePicker 快捷范围展开态 light 无障碍违规为零 (607ms)
+  ok  61 [a11y-chromium] › ..\..\tests\accessibility\components\b02.spec.ts:49:5 › 动态交互态 › DateRangePicker 草稿选择态 light 无障碍违规为零 (578ms)
+  ok  62 [a11y-chromium] › ..\..\tests\accessibility\components\b02.spec.ts:27:5 › 动态交互态 › DateRangePicker 双面板展开态 dark 无障碍违规为零 (538ms)
+  ok  63 [a11y-chromium] › ..\..\tests\accessibility\components\b02.spec.ts:38:5 › 动态交互态 › DateRangePicker 快捷范围展开态 dark 无障碍违规为零 (558ms)
+  ok  64 [a11y-chromium] › ..\..\tests\accessibility\components\b02.spec.ts:49:5 › 动态交互态 › DateRangePicker 草稿选择态 dark 无障碍违规为零 (584ms)
+  ok  65 [a11y-chromium] › ..\..\tests\accessibility\components\b02.spec.ts:68:3 › 动态交互态 › DateRangePicker 表单错误态无障碍违规为零 (537ms)
+  ok  66 [a11y-chromium] › ..\..\tests\accessibility\components\b03.spec.ts:17:5 › time-picker/basic light 无 serious/critical 无障碍违规 (420ms)
+  ok  67 [a11y-chromium] › ..\..\tests\accessibility\components\b03.spec.ts:17:5 › time-picker/features light 无 serious/critical 无障碍违规 (412ms)
+  ok  68 [a11y-chromium] › ..\..\tests\accessibility\components\b03.spec.ts:17:5 › time-picker/states light 无 serious/critical 无障碍违规 (554ms)
+  ok  69 [a11y-chromium] › ..\..\tests\accessibility\components\b03.spec.ts:17:5 › time-picker/basic dark 无 serious/critical 无障碍违规 (375ms)
+  ok  70 [a11y-chromium] › ..\..\tests\accessibility\components\b03.spec.ts:17:5 › time-picker/features dark 无 serious/critical 无障碍违规 (419ms)
+  ok  71 [a11y-chromium] › ..\..\tests\accessibility\components\b03.spec.ts:17:5 › time-picker/states dark 无 serious/critical 无障碍违规 (558ms)
+  ok  72 [a11y-chromium] › ..\..\tests\accessibility\components\b03.spec.ts:27:5 › 动态交互态 › TimePicker 三列浮层展开态 light 无障碍违规为零 (569ms)
+  ok  73 [a11y-chromium] › ..\..\tests\accessibility\components\b03.spec.ts:35:5 › 动态交互态 › TimePicker 步长浮层展开态 light 无障碍违规为零 (497ms)
+  ok  74 [a11y-chromium] › ..\..\tests\accessibility\components\b03.spec.ts:27:5 › 动态交互态 › TimePicker 三列浮层展开态 dark 无障碍违规为零 (547ms)
+  ok  75 [a11y-chromium] › ..\..\tests\accessibility\components\b03.spec.ts:35:5 › 动态交互态 › TimePicker 步长浮层展开态 dark 无障碍违规为零 (477ms)
+  ok  76 [a11y-chromium] › ..\..\tests\accessibility\components\b03.spec.ts:44:3 › 动态交互态 › TimePicker 表单错误态无障碍违规为零 (621ms)
+  ok  77 [a11y-chromium] › ..\..\tests\accessibility\components\b04.spec.ts:17:5 › upload/basic light 无 serious/critical 无障碍违规 (349ms)
+  ok  78 [a11y-chromium] › ..\..\tests\accessibility\components\b04.spec.ts:17:5 › upload/features light 无 serious/critical 无障碍违规 (396ms)
+  ok  79 [a11y-chromium] › ..\..\tests\accessibility\components\b04.spec.ts:17:5 › upload/states light 无 serious/critical 无障碍违规 (475ms)
+  ok  80 [a11y-chromium] › ..\..\tests\accessibility\components\b04.spec.ts:17:5 › upload/basic dark 无 serious/critical 无障碍违规 (327ms)
+  ok  81 [a11y-chromium] › ..\..\tests\accessibility\components\b04.spec.ts:17:5 › upload/features dark 无 serious/critical 无障碍违规 (344ms)
+  ok  82 [a11y-chromium] › ..\..\tests\accessibility\components\b04.spec.ts:17:5 › upload/states dark 无 serious/critical 无障碍违规 (422ms)
+  ok  83 [a11y-chromium] › ..\..\tests\accessibility\components\b04.spec.ts:27:5 › 动态交互态 › Upload 表单错误态 light 无障碍违规为零 (471ms)
+  ok  84 [a11y-chromium] › ..\..\tests\accessibility\components\b04.spec.ts:35:5 › 动态交互态 › Upload 拒绝提示态 light 无障碍违规为零 (342ms)
+  ok  85 [a11y-chromium] › ..\..\tests\accessibility\components\b04.spec.ts:27:5 › 动态交互态 › Upload 表单错误态 dark 无障碍违规为零 (436ms)
+  ok  86 [a11y-chromium] › ..\..\tests\accessibility\components\b04.spec.ts:35:5 › 动态交互态 › Upload 拒绝提示态 dark 无障碍违规为零 (354ms)
+  ok  87 [a11y-chromium] › ..\..\tests\accessibility\components\b05.spec.ts:17:5 › space/basic light 无 serious/critical 无障碍违规 (338ms)
+  ok  88 [a11y-chromium] › ..\..\tests\accessibility\components\b05.spec.ts:17:5 › space/features light 无 serious/critical 无障碍违规 (384ms)
+  ok  89 [a11y-chromium] › ..\..\tests\accessibility\components\b05.spec.ts:17:5 › space/states light 无 serious/critical 无障碍违规 (371ms)
+  ok  90 [a11y-chromium] › ..\..\tests\accessibility\components\b05.spec.ts:17:5 › space/basic dark 无 serious/critical 无障碍违规 (317ms)
+  ok  91 [a11y-chromium] › ..\..\tests\accessibility\components\b05.spec.ts:17:5 › space/features dark 无 serious/critical 无障碍违规 (372ms)
+  ok  92 [a11y-chromium] › ..\..\tests\accessibility\components\b05.spec.ts:17:5 › space/states dark 无 serious/critical 无障碍违规 (348ms)
+  ok  93 [a11y-chromium] › ..\..\tests\accessibility\components\b05.spec.ts:27:5 › 动态交互态 › Space 条件渲染隐藏中间项 light 无障碍违规为零 (382ms)
+  ok  94 [a11y-chromium] › ..\..\tests\accessibility\components\b05.spec.ts:27:5 › 动态交互态 › Space 条件渲染隐藏中间项 dark 无障碍违规为零 (408ms)
+  ok  95 [a11y-chromium] › ..\..\tests\accessibility\components\b06.spec.ts:17:5 › grid/basic light 无 serious/critical 无障碍违规 (375ms)
+  ok  96 [a11y-chromium] › ..\..\tests\accessibility\components\b06.spec.ts:17:5 › grid/features light 无 serious/critical 无障碍违规 (365ms)
+  ok  97 [a11y-chromium] › ..\..\tests\accessibility\components\b06.spec.ts:17:5 › grid/states light 无 serious/critical 无障碍违规 (345ms)
+  ok  98 [a11y-chromium] › ..\..\tests\accessibility\components\b06.spec.ts:17:5 › grid/basic dark 无 serious/critical 无障碍违规 (331ms)
+  ok  99 [a11y-chromium] › ..\..\tests\accessibility\components\b06.spec.ts:17:5 › grid/features dark 无 serious/critical 无障碍违规 (363ms)
+  ok 100 [a11y-chromium] › ..\..\tests\accessibility\components\b06.spec.ts:17:5 › grid/states dark 无 serious/critical 无障碍违规 (339ms)
+  ok 101 [a11y-chromium] › ..\..\tests\accessibility\components\b06.spec.ts:27:5 › 动态交互态 › Grid 条件渲染隐藏中间项 light 无障碍违规为零 (377ms)
+  ok 102 [a11y-chromium] › ..\..\tests\accessibility\components\b06.spec.ts:27:5 › 动态交互态 › Grid 条件渲染隐藏中间项 dark 无障碍违规为零 (393ms)
+  ok 103 [a11y-chromium] › ..\..\tests\accessibility\components\c02.spec.ts:11:3 › C02 展示组件亮色 axe 零 serious/critical (992ms)
+  ok 104 [a11y-chromium] › ..\..\tests\accessibility\components\c02.spec.ts:11:3 › C02 展示组件暗色 axe 零 serious/critical (971ms)
+  ok 105 [a11y-chromium] › ..\..\tests\accessibility\components\c03.spec.ts:12:1 › C03 亮色无 serious/critical 无障碍违规 (1.6s)
+  ok 106 [a11y-chromium] › ..\..\tests\accessibility\components\c03.spec.ts:18:1 › C03 暗色无 serious/critical 无障碍违规 (1.6s)
+  ok 107 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:20:5 › checkbox/basic light 无 serious/critical 无障碍违规 (404ms)
+  ok 108 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:20:5 › checkbox/group light 无 serious/critical 无障碍违规 (387ms)
+  ok 109 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:20:5 › checkbox/indeterminate light 无 serious/critical 无障碍违规 (355ms)
+  ok 110 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:20:5 › radio/basic light 无 serious/critical 无障碍违规 (360ms)
+  ok 111 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:20:5 › radio/group light 无 serious/critical 无障碍违规 (359ms)
+  ok 112 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:20:5 › switch/basic light 无 serious/critical 无障碍违规 (360ms)
+  ok 113 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:20:5 › switch/features light 无 serious/critical 无障碍违规 (343ms)
+  ok 114 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:20:5 › form/basic light 无 serious/critical 无障碍违规 (346ms)
+  ok 115 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:20:5 › form/validate light 无 serious/critical 无障碍违规 (331ms)
+  ok 116 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:20:5 › form/async-validate light 无 serious/critical 无障碍违规 (351ms)
+  ok 117 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:20:5 › form/reset light 无 serious/critical 无障碍违规 (379ms)
+  ok 118 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:20:5 › checkbox/basic dark 无 serious/critical 无障碍违规 (361ms)
+  ok 119 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:20:5 › checkbox/group dark 无 serious/critical 无障碍违规 (369ms)
+  ok 120 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:20:5 › checkbox/indeterminate dark 无 serious/critical 无障碍违规 (344ms)
+  ok 121 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:20:5 › radio/basic dark 无 serious/critical 无障碍违规 (354ms)
+  ok 122 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:20:5 › radio/group dark 无 serious/critical 无障碍违规 (351ms)
+  ok 123 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:20:5 › switch/basic dark 无 serious/critical 无障碍违规 (352ms)
+  ok 124 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:20:5 › switch/features dark 无 serious/critical 无障碍违规 (345ms)
+  ok 125 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:20:5 › form/basic dark 无 serious/critical 无障碍违规 (335ms)
+  ok 126 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:20:5 › form/validate dark 无 serious/critical 无障碍违规 (334ms)
+  ok 127 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:20:5 › form/async-validate dark 无 serious/critical 无障碍违规 (344ms)
+  ok 128 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:20:5 › form/reset dark 无 serious/critical 无障碍违规 (342ms)
+  ok 129 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:28:1 › 表单错误态（role=alert 提示渲染后）无障碍违规为零 (371ms)
+  ok 130 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:40:5 › 画廊 C04 分片 › 画廊 light 无 serious/critical 无障碍违规 (1.6s)
+  ok 131 [a11y-chromium] › ..\..\tests\accessibility\components\c04.spec.ts:40:5 › 画廊 C04 分片 › 画廊 dark 无 serious/critical 无障碍违规 (1.6s)
+  ok 132 [a11y-chromium] › ..\..\tests\accessibility\components\c05.spec.ts:22:5 › input/basic light 无 serious/critical 无障碍违规 (344ms)
+  ok 133 [a11y-chromium] › ..\..\tests\accessibility\components\c05.spec.ts:22:5 › input/features light 无 serious/critical 无障碍违规 (360ms)
+  ok 134 [a11y-chromium] › ..\..\tests\accessibility\components\c05.spec.ts:22:5 › input/form light 无 serious/critical 无障碍违规 (341ms)
+  ok 135 [a11y-chromium] › ..\..\tests\accessibility\components\c05.spec.ts:22:5 › input-number/basic light 无 serious/critical 无障碍违规 (375ms)
+  ok 136 [a11y-chromium] › ..\..\tests\accessibility\components\c05.spec.ts:22:5 › input-number/form light 无 serious/critical 无障碍违规 (335ms)
+  ok 137 [a11y-chromium] › ..\..\tests\accessibility\components\c05.spec.ts:22:5 › textarea/basic light 无 serious/critical 无障碍违规 (357ms)
+  ok 138 [a11y-chromium] › ..\..\tests\accessibility\components\c05.spec.ts:22:5 › textarea/autosize light 无 serious/critical 无障碍违规 (343ms)
+  ok 139 [a11y-chromium] › ..\..\tests\accessibility\components\c05.spec.ts:22:5 › textarea/form light 无 serious/critical 无障碍违规 (336ms)
+  ok 140 [a11y-chromium] › ..\..\tests\accessibility\components\c05.spec.ts:22:5 › input/basic dark 无 serious/critical 无障碍违规 (330ms)
+  ok 141 [a11y-chromium] › ..\..\tests\accessibility\components\c05.spec.ts:22:5 › input/features dark 无 serious/critical 无障碍违规 (339ms)
+  ok 142 [a11y-chromium] › ..\..\tests\accessibility\components\c05.spec.ts:22:5 › input/form dark 无 serious/critical 无障碍违规 (334ms)
+  ok 143 [a11y-chromium] › ..\..\tests\accessibility\components\c05.spec.ts:22:5 › input-number/basic dark 无 serious/critical 无障碍违规 (373ms)
+  ok 144 [a11y-chromium] › ..\..\tests\accessibility\components\c05.spec.ts:22:5 › input-number/form dark 无 serious/critical 无障碍违规 (331ms)
+  ok 145 [a11y-chromium] › ..\..\tests\accessibility\components\c05.spec.ts:22:5 › textarea/basic dark 无 serious/critical 无障碍违规 (339ms)
+  ok 146 [a11y-chromium] › ..\..\tests\accessibility\components\c05.spec.ts:22:5 › textarea/autosize dark 无 serious/critical 无障碍违规 (341ms)
+  ok 147 [a11y-chromium] › ..\..\tests\accessibility\components\c05.spec.ts:22:5 › textarea/form dark 无 serious/critical 无障碍违规 (332ms)
+  ok 148 [a11y-chromium] › ..\..\tests\accessibility\components\c05.spec.ts:30:1 › 输入表单错误态（role=alert 提示渲染后）无障碍违规为零 (349ms)
+  ok 149 [a11y-chromium] › ..\..\tests\accessibility\components\c05.spec.ts:44:5 › 画廊 C05 分片 › 画廊 light 无 serious/critical 无障碍违规 (1.6s)
+  ok 150 [a11y-chromium] › ..\..\tests\accessibility\components\c05.spec.ts:44:5 › 画廊 C05 分片 › 画廊 dark 无 serious/critical 无障碍违规 (1.6s)
+  ok 151 [a11y-chromium] › ..\..\tests\accessibility\components\c06.spec.ts:23:5 › dialog/basic light 无 serious/critical 无障碍违规 (348ms)
+  ok 152 [a11y-chromium] › ..\..\tests\accessibility\components\c06.spec.ts:23:5 › dialog/nested light 无 serious/critical 无障碍违规 (356ms)
+  ok 153 [a11y-chromium] › ..\..\tests\accessibility\components\c06.spec.ts:23:5 › dialog/custom light 无 serious/critical 无障碍违规 (342ms)
+  ok 154 [a11y-chromium] › ..\..\tests\accessibility\components\c06.spec.ts:23:5 › drawer/basic light 无 serious/critical 无障碍违规 (333ms)
+  ok 155 [a11y-chromium] › ..\..\tests\accessibility\components\c06.spec.ts:23:5 › drawer/directions light 无 serious/critical 无障碍违规 (345ms)
+  ok 156 [a11y-chromium] › ..\..\tests\accessibility\components\c06.spec.ts:23:5 › loading/basic light 无 serious/critical 无障碍违规 (364ms)
+  ok 157 [a11y-chromium] › ..\..\tests\accessibility\components\c06.spec.ts:23:5 › loading/directive light 无 serious/critical 无障碍违规 (327ms)
+  ok 158 [a11y-chromium] › ..\..\tests\accessibility\components\c06.spec.ts:31:3 › Dialog 打开态 light（aria-modal）无障碍违规为零 (370ms)
+  ok 159 [a11y-chromium] › ..\..\tests\accessibility\components\c06.spec.ts:39:3 › Drawer 打开态 light（aria-modal）无障碍违规为零 (364ms)
+  ok 160 [a11y-chromium] › ..\..\tests\accessibility\components\c06.spec.ts:23:5 › dialog/basic dark 无 serious/critical 无障碍违规 (329ms)
+  ok 161 [a11y-chromium] › ..\..\tests\accessibility\components\c06.spec.ts:23:5 › dialog/nested dark 无 serious/critical 无障碍违规 (335ms)
+  ok 162 [a11y-chromium] › ..\..\tests\accessibility\components\c06.spec.ts:23:5 › dialog/custom dark 无 serious/critical 无障碍违规 (344ms)
+  ok 163 [a11y-chromium] › ..\..\tests\accessibility\components\c06.spec.ts:23:5 › drawer/basic dark 无 serious/critical 无障碍违规 (330ms)
+  ok 164 [a11y-chromium] › ..\..\tests\accessibility\components\c06.spec.ts:23:5 › drawer/directions dark 无 serious/critical 无障碍违规 (361ms)
+  ok 165 [a11y-chromium] › ..\..\tests\accessibility\components\c06.spec.ts:23:5 › loading/basic dark 无 serious/critical 无障碍违规 (362ms)
+  ok 166 [a11y-chromium] › ..\..\tests\accessibility\components\c06.spec.ts:23:5 › loading/directive dark 无 serious/critical 无障碍违规 (340ms)
+  ok 167 [a11y-chromium] › ..\..\tests\accessibility\components\c06.spec.ts:31:3 › Dialog 打开态 dark（aria-modal）无障碍违规为零 (370ms)
+  ok 168 [a11y-chromium] › ..\..\tests\accessibility\components\c06.spec.ts:39:3 › Drawer 打开态 dark（aria-modal）无障碍违规为零 (360ms)
+  ok 169 [a11y-chromium] › ..\..\tests\accessibility\components\c06.spec.ts:48:1 › 嵌套暗色浮层打开态（三层叠加）无障碍违规为零 (473ms)
+  ok 170 [a11y-chromium] › ..\..\tests\accessibility\components\c06.spec.ts:65:5 › 画廊 C06 分片 › 画廊 light 无 serious/critical 无障碍违规 (1.7s)
+  ok 171 [a11y-chromium] › ..\..\tests\accessibility\components\c06.spec.ts:65:5 › 画廊 C06 分片 › 画廊 dark 无 serious/critical 无障碍违规 (1.7s)
+  ok 172 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:25:5 › tooltip/basic light 无 serious/critical 无障碍违规 (367ms)
+  ok 173 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:25:5 › tooltip/placement light 无 serious/critical 无障碍违规 (431ms)
+  ok 174 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:25:5 › tooltip/edge light 无 serious/critical 无障碍违规 (401ms)
+  ok 175 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:25:5 › popover/basic light 无 serious/critical 无障碍违规 (382ms)
+  ok 176 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:25:5 › popover/trigger light 无 serious/critical 无障碍违规 (397ms)
+  ok 177 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:25:5 › popover/nested light 无 serious/critical 无障碍违规 (410ms)
+  ok 178 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:25:5 › dropdown/basic light 无 serious/critical 无障碍违规 (421ms)
+  ok 179 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:25:5 › dropdown/keyboard light 无 serious/critical 无障碍违规 (417ms)
+  ok 180 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:25:5 › dropdown/hover light 无 serious/critical 无障碍违规 (388ms)
+  ok 181 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:33:3 › Tooltip 打开态 light（role=tooltip + aria-describedby）无障碍违规为零 (500ms)
+  ok 182 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:43:3 › Popover 打开态 light（role=dialog + aria-labelledby）无障碍违规为零 (436ms)
+  ok 183 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:53:3 › Dropdown 打开态 light（role=menu/menuitem）无障碍违规为零 (473ms)
+  ok 184 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:25:5 › tooltip/basic dark 无 serious/critical 无障碍违规 (404ms)
+  ok 185 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:25:5 › tooltip/placement dark 无 serious/critical 无障碍违规 (401ms)
+  ok 186 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:25:5 › tooltip/edge dark 无 serious/critical 无障碍违规 (383ms)
+  ok 187 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:25:5 › popover/basic dark 无 serious/critical 无障碍违规 (376ms)
+  ok 188 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:25:5 › popover/trigger dark 无 serious/critical 无障碍违规 (409ms)
+  ok 189 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:25:5 › popover/nested dark 无 serious/critical 无障碍违规 (389ms)
+  ok 190 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:25:5 › dropdown/basic dark 无 serious/critical 无障碍违规 (379ms)
+  ok 191 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:25:5 › dropdown/keyboard dark 无 serious/critical 无障碍违规 (406ms)
+  ok 192 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:25:5 › dropdown/hover dark 无 serious/critical 无障碍违规 (391ms)
+  ok 193 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:33:3 › Tooltip 打开态 dark（role=tooltip + aria-describedby）无障碍违规为零 (406ms)
+  ok 194 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:43:3 › Popover 打开态 dark（role=dialog + aria-labelledby）无障碍违规为零 (450ms)
+  ok 195 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:53:3 › Dropdown 打开态 dark（role=menu/menuitem）无障碍违规为零 (416ms)
+  ok 196 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:62:1 › 嵌套暗色 Popover 打开态（两层叠加）无障碍违规为零 (474ms)
+  ok 197 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:78:5 › 画廊 C07 分片 › 画廊 light 无 serious/critical 无障碍违规 (1.9s)
+  ok 198 [a11y-chromium] › ..\..\tests\accessibility\components\c07.spec.ts:78:5 › 画廊 C07 分片 › 画廊 dark 无 serious/critical 无障碍违规 (1.9s)
+  ok 199 [a11y-chromium] › ..\..\tests\accessibility\components\c08.spec.ts:20:5 › alert/basic light 无 serious/critical 无障碍违规 (381ms)
+  ok 200 [a11y-chromium] › ..\..\tests\accessibility\components\c08.spec.ts:20:5 › alert/custom light 无 serious/critical 无障碍违规 (368ms)
+  ok 201 [a11y-chromium] › ..\..\tests\accessibility\components\c08.spec.ts:20:5 › message/basic light 无 serious/critical 无障碍违规 (400ms)
+  ok 202 [a11y-chromium] › ..\..\tests\accessibility\components\c08.spec.ts:20:5 › message/options light 无 serious/critical 无障碍违规 (364ms)
+  ok 203 [a11y-chromium] › ..\..\tests\accessibility\components\c08.spec.ts:20:5 › notification/basic light 无 serious/critical 无障碍违规 (391ms)
+  ok 204 [a11y-chromium] › ..\..\tests\accessibility\components\c08.spec.ts:20:5 › notification/position light 无 serious/critical 无障碍违规 (397ms)
+  ok 205 [a11y-chromium] › ..\..\tests\accessibility\components\c08.spec.ts:20:5 › alert/basic dark 无 serious/critical 无障碍违规 (378ms)
+  ok 206 [a11y-chromium] › ..\..\tests\accessibility\components\c08.spec.ts:20:5 › alert/custom dark 无 serious/critical 无障碍违规 (399ms)
+  ok 207 [a11y-chromium] › ..\..\tests\accessibility\components\c08.spec.ts:20:5 › message/basic dark 无 serious/critical 无障碍违规 (378ms)
+  ok 208 [a11y-chromium] › ..\..\tests\accessibility\components\c08.spec.ts:20:5 › message/options dark 无 serious/critical 无障碍违规 (384ms)
+  ok 209 [a11y-chromium] › ..\..\tests\accessibility\components\c08.spec.ts:20:5 › notification/basic dark 无 serious/critical 无障碍违规 (402ms)
+  ok 210 [a11y-chromium] › ..\..\tests\accessibility\components\c08.spec.ts:20:5 › notification/position dark 无 serious/critical 无障碍违规 (393ms)
+  ok 211 [a11y-chromium] › ..\..\tests\accessibility\components\c08.spec.ts:33:3 › 动态入队 › 消息入队后（role=alert 渲染到宿主）无障碍违规为零 (480ms)
+  ok 212 [a11y-chromium] › ..\..\tests\accessibility\components\c08.spec.ts:40:3 › 动态入队 › 通知入队后（aria-live 象限容器）无障碍违规为零 (456ms)
+  ok 213 [a11y-chromium] › ..\..\tests\accessibility\components\c08.spec.ts:53:5 › 画廊 C08 分片 › 画廊 light 无 serious/critical 无障碍违规 (1.9s)
+  ok 214 [a11y-chromium] › ..\..\tests\accessibility\components\c08.spec.ts:53:5 › 画廊 C08 分片 › 画廊 dark 无 serious/critical 无障碍违规 (1.9s)
+  ok 215 [a11y-chromium] › ..\..\tests\accessibility\components\c09.spec.ts:21:5 › table/basic light 无 serious/critical 无障碍违规 (389ms)
+  ok 216 [a11y-chromium] › ..\..\tests\accessibility\components\c09.spec.ts:21:5 › table/selection light 无 serious/critical 无障碍违规 (426ms)
+  ok 217 [a11y-chromium] › ..\..\tests\accessibility\components\c09.spec.ts:21:5 › table/advanced light 无 serious/critical 无障碍违规 (420ms)
+  ok 218 [a11y-chromium] › ..\..\tests\accessibility\components\c09.spec.ts:21:5 › table/composition light 无 serious/critical 无障碍违规 (449ms)
+  ok 219 [a11y-chromium] › ..\..\tests\accessibility\components\c09.spec.ts:21:5 › pagination/basic light 无 serious/critical 无障碍违规 (400ms)
+  ok 220 [a11y-chromium] › ..\..\tests\accessibility\components\c09.spec.ts:21:5 › pagination/full light 无 serious/critical 无障碍违规 (393ms)
+  ok 221 [a11y-chromium] › ..\..\tests\accessibility\components\c09.spec.ts:21:5 › table/basic dark 无 serious/critical 无障碍违规 (394ms)
+  ok 222 [a11y-chromium] › ..\..\tests\accessibility\components\c09.spec.ts:21:5 › table/selection dark 无 serious/critical 无障碍违规 (387ms)
+  ok 223 [a11y-chromium] › ..\..\tests\accessibility\components\c09.spec.ts:21:5 › table/advanced dark 无 serious/critical 无障碍违规 (389ms)
+  ok 224 [a11y-chromium] › ..\..\tests\accessibility\components\c09.spec.ts:21:5 › table/composition dark 无 serious/critical 无障碍违规 (372ms)
+  ok 225 [a11y-chromium] › ..\..\tests\accessibility\components\c09.spec.ts:21:5 › pagination/basic dark 无 serious/critical 无障碍违规 (373ms)
+  ok 226 [a11y-chromium] › ..\..\tests\accessibility\components\c09.spec.ts:21:5 › pagination/full dark 无 serious/critical 无障碍违规 (412ms)
+  ok 227 [a11y-chromium] › ..\..\tests\accessibility\components\c09.spec.ts:34:5 › 画廊 C09 分片 › 画廊 light 无 serious/critical 无障碍违规 (1.9s)
+  ok 228 [a11y-chromium] › ..\..\tests\accessibility\components\c09.spec.ts:34:5 › 画廊 C09 分片 › 画廊 dark 无 serious/critical 无障碍违规 (1.9s)
+  ok 229 [a11y-chromium] › ..\..\tests\accessibility\components\c10.spec.ts:22:5 › tabs/basic light 无 serious/critical 无障碍违规 (384ms)
+  ok 230 [a11y-chromium] › ..\..\tests\accessibility\components\c10.spec.ts:22:5 › tabs/card light 无 serious/critical 无障碍违规 (382ms)
+  ok 231 [a11y-chromium] › ..\..\tests\accessibility\components\c10.spec.ts:22:5 › tabs/features light 无 serious/critical 无障碍违规 (411ms)
+  ok 232 [a11y-chromium] › ..\..\tests\accessibility\components\c10.spec.ts:22:5 › menu/basic light 无 serious/critical 无障碍违规 (394ms)
+  ok 233 [a11y-chromium] › ..\..\tests\accessibility\components\c10.spec.ts:22:5 › menu/horizontal light 无 serious/critical 无障碍违规 (408ms)
+  ok 234 [a11y-chromium] › ..\..\tests\accessibility\components\c10.spec.ts:22:5 › menu/collapse light 无 serious/critical 无障碍违规 (411ms)
+  ok 235 [a11y-chromium] › ..\..\tests\accessibility\components\c10.spec.ts:22:5 › breadcrumb/basic light 无 serious/critical 无障碍违规 (401ms)
+  ok 236 [a11y-chromium] › ..\..\tests\accessibility\components\c10.spec.ts:22:5 › breadcrumb/custom light 无 serious/critical 无障碍违规 (403ms)
+  ok 237 [a11y-chromium] › ..\..\tests\accessibility\components\c10.spec.ts:22:5 › tabs/basic dark 无 serious/critical 无障碍违规 (403ms)
+  ok 238 [a11y-chromium] › ..\..\tests\accessibility\components\c10.spec.ts:22:5 › tabs/card dark 无 serious/critical 无障碍违规 (392ms)
+  ok 239 [a11y-chromium] › ..\..\tests\accessibility\components\c10.spec.ts:22:5 › tabs/features dark 无 serious/critical 无障碍违规 (431ms)
+  ok 240 [a11y-chromium] › ..\..\tests\accessibility\components\c10.spec.ts:22:5 › menu/basic dark 无 serious/critical 无障碍违规 (385ms)
+  ok 241 [a11y-chromium] › ..\..\tests\accessibility\components\c10.spec.ts:22:5 › menu/horizontal dark 无 serious/critical 无障碍违规 (403ms)
+  ok 242 [a11y-chromium] › ..\..\tests\accessibility\components\c10.spec.ts:22:5 › menu/collapse dark 无 serious/critical 无障碍违规 (416ms)
+  ok 243 [a11y-chromium] › ..\..\tests\accessibility\components\c10.spec.ts:22:5 › breadcrumb/basic dark 无 serious/critical 无障碍违规 (401ms)
+  ok 244 [a11y-chromium] › ..\..\tests\accessibility\components\c10.spec.ts:22:5 › breadcrumb/custom dark 无 serious/critical 无障碍违规 (409ms)
+  ok 245 [a11y-chromium] › ..\..\tests\accessibility\components\c10.spec.ts:32:3 › 动态交互态 › Menu horizontal 子菜单下拉开启后无障碍违规为零 (447ms)
+  ok 246 [a11y-chromium] › ..\..\tests\accessibility\components\c10.spec.ts:40:3 › 动态交互态 › Tabs lazy 面板激活后（tabpanel 关联建立）无障碍违规为零 (457ms)
+  ok 247 [a11y-chromium] › ..\..\tests\accessibility\components\c10.spec.ts:54:5 › 画廊 C10 分片 › 画廊 light 无 serious/critical 无障碍违规 (1.9s)
+  ok 248 [a11y-chromium] › ..\..\tests\accessibility\components\c10.spec.ts:54:5 › 画廊 C10 分片 › 画廊 dark 无 serious/critical 无障碍违规 (1.9s)
+  ok 249 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:20:5 › select/basic light 无 serious/critical 无障碍违规 (453ms)
+  ok 250 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:20:5 › select/multiple light 无 serious/critical 无障碍违规 (380ms)
+  ok 251 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:20:5 › select/filterable light 无 serious/critical 无障碍违规 (396ms)
+  ok 252 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:20:5 › select/form light 无 serious/critical 无障碍违规 (383ms)
+  ok 253 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:20:5 › code-block/basic light 无 serious/critical 无障碍违规 (430ms)
+  ok 254 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:20:5 › code-block/languages light 无 serious/critical 无障碍违规 (442ms)
+  ok 255 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:20:5 › select/basic dark 无 serious/critical 无障碍违规 (396ms)
+  ok 256 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:20:5 › select/multiple dark 无 serious/critical 无障碍违规 (400ms)
+  ok 257 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:20:5 › select/filterable dark 无 serious/critical 无障碍违规 (376ms)
+  ok 258 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:20:5 › select/form dark 无 serious/critical 无障碍违规 (377ms)
+  ok 259 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:20:5 › code-block/basic dark 无 serious/critical 无障碍违规 (436ms)
+  ok 260 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:20:5 › code-block/languages dark 无 serious/critical 无障碍违规 (427ms)
+  ok 261 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:31:5 › 动态交互态 › Select 单选展开态 light 无障碍违规为零 (442ms)
+  ok 262 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:31:5 › 动态交互态 › Select 单选展开态 dark 无障碍违规为零 (466ms)
+  ok 263 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:41:3 › 动态交互态 › Select 搜索过滤态（IME 提交后）无障碍违规为零 (485ms)
+  ok 264 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:50:3 › 动态交互态 › Select 表单错误态（aria-invalid/describedby 接线后）无障碍违规为零 (558ms)
+  ok 265 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:67:5 › 画廊 C11 分片 › 画廊 light 无 serious/critical 无障碍违规 (1.9s)
+  ok 266 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:67:5 › 画廊 C11 分片 › 画廊 dark 无 serious/critical 无障碍违规 (2.0s)
+  ok 267 [a11y-chromium] › ..\..\tests\accessibility\components\c12.spec.ts:23:5 › table/remote-sort light 无 serious/critical 无障碍违规 (396ms)
+  ok 268 [a11y-chromium] › ..\..\tests\accessibility\components\c12.spec.ts:23:5 › table/controlled-selection light 无 serious/critical 无障碍违规 (399ms)
+  ok 269 [a11y-chromium] › ..\..\tests\accessibility\components\c12.spec.ts:23:5 › table/fixed-columns light 无 serious/critical 无障碍违规 (435ms)
+  ok 270 [a11y-chromium] › ..\..\tests\accessibility\components\c12.spec.ts:23:5 › table/column-resize light 无 serious/critical 无障碍违规 (418ms)
+  ok 271 [a11y-chromium] › ..\..\tests\accessibility\components\c12.spec.ts:23:5 › table/tree light 无 serious/critical 无障碍违规 (405ms)
+  ok 272 [a11y-chromium] › ..\..\tests\accessibility\components\c12.spec.ts:23:5 › table/virtual light 无 serious/critical 无障碍违规 (483ms)
+  ok 273 [a11y-chromium] › ..\..\tests\accessibility\components\c12.spec.ts:23:5 › table/expand light 无 serious/critical 无障碍违规 (411ms)
+  ok 274 [a11y-chromium] › ..\..\tests\accessibility\components\c12.spec.ts:23:5 › table/column-config light 无 serious/critical 无障碍违规 (427ms)
+  ok 275 [a11y-chromium] › ..\..\tests\accessibility\components\c12.spec.ts:23:5 › table/remote-sort dark 无 serious/critical 无障碍违规 (397ms)
+  ok 276 [a11y-chromium] › ..\..\tests\accessibility\components\c12.spec.ts:23:5 › table/controlled-selection dark 无 serious/critical 无障碍违规 (384ms)
+  ok 277 [a11y-chromium] › ..\..\tests\accessibility\components\c12.spec.ts:23:5 › table/fixed-columns dark 无 serious/critical 无障碍违规 (455ms)
+  ok 278 [a11y-chromium] › ..\..\tests\accessibility\components\c12.spec.ts:23:5 › table/column-resize dark 无 serious/critical 无障碍违规 (412ms)
+  ok 279 [a11y-chromium] › ..\..\tests\accessibility\components\c12.spec.ts:23:5 › table/tree dark 无 serious/critical 无障碍违规 (403ms)
+  ok 280 [a11y-chromium] › ..\..\tests\accessibility\components\c12.spec.ts:23:5 › table/virtual dark 无 serious/critical 无障碍违规 (483ms)
+  ok 281 [a11y-chromium] › ..\..\tests\accessibility\components\c12.spec.ts:23:5 › table/expand dark 无 serious/critical 无障碍违规 (415ms)
+  ok 282 [a11y-chromium] › ..\..\tests\accessibility\components\c12.spec.ts:23:5 › table/column-config dark 无 serious/critical 无障碍违规 (414ms)
+  ok 283 [a11y-chromium] › ..\..\tests\accessibility\components\c12.spec.ts:33:3 › 动态交互态 › 远程排序 loading 态无障碍违规为零 (475ms)
+  ok 284 [a11y-chromium] › ..\..\tests\accessibility\components\c12.spec.ts:40:3 › 动态交互态 › 树形展开与懒加载加载态无障碍违规为零 (830ms)
+  ok 285 [a11y-chromium] › ..\..\tests\accessibility\components\c12.spec.ts:59:3 › 动态交互态 › 虚拟滚动滚动后无障碍违规为零 (539ms)
+  ok 286 [a11y-chromium] › ..\..\tests\accessibility\components\c12.spec.ts:70:3 › 动态交互态 › 行展开态无障碍违规为零 (458ms)
+  ok 287 [a11y-chromium] › ..\..\tests\accessibility\components\c12.spec.ts:78:3 › 动态交互态 › 列配置切换显隐与顺序后无障碍违规为零 (509ms)
+  ok 288 [a11y-chromium] › ..\..\tests\accessibility\components\c12.spec.ts:88:3 › 动态交互态 › 列宽手柄键盘聚焦态无障碍违规为零 (452ms)
+  ok 289 [a11y-chromium] › ..\..\tests\accessibility\components\c12.spec.ts:106:5 › 画廊 C12 回归 › 画廊 light 无 serious/critical 无障碍违规 (2.0s)
+  ok 290 [a11y-chromium] › ..\..\tests\accessibility\components\c12.spec.ts:106:5 › 画廊 C12 回归 › 画廊 dark 无 serious/critical 无障碍违规 (1.9s)
+  ok 291 [a11y-chromium] › ..\..\tests\accessibility\components\c13.spec.ts:23:5 › form/nested light 无 serious/critical 无障碍违规 (375ms)
+  ok 292 [a11y-chromium] › ..\..\tests\accessibility\components\c13.spec.ts:23:5 › form/array light 无 serious/critical 无障碍违规 (381ms)
+  ok 293 [a11y-chromium] › ..\..\tests\accessibility\components\c13.spec.ts:23:5 › form/dynamic-rules light 无 serious/critical 无障碍违规 (382ms)
+  ok 294 [a11y-chromium] › ..\..\tests\accessibility\components\c13.spec.ts:23:5 › form/dependencies light 无 serious/critical 无障碍违规 (385ms)
+  ok 295 [a11y-chromium] › ..\..\tests\accessibility\components\c13.spec.ts:23:5 › form/async-race light 无 serious/critical 无障碍违规 (339ms)
+  ok 296 [a11y-chromium] › ..\..\tests\accessibility\components\c13.spec.ts:23:5 › form/dialog-form light 无 serious/critical 无障碍违规 (341ms)
+  ok 297 [a11y-chromium] › ..\..\tests\accessibility\components\c13.spec.ts:23:5 › form/drawer-form light 无 serious/critical 无障碍违规 (345ms)
+  ok 298 [a11y-chromium] › ..\..\tests\accessibility\components\c13.spec.ts:23:5 › form/readonly light 无 serious/critical 无障碍违规 (424ms)
+  ok 299 [a11y-chromium] › ..\..\tests\accessibility\components\c13.spec.ts:23:5 › form/nested dark 无 serious/critical 无障碍违规 (326ms)
+  ok 300 [a11y-chromium] › ..\..\tests\accessibility\components\c13.spec.ts:23:5 › form/array dark 无 serious/critical 无障碍违规 (342ms)
+  ok 301 [a11y-chromium] › ..\..\tests\accessibility\components\c13.spec.ts:23:5 › form/dynamic-rules dark 无 serious/critical 无障碍违规 (322ms)
+  ok 302 [a11y-chromium] › ..\..\tests\accessibility\components\c13.spec.ts:23:5 › form/dependencies dark 无 serious/critical 无障碍违规 (327ms)
+  ok 303 [a11y-chromium] › ..\..\tests\accessibility\components\c13.spec.ts:23:5 › form/async-race dark 无 serious/critical 无障碍违规 (350ms)
+  ok 304 [a11y-chromium] › ..\..\tests\accessibility\components\c13.spec.ts:23:5 › form/dialog-form dark 无 serious/critical 无障碍违规 (333ms)
+  ok 305 [a11y-chromium] › ..\..\tests\accessibility\components\c13.spec.ts:23:5 › form/drawer-form dark 无 serious/critical 无障碍违规 (335ms)
+  ok 306 [a11y-chromium] › ..\..\tests\accessibility\components\c13.spec.ts:23:5 › form/readonly dark 无 serious/critical 无障碍违规 (432ms)
+  ok 307 [a11y-chromium] › ..\..\tests\accessibility\components\c13.spec.ts:33:3 › 动态交互态 › 嵌套字段校验错误态无障碍违规为零 (456ms)
+  ok 308 [a11y-chromium] › ..\..\tests\accessibility\components\c13.spec.ts:41:3 › 动态交互态 › 数组字段校验错误态无障碍违规为零 (449ms)
+  ok 309 [a11y-chromium] › ..\..\tests\accessibility\components\c13.spec.ts:50:3 › 动态交互态 › 动态规则开启通知并校验失败态无障碍违规为零 (410ms)
+  ok 310 [a11y-chromium] › ..\..\tests\accessibility\components\c13.spec.ts:58:3 › 动态交互态 › 关联校验不一致错误态无障碍违规为零 (352ms)
+  ok 311 [a11y-chromium] › ..\..\tests\accessibility\components\c13.spec.ts:66:3 › 动态交互态 › 异步竞态失败态无障碍违规为零 (756ms)
+  ok 312 [a11y-chromium] › ..\..\tests\accessibility\components\c13.spec.ts:73:3 › 动态交互态 › Dialog 打开并校验失败态无障碍违规为零 (660ms)
+  ok 313 [a11y-chromium] › ..\..\tests\accessibility\components\c13.spec.ts:84:3 › 动态交互态 › Drawer 打开并校验失败态无障碍违规为零 (682ms)
+  ok 314 [a11y-chromium] › ..\..\tests\accessibility\components\c13.spec.ts:95:3 › 动态交互态 › readonly 切换为可编辑态无障碍违规为零 (485ms)
+  ok 315 [a11y-chromium] › ..\..\tests\accessibility\components\c13.spec.ts:108:5 › 画廊 C13 回归 › 画廊 light 无 serious/critical 无障碍违规 (1.6s)
+  ok 316 [a11y-chromium] › ..\..\tests\accessibility\components\c13.spec.ts:108:5 › 画廊 C13 回归 › 画廊 dark 无 serious/critical 无障碍违规 (1.6s)
+  ok 317 [a11y-chromium] › ..\..\tests\accessibility\components\e05-state-matrix.spec.ts:20:5 › core/config-provider/state-matrix light 无 serious/critical 无障碍违规 (671ms)
+  ok 318 [a11y-chromium] › ..\..\tests\accessibility\components\e05-state-matrix.spec.ts:20:5 › ai/chat/state-matrix light 无 serious/critical 无障碍违规 (470ms)
+  ok 319 [a11y-chromium] › ..\..\tests\accessibility\components\e05-state-matrix.spec.ts:20:5 › core/config-provider/state-matrix dark 无 serious/critical 无障碍违规 (679ms)
+  ok 320 [a11y-chromium] › ..\..\tests\accessibility\components\e05-state-matrix.spec.ts:20:5 › ai/chat/state-matrix dark 无 serious/critical 无障碍违规 (457ms)
+  ok 321 [a11y-chromium] › ..\..\tests\accessibility\components\gallery.spec.ts:12:1 › 画廊亮色无 serious/critical 无障碍违规 (1.5s)
+  ok 322 [a11y-chromium] › ..\..\tests\accessibility\components\gallery.spec.ts:19:1 › 画廊暗色无 serious/critical 无障碍违规 (1.6s)
+  ok 323 [a11y-chromium] › ..\..\tests\accessibility\components\gallery.spec.ts:26:1 › 主要按钮实心配色对比度满足 WCAG AA (583ms)
+[q04-audit] core/button/basic light serious/critical=0 minor/moderate=[]
+  ok 324 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › button/basic light 无 serious/critical 无障碍违规 (343ms)
+[q04-audit] core/button/group light serious/critical=0 minor/moderate=[]
+  ok 325 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › button/group light 无 serious/critical 无障碍违规 (320ms)
+[q04-audit] core/button/loading light serious/critical=0 minor/moderate=[]
+  ok 326 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › button/loading light 无 serious/critical 无障碍违规 (320ms)
+[q04-audit] core/button/sizes light serious/critical=0 minor/moderate=[]
+  ok 327 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › button/sizes light 无 serious/critical 无障碍违规 (327ms)
+[q04-audit] core/button/variants light serious/critical=0 minor/moderate=[]
+  ok 328 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › button/variants light 无 serious/critical 无障碍违规 (352ms)
+[q04-audit] core/card/basic light serious/critical=0 minor/moderate=[]
+  ok 329 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › card/basic light 无 serious/critical 无障碍违规 (351ms)
+[q04-audit] core/card/slots light serious/critical=0 minor/moderate=[]
+  ok 330 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › card/slots light 无 serious/critical 无障碍违规 (361ms)
+[q04-audit] core/config-provider/basic light serious/critical=0 minor/moderate=[{"id":"heading-order","impact":"moderate","nodes":1}]
+  ok 331 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › config-provider/basic light 无 serious/critical 无障碍违规 (345ms)
+[q04-audit] core/config-provider/dark light serious/critical=0 minor/moderate=[{"id":"heading-order","impact":"moderate","nodes":1}]
+  ok 332 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › config-provider/dark light 无 serious/critical 无障碍违规 (351ms)
+[q04-audit] core/divider/basic light serious/critical=0 minor/moderate=[]
+  ok 333 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › divider/basic light 无 serious/critical 无障碍违规 (343ms)
+[q04-audit] core/empty/basic light serious/critical=0 minor/moderate=[]
+  ok 334 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › empty/basic light 无 serious/critical 无障碍违规 (336ms)
+[q04-audit] core/empty/custom light serious/critical=0 minor/moderate=[]
+  ok 335 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › empty/custom light 无 serious/critical 无障碍违规 (329ms)
+[q04-audit] core/icon/basic light serious/critical=0 minor/moderate=[]
+  ok 336 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › icon/basic light 无 serious/critical 无障碍违规 (349ms)
+[q04-audit] core/result/basic light serious/critical=0 minor/moderate=[]
+  ok 337 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › result/basic light 无 serious/critical 无障碍违规 (337ms)
+[q04-audit] core/result/actions light serious/critical=0 minor/moderate=[]
+  ok 338 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › result/actions light 无 serious/critical 无障碍违规 (344ms)
+[q04-audit] core/skeleton/basic light serious/critical=0 minor/moderate=[]
+  ok 339 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › skeleton/basic light 无 serious/critical 无障碍违规 (344ms)
+[q04-audit] core/skeleton/item light serious/critical=0 minor/moderate=[]
+  ok 340 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › skeleton/item light 无 serious/critical 无障碍违规 (326ms)
+[q04-audit] core/skeleton/toggle light serious/critical=0 minor/moderate=[]
+  ok 341 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › skeleton/toggle light 无 serious/critical 无障碍违规 (325ms)
+[q04-audit] core/avatar/basic light serious/critical=0 minor/moderate=[]
+  ok 342 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › avatar/basic light 无 serious/critical 无障碍违规 (346ms)
+  x  343 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › avatar/fallback light 无 serious/critical 无障碍违规 (5.3s)
+(node:6468) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[q04-audit] core/badge/basic light serious/critical=0 minor/moderate=[]
+  ok 344 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › badge/basic light 无 serious/critical 无障碍违规 (669ms)
+[q04-audit] core/badge/dot light serious/critical=0 minor/moderate=[]
+  ok 345 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › badge/dot light 无 serious/critical 无障碍违规 (364ms)
+[q04-audit] core/badge/max light serious/critical=0 minor/moderate=[]
+  ok 346 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › badge/max light 无 serious/critical 无障碍违规 (335ms)
+[q04-audit] core/progress/basic light serious/critical=0 minor/moderate=[]
+  ok 347 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › progress/basic light 无 serious/critical 无障碍违规 (339ms)
+[q04-audit] core/progress/circle light serious/critical=0 minor/moderate=[]
+  ok 348 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › progress/circle light 无 serious/critical 无障碍违规 (335ms)
+[q04-audit] core/progress/custom light serious/critical=0 minor/moderate=[]
+  ok 349 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › progress/custom light 无 serious/critical 无障碍违规 (362ms)
+[q04-audit] core/tag/basic light serious/critical=0 minor/moderate=[]
+  ok 350 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › tag/basic light 无 serious/critical 无障碍违规 (335ms)
+[q04-audit] core/tag/closable light serious/critical=0 minor/moderate=[]
+  ok 351 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › tag/closable light 无 serious/critical 无障碍违规 (356ms)
+[q04-audit] core/tag/variants light serious/critical=0 minor/moderate=[]
+  ok 352 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › tag/variants light 无 serious/critical 无障碍违规 (358ms)
+[q04-audit] core/button/basic dark serious/critical=0 minor/moderate=[]
+  ok 353 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › button/basic dark 无 serious/critical 无障碍违规 (333ms)
+[q04-audit] core/button/group dark serious/critical=0 minor/moderate=[]
+  ok 354 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › button/group dark 无 serious/critical 无障碍违规 (325ms)
+[q04-audit] core/button/loading dark serious/critical=0 minor/moderate=[]
+  ok 355 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › button/loading dark 无 serious/critical 无障碍违规 (340ms)
+[q04-audit] core/button/sizes dark serious/critical=0 minor/moderate=[]
+  ok 356 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › button/sizes dark 无 serious/critical 无障碍违规 (340ms)
+[q04-audit] core/button/variants dark serious/critical=0 minor/moderate=[]
+  ok 357 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › button/variants dark 无 serious/critical 无障碍违规 (345ms)
+[q04-audit] core/card/basic dark serious/critical=0 minor/moderate=[]
+  ok 358 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › card/basic dark 无 serious/critical 无障碍违规 (321ms)
+[q04-audit] core/card/slots dark serious/critical=0 minor/moderate=[]
+  ok 359 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › card/slots dark 无 serious/critical 无障碍违规 (325ms)
+[q04-audit] core/config-provider/basic dark serious/critical=0 minor/moderate=[{"id":"heading-order","impact":"moderate","nodes":1}]
+  ok 360 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › config-provider/basic dark 无 serious/critical 无障碍违规 (350ms)
+[q04-audit] core/config-provider/dark dark serious/critical=0 minor/moderate=[{"id":"heading-order","impact":"moderate","nodes":1}]
+  ok 361 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › config-provider/dark dark 无 serious/critical 无障碍违规 (333ms)
+[q04-audit] core/divider/basic dark serious/critical=0 minor/moderate=[]
+  ok 362 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › divider/basic dark 无 serious/critical 无障碍违规 (329ms)
+[q04-audit] core/empty/basic dark serious/critical=0 minor/moderate=[]
+  ok 363 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › empty/basic dark 无 serious/critical 无障碍违规 (327ms)
+[q04-audit] core/empty/custom dark serious/critical=0 minor/moderate=[]
+  ok 364 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › empty/custom dark 无 serious/critical 无障碍违规 (343ms)
+[q04-audit] core/icon/basic dark serious/critical=0 minor/moderate=[]
+  ok 365 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › icon/basic dark 无 serious/critical 无障碍违规 (329ms)
+[q04-audit] core/result/basic dark serious/critical=0 minor/moderate=[]
+  ok 366 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › result/basic dark 无 serious/critical 无障碍违规 (334ms)
+[q04-audit] core/result/actions dark serious/critical=0 minor/moderate=[]
+  ok 367 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › result/actions dark 无 serious/critical 无障碍违规 (326ms)
+[q04-audit] core/skeleton/basic dark serious/critical=0 minor/moderate=[]
+  ok 368 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › skeleton/basic dark 无 serious/critical 无障碍违规 (322ms)
+[q04-audit] core/skeleton/item dark serious/critical=0 minor/moderate=[]
+  ok 369 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › skeleton/item dark 无 serious/critical 无障碍违规 (347ms)
+[q04-audit] core/skeleton/toggle dark serious/critical=0 minor/moderate=[]
+  ok 370 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › skeleton/toggle dark 无 serious/critical 无障碍违规 (333ms)
+[q04-audit] core/avatar/basic dark serious/critical=0 minor/moderate=[]
+  ok 371 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › avatar/basic dark 无 serious/critical 无障碍违规 (346ms)
+  x  372 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › avatar/fallback dark 无 serious/critical 无障碍违规 (5.3s)
+(node:39332) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[q04-audit] core/badge/basic dark serious/critical=0 minor/moderate=[]
+  ok 373 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › badge/basic dark 无 serious/critical 无障碍违规 (664ms)
+[q04-audit] core/badge/dot dark serious/critical=0 minor/moderate=[]
+  ok 374 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › badge/dot dark 无 serious/critical 无障碍违规 (370ms)
+[q04-audit] core/badge/max dark serious/critical=0 minor/moderate=[]
+  ok 375 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › badge/max dark 无 serious/critical 无障碍违规 (341ms)
+[q04-audit] core/progress/basic dark serious/critical=0 minor/moderate=[]
+  ok 376 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › progress/basic dark 无 serious/critical 无障碍违规 (349ms)
+[q04-audit] core/progress/circle dark serious/critical=0 minor/moderate=[]
+  ok 377 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › progress/circle dark 无 serious/critical 无障碍违规 (374ms)
+[q04-audit] core/progress/custom dark serious/critical=0 minor/moderate=[]
+  ok 378 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › progress/custom dark 无 serious/critical 无障碍违规 (358ms)
+[q04-audit] core/tag/basic dark serious/critical=0 minor/moderate=[]
+  ok 379 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › tag/basic dark 无 serious/critical 无障碍违规 (372ms)
+[q04-audit] core/tag/closable dark serious/critical=0 minor/moderate=[]
+  ok 380 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › tag/closable dark 无 serious/critical 无障碍违规 (356ms)
+[q04-audit] core/tag/variants dark serious/critical=0 minor/moderate=[]
+  ok 381 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › tag/variants dark 无 serious/critical 无障碍违规 (339ms)
+  ok 382 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:70:1 › skeleton/toggle 加载完成态 light 无障碍违规为零 (401ms)
+  ok 383 [a11y-chromium] › ..\..\tests\accessibility\components\q04-manual.spec.ts:34:3 › 对比度抽测 light：主按钮文本 4.5:1、正文文本 4.5:1、输入框边界/底色 3:1 (379ms)
+  ok 384 [a11y-chromium] › ..\..\tests\accessibility\components\q04-manual.spec.ts:75:3 › 焦点可见 light：键盘 Tab 聚焦按钮/输入框呈现焦点环 (427ms)
+  ok 385 [a11y-chromium] › ..\..\tests\accessibility\components\q04-manual.spec.ts:108:3 › Dialog light 焦点圈闭与关闭后焦点恢复 (622ms)
+  ok 386 [a11y-chromium] › ..\..\tests\accessibility\components\q04-manual.spec.ts:130:3 › Drawer light 焦点圈闭与关闭后焦点恢复 (418ms)
+  ok 387 [a11y-chromium] › ..\..\tests\accessibility\components\q04-manual.spec.ts:34:3 › 对比度抽测 dark：主按钮文本 4.5:1、正文文本 4.5:1、输入框边界/底色 3:1 (370ms)
+  ok 388 [a11y-chromium] › ..\..\tests\accessibility\components\q04-manual.spec.ts:75:3 › 焦点可见 dark：键盘 Tab 聚焦按钮/输入框呈现焦点环 (415ms)
+  ok 389 [a11y-chromium] › ..\..\tests\accessibility\components\q04-manual.spec.ts:108:3 › Dialog dark 焦点圈闭与关闭后焦点恢复 (640ms)
+  ok 390 [a11y-chromium] › ..\..\tests\accessibility\components\q04-manual.spec.ts:130:3 › Drawer dark 焦点圈闭与关闭后焦点恢复 (383ms)
+  ok 391 [a11y-chromium] › ..\..\tests\accessibility\components\q04-manual.spec.ts:152:1 › FitForm 错误关联：aria-describedby 指向 role=alert 错误文本 (710ms)
+  ok 392 [a11y-chromium] › ..\..\tests\accessibility\components\q04-manual.spec.ts:175:1 › Message live region：role=alert 且关闭按钮具可访问名称 (659ms)
+  ok 393 [a11y-chromium] › ..\..\tests\accessibility\components\q04-manual.spec.ts:189:1 › 可点击图标可访问名称：Tag 关闭图标按钮可命名且键盘可操作 (252ms)
+(node:39332) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+[q04-audit] docs / light serious/critical=0 minor/moderate=[{"id":"landmark-one-main","impact":"moderate","nodes":1},{"id":"region","impact":"moderate","nodes":1}]
+  ok 394 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:89:5 › 文档站 首页 light 无 serious/critical 无障碍违规 (504ms)
+[q04-audit] docs /guide/quick-start.html light serious/critical=0 minor/moderate=[]
+  ok 395 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:89:5 › 文档站 快速开始 light 无 serious/critical 无障碍违规 (598ms)
+[q04-audit] docs /components/ light serious/critical=0 minor/moderate=[]
+  ok 396 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:89:5 › 文档站 基础组件总览 light 无 serious/critical 无障碍违规 (1.3s)
+[q04-audit] docs /components/button.html light serious/critical=0 minor/moderate=[]
+  ok 397 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:89:5 › 文档站 Button 文档页 light 无 serious/critical 无障碍违规 (2.0s)
+[q04-audit] docs /ai/ light serious/critical=0 minor/moderate=[]
+  ok 398 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:89:5 › 文档站 AI 组件总览 light 无 serious/critical 无障碍违规 (597ms)
+[q04-audit] docs /theme/editor.html light serious/critical=0 minor/moderate=[]
+  ok 399 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:89:5 › 文档站 主题编辑器 light 无 serious/critical 无障碍违规 (1.7s)
+[q04-audit] docs /theme/states.html light serious/critical=0 minor/moderate=[]
+  ok 400 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:89:5 › 文档站 组件状态矩阵 light 无 serious/critical 无障碍违规 (1.4s)
+[q04-audit] docs / dark serious/critical=0 minor/moderate=[{"id":"landmark-one-main","impact":"moderate","nodes":1},{"id":"region","impact":"moderate","nodes":1}]
+  ok 401 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:89:5 › 文档站 首页 dark 无 serious/critical 无障碍违规 (350ms)
+[q04-audit] docs /guide/quick-start.html dark serious/critical=0 minor/moderate=[]
+  ok 402 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:89:5 › 文档站 快速开始 dark 无 serious/critical 无障碍违规 (432ms)
+[q04-audit] docs /components/ dark serious/critical=0 minor/moderate=[]
+  ok 403 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:89:5 › 文档站 基础组件总览 dark 无 serious/critical 无障碍违规 (1.1s)
+[q04-audit] docs /components/button.html dark serious/critical=0 minor/moderate=[]
+  ok 404 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:89:5 › 文档站 Button 文档页 dark 无 serious/critical 无障碍违规 (1.9s)
+[q04-audit] docs /ai/ dark serious/critical=0 minor/moderate=[]
+  ok 405 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:89:5 › 文档站 AI 组件总览 dark 无 serious/critical 无障碍违规 (599ms)
+[q04-audit] docs /theme/editor.html dark serious/critical=0 minor/moderate=[]
+  ok 406 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:89:5 › 文档站 主题编辑器 dark 无 serious/critical 无障碍违规 (1.9s)
+[q04-audit] docs /theme/states.html dark serious/critical=0 minor/moderate=[]
+  ok 407 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:89:5 › 文档站 组件状态矩阵 dark 无 serious/critical 无障碍违规 (2.1s)
+  ok 408 [a11y-chromium] › ..\..\tests\accessibility\playground.spec.ts:7:3 › playground light 主题无 serious/critical 无障碍违规 (626ms)
+  ok 409 [a11y-chromium] › ..\..\tests\accessibility\playground.spec.ts:14:3 › playground light 主题标题与背景对比度满足 WCAG AA (300ms)
+  ok 410 [a11y-chromium] › ..\..\tests\accessibility\playground.spec.ts:7:3 › playground dark 主题无 serious/critical 无障碍违规 (563ms)
+  ok 411 [a11y-chromium] › ..\..\tests\accessibility\playground.spec.ts:14:3 › playground dark 主题标题与背景对比度满足 WCAG AA (328ms)
+
+
+  1) [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › avatar/fallback light 无 serious/critical 无障碍违规 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('.playground-main').locator('img')
+    Expected: 0
+    Received: 2
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('.playground-main').locator('img') with timeout 5000ms
+      - waiting for locator('.playground-main').locator('img')
+        14 × locator resolved to 2 elements
+           - unexpected value "2"
+
+
+      52 |       if (demo === 'avatar/fallback') {
+      53 |         // 两个 404 头像均完成回退（img 消失）后再采样，避免扫到加载中间态（c02 先例）
+    > 54 |         await expect(main.locator('img')).toHaveCount(0)
+         |                                           ^
+      55 |       }
+      56 |       // 骨架屏/进度条等含动画，统一关动画后采样（c03 先例）
+      57 |       await disableAnimations(page)
+        at F:\CodeSpace\FitUI\.worktrees\c13\tests\accessibility\components\q04-core.spec.ts:54:43
+
+    Error Context: ..\..\test-results\accessibility-components-q-4e247-ht-无-serious-critical-无障碍违规-a11y-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\accessibility-components-q-4e247-ht-无-serious-critical-无障碍违规-a11y-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\accessibility-components-q-4e247-ht-无-serious-critical-无障碍违规-a11y-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › avatar/fallback dark 无 serious/critical 无障碍违规 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('.playground-main').locator('img')
+    Expected: 0
+    Received: 2
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('.playground-main').locator('img') with timeout 5000ms
+      - waiting for locator('.playground-main').locator('img')
+        14 × locator resolved to 2 elements
+           - unexpected value "2"
+
+
+      52 |       if (demo === 'avatar/fallback') {
+      53 |         // 两个 404 头像均完成回退（img 消失）后再采样，避免扫到加载中间态（c02 先例）
+    > 54 |         await expect(main.locator('img')).toHaveCount(0)
+         |                                           ^
+      55 |       }
+      56 |       // 骨架屏/进度条等含动画，统一关动画后采样（c03 先例）
+      57 |       await disableAnimations(page)
+        at F:\CodeSpace\FitUI\.worktrees\c13\tests\accessibility\components\q04-core.spec.ts:54:43
+
+    Error Context: ..\..\test-results\accessibility-components-q-24034-rk-无-serious-critical-无障碍违规-a11y-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\accessibility-components-q-24034-rk-无-serious-critical-无障碍违规-a11y-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\accessibility-components-q-24034-rk-无-serious-critical-无障碍违规-a11y-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › avatar/fallback light 无 serious/critical 无障碍违规 
+    [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › avatar/fallback dark 无 serious/critical 无障碍违规 
+  409 passed (4.3m)
+undefined
+F:\CodeSpace\FitUI\.worktrees\c13\internal\testing:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command "playwright" not found
+ ELIFECYCLE  Command failed with exit code 1.
+EXIT:1

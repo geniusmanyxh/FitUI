@@ -95,6 +95,13 @@ describe('validateRule：min/max/len/pattern', () => {
     expect(await validateRule({ type: 'array', len: 2 }, [1, 2])).toBeNull()
   })
 
+  it('非 required 空数组仍校验 min/len 长度约束', async () => {
+    expect(await validateRule({ type: 'array', min: 1 }, [])).toBe('长度不能少于 1')
+    expect(await validateRule({ type: 'array', len: 2 }, [])).toBe('长度应为 2')
+    expect(await validateRule({ type: 'array', max: 1 }, [])).toBeNull()
+    expect(await validateRule({ type: 'array', min: 0 }, [])).toBeNull()
+  })
+
   it('pattern 对字符串值匹配', async () => {
     expect(await validateRule({ pattern: /^\d+$/ }, '123')).toBeNull()
     expect(await validateRule({ pattern: /^\d+$/ }, 'a1')).toBe('格式不正确')

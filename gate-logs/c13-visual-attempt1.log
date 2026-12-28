@@ -1,0 +1,283 @@
+
+> fitui@ test:visual F:\CodeSpace\FitUI\.worktrees\c13
+> pnpm --filter @fit-internal/testing exec playwright test --config=../../playwright.config.ts --project=visual-chromium
+
+[WebServer] (node:45756) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:44544) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:7332) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:45728) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] 未选中 e2e 项目，跳过 docs 构建
+
+Running 144 tests using 1 worker
+
+(node:45344) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok   1 [visual-chromium] › ..\..\tests\visual\components\a01.spec.ts:13:1 › A01 画廊亮色基准 (1.9s)
+  ok   2 [visual-chromium] › ..\..\tests\visual\components\a01.spec.ts:28:1 › A01 画廊暗色基准 (994ms)
+  ok   3 [visual-chromium] › ..\..\tests\visual\components\a02.spec.ts:13:1 › A02 画廊亮色基准 (904ms)
+  ok   4 [visual-chromium] › ..\..\tests\visual\components\a02.spec.ts:24:1 › A02 画廊暗色基准 (898ms)
+  ok   5 [visual-chromium] › ..\..\tests\visual\components\a03.spec.ts:13:1 › A03 画廊亮色基准 (867ms)
+  ok   6 [visual-chromium] › ..\..\tests\visual\components\a03.spec.ts:24:1 › A03 画廊暗色基准 (864ms)
+  ok   7 [visual-chromium] › ..\..\tests\visual\components\b01.spec.ts:11:1 › B01 状态示例亮色基准 (471ms)
+  ok   8 [visual-chromium] › ..\..\tests\visual\components\b01.spec.ts:21:1 › B01 状态示例暗色基准 (447ms)
+  ok   9 [visual-chromium] › ..\..\tests\visual\components\b01.spec.ts:31:1 › B01 日历浮层亮色基准 (424ms)
+  ok  10 [visual-chromium] › ..\..\tests\visual\components\b01.spec.ts:42:1 › B01 日历浮层暗色基准 (393ms)
+  ok  11 [visual-chromium] › ..\..\tests\visual\components\b02.spec.ts:11:1 › B02 状态示例亮色基准 (491ms)
+  ok  12 [visual-chromium] › ..\..\tests\visual\components\b02.spec.ts:21:1 › B02 状态示例暗色基准 (430ms)
+  ok  13 [visual-chromium] › ..\..\tests\visual\components\b02.spec.ts:31:1 › B02 双面板浮层亮色基准 (438ms)
+  ok  14 [visual-chromium] › ..\..\tests\visual\components\b02.spec.ts:45:1 › B02 双面板浮层暗色基准 (415ms)
+  ok  15 [visual-chromium] › ..\..\tests\visual\components\b03.spec.ts:11:1 › B03 状态示例亮色基准 (443ms)
+  ok  16 [visual-chromium] › ..\..\tests\visual\components\b03.spec.ts:21:1 › B03 状态示例暗色基准 (445ms)
+  ok  17 [visual-chromium] › ..\..\tests\visual\components\b03.spec.ts:31:1 › B03 三列浮层亮色基准 (432ms)
+  ok  18 [visual-chromium] › ..\..\tests\visual\components\b03.spec.ts:42:1 › B03 三列浮层暗色基准 (385ms)
+  ok  19 [visual-chromium] › ..\..\tests\visual\components\b04.spec.ts:11:1 › B04 状态示例亮色基准 (407ms)
+  ok  20 [visual-chromium] › ..\..\tests\visual\components\b04.spec.ts:21:1 › B04 状态示例暗色基准 (393ms)
+  ok  21 [visual-chromium] › ..\..\tests\visual\components\b05.spec.ts:11:1 › B05 状态示例亮色基准 (358ms)
+  ok  22 [visual-chromium] › ..\..\tests\visual\components\b05.spec.ts:21:1 › B05 状态示例暗色基准 (361ms)
+  ok  23 [visual-chromium] › ..\..\tests\visual\components\b06.spec.ts:11:1 › B06 状态示例亮色基准 (348ms)
+  ok  24 [visual-chromium] › ..\..\tests\visual\components\b06.spec.ts:21:1 › B06 状态示例暗色基准 (349ms)
+  ok  25 [visual-chromium] › ..\..\tests\visual\components\c02.spec.ts:15:3 › C02 展示组件亮色基准 (1.2s)
+  ok  26 [visual-chromium] › ..\..\tests\visual\components\c02.spec.ts:15:3 › C02 展示组件暗色基准 (1.2s)
+  ok  27 [visual-chromium] › ..\..\tests\visual\components\c03.spec.ts:7:1 › C03 组件矩阵亮色基准 (925ms)
+  ok  28 [visual-chromium] › ..\..\tests\visual\components\c03.spec.ts:15:1 › C03 组件矩阵暗色基准 (923ms)
+  ok  29 [visual-chromium] › ..\..\tests\visual\components\c04.spec.ts:12:1 › C04 画廊亮色基准 (914ms)
+  ok  30 [visual-chromium] › ..\..\tests\visual\components\c04.spec.ts:22:1 › C04 画廊暗色基准 (904ms)
+  ok  31 [visual-chromium] › ..\..\tests\visual\components\c05.spec.ts:12:1 › C05 画廊亮色基准 (944ms)
+  ok  32 [visual-chromium] › ..\..\tests\visual\components\c05.spec.ts:22:1 › C05 画廊暗色基准 (957ms)
+  ok  33 [visual-chromium] › ..\..\tests\visual\components\c06.spec.ts:12:1 › C06 画廊亮色基准 (896ms)
+  ok  34 [visual-chromium] › ..\..\tests\visual\components\c06.spec.ts:22:1 › C06 画廊暗色基准 (908ms)
+  ok  35 [visual-chromium] › ..\..\tests\visual\components\c07.spec.ts:12:1 › C07 画廊亮色基准 (894ms)
+  ok  36 [visual-chromium] › ..\..\tests\visual\components\c07.spec.ts:22:1 › C07 画廊暗色基准 (843ms)
+  ok  37 [visual-chromium] › ..\..\tests\visual\components\c08.spec.ts:12:1 › C08 画廊亮色基准 (894ms)
+  ok  38 [visual-chromium] › ..\..\tests\visual\components\c08.spec.ts:22:1 › C08 画廊暗色基准 (920ms)
+  ok  39 [visual-chromium] › ..\..\tests\visual\components\c09.spec.ts:12:1 › C09 画廊亮色基准 (915ms)
+  ok  40 [visual-chromium] › ..\..\tests\visual\components\c09.spec.ts:23:1 › C09 画廊暗色基准 (915ms)
+  ok  41 [visual-chromium] › ..\..\tests\visual\components\c10.spec.ts:13:1 › C10 画廊亮色基准 (873ms)
+  ok  42 [visual-chromium] › ..\..\tests\visual\components\c10.spec.ts:24:1 › C10 画廊暗色基准 (862ms)
+  ok  43 [visual-chromium] › ..\..\tests\visual\components\c11.spec.ts:13:1 › C11 画廊亮色基准 (930ms)
+  ok  44 [visual-chromium] › ..\..\tests\visual\components\c11.spec.ts:28:1 › C11 画廊暗色基准 (890ms)
+  ok  45 [visual-chromium] › ..\..\tests\visual\components\c12.spec.ts:23:5 › C12 remote-sort light 基准 (352ms)
+  ok  46 [visual-chromium] › ..\..\tests\visual\components\c12.spec.ts:23:5 › C12 controlled-selection light 基准 (363ms)
+  ok  47 [visual-chromium] › ..\..\tests\visual\components\c12.spec.ts:23:5 › C12 fixed-columns light 基准 (384ms)
+  ok  48 [visual-chromium] › ..\..\tests\visual\components\c12.spec.ts:23:5 › C12 column-resize light 基准 (353ms)
+  ok  49 [visual-chromium] › ..\..\tests\visual\components\c12.spec.ts:23:5 › C12 tree light 基准 (375ms)
+  ok  50 [visual-chromium] › ..\..\tests\visual\components\c12.spec.ts:23:5 › C12 virtual light 基准 (381ms)
+  ok  51 [visual-chromium] › ..\..\tests\visual\components\c12.spec.ts:23:5 › C12 expand light 基准 (366ms)
+  ok  52 [visual-chromium] › ..\..\tests\visual\components\c12.spec.ts:23:5 › C12 column-config light 基准 (363ms)
+  ok  53 [visual-chromium] › ..\..\tests\visual\components\c12.spec.ts:23:5 › C12 remote-sort dark 基准 (329ms)
+  ok  54 [visual-chromium] › ..\..\tests\visual\components\c12.spec.ts:23:5 › C12 controlled-selection dark 基准 (387ms)
+  ok  55 [visual-chromium] › ..\..\tests\visual\components\c12.spec.ts:23:5 › C12 fixed-columns dark 基准 (355ms)
+  ok  56 [visual-chromium] › ..\..\tests\visual\components\c12.spec.ts:23:5 › C12 column-resize dark 基准 (339ms)
+  ok  57 [visual-chromium] › ..\..\tests\visual\components\c12.spec.ts:23:5 › C12 tree dark 基准 (361ms)
+  ok  58 [visual-chromium] › ..\..\tests\visual\components\c12.spec.ts:23:5 › C12 virtual dark 基准 (377ms)
+  ok  59 [visual-chromium] › ..\..\tests\visual\components\c12.spec.ts:23:5 › C12 expand dark 基准 (352ms)
+  ok  60 [visual-chromium] › ..\..\tests\visual\components\c12.spec.ts:23:5 › C12 column-config dark 基准 (368ms)
+  ok  61 [visual-chromium] › ..\..\tests\visual\components\c13.spec.ts:23:5 › C13 nested light 基准 (345ms)
+  ok  62 [visual-chromium] › ..\..\tests\visual\components\c13.spec.ts:23:5 › C13 array light 基准 (380ms)
+  ok  63 [visual-chromium] › ..\..\tests\visual\components\c13.spec.ts:23:5 › C13 dynamic-rules light 基准 (341ms)
+  ok  64 [visual-chromium] › ..\..\tests\visual\components\c13.spec.ts:23:5 › C13 dependencies light 基准 (349ms)
+  ok  65 [visual-chromium] › ..\..\tests\visual\components\c13.spec.ts:23:5 › C13 async-race light 基准 (352ms)
+  ok  66 [visual-chromium] › ..\..\tests\visual\components\c13.spec.ts:23:5 › C13 dialog-form light 基准 (357ms)
+  ok  67 [visual-chromium] › ..\..\tests\visual\components\c13.spec.ts:23:5 › C13 drawer-form light 基准 (333ms)
+  ok  68 [visual-chromium] › ..\..\tests\visual\components\c13.spec.ts:23:5 › C13 readonly light 基准 (387ms)
+  ok  69 [visual-chromium] › ..\..\tests\visual\components\c13.spec.ts:23:5 › C13 nested dark 基准 (344ms)
+  ok  70 [visual-chromium] › ..\..\tests\visual\components\c13.spec.ts:23:5 › C13 array dark 基准 (351ms)
+  ok  71 [visual-chromium] › ..\..\tests\visual\components\c13.spec.ts:23:5 › C13 dynamic-rules dark 基准 (330ms)
+  ok  72 [visual-chromium] › ..\..\tests\visual\components\c13.spec.ts:23:5 › C13 dependencies dark 基准 (335ms)
+  ok  73 [visual-chromium] › ..\..\tests\visual\components\c13.spec.ts:23:5 › C13 async-race dark 基准 (326ms)
+  ok  74 [visual-chromium] › ..\..\tests\visual\components\c13.spec.ts:23:5 › C13 dialog-form dark 基准 (331ms)
+  ok  75 [visual-chromium] › ..\..\tests\visual\components\c13.spec.ts:23:5 › C13 drawer-form dark 基准 (349ms)
+  ok  76 [visual-chromium] › ..\..\tests\visual\components\c13.spec.ts:23:5 › C13 readonly dark 基准 (371ms)
+  ok  77 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:46:5 › 状态矩阵 UI buttons light 基准 (460ms)
+  ok  78 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:46:5 › 状态矩阵 UI inputs light 基准 (470ms)
+  ok  79 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:46:5 › 状态矩阵 UI choices light 基准 (463ms)
+  ok  80 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:46:5 › 状态矩阵 UI selection light 基准 (497ms)
+  ok  81 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:46:5 › 状态矩阵 UI feedback light 基准 (475ms)
+  ok  82 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:46:5 › 状态矩阵 UI overlays light 基准 (468ms)
+  ok  83 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:46:5 › 状态矩阵 UI table-form light 基准 (457ms)
+  ok  84 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:61:5 › 状态矩阵 AI sender light 基准 (437ms)
+  ok  85 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:61:5 › 状态矩阵 AI prompts light 基准 (399ms)
+  ok  86 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:61:5 › 状态矩阵 AI bubble light 基准 (404ms)
+  ok  87 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:61:5 › 状态矩阵 AI chat light 基准 (392ms)
+  ok  88 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:46:5 › 状态矩阵 UI buttons dark 基准 (452ms)
+  ok  89 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:46:5 › 状态矩阵 UI inputs dark 基准 (459ms)
+  ok  90 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:46:5 › 状态矩阵 UI choices dark 基准 (461ms)
+  ok  91 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:46:5 › 状态矩阵 UI selection dark 基准 (490ms)
+  ok  92 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:46:5 › 状态矩阵 UI feedback dark 基准 (471ms)
+  ok  93 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:46:5 › 状态矩阵 UI overlays dark 基准 (441ms)
+  ok  94 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:46:5 › 状态矩阵 UI table-form dark 基准 (439ms)
+  ok  95 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:61:5 › 状态矩阵 AI sender dark 基准 (442ms)
+  ok  96 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:61:5 › 状态矩阵 AI prompts dark 基准 (425ms)
+  ok  97 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:61:5 › 状态矩阵 AI bubble dark 基准 (404ms)
+  ok  98 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:61:5 › 状态矩阵 AI chat dark 基准 (401ms)
+  ok  99 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:143:5 › 状态矩阵交互 button-hover light 基准 (490ms)
+  ok 100 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:143:5 › 状态矩阵交互 button-focus light 基准 (514ms)
+  ok 101 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:143:5 › 状态矩阵交互 input-hover light 基准 (514ms)
+  ok 102 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:143:5 › 状态矩阵交互 input-focus light 基准 (425ms)
+  ok 103 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:143:5 › 状态矩阵交互 select-focus light 基准 (387ms)
+  ok 104 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:143:5 › 状态矩阵交互 ai-sender-focus light 基准 (356ms)
+  ok 105 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:143:5 › 状态矩阵交互 button-hover dark 基准 (497ms)
+  ok 106 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:143:5 › 状态矩阵交互 button-focus dark 基准 (412ms)
+  ok 107 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:143:5 › 状态矩阵交互 input-hover dark 基准 (447ms)
+  ok 108 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:143:5 › 状态矩阵交互 input-focus dark 基准 (424ms)
+  ok 109 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:143:5 › 状态矩阵交互 select-focus dark 基准 (421ms)
+  ok 110 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:143:5 › 状态矩阵交互 ai-sender-focus dark 基准 (369ms)
+  ok 111 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:163:1 › 矩阵数据源覆盖的组件均在示例页有对应单元格 (329ms)
+  ok 112 [visual-chromium] › ..\..\tests\visual\components\gallery.spec.ts:12:1 › 画廊亮色基准 (1.9s)
+  ok 113 [visual-chromium] › ..\..\tests\visual\components\gallery.spec.ts:19:1 › 画廊暗色基准 (1.9s)
+  ok 114 [visual-chromium] › ..\..\tests\visual\components\q04-c01.spec.ts:22:5 › C01 button 画廊亮色基准 (729ms)
+  ok 115 [visual-chromium] › ..\..\tests\visual\components\q04-c01.spec.ts:22:5 › C01 icon 画廊亮色基准 (751ms)
+  ok 116 [visual-chromium] › ..\..\tests\visual\components\q04-c01.spec.ts:22:5 › C01 divider 画廊亮色基准 (746ms)
+  ok 117 [visual-chromium] › ..\..\tests\visual\components\q04-c01.spec.ts:22:5 › C01 button 画廊暗色基准 (737ms)
+  ok 118 [visual-chromium] › ..\..\tests\visual\components\q04-c01.spec.ts:22:5 › C01 icon 画廊暗色基准 (727ms)
+  ok 119 [visual-chromium] › ..\..\tests\visual\components\q04-c01.spec.ts:22:5 › C01 divider 画廊暗色基准 (749ms)
+  ok 120 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 button-hover light 基准 (773ms)
+  ok 121 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 button-focus light 基准 (751ms)
+  ok 122 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 button-disabled light 基准 (746ms)
+  ok 123 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 input-hover light 基准 (838ms)
+  ok 124 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 input-focus light 基准 (751ms)
+  ok 125 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 input-disabled light 基准 (739ms)
+  ok 126 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 checkbox-disabled light 基准 (696ms)
+  ok 127 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 switch-disabled light 基准 (740ms)
+  ok 128 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 select-focus light 基准 (750ms)
+  ok 129 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 select-disabled light 基准 (718ms)
+  ok 130 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 textarea-focus light 基准 (743ms)
+  ok 131 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 button-hover dark 基准 (782ms)
+  ok 132 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 button-focus dark 基准 (752ms)
+  ok 133 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 button-disabled dark 基准 (699ms)
+  ok 134 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 input-hover dark 基准 (753ms)
+  ok 135 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 input-focus dark 基准 (739ms)
+  ok 136 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 input-disabled dark 基准 (727ms)
+  ok 137 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 checkbox-disabled dark 基准 (725ms)
+  ok 138 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 switch-disabled dark 基准 (718ms)
+  ok 139 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 select-focus dark 基准 (738ms)
+  ok 140 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 select-disabled dark 基准 (709ms)
+  ok 141 [visual-chromium] › ..\..\tests\visual\components\q04-states.spec.ts:99:5 › 交互状态 textarea-focus dark 基准 (740ms)
+  x  142 [visual-chromium] › ..\..\tests\visual\theme-baseline.spec.ts:14:1 › playground 亮色基准 (1.3s)
+(node:25552) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  143 [visual-chromium] › ..\..\tests\visual\theme-baseline.spec.ts:21:1 › playground 暗色基准 (1.7s)
+(node:47068) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+明暗基准差异像素数: 6590880
+  ok 144 [visual-chromium] › ..\..\tests\visual\theme-baseline.spec.ts:28:1 › 明暗基准确为不同渲染结果（差异像素数 > 0） (713ms)
+
+
+  1) [visual-chromium] › ..\..\tests\visual\theme-baseline.spec.ts:14:1 › playground 亮色基准 ──────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      Expected an image 1440px by 4577px, received 1440px by 4833px. 53749 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: playground-light.png
+
+    Call log:
+      - Expect "toHaveScreenshot(playground-light.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - Expected an image 1440px by 4577px, received 1440px by 4833px. 53749 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - Expected an image 1440px by 4577px, received 1440px by 4833px. 53749 pixels (ratio 0.01 of all image pixels) are different.
+
+
+       at ..\internal\testing\src\playwright\visual.ts:57
+
+      55 |  */
+      56 | export async function expectVisualBaseline(page: Page, name: string): Promise<void> {
+    > 57 |   await expect(page).toHaveScreenshot(`${name}.png`, {
+         |                      ^
+      58 |     fullPage: true,
+      59 |     maxDiffPixelRatio: VISUAL_MAX_DIFF_PIXEL_RATIO,
+      60 |   })
+        at expectVisualBaseline (F:\CodeSpace\FitUI\.worktrees\c13\internal\testing\src\playwright\visual.ts:57:22)
+        at F:\CodeSpace\FitUI\.worktrees\c13\tests\visual\theme-baseline.spec.ts:18:9
+
+    attachment #1: playground-light (image/png) ────────────────────────────────────────────────────
+    Expected: ..\..\tests\visual\__snapshots__\visual-chromium\playground-light.png
+    Received: ..\..\test-results\visual-theme-baseline-playground-亮色基准-visual-chromium\playground-light-actual.png
+    Diff:     ..\..\test-results\visual-theme-baseline-playground-亮色基准-visual-chromium\playground-light-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test-results\visual-theme-baseline-playground-亮色基准-visual-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\visual-theme-baseline-playground-亮色基准-visual-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\visual-theme-baseline-playground-亮色基准-visual-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [visual-chromium] › ..\..\tests\visual\theme-baseline.spec.ts:21:1 › playground 暗色基准 ──────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      Expected an image 1440px by 4577px, received 1440px by 4833px. 413218 pixels (ratio 0.06 of all image pixels) are different.
+
+      Snapshot: playground-dark.png
+
+    Call log:
+      - Expect "toHaveScreenshot(playground-dark.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - Expected an image 1440px by 4577px, received 1440px by 4833px. 413218 pixels (ratio 0.06 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - Expected an image 1440px by 4577px, received 1440px by 4833px. 413218 pixels (ratio 0.06 of all image pixels) are different.
+
+
+       at ..\internal\testing\src\playwright\visual.ts:57
+
+      55 |  */
+      56 | export async function expectVisualBaseline(page: Page, name: string): Promise<void> {
+    > 57 |   await expect(page).toHaveScreenshot(`${name}.png`, {
+         |                      ^
+      58 |     fullPage: true,
+      59 |     maxDiffPixelRatio: VISUAL_MAX_DIFF_PIXEL_RATIO,
+      60 |   })
+        at expectVisualBaseline (F:\CodeSpace\FitUI\.worktrees\c13\internal\testing\src\playwright\visual.ts:57:22)
+        at F:\CodeSpace\FitUI\.worktrees\c13\tests\visual\theme-baseline.spec.ts:25:9
+
+    attachment #1: playground-dark (image/png) ─────────────────────────────────────────────────────
+    Expected: ..\..\tests\visual\__snapshots__\visual-chromium\playground-dark.png
+    Received: ..\..\test-results\visual-theme-baseline-playground-暗色基准-visual-chromium\playground-dark-actual.png
+    Diff:     ..\..\test-results\visual-theme-baseline-playground-暗色基准-visual-chromium\playground-dark-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test-results\visual-theme-baseline-playground-暗色基准-visual-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\visual-theme-baseline-playground-暗色基准-visual-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\visual-theme-baseline-playground-暗色基准-visual-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [visual-chromium] › ..\..\tests\visual\theme-baseline.spec.ts:14:1 › playground 亮色基准 ───────────
+    [visual-chromium] › ..\..\tests\visual\theme-baseline.spec.ts:21:1 › playground 暗色基准 ───────────
+  142 passed (1.6m)
+undefined
+F:\CodeSpace\FitUI\.worktrees\c13\internal\testing:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command "playwright" not found
+ ELIFECYCLE  Command failed with exit code 1.

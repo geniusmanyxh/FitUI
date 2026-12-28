@@ -1,0 +1,26 @@
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/c13
+
+ ✓ |unit| packages/ui/src/form/__tests__/form-dependencies.test.ts (7 tests) 1002ms
+     ✓ 多个依赖字段任一变化均触发；嵌套依赖路径同样生效  311ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-nested-array.test.ts (9 tests) 1330ms
+     ✓ 数组整体规则（type array / min / max / len）与子项规则并存  326ms
+ ✓ |unit| packages/ui/src/form/__tests__/form.test.ts (14 tests) 876ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-async.test.ts (12 tests) 824ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-dynamic-rules.test.ts (5 tests) 780ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-field-ops.test.ts (7 tests) 645ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-async-race.test.ts (5 tests) 534ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-overlay.test.ts (3 tests) 362ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-item.test.ts (15 tests) 234ms
+ ✓ |unit| packages/ui/src/form/__tests__/validate.test.ts (19 tests) 6ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-readonly.test.ts (3 tests) 132ms
+stderr | packages/ui/src/form/__tests__/form-path.test.ts > parseFormPath：嵌套与数组路径归一化 > canonicalFormPath 输出点分规范形式
+[FitForm] 非法字段路径 "__proto__.x"：禁止访问原型相关路径段（__proto__/constructor/prototype），已忽略。
+
+ ✓ |unit| packages/ui/src/form/__tests__/form-path.test.ts (10 tests) 6ms
+
+ Test Files  12 passed (12)
+      Tests  109 passed (109)
+   Start at  01:39:49
+   Duration  9.29s (transform 1.67s, setup 0ms, import 4.34s, tests 6.73s, environment 6.06s)
+

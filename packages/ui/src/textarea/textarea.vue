@@ -20,7 +20,7 @@ const {
   modelValue = '',
   placeholder = undefined,
   disabled: disabledProp = undefined,
-  readonly = false,
+  readonly: readonlyProp = undefined,
   maxlength = undefined,
   minlength = undefined,
   showWordLimit = false,
@@ -50,6 +50,7 @@ const config = hasInjectionContext() ? inject(CONFIG_CONTEXT_KEY, null) : null
 // 生效值优先级：显式 props > FormItem > ConfigProvider（仅 size）> 组件默认
 const size = computed<FitSize>(() => sizeProp ?? formItem?.size.value ?? config?.size.value ?? 'md')
 const disabled = computed(() => disabledProp ?? formItem?.disabled.value ?? false)
+const readonly = computed(() => readonlyProp ?? formItem?.readonly.value ?? false)
 const status = computed(() => statusProp ?? formItem?.status.value)
 
 // 模块级计数器生成稳定 id（禁实例 UID）
@@ -74,7 +75,7 @@ const rootClass = computed(() => [
   `fit-textarea--${size.value}`,
   {
     'is-disabled': disabled.value,
-    'is-readonly': readonly,
+    'is-readonly': readonly.value,
     'is-invalid': isInvalid.value,
     'is-autosize': Boolean(autosize),
     'is-error': status.value === 'error',

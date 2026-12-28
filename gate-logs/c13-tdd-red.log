@@ -1,0 +1,970 @@
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/c13
+
+ ❯ |unit| packages/ui/src/form/__tests__/form-dependencies.test.ts (6 tests | 6 failed) 5109ms
+     × validator 第 4 参数接收 { model, prop }，与当前字段值 1063ms
+     × 三参数 validator 保持向后兼容；validateRule 可显式传入上下文 2ms
+     × 依赖字段变化时自动重新校验本字段（含错误出现与消失） 1014ms
+     × 多个依赖字段任一变化均触发；嵌套依赖路径同样生效 1006ms
+     × 依赖为数组/对象时深层变化也能触发重校验 1013ms
+     × 动态规则函数返回的 dependencies 生效；卸载后依赖变化不再触发校验 1009ms
+stderr | packages/ui/src/form/__tests__/form-field-ops.test.ts > FitForm 提交失败定位首个错误字段 > scrollToField 可单独调用：滚动并聚焦指定字段（含嵌套路径与未知字段安全忽略）
+[Vue warn]: Unhandled error during execution of native event handler 
+  at <FormFieldOpsHost model= {
+  first: 'A',
+  second: 'B',
+  third: 'C',
+  nested: { value: 'N' },
+  disabled: 'D',
+  items: [ { name: 'I' } ]
+} rules= {
+  first: [ { required: true, message: '第一必填' } ],
+  second: [ { required: true, message: '第二必填' } ],
+  third: [ { required: true, message: '第三必填' } ],
+  'nested.value': [ { required: true, message: '嵌套必填' } ],
+  disabled: [ { required: true, message: '禁用项必填' } ],
+  'items[0].name': [ { required: true, message: '数组项必填' } ]
+} > 
+  at <App >
+
+ ❯ |unit| packages/ui/src/form/__tests__/form-field-ops.test.ts (6 tests | 6 failed) 2352ms
+     × validateField 支持单字段、数组与归一化路径；失败不自动滚动聚焦 1177ms
+     × clearValidate 支持单字段、数组与全部清除 1008ms
+     × resetFields 支持单字段、数组、嵌套路径、归一化路径与全部重置 8ms
+     × validate 失败滚动到首个错误 FormItem 并聚焦其控件 69ms
+     × 首个字段通过时定位到下一个错误字段；禁用控件不聚焦但仍滚动 65ms
+     × scrollToField 可单独调用：滚动并聚焦指定字段（含嵌套路径与未知字段安全忽略） 23ms
+ ❯ |unit| packages/ui/src/form/__tests__/form-nested-array.test.ts (9 tests | 9 failed) 9160ms
+     × 嵌套路径读写与校验：validateField 与 validate 均按路径解析 1058ms
+     × 嵌套路径重置与清除校验：仅作用于指定字段 1018ms
+     × 原型相关路径段被拒绝：不读不写、开发期告警、校验不通过也不污染原型 1008ms
+     × constructor / prototype 路径段同样被拒绝 1013ms
+     × 数组整体规则（type array / min / max / len）与子项规则并存 1009ms
+     × 数组 len 精确长度规则与子项规则并存 1011ms
+     × 动态增删 FormItem：注册/注销正确，索引变化后仍按当前路径校验 1022ms
+     × 点/方括号路径归一化：validateField 与 rules 键匹配 1011ms
+     × 数组子项重置与清除校验：支持方括号路径过滤 1010ms
+ ❯ |unit| packages/ui/src/form/__tests__/form-async-race.test.ts (5 tests | 1 failed) 549ms
+     ✓ 同字段并发异步校验只采纳最后一次结果：最新失败后旧通过不覆盖 129ms
+     ✓ 同字段并发异步校验只采纳最后一次结果：最新通过后旧失败不覆盖 93ms
+     × 并发 validate() 调用：过期调用不覆盖最新结果且不重复发出 validate 事件 95ms
+     ✓ 异步 validator reject 与 callback+Promise 竞争均不产生未处理 Promise 拒绝 135ms
+     ✓ 异步 validator 返回 Promise.reject 直接失败且无未处理拒绝 95ms
+stderr | packages/ui/src/form/__tests__/form-dynamic-rules.test.ts > FitForm 动态规则与条件校验 > rules 函数可返回单条规则对象；项级函数规则同样支持
+[Vue warn]: Invalid prop: type check failed for prop "rules". Expected Object | Array, got Function  
+  at <FormItem label="联系方式" labelWidth=undefined prop="contact"  ... > 
+  at <Form model= { notify: false, contact: '', code: '' } rules= { code: [Function: code] } labelPosition="right"  ... > 
+  at <FormDynamicHost model= { notify: false, contact: '', code: '' } rules= { code: [Function: code] } itemRules=fn<itemRules> > 
+  at <App >
+
+stderr | packages/ui/src/form/__tests__/form-readonly.test.ts > FitForm / FitFormItem readonly 上下文 > 默认非只读：Form 无 is-readonly，FormItem 上下文 readonly=false
+[Vue warn]: Unhandled error during execution of render function 
+  at <FormItemReadonlyProbe > 
+  at <FormItem label="项覆盖" labelWidth=undefined prop="override"  ... > 
+  at <Form model= {
+  name: '张三',
+  bio: '个人简介',
+  age: 18,
+  agree: true,
+  plan: 'a',
+  notify: true,
+  date: '2026-01-01',
+  range: [ '2026-01-01', '2026-01-02' ],
+  time: '10:00:00',
+  files: [],
+  override: '可编辑',
+  explicit: '可编辑',
+  explicitTrue: '只读'
+} rules=undefined labelPosition="right"  ... > 
+  at <FormReadonlyHost readonly=false > 
+  at <App >
+
+ ❯ |unit| packages/ui/src/form/__tests__/form-dynamic-rules.test.ts (5 tests | 4 failed) 2370ms
+     × rules 函数按当前 model 求值：条件规则生效与 required 推导同步 91ms
+     × rules 函数可返回单条规则对象；项级函数规则同样支持 1022ms
+     × 校验时求值：非响应式外部条件变化后下次校验立即生效 1007ms
+     ✓ rules 响应式更新后下次校验生效 186ms
+     × rules 函数抛错时开发期告警并按空规则处理 62ms
+stderr | packages/ui/src/form/__tests__/form-readonly.test.ts > FitForm / FitFormItem readonly 上下文 > Form readonly=true 经上下文传导到全部带 readonly prop 的控件
+[Vue warn]: Unhandled error during execution of render function 
+  at <FormItemReadonlyProbe > 
+  at <FormItem label="项覆盖" labelWidth=undefined prop="override"  ... > 
+  at <Form model= {
+  name: '张三',
+  bio: '个人简介',
+  age: 18,
+  agree: true,
+  plan: 'a',
+  notify: true,
+  date: '2026-01-01',
+  range: [ '2026-01-01', '2026-01-02' ],
+  time: '10:00:00',
+  files: [],
+  override: '可编辑',
+  explicit: '可编辑',
+  explicitTrue: '只读'
+} rules=undefined labelPosition="right"  ... > 
+  at <FormReadonlyHost readonly=true > 
+  at <App >
+
+ ❯ |unit| packages/ui/src/form/__tests__/form-readonly.test.ts (3 tests | 3 failed) 165ms
+     × 默认非只读：Form 无 is-readonly，FormItem 上下文 readonly=false 113ms
+     × Form readonly=true 经上下文传导到全部带 readonly prop 的控件 43ms
+     × 独立 FormItem 的 readonly prop 同样写入上下文并传导到控件 8ms
+ ❯ |unit| packages/ui/src/form/__tests__/form-path.test.ts (0 test)
+stderr | packages/ui/src/form/__tests__/form-overlay.test.ts > FitForm 在 Dialog / Drawer 内联动 > Dialog：校验失败滚动聚焦首个错误字段，成功后关闭并重置，重新打开恢复初始值
+[Vue warn]: Extraneous non-props attributes (data-testid) were passed to component but could not be automatically inherited because component renders fragment or text or teleport root nodes. 
+  at <Dialog title="编辑信息" width=undefined center=false  ... > 
+  at <FormOverlayHost model= { name: '张三', email: 'a@b.com', note: '初始备注' } > 
+  at <App >
+[Vue warn]: Extraneous non-props attributes (data-testid) were passed to component but could not be automatically inherited because component renders fragment or text or teleport root nodes. 
+  at <Drawer position="right" size="md" title="编辑信息"  ... > 
+  at <FormOverlayHost model= { name: '张三', email: 'a@b.com', note: '初始备注' } > 
+  at <App >
+
+stderr | packages/ui/src/form/__tests__/form-overlay.test.ts > FitForm 在 Dialog / Drawer 内联动 > Dialog：取消关闭同样重置表单与校验状态
+[Vue warn]: Extraneous non-props attributes (data-testid) were passed to component but could not be automatically inherited because component renders fragment or text or teleport root nodes. 
+  at <Dialog title="编辑信息" width=undefined center=false  ... > 
+  at <FormOverlayHost model= { name: '张三', email: 'a@b.com', note: '初始备注' } > 
+  at <App >
+[Vue warn]: Extraneous non-props attributes (data-testid) were passed to component but could not be automatically inherited because component renders fragment or text or teleport root nodes. 
+  at <Drawer position="right" size="md" title="编辑信息"  ... > 
+  at <FormOverlayHost model= { name: '张三', email: 'a@b.com', note: '初始备注' } > 
+  at <App >
+
+stderr | packages/ui/src/form/__tests__/form-overlay.test.ts > FitForm 在 Dialog / Drawer 内联动 > Drawer：校验失败滚动聚焦首个错误字段，成功后关闭并重置，重新打开恢复初始值
+[Vue warn]: Extraneous non-props attributes (data-testid) were passed to component but could not be automatically inherited because component renders fragment or text or teleport root nodes. 
+  at <Dialog title="编辑信息" width=undefined center=false  ... > 
+  at <FormOverlayHost model= { name: '张三', email: 'a@b.com', note: '初始备注' } > 
+  at <App >
+[Vue warn]: Extraneous non-props attributes (data-testid) were passed to component but could not be automatically inherited because component renders fragment or text or teleport root nodes. 
+  at <Drawer position="right" size="md" title="编辑信息"  ... > 
+  at <FormOverlayHost model= { name: '张三', email: 'a@b.com', note: '初始备注' } > 
+  at <App >
+
+ ❯ |unit| packages/ui/src/form/__tests__/form-overlay.test.ts (3 tests | 3 failed) 1174ms
+     × Dialog：校验失败滚动聚焦首个错误字段，成功后关闭并重置，重新打开恢复初始值 128ms
+     × Dialog：取消关闭同样重置表单与校验状态 1027ms
+     × Drawer：校验失败滚动聚焦首个错误字段，成功后关闭并重置，重新打开恢复初始值 18ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| packages/ui/src/form/__tests__/form-path.test.ts [ packages/ui/src/form/__tests__/form-path.test.ts ]
+Error: Failed to resolve import "../path" from "packages/ui/src/form/__tests__/form-path.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: F:/CodeSpace/FitUI/.worktrees/c13/packages/ui/src/form/__tests__/form-path.test.ts:8:7
+  1  |  import { afterEach, describe, expect, it, vi } from "vitest";
+  2  |  import { canonicalFormPath, getFormPath, parseFormPath, resetFormPathWarningCache, setFormPath } from "../path";
+     |                                                                                                         ^
+  3  |  afterEach(() => {
+  4  |  	resetFormPathWarningCache();
+ ❯ TransformPluginContext._formatLog node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9372:39
+ ❯ TransformPluginContext.error node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9369:14
+ ❯ resolveId node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28604:18
+ ❯ node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28703:23
+ ❯ TransformPluginContext.transform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28676:4
+ ❯ EnvironmentPluginContainer.transform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9138:14
+ ❯ loadAndTransform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:19892:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/33]⎯
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 32 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| packages/ui/src/form/__tests__/form-async-race.test.ts > FitForm 异步校验竞态保护 > 并发 validate() 调用：过期调用不覆盖最新结果且不重复发出 validate 事件
+AssertionError: expected 'false' to be 'true' // Object.is equality
+
+Expected: "true"
+Received: "false"
+
+ ❯ packages/ui/src/form/__tests__/form-async-race.test.ts:106:68
+    104|     await new Promise((resolve) => setTimeout(resolve, 20))
+    105|     expect(errors(h.container)).toEqual([])
+    106|     expect(h.container.querySelector('.form-result')?.textContent).toB…
+       |                                                                    ^
+    107|     expect(h.emitted().validate).toEqual([[true, {}]])
+    108|     h.unmount()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/33]⎯
+
+ FAIL  |unit| packages/ui/src/form/__tests__/form-dependencies.test.ts > FitForm 多字段关联校验：validator 上下文 > validator 第 4 参数接收 { model, prop }，与当前字段值
+AssertionError: expected [ Array(1) ] to deeply equal [ '两次密码不一致' ]
+
+- Expected
++ Received
+
+  [
+-   "两次密码不一致",
++   "Cannot read properties of undefined (reading 'model')",
+  ]
+
+ ❯ packages/ui/src/form/__tests__/form-dependencies.test.ts:51:56
+     49|     model.confirm = 'other'
+     50|     click(h.container, '.validate-confirm-trigger')
+     51|     await vi.waitFor(() => expect(errors(h.container)).toEqual(['两次密码不…
+       |                                                        ^
+     52|     expect(seen).toHaveLength(1)
+     53|     expect(seen[0]?.prop).toBe('confirm')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/33]⎯
+
+ FAIL  |unit| packages/ui/src/form/__tests__/form-dependencies.test.ts > FitForm 多字段关联校验：validator 上下文 > 三参数 validator 保持向后兼容；validateRule 可显式传入上下文
+AssertionError: expected 'Cannot read properties of undefined (…' to be null
+
+- Expected:
+null
+
++ Received:
+"Cannot read properties of undefined (reading 'prop')"
+
+ ❯ packages/ui/src/form/__tests__/form-dependencies.test.ts:74:83
+     72|     )
+     73|     const context: FitFormRuleContext = { model: { password: 'x' }, pr…
+     74|     expect(await validateRule({ validator: fourParam }, 'x', undefined…
+       |                                                                                   ^
+     75|     expect(fourParam).toHaveBeenCalledWith(expect.any(Object), 'x', ex…
+     76|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/33]⎯
+
+ FAIL  |unit| packages/ui/src/form/__tests__/form-dependencies.test.ts > FitForm 多字段关联校验：dependencies 自动重校验 > 依赖字段变化时自动重新校验本字段（含错误出现与消失）
+AssertionError: expected [] to deeply equal [ '两次密码不一致' ]
+
+- Expected
++ Received
+
+- [
+-   "两次密码不一致",
+- ]
++ []
+
+ ❯ packages/ui/src/form/__tests__/form-dependencies.test.ts:98:56
+     96|     // 依赖变化：confirm 与 password 不一致 → 自动校验并显示错误
+     97|     model.password = 'xyz'
+     98|     await vi.waitFor(() => expect(errors(h.container)).toEqual(['两次密码不…
+       |                                                        ^
+     99|     expect(validator).toHaveBeenCalledTimes(1)
+    100|     // 依赖再次变化：重新一致 → 错误自动清除
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/33]⎯
+
+ FAIL  |unit| packages/ui/src/form/__tests__/form-dependencies.test.ts > FitForm 多字段关联校验：dependencies 自动重校验 > 多个依赖字段任一变化均触发；嵌套依赖路径同样生效
+AssertionError: expected [] to deeply equal [ '与邮箱不一致' ]
+
+- Expected
++ Received
+
+- [
+-   "与邮箱不一致",
+- ]
++ []
+
+ ❯ packages/ui/src/form/__tests__/form-dependencies.test.ts:133:56
+    131|     await h.rerender()
+    132|     model.email = 'c@d.com'
+    133|     await vi.waitFor(() => expect(errors(h.container)).toEqual(['与邮箱不一…
+       |                                                        ^
+    134|     model.confirm = 'c@d.com'
+    135|     click(h.container, '.validate-confirm-trigger')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/33]⎯
+
+ FAIL  |unit| packages/ui/src/form/__tests__/form-dependencies.test.ts > FitForm 多字段关联校验：dependencies 自动重校验 > 依赖为数组/对象时深层变化也能触发重校验
+AssertionError: expected [] to deeply equal [ '包含非法标签' ]
+
+- Expected
++ Received
+
+- [
+-   "包含非法标签",
+- ]
++ []
+
+ ❯ packages/ui/src/form/__tests__/form-dependencies.test.ts:167:56
+    165|     await h.rerender()
+    166|     model.tags.push('bad')
+    167|     await vi.waitFor(() => expect(errors(h.container)).toEqual(['包含非法标…
+       |                                                        ^
+    168|     model.tags.splice(0, 1)
+    169|     await vi.waitFor(() => expect(errors(h.container)).toEqual([]))
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/33]⎯
+
+ FAIL  |unit| packages/ui/src/form/__tests__/form-dependencies.test.ts > FitForm 多字段关联校验：dependencies 自动重校验 > 动态规则函数返回的 dependencies 生效；卸载后依赖变化不再触发校验
+AssertionError: expected [] to deeply equal [ '不一致' ]
+
+- Expected
++ Received
+
+- [
+-   "不一致",
+- ]
++ []
+
+ ❯ packages/ui/src/form/__tests__/form-dependencies.test.ts:192:56
+    190|     model.password = 'y'
+    191|     click(h.container, '.validate-confirm-trigger')
+    192|     await vi.waitFor(() => expect(errors(h.container)).toEqual(['不一致']…
+       |                                                        ^
+    193|     expect(validator).toHaveBeenCalledTimes(1)
+    194|     model.password = 'x'
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/33]⎯
+
+ FAIL  |unit| packages/ui/src/form/__tests__/form-dynamic-rules.test.ts > FitForm 动态规则与条件校验 > rules 函数按当前 model 求值：条件规则生效与 required 推导同步
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/ui/src/form/__tests__/form-dynamic-rules.test.ts:48:61
+     46|     click(h.container, '.toggle-notify')
+     47|     await h.rerender()
+     48|     expect(contactItem().classList.contains('is-required')).toBe(true)
+       |                                                             ^
+     49|     click(h.container, '.validate-trigger')
+     50|     await vi.waitFor(() => expect(h.container.querySelector('.result')…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/33]⎯
+
+ FAIL  |unit| packages/ui/src/form/__tests__/form-dynamic-rules.test.ts > FitForm 动态规则与条件校验 > rules 函数可返回单条规则对象；项级函数规则同样支持
+AssertionError: expected [ true, {} ] to deeply equal [ false, { code: '验证码需为 4 位' } ]
+
+- Expected
++ Received
+
+  [
+-   false,
+-   {
+-     "code": "验证码需为 4 位",
+-   },
++   true,
++   {},
+  ]
+
+ ❯ packages/ui/src/form/__tests__/form-dynamic-rules.test.ts:83:41
+     81|     click(h.container, '.validate-trigger')
+     82|     await vi.waitFor(() =>
+     83|       expect(h.emitted().validate?.[0]).toEqual([false, { code: '验证码需为…
+       |                                         ^
+     84|     )
+     85|     model.notify = true
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/33]⎯
+
+ FAIL  |unit| packages/ui/src/form/__tests__/form-dynamic-rules.test.ts > FitForm 动态规则与条件校验 > 校验时求值：非响应式外部条件变化后下次校验立即生效
+AssertionError: expected 'true' to be 'false' // Object.is equality
+
+Expected: "false"
+Received: "true"
+
+ ❯ packages/ui/src/form/__tests__/form-dynamic-rules.test.ts:104:86
+    102|     const h = mountVapor(DynamicHost, { props: { model, rules } })
+    103|     click(h.container, '.validate-trigger')
+    104|     await vi.waitFor(() => expect(h.container.querySelector('.result')…
+       |                                                                                      ^
+    105|     required = false
+    106|     click(h.container, '.validate-trigger')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/33]⎯
+
+ FAIL  |unit| packages/ui/src/form/__tests__/form-dynamic-rules.test.ts > FitForm 动态规则与条件校验 > rules 函数抛错时开发期告警并按空规则处理
+AssertionError: expected "warn" to be called at least once
+ ❯ packages/ui/src/form/__tests__/form-dynamic-rules.test.ts:142:18
+    140|     click(h.container, '.validate-trigger')
+    141|     await vi.waitFor(() => expect(h.container.querySelector('.result')…
+    142|     expect(warn).toHaveBeenCalled()
+       |                  ^
+    143|     h.unmount()
+    144|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/33]⎯
+
+ FAIL  |unit| packages/ui/src/form/__tests__/form-field-ops.test.ts > FitForm 局部校验、清除校验与重置 > validateField 支持单字段、数组与归一化路径；失败不自动滚动聚焦
+AssertionError: expected [ '第一必填', '第二必填' ] to deeply equal [ '第一必填', '第二必填', '数组项必填' ]
+
+- Expected
++ Received
+
+  [
+    "第一必填",
+    "第二必填",
+-   "数组项必填",
+  ]
+
+ ❯ packages/ui/src/form/__tests__/form-field-ops.test.ts:76:56
+     74|     await vi.waitFor(() => expect(errors(h.container)).toEqual(['第一必填'…
+     75|     click(h.container, '.validate-item-trigger')
+     76|     await vi.waitFor(() => expect(errors(h.container)).toEqual(['第一必填'…
+       |                                                        ^
+     77|     h.unmount()
+     78|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/33]⎯
+
+ FAIL  |unit| packages/ui/src/form/__tests__/form-field-ops.test.ts > FitForm 局部校验、清除校验与重置 > clearValidate 支持单字段、数组与全部清除
+AssertionError: expected [ Array(5) ] to deeply equal [ '第一必填', '第二必填', '第三必填' ]
+
+- Expected
++ Received
+
+  [
+    "第一必填",
+    "第二必填",
+    "第三必填",
++   "嵌套必填",
++   "数组项必填",
+  ]
+
+ ❯ packages/ui/src/form/__tests__/form-field-ops.test.ts:88:35
+     86|     click(h.container, '.validate-trigger')
+     87|     await vi.waitFor(() =>
+     88|       expect(errors(h.container)).toEqual(['第一必填', '第二必填', '第三必填']),
+       |                                   ^
+     89|     )
+     90|     click(h.container, '.clear-first-trigger')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/33]⎯
+
+ FAIL  |unit| packages/ui/src/form/__tests__/form-field-ops.test.ts > FitForm 局部校验、清除校验与重置 > resetFields 支持单字段、数组、嵌套路径、归一化路径与全部重置
+AssertionError: expected 'B' to be 'B2' // Object.is equality
+
+Expected: "B2"
+Received: "B"
+
+ ❯ packages/ui/src/form/__tests__/form-field-ops.test.ts:113:26
+    111|     await h.rerender()
+    112|     expect(model.first).toBe('A')
+    113|     expect(model.second).toBe('B2')
+       |                          ^
+    114|     expect(model.third).toBe('C2')
+    115|     click(h.container, '.reset-many-trigger')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/33]⎯
+
+ FAIL  |unit| packages/ui/src/form/__tests__/form-field-ops.test.ts > FitForm 提交失败定位首个错误字段 > validate 失败滚动到首个错误 FormItem 并聚焦其控件
+AssertionError: expected "vi.fn()" to be called 1 times, but got 0 times
+ ❯ packages/ui/src/form/__tests__/form-field-ops.test.ts:162:23
+    160|     await vi.waitFor(() => expect(h.container.querySelector('.result')…
+    161|     const firstItem = itemOf(h.container, '.first-input')
+    162|     expect(scrollSpy).toHaveBeenCalledTimes(1)
+       |                       ^
+    163|     expect(scrollSpy.mock.contexts[0]).toBe(firstItem)
+    164|     expect(scrollSpy).toHaveBeenCalledWith({ block: 'center', inline: …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/33]⎯
+
+ FAIL  |unit| packages/ui/src/form/__tests__/form-field-ops.test.ts > FitForm 提交失败定位首个错误字段 > 首个字段通过时定位到下一个错误字段；禁用控件不聚焦但仍滚动
+AssertionError: expected undefined to be <div …(1)>…(2)</div> // Object.is equality
+
+- Expected:
+<div
+  class="fit-form-item is-required is-error"
+>
+  <label
+    class="fit-form-item__label"
+  >
+    <span
+      aria-hidden="true"
+      class="fit-form-item__asterisk"
+    >
+      *
+    </span>
+    第二
+    <!--if-->
+  </label>
+  <!--if-->
+  <div
+    class="fit-form-item__content"
+  >
+    <input
+      class="second-input"
+    />
+    <p
+      class="fit-form-item__error"
+      id="fit-form-item-error-26"
+      role="alert"
+    >
+      第二必填
+    </p>
+    <!--if-->
+  </div>
+</div>
+
++ Received:
+undefined
+
+ ❯ packages/ui/src/form/__tests__/form-field-ops.test.ts:176:40
+    174|     click(h.container, '.validate-trigger')
+    175|     await vi.waitFor(() => expect(h.container.querySelector('.result')…
+    176|     expect(scrollSpy.mock.contexts[0]).toBe(itemOf(h.container, '.seco…
+       |                                        ^
+    177|     expect(document.activeElement).toBe(h.container.querySelector('.se…
+    178|     h.unmount()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/33]⎯
+
+ FAIL  |unit| packages/ui/src/form/__tests__/form-field-ops.test.ts > FitForm 提交失败定位首个错误字段 > scrollToField 可单独调用：滚动并聚焦指定字段（含嵌套路径与未知字段安全忽略）
+AssertionError: expected "vi.fn()" to be called 1 times, but got 0 times
+ ❯ packages/ui/src/form/__tests__/form-field-ops.test.ts:194:23
+    192|     const h = mountVapor(OpsHost, { props: { model, rules: requiredRul…
+    193|     click(h.container, '.scroll-second-trigger')
+    194|     expect(scrollSpy).toHaveBeenCalledTimes(1)
+       |                       ^
+    195|     expect(scrollSpy.mock.contexts[0]).toBe(itemOf(h.container, '.seco…
+    196|     expect(document.activeElement).toBe(h.container.querySelector('.se…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/33]⎯
+
+ FAIL  |unit| packages/ui/src/form/__tests__/form-nested-array.test.ts > FitForm 嵌套字段路径 > 嵌套路径读写与校验：validateField 与 validate 均按路径解析
+AssertionError: expected [ false, { …(3) } ] to deeply equal [ false, { …(2) } ]
+
+- Expected
++ Received
+
+  [
+    false,
+    {
++     "items.0.name": "请输入项目名称",
++     "items.1.name": "请输入项目名称",
+      "user.address.city": "请输入城市",
+-     "user.address.zip": "邮编需为 6 位数字",
+    },
+  ]
+
+ ❯ packages/ui/src/form/__tests__/form-nested-array.test.ts:45:41
+     43|     click(h.container, '.validate-trigger')
+     44|     await vi.waitFor(() =>
+     45|       expect(h.emitted().validate?.[0]).toEqual([
+       |                                         ^
+     46|         false,
+     47|         { 'user.address.city': '请输入城市', 'user.address.zip': '邮编需为 6 位数…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/33]⎯
+
+ FAIL  |unit| packages/ui/src/form/__tests__/form-nested-array.test.ts > FitForm 嵌套字段路径 > 嵌套路径重置与清除校验：仅作用于指定字段
+AssertionError: expected [ '请输入城市', '请输入邮编', '请输入项目名称', …(1) ] to deeply equal [ '请输入城市', '请输入邮编' ]
+
+- Expected
++ Received
+
+  [
+    "请输入城市",
+    "请输入邮编",
++   "请输入项目名称",
++   "请输入项目名称",
+  ]
+
+ ❯ packages/ui/src/form/__tests__/form-nested-array.test.ts:72:56
+     70|     model.user.address.zip = ''
+     71|     click(h.container, '.validate-trigger')
+     72|     await vi.waitFor(() => expect(errors(h.container)).toEqual(['请输入城市…
+       |                                                        ^
+     73|     click(h.container, '.clear-city-trigger')
+     74|     await h.rerender()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/33]⎯
+
+ FAIL  |unit| packages/ui/src/form/__tests__/form-nested-array.test.ts > FitForm 嵌套字段路径 > 原型相关路径段被拒绝：不读不写、开发期告警、校验不通过也不污染原型
+AssertionError: expected 'false' to be 'true' // Object.is equality
+
+Expected: "true"
+Received: "false"
+
+ ❯ packages/ui/src/form/__tests__/form-nested-array.test.ts:95:86
+     93|     })
+     94|     click(h.container, '.validate-trigger')
+     95|     await vi.waitFor(() => expect(h.container.querySelector('.result')…
+       |                                                                                      ^
+     96|     click(h.container, '.validate-field-trigger')
+     97|     await vi.waitFor(() => expect(h.container.querySelector('.result')…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/33]⎯
+
+ FAIL  |unit| packages/ui/src/form/__tests__/form-nested-array.test.ts > FitForm 嵌套字段路径 > constructor / prototype 路径段同样被拒绝
+AssertionError: expected 'false' to be 'true' // Object.is equality
+
+Expected: "true"
+Received: "false"
+
+ ❯ packages/ui/src/form/__tests__/form-nested-array.test.ts:120:67
+    118|       click(h.container, '.validate-trigger')
+    119|       await vi.waitFor(() =>
+    120|         expect(h.container.querySelector('.result')?.textContent).toBe…
+       |                                                                   ^
+    121|       )
+    122|       expect(model).toEqual({ user: { prototype: { x: 'keep' } } })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/33]⎯
+
+ FAIL  |unit| packages/ui/src/form/__tests__/form-nested-array.test.ts > FitForm 数组字段与动态增删 > 数组整体规则（type array / min / max / len）与子项规则并存
+AssertionError: expected 'false' to be 'true' // Object.is equality
+
+Expected: "true"
+Received: "false"
+
+ ❯ packages/ui/src/form/__tests__/form-nested-array.test.ts:135:86
+    133|     // 初始 2 项且名称非空：数组规则与子项规则均通过
+    134|     click(h.container, '.validate-trigger')
+    135|     await vi.waitFor(() => expect(h.container.querySelector('.result')…
+       |                                                                                      ^
+    136|     // 子项为空：子项规则失败
+    137|     model.items[0]!.name = ''
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/33]⎯
+
+ FAIL  |unit| packages/ui/src/form/__tests__/form-nested-array.test.ts > FitForm 数组字段与动态增删 > 数组 len 精确长度规则与子项规则并存
+AssertionError: expected 'false' to be 'true' // Object.is equality
+
+Expected: "true"
+Received: "false"
+
+ ❯ packages/ui/src/form/__tests__/form-nested-array.test.ts:177:86
+    175|     const h = mountVapor(NestedHost, { props: { model, rules } })
+    176|     click(h.container, '.validate-trigger')
+    177|     await vi.waitFor(() => expect(h.container.querySelector('.result')…
+       |                                                                                      ^
+    178|     model.items.push({ id: 3, name: 'C' })
+    179|     click(h.container, '.validate-trigger')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/33]⎯
+
+ FAIL  |unit| packages/ui/src/form/__tests__/form-nested-array.test.ts > FitForm 数组字段与动态增删 > 动态增删 FormItem：注册/注销正确，索引变化后仍按当前路径校验
+AssertionError: expected [ Array(2) ] to deeply equal [ Array(2) ]
+
+- Expected
++ Received
+
+  [
+    false,
+    {
+-     "items.0.name": "请输入项目名称",
++     "items.1.name": "请输入项目名称",
+    },
+  ]
+
+ ❯ packages/ui/src/form/__tests__/form-nested-array.test.ts:197:41
+    195|     click(h.container, '.validate-trigger')
+    196|     await vi.waitFor(() =>
+    197|       expect(h.emitted().validate?.[0]).toEqual([false, { 'items.0.nam…
+       |                                         ^
+    198|     )
+    199|     // 新增项：新 FormItem 注册，校验包含新索引
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/33]⎯
+
+ FAIL  |unit| packages/ui/src/form/__tests__/form-nested-array.test.ts > FitForm 数组字段与动态增删 > 点/方括号路径归一化：validateField 与 rules 键匹配
+AssertionError: expected 'true' to be 'false' // Object.is equality
+
+Expected: "false"
+Received: "true"
+
+ ❯ packages/ui/src/form/__tests__/form-nested-array.test.ts:227:86
+    225|     model.items[0]!.name = ''
+    226|     click(h.container, '.validate-item0-bracket-trigger')
+    227|     await vi.waitFor(() => expect(h.container.querySelector('.result')…
+       |                                                                                      ^
+    228|     expect(errors(h.container)).toEqual(['首项名称必填'])
+    229|     click(h.container, '.validate-item0-dot-trigger')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/33]⎯
+
+ FAIL  |unit| packages/ui/src/form/__tests__/form-nested-array.test.ts > FitForm 数组字段与动态增删 > 数组子项重置与清除校验：支持方括号路径过滤
+AssertionError: expected [ '请输入项目名称', '请输入项目名称' ] to deeply equal [ '请输入项目名称' ]
+
+- Expected
++ Received
+
+  [
+    "请输入项目名称",
++   "请输入项目名称",
+  ]
+
+ ❯ packages/ui/src/form/__tests__/form-nested-array.test.ts:246:56
+    244|     model.items[0]!.name = ''
+    245|     click(h.container, '.validate-trigger')
+    246|     await vi.waitFor(() => expect(errors(h.container)).toEqual(['请输入项目…
+       |                                                        ^
+    247|     click(h.container, '.clear-item0-trigger')
+    248|     await h.rerender()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/33]⎯
+
+ FAIL  |unit| packages/ui/src/form/__tests__/form-overlay.test.ts > FitForm 在 Dialog / Drawer 内联动 > Dialog：校验失败滚动聚焦首个错误字段，成功后关闭并重置，重新打开恢复初始值
+AssertionError: expected <div …(6)>…(3)</div> to be <input class="dialog-name-input"></input> // Object.is equality
+
+- Expected
++ Received
+
++ <div
++   aria-labelledby="fit-dialog-title-1"
++   aria-modal="true"
++   class="fit-dialog__panel"
++   role="dialog"
++   style="margin-top: 15vh;"
++   tabindex="-1"
++ >
++   <div
++     class="fit-dialog__header"
++   >
++     <h2
++       class="fit-dialog__title"
++       id="fit-dialog-title-1"
++     >
++       编辑信息
++     </h2>
++     <button
++       aria-label="关闭"
++       class="fit-dialog__close"
++       type="button"
++     >
++       <svg
++         aria-hidden="true"
++         fill="none"
++         viewBox="0 0 16 16"
++       >
++         <path
++           d="M4 4l8 8M12 4l-8 8"
++           stroke="currentColor"
++           stroke-linecap="round"
++           stroke-width="2"
++         />
++       </svg>
++     </button>
++   </div>
++   <div
++     class="fit-dialog__body"
++   >
++     <form
++       class="fit-form fit-form--right fit-form--md"
++       novalidate=""
++     >
++       <div
++         class="fit-form-item is-required is-error"
++       >
++         <label
++           class="fit-form-item__label"
++           style="width: 80px;"
++         >
++           <span
++             aria-hidden="true"
++             class="fit-form-item__asterisk"
++           >
++             *
++           </span>
++           姓名
++           <!--if-->
++         </label>
++         <!--if-->
++         <div
++           class="fit-form-item__content"
++         >
+            <input
+              class="dialog-name-input"
+            />
++           <p
++             class="fit-form-item__error"
++             id="fit-form-item-error-1"
++             role="alert"
++           >
++             请输入姓名
++           </p>
++           <!--if-->
++         </div>
++       </div>
++       <div
++         class="fit-form-item is-required is-error"
++       >
++         <label
++           class="fit-form-item__label"
++           style="width: 80px;"
++         >
++           <span
++             aria-hidden="true"
++             class="fit-form-item__asterisk"
++           >
++             *
++           </span>
++           邮箱
++           <!--if-->
++         </label>
++         <!--if-->
++         <div
++           class="fit-form-item__content"
++         >
++           <input
++             class="dialog-email-input"
++           />
++           <p
++             class="fit-form-item__error"
++             id="fit-form-item-error-2"
++             role="alert"
++           >
++             邮箱格式不正确
++           </p>
++           <!--if-->
++         </div>
++       </div>
++       <div
++         class="fit-form-item is-required"
++       >
++         <label
++           class="fit-form-item__label"
++           style="width: 80px;"
++         >
++           <span
++             aria-hidden="true"
++             class="fit-form-item__asterisk"
++           >
++             *
++           </span>
++           备注
++           <!--if-->
++         </label>
++         <!--if-->
++         <div
++           class="fit-form-item__content"
++         >
++           <input
++             class="dialog-note-input"
++           />
++           <!--if-->
++         </div>
++       </div>
++     </form>
++   </div>
++   <div
++     class="fit-dialog__footer"
++   >
++     <button
++       class="fit-button fit-button--neutral fit-button--outline fit-button--md dialog-cancel"
++       type="button"
++     >
++       <!--if-->
++       取消
++     </button>
++     <button
++       class="fit-button fit-button--primary fit-button--solid fit-button--md dialog-submit"
++       type="button"
++     >
++       <!--if-->
++        保存 
++     </button>
++   </div>
++ </div>
+
+ ❯ packages/ui/src/form/__tests__/form-overlay.test.ts:47:36
+     45|     )
+     46|     const nameInput = dialog!.querySelector('.dialog-name-input') as H…
+     47|     expect(document.activeElement).toBe(nameInput)
+       |                                    ^
+     48|     expect(scrollSpy).toHaveBeenCalledTimes(1)
+     49|     expect(scrollSpy.mock.contexts[0]).toBe(nameInput.closest('.fit-fo…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/33]⎯
+
+ FAIL  |unit| packages/ui/src/form/__tests__/form-overlay.test.ts > FitForm 在 Dialog / Drawer 内联动 > Dialog：取消关闭同样重置表单与校验状态
+AssertionError: expected '' to be 'false' // Object.is equality
+
+- Expected
++ Received
+
+- false
+
+ ❯ packages/ui/src/form/__tests__/form-overlay.test.ts:80:72
+     78|     click(dialog.querySelector('.dialog-submit'))
+     79|     await vi.waitFor(() =>
+     80|       expect(h.container.querySelector('.dialog-result')?.textContent)…
+       |                                                                        ^
+     81|     )
+     82|     expect(dialog.querySelectorAll('.fit-form-item__error')).toHaveLen…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/33]⎯
+
+ FAIL  |unit| packages/ui/src/form/__tests__/form-overlay.test.ts > FitForm 在 Dialog / Drawer 内联动 > Drawer：校验失败滚动聚焦首个错误字段，成功后关闭并重置，重新打开恢复初始值
+AssertionError: expected 'none' not to be 'none' // Object.is equality
+ ❯ packages/ui/src/form/__tests__/form-overlay.test.ts:101:39
+     99|     const drawer = document.querySelector<HTMLElement>('.fit-drawer')
+    100|     expect(drawer).not.toBeNull()
+    101|     expect(drawer!.style.display).not.toBe('none')
+       |                                       ^
+    102|     model.name = ''
+    103|     model.note = ''
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/33]⎯
+
+ FAIL  |unit| packages/ui/src/form/__tests__/form-readonly.test.ts > FitForm / FitFormItem readonly 上下文 > 默认非只读：Form 无 is-readonly，FormItem 上下文 readonly=false
+ FAIL  |unit| packages/ui/src/form/__tests__/form-readonly.test.ts > FitForm / FitFormItem readonly 上下文 > Form readonly=true 经上下文传导到全部带 readonly prop 的控件
+TypeError: Cannot read properties of undefined (reading 'value')
+ ❯ packages/ui/src/form/__tests__/form-item-readonly-probe.vue:9:38
+      7|
+      8| <template>
+      9|   <span class="readonly-probe">{{ ctx?.readonly.value }}</span>
+       |                                      ^
+     10| </template>
+     11|
+ ❯ runRender node_modules/.pnpm/@vue+runtime-vapor@3.6.0-rc.20_@vue+runtime-dom@3.6.0-rc.20/node_modules/@vue/runtime-vapor/dist/runtime-vapor.esm-bundler.js:1132:41
+ ❯ RenderEffect.fn node_modules/.pnpm/@vue+runtime-vapor@3.6.0-rc.20_@vue+runtime-dom@3.6.0-rc.20/node_modules/@vue/runtime-vapor/dist/runtime-vapor.esm-bundler.js:1192:11
+ ❯ RenderEffect.run node_modules/.pnpm/@vue+reactivity@3.6.0-rc.20/node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js:1575:16
+ ❯ renderEffect node_modules/.pnpm/@vue+runtime-vapor@3.6.0-rc.20_@vue+runtime-dom@3.6.0-rc.20/node_modules/@vue/runtime-vapor/dist/runtime-vapor.esm-bundler.js:1237:36
+ ❯ _sfc_render packages/ui/src/form/__tests__/form-item-readonly-probe.vue:9:35
+ ❯ callWithErrorHandlingOnce node_modules/.pnpm/@vue+runtime-core@3.6.0-rc.20/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:208:17
+ ❯ callRender node_modules/.pnpm/@vue+runtime-vapor@3.6.0-rc.20_@vue+runtime-dom@3.6.0-rc.20/node_modules/@vue/runtime-vapor/dist/runtime-vapor.esm-bundler.js:4515:82
+ ❯ devRender node_modules/.pnpm/@vue+runtime-vapor@3.6.0-rc.20_@vue+runtime-dom@3.6.0-rc.20/node_modules/@vue/runtime-vapor/dist/runtime-vapor.esm-bundler.js:4534:20
+ ❯ node_modules/.pnpm/@vue+runtime-vapor@3.6.0-rc.20_@vue+runtime-dom@3.6.0-rc.20/node_modules/@vue/runtime-vapor/dist/runtime-vapor.esm-bundler.js:4526:55
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/33]⎯
+
+ FAIL  |unit| packages/ui/src/form/__tests__/form-readonly.test.ts > FitForm / FitFormItem readonly 上下文 > 独立 FormItem 的 readonly prop 同样写入上下文并传导到控件
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/ui/src/form/__tests__/form-readonly.test.ts:119:92
+    117|       },
+    118|     })
+    119|     expect(h.container.querySelector('.fit-form-item')?.classList.cont…
+       |                                                                                            ^
+    120|       true,
+    121|     )
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/33]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: formRef.value?.scrollToField is not a function
+ ❯ Proxy.runScroll packages/ui/src/form/__tests__/form-field-ops-host.vue:51:18
+ ❯ packages/ui/src/form/__tests__/form-field-ops-host.vue:107:63
+ ❯ callWithErrorHandling node_modules/.pnpm/@vue+runtime-core@3.6.0-rc.20/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:191:17
+ ❯ callWithAsyncErrorHandling node_modules/.pnpm/@vue+runtime-core@3.6.0-rc.20/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js:216:15
+ ❯ HTMLButtonElement.invoker node_modules/.pnpm/@vue+runtime-vapor@3.6.0-rc.20_@vue+runtime-dom@3.6.0-rc.20/node_modules/@vue/runtime-vapor/dist/runtime-vapor.esm-bundler.js:3539:31
+ ❯ HTMLButtonElement.callTheUserObjectsOperation node_modules/.pnpm/jsdom@31.3.0/node_modules/jsdom/lib/generated/idl/EventListener.js:26:30
+ ❯ innerInvokeEventListeners node_modules/.pnpm/jsdom@31.3.0/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:402:16
+ ❯ invokeEventListeners node_modules/.pnpm/jsdom@31.3.0/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:347:3
+ ❯ HTMLButtonElementImpl._dispatch node_modules/.pnpm/jsdom@31.3.0/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:296:9
+ ❯ fireAnEvent node_modules/.pnpm/jsdom@31.3.0/node_modules/jsdom/lib/jsdom/living/helpers/events.js:16:21
+
+This error originated in "packages/ui/src/form/__tests__/form-field-ops.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "scrollToField 可单独调用：滚动并聚焦指定字段（含嵌套路径与未知字段安全忽略）". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  8 failed (8)
+      Tests  32 failed | 5 passed (37)
+     Errors  1 error
+   Start at  21:01:24
+   Duration  17.37s (transform 2.76s, setup 0ms, import 5.58s, tests 20.88s, environment 5.12s)
+

@@ -1,0 +1,53 @@
+C13 playground 主题视觉基准更新证据
+====================================
+
+背景：新增 core/form/{nested,array,dynamic-rules,dependencies,async-race,dialog-form,drawer-form,readonly}
+8 个公开示例，playground 首页索引由 examples.json 驱动，按演示 ID 排序后与既有 form 示例链接交错，
+每条链接行高 32px，页面总高度 +256px（8 × 32px）。
+
+更新前全量 visual（首轮运行输出，见 gate-logs/c13-visual-attempt1.log）：
+  142 passed / 2 failed（仅 playground-light.png、playground-dark.png）
+  Expected 1440x4577, received 1440x4833（delta 256px）
+
+像素对比（旧基准 vs 实际截图，RGB 逐像素比较）：
+
+== light ==
+{
+  "old": "1440x4577",
+  "new": "1440x4833",
+  "delta": 256,
+  "diffPixels": 102454,
+  "diffRatio": 0.0155,
+  "diffBox": {
+    "minX": 24,
+    "minY": 1516,
+    "maxX": 282,
+    "maxY": 4576
+  },
+  "topMismatch": 0
+}
+
+== dark ==
+{
+  "old": "1440x4577",
+  "new": "1440x4833",
+  "delta": 256,
+  "diffPixels": 102491,
+  "diffRatio": 0.0156,
+  "diffBox": {
+    "minX": 24,
+    "minY": 1516,
+    "maxX": 282,
+    "maxY": 4576
+  },
+  "topMismatch": 0
+}
+
+说明：
+- diffBox 仅覆盖左侧链接列表列（x 24–282），y 从 1516（首个新增 form 链接插入点）到 4576（旧图底部）。
+- 插入点以上区域逐像素一致（topMismatch 0）；新增 8 个链接与既有 form 链接按 ID 排序交错，
+  因此下方内容不是整体平移，差异全部局限在链接列表列内。
+- 仅重新生成 playground-light.png / playground-dark.png；
+  gate-logs/c13-visual-baseline-before.sha 与 c13-visual-baseline-after.sha 对比显示既有基准中仅这两个文件哈希变化，
+  其余既有基准零改动；c13-*.png 为本次新增基准（16 张）。
+- 更新后全量 visual：144 passed（gate-logs/c13-test-visual.log）。

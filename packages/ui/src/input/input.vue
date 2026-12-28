@@ -15,7 +15,7 @@ const {
   size: sizeProp = undefined,
   status: statusProp = undefined,
   disabled: disabledProp = undefined,
-  readonly = false,
+  readonly: readonlyProp = undefined,
   clearable = false,
   showPassword = false,
   placeholder = undefined,
@@ -54,6 +54,7 @@ const { messages } = useLocale()
 // 生效值优先级：显式 props > FormItem > ConfigProvider（仅 size）> 组件默认
 const size = computed<FitSize>(() => sizeProp ?? formItem?.size.value ?? config?.size.value ?? 'md')
 const disabled = computed(() => disabledProp ?? formItem?.disabled.value ?? false)
+const readonly = computed(() => readonlyProp ?? formItem?.readonly.value ?? false)
 const status = computed(() => statusProp ?? formItem?.status.value)
 
 // 模块级计数器生成稳定 id（禁实例 UID）；显式 id 响应式优先（O-2）
@@ -74,15 +75,15 @@ const showClear = computed(
   () =>
     clearable &&
     !disabled.value &&
-    !readonly &&
+    !readonly.value &&
     Boolean(modelValue) &&
     (hovering.value || isFocused.value),
 )
 const showPwdToggle = computed(
-  () => showPassword && !disabled.value && !readonly && Boolean(modelValue),
+  () => showPassword && !disabled.value && !readonly.value && Boolean(modelValue),
 )
 const showCount = computed(
-  () => showWordLimit && maxlength != null && !disabled.value && !readonly && type === 'text',
+  () => showWordLimit && maxlength != null && !disabled.value && !readonly.value && type === 'text',
 )
 const hasPrefix = computed(() => Boolean(slots.prefix) || prefixIcon != null)
 const hasSuffix = computed(
@@ -99,7 +100,7 @@ const rootClass = computed(() => [
   `fit-input--${size.value}`,
   {
     'is-disabled': disabled.value,
-    'is-readonly': readonly,
+    'is-readonly': readonly.value,
     'is-focus': isFocused.value,
     'is-error': status.value === 'error',
     'is-success': status.value === 'success',
@@ -177,7 +178,7 @@ function togglePassword() {
 }
 
 function handleWrapperClick() {
-  if (disabled.value || readonly) return
+  if (disabled.value || readonly.value) return
   inputRef.value?.focus()
 }
 

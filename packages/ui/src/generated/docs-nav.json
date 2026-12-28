@@ -113,8 +113,21 @@
         "name": "FitForm",
         "dir": "form",
         "docs": "components/form",
-        "description": "表单与表单项：类型安全上下文、同步/异步校验防过期、快照重置、可访问错误提示",
-        "examples": ["basic", "validate", "async-validate", "reset"],
+        "description": "表单与表单项：嵌套/数组路径、动态规则、关联校验、异步竞态保护、局部校验与重置、首个错误定位、readonly 上下文",
+        "examples": [
+          "basic",
+          "validate",
+          "async-validate",
+          "reset",
+          "nested",
+          "array",
+          "dynamic-rules",
+          "dependencies",
+          "async-race",
+          "dialog-form",
+          "drawer-form",
+          "readonly"
+        ],
         "status": "stable"
       },
       {

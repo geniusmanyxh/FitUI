@@ -9,6 +9,7 @@ import {
   shallowRef,
   toRaw,
   useSlots,
+  useTemplateRef,
   watch,
 } from 'vue'
 import type { FitSize } from '@fit-internal/theme'
@@ -19,7 +20,15 @@ import {
   type FitFormField,
 } from './context'
 import { useLocale } from '../locale'
-import type { FitFormItemProps, FitFormRule, FitFormRuleTrigger, FitFormStatus } from './types'
+import { canonicalFormPath, getFormPath, parseFormPath, setFormPath } from './path'
+import type {
+  FitFormItemProps,
+  FitFormRule,
+  FitFormRuleContext,
+  FitFormRuleSource,
+  FitFormRuleTrigger,
+  FitFormStatus,
+} from './types'
 import {
   resolveBuiltinRuleMessage,
   validateRuleDetailed,
@@ -35,6 +44,7 @@ const {
   rules: rulesProp = undefined,
   error = undefined,
   size: sizeProp = undefined,
+  readonly: readonlyProp = undefined,
   for: htmlFor = undefined,
   labelSuffix: labelSuffixProp = undefined,
   showMessage: showMessageProp = undefined,
@@ -43,16 +53,56 @@ const slots = useSlots()
 const { messages } = useLocale()
 
 const form = hasInjectionContext() ? inject(FORM_CONTEXT_KEY, null) : null
+const rootRef = useTemplateRef<HTMLElement>('root')
 
-/** 项级规则在前，合并 Form rules[prop]。 */
-const rules = computed<FitFormRule[]>(() => {
-  const own = rulesProp ? (Array.isArray(rulesProp) ? rulesProp : [rulesProp]) : []
-  const shared = prop ? form?.rules.value?.[prop] : undefined
-  return [...own, ...(shared ? (Array.isArray(shared) ? shared : [shared]) : [])]
-})
+function resolveRuleSource(
+  source: FitFormRuleSource | undefined,
+  model: Record<string, unknown>,
+): FitFormRule[] {
+  if (!source) return []
+  let resolved: FitFormRule | FitFormRule[]
+  if (typeof source === 'function') {
+    try {
+      resolved = source(model)
+    } catch (error) {
+      if (import.meta.env.DEV) {
+        console.warn('[FitForm] rules 函数求值失败，已按空规则处理。', error)
+      }
+      return []
+    }
+  } else {
+    resolved = source
+  }
+  if (!resolved) return []
+  return Array.isArray(resolved) ? resolved : [resolved]
+}
+
+/** 查找 Form rules[prop]：精确键优先，其次按归一化路径匹配（items[0].name ↔ items.0.name）。 */
+function sharedRulesFor(propName: string): FitFormRuleSource | undefined {
+  const table = form?.rules.value
+  if (!table || !propName) return undefined
+  if (Object.prototype.hasOwnProperty.call(table, propName)) return table[propName]
+  const target = canonicalFormPath(propName)
+  if (!target) return undefined
+  for (const key of Object.keys(table)) {
+    if (canonicalFormPath(key) === target) return table[key]
+  }
+  return undefined
+}
+
+/** 项级规则在前，合并 Form rules[prop]；函数规则按当前 model 求值。 */
+function evaluateRules(): FitFormRule[] {
+  const model = form?.model.value ?? {}
+  const own = resolveRuleSource(rulesProp, model)
+  const shared = prop ? resolveRuleSource(sharedRulesFor(prop), model) : []
+  return [...own, ...shared]
+}
+
+const rules = computed<FitFormRule[]>(() => evaluateRules())
 const required = computed(() => requiredProp ?? rules.value.some((rule) => rule.required === true))
 const size = computed<FitSize | undefined>(() => sizeProp ?? form?.size.value)
 const disabled = computed(() => form?.disabled.value ?? false)
+const readonly = computed(() => readonlyProp ?? form?.readonly.value ?? false)
 const labelWidth = computed(() => labelWidthProp ?? form?.labelWidth.value)
 const labelSuffix = computed(() => labelSuffixProp ?? form?.labelSuffix.value)
 const showMessage = computed(() => showMessageProp ?? form?.showMessage.value ?? true)
@@ -60,6 +110,7 @@ const hideAsterisk = computed(() => form?.hideRequiredAsterisk.value ?? false)
 
 interface InternalErrorState {
   rule: FitFormRule
+  ruleIndex: number
   value: unknown
   source: FitRuleValidationSource
   message: string
@@ -99,83 +150,219 @@ const rootClass = computed(() => [
   {
     'is-required': required.value,
     'is-error': hasError.value,
+    'is-readonly': readonly.value,
   },
 ])
 
 /** 深克隆快照（不可克隆值回退原引用）。 */
 function cloneSnapshot(value: unknown): unknown {
   try {
-    return structuredClone(value)
+    return structuredClone(toRaw(value))
   } catch {
     return value
   }
 }
+
 // 注册时快照初始值：resetField 恢复快照而非删除键（破坏性变更，见 C04 报告）
-const initialValue =
-  prop && form?.model.value ? cloneSnapshot(toRaw(form.model.value[prop])) : undefined
+let initialValue: unknown
+let hasInitialValue = false
+function captureInitialValue(): void {
+  if (hasInitialValue || !prop || !form?.model.value) return
+  if (parseFormPath(prop) === null) return
+  initialValue = cloneSnapshot(getFormPath(form.model.value, prop))
+  hasInitialValue = true
+}
 
 function fieldValue(): unknown {
-  return prop && form?.model.value ? form.model.value[prop] : undefined
+  return prop && form?.model.value ? getFormPath(form.model.value, prop) : undefined
 }
 
 // 校验序号：每次 validate 递增，await 后序号不符即丢弃过期结果，防止旧异步覆盖最新输入
 let validateSeq = 0
+let latestValidatePromise: Promise<boolean> | null = null
 
 async function validate(trigger?: FitFormRuleTrigger): Promise<boolean> {
   const seq = ++validateSeq
   if (!prop) return true
-  const active = rules.value.filter((rule) => {
-    if (trigger === undefined || rule.trigger === undefined) return true
-    return Array.isArray(rule.trigger) ? rule.trigger.includes(trigger) : rule.trigger === trigger
-  })
-  const value = fieldValue()
-  for (const rule of active) {
-    const result = await validateRuleDetailed(rule, value, messages.value.form)
-    if (seq !== validateSeq) return false
-    if (result.message) {
-      errorState.value = {
-        rule,
-        value,
-        source: result.source,
-        message: result.message,
+  if (parseFormPath(prop) === null) return true
+  const run = (async () => {
+    const allRules = evaluateRules()
+    const activeEntries = allRules
+      .map((rule, index) => ({ rule, index }))
+      .filter(({ rule }) => {
+        if (trigger === undefined || rule.trigger === undefined) return true
+        return Array.isArray(rule.trigger)
+          ? rule.trigger.includes(trigger)
+          : rule.trigger === trigger
+      })
+    const value = fieldValue()
+    const context: FitFormRuleContext = { model: form?.model.value ?? {}, prop }
+    for (const { rule, index } of activeEntries) {
+      const result = await validateRuleDetailed(rule, value, messages.value.form, context)
+      if (seq !== validateSeq) return false
+      if (result.message) {
+        errorState.value = {
+          rule,
+          ruleIndex: index,
+          value,
+          source: result.source,
+          message: result.message,
+        }
+        return false
       }
-      return false
     }
-  }
-  const current = errorState.value
-  if (trigger === undefined || (current !== null && active.includes(current.rule))) {
-    errorState.value = null
-    externalMessage.value = ''
-  }
-  return true
+    const current = errorState.value
+    if (
+      trigger === undefined ||
+      (current !== null && activeEntries.some((entry) => entry.index === current.ruleIndex))
+    ) {
+      errorState.value = null
+      externalMessage.value = ''
+    }
+    return true
+  })()
+  latestValidatePromise = run
+  const result = await run
+  if (seq !== validateSeq && latestValidatePromise) return latestValidatePromise
+  return result
 }
 
 function resetField() {
-  if (prop && form?.model.value) {
-    form.model.value[prop] = cloneSnapshot(initialValue)
+  if (prop && form?.model.value && parseFormPath(prop) !== null) {
+    setFormPath(form.model.value, prop, cloneSnapshot(initialValue))
   }
   validateSeq++
+  latestValidatePromise = Promise.resolve(true)
   errorState.value = null
   externalMessage.value = ''
 }
 
 function clearValidate() {
   validateSeq++
+  latestValidatePromise = Promise.resolve(true)
   errorState.value = null
   externalMessage.value = ''
 }
 
+const FOCUSABLE_SELECTOR = [
+  'input:not([disabled]):not([type="hidden"])',
+  'textarea:not([disabled])',
+  'select:not([disabled])',
+  'button:not([disabled])',
+  'a[href]',
+  '[tabindex]:not([tabindex="-1"])',
+].join(', ')
+
+function findFocusableControl(root: HTMLElement): HTMLElement | null {
+  for (const el of root.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)) {
+    if (el.getAttribute('aria-hidden') === 'true') continue
+    if (el.hasAttribute('disabled')) continue
+    if (el.tabIndex < 0) continue
+    if (el.closest('[hidden]')) continue
+    return el
+  }
+  return null
+}
+
+function scrollToField(): void {
+  const root = rootRef.value
+  if (!root) return
+  if (typeof root.scrollIntoView === 'function') {
+    root.scrollIntoView({ block: 'center', inline: 'nearest' })
+  }
+  const control = findFocusableControl(root)
+  if (!control) return
+  try {
+    control.focus({ preventScroll: true })
+  } catch {
+    control.focus()
+  }
+}
+
 const field: FitFormField = {
-  prop: prop ?? '',
+  get prop() {
+    return prop ?? ''
+  },
   validate,
   resetField,
   clearValidate,
   getMessage: () => internalMessage.value,
+  scrollToField,
+  getElement: () => rootRef.value,
 }
-if (prop) form?.addField(field)
+
+let registered = false
+function syncRegistration(): void {
+  const valid = typeof prop === 'string' && prop.length > 0 && parseFormPath(prop) !== null
+  if (valid) captureInitialValue()
+  if (valid && !registered) {
+    form?.addField(field)
+    registered = true
+  } else if (!valid && registered) {
+    form?.removeField(field)
+    registered = false
+  }
+}
+syncRegistration()
+watch(
+  () => prop,
+  () => {
+    syncRegistration()
+  },
+)
 onUnmounted(() => {
-  if (prop) form?.removeField(field)
+  if (registered) form?.removeField(field)
+  registered = false
 })
+
+const dependencies = computed<string[]>(() => {
+  const set = new Set<string>()
+  for (const rule of rules.value) {
+    if (!rule.dependencies) continue
+    for (const dep of rule.dependencies) {
+      if (typeof dep === 'string' && dep) set.add(dep)
+    }
+  }
+  return [...set]
+})
+
+function isSameValue(a: unknown, b: unknown): boolean {
+  if (Object.is(a, b)) return true
+  if (typeof a !== 'object' || a === null || typeof b !== 'object' || b === null) return false
+  try {
+    return JSON.stringify(a) === JSON.stringify(b)
+  } catch {
+    return false
+  }
+}
+
+let previousDependencies: string[] = dependencies.value
+let previousDependencyValues: unknown[] = previousDependencies.map((dep) =>
+  cloneSnapshot(getFormPath(form?.model.value, dep)),
+)
+watch(
+  () => {
+    const deps = dependencies.value
+    return {
+      deps,
+      values: deps.map((dep) => getFormPath(form?.model.value, dep)),
+    }
+  },
+  (next) => {
+    const depsChanged =
+      next.deps.length !== previousDependencies.length ||
+      next.deps.some((dep, index) => dep !== previousDependencies[index])
+    const valuesChanged =
+      next.values.length !== previousDependencyValues.length ||
+      next.values.some((value, index) => !isSameValue(value, previousDependencyValues[index]))
+    previousDependencies = next.deps
+    previousDependencyValues = next.values.map((value) => cloneSnapshot(value))
+    if (!depsChanged && valuesChanged && prop && parseFormPath(prop) !== null) {
+      void validate()
+    }
+  },
+  { deep: true },
+)
 
 provide(FORM_ITEM_CONTEXT_KEY, {
   errorId,
@@ -183,6 +370,7 @@ provide(FORM_ITEM_CONTEXT_KEY, {
   status,
   size,
   disabled,
+  readonly,
   validate: (trigger?: FitFormRuleTrigger) => {
     void validate(trigger)
   },
@@ -192,7 +380,7 @@ defineExpose({ validate, resetField, clearValidate })
 </script>
 
 <template>
-  <div :class="rootClass">
+  <div ref="root" :class="rootClass">
     <label
       v-if="label || slots.label"
       class="fit-form-item__label"
