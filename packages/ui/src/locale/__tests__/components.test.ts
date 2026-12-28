@@ -309,6 +309,41 @@ describe('FitSelect 国际化', () => {
     expect(text(h.container, '.fit-select__label')).toBe('Please select')
     h.unmount()
   })
+
+  it('en-US 加载/错误/重试与标签折叠隐藏项文案', async () => {
+    const loading = mountWithLocale(
+      FitSelect,
+      { options: [], teleport: false, loading: true },
+      'en-US',
+    )
+    q(loading.container, '.fit-select__wrapper').click()
+    await nextTick()
+    expect(text(loading.container, '.fit-select__loading')).toBe('Loading…')
+    loading.unmount()
+
+    const error = mountWithLocale(FitSelect, { options: [], teleport: false, error: true }, 'en-US')
+    q(error.container, '.fit-select__wrapper').click()
+    await nextTick()
+    expect(text(error.container, '.fit-select__error-text')).toBe('Failed to load')
+    expect(text(error.container, '.fit-select__retry')).toBe('Retry')
+    error.unmount()
+
+    const tags = mountWithLocale(
+      FitSelect,
+      {
+        options,
+        teleport: false,
+        multiple: true,
+        modelValue: ['a', 'b'],
+        maxTagCount: 1,
+      },
+      'en-US',
+    )
+    expect(q(tags.container, '.fit-select__tag--more').getAttribute('title')).toBe(
+      '1 more selected: Option B',
+    )
+    tags.unmount()
+  })
 })
 
 describe('FitForm 国际化', () => {

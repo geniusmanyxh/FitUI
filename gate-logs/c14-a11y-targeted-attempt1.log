@@ -1,0 +1,133 @@
+[WebServer] (node:35116) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:19592) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:15628) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:42592) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] 未选中 e2e 项目，跳过 docs 构建
+
+Running 39 tests using 1 worker
+
+(node:15760) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:20:5 › select/basic light 无 serious/critical 无障碍违规 (714ms)
+  ok  2 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:20:5 › select/multiple light 无 serious/critical 无障碍违规 (366ms)
+  ok  3 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:20:5 › select/filterable light 无 serious/critical 无障碍违规 (331ms)
+  ok  4 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:20:5 › select/form light 无 serious/critical 无障碍违规 (313ms)
+  ok  5 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:20:5 › code-block/basic light 无 serious/critical 无障碍违规 (384ms)
+  ok  6 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:20:5 › code-block/languages light 无 serious/critical 无障碍违规 (383ms)
+  ok  7 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:20:5 › select/basic dark 无 serious/critical 无障碍违规 (350ms)
+  ok  8 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:20:5 › select/multiple dark 无 serious/critical 无障碍违规 (337ms)
+  ok  9 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:20:5 › select/filterable dark 无 serious/critical 无障碍违规 (327ms)
+  ok 10 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:20:5 › select/form dark 无 serious/critical 无障碍违规 (321ms)
+  ok 11 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:20:5 › code-block/basic dark 无 serious/critical 无障碍违规 (365ms)
+  ok 12 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:20:5 › code-block/languages dark 无 serious/critical 无障碍违规 (372ms)
+  ok 13 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:31:5 › 动态交互态 › Select 单选展开态 light 无障碍违规为零 (388ms)
+  ok 14 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:31:5 › 动态交互态 › Select 单选展开态 dark 无障碍违规为零 (401ms)
+  ok 15 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:41:3 › 动态交互态 › Select 搜索过滤态（IME 提交后）无障碍违规为零 (389ms)
+  ok 16 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:50:3 › 动态交互态 › Select 表单错误态（aria-invalid/describedby 接线后）无障碍违规为零 (501ms)
+  ok 17 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:67:5 › 画廊 C11 分片 › 画廊 light 无 serious/critical 无障碍违规 (1.6s)
+  ok 18 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:67:5 › 画廊 C11 分片 › 画廊 dark 无 serious/critical 无障碍违规 (1.6s)
+  ok 19 [a11y-chromium] › ..\..\tests\accessibility\components\c14.spec.ts:20:5 › select/remote light 无 serious/critical 无障碍违规 (323ms)
+  ok 20 [a11y-chromium] › ..\..\tests\accessibility\components\c14.spec.ts:20:5 › select/readonly light 无 serious/critical 无障碍违规 (339ms)
+  ok 21 [a11y-chromium] › ..\..\tests\accessibility\components\c14.spec.ts:20:5 › select/virtual light 无 serious/critical 无障碍违规 (347ms)
+  ok 22 [a11y-chromium] › ..\..\tests\accessibility\components\c14.spec.ts:20:5 › select/custom light 无 serious/critical 无障碍违规 (342ms)
+  ok 23 [a11y-chromium] › ..\..\tests\accessibility\components\c14.spec.ts:20:5 › select/tags light 无 serious/critical 无障碍违规 (351ms)
+  ok 24 [a11y-chromium] › ..\..\tests\accessibility\components\c14.spec.ts:20:5 › select/remote dark 无 serious/critical 无障碍违规 (335ms)
+  ok 25 [a11y-chromium] › ..\..\tests\accessibility\components\c14.spec.ts:20:5 › select/readonly dark 无 serious/critical 无障碍违规 (358ms)
+  ok 26 [a11y-chromium] › ..\..\tests\accessibility\components\c14.spec.ts:20:5 › select/virtual dark 无 serious/critical 无障碍违规 (324ms)
+  ok 27 [a11y-chromium] › ..\..\tests\accessibility\components\c14.spec.ts:20:5 › select/custom dark 无 serious/critical 无障碍违规 (321ms)
+  ok 28 [a11y-chromium] › ..\..\tests\accessibility\components\c14.spec.ts:20:5 › select/tags dark 无 serious/critical 无障碍违规 (335ms)
+  ok 29 [a11y-chromium] › ..\..\tests\accessibility\components\c14.spec.ts:29:3 › 动态交互态 › 远程搜索 loading 态无障碍违规为零 (365ms)
+  ok 30 [a11y-chromium] › ..\..\tests\accessibility\components\c14.spec.ts:38:3 › 动态交互态 › 远程搜索 error 态无障碍违规为零 (1.2s)
+  ok 31 [a11y-chromium] › ..\..\tests\accessibility\components\c14.spec.ts:47:3 › 动态交互态 › 远程搜索结果态无障碍违规为零 (1.2s)
+  ok 32 [a11y-chromium] › ..\..\tests\accessibility\components\c14.spec.ts:56:3 › 动态交互态 › 只读聚焦态无障碍违规为零 (329ms)
+  ok 33 [a11y-chromium] › ..\..\tests\accessibility\components\c14.spec.ts:62:3 › 动态交互态 › 只读切换为可编辑态无障碍违规为零 (369ms)
+  ok 34 [a11y-chromium] › ..\..\tests\accessibility\components\c14.spec.ts:69:3 › 动态交互态 › 虚拟滚动展开态无障碍违规为零 (403ms)
+  x  35 [a11y-chromium] › ..\..\tests\accessibility\components\c14.spec.ts:77:3 › 动态交互态 › 自定义选项展开态无障碍违规为零 (460ms)
+(node:31104) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  36 [a11y-chromium] › ..\..\tests\accessibility\components\c14.spec.ts:84:3 › 动态交互态 › 自定义错误态无障碍违规为零 (868ms)
+(node:44828) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 37 [a11y-chromium] › ..\..\tests\accessibility\components\c14.spec.ts:91:3 › 动态交互态 › 标签折叠移除后无障碍违规为零 (813ms)
+  ok 38 [a11y-chromium] › ..\..\tests\accessibility\components\c14.spec.ts:107:5 › 画廊 C14 回归 › 画廊 light 无 serious/critical 无障碍违规 (1.7s)
+  ok 39 [a11y-chromium] › ..\..\tests\accessibility\components\c14.spec.ts:107:5 › 画廊 C14 回归 › 画廊 dark 无 serious/critical 无障碍违规 (1.6s)
+
+
+  1) [a11y-chromium] › ..\..\tests\accessibility\components\c14.spec.ts:77:3 › 动态交互态 › 自定义选项展开态无障碍违规为零 
+
+    Error: 存在 serious/critical 无障碍违规：color-contrast(serious)
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 0
+    Received length: 1
+    Received array:  [{"description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds", "help": "Elements must meet minimum color contrast ratio thresholds", "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI", "id": "color-contrast", "impact": "serious", "nodes": [{"all": [], "any": [{"data": {"bgColor": "#a1acac", "colorParse": undefined, "contrastRatio": 3.49, "expectedContrastRatio": "4.5:1", "fgColor": "#0f5954", "fontSize": "10.5pt (14px)", "fontWeight": "normal", "messageKey": null, "shadowColor": undefined}, "id": "color-contrast", "impact": "serious", "message": "Element has insufficient color contrast of 3.49 (foreground color: #0f5954, background color: #a1acac, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1", "relatedNodes": [{"html": "<div role=\"option\" id=\"fit-select-listbox-1-option-1\" class=\"fit-select__option is-selected is-active\" aria-selected=\"true\">", "target": ["#fit-select-listbox-1-option-1"]}, {"html": "<div class=\"fit-select__dropdown\" data-placement=\"bottom-start\" data-fit-theme=\"light\" style=\"position: fixed; left: 24px; top: 133px; z-index: 2001; min-width: 360px;\">", "target": [".fit-select__dropdown[data-placement=\"bottom-start\"][data-fit-theme=\"light\"]:nth-child(3)"]}, {"html": "<body>", "target": ["body"]}]}], "failureSummary": "Fix any of the following:
+      Element has insufficient color contrast of 3.49 (foreground color: #0f5954, background color: #a1acac, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1", "html": "<span>专业版</span>", "impact": "serious", "none": [], "target": [".is-active.select-custom-example__option > span:nth-child(2)"]}, {"all": [], "any": [{"data": {"bgColor": "#a1acac", "colorParse": undefined, "contrastRatio": 3.79, "expectedContrastRatio": "4.5:1", "fgColor": "#3f4d4c", "fontSize": "9.0pt (12px)", "fontWeight": "normal", "messageKey": null, "shadowColor": undefined}, "id": "color-contrast", "impact": "serious", "message": "Element has insufficient color contrast of 3.79 (foreground color: #3f4d4c, background color: #a1acac, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1", "relatedNodes": [{"html": "<div role=\"option\" id=\"fit-select-listbox-1-option-1\" class=\"fit-select__option is-selected is-active\" aria-selected=\"true\">", "target": ["#fit-select-listbox-1-option-1"]}, {"html": "<div class=\"fit-select__dropdown\" data-placement=\"bottom-start\" data-fit-theme=\"light\" style=\"position: fixed; left: 24px; top: 133px; z-index: 2001; min-width: 360px;\">", "target": [".fit-select__dropdown[data-placement=\"bottom-start\"][data-fit-theme=\"light\"]:nth-child(3)"]}, {"html": "<body>", "target": ["body"]}]}], "failureSummary": "Fix any of the following:
+      Element has insufficient color contrast of 3.79 (foreground color: #3f4d4c, background color: #a1acac, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1", "html": "<span class=\"select-custom-example__meta\">已选</span>", "impact": "serious", "none": [], "target": [".is-active.select-custom-example__option > .select-custom-example__meta"]}], "tags": ["cat.color", "wcag2aa", "wcag143", "TTv5", "TT13.c", "EN-301-549", "EN-9.1.4.3", "ACT", "RGAAv4", "RGAA-3.2.1"]}]
+
+       at ..\internal\testing\src\playwright\a11y.ts:82
+
+      80 |     blocking,
+      81 |     `存在 serious/critical 无障碍违规：${blocking.map((v) => `${v.id}(${v.impact})`).join(', ')}`,
+    > 82 |   ).toHaveLength(0)
+         |     ^
+      83 |   return results
+      84 | }
+      85 |
+        at expectAccessible (F:\CodeSpace\FitUI\.worktrees\c14\internal\testing\src\playwright\a11y.ts:82:5)
+        at F:\CodeSpace\FitUI\.worktrees\c14\tests\accessibility\components\c14.spec.ts:81:5
+
+    Error Context: ..\..\test-results\accessibility-components-c14-动态交互态-自定义选项展开态无障碍违规为零-a11y-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\accessibility-components-c14-动态交互态-自定义选项展开态无障碍违规为零-a11y-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\accessibility-components-c14-动态交互态-自定义选项展开态无障碍违规为零-a11y-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [a11y-chromium] › ..\..\tests\accessibility\components\c14.spec.ts:84:3 › 动态交互态 › 自定义错误态无障碍违规为零 
+
+    Error: 存在 serious/critical 无障碍违规：color-contrast(serious)
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 0
+    Received length: 1
+    Received array:  [{"description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds", "help": "Elements must meet minimum color contrast ratio thresholds", "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI", "id": "color-contrast", "impact": "serious", "nodes": [{"all": [], "any": [{"data": {"bgColor": "#fefefe", "colorParse": undefined, "contrastRatio": 4.13, "expectedContrastRatio": "4.5:1", "fgColor": "#318983", "fontSize": "9.0pt (12px)", "fontWeight": "normal", "messageKey": null, "shadowColor": undefined}, "id": "color-contrast", "impact": "serious", "message": "Element has insufficient color contrast of 4.13 (foreground color: #318983, background color: #fefefe, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1", "relatedNodes": [{"html": "<button type=\"button\" class=\"select-custom-example__retry\" data-testid=\"select-custom-retry\"> 重新加载 </button>", "target": [".select-custom-example__retry"]}]}], "failureSummary": "Fix any of the following:
+      Element has insufficient color contrast of 4.13 (foreground color: #318983, background color: #fefefe, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1", "html": "<button type=\"button\" class=\"select-custom-example__retry\" data-testid=\"select-custom-retry\"> 重新加载 </button>", "impact": "serious", "none": [], "target": [".select-custom-example__retry"]}], "tags": ["cat.color", "wcag2aa", "wcag143", "TTv5", "TT13.c", "EN-301-549", "EN-9.1.4.3", "ACT", "RGAAv4", "RGAA-3.2.1"]}]
+
+       at ..\internal\testing\src\playwright\a11y.ts:82
+
+      80 |     blocking,
+      81 |     `存在 serious/critical 无障碍违规：${blocking.map((v) => `${v.id}(${v.impact})`).join(', ')}`,
+    > 82 |   ).toHaveLength(0)
+         |     ^
+      83 |   return results
+      84 | }
+      85 |
+        at expectAccessible (F:\CodeSpace\FitUI\.worktrees\c14\internal\testing\src\playwright\a11y.ts:82:5)
+        at F:\CodeSpace\FitUI\.worktrees\c14\tests\accessibility\components\c14.spec.ts:88:5
+
+    Error Context: ..\..\test-results\accessibility-components-c14-动态交互态-自定义错误态无障碍违规为零-a11y-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\accessibility-components-c14-动态交互态-自定义错误态无障碍违规为零-a11y-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\accessibility-components-c14-动态交互态-自定义错误态无障碍违规为零-a11y-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [a11y-chromium] › ..\..\tests\accessibility\components\c14.spec.ts:77:3 › 动态交互态 › 自定义选项展开态无障碍违规为零 
+    [a11y-chromium] › ..\..\tests\accessibility\components\c14.spec.ts:84:3 › 动态交互态 › 自定义错误态无障碍违规为零 
+  37 passed (30.0s)
+undefined
+F:\CodeSpace\FitUI\.worktrees\c14\internal\testing:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command "playwright" not found

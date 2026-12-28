@@ -1,0 +1,907 @@
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/c14
+
+ ❯ |unit| packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts (18 tests | 14 failed) 117ms
+     × 接收 { option, selected, active } 并随状态更新 33ms
+     × 分组选项内同样生效 4ms
+     × 单选触发器展示自定义内容并接收 { option, value, label } 3ms
+     × 单选未知值回退值本身并传入插槽 3ms
+     ✓ 无值时展示占位文本，不渲染 #selected 插槽 3ms
+     × 多选标签内容自定义，关闭按钮保留 5ms
+     × filterable 单选：关闭态显示插槽，展开态显示查询输入 4ms
+     ✓ filterable 单选未提供 #selected 插槽时保持输入框回显 label 2ms
+     × options 被远程结果替换后单选已选标签保留，新结果同值更新缓存 3ms
+     × 多选已选标签保留，新结果同值更新，未见值回退值本身 4ms
+     × 初始 options 为空后加载更新缓存；分组子项也缓存 2ms
+     × 单选未知值回退 String(value) 2ms
+     × 超出显示前 N 个标签 + +M 标签，可访问名称/提示包含隐藏项 4ms
+     ✓ 0/缺省/负数不限制；等于或大于已选数不显示 +M 19ms
+     × 移除标签后折叠数量更新 19ms
+     ✓ 单选模式忽略 maxTagCount 2ms
+     × en-US 隐藏项文案 2ms
+     × 与自定义 #selected 插槽组合：仅前 N 个标签使用插槽内容 3ms
+ ❯ |unit| packages/ui/src/locale/__tests__/messages.test.ts (6 tests | 2 failed) 14ms
+     ✓ 内置 zh-CN 与 en-US 结构完全一致（键类型安全） 8ms
+     × zh-CN 默认文案保持既有中文契约 3ms
+     × en-US 文案完整且插值正确（含单复数） 1ms
+     ✓ 字典内全部插值函数可调用且返回非空字符串 1ms
+     ✓ resolveFitLocale：仅识别 zh-CN / en-US，其余回退 zh-CN 0ms
+     ✓ getFitLocaleMessages：按语言取字典，未知回退中文 0ms
+ ❯ |unit| packages/ui/src/locale/__tests__/components.test.ts (24 tests | 1 failed) 465ms
+     ✓ en-US 文案与 ARIA 标签 29ms
+     ✓ 显式 props 优先于语言字典 3ms
+     ✓ 运行时切换语言后文案与 ARIA 响应式更新 3ms
+     ✓ 长文案：大总数完整渲染且关键操作保留 3ms
+     ✓ en-US 空态 / 合计 / 全选 / 行选择 / 排序 ARIA 25ms
+     ✓ 加载态使用语言字典 aria-label；显式 loadingText 优先 10ms
+     ✓ 显式 emptyText / sumText 优先于语言字典 9ms
+     ✓ en-US 列宽手柄与展开/收起按钮 ARIA 6ms
+     ✓ 运行时切换语言后空态与 ARIA 更新 3ms
+     ✓ en-US 占位 / 无数据 / 无匹配 / 清空 / 移除标签 ARIA 38ms
+     ✓ 显式 placeholder / noDataText / noMatchText 优先 6ms
+     ✓ 运行时切换语言后占位与空态更新 2ms
+     × en-US 加载/错误/重试与标签折叠隐藏项文案 5ms
+     ✓ validateRule 使用语言字典默认文案，显式 rule.message 优先 1ms
+     ✓ FormItem 校验错误随语言切换响应式更新（内置规则与默认校验失败） 187ms
+     ✓ FitDialog en-US 关闭/取消/确认与显式 props 优先 8ms
+     ✓ FitDrawer en-US 关闭按钮与默认 footer 文案 3ms
+     ✓ FitEmpty 默认文案与显式 description 优先 2ms
+     ✓ FitLoading 无文案时 aria-label 随语言切换；显式 text 优先 2ms
+     ✓ vLoading 指令遮罩 aria-label 随语言切换 5ms
+     ✓ 反馈与表单控件 ARIA 标签（en-US） 20ms
+     ✓ 导航与内容 ARIA 标签（en-US）及显式 ariaLabel 优先 16ms
+     ✓ FitCodeBlock 标题 / 复制 ARIA / 复制反馈（en-US）与显式 title 优先 70ms
+     ✓ 长标签 / 长按钮文案完整渲染且关键操作存在 7ms
+ ❯ |unit| packages/ui/src/select/__tests__/select-remote.test.ts (16 tests | 15 failed) 114ms
+     × remote 开启时渲染搜索输入框且不做本地过滤，输入发出 search 事件 35ms
+     × remote 与 filterable 同时开启仍不做本地过滤 31ms
+     ✓ 非 remote 输入不发出 search 事件（本地过滤保持兼容） 6ms
+     × IME 组合期间不发出 search，组合结束后一次性发出 3ms
+     × 相同查询值不重复发出 search 2ms
+     × 单选选中后重置查询词并发出 search("") 2ms
+     × 多选选中后保持打开并重置查询词发出 search("") 3ms
+     × 关闭浮层重置查询词并发出 search("")，重新打开不重复发出 2ms
+     × remote 键盘交互与选择正常（不产生多余 search） 2ms
+     × loading：浮层显示本地化加载文案与 status 语义，隐藏空态与列表 5ms
+     × error：显示默认错误文案与重试按钮，点击发出 retry，隐藏空态与列表 5ms
+     × errorText 自定义错误文案；loading 与 error 同时为真时优先展示 loading 3ms
+     × loading/error 状态切换响应式：恢复后列表与空态正常 2ms
+     × en-US 语言字典：loading/error/retry 文案 3ms
+     × #empty 插槽自定义空态并接收 query 5ms
+     × #error 插槽自定义错误态并可调用 retry 3ms
+ ❯ |unit| packages/ui/src/select/__tests__/select-readonly.test.ts (7 tests | 7 failed) 81ms
+     × readonly：可聚焦查看、不可打开、隐藏清空按钮 34ms
+     × readonly 多选：标签关闭按钮隐藏，点击不展开 7ms
+     × readonly + filterable：输入框只读、不可输入/打开 5ms
+     × readonly 下 expose clear 不发出事件 21ms
+     × FormItem readonly 上下文继承与显式 prop 覆盖 3ms
+     × readonly 动态切换：置真时关闭已打开浮层，置假后恢复可打开 6ms
+     × readonly 聚焦时也不显示清空按钮 4ms
+ ❯ |unit| packages/ui/src/select/__tests__/select-virtual.test.ts (13 tests | 11 failed) 4742ms
+     × 仅渲染可视区 + overscan，滚动更新窗口与上下占位高度 377ms
+     × 默认 optionHeight=32；自定义 optionHeight 生效 306ms
+     × 非法 optionHeight 开发期告警并回退默认 32px 311ms
+     × 分组选项回退普通渲染并开发期告警 4ms
+     × 空选项虚拟模式：不渲染占位，展示空态 3ms
+     × 键盘导航跨全量选项并滚动活动项可见 608ms
+     × 打开时定位到已选项并滚动可见 472ms
+     × 与 filterable 组合：过滤后仅渲染命中项并重置滚动 510ms
+     ✓ 与 multiple 组合：选择/取消选中正常  681ms
+     × 与 remote 组合：远程结果替换后重新计算窗口 4ms
+     × 与 #option 插槽组合：作用域状态随虚拟窗口渲染 428ms
+     × ARIA：虚拟模式标注 aria-setsize / aria-posinset 394ms
+     ✓ 鼠标悬停更新 active 并点击选中  642ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 50 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| packages/ui/src/locale/__tests__/components.test.ts > FitSelect 国际化 > en-US 加载/错误/重试与标签折叠隐藏项文案
+Error: 未找到元素：.fit-select__loading
+ ❯ q packages/ui/src/locale/__tests__/components.test.ts:45:18
+     43| function q<T extends Element = HTMLElement>(container: HTMLElement, se…
+     44|   const el = container.querySelector<T>(selector)
+     45|   if (!el) throw new Error(`未找到元素：${selector}`)
+       |                  ^
+     46|   return el
+     47| }
+ ❯ text packages/ui/src/locale/__tests__/components.test.ts:50:10
+ ❯ packages/ui/src/locale/__tests__/components.test.ts:321:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/50]⎯
+
+ FAIL  |unit| packages/ui/src/locale/__tests__/messages.test.ts > FitUI 文案字典 > zh-CN 默认文案保持既有中文契约
+AssertionError: expected undefined to be '加载中…' // Object.is equality
+
+- Expected:
+"加载中…"
+
++ Received:
+undefined
+
+ ❯ packages/ui/src/locale/__tests__/messages.test.ts:64:31
+     62|     expect(zh.select.clear).toBe('清空')
+     63|     expect(zh.select.removeTag('选项')).toBe('移除 选项')
+     64|     expect(zh.select.loading).toBe('加载中…')
+       |                               ^
+     65|     expect(zh.select.error).toBe('加载失败')
+     66|     expect(zh.select.retry).toBe('重试')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/50]⎯
+
+ FAIL  |unit| packages/ui/src/locale/__tests__/messages.test.ts > FitUI 文案字典 > en-US 文案完整且插值正确（含单复数）
+AssertionError: expected undefined to be 'Loading…' // Object.is equality
+
+- Expected:
+"Loading…"
+
++ Received:
+undefined
+
+ ❯ packages/ui/src/locale/__tests__/messages.test.ts:175:31
+    173|     expect(en.select.clear).toBe('Clear')
+    174|     expect(en.select.removeTag('Option')).toBe('Remove Option')
+    175|     expect(en.select.loading).toBe('Loading…')
+       |                               ^
+    176|     expect(en.select.error).toBe('Failed to load')
+    177|     expect(en.select.retry).toBe('Retry')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/50]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-readonly.test.ts > FitSelect 只读 > readonly：可聚焦查看、不可打开、隐藏清空按钮
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/ui/src/select/__tests__/select-readonly.test.ts:34:52
+     32|     })
+     33|     const root = h.container.querySelector<HTMLElement>('.fit-select')!
+     34|     expect(root.classList.contains('is-readonly')).toBe(true)
+       |                                                    ^
+     35|     const cb = combobox(h)
+     36|     expect(cb.getAttribute('tabindex')).toBe('0')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/50]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-readonly.test.ts > FitSelect 只读 > readonly 多选：标签关闭按钮隐藏，点击不展开
+AssertionError: expected …(2) to have a length of +0 but got 2
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ packages/ui/src/select/__tests__/select-readonly.test.ts:60:68
+     58|     })
+     59|     expect(h.container.querySelectorAll('.fit-select__tag')).toHaveLen…
+     60|     expect(h.container.querySelectorAll('.fit-select__tag-close')).toH…
+       |                                                                    ^
+     61|     click(combobox(h))
+     62|     await nextTick()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/50]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-readonly.test.ts > FitSelect 只读 > readonly + filterable：输入框只读、不可输入/打开
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/ui/src/select/__tests__/select-readonly.test.ts:72:44
+     70|     })
+     71|     const input = h.container.querySelector<HTMLInputElement>('.fit-se…
+     72|     expect(input.hasAttribute('readonly')).toBe(true)
+       |                                            ^
+     73|     expect(input.getAttribute('aria-readonly')).toBe('true')
+     74|     expect(input.value).toBe('选项1')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/50]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-readonly.test.ts > FitSelect 只读 > readonly 下 expose clear 不发出事件
+AssertionError: expected [ [ '' ] ] to be undefined
+
+- Expected:
+undefined
+
++ Received:
+[
+  [
+    "",
+  ],
+]
+
+ ❯ packages/ui/src/select/__tests__/select-readonly.test.ts:90:46
+     88|     })
+     89|     click(h.container.querySelector('.clear-trigger')!)
+     90|     expect(h.emitted()['update:modelValue']).toBeUndefined()
+       |                                              ^
+     91|     expect(h.emitted().clear).toBeUndefined()
+     92|     h.unmount()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/50]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-readonly.test.ts > FitSelect 只读 > FormItem readonly 上下文继承与显式 prop 覆盖
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/ui/src/select/__tests__/select-readonly.test.ts:102:52
+    100|     })
+    101|     const root = h.container.querySelector<HTMLElement>('.fit-select')!
+    102|     expect(root.classList.contains('is-readonly')).toBe(true)
+       |                                                    ^
+    103|     expect(combobox(h).getAttribute('aria-readonly')).toBe('true')
+    104|     click(combobox(h))
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/50]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-readonly.test.ts > FitSelect 只读 > readonly 动态切换：置真时关闭已打开浮层，置假后恢复可打开
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ packages/ui/src/select/__tests__/select-readonly.test.ts:131:22
+    129|     expect(isOpen()).toBe(true)
+    130|     await h.setProps({ readonly: true })
+    131|     expect(isOpen()).toBe(false)
+       |                      ^
+    132|     expect(h.container.querySelector('.fit-select.is-readonly')).not.t…
+    133|     await h.setProps({ readonly: false })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/50]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-readonly.test.ts > FitSelect 只读 > readonly 聚焦时也不显示清空按钮
+AssertionError: expected <button type="button" …(3)>…(1)</button> to be null
+
+- Expected:
+null
+
++ Received:
+<button
+  aria-label="清空"
+  class="fit-select__clear"
+  tabindex="-1"
+  type="button"
+>
+  <svg
+    aria-hidden="true"
+    fill="none"
+    viewBox="0 0 24 24"
+  >
+    <path
+      d="M6 6l12 12M18 6L6 18"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-width="2"
+    />
+  </svg>
+</button>
+
+ ❯ packages/ui/src/select/__tests__/select-readonly.test.ts:148:54
+    146|     root.dispatchEvent(new MouseEvent('mouseenter'))
+    147|     await nextTick()
+    148|     expect(root.querySelector('.fit-select__clear')).toBeNull()
+       |                                                      ^
+    149|     h.unmount()
+    150|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/50]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-remote.test.ts > FitSelect 远程搜索 > remote 开启时渲染搜索输入框且不做本地过滤，输入发出 search 事件
+AssertionError: expected null not to be null
+ ❯ packages/ui/src/select/__tests__/select-remote.test.ts:44:23
+     42|     const h = mountVapor(FitSelect, { props: { modelValue: '', options…
+     43|     const input = h.container.querySelector<HTMLInputElement>('input.f…
+     44|     expect(input).not.toBeNull()
+       |                       ^
+     45|     expect(input!.getAttribute('role')).toBe('combobox')
+     46|     click(input!)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/50]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-remote.test.ts > FitSelect 远程搜索 > remote 与 filterable 同时开启仍不做本地过滤
+AssertionError: expected [ <div role="option" …(3)></div> ] to have a length of 3 but got 1
+
+- Expected
++ Received
+
+- 3
++ 1
+
+ ❯ packages/ui/src/select/__tests__/select-remote.test.ts:69:25
+     67|     type(input, '选项2')
+     68|     await nextTick()
+     69|     expect(optionEls()).toHaveLength(3)
+       |                         ^
+     70|     expect(h.emitted().search).toEqual([['选项2']])
+     71|     h.unmount()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/50]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-remote.test.ts > FitSelect 远程搜索 > IME 组合期间不发出 search，组合结束后一次性发出
+TypeError: Cannot read properties of null (reading 'dispatchEvent')
+ ❯ click packages/ui/src/select/__tests__/select-test-utils.ts:26:6
+     24|
+     25| export function click(el: Element): void {
+     26|   el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable…
+       |      ^
+     27| }
+     28|
+ ❯ packages/ui/src/select/__tests__/select-remote.test.ts:89:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/50]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-remote.test.ts > FitSelect 远程搜索 > 相同查询值不重复发出 search
+TypeError: Cannot read properties of null (reading 'dispatchEvent')
+ ❯ click packages/ui/src/select/__tests__/select-test-utils.ts:26:6
+     24|
+     25| export function click(el: Element): void {
+     26|   el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable…
+       |      ^
+     27| }
+     28|
+ ❯ packages/ui/src/select/__tests__/select-remote.test.ts:108:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/50]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-remote.test.ts > FitSelect 远程搜索 > 单选选中后重置查询词并发出 search("")
+TypeError: Cannot read properties of null (reading 'dispatchEvent')
+ ❯ click packages/ui/src/select/__tests__/select-test-utils.ts:26:6
+     24|
+     25| export function click(el: Element): void {
+     26|   el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable…
+       |      ^
+     27| }
+     28|
+ ❯ packages/ui/src/select/__tests__/select-remote.test.ts:121:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/50]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-remote.test.ts > FitSelect 远程搜索 > 多选选中后保持打开并重置查询词发出 search("")
+TypeError: Cannot read properties of null (reading 'dispatchEvent')
+ ❯ click packages/ui/src/select/__tests__/select-test-utils.ts:26:6
+     24|
+     25| export function click(el: Element): void {
+     26|   el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable…
+       |      ^
+     27| }
+     28|
+ ❯ packages/ui/src/select/__tests__/select-remote.test.ts:138:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/50]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-remote.test.ts > FitSelect 远程搜索 > 关闭浮层重置查询词并发出 search("")，重新打开不重复发出
+TypeError: Cannot read properties of null (reading 'dispatchEvent')
+ ❯ click packages/ui/src/select/__tests__/select-test-utils.ts:26:6
+     24|
+     25| export function click(el: Element): void {
+     26|   el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable…
+       |      ^
+     27| }
+     28|
+ ❯ packages/ui/src/select/__tests__/select-remote.test.ts:153:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/50]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-remote.test.ts > FitSelect 远程搜索 > remote 键盘交互与选择正常（不产生多余 search）
+TypeError: Cannot read properties of null (reading 'dispatchEvent')
+ ❯ key packages/ui/src/select/__tests__/select-test-utils.ts:31:6
+     29| export function key(el: Element | Document, k: string): KeyboardEvent {
+     30|   const event = new KeyboardEvent('keydown', { key: k, bubbles: true, …
+     31|   el.dispatchEvent(event)
+       |      ^
+     32|   return event
+     33| }
+ ❯ packages/ui/src/select/__tests__/select-remote.test.ts:172:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/50]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-remote.test.ts > FitSelect 加载与错误状态 > loading：浮层显示本地化加载文案与 status 语义，隐藏空态与列表
+AssertionError: expected null not to be null
+ ❯ packages/ui/src/select/__tests__/select-remote.test.ts:196:25
+    194|     await nextTick()
+    195|     const loading = document.querySelector<HTMLElement>('.fit-select__…
+    196|     expect(loading).not.toBeNull()
+       |                         ^
+    197|     expect(loading!.getAttribute('role')).toBe('status')
+    198|     expect(loading!.textContent).toContain('加载中…')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/50]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-remote.test.ts > FitSelect 加载与错误状态 > error：显示默认错误文案与重试按钮，点击发出 retry，隐藏空态与列表
+AssertionError: expected null not to be null
+ ❯ packages/ui/src/select/__tests__/select-remote.test.ts:214:27
+    212|     await nextTick()
+    213|     const errorText = document.querySelector<HTMLElement>('.fit-select…
+    214|     expect(errorText).not.toBeNull()
+       |                           ^
+    215|     expect(errorText!.textContent).toBe('加载失败')
+    216|     expect(errorText!.getAttribute('role')).toBe('alert')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/50]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-remote.test.ts > FitSelect 加载与错误状态 > errorText 自定义错误文案；loading 与 error 同时为真时优先展示 loading
+TypeError: Cannot read properties of null (reading 'textContent')
+ ❯ packages/ui/src/select/__tests__/select-remote.test.ts:234:61
+    232|     click(combobox(h))
+    233|     await nextTick()
+    234|     expect(document.querySelector('.fit-select__error-text')!.textCont…
+       |                                                             ^
+    235|     await h.setProps({ loading: true })
+    236|     expect(document.querySelector('.fit-select__loading')).not.toBeNul…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/50]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-remote.test.ts > FitSelect 加载与错误状态 > loading/error 状态切换响应式：恢复后列表与空态正常
+AssertionError: expected null not to be null
+ ❯ packages/ui/src/select/__tests__/select-remote.test.ts:247:64
+    245|     click(combobox(h))
+    246|     await nextTick()
+    247|     expect(document.querySelector('.fit-select__loading')).not.toBeNul…
+       |                                                                ^
+    248|     await h.setProps({ loading: false, error: true })
+    249|     expect(document.querySelector('.fit-select__loading')).toBeNull()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/50]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-remote.test.ts > FitSelect 加载与错误状态 > en-US 语言字典：loading/error/retry 文案
+TypeError: Cannot read properties of null (reading 'textContent')
+ ❯ packages/ui/src/select/__tests__/select-remote.test.ts:267:58
+    265|     click(combobox(loading))
+    266|     await nextTick()
+    267|     expect(document.querySelector('.fit-select__loading')!.textContent…
+       |                                                          ^
+    268|     loading.unmount()
+    269|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/50]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-remote.test.ts > FitSelect 加载与错误状态 > #empty 插槽自定义空态并接收 query
+AssertionError: expected '暂无数据' to be '无结果:' // Object.is equality
+
+Expected: "无结果:"
+Received: "暂无数据"
+
+ ❯ packages/ui/src/select/__tests__/select-remote.test.ts:294:71
+    292|     click(input)
+    293|     await nextTick()
+    294|     expect(document.querySelector('.fit-select__empty')!.textContent).…
+       |                                                                       ^
+    295|     type(input, 'zzz')
+    296|     await nextTick()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/50]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-remote.test.ts > FitSelect 加载与错误状态 > #error 插槽自定义错误态并可调用 retry
+AssertionError: expected null not to be null
+ ❯ packages/ui/src/select/__tests__/select-remote.test.ts:319:24
+    317|     await nextTick()
+    318|     const custom = document.querySelector<HTMLButtonElement>('.fit-sel…
+    319|     expect(custom).not.toBeNull()
+       |                        ^
+    320|     expect(custom!.textContent).toBe('重试:加载失败')
+    321|     expect(document.querySelector('.fit-select__retry')).toBeNull()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/50]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts > FitSelect #option 插槽 > 接收 { option, selected, active } 并随状态更新
+AssertionError: expected '选项1' to be '选项1|sel|active' // Object.is equality
+
+Expected: "选项1|sel|active"
+Received: "选项1"
+
+ ❯ packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts:66:41
+     64|     click(combobox(h))
+     65|     await nextTick()
+     66|     expect(optionEls()[0]!.textContent).toBe('选项1|sel|active')
+       |                                         ^
+     67|     expect(optionEls()[1]!.textContent).toBe('选项2|unsel|idle')
+     68|     key(combobox(h), 'ArrowDown')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/50]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts > FitSelect #option 插槽 > 分组选项内同样生效
+AssertionError: expected '选项1' to be '自定义:选项1' // Object.is equality
+
+Expected: "自定义:选项1"
+Received: "选项1"
+
+ ❯ packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts:90:41
+     88|     click(combobox(h))
+     89|     await nextTick()
+     90|     expect(optionEls()[0]!.textContent).toBe('自定义:选项1')
+       |                                         ^
+     91|     h.unmount()
+     92|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/50]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts > FitSelect #selected 插槽 > 单选触发器展示自定义内容并接收 { option, value, label }
+AssertionError: expected '选项2' to be '已选:选项2:2:选项2' // Object.is equality
+
+Expected: "已选:选项2:2:选项2"
+Received: "选项2"
+
+ ❯ packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts:110:74
+    108|       },
+    109|     })
+    110|     expect(h.container.querySelector('.fit-select__label')!.textConten…
+       |                                                                          ^
+    111|       '已选:选项2:2:选项2',
+    112|     )
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/50]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts > FitSelect #selected 插槽 > 单选未知值回退值本身并传入插槽
+AssertionError: expected '' to be '已选:missing:missing:missing' // Object.is equality
+
+- Expected
++ Received
+
+- 已选:missing:missing:missing
+
+ ❯ packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts:130:74
+    128|       },
+    129|     })
+    130|     expect(h.container.querySelector('.fit-select__label')!.textConten…
+       |                                                                          ^
+    131|       '已选:missing:missing:missing',
+    132|     )
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/50]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts > FitSelect #selected 插槽 > 多选标签内容自定义，关闭按钮保留
+AssertionError: expected '选项1 ' to contain '标签:选项1'
+
+Expected: "标签:选项1"
+Received: "选项1 "
+
+ ❯ packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts:159:34
+    157|     const tags = Array.from(h.container.querySelectorAll<HTMLElement>(…
+    158|     expect(tags).toHaveLength(2)
+    159|     expect(tags[0]!.textContent).toContain('标签:选项1')
+       |                                  ^
+    160|     expect(tags[1]!.textContent).toContain('标签:选项2')
+    161|     expect(tags[0]!.querySelector('.fit-select__tag-close')?.getAttrib…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/50]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts > FitSelect #selected 插槽 > filterable 单选：关闭态显示插槽，展开态显示查询输入
+TypeError: Cannot read properties of null (reading 'textContent')
+ ❯ packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts:178:62
+    176|     })
+    177|     const input = h.container.querySelector<HTMLInputElement>('.fit-se…
+    178|     expect(h.container.querySelector('.fit-select__selected')!.textCon…
+       |                                                              ^
+    179|     expect(input.value).toBe('')
+    180|     expect(input.placeholder).toBe('')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/50]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts > FitSelect 已选标签缓存 > options 被远程结果替换后单选已选标签保留，新结果同值更新缓存
+AssertionError: expected '' to be '甲' // Object.is equality
+
+- Expected
++ Received
+
+- 甲
+
+ ❯ packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts:223:74
+    221|     expect(h.container.querySelector('.fit-select__label')!.textConten…
+    222|     await h.setProps({ options: [{ value: 'c', label: '丙' }] })
+    223|     expect(h.container.querySelector('.fit-select__label')!.textConten…
+       |                                                                          ^
+    224|     await h.setProps({
+    225|       options: [
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/50]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts > FitSelect 已选标签缓存 > 多选已选标签保留，新结果同值更新，未见值回退值本身
+AssertionError: expected [ '甲新', 'b', 'x' ] to deeply equal [ '甲新', '乙', 'x' ]
+
+- Expected
++ Received
+
+  [
+    "甲新",
+-   "乙",
++   "b",
+    "x",
+  ]
+
+ ❯ packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts:256:24
+    254|       ],
+    255|     })
+    256|     expect(tagTexts()).toEqual(['甲新', '乙', 'x'])
+       |                        ^
+    257|     await h.setProps({ modelValue: ['a', 'b', 'x', 'y'] })
+    258|     expect(tagTexts()).toEqual(['甲新', '乙', 'x', 'y'])
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/50]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts > FitSelect 已选标签缓存 > 初始 options 为空后加载更新缓存；分组子项也缓存
+AssertionError: expected '' to be 'g1' // Object.is equality
+
+- Expected
++ Received
+
+- g1
+
+ ❯ packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts:266:74
+    264|       props: { modelValue: 'g1', options: [] },
+    265|     })
+    266|     expect(h.container.querySelector('.fit-select__label')!.textConten…
+       |                                                                          ^
+    267|     await h.setProps({
+    268|       options: [
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/50]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts > FitSelect 已选标签缓存 > 单选未知值回退 String(value)
+AssertionError: expected '' to be 'missing' // Object.is equality
+
+- Expected
++ Received
+
+- missing
+
+ ❯ packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts:284:74
+    282|   it('单选未知值回退 String(value)', () => {
+    283|     const h = mountVapor(FitSelect, { props: { modelValue: 'missing', …
+    284|     expect(h.container.querySelector('.fit-select__label')!.textConten…
+       |                                                                          ^
+    285|     h.unmount()
+    286|     const numeric = mountVapor(FitSelect, { props: { modelValue: 42, o…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/50]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts > FitSelect 多选标签折叠 > 超出显示前 N 个标签 + +M 标签，可访问名称/提示包含隐藏项
+AssertionError: expected [ <span …(1)>…(1)</span>, …(4) ] to have a length of 4 but got 5
+
+- Expected
++ Received
+
+- 4
++ 5
+
+ ❯ packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts:303:18
+    301|     })
+    302|     const tags = Array.from(h.container.querySelectorAll<HTMLElement>(…
+    303|     expect(tags).toHaveLength(4)
+       |                  ^
+    304|     expect(tags.slice(0, 3).map((tag) => tag.textContent?.trim())).toE…
+    305|     const more = h.container.querySelector<HTMLElement>('.fit-select__…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/50]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts > FitSelect 多选标签折叠 > 移除标签后折叠数量更新
+TypeError: Cannot read properties of null (reading 'textContent')
+ ❯ packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts:349:17
+    347|     expect(tags.slice(0, 3).map((tag) => tag.textContent?.trim())).toE…
+    348|     const more = h.container.querySelector<HTMLElement>('.fit-select__…
+    349|     expect(more.textContent).toContain('+1')
+       |                 ^
+    350|     expect(more.getAttribute('title')).toBe('还有 1 项未显示：杭州')
+    351|     h.unmount()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/50]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts > FitSelect 多选标签折叠 > en-US 隐藏项文案
+TypeError: Cannot read properties of null (reading 'getAttribute')
+ ❯ packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts:374:17
+    372|     })
+    373|     const more = h.container.querySelector<HTMLElement>('.fit-select__…
+    374|     expect(more.getAttribute('title')).toBe('2 more selected: 选项2, 选项3…
+       |                 ^
+    375|     expect(more.textContent).toContain('2 more selected: 选项2, 选项3')
+    376|     h.unmount()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/50]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts > FitSelect 多选标签折叠 > 与自定义 #selected 插槽组合：仅前 N 个标签使用插槽内容
+AssertionError: expected '选项1 ' to contain '自定义:选项1'
+
+Expected: "自定义:选项1"
+Received: "选项1 "
+
+ ❯ packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts:393:34
+    391|     const tags = Array.from(h.container.querySelectorAll<HTMLElement>(…
+    392|     expect(tags).toHaveLength(3)
+    393|     expect(tags[0]!.textContent).toContain('自定义:选项1')
+       |                                  ^
+    394|     expect(tags[1]!.textContent).toContain('自定义:选项2')
+    395|     expect(tags[2]!.classList.contains('fit-select__tag--more')).toBe(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/50]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-virtual.test.ts > FitSelect 虚拟滚动 > 仅渲染可视区 + overscan，滚动更新窗口与上下占位高度
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/ui/src/select/__tests__/select-virtual.test.ts:64:51
+     62|     })
+     63|     const root = h.container.querySelector<HTMLElement>('.fit-select')!
+     64|     expect(root.classList.contains('is-virtual')).toBe(true)
+       |                                                   ^
+     65|     expect(root.style.getPropertyValue('--_fit-select-option-height'))…
+     66|     click(combobox(h))
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/50]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-virtual.test.ts > FitSelect 虚拟滚动 > 默认 optionHeight=32；自定义 optionHeight 生效
+AssertionError: expected '' to be '32px' // Object.is equality
+
+- Expected
++ Received
+
+- 32px
+
+ ❯ packages/ui/src/select/__tests__/select-virtual.test.ts:104:72
+    102|     })
+    103|     const root = h.container.querySelector<HTMLElement>('.fit-select')!
+    104|     expect(root.style.getPropertyValue('--_fit-select-option-height'))…
+       |                                                                        ^
+    105|     click(combobox(h))
+    106|     await nextTick()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/50]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-virtual.test.ts > FitSelect 虚拟滚动 > 非法 optionHeight 开发期告警并回退默认 32px
+AssertionError: expected "warn" to be called 1 times, but got 0 times
+ ❯ packages/ui/src/select/__tests__/select-virtual.test.ts:129:18
+    127|       props: { modelValue: '', options: options10000, virtual: true, o…
+    128|     })
+    129|     expect(warn).toHaveBeenCalledTimes(1)
+       |                  ^
+    130|     expect(warn.mock.calls[0]?.[0]).toContain('[FitSelect]')
+    131|     expect(warn.mock.calls[0]?.[0]).toContain('optionHeight')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/50]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-virtual.test.ts > FitSelect 虚拟滚动 > 分组选项回退普通渲染并开发期告警
+AssertionError: expected "warn" to be called 1 times, but got 0 times
+ ❯ packages/ui/src/select/__tests__/select-virtual.test.ts:151:18
+    149|       props: { modelValue: '', options: grouped, virtual: true },
+    150|     })
+    151|     expect(warn).toHaveBeenCalledTimes(1)
+       |                  ^
+    152|     expect(warn.mock.calls[0]?.[0]).toContain('[FitSelect]')
+    153|     expect(warn.mock.calls[0]?.[0]).toContain('分组')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[43/50]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-virtual.test.ts > FitSelect 虚拟滚动 > 空选项虚拟模式：不渲染占位，展示空态
+AssertionError: expected null not to be null
+ ❯ packages/ui/src/select/__tests__/select-virtual.test.ts:167:69
+    165|       props: { modelValue: '', options: [], virtual: true },
+    166|     })
+    167|     expect(h.container.querySelector('.fit-select.is-virtual')).not.to…
+       |                                                                     ^
+    168|     click(combobox(h))
+    169|     await nextTick()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[44/50]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-virtual.test.ts > FitSelect 虚拟滚动 > 键盘导航跨全量选项并滚动活动项可见
+AssertionError: expected +0 to be 319736 // Object.is equality
+
+- Expected
++ Received
+
+- 319736
++ 0
+
+ ❯ packages/ui/src/select/__tests__/select-virtual.test.ts:191:33
+    189|     expect(endId).toBeTruthy()
+    190|     expect(document.getElementById(endId)?.textContent).toBe('选项 10000…
+    191|     expect(listbox().scrollTop).toBe(319736)
+       |                                 ^
+    192|     expect(optionEls()[optionEls().length - 1]!.textContent).toBe('选项 …
+    193|     expect(spacers()).toHaveLength(1)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[45/50]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-virtual.test.ts > FitSelect 虚拟滚动 > 打开时定位到已选项并滚动可见
+AssertionError: expected 0 to be greater than 0
+ ❯ packages/ui/src/select/__tests__/select-virtual.test.ts:232:33
+    230|     const activeId = cb.getAttribute('aria-activedescendant')!
+    231|     expect(document.getElementById(activeId)?.textContent).toBe('选项 50…
+    232|     expect(listbox().scrollTop).toBeGreaterThan(0)
+       |                                 ^
+    233|     h.unmount()
+    234|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[46/50]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-virtual.test.ts > FitSelect 虚拟滚动 > 与 filterable 组合：过滤后仅渲染命中项并重置滚动
+AssertionError: expected '选项 1' to be '选项 98' // Object.is equality
+
+Expected: "选项 98"
+Received: "选项 1"
+
+ ❯ packages/ui/src/select/__tests__/select-virtual.test.ts:251:41
+    249|     scrollTo(listbox(), 3200)
+    250|     await nextTick()
+    251|     expect(optionEls()[0]!.textContent).toBe('选项 98')
+       |                                         ^
+    252|     type(input, '9999')
+    253|     await nextTick()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[47/50]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-virtual.test.ts > FitSelect 虚拟滚动 > 与 remote 组合：远程结果替换后重新计算窗口
+TypeError: Cannot read properties of null (reading 'dispatchEvent')
+ ❯ click packages/ui/src/select/__tests__/select-test-utils.ts:26:6
+     24|
+     25| export function click(el: Element): void {
+     26|   el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable…
+       |      ^
+     27| }
+     28|
+ ❯ packages/ui/src/select/__tests__/select-virtual.test.ts:301:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[48/50]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-virtual.test.ts > FitSelect 虚拟滚动 > 与 #option 插槽组合：作用域状态随虚拟窗口渲染
+AssertionError: expected [ …(10000) ] to have a length of 12 but got 10000
+
+- Expected
++ Received
+
+- 12
++ 10000
+
+ ❯ packages/ui/src/select/__tests__/select-virtual.test.ts:337:25
+    335|     click(combobox(h))
+    336|     await nextTick()
+    337|     expect(optionEls()).toHaveLength(12)
+       |                         ^
+    338|     expect(optionEls()[0]!.textContent).toBe('自定义:选项 1:unsel:active')
+    339|     expect(optionEls()[1]!.textContent).toBe('自定义:选项 2:unsel:idle')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[49/50]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-virtual.test.ts > FitSelect 虚拟滚动 > ARIA：虚拟模式标注 aria-setsize / aria-posinset
+AssertionError: expected null to be '10000' // Object.is equality
+
+- Expected:
+"10000"
+
++ Received:
+null
+
+ ❯ packages/ui/src/select/__tests__/select-virtual.test.ts:349:58
+    347|     click(combobox(h))
+    348|     await nextTick()
+    349|     expect(optionEls()[0]!.getAttribute('aria-setsize')).toBe('10000')
+       |                                                          ^
+    350|     expect(optionEls()[0]!.getAttribute('aria-posinset')).toBe('1')
+    351|     scrollTo(listbox(), 3200)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[50/50]⎯
+
+
+ Test Files  6 failed (6)
+      Tests  50 failed | 34 passed (84)
+   Start at  03:26:58
+   Duration  7.98s (transform 2.18s, setup 0ms, import 4.31s, tests 5.53s, environment 3.13s)
+

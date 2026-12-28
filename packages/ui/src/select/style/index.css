@@ -34,12 +34,16 @@
   transition: border-color var(--fit-motion-duration-fast) var(--fit-motion-ease-standard);
 }
 .fit-select:where(
-    :not(.is-disabled):not(.is-error):not(.is-success):not(.is-warning):not(:focus-within)
+    :not(.is-disabled):not(.is-readonly):not(.is-error):not(.is-success):not(.is-warning):not(
+        :focus-within
+      )
   )
   .fit-select__wrapper:hover {
   border-color: var(--fit-color-primary-hover);
 }
-.fit-select:where(:not(.is-disabled):not(.is-error):not(.is-success):not(.is-warning))
+.fit-select:where(
+    :not(.is-disabled):not(.is-readonly):not(.is-error):not(.is-success):not(.is-warning)
+  )
   .fit-select__wrapper:active {
   border-color: var(--fit-color-primary-active);
 }
@@ -60,6 +64,13 @@
 .fit-select__label.is-placeholder {
   color: var(--fit-color-text-secondary);
 }
+.fit-select__selected {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 
 .fit-select__input {
   flex: 1;
@@ -75,6 +86,11 @@
 }
 .fit-select__input::placeholder {
   color: var(--fit-color-text-secondary);
+}
+.fit-select__input.is-selected-slot {
+  flex: none;
+  width: 0;
+  min-width: 0;
 }
 
 /* ---------- 多选标签 ---------- */
@@ -114,6 +130,21 @@
 .fit-select__tag-close svg {
   width: var(--fit-icon-size-14);
   height: var(--fit-icon-size-14);
+}
+.fit-select__tag--more {
+  color: var(--fit-color-text-secondary);
+  font-weight: var(--fit-font-weight-semibold);
+}
+.fit-select__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* ---------- 后缀（清空 / 箭头） ---------- */
@@ -183,13 +214,17 @@
   outline-color: var(--fit-color-warning);
 }
 
-/* ---------- 禁用 ---------- */
+/* ---------- 禁用 / 只读 ---------- */
 .fit-select.is-disabled {
   opacity: var(--fit-opacity-disabled);
 }
 .fit-select.is-disabled .fit-select__wrapper,
 .fit-select.is-disabled .fit-select__input {
   cursor: not-allowed;
+}
+.fit-select.is-readonly .fit-select__wrapper,
+.fit-select.is-readonly .fit-select__input {
+  cursor: default;
 }
 
 /* ---------- 浮层（对齐 FitDropdown 菜单语义） ---------- */
@@ -213,6 +248,17 @@
   max-height: var(--_fit-select-list-max-height);
   overflow-y: auto;
 }
+.fit-select__spacer {
+  width: 100%;
+  pointer-events: none;
+}
+.fit-select.is-virtual .fit-select__option {
+  display: flex;
+  align-items: center;
+  height: var(--_fit-select-option-height);
+  padding-top: 0;
+  padding-bottom: 0;
+}
 
 .fit-select__option {
   box-sizing: border-box;
@@ -232,7 +278,7 @@
   font-weight: var(--fit-font-weight-semibold);
 }
 .fit-select__option.is-selected.is-active {
-  background: color-mix(in srgb, var(--fit-color-primary) 14%, transparent);
+  background: color-mix(in srgb, var(--fit-color-primary) 12%, transparent);
 }
 .fit-select__option.is-disabled {
   color: var(--fit-color-text-secondary);
@@ -258,6 +304,63 @@
   text-align: center;
 }
 
+/* ---------- 加载 / 错误态 ---------- */
+.fit-select__loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--fit-space-8);
+  min-height: 64px;
+  padding: var(--fit-space-12);
+  color: var(--fit-color-text-secondary);
+  font-size: var(--fit-text-body-size);
+  line-height: var(--fit-text-body-line-height);
+}
+.fit-select__spinner {
+  box-sizing: border-box;
+  width: var(--fit-icon-size-16);
+  height: var(--fit-icon-size-16);
+  border: 2px solid var(--fit-color-border);
+  border-top-color: var(--fit-color-primary);
+  border-radius: var(--fit-radius-circle);
+  animation: fit-select-spin var(--fit-motion-duration-spin) var(--fit-motion-ease-linear) infinite;
+}
+.fit-select__error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--fit-space-8);
+  padding: var(--fit-space-12);
+  text-align: center;
+}
+.fit-select__error-text {
+  color: var(--fit-color-danger);
+  font-size: var(--fit-text-body-size);
+  line-height: var(--fit-text-body-line-height);
+}
+.fit-select__retry {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--fit-control-height-sm);
+  padding: 0 var(--fit-space-12);
+  border: var(--fit-border-width) solid var(--fit-color-border-control);
+  border-radius: var(--fit-radius-sm);
+  background: var(--fit-color-bg-surface);
+  color: var(--fit-color-primary);
+  font-family: inherit;
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
+  cursor: pointer;
+  transition: border-color var(--fit-motion-duration-fast) var(--fit-motion-ease-standard);
+}
+.fit-select__retry:hover {
+  border-color: var(--fit-color-primary);
+}
+.fit-select__retry:focus-visible {
+  outline: var(--fit-focus-ring-width) solid var(--fit-color-primary);
+  outline-offset: var(--fit-focus-ring-offset);
+}
+
 /* 内联静态展示无“入场”语义：关闭动画，避免画廊/文档截图扫到半透明中间帧 */
 .fit-select__dropdown.is-inline {
   animation: none;
@@ -268,10 +371,17 @@
     opacity: 0;
   }
 }
+@keyframes fit-select-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .fit-select__dropdown,
   .fit-select__arrow,
-  .fit-select__wrapper {
+  .fit-select__wrapper,
+  .fit-select__spinner,
+  .fit-select__retry {
     animation: none;
     transition: none;
   }

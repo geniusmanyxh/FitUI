@@ -1,0 +1,128 @@
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/c14
+
+ ✓ |unit| packages/ui/src/select/__tests__/select.test.ts (48 tests) 254ms
+ ❯ |unit| packages/ui/src/select/__tests__/select-virtual.test.ts (13 tests | 1 failed) 857ms
+     ✓ 仅渲染可视区 + overscan，滚动更新窗口与上下占位高度 91ms
+     ✓ 默认 optionHeight=32；自定义 optionHeight 生效 121ms
+     ✓ 非法 optionHeight 开发期告警并回退默认 32px 103ms
+     ✓ 分组选项回退普通渲染并开发期告警 5ms
+     ✓ 空选项虚拟模式：不渲染占位，展示空态 4ms
+     ✓ 键盘导航跨全量选项并滚动活动项可见 84ms
+     ✓ 打开时定位到已选项并滚动可见 62ms
+     ✓ 与 filterable 组合：过滤后仅渲染命中项并重置滚动 119ms
+     ✓ 与 multiple 组合：选择/取消选中正常 64ms
+     ✓ 与 remote 组合：远程结果替换后重新计算窗口 48ms
+     × 与 #option 插槽组合：作用域状态随虚拟窗口渲染 53ms
+     ✓ ARIA：虚拟模式标注 aria-setsize / aria-posinset 54ms
+     ✓ 鼠标悬停更新 active 并点击选中 48ms
+ ❯ |unit| packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts (18 tests | 2 failed) 151ms
+     × 接收 { option, selected, active } 并随状态更新 39ms
+     ✓ 分组选项内同样生效 6ms
+     ✓ 单选触发器展示自定义内容并接收 { option, value, label } 4ms
+     ✓ 单选未知值回退值本身并传入插槽 4ms
+     ✓ 无值时展示占位文本，不渲染 #selected 插槽 3ms
+     ✓ 多选标签内容自定义，关闭按钮保留 6ms
+     × filterable 单选：关闭态显示插槽，展开态显示查询输入 30ms
+     ✓ filterable 单选未提供 #selected 插槽时保持输入框回显 label 3ms
+     ✓ options 被远程结果替换后单选已选标签保留，新结果同值更新缓存 5ms
+     ✓ 多选已选标签保留，新结果同值更新，未见值回退值本身 5ms
+     ✓ 初始 options 为空后加载更新缓存；分组子项也缓存 4ms
+     ✓ 单选未知值回退 String(value) 5ms
+     ✓ 超出显示前 N 个标签 + +M 标签，可访问名称/提示包含隐藏项 5ms
+     ✓ 0/缺省/负数不限制；等于或大于已选数不显示 +M 15ms
+     ✓ 移除标签后折叠数量更新 6ms
+     ✓ 单选模式忽略 maxTagCount 3ms
+     ✓ en-US 隐藏项文案 3ms
+     ✓ 与自定义 #selected 插槽组合：仅前 N 个标签使用插槽内容 3ms
+ ✓ |unit| packages/ui/src/locale/__tests__/components.test.ts (24 tests) 445ms
+ ❯ |unit| packages/ui/src/select/__tests__/select-remote.test.ts (16 tests | 1 failed) 130ms
+     ✓ remote 开启时渲染搜索输入框且不做本地过滤，输入发出 search 事件 57ms
+     ✓ remote 与 filterable 同时开启仍不做本地过滤 5ms
+     ✓ 非 remote 输入不发出 search 事件（本地过滤保持兼容） 5ms
+     ✓ IME 组合期间不发出 search，组合结束后一次性发出 5ms
+     ✓ 相同查询值不重复发出 search 4ms
+     ✓ 单选选中后重置查询词并发出 search("") 4ms
+     ✓ 多选选中后保持打开并重置查询词发出 search("") 7ms
+     ✓ 关闭浮层重置查询词并发出 search("")，重新打开不重复发出 5ms
+     ✓ remote 键盘交互与选择正常（不产生多余 search） 4ms
+     ✓ loading：浮层显示本地化加载文案与 status 语义，隐藏空态与列表 5ms
+     ✓ error：显示默认错误文案与重试按钮，点击发出 retry，隐藏空态与列表 4ms
+     ✓ errorText 自定义错误文案；loading 与 error 同时为真时优先展示 loading 3ms
+     ✓ loading/error 状态切换响应式：恢复后列表与空态正常 5ms
+     ✓ en-US 语言字典：loading/error/retry 文案 5ms
+     × #empty 插槽自定义空态并接收 query 7ms
+     ✓ #error 插槽自定义错误态并可调用 retry 3ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-readonly.test.ts (7 tests) 79ms
+ ✓ |unit| packages/ui/src/locale/__tests__/messages.test.ts (6 tests) 13ms
+ ✓ |unit| packages/ui/src/locale/__tests__/provider.test.ts (5 tests) 45ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-remote.test.ts > FitSelect 加载与错误状态 > #empty 插槽自定义空态并接收 query
+AssertionError: expected '无结果:' to be '无结果:zzz' // Object.is equality
+
+Expected: "无结果:zzz"
+Received: "无结果:"
+
+ ❯ packages/ui/src/select/__tests__/select-remote.test.ts:297:71
+    295|     type(input, 'zzz')
+    296|     await nextTick()
+    297|     expect(document.querySelector('.fit-select__empty')!.textContent).…
+       |                                                                       ^
+    298|     h.unmount()
+    299|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts > FitSelect #option 插槽 > 接收 { option, selected, active } 并随状态更新
+AssertionError: expected '选项1|sel|idle' to be '选项1|sel|active' // Object.is equality
+
+Expected: "选项1|sel|active"
+Received: "选项1|sel|idle"
+
+ ❯ packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts:66:41
+     64|     click(combobox(h))
+     65|     await nextTick()
+     66|     expect(optionEls()[0]!.textContent).toBe('选项1|sel|active')
+       |                                         ^
+     67|     expect(optionEls()[1]!.textContent).toBe('选项2|unsel|idle')
+     68|     key(combobox(h), 'ArrowDown')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts > FitSelect #selected 插槽 > filterable 单选：关闭态显示插槽，展开态显示查询输入
+TypeError: Cannot read properties of undefined (reading 'dispatchEvent')
+ ❯ click packages/ui/src/select/__tests__/select-test-utils.ts:26:6
+     24|
+     25| export function click(el: Element): void {
+     26|   el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable…
+       |      ^
+     27| }
+     28|
+ ❯ packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts:191:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-virtual.test.ts > FitSelect 虚拟滚动 > 与 #option 插槽组合：作用域状态随虚拟窗口渲染
+AssertionError: expected '自定义:选项 1:unsel:idle' to be '自定义:选项 1:unsel:active' // Object.is equality
+
+Expected: "自定义:选项 1:unsel:active"
+Received: "自定义:选项 1:unsel:idle"
+
+ ❯ packages/ui/src/select/__tests__/select-virtual.test.ts:338:41
+    336|     await nextTick()
+    337|     expect(optionEls()).toHaveLength(12)
+    338|     expect(optionEls()[0]!.textContent).toBe('自定义:选项 1:unsel:active')
+       |                                         ^
+    339|     expect(optionEls()[1]!.textContent).toBe('自定义:选项 2:unsel:idle')
+    340|     h.unmount()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  3 failed | 5 passed (8)
+      Tests  4 failed | 133 passed (137)
+   Start at  03:29:40
+   Duration  5.73s (transform 1.67s, setup 0ms, import 3.56s, tests 1.97s, environment 4.13s)
+

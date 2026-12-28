@@ -59,6 +59,14 @@ export interface FitSelectLocaleMessages {
   clear: string
   /** 多选标签移除按钮无障碍名称。 */
   removeTag: (label: string) => string
+  /** 浮层加载态文案。 */
+  loading: string
+  /** 请求错误态默认文案。 */
+  error: string
+  /** 错误态重试按钮文案。 */
+  retry: string
+  /** 多选标签折叠隐藏项提示（数量 + 隐藏标签文案）。 */
+  hiddenTags: (count: number, labels: string) => string
 }
 
 /** 表单校验文案。 */
@@ -351,6 +359,10 @@ export const zhCNLocaleMessages: FitLocaleMessages = {
     noMatch: '无匹配数据',
     clear: '清空',
     removeTag: (label) => `移除 ${label}`,
+    loading: '加载中…',
+    error: '加载失败',
+    retry: '重试',
+    hiddenTags: (count, labels) => `还有 ${count} 项未显示：${labels}`,
   },
   form: {
     required: '此字段为必填项',
@@ -472,6 +484,10 @@ export const enUSLocaleMessages: FitLocaleMessages = {
     noMatch: 'No matching data',
     clear: 'Clear',
     removeTag: (label) => `Remove ${label}`,
+    loading: 'Loading…',
+    error: 'Failed to load',
+    retry: 'Retry',
+    hiddenTags: (count, labels) => `${count} more selected: ${labels}`,
   },
   form: {
     required: 'This field is required',
