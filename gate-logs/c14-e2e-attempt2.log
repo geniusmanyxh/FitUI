@@ -1,0 +1,111 @@
+[WebServer] (node:46820) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:40792) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:38544) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:42268) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] docs 构建完成，用时 4.6s
+(node:46184) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+Running 10 tests using 1 worker
+
+(node:34428) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium-desktop-1440] › ..\..\tests\e2e\components\c14.spec.ts:7:1 › Select 远程搜索：防抖、loading、结果替换、标签缓存与 IME (4.6s)
+  ok  2 [chromium-desktop-1440] › ..\..\tests\e2e\components\c14.spec.ts:58:1 › Select 只读：不可打开、隐藏清空、继承表单只读上下文 (623ms)
+  ok  3 [chromium-desktop-1440] › ..\..\tests\e2e\components\c14.spec.ts:96:1 › Select 虚拟滚动：仅渲染可视区、滚动与键盘跨全量选项、过滤 (531ms)
+  x   4 [chromium-desktop-1440] › ..\..\tests\e2e\components\c14.spec.ts:148:1 › Select 自定义插槽：选项、已选项、空态与错误态 (5.4s)
+(node:35336) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  5 [chromium-desktop-1440] › ..\..\tests\e2e\components\c14.spec.ts:186:1 › Select 多选标签折叠：+M、隐藏项提示与移除更新 (667ms)
+(node:33328) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  6 [chromium-mobile-390] › ..\..\tests\e2e\components\c14.spec.ts:7:1 › Select 远程搜索：防抖、loading、结果替换、标签缓存与 IME (3.5s)
+  ok  7 [chromium-mobile-390] › ..\..\tests\e2e\components\c14.spec.ts:58:1 › Select 只读：不可打开、隐藏清空、继承表单只读上下文 (658ms)
+  ok  8 [chromium-mobile-390] › ..\..\tests\e2e\components\c14.spec.ts:96:1 › Select 虚拟滚动：仅渲染可视区、滚动与键盘跨全量选项、过滤 (537ms)
+  x   9 [chromium-mobile-390] › ..\..\tests\e2e\components\c14.spec.ts:148:1 › Select 自定义插槽：选项、已选项、空态与错误态 (5.4s)
+(node:46600) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 10 [chromium-mobile-390] › ..\..\tests\e2e\components\c14.spec.ts:186:1 › Select 多选标签折叠：+M、隐藏项提示与移除更新 (664ms)
+
+
+  1) [chromium-desktop-1440] › ..\..\tests\e2e\components\c14.spec.ts:148:1 › Select 自定义插槽：选项、已选项、空态与错误态 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('.select-custom-example__option')
+    Expected: 3
+    Received: 6
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('.select-custom-example__option') with timeout 5000ms
+      - waiting for locator('.select-custom-example__option')
+        14 × locator resolved to 6 elements
+           - unexpected value "6"
+
+
+      152 |   await expect(single.locator('.select-custom-example__selected')).toContainText('pro')
+      153 |   await single.getByRole('combobox').click()
+    > 154 |   await expect(page.locator('.select-custom-example__option')).toHaveCount(3)
+          |                                                                ^
+      155 |   await expect(page.locator('.select-custom-example__option').first()).toContainText('基础版')
+      156 |   await expect(page.locator('.select-custom-example__option').first()).toContainText('starter')
+      157 |   await page.getByRole('option', { name: /企业版/ }).click()
+        at F:\CodeSpace\FitUI\.worktrees\c14\tests\e2e\components\c14.spec.ts:154:64
+
+    Error Context: ..\..\test-results\e2e-components-c14-Select-自定义插槽：选项、已选项、空态与错误态-chromium-desktop-1440\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-components-c14-Select-自定义插槽：选项、已选项、空态与错误态-chromium-desktop-1440\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-components-c14-Select-自定义插槽：选项、已选项、空态与错误态-chromium-desktop-1440\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium-mobile-390] › ..\..\tests\e2e\components\c14.spec.ts:148:1 › Select 自定义插槽：选项、已选项、空态与错误态 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('.select-custom-example__option')
+    Expected: 3
+    Received: 6
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('.select-custom-example__option') with timeout 5000ms
+      - waiting for locator('.select-custom-example__option')
+        14 × locator resolved to 6 elements
+           - unexpected value "6"
+
+
+      152 |   await expect(single.locator('.select-custom-example__selected')).toContainText('pro')
+      153 |   await single.getByRole('combobox').click()
+    > 154 |   await expect(page.locator('.select-custom-example__option')).toHaveCount(3)
+          |                                                                ^
+      155 |   await expect(page.locator('.select-custom-example__option').first()).toContainText('基础版')
+      156 |   await expect(page.locator('.select-custom-example__option').first()).toContainText('starter')
+      157 |   await page.getByRole('option', { name: /企业版/ }).click()
+        at F:\CodeSpace\FitUI\.worktrees\c14\tests\e2e\components\c14.spec.ts:154:64
+
+    Error Context: ..\..\test-results\e2e-components-c14-Select-自定义插槽：选项、已选项、空态与错误态-chromium-mobile-390\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-components-c14-Select-自定义插槽：选项、已选项、空态与错误态-chromium-mobile-390\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-components-c14-Select-自定义插槽：选项、已选项、空态与错误态-chromium-mobile-390\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [chromium-desktop-1440] › ..\..\tests\e2e\components\c14.spec.ts:148:1 › Select 自定义插槽：选项、已选项、空态与错误态 
+    [chromium-mobile-390] › ..\..\tests\e2e\components\c14.spec.ts:148:1 › Select 自定义插槽：选项、已选项、空态与错误态 
+  8 passed (33.6s)
+undefined
+F:\CodeSpace\FitUI\.worktrees\c14\internal\testing:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command "playwright" not found

@@ -14,10 +14,12 @@ const {
   modelValue = '',
   options = [],
   filterable = false,
+  readonly = undefined,
 } = defineProps<{
   modelValue?: string | number | (string | number)[]
   options?: FitSelectOption[]
   filterable?: boolean
+  readonly?: boolean
 }>()
 const emit = defineEmits<{
   'update:modelValue': [value: string | number | (string | number)[]]
@@ -33,6 +35,7 @@ const select = ref<SelectExpose | null>(null)
     :model-value="modelValue"
     :options="options"
     :filterable="filterable"
+    :readonly="readonly"
     @update:model-value="(value) => emit('update:modelValue', value)"
     @clear="emit('clear')"
   />

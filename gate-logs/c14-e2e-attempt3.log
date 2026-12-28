@@ -1,0 +1,30 @@
+[WebServer] (node:42804) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:44336) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:32508) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:36112) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] docs 构建完成，用时 4.5s
+(node:35908) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+Running 10 tests using 1 worker
+
+(node:33188) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium-desktop-1440] › ..\..\tests\e2e\components\c14.spec.ts:7:1 › Select 远程搜索：防抖、loading、结果替换、标签缓存与 IME (4.5s)
+  ok  2 [chromium-desktop-1440] › ..\..\tests\e2e\components\c14.spec.ts:58:1 › Select 只读：不可打开、隐藏清空、继承表单只读上下文 (661ms)
+  ok  3 [chromium-desktop-1440] › ..\..\tests\e2e\components\c14.spec.ts:96:1 › Select 虚拟滚动：仅渲染可视区、滚动与键盘跨全量选项、过滤 (584ms)
+  ok  4 [chromium-desktop-1440] › ..\..\tests\e2e\components\c14.spec.ts:148:1 › Select 自定义插槽：选项、已选项、空态与错误态 (528ms)
+  ok  5 [chromium-desktop-1440] › ..\..\tests\e2e\components\c14.spec.ts:192:1 › Select 多选标签折叠：+M、隐藏项提示与移除更新 (258ms)
+(node:45392) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  6 [chromium-mobile-390] › ..\..\tests\e2e\components\c14.spec.ts:7:1 › Select 远程搜索：防抖、loading、结果替换、标签缓存与 IME (3.5s)
+  ok  7 [chromium-mobile-390] › ..\..\tests\e2e\components\c14.spec.ts:58:1 › Select 只读：不可打开、隐藏清空、继承表单只读上下文 (650ms)
+  ok  8 [chromium-mobile-390] › ..\..\tests\e2e\components\c14.spec.ts:96:1 › Select 虚拟滚动：仅渲染可视区、滚动与键盘跨全量选项、过滤 (495ms)
+  ok  9 [chromium-mobile-390] › ..\..\tests\e2e\components\c14.spec.ts:148:1 › Select 自定义插槽：选项、已选项、空态与错误态 (566ms)
+  ok 10 [chromium-mobile-390] › ..\..\tests\e2e\components\c14.spec.ts:192:1 › Select 多选标签折叠：+M、隐藏项提示与移除更新 (268ms)
+
+  10 passed (21.8s)

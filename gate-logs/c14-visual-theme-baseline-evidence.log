@@ -1,0 +1,54 @@
+C14 playground 主题视觉基准更新证据
+====================================
+
+背景：新增 core/select/{remote,readonly,virtual,custom,tags} 5 个公开示例，
+playground 首页索引由 examples.json 驱动，按演示 ID 排序后与既有 select 示例链接交错，
+每条链接行高 32px，页面总高度 +160px（5 × 32px）。
+
+更新前 theme-baseline 运行输出（见 gate-logs/c14-visual-attempt1.log）：
+  Expected 1440x4833, received 1440x4993（delta 160px）
+  light: 33034 pixels (ratio 0.01) different
+  dark: 258489 pixels (ratio 0.04) different
+
+像素对比（旧基准 vs 实际截图，RGB 逐像素比较，重叠区域）：
+
+== light ==
+{
+  "old": "1440x4833",
+  "new": "1440x4993",
+  "delta": 160,
+  "diffPixels": 63513,
+  "diffRatio": 0.0091,
+  "diffBox": {
+    "minX": 24,
+    "minY": 2892,
+    "maxX": 282,
+    "maxY": 4832
+  },
+  "topMismatch": 0
+}
+
+== dark ==
+{
+  "old": "1440x4833",
+  "new": "1440x4993",
+  "delta": 160,
+  "diffPixels": 63549,
+  "diffRatio": 0.0091,
+  "diffBox": {
+    "minX": 24,
+    "minY": 2892,
+    "maxX": 282,
+    "maxY": 4832
+  },
+  "topMismatch": 0
+}
+
+说明：
+- diffBox 仅覆盖左侧链接列表列（x 24–282），y 从首个新增 select 链接插入点（custom 位于 basic 与 filterable 之间）到旧图底部。
+- 插入点以上区域逐像素一致（topMismatch 0）；新增 5 个链接与既有 select 链接按 ID 排序交错，
+  因此下方内容不是整体平移，差异全部局限在链接列表列内。
+- 仅重新生成 playground-light.png / playground-dark.png；
+  gate-logs/c14-visual-baseline-before.sha 与 c14-visual-baseline-after.sha 对比显示既有基准中仅这两个文件哈希变化，
+  其余既有基准零改动；c14-*.png 为本次新增基准（10 张）。
+- 更新后全量 visual：见 gate-logs/c14-test-visual.log。

@@ -67,6 +67,7 @@ function formItemContext(overrides: Record<string, unknown> = {}) {
     status: computed(() => 'error' as const),
     size: computed(() => 'lg' as const),
     disabled: computed(() => false),
+    readonly: computed(() => false),
     validate: vi.fn(),
     ...overrides,
   }

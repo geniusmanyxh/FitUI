@@ -1,0 +1,36 @@
+[WebServer] (node:33928) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:15900) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:20936) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:26496) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] 未选中 e2e 项目，跳过 docs 构建
+
+Running 10 tests using 1 worker
+
+(node:42788) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+A snapshot doesn't exist at F:\CodeSpace\FitUI\.worktrees\c14\tests\visual\__snapshots__\visual-chromium\c14-remote-light.png, writing actual.
+  ok  1 [visual-chromium] › ..\..\tests\visual\components\c14.spec.ts:20:5 › C14 remote light 基准 (1.9s)
+A snapshot doesn't exist at F:\CodeSpace\FitUI\.worktrees\c14\tests\visual\__snapshots__\visual-chromium\c14-readonly-light.png, writing actual.
+  ok  2 [visual-chromium] › ..\..\tests\visual\components\c14.spec.ts:20:5 › C14 readonly light 基准 (489ms)
+A snapshot doesn't exist at F:\CodeSpace\FitUI\.worktrees\c14\tests\visual\__snapshots__\visual-chromium\c14-virtual-light.png, writing actual.
+  ok  3 [visual-chromium] › ..\..\tests\visual\components\c14.spec.ts:20:5 › C14 virtual light 基准 (506ms)
+A snapshot doesn't exist at F:\CodeSpace\FitUI\.worktrees\c14\tests\visual\__snapshots__\visual-chromium\c14-custom-light.png, writing actual.
+  ok  4 [visual-chromium] › ..\..\tests\visual\components\c14.spec.ts:20:5 › C14 custom light 基准 (491ms)
+A snapshot doesn't exist at F:\CodeSpace\FitUI\.worktrees\c14\tests\visual\__snapshots__\visual-chromium\c14-tags-light.png, writing actual.
+  ok  5 [visual-chromium] › ..\..\tests\visual\components\c14.spec.ts:20:5 › C14 tags light 基准 (459ms)
+A snapshot doesn't exist at F:\CodeSpace\FitUI\.worktrees\c14\tests\visual\__snapshots__\visual-chromium\c14-remote-dark.png, writing actual.
+  ok  6 [visual-chromium] › ..\..\tests\visual\components\c14.spec.ts:20:5 › C14 remote dark 基准 (483ms)
+A snapshot doesn't exist at F:\CodeSpace\FitUI\.worktrees\c14\tests\visual\__snapshots__\visual-chromium\c14-readonly-dark.png, writing actual.
+  ok  7 [visual-chromium] › ..\..\tests\visual\components\c14.spec.ts:20:5 › C14 readonly dark 基准 (465ms)
+A snapshot doesn't exist at F:\CodeSpace\FitUI\.worktrees\c14\tests\visual\__snapshots__\visual-chromium\c14-virtual-dark.png, writing actual.
+  ok  8 [visual-chromium] › ..\..\tests\visual\components\c14.spec.ts:20:5 › C14 virtual dark 基准 (509ms)
+A snapshot doesn't exist at F:\CodeSpace\FitUI\.worktrees\c14\tests\visual\__snapshots__\visual-chromium\c14-custom-dark.png, writing actual.
+  ok  9 [visual-chromium] › ..\..\tests\visual\components\c14.spec.ts:20:5 › C14 custom dark 基准 (474ms)
+A snapshot doesn't exist at F:\CodeSpace\FitUI\.worktrees\c14\tests\visual\__snapshots__\visual-chromium\c14-tags-dark.png, writing actual.
+  ok 10 [visual-chromium] › ..\..\tests\visual\components\c14.spec.ts:20:5 › C14 tags dark 基准 (476ms)
+
+  10 passed (10.3s)

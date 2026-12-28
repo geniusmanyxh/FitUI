@@ -1,0 +1,17 @@
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/c14
+
+ ✓ |unit| packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts (18 tests) 176ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-virtual.test.ts (13 tests) 871ms
+ ✓ |unit| packages/ui/src/select/__tests__/select.test.ts (48 tests) 263ms
+ ✓ |unit| packages/ui/src/locale/__tests__/components.test.ts (24 tests) 466ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-remote.test.ts (16 tests) 144ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-readonly.test.ts (7 tests) 83ms
+ ✓ |unit| packages/ui/src/locale/__tests__/provider.test.ts (5 tests) 30ms
+ ✓ |unit| packages/ui/src/locale/__tests__/messages.test.ts (6 tests) 11ms
+
+ Test Files  8 passed (8)
+      Tests  137 passed (137)
+   Start at  03:31:58
+   Duration  5.56s (transform 1.61s, setup 0ms, import 3.43s, tests 2.05s, environment 4.20s)
+
