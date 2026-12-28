@@ -10,6 +10,7 @@
   C13（FitForm 表单能力增强：嵌套路径/数组字段/动态规则/局部校验/关联校验/异步竞态/首个错误定位/Drawer-Dialog 联动/readonly 上下文）→
   C14（FitSelect 增强：远程搜索/Loading 与错误态/readonly/防抖示例/虚拟滚动/自定义选项与已选项/标签保留/标签折叠）→
   C15（订单管理参考应用 `apps/admin-example/`：完整订单流程 + tarball 独立消费验证 + 门禁接入）。
+- C12 完成并合并：`fit2/c12-table`（603027e）→ `791e875`（`--no-ff`）→ `reports/C12-review.md` ACCEPTED（Lead 复跑 15 项全绿：unit 108/1708、coverage 98.78-94.51-99.14-99.74、package 93、treeshake 37、consumer 35、check:api 41/0/0、e2e 16、visual 128、a11y 385）。集成 tip = `791e875`。C13 已派发（`.worktrees/c13`，`fit2/c13-form`）。
 - 每任务流程沿用 Beta.1：crew 线程开发（TDD、两轮评审、报告 `reports/C1X-report.md`）→ Lead 磁盘核验 +
   复跑关键检查 → `--no-ff` 合并入 `fit2/c00-integration` → `reports/C1X-review.md` → TASKS/PROGRESS/HANDOFF 更新 →
   下一任务 worktree 从最新 tip 创建。

@@ -8,7 +8,7 @@
 端口 C12 5145/5407/5417（docs 5386）、C13 5146/5408/5418（docs 5387）、C14 5147/5409/5419（docs 5388）、C15 5148/5410/5420（docs 5389）。
 串行顺序 C12（FitTable 企业级能力升级）→ C13（FitForm 表单能力增强）→ C14（FitSelect 增强）→ C15（订单管理参考应用 `apps/admin-example/`）。
 B07–B10（FitTree/FitTreeSelect/FitCascader/FitLayout，P2）保持 BACKLOG，待 C15 需求验证后由负责人决定是否另起批次。
-C12 已派发（`fit2/c12-table`，worktree `.worktrees/c12`）。禁推送禁发布禁部署；交付停留本地 `fit2/c00-integration`。
+C12 完成并合并：`fit2/c12-table`（603027e，报告 4fa69d1）→ `--no-ff` 合并 `791e875` → 评审 `reports/C12-review.md` ACCEPTED（Lead 复跑 `gate-logs/c12-lead-verify.log` 15 项全绿：lint/format/typecheck/unit 108 文件 1708 用例/coverage 98.78-94.51-99.14-99.74 + 公共工具 100%/build/package 93/treeshake 37/consumer 35/docs 构建+API 41 组件 0 差异+覆盖 35/35/定向 e2e 16/visual 128/a11y 385；10000 行虚拟滚动 22.5–23.2ms/216 节点 vs 普通 1591.5–1627.2ms/140032 节点）。集成 tip = `791e875`。C13 已派发（`fit2/c13-form`，worktree `.worktrees/c13`）。禁推送禁发布禁部署；交付停留本地 `fit2/c00-integration`。
 
 ## Beta.1 基础组件能力补齐（2026-12-28，已完成）
 
