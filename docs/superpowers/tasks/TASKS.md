@@ -102,8 +102,8 @@ Alpha.2 按负责人方案采用串行顺序：U00 → U01 → U02 → U03 → U
 | ID  | 标题 | 分支 | Worktree | 依赖 | 阶段 | 状态 |
 | --- | --- | --- | --- | --- | --- | --- |
 | C12 | FitTable 企业级能力升级 | fit2/c12-table | .worktrees/c12 | — | Beta.2 | ACCEPTED |
-| C13 | FitForm 表单能力增强 | fit2/c13-form | .worktrees/c13 | C12 | Beta.2 | IN_PROGRESS |
-| C14 | FitSelect 增强 | fit2/c14-select | .worktrees/c14 | C13 | Beta.2 | PENDING |
+| C13 | FitForm 表单能力增强 | fit2/c13-form | .worktrees/c13 | C12 | Beta.2 | ACCEPTED |
+| C14 | FitSelect 增强 | fit2/c14-select | .worktrees/c14 | C13 | Beta.2 | IN_PROGRESS |
 | C15 | 订单管理参考应用 | fit2/c15-admin-example | .worktrees/c15 | C12、C13、C14 | Beta.2 | PENDING |
 
 Beta.2 按负责人方案采用串行顺序：C12 → C13 → C14 → C15（设备 worker 单线程；C12/C13/C14 同改 `packages/ui/src`，C15 依赖 C12–C14 能力）。
