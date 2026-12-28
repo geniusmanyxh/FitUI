@@ -18,6 +18,8 @@ export type {
   FitFormProps,
   FitFormItemProps,
   FitFormRule,
+  FitFormRuleContext,
+  FitFormRuleSource,
   FitFormRuleTrigger,
   FitFormRuleType,
   FitFormStatus,

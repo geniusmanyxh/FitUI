@@ -1,0 +1,67 @@
+
+> fitui@ test:treeshake F:\CodeSpace\FitUI\.worktrees\c13
+> vitest run --config tests/package/vitest.config.ts tests/treeshake
+
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/c13
+
+(node:43032) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/treeshake/style-consumption.test.ts (6 tests) 33528ms
+     ✓ 47 个组件组子路径 JS 入口按依赖图导入 CSS（依赖在前、自身在后、去重、主题仅一次）  9803ms
+     ✓ 47 个组件组真实 Vite 构建：仅加载自身与依赖样式，主题仅 1 次，无全量样式预引入  20675ms
+     ✓ Vapor 自动导入插件：FitTable 与 FitAiChat 自动加载依赖样式，主题仅 1 次  1400ms
+     ✓ 单独导入 Button：不引入 Table/Dialog/AI/Shiki，主题仅 1 次  435ms
+     ✓ 异步导入 Table：首屏不含 Table 及依赖样式，异步 chunk 含 Checkbox/Empty/Loading/Table 样式  435ms
+     ✓ 根入口 + /style 全量样式；/theme 仅公共主题令牌；根入口保持纯 JS  779ms
+(node:40300) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/treeshake/size-audit.test.ts (8 tests) 13674ms
+     ✓ 场景 plain：未使用组件库的 vue 应用底噪  10308ms
+     ✓ 场景 button-only：仅 FitButton 子路径  373ms
+     ✓ 场景 button+input：Button+Input 子路径  399ms
+     ✓ 场景 ui-full：Core 全量入口 app.use  557ms
+     ✓ 场景 ai-bubble：仅 FitAiBubble（markdown-it 同步、shiki 异步）  1039ms
+     ✓ 场景 ai-full：AI 全量入口 app.use  977ms
+(node:20308) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/treeshake/style-browser.test.ts (2 tests) 12141ms
+     ✓ UI 子路径：Button 36px、Table 选择框/空态/加载态，明暗主题计算样式与截图  10194ms
+     ✓ AI Chat 单独导入：消息区/输入区/提示词/Markdown，明暗主题计算样式与截图  1946ms
+(node:43484) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/treeshake/real-matrix.test.ts (10 tests) 15142ms
+     ✓ 行 1：自动导入仅 FitButton，其余组件零残留，主题仅 1 次  7841ms
+     ✓ 行 2：Button+Input 子路径按需，公共主题去重仅 1 次  439ms
+     ✓ 行 3：未使用组件库时零残留（无 JS/CSS/主题泄漏）  385ms
+     ✓ 行 4：Resolver 返回路径可静态导入，JS+CSS 自动关联，类型检查通过  1904ms
+     ✓ 行 5：异步 import Table 独立 chunk，首屏 JS/CSS 不含 Table  400ms
+     ✓ 行 8：单图标 check 在、close 零残留（内联数据，真实包无 ./icons 子路径）  333ms
+     ✓ 行 9：full 全量注册入口包含全部组件与样式，主题仍仅 1 次  832ms
+     ✓ 行 10：多组件类型化应用 tarball 独立构建 + vue-tsc 类型检查通过  2214ms
+     ✓ C11a：FitSelect 子路径按需，Button/Table/CodeBlock 零残留  364ms
+     ✓ C11b：FitCodeBlock 自研 tokenizer 异步分离，首屏不含 highlight，零 shiki  427ms
+(node:36224) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/treeshake/ai-isolation.test.ts (3 tests) 11165ms
+     ✓ tarball 清单：AI 依赖锁定具体版本，Core 零运行时依赖，exports 全部指向 dist  7166ms
+     ✓ 场景 A：仅 Core 单组件（FitButton）→ 零 AI/Markdown/Shiki 残留  3115ms
+     ✓ 场景 B：仅 AI Bubble → 含 Markdown 不含其余 AI 组件与 Core，shiki 仅异步 chunk  883ms
+(node:36984) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/treeshake/matrix.test.ts (8 tests) 5513ms
+     ✓ 场景 1：自动导入单组件 A，B/C 零残留，主题标记仅 1 次  436ms
+     ✓ 场景 2：子路径按需 A+B，C 零残留，主题去重仅 1 次  424ms
+     ✓ 场景 3：未使用组件库时零残留（无 JS/CSS/主题泄漏）  404ms
+     ✓ 场景 4：异步 import probe-c 独立 chunk，首屏 JS/CSS 不含 C  424ms
+     ✓ 场景 5：单图标 check 在、close 零残留  405ms
+     ✓ 场景 6：Resolver 返回路径可静态导入，JS 与 CSS 自动关联  433ms
+     ✓ 场景 7：full 全量注册入口包含全部组件与样式，主题仍仅 1 次  359ms
+     ✓ 场景 8：根入口纯 JS 再导出可静态摇树（按需样式走子路径/自动导入）  418ms
+
+ Test Files  6 passed (6)
+      Tests  37 passed (37)
+   Start at  01:52:31
+   Duration  92.47s (transform 112ms, setup 0ms, import 596ms, tests 91.16s, environment 0ms)
+
+EXIT:0

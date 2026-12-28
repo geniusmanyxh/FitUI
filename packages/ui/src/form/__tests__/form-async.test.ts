@@ -251,6 +251,7 @@ describe('FitForm / FitFormItem 上下文与参数形态（补充）', () => {
       labelSuffix: computed(() => undefined),
       inline: computed(() => false),
       disabled: computed(() => false),
+      readonly: computed(() => false),
       size: computed(() => undefined),
       hideRequiredAsterisk: computed(() => false),
       showMessage: computed(() => true),

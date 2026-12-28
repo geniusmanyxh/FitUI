@@ -21,7 +21,7 @@ const {
   label = undefined,
   indeterminate = false,
   disabled: disabledProp = undefined,
-  readonly = false,
+  readonly: readonlyProp = undefined,
   size: sizeProp = undefined,
   status: statusProp = undefined,
   border = false,
@@ -46,6 +46,7 @@ const size = computed<FitSize>(
 const disabled = computed(
   () => disabledProp ?? group?.disabled.value ?? formItem?.disabled.value ?? false,
 )
+const readonly = computed(() => readonlyProp ?? formItem?.readonly.value ?? false)
 const status = computed(() => statusProp ?? formItem?.status.value)
 /** 组内标识：value 缺省回退 label。 */
 const identifier = computed<FitCheckboxValue>(() => value ?? label ?? '')
@@ -64,7 +65,7 @@ const rootClass = computed(() => [
     'is-checked': checked.value,
     'is-indeterminate': indeterminate,
     'is-disabled': disabled.value,
-    'is-readonly': readonly,
+    'is-readonly': readonly.value,
     'is-bordered': border,
     'is-error': status.value === 'error',
     'is-success': status.value === 'success',
@@ -77,7 +78,7 @@ const rootClass = computed(() => [
  * Space 走原生 input click 冒泡，Enter 由 keydown 补齐。
  */
 function onToggle() {
-  if (disabled.value || readonly) return
+  if (disabled.value || readonly.value) return
   if (group) {
     group.toggle(identifier.value)
   } else {

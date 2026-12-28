@@ -1,5 +1,5 @@
 import { zhCNLocaleMessages, type FitFormLocaleMessages } from '../locale/messages'
-import type { FitFormRule, FitFormRuleType } from './types'
+import type { FitFormRule, FitFormRuleContext, FitFormRuleType } from './types'
 
 const URL_PATTERN = /^[a-zA-Z][a-zA-Z\d+.-]*:\/\/\S+$/
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -75,7 +75,14 @@ export function resolveBuiltinRuleMessage(
   messages: FitFormLocaleMessages,
 ): string | null | undefined {
   if (isEmptyValue(value)) {
-    return rule.required ? (rule.message ?? messages.required) : undefined
+    if (rule.required) return rule.message ?? messages.required
+    // 非 required 的空数组仍校验长度约束（min/len），避免数组整体规则在空数组上失效
+    if (Array.isArray(value)) {
+      if (rule.min !== undefined && 0 < rule.min)
+        return rule.message ?? messages.minLength(rule.min)
+      if (rule.len !== undefined && rule.len !== 0) return rule.message ?? messages.len(rule.len)
+    }
+    return undefined
   }
   if (rule.type && !isTypeValid(rule.type, value)) {
     return rule.message ?? messages.type[rule.type]
@@ -116,6 +123,7 @@ function runValidator(
   rule: FitFormRule,
   value: unknown,
   messages: FitFormLocaleMessages,
+  context?: FitFormRuleContext,
 ): Promise<ValidatorOutcome> {
   return new Promise((resolve) => {
     let settled = false
@@ -142,24 +150,38 @@ function runValidator(
     }
     let result: void | boolean | Promise<void | boolean>
     try {
-      result = rule.validator!(rule, value, callback)
+      if (context) {
+        result = rule.validator!(rule, value, callback, context)
+      } else {
+        // 未提供上下文时保持三参数调用（向后兼容直接调用 validateRule 的既有行为）
+        const legacyValidator = rule.validator as (
+          rule: FitFormRule,
+          value: unknown,
+          callback: (error?: string | Error) => void,
+        ) => void | boolean | Promise<void | boolean>
+        result = legacyValidator(rule, value, callback)
+      }
     } catch (error) {
       callback(error instanceof Error ? error : new Error(String(error)))
       return
     }
-    if (typeof result === 'boolean') {
-      if (result) callback(undefined)
-      else fail()
-      return
-    }
-    if (result && typeof (result as Promise<void | boolean>).then === 'function') {
-      ;(result as Promise<void | boolean>).then(
-        (ok) => {
-          if (ok === false) fail()
-          else callback(undefined)
-        },
-        (error: unknown) => callback(error instanceof Error ? error : new Error(String(error))),
-      )
+    try {
+      if (typeof result === 'boolean') {
+        if (result) callback(undefined)
+        else fail()
+        return
+      }
+      if (result && typeof (result as Promise<void | boolean>).then === 'function') {
+        Promise.resolve(result).then(
+          (ok) => {
+            if (ok === false) fail()
+            else callback(undefined)
+          },
+          (error: unknown) => callback(error instanceof Error ? error : new Error(String(error))),
+        )
+      }
+    } catch (error) {
+      callback(error instanceof Error ? error : new Error(String(error)))
     }
     // 返回 void：等待用户调用 callback
   })
@@ -174,6 +196,7 @@ export async function validateRuleDetailed(
   rule: FitFormRule,
   value: unknown,
   messages: FitFormLocaleMessages = zhCNLocaleMessages.form,
+  context?: FitFormRuleContext,
 ): Promise<FitRuleValidationResult> {
   const builtin = resolveBuiltinRuleMessage(rule, value, messages)
   if (builtin !== null) {
@@ -184,7 +207,7 @@ export async function validateRuleDetailed(
     }
   }
   if (rule.validator) {
-    const outcome = await runValidator(rule, value, messages)
+    const outcome = await runValidator(rule, value, messages, context)
     if (outcome.message === null) return { message: null, source: 'builtin' }
     return {
       message: outcome.message,
@@ -201,11 +224,13 @@ export async function validateRuleDetailed(
 /**
  * 校验单条规则，返回错误文案（通过为 null）。
  * messages 缺省为 zh-CN 字典；显式 rule.message 优先于语言字典。
+ * context 可选：传入时作为 validator 第 4 参数 { model, prop }。
  */
 export async function validateRule(
   rule: FitFormRule,
   value: unknown,
   messages: FitFormLocaleMessages = zhCNLocaleMessages.form,
+  context?: FitFormRuleContext,
 ): Promise<string | null> {
-  return (await validateRuleDetailed(rule, value, messages)).message
+  return (await validateRuleDetailed(rule, value, messages, context)).message
 }

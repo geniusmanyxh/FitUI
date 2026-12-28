@@ -19,6 +19,7 @@ function formContext(
     labelSuffix: computed(() => undefined),
     inline: computed(() => false),
     disabled: computed(() => false),
+    readonly: computed(() => false),
     size: computed(() => undefined),
     hideRequiredAsterisk: computed(() => false),
     showMessage: computed(() => true),

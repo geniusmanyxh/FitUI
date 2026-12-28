@@ -24,6 +24,14 @@ export type FitFormRuleType =
   | 'regexp'
   | 'method'
 
+/** 自定义校验上下文：validator 第 4 参数，提供当前表单模型与字段路径。 */
+export interface FitFormRuleContext {
+  /** 当前表单 model（请勿直接修改）。 */
+  model: Record<string, unknown>
+  /** 当前字段 prop（原始路径）。 */
+  prop: string
+}
+
 /** 表单校验规则：同步或异步（validator 支持 callback / 返回 boolean / Promise）。 */
 export interface FitFormRule {
   /** 必填：undefined/null/''（数组为空）视为未填。 */
@@ -42,20 +50,29 @@ export interface FitFormRule {
   pattern?: RegExp
   /** 内置类型校验。 */
   type?: FitFormRuleType
-  /** 自定义校验：可调用 callback、返回 boolean 或返回 Promise。 */
+  /** 依赖字段路径列表：依赖字段值变化时自动重新校验本字段。 */
+  dependencies?: string[]
+  /** 自定义校验：可调用 callback、返回 boolean 或返回 Promise；第 4 参数为 { model, prop } 上下文。 */
   validator?: (
     rule: FitFormRule,
     value: unknown,
     callback: (error?: string | Error) => void,
+    context: FitFormRuleContext,
   ) => void | boolean | Promise<void | boolean>
 }
 
+/** 规则来源：单条规则、规则数组，或按当前 model 求值的函数（校验时求值，支持条件规则）。 */
+export type FitFormRuleSource =
+  | FitFormRule
+  | FitFormRule[]
+  | ((model: Record<string, unknown>) => FitFormRule | FitFormRule[])
+
 /** FitForm 属性。 */
 export interface FitFormProps {
-  /** 表单数据对象（键与 FormItem 的 prop 对应）。 */
+  /** 表单数据对象（键与 FormItem 的 prop 对应，支持嵌套路径与数组下标）。 */
   model?: Record<string, unknown>
-  /** 校验规则表：键为字段 prop。 */
-  rules?: Record<string, FitFormRule | FitFormRule[]>
+  /** 校验规则表：键为字段 prop（支持嵌套路径与数组下标；值可为规则/规则数组/按 model 求值的函数）。 */
+  rules?: Record<string, FitFormRuleSource>
   /** 标签位置，默认 right。 */
   labelPosition?: 'right' | 'left' | 'top'
   /** 标签宽度（CSS 长度，如 '120px'）。 */
@@ -66,6 +83,8 @@ export interface FitFormProps {
   inline?: boolean
   /** 整表禁用：经上下文传导到内部控件。 */
   disabled?: boolean
+  /** 整表只读：经上下文传导到内部控件，默认 false。 */
+  readonly?: boolean
   /** 内部控件默认尺寸（继承 ConfigProvider）。 */
   size?: FitSize
   /** 隐藏必填星号。 */
@@ -80,16 +99,18 @@ export interface FitFormItemProps {
   label?: string
   /** 标签宽度，覆盖 Form 的 labelWidth。 */
   labelWidth?: string
-  /** 字段键：对应 Form model 的键，注册校验/重置。 */
+  /** 字段路径：对应 Form model 的键，支持嵌套路径（user.address.city）与数组下标（items.0.name / items[0].name）。 */
   prop?: string
   /** 显式必填；缺省由规则的 required 推导。 */
   required?: boolean
-  /** 项级规则，与 Form rules[prop] 合并（项级在前）。 */
-  rules?: FitFormRule | FitFormRule[]
+  /** 项级规则，与 Form rules[prop] 合并（项级在前）；支持函数形式按当前 model 求值。 */
+  rules?: FitFormRuleSource
   /** 外部错误文案：设置后覆盖内部校验结果。 */
   error?: string
   /** 内部控件尺寸，覆盖 Form size。 */
   size?: FitSize
+  /** 项级只读，覆盖 Form readonly。 */
+  readonly?: boolean
   /** label 的 for（指向控件 id）；缺省不渲染 for，避免误关联。 */
   for?: string
   /** 标签后缀，覆盖 Form labelSuffix。 */

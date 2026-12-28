@@ -10,6 +10,8 @@ const fakeField: FitFormField = {
   resetField: () => {},
   clearValidate: () => {},
   getMessage: () => '',
+  scrollToField: () => {},
+  getElement: () => null,
 }
 function removeUnknown() {
   ctx?.removeField(fakeField)
