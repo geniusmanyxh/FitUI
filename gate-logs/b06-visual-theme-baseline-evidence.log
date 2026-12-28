@@ -1,0 +1,61 @@
+B06 playground 主题视觉基准更新证据
+====================================
+
+背景：新增 core/grid/{basic,features,states} 3 个公开示例，playground 首页索引由
+examples.json 驱动，按演示 ID 排序后在 core/form/validate 与 core/icon/basic 之间
+插入 3 条链接（每条行高 32px），页面总高度 +96px。
+
+更新前全量 visual（gate-logs/b06-visual-before-update.log）：
+  110 passed / 2 failed（仅 playground-light.png、playground-dark.png）
+  Expected 1440x4225, received 1440x4321（delta 96px）
+
+像素对比（旧基准 vs 实际截图，RGB 逐像素比较）：
+
+== light ==
+{
+  "old": "1440x4225",
+  "new": "1440x4321",
+  "delta": 96,
+  "diffPixels": 79954,
+  "diffRatio": 0.0131,
+  "diffBox": {
+    "minX": 24,
+    "minY": 1644,
+    "maxX": 240,
+    "maxY": 4224
+  },
+  "topMismatch": 0,
+  "shiftChecked": 3578400,
+  "shiftMismatch": 10,
+  "bottomMismatch": 0
+}
+
+== dark ==
+{
+  "old": "1440x4225",
+  "new": "1440x4321",
+  "delta": 96,
+  "diffPixels": 79989,
+  "diffRatio": 0.0131,
+  "diffBox": {
+    "minX": 24,
+    "minY": 1644,
+    "maxX": 240,
+    "maxY": 4224
+  },
+  "topMismatch": 0,
+  "shiftChecked": 3578400,
+  "shiftMismatch": 10,
+  "bottomMismatch": 0
+}
+
+说明：
+- diffBox 仅覆盖左侧链接列表列（x 24–240），y 从 1644（插入点）到 4224（底部）。
+- 插入点以上区域逐像素一致（topMismatch 0）。
+- 插入点以下旧内容整体下移 96px 后逐像素一致（shiftChecked 3,578,400 像素，
+  shiftMismatch 10 像素 = 2 行 × 5 像素，位于 x 27–31 的列表圆点字形抗锯齿，
+  占 0.00028%，属渲染微差；bottomMismatch 0）。
+- 仅重新生成 playground-light.png / playground-dark.png（gate-logs/b06-visual-theme-baseline-update.log）；
+  gate-logs/b06-visual-baseline-before.sha 与 b06-visual-baseline-after.sha 对比显示
+  既有基准中仅这两个文件哈希变化；b06-light.png / b06-dark.png 为本次新增基准。
+- 更新后全量 visual：112 passed（gate-logs/b06-test-visual.log）。

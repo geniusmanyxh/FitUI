@@ -1,0 +1,24 @@
+[WebServer] (node:25728) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:37592) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:60352) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:44548) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] 未选中 e2e 项目，跳过 docs 构建
+
+Running 8 tests using 1 worker
+
+(node:62944) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [a11y-chromium] › ..\..\tests\accessibility\components\b06.spec.ts:17:5 › grid/basic light 无 serious/critical 无障碍违规 (744ms)
+  ok 2 [a11y-chromium] › ..\..\tests\accessibility\components\b06.spec.ts:17:5 › grid/features light 无 serious/critical 无障碍违规 (411ms)
+  ok 3 [a11y-chromium] › ..\..\tests\accessibility\components\b06.spec.ts:17:5 › grid/states light 无 serious/critical 无障碍违规 (418ms)
+  ok 4 [a11y-chromium] › ..\..\tests\accessibility\components\b06.spec.ts:17:5 › grid/basic dark 无 serious/critical 无障碍违规 (398ms)
+  ok 5 [a11y-chromium] › ..\..\tests\accessibility\components\b06.spec.ts:17:5 › grid/features dark 无 serious/critical 无障碍违规 (405ms)
+  ok 6 [a11y-chromium] › ..\..\tests\accessibility\components\b06.spec.ts:17:5 › grid/states dark 无 serious/critical 无障碍违规 (387ms)
+  ok 7 [a11y-chromium] › ..\..\tests\accessibility\components\b06.spec.ts:27:5 › 动态交互态 › Grid 条件渲染隐藏中间项 light 无障碍违规为零 (415ms)
+  ok 8 [a11y-chromium] › ..\..\tests\accessibility\components\b06.spec.ts:27:5 › 动态交互态 › Grid 条件渲染隐藏中间项 dark 无障碍违规为零 (423ms)
+
+  8 passed (7.4s)

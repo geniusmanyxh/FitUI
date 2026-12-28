@@ -63,6 +63,8 @@
     "./empty/style.css": "./src/empty/style/index.css",
     "./form": "./src/form/index.ts",
     "./form/style.css": "./src/form/style/index.css",
+    "./grid": "./src/grid/index.ts",
+    "./grid/style.css": "./src/grid/style/index.css",
     "./icon": "./src/icon/index.ts",
     "./icon/style.css": "./src/icon/style/index.css",
     "./input": "./src/input/index.ts",
@@ -216,6 +218,11 @@
         "import": "./dist/form/index.js"
       },
       "./form/style.css": "./dist/form/style.css",
+      "./grid": {
+        "types": "./dist/grid/index.d.ts",
+        "import": "./dist/grid/index.js"
+      },
+      "./grid/style.css": "./dist/grid/style.css",
       "./icon": {
         "types": "./dist/icon/index.d.ts",
         "import": "./dist/icon/index.js"

@@ -23,6 +23,8 @@ export const whitelist: Record<string, string> = {
   FitEmpty: 'empty',
   FitForm: 'form',
   FitFormItem: 'form',
+  FitGrid: 'grid',
+  FitGridItem: 'grid',
   FitIcon: 'icon',
   registerIcons: 'icon',
   getRegisteredIcon: 'icon',
