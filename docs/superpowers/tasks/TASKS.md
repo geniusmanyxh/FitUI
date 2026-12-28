@@ -95,6 +95,21 @@ Beta.1 按负责人方案采用串行顺序：B01 → B02 → B03 → B04 → B0
 Alpha.2 按负责人方案采用串行顺序：U00 → U01 → U02 → U03 → U04 → U05。
 每批次集成后 Lead 跑 `pnpm verify` + 受影响模块测试；阶段门槛见计划第十二章与 ADR-007 §5。
 
+## Beta.2 企业级核心组件增强任务（2026-12-28 起）
+
+契约：`docs/superpowers/decisions/ADR-010-beta2-enterprise-contracts.md`；集成分支 `fit2/c00-integration`（从 Beta.1 验收 tip `bcdbf71` 创建）。
+
+| ID  | 标题 | 分支 | Worktree | 依赖 | 阶段 | 状态 |
+| --- | --- | --- | --- | --- | --- | --- |
+| C12 | FitTable 企业级能力升级 | fit2/c12-table | .worktrees/c12 | — | Beta.2 | IN_PROGRESS |
+| C13 | FitForm 表单能力增强 | fit2/c13-form | .worktrees/c13 | C12 | Beta.2 | PENDING |
+| C14 | FitSelect 增强 | fit2/c14-select | .worktrees/c14 | C13 | Beta.2 | PENDING |
+| C15 | 订单管理参考应用 | fit2/c15-admin-example | .worktrees/c15 | C12、C13、C14 | Beta.2 | PENDING |
+
+Beta.2 按负责人方案采用串行顺序：C12 → C13 → C14 → C15（设备 worker 单线程；C12/C13/C14 同改 `packages/ui/src`，C15 依赖 C12–C14 能力）。
+端口分配：C12 5145/5407/5417（docs 5386）、C13 5146/5408/5418（docs 5387）、C14 5147/5409/5419（docs 5388）、C15 5148/5410/5420（docs 5389）。
+B07–B10（Beta.1 P2，BACKLOG）在 C15 订单管理参考应用需求验证后评估：订单应用不依赖树形/级联/布局组件，默认保持 BACKLOG，由负责人决定是否另起批次。
+
 ## 交付报告归档
 
 `docs/superpowers/reports/<ID>-report.md`（开发智能体在自己 worktree 提交，随合并进入集成分支）；

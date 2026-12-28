@@ -1,6 +1,16 @@
 # PROGRESS — FitUI 2.0 开发进度（Lead 维护）
 
-## 当前阶段（Beta.1 基础组件能力补齐，2026-12-28 起）
+## 当前阶段（Beta.2 企业级核心组件增强，2026-12-28 起）
+
+**Beta.2 启动（C12–C15 串行）**：按负责人方案第六章（归档 `docs/superpowers/plans/fitui-2.0-upgrade-plan.md`），
+负责人指示「下一步 Beta.2」后从 Beta.1 验收 tip `bcdbf71` 创建集成分支 `fit2/c00-integration`（worktree `.worktrees/integration`）。
+契约 `docs/superpowers/decisions/ADR-010-beta2-enterprise-contracts.md`；任务卡 `tasks/C12.md`–`C15.md`；
+端口 C12 5145/5407/5417（docs 5386）、C13 5146/5408/5418（docs 5387）、C14 5147/5409/5419（docs 5388）、C15 5148/5410/5420（docs 5389）。
+串行顺序 C12（FitTable 企业级能力升级）→ C13（FitForm 表单能力增强）→ C14（FitSelect 增强）→ C15（订单管理参考应用 `apps/admin-example/`）。
+B07–B10（FitTree/FitTreeSelect/FitCascader/FitLayout，P2）保持 BACKLOG，待 C15 需求验证后由负责人决定是否另起批次。
+C12 已派发（`fit2/c12-table`，worktree `.worktrees/c12`）。禁推送禁发布禁部署；交付停留本地 `fit2/c00-integration`。
+
+## Beta.1 基础组件能力补齐（2026-12-28，已完成）
 
 **Beta.1 启动（B01–B06 串行；B07–B10 BACKLOG）**：按负责人方案第五章（归档 `docs/superpowers/plans/fitui-2.0-upgrade-plan.md`），
 负责人回复「启动」后从 Alpha.3 验收 tip `659af09` 创建集成分支 `fit2/b00-integration`（worktree `.worktrees/integration`）。

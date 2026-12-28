@@ -1,6 +1,23 @@
 # HANDOFF — FitUI 2.0 会话交接
 
-## Beta.1 基础组件能力补齐（2026-12-28，当前）
+## Beta.2 企业级核心组件增强（2026-12-28，当前）
+
+- 负责人指示「下一步 Beta.2」后启动 Beta.2（C12–C15 串行），按方案第六章。
+- 集成分支 `fit2/c00-integration`（从 Beta.1 验收 tip `bcdbf71` 创建），worktree `.worktrees/integration`。
+- 契约 `docs/superpowers/decisions/ADR-010-beta2-enterprise-contracts.md`；任务卡 `tasks/C12.md`–`C15.md`；
+  端口 C12 5145/5407/5417（docs 5386）、C13 5146/5408/5418（docs 5387）、C14 5147/5409/5419（docs 5388）、C15 5148/5410/5420（docs 5389）。
+- 串行顺序：C12（FitTable 企业级能力升级：远程排序/受控选择/固定列/列宽调整/泛型类型/树形数据/虚拟滚动/行展开/列配置）→
+  C13（FitForm 表单能力增强：嵌套路径/数组字段/动态规则/局部校验/关联校验/异步竞态/首个错误定位/Drawer-Dialog 联动/readonly 上下文）→
+  C14（FitSelect 增强：远程搜索/Loading 与错误态/readonly/防抖示例/虚拟滚动/自定义选项与已选项/标签保留/标签折叠）→
+  C15（订单管理参考应用 `apps/admin-example/`：完整订单流程 + tarball 独立消费验证 + 门禁接入）。
+- 每任务流程沿用 Beta.1：crew 线程开发（TDD、两轮评审、报告 `reports/C1X-report.md`）→ Lead 磁盘核验 +
+  复跑关键检查 → `--no-ff` 合并入 `fit2/c00-integration` → `reports/C1X-review.md` → TASKS/PROGRESS/HANDOFF 更新 →
+  下一任务 worktree 从最新 tip 创建。
+- 阶段验收：`pnpm test:coverage`、`pnpm verify`（非浏览器步骤 + Chromium e2e/visual/a11y）、`pnpm test:perf`（环境限制如实记录）→ `reports/beta2-acceptance.md`。
+- 禁推送、禁 npm 发布、禁正式 tag、禁部署；不合并至 `dev-vite8`（除非负责人指示）。
+- 恢复必读：本文件 + PROGRESS 当前阶段 + ADR-010 + 任务卡 + 实际 git 状态。
+
+## Beta.1 基础组件能力补齐（2026-12-28，已完成）
 
 - 负责人回复「启动」后启动 Beta.1（B01–B06 串行；B07–B10 BACKLOG），按方案第五章。
 - 集成分支 `fit2/b00-integration`（从 Alpha.3 验收 tip `659af09` 创建），worktree `.worktrees/integration`。
