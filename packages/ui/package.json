@@ -91,6 +91,8 @@
     "./select/style.css": "./src/select/style/index.css",
     "./skeleton": "./src/skeleton/index.ts",
     "./skeleton/style.css": "./src/skeleton/style/index.css",
+    "./space": "./src/space/index.ts",
+    "./space/style.css": "./src/space/style/index.css",
     "./switch": "./src/switch/index.ts",
     "./switch/style.css": "./src/switch/style/index.css",
     "./table": "./src/table/index.ts",
@@ -284,6 +286,11 @@
         "import": "./dist/skeleton/index.js"
       },
       "./skeleton/style.css": "./dist/skeleton/style.css",
+      "./space": {
+        "types": "./dist/space/index.d.ts",
+        "import": "./dist/space/index.js"
+      },
+      "./space/style.css": "./dist/space/style.css",
       "./switch": {
         "types": "./dist/switch/index.d.ts",
         "import": "./dist/switch/index.js"

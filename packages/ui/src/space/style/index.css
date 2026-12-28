@@ -1,0 +1,107 @@
+/**
+ * FitSpace 样式：纯布局间距组件。
+ * 间距与分隔符颜色全部引用 Design Tokens，明暗主题自动适配。
+ * 子项容器使用 display: contents，使插槽内容（含文本节点与 v-for 子项）直接参与 flex 布局；
+ * 条件渲染为空时通过 :empty 隐藏相邻分隔符。
+ */
+.fit-space {
+  --_fit-space-gap: var(--fit-space-12);
+
+  display: inline-flex;
+  gap: var(--_fit-space-gap);
+  box-sizing: border-box;
+  color: var(--fit-color-text-primary);
+  font-family: var(--fit-font-family);
+  font-size: var(--fit-text-body-size);
+  line-height: var(--fit-text-body-line-height);
+}
+
+/* ---------- 方向 ---------- */
+.fit-space--horizontal {
+  flex-direction: row;
+}
+.fit-space--vertical {
+  flex-direction: column;
+}
+
+/* ---------- 尺寸（md 即基样式） ---------- */
+.fit-space--sm {
+  --_fit-space-gap: var(--fit-space-8);
+}
+.fit-space--md {
+  --_fit-space-gap: var(--fit-space-12);
+}
+.fit-space--lg {
+  --_fit-space-gap: var(--fit-space-16);
+}
+
+/* ---------- 换行 / 占满 ---------- */
+.fit-space.is-wrap {
+  flex-wrap: wrap;
+}
+.fit-space.is-block {
+  display: flex;
+  width: 100%;
+}
+
+/* ---------- 对齐 ---------- */
+.fit-space--align-start {
+  align-items: flex-start;
+}
+.fit-space--align-center {
+  align-items: center;
+}
+.fit-space--align-end {
+  align-items: flex-end;
+}
+.fit-space--align-baseline {
+  align-items: baseline;
+}
+.fit-space--align-stretch {
+  align-items: stretch;
+}
+.fit-space--justify-start {
+  justify-content: flex-start;
+}
+.fit-space--justify-center {
+  justify-content: center;
+}
+.fit-space--justify-end {
+  justify-content: flex-end;
+}
+.fit-space--justify-between {
+  justify-content: space-between;
+}
+.fit-space--justify-around {
+  justify-content: space-around;
+}
+.fit-space--justify-evenly {
+  justify-content: space-evenly;
+}
+
+/* ---------- 子项与分隔符 ---------- */
+.fit-space__item {
+  display: contents;
+}
+.fit-space__item:empty {
+  display: none;
+}
+.fit-space__split {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--fit-color-text-secondary);
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
+}
+.fit-space__split:has(+ .fit-space__item:empty),
+.fit-space__item:empty + .fit-space__split {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fit-space {
+    transition: none;
+  }
+}

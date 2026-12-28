@@ -33,6 +33,7 @@ import { FitRadio, FitRadioGroup } from './radio/index'
 import { FitResult } from './result/index'
 import { FitSelect } from './select/index'
 import { FitSkeleton, FitSkeletonItem } from './skeleton/index'
+import { FitSpace } from './space/index'
 import { FitSwitch } from './switch/index'
 import { FitTable } from './table/index'
 import { FitTabs, FitTabPane } from './tabs/index'
@@ -93,6 +94,7 @@ export function install(app: App): void {
   app.component('FitSelect', FitSelect)
   app.component('FitSkeleton', FitSkeleton)
   app.component('FitSkeletonItem', FitSkeletonItem)
+  app.component('FitSpace', FitSpace)
   app.component('FitSwitch', FitSwitch)
   app.component('FitTable', FitTable)
   app.component('FitTabs', FitTabs)

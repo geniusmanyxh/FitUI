@@ -60,6 +60,14 @@
         "status": "stable"
       },
       {
+        "name": "FitSpace",
+        "dir": "space",
+        "docs": "components/space",
+        "description": "间距：水平/垂直方向、预设与数值间距、换行、对齐与分隔符",
+        "examples": ["basic", "features", "states"],
+        "status": "stable"
+      },
+      {
         "name": "FitTag",
         "dir": "tag",
         "docs": "components/tag",

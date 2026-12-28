@@ -472,6 +472,7 @@ describe('full 入口（生成产物）', () => {
       'FitSelect',
       'FitSkeleton',
       'FitSkeletonItem',
+      'FitSpace',
       'FitSwitch',
       'FitTable',
       'FitTabs',
@@ -492,12 +493,12 @@ describe('full 入口（生成产物）', () => {
     ]) {
       expect(names, name).toContain(name)
     }
-    expect(names).toHaveLength(57)
+    expect(names).toHaveLength(58)
     expect(uiFull.FitButton).toBeDefined()
     expect(uiFull.default.install).toBe(uiFull.install)
     const app2 = { component: vi.fn() } as unknown as App
     uiFull.default.install(app2)
-    expect(vi.mocked(app2.component)).toHaveBeenCalledTimes(57)
+    expect(vi.mocked(app2.component)).toHaveBeenCalledTimes(58)
   })
 
   it('AI full 注册全部 AI 组件并重新导出公共入口', () => {

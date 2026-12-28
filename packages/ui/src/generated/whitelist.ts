@@ -48,6 +48,7 @@ export const whitelist: Record<string, string> = {
   FitSelect: 'select',
   FitSkeleton: 'skeleton',
   FitSkeletonItem: 'skeleton',
+  FitSpace: 'space',
   FitSwitch: 'switch',
   FitTable: 'table',
   FitTabs: 'tabs',
