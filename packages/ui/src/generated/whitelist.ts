@@ -56,4 +56,5 @@ export const whitelist: Record<string, string> = {
   FitTextarea: 'textarea',
   FitTimePicker: 'time-picker',
   FitTooltip: 'tooltip',
+  FitUpload: 'upload',
 }

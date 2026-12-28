@@ -59,4 +59,5 @@ export type {
   FitTabsLocaleMessages,
   FitTagLocaleMessages,
   FitTimePickerLocaleMessages,
+  FitUploadLocaleMessages,
 } from './messages'

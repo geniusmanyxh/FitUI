@@ -124,6 +124,25 @@ describe('FitUI 文案字典', () => {
       minuteLabel: '分',
       secondLabel: '秒',
     })
+    expect(zh.upload).toEqual({
+      ariaLabel: '文件上传',
+      selectFile: '选择文件',
+      dropText: '将文件拖到此处，或点击选择',
+      dropHint: '支持拖拽上传',
+      remove: zh.upload.remove,
+      cancel: zh.upload.cancel,
+      retry: zh.upload.retry,
+      progressLabel: zh.upload.progressLabel,
+      ready: '待上传',
+      uploading: '上传中',
+      success: '上传成功',
+      error: '上传失败',
+      cancelled: '已取消',
+    })
+    expect(zh.upload.remove('a.txt')).toBe('移除 a.txt')
+    expect(zh.upload.cancel('a.txt')).toBe('取消上传 a.txt')
+    expect(zh.upload.retry('a.txt')).toBe('重试上传 a.txt')
+    expect(zh.upload.progressLabel('a.txt')).toBe('上传进度：a.txt')
   })
 
   it('en-US 文案完整且插值正确（含单复数）', () => {
@@ -218,6 +237,25 @@ describe('FitUI 文案字典', () => {
       minuteLabel: 'Minute',
       secondLabel: 'Second',
     })
+    expect(en.upload).toEqual({
+      ariaLabel: 'File upload',
+      selectFile: 'Choose file',
+      dropText: 'Drop files here or click to select',
+      dropHint: 'Drag and drop supported',
+      remove: en.upload.remove,
+      cancel: en.upload.cancel,
+      retry: en.upload.retry,
+      progressLabel: en.upload.progressLabel,
+      ready: 'Ready',
+      uploading: 'Uploading',
+      success: 'Uploaded',
+      error: 'Upload failed',
+      cancelled: 'Cancelled',
+    })
+    expect(en.upload.remove('a.txt')).toBe('Remove a.txt')
+    expect(en.upload.cancel('a.txt')).toBe('Cancel upload a.txt')
+    expect(en.upload.retry('a.txt')).toBe('Retry upload a.txt')
+    expect(en.upload.progressLabel('a.txt')).toBe('Upload progress: a.txt')
   })
 
   it('字典内全部插值函数可调用且返回非空字符串', () => {

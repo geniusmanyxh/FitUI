@@ -156,6 +156,14 @@
         "description": "时间选择器：时分秒三列、步长、min/max 与 disabledTime 限制、清空与键盘操作",
         "examples": ["basic", "features", "states"],
         "status": "stable"
+      },
+      {
+        "name": "FitUpload",
+        "dir": "upload",
+        "docs": "components/upload",
+        "description": "文件上传：文件列表、拖拽、多选、数量/大小/类型限制、自定义上传、进度、取消、重试与移除",
+        "examples": ["basic", "features", "states"],
+        "status": "stable"
       }
     ],
     "data": [

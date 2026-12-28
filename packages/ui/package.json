@@ -105,6 +105,8 @@
     "./time-picker/style.css": "./src/time-picker/style/index.css",
     "./tooltip": "./src/tooltip/index.ts",
     "./tooltip/style.css": "./src/tooltip/style/index.css",
+    "./upload": "./src/upload/index.ts",
+    "./upload/style.css": "./src/upload/style/index.css",
     "./package.json": "./package.json"
   },
   "publishConfig": {
@@ -317,6 +319,11 @@
         "import": "./dist/tooltip/index.js"
       },
       "./tooltip/style.css": "./dist/tooltip/style.css",
+      "./upload": {
+        "types": "./dist/upload/index.d.ts",
+        "import": "./dist/upload/index.js"
+      },
+      "./upload/style.css": "./dist/upload/style.css",
       "./package.json": "./package.json"
     },
     "access": "public"
