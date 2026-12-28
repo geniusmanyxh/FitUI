@@ -1,0 +1,33 @@
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/b05
+
+ ❯ |unit| packages/ui/src/space/__tests__/space.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| packages/ui/src/space/__tests__/space.test.ts [ packages/ui/src/space/__tests__/space.test.ts ]
+Error: Failed to resolve import "../space.vue" from "packages/ui/src/space/__tests__/space.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: F:/CodeSpace/FitUI/.worktrees/b05/packages/ui/src/space/__tests__/space.test.ts:7:21
+  5  |  import { describe, expect, it } from "vitest";
+  6  |  import { mountVapor } from "../../../../../internal/testing/src/mount";
+  7  |  import FitSpace from "../space.vue";
+     |                        ^
+  8  |  import SpaceConditionalHost from "./space-conditional-host.vue";
+  9  |  import SpaceSlotHost from "./space-slot-host.vue";
+ ❯ TransformPluginContext._formatLog node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9372:39
+ ❯ TransformPluginContext.error node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9369:14
+ ❯ resolveId node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28604:18
+ ❯ node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28703:23
+ ❯ TransformPluginContext.transform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28676:4
+ ❯ EnvironmentPluginContainer.transform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9138:14
+ ❯ loadAndTransform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:19892:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  09:04:46
+   Duration  753ms (transform 0ms, setup 0ms, import 0ms, tests 0ms, environment 553ms)
+
