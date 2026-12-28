@@ -12,7 +12,8 @@
 - B01 完成并合并：`fit2/b01-date-picker`（64fbec8）→ `d6d22ac`（`--no-ff`）→ `reports/B01-review.md` ACCEPTED（Lead 复跑 15 项全绿：unit 97/1399、coverage 99.1-95.25-99.28-99.79、package 93、treeshake 37、consumer 35、check:api 36/0/0、e2e 16、visual 98、a11y 311）。集成 tip = `d6d22ac`。
 - B02 完成并合并：`fit2/b02-date-range-picker`（793b54d）→ `5e9f2af`（`--no-ff`）→ `reports/B02-review.md` ACCEPTED（Lead 复跑 15 项全绿：unit 98/1468、coverage 98.94-94.8-99.07-99.75、package 93、treeshake 37、consumer 35、check:api 37/0/0、e2e 16、visual 102、a11y 324）。集成 tip = `5e9f2af`。
 - B03 完成并合并：`fit2/b03-time-picker`（6316d22）→ `7bdddca`（`--no-ff`）→ `reports/B03-review.md` ACCEPTED（Lead 复跑 15 项全绿：unit 100/1541、coverage 98.76-94.58-99.03-99.71、package 93、treeshake 37、consumer 35、check:api 38/0/0、e2e 14、visual 106、a11y 335）。集成 tip = `7bdddca`。
-- B04 完成并合并：`fit2/b04-upload`（8dbe50e）→ `5a26105`（`--no-ff`）→ `reports/B04-review.md` ACCEPTED（Lead 复跑 15 项全绿：unit 101/1593、coverage 98.68-94.46-99.07-99.73、package 93、treeshake 37、consumer 35、check:api 39/0/0、e2e 10、visual 108、a11y 345）。集成 tip = `5a26105`。B05 已派发（`.worktrees/b05`，`fit2/b05-space`）。
+- B04 完成并合并：`fit2/b04-upload`（8dbe50e）→ `5a26105`（`--no-ff`）→ `reports/B04-review.md` ACCEPTED（Lead 复跑 15 项全绿：unit 101/1593、coverage 98.68-94.46-99.07-99.73、package 93、treeshake 37、consumer 35、check:api 39/0/0、e2e 10、visual 108、a11y 345）。集成 tip = `5a26105`。
+- B05 完成并合并：`fit2/b05-space`（428beaf）→ `c8c51d0`（`--no-ff`）→ `reports/B05-review.md` ACCEPTED（Lead 复跑 15 项全绿：unit 102/1616、coverage 98.69-94.52-99.08-99.73、package 93、treeshake 37、consumer 35、check:api 40/0/0、e2e 10、visual 110、a11y 353）。集成 tip = `c8c51d0`。B06 已派发（`.worktrees/b06`，`fit2/b06-grid`）。
 - 每任务流程沿用 Alpha.3：crew 线程开发（TDD、两轮评审、报告 `reports/B0X-report.md`）→ Lead 磁盘核验 +
   复跑关键检查 → `--no-ff` 合并入 `fit2/b00-integration` → `reports/B0X-review.md` → TASKS/PROGRESS/HANDOFF 更新 →
   下一任务 worktree 从最新 tip 创建。
