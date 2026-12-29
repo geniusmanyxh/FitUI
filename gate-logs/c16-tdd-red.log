@@ -1,27 +1,23 @@
 
  RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/c16
 
- ❯ |unit| packages/ui/src/form/__tests__/form-perf-regression.test.ts (7 tests | 6 failed) 118ms
-     × validate 失败后不立即滚动，下一帧滚动到首个错误字段并聚焦 65ms
-     × 滚动帧执行前发起新校验：过期滚动被取消，仅最新校验滚动一次 13ms
-     × 卸载时取消待执行的滚动帧 7ms
-     × 显式 scrollToField 取消待执行的自动滚动帧（显式调用优先） 8ms
-     × clearValidate 取消待执行的自动滚动帧 9ms
-     ✓ 环境不提供 requestAnimationFrame 时回退为同步滚动 8ms
-     × validate 期间不重复解析字段路径（复用 parsedPath 缓存） 8ms
- ❯ |unit| packages/ui/src/table/__tests__/table-perf-regression.test.ts (4 tests | 1 failed) 63ms
-     × 无固定列/可调整列且未启用虚拟滚动：挂载不读取列宽、不创建 ResizeObserver 43ms
+ ❯ |unit| packages/ui/src/select/__tests__/select-perf-regression.test.ts (3 tests | 1 failed) 63ms
+     × 无 #option 插槽：ArrowDown 移动活动项时每个选项至多求值两次选中态 44ms
+     ✓ 无 #option 插槽：选项文本直接渲染且不含插槽出口注释锚点 9ms
+     ✓ 有/无 #option 插槽两条分支的选项属性与无障碍契约一致 9ms
+ ❯ |unit| packages/ui/src/table/__tests__/table-perf-regression.test.ts (4 tests | 1 failed) 58ms
+     × 无固定列/可调整列且未启用虚拟滚动：挂载不读取列宽、不创建 ResizeObserver 38ms
      ✓ 存在固定列时仍测量列宽并观察表头单元格（按需启用不破坏固定列） 8ms
      ✓ 存在可调整列时启用列宽测量与观察器 5ms
-     ✓ 启用虚拟滚动时观察根容器测量视口高度 6ms
+     ✓ 启用虚拟滚动时观察根容器测量视口高度 5ms
 stderr | packages/ui/src/form/__tests__/form-path.test.ts > parseFormPath：嵌套与数组路径归一化 > canonicalFormPath 输出点分规范形式
 [FitForm] 非法字段路径 "__proto__.x"：禁止访问原型相关路径段（__proto__/constructor/prototype），已忽略。
 
- ❯ |unit| packages/ui/src/form/__tests__/form-path.test.ts (12 tests | 2 failed) 10ms
+ ❯ |unit| packages/ui/src/form/__tests__/form-path.test.ts (12 tests | 2 failed) 9ms
      ✓ 点路径与数组下标（点/方括号）归一化为路径段 2ms
      ✓ canonicalFormPath 输出点分规范形式 1ms
      ✓ 空路径与畸形路径返回 null 并开发期告警 1ms
-     ✓ __proto__ / constructor / prototype 段一律拒绝并告警 1ms
+     ✓ __proto__ / constructor / prototype 段一律拒绝并告警 0ms
      ✓ 同一非法路径告警去重，reset 后可再次告警 0ms
      ✓ 读取嵌套对象与数组下标（点/方括号） 0ms
      ✓ 仅读取自有属性，不读取原型链属性 0ms
@@ -30,10 +26,13 @@ stderr | packages/ui/src/form/__tests__/form-path.test.ts > parseFormPath：嵌�
      ✓ 非法路径不读不写且不污染原型 0ms
      × 按预解析路径段读取嵌套值与数组下标 2ms
      × 空路径段/非法路径/非对象中间值返回 undefined 且不读继承属性 0ms
- ❯ |unit| packages/ui/src/select/__tests__/select-perf-regression.test.ts (3 tests | 1 failed) 60ms
-     × 无 #option 插槽：ArrowDown 移动活动项时每个选项至多求值两次选中态 43ms
-     ✓ 无 #option 插槽：选项文本直接渲染且不含插槽出口注释锚点 8ms
-     ✓ 有/无 #option 插槽两条分支的选项属性与无障碍契约一致 8ms
+ ❯ |unit| packages/ui/src/form/__tests__/form-perf-regression.test.ts (6 tests | 6 failed) 92ms
+     × validate 失败后不立即滚动，下一个宏任务滚动到首个错误字段并聚焦 61ms
+     × 滚动任务执行前发起新校验：过期滚动被取消，仅最新校验滚动一次 7ms
+     × 卸载时取消待执行的滚动任务 5ms
+     × 显式 scrollToField 取消待执行的自动滚动任务（显式调用优先） 6ms
+     × clearValidate 取消待执行的自动滚动任务 5ms
+     × validate 期间不重复解析字段路径（复用 parsedPath 缓存） 6ms
 
 ⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
 
@@ -61,7 +60,7 @@ TypeError: getFormPathSegments is not a function
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
 
- FAIL  |unit| packages/ui/src/form/__tests__/form-perf-regression.test.ts > FitForm 校验失败自动滚动延迟到下一帧 > validate 失败后不立即滚动，下一帧滚动到首个错误字段并聚焦
+ FAIL  |unit| packages/ui/src/form/__tests__/form-perf-regression.test.ts > FitForm 校验失败自动滚动延迟到下一个宏任务 > validate 失败后不立即滚动，下一个宏任务滚动到首个错误字段并聚焦
 AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
 
 Received:
@@ -83,12 +82,12 @@ Number of calls: 1
      91|     await flushUntil(() => h.container.querySelector('.result')?.textC…
      92|     expect(scrollSpy).not.toHaveBeenCalled()
        |                           ^
-     93|     await nextFrame()
+     93|     await nextTask()
      94|     expect(scrollSpy).toHaveBeenCalledTimes(1)
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
 
- FAIL  |unit| packages/ui/src/form/__tests__/form-perf-regression.test.ts > FitForm 校验失败自动滚动延迟到下一帧 > 滚动帧执行前发起新校验：过期滚动被取消，仅最新校验滚动一次
+ FAIL  |unit| packages/ui/src/form/__tests__/form-perf-regression.test.ts > FitForm 校验失败自动滚动延迟到下一个宏任务 > 滚动任务执行前发起新校验：过期滚动被取消，仅最新校验滚动一次
 AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
 
 Received:
@@ -110,12 +109,12 @@ Number of calls: 1
     107|     await flushUntil(() => h.container.querySelector('.result')?.textC…
     108|     expect(scrollSpy).not.toHaveBeenCalled()
        |                           ^
-    109|     await nextFrame()
+    109|     await nextTask()
     110|     expect(scrollSpy).toHaveBeenCalledTimes(1)
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
 
- FAIL  |unit| packages/ui/src/form/__tests__/form-perf-regression.test.ts > FitForm 校验失败自动滚动延迟到下一帧 > 卸载时取消待执行的滚动帧
+ FAIL  |unit| packages/ui/src/form/__tests__/form-perf-regression.test.ts > FitForm 校验失败自动滚动延迟到下一个宏任务 > 卸载时取消待执行的滚动任务
 AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
 
 Received:
@@ -138,11 +137,11 @@ Number of calls: 1
     121|     expect(scrollSpy).not.toHaveBeenCalled()
        |                           ^
     122|     h.unmount()
-    123|     await nextFrame()
+    123|     await nextTask()
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
 
- FAIL  |unit| packages/ui/src/form/__tests__/form-perf-regression.test.ts > FitForm 校验失败自动滚动延迟到下一帧 > 显式 scrollToField 取消待执行的自动滚动帧（显式调用优先）
+ FAIL  |unit| packages/ui/src/form/__tests__/form-perf-regression.test.ts > FitForm 校验失败自动滚动延迟到下一个宏任务 > 显式 scrollToField 取消待执行的自动滚动任务（显式调用优先）
 AssertionError: expected "vi.fn()" to be called 1 times, but got 2 times
  ❯ packages/ui/src/form/__tests__/form-perf-regression.test.ts:134:23
     132|     await flushUntil(() => h.container.querySelector('.result')?.textC…
@@ -150,11 +149,11 @@ AssertionError: expected "vi.fn()" to be called 1 times, but got 2 times
     134|     expect(scrollSpy).toHaveBeenCalledTimes(1)
        |                       ^
     135|     expect(scrollSpy.mock.contexts[0]).toBe(itemOf(h.container, '.seco…
-    136|     await nextFrame()
+    136|     await nextTask()
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
 
- FAIL  |unit| packages/ui/src/form/__tests__/form-perf-regression.test.ts > FitForm 校验失败自动滚动延迟到下一帧 > clearValidate 取消待执行的自动滚动帧
+ FAIL  |unit| packages/ui/src/form/__tests__/form-perf-regression.test.ts > FitForm 校验失败自动滚动延迟到下一个宏任务 > clearValidate 取消待执行的自动滚动任务
 AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
 
 Received:
@@ -173,7 +172,7 @@ Number of calls: 1
 
  ❯ packages/ui/src/form/__tests__/form-perf-regression.test.ts:149:27
     147|     click(h.container, '.clear-first-trigger')
-    148|     await nextFrame()
+    148|     await nextTask()
     149|     expect(scrollSpy).not.toHaveBeenCalled()
        |                           ^
     150|     h.unmount()
@@ -190,13 +189,13 @@ AssertionError: expected 6 to be +0 // Object.is equality
 - 0
 + 6
 
- ❯ packages/ui/src/form/__tests__/form-perf-regression.test.ts:174:30
-    172|     click(h.container, '.validate-trigger')
-    173|     await flushUntil(() => h.container.querySelector('.result')?.textC…
-    174|     expect(parseCalls.count).toBe(0)
+ ❯ packages/ui/src/form/__tests__/form-perf-regression.test.ts:163:30
+    161|     click(h.container, '.validate-trigger')
+    162|     await flushUntil(() => h.container.querySelector('.result')?.textC…
+    163|     expect(parseCalls.count).toBe(0)
        |                              ^
-    175|     h.unmount()
-    176|   })
+    164|     h.unmount()
+    165|   })
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
 
@@ -244,7 +243,7 @@ Number of calls: 3
 
 
  Test Files  4 failed (4)
-      Tests  10 failed | 16 passed (26)
-   Start at  14:17:44
-   Duration  3.07s (transform 1.47s, setup 0ms, import 2.68s, tests 250ms, environment 2.42s)
+      Tests  10 failed | 15 passed (25)
+   Start at  16:55:47
+   Duration  2.87s (transform 1.11s, setup 0ms, import 2.32s, tests 221ms, environment 2.34s)
 

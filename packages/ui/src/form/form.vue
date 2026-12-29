@@ -85,12 +85,12 @@ function firstFailedField(failed: FitFormField[]): FitFormField | undefined {
 
 let validateCallSeq = 0
 let latestValidatePromise: Promise<boolean> | null = null
-let pendingScrollFrame: number | null = null
+let pendingScrollTimer: ReturnType<typeof setTimeout> | null = null
 
 function cancelPendingScroll() {
-  if (pendingScrollFrame !== null) {
-    cancelAnimationFrame(pendingScrollFrame)
-    pendingScrollFrame = null
+  if (pendingScrollTimer !== null) {
+    clearTimeout(pendingScrollTimer)
+    pendingScrollTimer = null
   }
 }
 
@@ -115,12 +115,12 @@ async function validate(): Promise<boolean> {
       const failed = snapshot.filter((_, index) => !results[index])
       const target = firstFailedField(failed)
       if (target) {
-        if (typeof requestAnimationFrame === 'function') {
-          pendingScrollFrame = requestAnimationFrame(() => {
-            pendingScrollFrame = null
+        if (typeof setTimeout === 'function') {
+          pendingScrollTimer = setTimeout(() => {
+            pendingScrollTimer = null
             if (callSeq !== validateCallSeq) return
             target.scrollToField()
-          })
+          }, 0)
         } else {
           target.scrollToField()
         }

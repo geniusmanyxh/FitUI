@@ -1,16 +1,16 @@
 
  RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/c16
 
- ✓ |unit| packages/ui/src/table/__tests__/table-perf-regression.test.ts (4 tests) 46ms
- ✓ |unit| packages/ui/src/form/__tests__/form-perf-regression.test.ts (7 tests) 208ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-perf-regression.test.ts (3 tests) 69ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-perf-regression.test.ts (6 tests) 127ms
 stderr | packages/ui/src/form/__tests__/form-path.test.ts > parseFormPath：嵌套与数组路径归一化 > canonicalFormPath 输出点分规范形式
 [FitForm] 非法字段路径 "__proto__.x"：禁止访问原型相关路径段（__proto__/constructor/prototype），已忽略。
 
- ✓ |unit| packages/ui/src/form/__tests__/form-path.test.ts (12 tests) 6ms
- ✓ |unit| packages/ui/src/select/__tests__/select-perf-regression.test.ts (3 tests) 70ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-path.test.ts (12 tests) 7ms
+ ✓ |unit| packages/ui/src/table/__tests__/table-perf-regression.test.ts (4 tests) 45ms
 
  Test Files  4 passed (4)
-      Tests  26 passed (26)
-   Start at  14:17:47
-   Duration  2.89s (transform 1.37s, setup 0ms, import 2.36s, tests 330ms, environment 2.36s)
+      Tests  25 passed (25)
+   Start at  16:55:51
+   Duration  2.94s (transform 1.53s, setup 0ms, import 2.45s, tests 248ms, environment 2.29s)
 

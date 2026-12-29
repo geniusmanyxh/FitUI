@@ -5,7 +5,7 @@ import type { FitFormRule } from '../types'
 import OpsHost from './form-field-ops-host.vue'
 
 // C16 性能回归守卫：
-// 1) validate 失败后的自动滚动延迟到下一帧（不在校验微任务内强制布局），新校验/卸载取消待执行帧；
+// 1) validate 失败后的自动滚动延迟到下一个宏任务（不在校验微任务内强制布局），新校验/卸载取消待执行任务；
 // 2) form-item 复用已解析路径段，validate/fieldValue 不再重复 parseFormPath。
 
 const parseCalls = vi.hoisted(() => ({ count: 0 }))
@@ -60,8 +60,8 @@ async function flushUntil(predicate: () => boolean, max = 500): Promise<void> {
   expect(predicate()).toBe(true)
 }
 
-function nextFrame(): Promise<void> {
-  return new Promise((resolve) => requestAnimationFrame(() => resolve()))
+function nextTask(): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, 0))
 }
 
 let scrollSpy: ReturnType<typeof vi.fn>
@@ -81,8 +81,8 @@ afterEach(() => {
   delete (HTMLElement.prototype as { scrollIntoView?: unknown }).scrollIntoView
 })
 
-describe('FitForm 校验失败自动滚动延迟到下一帧', () => {
-  it('validate 失败后不立即滚动，下一帧滚动到首个错误字段并聚焦', async () => {
+describe('FitForm 校验失败自动滚动延迟到下一个宏任务', () => {
+  it('validate 失败后不立即滚动，下一个宏任务滚动到首个错误字段并聚焦', async () => {
     const model = makeModel()
     model.first = ''
     model.second = ''
@@ -90,14 +90,14 @@ describe('FitForm 校验失败自动滚动延迟到下一帧', () => {
     click(h.container, '.validate-trigger')
     await flushUntil(() => h.container.querySelector('.result')?.textContent === 'false')
     expect(scrollSpy).not.toHaveBeenCalled()
-    await nextFrame()
+    await nextTask()
     expect(scrollSpy).toHaveBeenCalledTimes(1)
     expect(scrollSpy.mock.contexts[0]).toBe(itemOf(h.container, '.first-input'))
     expect(document.activeElement).toBe(h.container.querySelector('.first-input'))
     h.unmount()
   })
 
-  it('滚动帧执行前发起新校验：过期滚动被取消，仅最新校验滚动一次', async () => {
+  it('滚动任务执行前发起新校验：过期滚动被取消，仅最新校验滚动一次', async () => {
     const model = makeModel()
     model.first = ''
     model.second = ''
@@ -106,13 +106,13 @@ describe('FitForm 校验失败自动滚动延迟到下一帧', () => {
     click(h.container, '.validate-trigger')
     await flushUntil(() => h.container.querySelector('.result')?.textContent === 'false')
     expect(scrollSpy).not.toHaveBeenCalled()
-    await nextFrame()
+    await nextTask()
     expect(scrollSpy).toHaveBeenCalledTimes(1)
     expect(scrollSpy.mock.contexts[0]).toBe(itemOf(h.container, '.first-input'))
     h.unmount()
   })
 
-  it('卸载时取消待执行的滚动帧', async () => {
+  it('卸载时取消待执行的滚动任务', async () => {
     const model = makeModel()
     model.first = ''
     const h = mountVapor(OpsHost, { props: { model, rules: requiredRules } })
@@ -120,11 +120,11 @@ describe('FitForm 校验失败自动滚动延迟到下一帧', () => {
     await flushUntil(() => h.container.querySelector('.result')?.textContent === 'false')
     expect(scrollSpy).not.toHaveBeenCalled()
     h.unmount()
-    await nextFrame()
+    await nextTask()
     expect(scrollSpy).not.toHaveBeenCalled()
   })
 
-  it('显式 scrollToField 取消待执行的自动滚动帧（显式调用优先）', async () => {
+  it('显式 scrollToField 取消待执行的自动滚动任务（显式调用优先）', async () => {
     const model = makeModel()
     model.first = ''
     const h = mountVapor(OpsHost, { props: { model, rules: requiredRules } })
@@ -133,32 +133,20 @@ describe('FitForm 校验失败自动滚动延迟到下一帧', () => {
     click(h.container, '.scroll-second-trigger')
     expect(scrollSpy).toHaveBeenCalledTimes(1)
     expect(scrollSpy.mock.contexts[0]).toBe(itemOf(h.container, '.second-input'))
-    await nextFrame()
+    await nextTask()
     expect(scrollSpy).toHaveBeenCalledTimes(1)
     h.unmount()
   })
 
-  it('clearValidate 取消待执行的自动滚动帧', async () => {
+  it('clearValidate 取消待执行的自动滚动任务', async () => {
     const model = makeModel()
     model.first = ''
     const h = mountVapor(OpsHost, { props: { model, rules: requiredRules } })
     click(h.container, '.validate-trigger')
     await flushUntil(() => h.container.querySelector('.result')?.textContent === 'false')
     click(h.container, '.clear-first-trigger')
-    await nextFrame()
+    await nextTask()
     expect(scrollSpy).not.toHaveBeenCalled()
-    h.unmount()
-  })
-
-  it('环境不提供 requestAnimationFrame 时回退为同步滚动', async () => {
-    vi.stubGlobal('requestAnimationFrame', undefined)
-    const model = makeModel()
-    model.first = ''
-    const h = mountVapor(OpsHost, { props: { model, rules: requiredRules } })
-    click(h.container, '.validate-trigger')
-    await flushUntil(() => h.container.querySelector('.result')?.textContent === 'false')
-    expect(scrollSpy).toHaveBeenCalledTimes(1)
-    expect(scrollSpy.mock.contexts[0]).toBe(itemOf(h.container, '.first-input'))
     h.unmount()
   })
 })
