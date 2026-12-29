@@ -29,6 +29,10 @@
     "./vite": "./src/vite/index.ts",
     "./style": "./src/style.ts",
     "./theme": "./src/theme.ts",
+    "./actions": "./src/actions/index.ts",
+    "./actions/style.css": "./src/actions/style/index.css",
+    "./attachments": "./src/attachments/index.ts",
+    "./attachments/style.css": "./src/attachments/style/index.css",
     "./bubble": "./src/bubble/index.ts",
     "./bubble/style.css": "./src/bubble/style/index.css",
     "./bubble-list": "./src/bubble-list/index.ts",
@@ -41,6 +45,8 @@
     "./prompts/style.css": "./src/prompts/style/index.css",
     "./sender": "./src/sender/index.ts",
     "./sender/style.css": "./src/sender/style/index.css",
+    "./sources": "./src/sources/index.ts",
+    "./sources/style.css": "./src/sources/style/index.css",
     "./package.json": "./package.json"
   },
   "publishConfig": {
@@ -63,6 +69,16 @@
       },
       "./style": "./dist/style.css",
       "./theme": "./dist/theme.css",
+      "./actions": {
+        "types": "./dist/actions/index.d.ts",
+        "import": "./dist/actions/index.js"
+      },
+      "./actions/style.css": "./dist/actions/style.css",
+      "./attachments": {
+        "types": "./dist/attachments/index.d.ts",
+        "import": "./dist/attachments/index.js"
+      },
+      "./attachments/style.css": "./dist/attachments/style.css",
       "./bubble": {
         "types": "./dist/bubble/index.d.ts",
         "import": "./dist/bubble/index.js"
@@ -93,6 +109,11 @@
         "import": "./dist/sender/index.js"
       },
       "./sender/style.css": "./dist/sender/style.css",
+      "./sources": {
+        "types": "./dist/sources/index.d.ts",
+        "import": "./dist/sources/index.js"
+      },
+      "./sources/style.css": "./dist/sources/style.css",
       "./package.json": "./package.json"
     },
     "access": "public"

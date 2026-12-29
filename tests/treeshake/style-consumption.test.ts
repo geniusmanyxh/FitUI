@@ -97,12 +97,12 @@ function componentApp(kind: 'ui' | 'ai', component: ManifestComponent): string {
 }
 
 describe('按需样式消费：tarball 子路径入口', () => {
-  it('47 个组件组子路径 JS 入口按依赖图导入 CSS（依赖在前、自身在后、去重、主题仅一次）', () => {
+  it('50 个组件组子路径 JS 入口按依赖图导入 CSS（依赖在前、自身在后、去重、主题仅一次）', () => {
     ensureInstalled()
     const uiGraph = loadGraph('ui')
     const aiGraph = loadGraph('ai')
     expect(uiGraph.components).toHaveLength(41)
-    expect(aiGraph.components).toHaveLength(6)
+    expect(aiGraph.components).toHaveLength(9)
     for (const [kind, graph] of [
       ['ui', uiGraph],
       ['ai', aiGraph],
@@ -130,7 +130,7 @@ describe('按需样式消费：tarball 子路径入口', () => {
     }
   })
 
-  it('47 个组件组真实 Vite 构建：仅加载自身与依赖样式，主题仅 1 次，无全量样式预引入', () => {
+  it('50 个组件组真实 Vite 构建：仅加载自身与依赖样式，主题仅 1 次，无全量样式预引入', () => {
     ensureInstalled()
     const manifests = new Map<'ui' | 'ai', Manifest>()
     const graphs = new Map<'ui' | 'ai', StyleGraph>()

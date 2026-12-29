@@ -16,7 +16,17 @@ afterAll(async () => {
 })
 
 const UI_DIRS = new Set(['button', 'pagination', 'icon', 'input'])
-const AI_DIRS = new Set(['chat', 'bubble', 'prompts'])
+const AI_DIRS = new Set([
+  'actions',
+  'attachments',
+  'bubble',
+  'bubble-list',
+  'chat',
+  'markdown',
+  'prompts',
+  'sender',
+  'sources',
+])
 
 function convertUi(source: string, overrides: Record<string, unknown> = {}) {
   return convertExampleSource({

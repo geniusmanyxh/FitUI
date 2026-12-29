@@ -117,11 +117,11 @@ describe('组件样式依赖图：真实包', () => {
     }
   })
 
-  it('AI 包：Chat → BubbleList → Bubble → Markdown + Sender + Prompts 传递顺序', async () => {
+  it('AI 包：Chat → BubbleList → Bubble → Markdown + Sender + Prompts 传递顺序，消息级辅助组件独立', async () => {
     const graph = await buildStyleDependencyGraph(resolve(v2Root, 'packages/ai'))
     expect(graph.package).toBe('@geniusmanyxh/fit-ai')
     expect(graph.kind).toBe('ai')
-    expect(graph.components).toHaveLength(6)
+    expect(graph.components).toHaveLength(9)
     const byDir = new Map(graph.components.map((node) => [node.dir, node]))
 
     expect(byDir.get('markdown')?.styles).toEqual(['markdown'])
@@ -131,6 +131,12 @@ describe('组件样式依赖图：真实包', () => {
     expect(byDir.get('bubble-list')?.styles).toEqual(['markdown', 'bubble', 'bubble-list'])
     expect(byDir.get('prompts')?.styles).toEqual(['prompts'])
     expect(byDir.get('sender')?.styles).toEqual(['sender'])
+    expect(byDir.get('actions')?.direct).toEqual([])
+    expect(byDir.get('actions')?.styles).toEqual(['actions'])
+    expect(byDir.get('sources')?.direct).toEqual([])
+    expect(byDir.get('sources')?.styles).toEqual(['sources'])
+    expect(byDir.get('attachments')?.direct).toEqual([])
+    expect(byDir.get('attachments')?.styles).toEqual(['attachments'])
     expect(byDir.get('chat')?.direct).toEqual(['bubble-list', 'prompts', 'sender'])
     expect(byDir.get('chat')?.styles).toEqual([
       'markdown',
