@@ -1,0 +1,110 @@
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/a04
+
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| packages/ai/src/actions/__tests__/actions.test.ts [ packages/ai/src/actions/__tests__/actions.test.ts ]
+Error: Failed to resolve import "../actions.vue" from "packages/ai/src/actions/__tests__/actions.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: F:/CodeSpace/FitUI/.worktrees/a04/packages/ai/src/actions/__tests__/actions.test.ts:6:25
+  4  |  import { mountVapor } from "../../../../../internal/testing/src/mount";
+  5  |  import { FitAiConfigProvider } from "../../locale";
+  6  |  import FitAiActions from "../actions.vue";
+     |                            ^
+  7  |  const originalClipboard = Object.getOwnPropertyDescriptor(window.navigator, "clipboard");
+  8  |  function mockClipboard(value) {
+ ❯ TransformPluginContext._formatLog node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9372:39
+ ❯ TransformPluginContext.error node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9369:14
+ ❯ resolveId node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28604:18
+ ❯ node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28703:23
+ ❯ TransformPluginContext.transform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28676:4
+ ❯ EnvironmentPluginContainer.transform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9138:14
+ ❯ loadAndTransform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:19892:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |unit| packages/ai/src/attachments/__tests__/attachments.test.ts [ packages/ai/src/attachments/__tests__/attachments.test.ts ]
+Error: Failed to resolve import "../attachments.vue" from "packages/ai/src/attachments/__tests__/attachments.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: F:/CodeSpace/FitUI/.worktrees/a04/packages/ai/src/attachments/__tests__/attachments.test.ts:6:29
+  4  |  import { mountVapor } from "../../../../../internal/testing/src/mount";
+  5  |  import { FitAiConfigProvider } from "../../locale";
+  6  |  import FitAiAttachments from "../attachments.vue";
+     |                                ^
+  7  |  function root(container) {
+  8  |  	const el = container.querySelector(".fit-ai-attachments");
+ ❯ TransformPluginContext._formatLog node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9372:39
+ ❯ TransformPluginContext.error node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9369:14
+ ❯ resolveId node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28604:18
+ ❯ node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28703:23
+ ❯ TransformPluginContext.transform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28676:4
+ ❯ EnvironmentPluginContainer.transform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9138:14
+ ❯ loadAndTransform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:19892:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |unit| packages/ai/src/attachments/__tests__/utils.test.ts [ packages/ai/src/attachments/__tests__/utils.test.ts ]
+Error: Failed to resolve import "../utils" from "packages/ai/src/attachments/__tests__/utils.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: F:/CodeSpace/FitUI/.worktrees/a04/packages/ai/src/attachments/__tests__/utils.test.ts:2:77
+  1  |  import { describe, expect, it } from "vitest";
+  2  |  import { formatAttachmentSize, isImageAttachment, isSafeAttachmentUrl } from "../utils";
+     |                                                                                ^
+  3  |  describe("formatAttachmentSize", () => {
+  4  |  	it("按 B/KB/MB 格式化并四舍五入保留至多一位小数", () => {
+ ❯ TransformPluginContext._formatLog node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9372:39
+ ❯ TransformPluginContext.error node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9369:14
+ ❯ resolveId node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28604:18
+ ❯ node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28703:23
+ ❯ TransformPluginContext.transform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28676:4
+ ❯ EnvironmentPluginContainer.transform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9138:14
+ ❯ loadAndTransform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:19892:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |unit| packages/ai/src/sources/__tests__/safe-url.test.ts [ packages/ai/src/sources/__tests__/safe-url.test.ts ]
+Error: Failed to resolve import "../safe-url" from "packages/ai/src/sources/__tests__/safe-url.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: F:/CodeSpace/FitUI/.worktrees/a04/packages/ai/src/sources/__tests__/safe-url.test.ts:2:32
+  1  |  import { describe, expect, it } from "vitest";
+  2  |  import { isSafeSourceUrl } from "../safe-url";
+     |                                   ^
+  3  |  describe("isSafeSourceUrl", () => {
+  4  |  	it("允许 http/https 绝对 URL 与站内相对路径", () => {
+ ❯ TransformPluginContext._formatLog node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9372:39
+ ❯ TransformPluginContext.error node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9369:14
+ ❯ resolveId node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28604:18
+ ❯ node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28703:23
+ ❯ TransformPluginContext.transform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28676:4
+ ❯ EnvironmentPluginContainer.transform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9138:14
+ ❯ loadAndTransform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:19892:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |unit| packages/ai/src/sources/__tests__/sources.test.ts [ packages/ai/src/sources/__tests__/sources.test.ts ]
+Error: Failed to resolve import "../sources.vue" from "packages/ai/src/sources/__tests__/sources.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: F:/CodeSpace/FitUI/.worktrees/a04/packages/ai/src/sources/__tests__/sources.test.ts:5:25
+  3  |  import { mountVapor } from "../../../../../internal/testing/src/mount";
+  4  |  import { FitAiConfigProvider } from "../../locale";
+  5  |  import FitAiSources from "../sources.vue";
+     |                            ^
+  6  |  const sources = [{
+  7  |  	id: "s1",
+ ❯ TransformPluginContext._formatLog node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9372:39
+ ❯ TransformPluginContext.error node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9369:14
+ ❯ resolveId node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28604:18
+ ❯ node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28703:23
+ ❯ TransformPluginContext.transform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28676:4
+ ❯ EnvironmentPluginContainer.transform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9138:14
+ ❯ loadAndTransform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:19892:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  5 failed (5)
+      Tests  no tests
+   Start at  05:16:56
+   Duration  2.31s (transform 0ms, setup 0ms, import 0ms, tests 0ms, environment 2.98s)
+
