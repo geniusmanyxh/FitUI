@@ -102,7 +102,7 @@ C13 目标：在既有 `FitForm` / `FitFormItem` 上以兼容扩展方式实现�
 
 ## 七、浏览器验证与截图
 
-- **e2e（Chromium desktop-1440 + mobile-390）**：16/16 通过，覆盖嵌套字段校验/重置、数组动态增删与整体规则、动态规则条件与星号同步、dependencies 自动重校验、异步竞态、Dialog/Drawer 内校验失败定位与关闭重置、readonly 上下文传导与切换。
+- **e2e（Chromium desktop-1440 + laptop-1280 + tablet-768 + mobile-390）**：C13 用例 32/32 通过，覆盖嵌套字段校验/重置、数组动态增删与整体规则、动态规则条件与星号同步、dependencies 自动重校验、异步竞态、Dialog/Drawer 内校验失败定位与关闭重置、readonly 上下文传导与切换；docs e2e（d03/d04/docs）4 视口 72/72 通过（含“单独”搜索分区回归与 AI/基础隔离断言）。
 - **visual**：全量 144/144 通过；新增 16 张 `tests/visual/__snapshots__/visual-chromium/c13-{nested,array,dynamic-rules,dependencies,async-race,dialog-form,drawer-form,readonly}-{light,dark}.png`；playground 首页基准按像素证据更新（light diffPixels 102454 / diffRatio 0.0155，dark 102491 / 0.0156，delta 256px，diffBox x24–282 y1516–4576，topMismatch 0），其余既有基准零改动。
 - **a11y**：C13 新增 8 示例静态态 × 明暗 + 8 动态交互态 + 画廊回归全部通过（定向 61/61）；全量仅既有 `q04-core` `avatar/fallback` 2 项因外部 404 图片在 5s 内未触发回退失败（Chromium 实测请求约 10.2s 后 `ERR_CONNECTION_CLOSED`，Node fetch 约 0.5s 失败；C12 报告已记录同类环境抖动，非本次改动）。
 - **视觉/无障碍证据日志**：`gate-logs/c13-visual-attempt1.log`、`c13-visual-theme-baseline-evidence.log`、`c13-visual-baseline-{before,after}.sha`、`c13-test-visual.log`、`c13-test-a11y-final.log`、`c13-a11y-targeted-final.log`。
@@ -136,6 +136,17 @@ C13 目标：在既有 `FitForm` / `FitFormItem` 上以兼容扩展方式实现�
 | R2-5 | `clearValidate` / `resetField` 取消在途校验时，旧调用返回 `false` 可能使并发 `validate()` 误判 | 取消时记录已解决的最新结果 `true`，与清除错误状态语义一致 |
 | R2-6 | 文档无障碍描述未区分控件语义（button trigger 不支持 `aria-readonly`） | 文档改为“原生 `readonly` / `aria-readonly`（按控件语义）与 `is-readonly` 样式” |
 
+### Beta.2 全量 e2e 回归修复（后续增量）
+
+Beta.2 阶段全量 Chromium e2e（4 视口）暴露 2 个 C13 引入/遗漏的问题，均已增量修复：
+
+| 编号 | 原因 | 改动 | 验证日志 |
+| --- | --- | --- | --- |
+| F-1 | `apps/docs/components/form.md` 新增“`scrollToField(prop)` 可单独调用”，导致“单独”不再只出现在 AI 分区，触发 `d03/d04/docs.spec` 基础分区搜索断言失败（4 视口共 12 项） | 改写为“`scrollToField(prop)` 也可直接调用”；`grep -rn '单独' apps/docs/components` 无结果 | `gate-logs/c13-docs-e2e-fix.log`（72 passed） |
+| F-2 | `tests/e2e/components/c13.spec.ts` Drawer 用例在 tablet-768 视口下 drawer body 内容不溢出，`scrollTop = scrollHeight` 后仍为 0，setup 断言超时 | 测试内先将 body `maxHeight` 约束为 `240px` 再滚动到底部并保持 `scrollTop > 0` 断言；不修改示例/产品代码与视觉基准，后续错误提示、聚焦与 `scrollTop < 50` 断言不变 | `gate-logs/c13-e2e-fix-4view.log`（32 passed） |
+
+静态与文档门禁增量复跑均通过：`pnpm lint`、`pnpm format:check`、`pnpm typecheck`、`pnpm docs:build`、`check:api`（41 组件 0 差异）、`check:coverage`（35/35），日志 `gate-logs/c13-fix-*.log`。
+
 ## 十、遗留风险
 
 1. **`FitSelect` 的 `readonly` 归属 C14**：当前基准 `FitSelect` 无 `readonly` prop，C13 未越界添加；C14 按 ADR-010 §5 添加后需继承 C13 Form/FormItem `readonly` 上下文（`readonlyProp ?? formItem?.readonly.value ?? false`）。
@@ -149,7 +160,9 @@ C13 目标：在既有 `FitForm` / `FitFormItem` 上以兼容扩展方式实现�
 | 提交 | 说明 |
 | --- | --- |
 | `832e89debad7d07aa8c46e78b40bb892dc453393` | `feat(form): 增强 FitForm 表单能力`（实现、示例、文档、生成产物、单测、e2e/visual/a11y、视觉基准与证据日志） |
-| 本文件所在提交 | `docs(form): 补充 C13 交付报告`（报告与最终 `build:ui` 日志） |
+| `620e0ed023c3f5f1d07eb1142cae1f0ff57ef1ec` | `docs(form): 补充 C13 交付报告`（报告与最终 `build:ui` 日志） |
+| `68e57a0def8c0242ad334cd20f1bcca1225fbfc3` | `fix(form): 修复文档搜索词与 Drawer 滚动定位测试`（Beta.2 全量 e2e 回归修复与验证日志） |
+| 本文件所在提交 | `docs(form): 追加 C13 回归修复记录`（报告更新） |
 
 基准：`1c70bd39dcd0e4b0c636df8e2fa19619d02c4c8b`；分支：`fit2/c13-form`；未 push、未合并、未发布。
 
@@ -157,6 +170,6 @@ C13 目标：在既有 `FitForm` / `FitFormItem` 上以兼容扩展方式实现�
 
 `READY_FOR_REVIEW`
 
-- 交付门禁：lint / format:check / typecheck / test:unit / test:coverage / build / build:ui / test:package / test:treeshake / test:consumer / docs:build / check:api / check:coverage / test:visual / 定向 e2e / 定向 a11y 全部通过。
+- 交付门禁：lint / format:check / typecheck / test:unit / test:coverage / build / build:ui / test:package / test:treeshake / test:consumer / docs:build / check:api / check:coverage / test:visual / 定向 a11y 全部通过；Beta.2 全量 e2e 暴露的 2 项 C13 回归已修复，C13 e2e 4 视口 32/32、docs e2e 4 视口 72/72 通过。
 - 全量 a11y：409 passed / 2 failed，仅既有 `q04-core` `avatar/fallback` 外部 404 回退超时（环境网络抖动，非 C13 改动；证据见第十节）。
 - 需 Captain 决定：`FitSelect` 的 `readonly` 按 ADR-010 §5 归属 C14，C13 未修改 select；如要求 C13 一并添加请明确。
