@@ -119,7 +119,7 @@ B07–B10（Beta.1 P2，BACKLOG）在 C15 订单管理参考应用需求验证�
 
 | ID  | 标题 | 分支 | Worktree | 依赖 | 阶段 | 状态 |
 | --- | --- | --- | --- | --- | --- | --- |
-| R02 | 公开 API 冻结清单与变更对比检查 | fit2/r02-api-freeze | .worktrees/r02 | — | RC.1 | IN_PROGRESS（FITU-27） |
+| R02 | 公开 API 冻结清单与变更对比检查 | fit2/r02-api-freeze | .worktrees/r02（已回收） | — | RC.1 | ACCEPTED（合并 `9d9010a`，`reports/R02-review.md`；基线待 Beta.3 后刷新） |
 | R03 | 公开包声明与 exports 审计 | fit2/r03-package-audit | .worktrees/r03 | R02 | RC.1 | PAUSED（待 Beta.3） |
 | R04 | 旧公开导出（43）与旧测试（332）迁移核对 | fit2/r04-migration-audit | .worktrees/r04 | R02、R03 | RC.1 | PAUSED（待 Beta.3） |
 | R05 | 1.x → 2.0 迁移参考项目 `apps/migration-example/` | fit2/r05-migration-example | .worktrees/r05 | R04 | RC.1 | PAUSED（待 Beta.3） |
