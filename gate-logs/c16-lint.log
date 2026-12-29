@@ -3,4 +3,4 @@
 > oxlint .
 
 Found 0 warnings and 0 errors.
-Finished in 27ms on 977 files with 96 rules using 32 threads.
+Finished in 525ms on 977 files with 96 rules using 32 threads.

@@ -5,61 +5,62 @@
 
  RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/c16
 
-(node:40152) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(node:26176) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
 (Use `node --trace-deprecation ...` to show where the warning was created)
- ✓ tests/treeshake/style-consumption.test.ts (6 tests) 37536ms
-     ✓ 47 个组件组子路径 JS 入口按依赖图导入 CSS（依赖在前、自身在后、去重、主题仅一次）  11282ms
-     ✓ 47 个组件组真实 Vite 构建：仅加载自身与依赖样式，主题仅 1 次，无全量样式预引入  23178ms
-     ✓ Vapor 自动导入插件：FitTable 与 FitAiChat 自动加载依赖样式，主题仅 1 次  1423ms
-     ✓ 单独导入 Button：不引入 Table/Dialog/AI/Shiki，主题仅 1 次  402ms
-     ✓ 异步导入 Table：首屏不含 Table 及依赖样式，异步 chunk 含 Checkbox/Empty/Loading/Table 样式  398ms
-     ✓ 根入口 + /style 全量样式；/theme 仅公共主题令牌；根入口保持纯 JS  851ms
-(node:45480) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+ ✓ tests/treeshake/ai-isolation.test.ts (3 tests) 14756ms
+     ✓ tarball 清单：AI 依赖锁定具体版本，Core 零运行时依赖，exports 全部指向 dist  7397ms
+     ✓ 场景 A：仅 Core 单组件（FitButton）→ 零 AI/Markdown/Shiki 残留  6449ms
+     ✓ 场景 B：仅 AI Bubble → 含 Markdown 不含其余 AI 组件与 Core，shiki 仅异步 chunk  907ms
+(node:51544) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
 (Use `node --trace-deprecation ...` to show where the warning was created)
- ✓ tests/treeshake/style-browser.test.ts (2 tests) 13524ms
-     ✓ UI 子路径：Button 36px、Table 选择框/空态/加载态，明暗主题计算样式与截图  11062ms
-     ✓ AI Chat 单独导入：消息区/输入区/提示词/Markdown，明暗主题计算样式与截图  2461ms
-(node:20388) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+ ✓ tests/treeshake/size-audit.test.ts (8 tests) 13094ms
+     ✓ 场景 plain：未使用组件库的 vue 应用底噪  8188ms
+     ✓ 场景 button-only：仅 FitButton 子路径  1289ms
+     ✓ 场景 button+input：Button+Input 子路径  320ms
+     ✓ 场景 ui-full：Core 全量入口 app.use  498ms
+     ✓ 场景 ai-bubble：仅 FitAiBubble（markdown-it 同步、shiki 异步）  1755ms
+     ✓ 场景 ai-full：AI 全量入口 app.use  1017ms
+(node:29364) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
 (Use `node --trace-deprecation ...` to show where the warning was created)
- ✓ tests/treeshake/real-matrix.test.ts (10 tests) 16220ms
-     ✓ 行 1：自动导入仅 FitButton，其余组件零残留，主题仅 1 次  8598ms
-     ✓ 行 2：Button+Input 子路径按需，公共主题去重仅 1 次  432ms
-     ✓ 行 4：Resolver 返回路径可静态导入，JS+CSS 自动关联，类型检查通过  2197ms
-     ✓ 行 5：异步 import Table 独立 chunk，首屏 JS/CSS 不含 Table  423ms
-     ✓ 行 8：单图标 check 在、close 零残留（内联数据，真实包无 ./icons 子路径）  324ms
-     ✓ 行 9：full 全量注册入口包含全部组件与样式，主题仍仅 1 次  856ms
-     ✓ 行 10：多组件类型化应用 tarball 独立构建 + vue-tsc 类型检查通过  2181ms
-     ✓ C11a：FitSelect 子路径按需，Button/Table/CodeBlock 零残留  520ms
-     ✓ C11b：FitCodeBlock 自研 tokenizer 异步分离，首屏不含 highlight，零 shiki  387ms
-(node:37228) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+ ✓ tests/treeshake/real-matrix.test.ts (10 tests) 18133ms
+     ✓ 行 1：自动导入仅 FitButton，其余组件零残留，主题仅 1 次  10859ms
+     ✓ 行 2：Button+Input 子路径按需，公共主题去重仅 1 次  373ms
+     ✓ 行 3：未使用组件库时零残留（无 JS/CSS/主题泄漏）  308ms
+     ✓ 行 4：Resolver 返回路径可静态导入，JS+CSS 自动关联，类型检查通过  2094ms
+     ✓ 行 5：异步 import Table 独立 chunk，首屏 JS/CSS 不含 Table  341ms
+     ✓ 行 8：单图标 check 在、close 零残留（内联数据，真实包无 ./icons 子路径）  328ms
+     ✓ 行 9：full 全量注册入口包含全部组件与样式，主题仍仅 1 次  812ms
+     ✓ 行 10：多组件类型化应用 tarball 独立构建 + vue-tsc 类型检查通过  2235ms
+     ✓ C11a：FitSelect 子路径按需，Button/Table/CodeBlock 零残留  421ms
+     ✓ C11b：FitCodeBlock 自研 tokenizer 异步分离，首屏不含 highlight，零 shiki  360ms
+(node:3628) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
 (Use `node --trace-deprecation ...` to show where the warning was created)
- ✓ tests/treeshake/size-audit.test.ts (8 tests) 11549ms
-     ✓ 场景 plain：未使用组件库的 vue 应用底噪  8030ms
-     ✓ 场景 button-only：仅 FitButton 子路径  453ms
-     ✓ 场景 button+input：Button+Input 子路径  397ms
-     ✓ 场景 ui-full：Core 全量入口 app.use  573ms
-     ✓ 场景 ai-bubble：仅 FitAiBubble（markdown-it 同步、shiki 异步）  1073ms
-     ✓ 场景 ai-full：AI 全量入口 app.use  1002ms
-(node:31228) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+ ✓ tests/treeshake/style-consumption.test.ts (6 tests) 34964ms
+     ✓ 47 个组件组子路径 JS 入口按依赖图导入 CSS（依赖在前、自身在后、去重、主题仅一次）  10682ms
+     ✓ 47 个组件组真实 Vite 构建：仅加载自身与依赖样式，主题仅 1 次，无全量样式预引入  21278ms
+     ✓ Vapor 自动导入插件：FitTable 与 FitAiChat 自动加载依赖样式，主题仅 1 次  1472ms
+     ✓ 单独导入 Button：不引入 Table/Dialog/AI/Shiki，主题仅 1 次  460ms
+     ✓ 异步导入 Table：首屏不含 Table 及依赖样式，异步 chunk 含 Checkbox/Empty/Loading/Table 样式  423ms
+     ✓ 根入口 + /style 全量样式；/theme 仅公共主题令牌；根入口保持纯 JS  647ms
+(node:47096) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
 (Use `node --trace-deprecation ...` to show where the warning was created)
- ✓ tests/treeshake/ai-isolation.test.ts (3 tests) 9103ms
-     ✓ tarball 清单：AI 依赖锁定具体版本，Core 零运行时依赖，exports 全部指向 dist  7498ms
-     ✓ 场景 A：仅 Core 单组件（FitButton）→ 零 AI/Markdown/Shiki 残留  698ms
-     ✓ 场景 B：仅 AI Bubble → 含 Markdown 不含其余 AI 组件与 Core，shiki 仅异步 chunk  905ms
-(node:40984) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+ ✓ tests/treeshake/matrix.test.ts (8 tests) 5575ms
+     ✓ 场景 1：自动导入单组件 A，B/C 零残留，主题标记仅 1 次  348ms
+     ✓ 场景 2：子路径按需 A+B，C 零残留，主题去重仅 1 次  476ms
+     ✓ 场景 3：未使用组件库时零残留（无 JS/CSS/主题泄漏）  413ms
+     ✓ 场景 4：异步 import probe-c 独立 chunk，首屏 JS/CSS 不含 C  445ms
+     ✓ 场景 5：单图标 check 在、close 零残留  348ms
+     ✓ 场景 6：Resolver 返回路径可静态导入，JS 与 CSS 自动关联  478ms
+     ✓ 场景 7：full 全量注册入口包含全部组件与样式，主题仍仅 1 次  370ms
+     ✓ 场景 8：根入口纯 JS 再导出可静态摇树（按需样式走子路径/自动导入）  434ms
+(node:32092) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
 (Use `node --trace-deprecation ...` to show where the warning was created)
- ✓ tests/treeshake/matrix.test.ts (8 tests) 5701ms
-     ✓ 场景 1：自动导入单组件 A，B/C 零残留，主题标记仅 1 次  431ms
-     ✓ 场景 2：子路径按需 A+B，C 零残留，主题去重仅 1 次  429ms
-     ✓ 场景 3：未使用组件库时零残留（无 JS/CSS/主题泄漏）  422ms
-     ✓ 场景 4：异步 import probe-c 独立 chunk，首屏 JS/CSS 不含 C  438ms
-     ✓ 场景 5：单图标 check 在、close 零残留  339ms
-     ✓ 场景 6：Resolver 返回路径可静态导入，JS 与 CSS 自动关联  464ms
-     ✓ 场景 7：full 全量注册入口包含全部组件与样式，主题仍仅 1 次  452ms
-     ✓ 场景 8：根入口纯 JS 再导出可静态摇树（按需样式走子路径/自动导入）  430ms
+ ✓ tests/treeshake/style-browser.test.ts (2 tests) 13637ms
+     ✓ UI 子路径：Button 36px、Table 选择框/空态/加载态，明暗主题计算样式与截图  11282ms
+     ✓ AI Chat 单独导入：消息区/输入区/提示词/Markdown，明暗主题计算样式与截图  2354ms
 
  Test Files  6 passed (6)
       Tests  37 passed (37)
-   Start at  17:21:50
-   Duration  95.07s (transform 106ms, setup 0ms, import 605ms, tests 93.63s, environment 0ms)
+   Start at  20:43:03
+   Duration  101.53s (transform 104ms, setup 0ms, import 603ms, tests 100.16s, environment 0ms)
 
