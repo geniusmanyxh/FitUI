@@ -1,0 +1,250 @@
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/c16
+
+ ❯ |unit| packages/ui/src/form/__tests__/form-perf-regression.test.ts (7 tests | 6 failed) 118ms
+     × validate 失败后不立即滚动，下一帧滚动到首个错误字段并聚焦 65ms
+     × 滚动帧执行前发起新校验：过期滚动被取消，仅最新校验滚动一次 13ms
+     × 卸载时取消待执行的滚动帧 7ms
+     × 显式 scrollToField 取消待执行的自动滚动帧（显式调用优先） 8ms
+     × clearValidate 取消待执行的自动滚动帧 9ms
+     ✓ 环境不提供 requestAnimationFrame 时回退为同步滚动 8ms
+     × validate 期间不重复解析字段路径（复用 parsedPath 缓存） 8ms
+ ❯ |unit| packages/ui/src/table/__tests__/table-perf-regression.test.ts (4 tests | 1 failed) 63ms
+     × 无固定列/可调整列且未启用虚拟滚动：挂载不读取列宽、不创建 ResizeObserver 43ms
+     ✓ 存在固定列时仍测量列宽并观察表头单元格（按需启用不破坏固定列） 8ms
+     ✓ 存在可调整列时启用列宽测量与观察器 5ms
+     ✓ 启用虚拟滚动时观察根容器测量视口高度 6ms
+stderr | packages/ui/src/form/__tests__/form-path.test.ts > parseFormPath：嵌套与数组路径归一化 > canonicalFormPath 输出点分规范形式
+[FitForm] 非法字段路径 "__proto__.x"：禁止访问原型相关路径段（__proto__/constructor/prototype），已忽略。
+
+ ❯ |unit| packages/ui/src/form/__tests__/form-path.test.ts (12 tests | 2 failed) 10ms
+     ✓ 点路径与数组下标（点/方括号）归一化为路径段 2ms
+     ✓ canonicalFormPath 输出点分规范形式 1ms
+     ✓ 空路径与畸形路径返回 null 并开发期告警 1ms
+     ✓ __proto__ / constructor / prototype 段一律拒绝并告警 1ms
+     ✓ 同一非法路径告警去重，reset 后可再次告警 0ms
+     ✓ 读取嵌套对象与数组下标（点/方括号） 0ms
+     ✓ 仅读取自有属性，不读取原型链属性 0ms
+     ✓ 写入嵌套路径：缺失中间对象/数组自动创建 0ms
+     ✓ 写入覆盖原始中间值；不可写对象安全返回 false 0ms
+     ✓ 非法路径不读不写且不污染原型 0ms
+     × 按预解析路径段读取嵌套值与数组下标 2ms
+     × 空路径段/非法路径/非对象中间值返回 undefined 且不读继承属性 0ms
+ ❯ |unit| packages/ui/src/select/__tests__/select-perf-regression.test.ts (3 tests | 1 failed) 60ms
+     × 无 #option 插槽：ArrowDown 移动活动项时每个选项至多求值两次选中态 43ms
+     ✓ 无 #option 插槽：选项文本直接渲染且不含插槽出口注释锚点 8ms
+     ✓ 有/无 #option 插槽两条分支的选项属性与无障碍契约一致 8ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| packages/ui/src/form/__tests__/form-path.test.ts > getFormPathSegments：复用已解析路径段 > 按预解析路径段读取嵌套值与数组下标
+TypeError: getFormPathSegments is not a function
+ ❯ packages/ui/src/form/__tests__/form-path.test.ts:132:12
+    130|       items: [{ name: 'A' }, { name: 'B' }],
+    131|     }
+    132|     expect(getFormPathSegments(model, ['user', 'address', 'city'])).to…
+       |            ^
+    133|     expect(getFormPathSegments(model, ['items', '1', 'name'])).toBe('B…
+    134|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  |unit| packages/ui/src/form/__tests__/form-path.test.ts > getFormPathSegments：复用已解析路径段 > 空路径段/非法路径/非对象中间值返回 undefined 且不读继承属性
+TypeError: getFormPathSegments is not a function
+ ❯ packages/ui/src/form/__tests__/form-path.test.ts:140:12
+    138|     inherited.own = 'ok'
+    139|     const model = { obj: inherited, primitive: 1 }
+    140|     expect(getFormPathSegments(model, null)).toBeUndefined()
+       |            ^
+    141|     expect(getFormPathSegments(undefined, ['obj'])).toBeUndefined()
+    142|     expect(getFormPathSegments(model, ['obj', 'inherited'])).toBeUndef…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  |unit| packages/ui/src/form/__tests__/form-perf-regression.test.ts > FitForm 校验失败自动滚动延迟到下一帧 > validate 失败后不立即滚动，下一帧滚动到首个错误字段并聚焦
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st vi.fn() call:
+
+    Array [
+      Object {
+        "block": "center",
+        "inline": "nearest",
+      },
+    ]
+
+
+Number of calls: 1
+
+ ❯ packages/ui/src/form/__tests__/form-perf-regression.test.ts:92:27
+     90|     click(h.container, '.validate-trigger')
+     91|     await flushUntil(() => h.container.querySelector('.result')?.textC…
+     92|     expect(scrollSpy).not.toHaveBeenCalled()
+       |                           ^
+     93|     await nextFrame()
+     94|     expect(scrollSpy).toHaveBeenCalledTimes(1)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  |unit| packages/ui/src/form/__tests__/form-perf-regression.test.ts > FitForm 校验失败自动滚动延迟到下一帧 > 滚动帧执行前发起新校验：过期滚动被取消，仅最新校验滚动一次
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st vi.fn() call:
+
+    Array [
+      Object {
+        "block": "center",
+        "inline": "nearest",
+      },
+    ]
+
+
+Number of calls: 1
+
+ ❯ packages/ui/src/form/__tests__/form-perf-regression.test.ts:108:27
+    106|     click(h.container, '.validate-trigger')
+    107|     await flushUntil(() => h.container.querySelector('.result')?.textC…
+    108|     expect(scrollSpy).not.toHaveBeenCalled()
+       |                           ^
+    109|     await nextFrame()
+    110|     expect(scrollSpy).toHaveBeenCalledTimes(1)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  |unit| packages/ui/src/form/__tests__/form-perf-regression.test.ts > FitForm 校验失败自动滚动延迟到下一帧 > 卸载时取消待执行的滚动帧
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st vi.fn() call:
+
+    Array [
+      Object {
+        "block": "center",
+        "inline": "nearest",
+      },
+    ]
+
+
+Number of calls: 1
+
+ ❯ packages/ui/src/form/__tests__/form-perf-regression.test.ts:121:27
+    119|     click(h.container, '.validate-trigger')
+    120|     await flushUntil(() => h.container.querySelector('.result')?.textC…
+    121|     expect(scrollSpy).not.toHaveBeenCalled()
+       |                           ^
+    122|     h.unmount()
+    123|     await nextFrame()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  |unit| packages/ui/src/form/__tests__/form-perf-regression.test.ts > FitForm 校验失败自动滚动延迟到下一帧 > 显式 scrollToField 取消待执行的自动滚动帧（显式调用优先）
+AssertionError: expected "vi.fn()" to be called 1 times, but got 2 times
+ ❯ packages/ui/src/form/__tests__/form-perf-regression.test.ts:134:23
+    132|     await flushUntil(() => h.container.querySelector('.result')?.textC…
+    133|     click(h.container, '.scroll-second-trigger')
+    134|     expect(scrollSpy).toHaveBeenCalledTimes(1)
+       |                       ^
+    135|     expect(scrollSpy.mock.contexts[0]).toBe(itemOf(h.container, '.seco…
+    136|     await nextFrame()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  |unit| packages/ui/src/form/__tests__/form-perf-regression.test.ts > FitForm 校验失败自动滚动延迟到下一帧 > clearValidate 取消待执行的自动滚动帧
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st vi.fn() call:
+
+    Array [
+      Object {
+        "block": "center",
+        "inline": "nearest",
+      },
+    ]
+
+
+Number of calls: 1
+
+ ❯ packages/ui/src/form/__tests__/form-perf-regression.test.ts:149:27
+    147|     click(h.container, '.clear-first-trigger')
+    148|     await nextFrame()
+    149|     expect(scrollSpy).not.toHaveBeenCalled()
+       |                           ^
+    150|     h.unmount()
+    151|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  |unit| packages/ui/src/form/__tests__/form-perf-regression.test.ts > FitForm 校验路径解析复用 > validate 期间不重复解析字段路径（复用 parsedPath 缓存）
+AssertionError: expected 6 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 6
+
+ ❯ packages/ui/src/form/__tests__/form-perf-regression.test.ts:174:30
+    172|     click(h.container, '.validate-trigger')
+    173|     await flushUntil(() => h.container.querySelector('.result')?.textC…
+    174|     expect(parseCalls.count).toBe(0)
+       |                              ^
+    175|     h.unmount()
+    176|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-perf-regression.test.ts > FitSelect 默认路径不依赖 activeIndex 的插槽 props > 无 #option 插槽：ArrowDown 移动活动项时每个选项至多求值两次选中态
+AssertionError: expected 3 to be less than or equal to 2
+ ❯ packages/ui/src/select/__tests__/select-perf-regression.test.ts:56:32
+     54|     expect(cb.getAttribute('aria-activedescendant')).toBe(optionEls()[…
+     55|     // 默认路径仅 optionClass 与 aria-selected 各求值一次；旧实现额外为插槽 props 求值一次（3 次）
+     56|     expect(Math.max(...reads)).toBeLessThanOrEqual(2)
+       |                                ^
+     57|     expect(reads.every((count) => count <= 2)).toBe(true)
+     58|     h.unmount()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-perf-regression.test.ts > FitTable 默认路径不触发列宽测量与观察器 > 无固定列/可调整列且未启用虚拟滚动：挂载不读取列宽、不创建 ResizeObserver
+AssertionError: expected "getBoundingClientRect" to not be called at all, but actually been called 3 times
+
+Received:
+
+  1st getBoundingClientRect call:
+
+    Array []
+
+  2nd getBoundingClientRect call:
+
+    Array []
+
+  3rd getBoundingClientRect call:
+
+    Array []
+
+
+Number of calls: 3
+
+ ❯ packages/ui/src/table/__tests__/table-perf-regression.test.ts:84:22
+     82|     const rect = stubRectWidth(120)
+     83|     const h = mountVapor(FitTable, { props: { data, columns: plainColu…
+     84|     expect(rect).not.toHaveBeenCalled()
+       |                      ^
+     85|     expect(records).toHaveLength(0)
+     86|     expect(h.container.querySelectorAll('.fit-table__row')).toHaveLeng…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+
+ Test Files  4 failed (4)
+      Tests  10 failed | 16 passed (26)
+   Start at  14:17:44
+   Duration  3.07s (transform 1.47s, setup 0ms, import 2.68s, tests 250ms, environment 2.42s)
+
