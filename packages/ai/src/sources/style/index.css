@@ -1,0 +1,169 @@
+/**
+ * FitAiSources 样式（design-system.md + C01 冻结样板）。
+ * 颜色一律走语义 tokens（明暗由 data-fit-theme 自动切换，禁硬编码色值）；
+ * 组件内部变量以 --_fit-ai-sources- 前缀，须在本选择器作用域内解析。
+ */
+.fit-ai-sources {
+  --_fit-ai-sources-index-size: var(--fit-space-20);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--fit-space-8);
+  font-family: var(--fit-font-family);
+  font-size: var(--fit-text-body-size);
+  line-height: var(--fit-text-body-line-height);
+  color: var(--fit-color-text-primary);
+}
+
+.fit-ai-sources__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fit-space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fit-ai-sources__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--fit-space-8);
+  box-sizing: border-box;
+  padding: var(--fit-space-8) var(--fit-space-12);
+  border: var(--fit-border-width) solid var(--fit-color-border);
+  border-radius: var(--fit-radius-md);
+  background: var(--fit-color-bg-surface);
+}
+
+.fit-ai-sources__index {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--_fit-ai-sources-index-size);
+  height: var(--_fit-ai-sources-index-size);
+  border-radius: var(--fit-radius-pill);
+  background: var(--fit-color-bg-page);
+  color: var(--fit-color-text-secondary);
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
+  font-weight: var(--fit-font-weight-medium);
+}
+
+.fit-ai-sources__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--fit-space-4);
+  min-width: 0;
+}
+
+.fit-ai-sources__link,
+.fit-ai-sources__trigger {
+  display: inline-flex;
+  align-items: flex-start;
+  align-self: flex-start;
+  gap: var(--fit-space-4);
+  max-width: 100%;
+  padding: 0;
+  border: none;
+  border-radius: var(--fit-radius-sm);
+  background: transparent;
+  color: var(--fit-color-primary);
+  font-family: inherit;
+  font-size: var(--fit-text-body-size);
+  line-height: var(--fit-text-body-line-height);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--fit-motion-duration-fast) var(--fit-motion-ease-standard);
+}
+.fit-ai-sources__trigger {
+  color: var(--fit-color-text-primary);
+}
+.fit-ai-sources__trigger.is-unsafe {
+  color: var(--fit-color-text-secondary);
+}
+.fit-ai-sources__link:hover {
+  color: var(--fit-color-primary-hover);
+  text-decoration: underline;
+}
+.fit-ai-sources__link:active {
+  color: var(--fit-color-primary-active);
+}
+.fit-ai-sources__trigger:hover {
+  text-decoration: underline;
+}
+.fit-ai-sources__link:focus-visible,
+.fit-ai-sources__trigger:focus-visible {
+  outline: var(--fit-focus-ring-width) solid var(--fit-color-primary);
+  outline-offset: var(--fit-focus-ring-offset);
+}
+
+.fit-ai-sources__title {
+  word-break: break-word;
+}
+.fit-ai-sources__external {
+  flex: none;
+  align-self: center;
+  width: var(--fit-icon-size-14);
+  height: var(--fit-icon-size-14);
+}
+
+.fit-ai-sources__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--fit-space-8);
+  margin: 0;
+  color: var(--fit-color-text-secondary);
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
+}
+.fit-ai-sources__site {
+  flex: none;
+  color: var(--fit-color-text-secondary);
+}
+.fit-ai-sources__snippet {
+  color: var(--fit-color-text-secondary);
+}
+
+.fit-ai-sources__toggle {
+  align-self: flex-start;
+  padding: 0;
+  border: none;
+  border-radius: var(--fit-radius-sm);
+  background: transparent;
+  color: var(--fit-color-primary);
+  font-family: inherit;
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
+  cursor: pointer;
+  transition: color var(--fit-motion-duration-fast) var(--fit-motion-ease-standard);
+}
+.fit-ai-sources__toggle:hover {
+  color: var(--fit-color-primary-hover);
+  text-decoration: underline;
+}
+.fit-ai-sources__toggle:active {
+  color: var(--fit-color-primary-active);
+}
+.fit-ai-sources__toggle:focus-visible {
+  outline: var(--fit-focus-ring-width) solid var(--fit-color-primary);
+  outline-offset: var(--fit-focus-ring-offset);
+}
+
+.fit-ai-sources__empty {
+  color: var(--fit-color-text-secondary);
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fit-ai-sources__link,
+  .fit-ai-sources__trigger,
+  .fit-ai-sources__toggle {
+    transition: none;
+  }
+}

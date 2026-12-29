@@ -15,6 +15,14 @@
     ],
     "data": [
       {
+        "name": "FitAiAttachments",
+        "dir": "attachments",
+        "docs": "ai/attachments",
+        "description": "AI 附件列表：图片缩略图（alt/加载失败回退文件图标）与文件名称/大小格式化、pending/uploading/done/error 状态、安全 URL 校验、可移除与 item/empty 插槽",
+        "examples": ["basic", "status", "removable"],
+        "status": "stable"
+      },
+      {
         "name": "FitAiBubble",
         "dir": "bubble",
         "docs": "ai/bubble",
@@ -37,6 +45,14 @@
         "description": "AI Markdown 渲染：安全转义、链接协议白名单、shiki 按需异步高亮与流式增量更新",
         "examples": ["basic", "code", "streaming", "security"],
         "status": "stable"
+      },
+      {
+        "name": "FitAiSources",
+        "dir": "sources",
+        "docs": "ai/sources",
+        "description": "AI 来源引用列表：序号/标题/站点/摘要、安全 URL 校验（仅 http/https 或站内相对路径，危险协议降级为仅事件）、max 折叠展开与 item/empty 插槽",
+        "examples": ["basic", "rich", "unsafe-url"],
+        "status": "stable"
       }
     ],
     "nav": [
@@ -57,6 +73,15 @@
         "status": "stable"
       }
     ],
-    "feedback": []
+    "feedback": [
+      {
+        "name": "FitAiActions",
+        "dir": "actions",
+        "docs": "ai/actions",
+        "description": "AI 消息操作条：复制（成功/失败反馈与短暂已复制状态）、重试、赞/踩反馈（v-model:feedback）、自定义操作与默认插槽",
+        "examples": ["basic", "feedback", "custom"],
+        "status": "stable"
+      }
+    ]
   }
 }

@@ -1,3 +1,4 @@
+import type { FitAiAttachmentStatus } from '../attachments/types'
 import type { FitAiMessageStatus, FitAiRole } from '../types'
 
 /** AI 包内置语言标记（首批支持 zh-CN / en-US，未识别值回退 zh-CN）。 */
@@ -57,18 +58,78 @@ export interface FitAiSenderLocaleMessages {
   send: string
 }
 
+/** 消息操作条文案。 */
+export interface FitAiActionsLocaleMessages {
+  /** 操作组无障碍名称。 */
+  label: string
+  /** 复制按钮无障碍名称。 */
+  copy: string
+  /** 复制成功状态播报。 */
+  copied: string
+  /** 复制失败状态播报。 */
+  copyFailed: string
+  /** 重试按钮无障碍名称。 */
+  retry: string
+  /** 赞按钮无障碍名称。 */
+  like: string
+  /** 踩按钮无障碍名称。 */
+  dislike: string
+}
+
+/** 来源引用文案。 */
+export interface FitAiSourcesLocaleMessages {
+  /** 根节点无障碍名称。 */
+  label: string
+  /** 展开剩余来源按钮文案（插值剩余数量）。 */
+  showMore: (count: number) => string
+  /** 收起来源按钮文案。 */
+  showLess: string
+}
+
+/** 附件列表文案。 */
+export interface FitAiAttachmentsLocaleMessages {
+  /** 根节点无障碍名称。 */
+  label: string
+  /** 移除按钮无障碍名称（插值文件名）。 */
+  remove: (name: string) => string
+  /** 附件状态文案（done 为空串）。 */
+  status: Record<FitAiAttachmentStatus, string>
+}
+
 /** FitAI 组件文案字典（按组件分组，函数项用于插值）。 */
 export interface FitAiLocaleMessages {
+  actions: FitAiActionsLocaleMessages
+  attachments: FitAiAttachmentsLocaleMessages
   bubble: FitAiBubbleLocaleMessages
   bubbleList: FitAiBubbleListLocaleMessages
   chat: FitAiChatLocaleMessages
   markdown: FitAiMarkdownLocaleMessages
   prompts: FitAiPromptsLocaleMessages
   sender: FitAiSenderLocaleMessages
+  sources: FitAiSourcesLocaleMessages
 }
 
 /** 简体中文文案（默认语言）。 */
 export const zhCNAiLocaleMessages: FitAiLocaleMessages = {
+  actions: {
+    label: '消息操作',
+    copy: '复制',
+    copied: '已复制',
+    copyFailed: '复制失败',
+    retry: '重试',
+    like: '赞',
+    dislike: '踩',
+  },
+  attachments: {
+    label: '附件',
+    remove: (name) => `移除 ${name}`,
+    status: {
+      pending: '等待上传',
+      uploading: '上传中…',
+      done: '',
+      error: '上传失败',
+    },
+  },
   bubble: {
     role: { user: '我', assistant: '助手', system: '系统' },
     avatarLabel: { user: '用户头像', assistant: '助手头像', system: '系统头像' },
@@ -92,10 +153,34 @@ export const zhCNAiLocaleMessages: FitAiLocaleMessages = {
     stop: '停止生成',
     send: '发送',
   },
+  sources: {
+    label: '来源',
+    showMore: (count) => `展开其余 ${count} 条来源`,
+    showLess: '收起来源',
+  },
 }
 
 /** 美式英文文案。 */
 export const enUSAiLocaleMessages: FitAiLocaleMessages = {
+  actions: {
+    label: 'Message actions',
+    copy: 'Copy',
+    copied: 'Copied',
+    copyFailed: 'Copy failed',
+    retry: 'Retry',
+    like: 'Like',
+    dislike: 'Dislike',
+  },
+  attachments: {
+    label: 'Attachments',
+    remove: (name) => `Remove ${name}`,
+    status: {
+      pending: 'Pending',
+      uploading: 'Uploading…',
+      done: '',
+      error: 'Upload failed',
+    },
+  },
   bubble: {
     role: { user: 'You', assistant: 'Assistant', system: 'System' },
     avatarLabel: { user: 'User avatar', assistant: 'Assistant avatar', system: 'System avatar' },
@@ -118,6 +203,11 @@ export const enUSAiLocaleMessages: FitAiLocaleMessages = {
     stopped: 'Generation stopped',
     stop: 'Stop generating',
     send: 'Send',
+  },
+  sources: {
+    label: 'Sources',
+    showMore: (count) => `Show ${count} more sources`,
+    showLess: 'Show fewer sources',
   },
 }
 

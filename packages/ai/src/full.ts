@@ -2,16 +2,21 @@
 
 import type { App } from 'vue'
 import './style'
+import { FitAiActions } from './actions/index'
+import { FitAiAttachments } from './attachments/index'
 import { FitAiBubble } from './bubble/index'
 import { FitAiBubbleList } from './bubble-list/index'
 import { FitAiChat, FitAiConfigProvider } from './chat/index'
 import { FitAiMarkdown } from './markdown/index'
 import { FitAiPrompts } from './prompts/index'
 import { FitAiSender } from './sender/index'
+import { FitAiSources } from './sources/index'
 
 export * from './index'
 
 export function install(app: App): void {
+  app.component('FitAiActions', FitAiActions)
+  app.component('FitAiAttachments', FitAiAttachments)
   app.component('FitAiBubble', FitAiBubble)
   app.component('FitAiBubbleList', FitAiBubbleList)
   app.component('FitAiChat', FitAiChat)
@@ -19,6 +24,7 @@ export function install(app: App): void {
   app.component('FitAiMarkdown', FitAiMarkdown)
   app.component('FitAiPrompts', FitAiPrompts)
   app.component('FitAiSender', FitAiSender)
+  app.component('FitAiSources', FitAiSources)
 }
 
 export default { install }
