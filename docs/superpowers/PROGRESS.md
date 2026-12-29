@@ -1,6 +1,15 @@
 # PROGRESS — FitUI 2.0 开发进度（Lead 维护）
 
-## 当前阶段（Beta.2 企业级核心组件增强，2026-12-28 起）
+## 当前阶段（Beta.3 AI 组件体系升级，2026-12-30 起）
+
+**Beta.3 启动（A04–A09 串行）**：负责人 2026-12-30 指出 AI 工作台参考应用验收依赖 Beta.3（方案第七章），指示先执行 Beta.3；RC.1 暂停推进（R02 公开 API 冻结工具照常完成并合并入 `fit2/rc-integration`，基线待 Beta.3 合并后刷新；R03–R05、R07–R09 待 Beta.3 验收后继续；原 RC.1 R06 AI 工作台移交 Beta.3 A09）。
+- 集成分支 `fit2/beta3-integration`（从 `dev-vite8` @ `cbd07f3` 创建），worktree `.worktrees/beta3-integration`。契约 `docs/superpowers/decisions/ADR-012-beta3-ai-suite-contract.md`；任务卡 `tasks/A04.md`–`A09.md`。
+- 范围：方案 §7.2 新增 8 个 AI 组件（A04 FitAiActions/FitAiSources/FitAiAttachments；A05 FitAiConversations/FitAiWelcome/FitAiSuggestion；A06 FitAiThinking/FitAiToolCall）+ §7.3 Markdown 性能优化（A07）+ §7.4 BubbleList 长会话优化（A08）+ §7.5 AI 工作台参考应用 `apps/ai-workspace-example/`（A09）。
+- 串行顺序：A04 → A05 → A06 → A07 → A08 → A09（设备 worker 单线程）。
+- 端口：A04 5158/5450/5460（docs 5399）、A05 5159/5451/5461（5400）、A06 5160/5452/5462（5401）、A07 5161/5453/5463（5402）、A08 5162/5454/5464（5403）、A09 5163/5455/5465（5404）。
+- 交付停留本地 `fit2/beta3-integration`；Beta.3 验收通过后合并入 `fit2/rc-integration`（本地），不推送、不合并 `dev-vite8`、不发布、不打 tag（除非负责人指示）。
+
+## 历史阶段（Beta.2 企业级核心组件增强，2026-12-28 起）
 
 **Beta.2 启动（C12–C15 串行）**：按负责人方案第六章（归档 `docs/superpowers/plans/fitui-2.0-upgrade-plan.md`），
 负责人指示「下一步 Beta.2」后从 Beta.1 验收 tip `bcdbf71` 创建集成分支 `fit2/c00-integration`（worktree `.worktrees/integration`）。

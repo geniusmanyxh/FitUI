@@ -111,6 +111,23 @@ Beta.2 按负责人方案采用串行顺序：C12 → C13 → C14 → C15（设�
 端口分配：C12 5145/5407/5417（docs 5386）、C13 5146/5408/5418（docs 5387）、C14 5147/5409/5419（docs 5388）、C15 5148/5410/5420（docs 5389）。
 B07–B10（Beta.1 P2，BACKLOG）在 C15 订单管理参考应用需求验证后评估：订单应用不依赖树形/级联/布局组件，默认保持 BACKLOG，由负责人决定是否另起批次。
 
+## Beta.3 AI 组件体系升级任务（2026-12-30 起）
+
+契约：`docs/superpowers/decisions/ADR-012-beta3-ai-suite-contract.md`；集成分支 `fit2/beta3-integration`（从 `dev-vite8` @ `cbd07f3` 创建，worktree `.worktrees/beta3-integration`）。负责人 2026-12-30 指示先执行 Beta.3（AI 工作台参考应用依赖 Beta.3）；RC.1 暂停推进（R02 已派发的 API 冻结工具照常完成；R03–R05、R07–R09 待 Beta.3 验收后继续；原 RC.1 R06 AI 工作台移交本阶段 A09）。
+
+| ID  | 标题 | 分支 | Worktree | 依赖 | 阶段 | 状态 |
+| --- | --- | --- | --- | --- | --- | --- |
+| A04 | 新增 FitAiActions / FitAiSources / FitAiAttachments | fit2/a04-ai-actions-sources-attachments | .worktrees/a04 | — | Beta.3 | READY |
+| A05 | 新增 FitAiConversations / FitAiWelcome / FitAiSuggestion | fit2/a05-ai-conversations-welcome-suggestion | .worktrees/a05 | A04 | Beta.3 | READY |
+| A06 | 新增 FitAiThinking / FitAiToolCall | fit2/a06-ai-thinking-toolcall | .worktrees/a06 | A05 | Beta.3 | READY |
+| A07 | Markdown 性能优化（方案 §7.3） | fit2/a07-markdown-perf | .worktrees/a07 | A06 | Beta.3 | READY |
+| A08 | BubbleList 长会话优化（方案 §7.4） | fit2/a08-bubble-list-history | .worktrees/a08 | A07 | Beta.3 | READY |
+| A09 | AI 工作台参考应用 `apps/ai-workspace-example/`（方案 §7.5） | fit2/a09-ai-workspace-example | .worktrees/a09 | A04–A08 | Beta.3 | READY |
+
+Beta.3 串行顺序：A04 → A05 → A06 → A07 → A08 → A09（设备 worker 单线程；A04–A06 都改 `packages/ai/src/generated/*`、`packages/ai/package.json`、AI 文档、playground 基准与计数断言）。
+端口分配：A04 5158/5450/5460（docs 5399）、A05 5159/5451/5461（5400）、A06 5160/5452/5462（5401）、A07 5161/5453/5463（5402）、A08 5162/5454/5464（5403）、A09 5163/5455/5465（5404）。
+Beta.3 验收通过后 `fit2/beta3-integration` 合并入 `fit2/rc-integration`（本地），Lead 刷新 API 冻结基线后继续 RC.1 R03–R05、R07–R09。
+
 ## 交付报告归档
 
 `docs/superpowers/reports/<ID>-report.md`（开发智能体在自己 worktree 提交，随合并进入集成分支）；

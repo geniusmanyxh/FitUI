@@ -1,6 +1,16 @@
 # HANDOFF — FitUI 2.0 会话交接
 
-## Beta.2 企业级核心组件增强（2026-12-28，当前）
+## Beta.3 AI 组件体系升级（2026-12-30，当前）
+
+- 负责人 2026-12-30：AI 工作台参考应用验收依赖 Beta.3（方案第七章），先执行 Beta.3；RC.1 暂停推进（R02 已派发的 API 冻结工具照常完成；R03–R05、R07–R09 待 Beta.3 验收后继续；原 RC.1 R06 移交 Beta.3 A09）。
+- 集成分支 `fit2/beta3-integration`（从 `dev-vite8` @ `cbd07f3` 创建），worktree `.worktrees/beta3-integration`。
+- 契约 `docs/superpowers/decisions/ADR-012-beta3-ai-suite-contract.md`；任务卡 `tasks/A04.md`–`A09.md`；端口 A04 5158/5450/5460（5399）、A05 5159/5451/5461（5400）、A06 5160/5452/5462（5401）、A07 5161/5453/5463（5402）、A08 5162/5454/5464（5403）、A09 5163/5455/5465（5404）。
+- 串行顺序：A04（FitAiActions/FitAiSources/FitAiAttachments）→ A05（FitAiConversations/FitAiWelcome/FitAiSuggestion）→ A06（FitAiThinking/FitAiToolCall）→ A07（Markdown 性能优化 §7.3）→ A08（BubbleList 长会话优化 §7.4）→ A09（AI 工作台参考应用 §7.5 `apps/ai-workspace-example/`）。
+- 既有 AI 组件 API 只允许向后兼容的可选新增并在报告列出；新组件须同步生成器产物、`packages/ai/package.json` exports（`pnpm build:ai` 自动同步）、AI 文档 API 表（check:api 0 差异）、硬编码计数断言与 playground/gallery 基准（仅像素 diff 证据）。
+- Beta.3 验收通过后 `fit2/beta3-integration` 合并入 `fit2/rc-integration`（本地），Lead 用 `pnpm check:api-freeze --write` 刷新公开 API 冻结基线后继续 RC.1 R03–R05、R07–R09。
+- 交付停留本地；不推送、不合并 `dev-vite8`、不发布、不打 tag（除非负责人指示）。
+
+## Beta.2 企业级核心组件增强（2026-12-28，历史）
 
 - 负责人指示「下一步 Beta.2」后启动 Beta.2（C12–C15 串行），按方案第六章。
 - 集成分支 `fit2/c00-integration`（从 Beta.1 验收 tip `bcdbf71` 创建），worktree `.worktrees/integration`。
