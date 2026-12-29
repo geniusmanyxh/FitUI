@@ -102,7 +102,7 @@ callback(Error) 均判失败）。每个字段维护校验序号：异步等待�
 ## 提交失败定位首个错误字段
 
 `validate()` 失败时自动滚动到首个错误 FormItem 并聚焦其内部首个可聚焦控件（禁用/隐藏控件
-自动跳过）；`scrollToField(prop)` 可单独调用，滚动并聚焦指定字段。滚动使用
+自动跳过）；`scrollToField(prop)` 也可直接调用，滚动并聚焦指定字段。滚动使用
 `scrollIntoView({ block: 'center', inline: 'nearest' })`，在 Dialog / Drawer 等滚动容器内
 同样生效。
 

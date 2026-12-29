@@ -201,6 +201,7 @@ test('Form 在 Drawer 内：校验失败定位首个错误字段、关闭后重�
   await expect(nameInput).toHaveValue('张三')
   await nameInput.fill('')
   await body.evaluate((el) => {
+    el.style.maxHeight = '240px'
     el.scrollTop = el.scrollHeight
   })
   await expect.poll(() => body.evaluate((el) => el.scrollTop)).toBeGreaterThan(0)
