@@ -1,0 +1,5556 @@
+{
+  "schemaVersion": 1,
+  "packages": {
+    "@geniusmanyxh/fit-ai": {
+      "version": "1.0.0-alpha.2",
+      "exports": [
+        ".",
+        "./bubble",
+        "./bubble-list",
+        "./bubble-list/style.css",
+        "./bubble/style.css",
+        "./chat",
+        "./chat/style.css",
+        "./full",
+        "./markdown",
+        "./markdown/style.css",
+        "./package.json",
+        "./prompts",
+        "./prompts/style.css",
+        "./resolver",
+        "./sender",
+        "./sender/style.css",
+        "./style",
+        "./theme",
+        "./vite"
+      ],
+      "values": [
+        "FitAiBubble",
+        "FitAiBubbleList",
+        "FitAiChat",
+        "FitAiConfigProvider",
+        "FitAiMarkdown",
+        "FitAiPrompts",
+        "FitAiResolver",
+        "FitAiSender",
+        "createVaporAutoImport",
+        "install",
+        "useFitAiLocale"
+      ],
+      "types": [
+        "FitAiBubbleListProps",
+        "FitAiBubbleProps",
+        "FitAiChatProps",
+        "FitAiConfigProviderProps",
+        "FitAiLocale",
+        "FitAiLocaleMessages",
+        "FitAiMarkdownProps",
+        "FitAiMessage",
+        "FitAiMessageStatus",
+        "FitAiPrompt",
+        "FitAiPromptGroup",
+        "FitAiPromptsProps",
+        "FitAiPromptsSize",
+        "FitAiRole",
+        "FitAiSenderAutosize",
+        "FitAiSenderProps",
+        "FitAiSenderSize",
+        "FitResolverResult"
+      ],
+      "typeDefinitions": {
+        "FitAiBubbleListProps": "interface FitAiBubbleListProps { followThreshold?: number; items: FitAiMessage[]; label?: string }",
+        "FitAiBubbleProps": "interface FitAiBubbleProps { message: FitAiMessage }",
+        "FitAiChatProps": "interface FitAiChatProps { items?: FitAiMessage[]; label?: string; loading?: boolean; modelValue?: string; prompts?: FitAiPrompt[] }",
+        "FitAiConfigProviderProps": "interface FitAiConfigProviderProps { locale?: string }",
+        "FitAiLocale": "type FitAiLocale = 'zh-CN' | 'en-US'",
+        "FitAiLocaleMessages": "interface FitAiLocaleMessages { bubble: FitAiBubbleLocaleMessages; bubbleList: FitAiBubbleListLocaleMessages; chat: FitAiChatLocaleMessages; markdown: FitAiMarkdownLocaleMessages; prompts: FitAiPromptsLocaleMessages; sender: FitAiSenderLocaleMessages }",
+        "FitAiMarkdownProps": "interface FitAiMarkdownProps { content?: string }",
+        "FitAiMessage": "interface FitAiMessage { content: string; createdAt?: number; id: string; role: FitAiRole; status?: FitAiMessageStatus }",
+        "FitAiMessageStatus": "type FitAiMessageStatus = 'pending' | 'streaming' | 'completed' | 'cancelled' | 'error'",
+        "FitAiPrompt": "interface FitAiPrompt { content: string; description?: string; disabled?: boolean; id: string; label: string }",
+        "FitAiPromptGroup": "interface FitAiPromptGroup { id: string; items: FitAiPrompt[]; label: string }",
+        "FitAiPromptsProps": "interface FitAiPromptsProps { groups?: FitAiPromptGroup[]; items?: FitAiPrompt[]; label?: string; size?: FitAiPromptsSize }",
+        "FitAiPromptsSize": "type FitAiPromptsSize = 'sm' | 'md' | 'lg'",
+        "FitAiRole": "type FitAiRole = 'user' | 'assistant' | 'system'",
+        "FitAiSenderAutosize": "interface FitAiSenderAutosize { maxRows?: number; minRows?: number }",
+        "FitAiSenderProps": "interface FitAiSenderProps { autosize?: boolean | FitAiSenderAutosize; disabled?: boolean; error?: string; id?: string; label?: string; loading?: boolean; maxlength?: number; modelValue?: string; placeholder?: string; size?: FitAiSenderSize }",
+        "FitAiSenderSize": "type FitAiSenderSize = 'sm' | 'md' | 'lg'",
+        "FitResolverResult": "interface FitResolverResult { from: string; name: string }"
+      },
+      "components": {
+        "FitAiBubble": {
+          "subpath": "./bubble",
+          "props": [
+            {
+              "name": "message",
+              "type": "FitAiMessage",
+              "required": true,
+              "default": null
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "avatar",
+              "props": ""
+            },
+            {
+              "name": "default",
+              "props": "message"
+            },
+            {
+              "name": "name",
+              "props": ""
+            }
+          ],
+          "exposes": []
+        },
+        "FitAiBubbleList": {
+          "subpath": "./bubble-list",
+          "props": [
+            {
+              "name": "followThreshold",
+              "type": "number",
+              "required": false,
+              "default": "24"
+            },
+            {
+              "name": "items",
+              "type": "FitAiMessage[]",
+              "required": true,
+              "default": null
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            }
+          ],
+          "events": [
+            {
+              "name": "follow-change",
+              "payload": "following: boolean"
+            }
+          ],
+          "slots": [],
+          "exposes": [
+            {
+              "name": "scrollToBottom",
+              "signature": "() => ..."
+            }
+          ]
+        },
+        "FitAiChat": {
+          "subpath": "./chat",
+          "props": [
+            {
+              "name": "items",
+              "type": "FitAiMessage[]",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "loading",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "modelValue",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "prompts",
+              "type": "FitAiPrompt[]",
+              "required": false,
+              "default": "undefined"
+            }
+          ],
+          "events": [
+            {
+              "name": "prompt-select",
+              "payload": "item: FitAiPrompt"
+            },
+            {
+              "name": "stop",
+              "payload": ""
+            },
+            {
+              "name": "submit",
+              "payload": "value: string"
+            },
+            {
+              "name": "update:modelValue",
+              "payload": "value: string"
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "props": ""
+            },
+            {
+              "name": "messages",
+              "props": ""
+            },
+            {
+              "name": "prompts",
+              "props": ""
+            },
+            {
+              "name": "sender",
+              "props": ""
+            }
+          ],
+          "exposes": []
+        },
+        "FitAiConfigProvider": {
+          "subpath": "./chat",
+          "props": [
+            {
+              "name": "locale",
+              "type": "string",
+              "required": false,
+              "default": "zh-CN"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "default",
+              "props": ""
+            }
+          ],
+          "exposes": []
+        },
+        "FitAiMarkdown": {
+          "subpath": "./markdown",
+          "props": [
+            {
+              "name": "content",
+              "type": "string",
+              "required": false,
+              "default": "''"
+            }
+          ],
+          "events": [],
+          "slots": [],
+          "exposes": []
+        },
+        "FitAiPrompts": {
+          "subpath": "./prompts",
+          "props": [
+            {
+              "name": "groups",
+              "type": "FitAiPromptGroup[]",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "items",
+              "type": "FitAiPrompt[]",
+              "required": false,
+              "default": "[]"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "size",
+              "type": "FitAiPromptsSize",
+              "required": false,
+              "default": "undefined"
+            }
+          ],
+          "events": [
+            {
+              "name": "select",
+              "payload": "item: FitAiPrompt"
+            }
+          ],
+          "slots": [],
+          "exposes": []
+        },
+        "FitAiSender": {
+          "subpath": "./sender",
+          "props": [
+            {
+              "name": "autosize",
+              "type": "boolean | FitAiSenderAutosize",
+              "required": false,
+              "default": "true"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "error",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "id",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "loading",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "maxlength",
+              "type": "number",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "modelValue",
+              "type": "string",
+              "required": false,
+              "default": "''"
+            },
+            {
+              "name": "placeholder",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "size",
+              "type": "FitAiSenderSize",
+              "required": false,
+              "default": "undefined"
+            }
+          ],
+          "events": [
+            {
+              "name": "stop",
+              "payload": ""
+            },
+            {
+              "name": "submit",
+              "payload": "value: string"
+            },
+            {
+              "name": "update:modelValue",
+              "payload": "value: string"
+            }
+          ],
+          "slots": [],
+          "exposes": [
+            {
+              "name": "blur",
+              "signature": "() => ..."
+            },
+            {
+              "name": "focus",
+              "signature": "() => ..."
+            }
+          ]
+        }
+      }
+    },
+    "@geniusmanyxh/fit-ui": {
+      "version": "2.0.0-alpha.2",
+      "exports": [
+        ".",
+        "./alert",
+        "./alert/style.css",
+        "./avatar",
+        "./avatar/style.css",
+        "./badge",
+        "./badge/style.css",
+        "./breadcrumb",
+        "./breadcrumb/style.css",
+        "./button",
+        "./button/style.css",
+        "./card",
+        "./card/style.css",
+        "./checkbox",
+        "./checkbox/style.css",
+        "./code-block",
+        "./code-block/style.css",
+        "./config-provider",
+        "./config-provider/style.css",
+        "./date-picker",
+        "./date-picker/style.css",
+        "./date-range-picker",
+        "./date-range-picker/style.css",
+        "./dialog",
+        "./dialog/style.css",
+        "./divider",
+        "./divider/style.css",
+        "./drawer",
+        "./drawer/style.css",
+        "./dropdown",
+        "./dropdown/style.css",
+        "./empty",
+        "./empty/style.css",
+        "./form",
+        "./form/style.css",
+        "./full",
+        "./grid",
+        "./grid/style.css",
+        "./icon",
+        "./icon/style.css",
+        "./input",
+        "./input-number",
+        "./input-number/style.css",
+        "./input/style.css",
+        "./loading",
+        "./loading/style.css",
+        "./menu",
+        "./menu/style.css",
+        "./message",
+        "./message/style.css",
+        "./notification",
+        "./notification/style.css",
+        "./package.json",
+        "./pagination",
+        "./pagination/style.css",
+        "./popover",
+        "./popover/style.css",
+        "./progress",
+        "./progress/style.css",
+        "./radio",
+        "./radio/style.css",
+        "./resolver",
+        "./result",
+        "./result/style.css",
+        "./select",
+        "./select/style.css",
+        "./skeleton",
+        "./skeleton/style.css",
+        "./space",
+        "./space/style.css",
+        "./style",
+        "./switch",
+        "./switch/style.css",
+        "./table",
+        "./table/style.css",
+        "./tabs",
+        "./tabs/style.css",
+        "./tag",
+        "./tag/style.css",
+        "./textarea",
+        "./textarea/style.css",
+        "./theme",
+        "./time-picker",
+        "./time-picker/style.css",
+        "./tooltip",
+        "./tooltip/style.css",
+        "./upload",
+        "./upload/style.css",
+        "./vite"
+      ],
+      "values": [
+        "FORM_CONTEXT_KEY",
+        "FORM_ITEM_CONTEXT_KEY",
+        "FitAlert",
+        "FitAvatar",
+        "FitBadge",
+        "FitBreadcrumb",
+        "FitBreadcrumbItem",
+        "FitButton",
+        "FitButtonGroup",
+        "FitCard",
+        "FitCheckbox",
+        "FitCheckboxGroup",
+        "FitCodeBlock",
+        "FitConfigProvider",
+        "FitDatePicker",
+        "FitDateRangePicker",
+        "FitDialog",
+        "FitDivider",
+        "FitDrawer",
+        "FitDropdown",
+        "FitDropdownItem",
+        "FitDropdownMenu",
+        "FitEmpty",
+        "FitForm",
+        "FitFormItem",
+        "FitGrid",
+        "FitGridItem",
+        "FitIcon",
+        "FitInput",
+        "FitInputNumber",
+        "FitLoading",
+        "FitMenu",
+        "FitMenuItem",
+        "FitMessage",
+        "FitMessageHost",
+        "FitNotification",
+        "FitNotificationHost",
+        "FitPagination",
+        "FitPopover",
+        "FitProgress",
+        "FitRadio",
+        "FitRadioGroup",
+        "FitResult",
+        "FitSelect",
+        "FitSkeleton",
+        "FitSkeletonItem",
+        "FitSpace",
+        "FitSubMenu",
+        "FitSwitch",
+        "FitTabPane",
+        "FitTable",
+        "FitTabs",
+        "FitTag",
+        "FitTextarea",
+        "FitTimePicker",
+        "FitTooltip",
+        "FitUIResolver",
+        "FitUpload",
+        "closeAllMessages",
+        "closeAllNotifications",
+        "closeMessage",
+        "closeNotification",
+        "createVaporAutoImport",
+        "enUSLocaleMessages",
+        "enqueueMessage",
+        "enqueueNotification",
+        "fitLocaleMessages",
+        "getFitLocaleMessages",
+        "getRegisteredIcon",
+        "install",
+        "messageQueue",
+        "notificationQueue",
+        "registerIcons",
+        "resolveFitLocale",
+        "useLocale",
+        "useMessage",
+        "useNotification",
+        "vLoading",
+        "validateRule",
+        "zhCNLocaleMessages"
+      ],
+      "types": [
+        "FitAlertLocaleMessages",
+        "FitAlertProps",
+        "FitAvatarProps",
+        "FitBadgeProps",
+        "FitBreadcrumbItemData",
+        "FitBreadcrumbItemProps",
+        "FitBreadcrumbLocaleMessages",
+        "FitBreadcrumbProps",
+        "FitBreadcrumbRouter",
+        "FitButtonGroupProps",
+        "FitButtonProps",
+        "FitCardProps",
+        "FitCheckboxGroupProps",
+        "FitCheckboxProps",
+        "FitCheckboxValue",
+        "FitCodeBlockLocaleMessages",
+        "FitCodeBlockProps",
+        "FitCodeLanguage",
+        "FitColor",
+        "FitConfigProviderProps",
+        "FitDatePickerLocaleMessages",
+        "FitDatePickerProps",
+        "FitDatePreset",
+        "FitDateRangePickerLocaleMessages",
+        "FitDateRangePickerProps",
+        "FitDateRangePreset",
+        "FitDateRangeValue",
+        "FitDateValue",
+        "FitDialogCloseReason",
+        "FitDialogLocaleMessages",
+        "FitDialogProps",
+        "FitDividerProps",
+        "FitDrawerCloseReason",
+        "FitDrawerLocaleMessages",
+        "FitDrawerPosition",
+        "FitDrawerProps",
+        "FitDrawerSize",
+        "FitDropdownCloseReason",
+        "FitDropdownItemProps",
+        "FitDropdownProps",
+        "FitDropdownTrigger",
+        "FitEmptyLocaleMessages",
+        "FitEmptyProps",
+        "FitFormContext",
+        "FitFormField",
+        "FitFormItemContext",
+        "FitFormItemProps",
+        "FitFormLocaleMessages",
+        "FitFormProps",
+        "FitFormRule",
+        "FitFormRuleContext",
+        "FitFormRuleSource",
+        "FitFormRuleTrigger",
+        "FitFormRuleType",
+        "FitFormStatus",
+        "FitGridBreakpoint",
+        "FitGridCols",
+        "FitGridGap",
+        "FitGridItemProps",
+        "FitGridOffset",
+        "FitGridProps",
+        "FitGridResponsive",
+        "FitGridResponsiveKey",
+        "FitGridSpan",
+        "FitIconData",
+        "FitIconProps",
+        "FitIconSize",
+        "FitInputLocaleMessages",
+        "FitInputNumberLocaleMessages",
+        "FitInputNumberProps",
+        "FitInputProps",
+        "FitInputType",
+        "FitLoadingLocaleMessages",
+        "FitLoadingProps",
+        "FitLoadingSize",
+        "FitLoadingType",
+        "FitLocale",
+        "FitLocaleContext",
+        "FitLocaleMessages",
+        "FitMenuItemData",
+        "FitMenuItemProps",
+        "FitMenuLocaleMessages",
+        "FitMenuMode",
+        "FitMenuProps",
+        "FitMenuTrigger",
+        "FitMessageHandle",
+        "FitMessageItem",
+        "FitMessageLocaleMessages",
+        "FitMessageOptions",
+        "FitMessageParams",
+        "FitMessageProps",
+        "FitMessageType",
+        "FitNotificationHandle",
+        "FitNotificationItem",
+        "FitNotificationLocaleMessages",
+        "FitNotificationOptions",
+        "FitNotificationParams",
+        "FitNotificationPosition",
+        "FitNotificationProps",
+        "FitNotificationType",
+        "FitPaginationEmits",
+        "FitPaginationExpose",
+        "FitPaginationLayoutItem",
+        "FitPaginationLocaleMessages",
+        "FitPaginationProps",
+        "FitPlacement",
+        "FitPopoverCloseReason",
+        "FitPopoverProps",
+        "FitPopoverTrigger",
+        "FitProgressLocaleMessages",
+        "FitProgressProps",
+        "FitProgressStatus",
+        "FitProgressType",
+        "FitRadioGroupProps",
+        "FitRadioProps",
+        "FitRadioValue",
+        "FitResolvedTheme",
+        "FitResolverResult",
+        "FitResultProps",
+        "FitSelectLocaleMessages",
+        "FitSelectOption",
+        "FitSelectProps",
+        "FitSelectValue",
+        "FitSize",
+        "FitSkeletonItemProps",
+        "FitSkeletonItemVariant",
+        "FitSkeletonProps",
+        "FitSpaceAlign",
+        "FitSpaceDirection",
+        "FitSpaceJustify",
+        "FitSpaceProps",
+        "FitSpaceSize",
+        "FitSubMenuProps",
+        "FitSwitchProps",
+        "FitSwitchValue",
+        "FitTabItem",
+        "FitTabName",
+        "FitTabPaneProps",
+        "FitTableAlign",
+        "FitTableColumn",
+        "FitTableColumnResizePayload",
+        "FitTableEmits",
+        "FitTableEnhancement",
+        "FitTableExpose",
+        "FitTableFixed",
+        "FitTableLocaleMessages",
+        "FitTableProps",
+        "FitTableRow",
+        "FitTableSortOrder",
+        "FitTableSortState",
+        "FitTableSpan",
+        "FitTableTreeConfig",
+        "FitTabsLocaleMessages",
+        "FitTabsProps",
+        "FitTabsType",
+        "FitTagLocaleMessages",
+        "FitTagProps",
+        "FitTeleportProps",
+        "FitTextareaAutosize",
+        "FitTextareaProps",
+        "FitTextareaResize",
+        "FitThemeMode",
+        "FitTimePickerLocaleMessages",
+        "FitTimePickerProps",
+        "FitTimeValue",
+        "FitTooltipCloseReason",
+        "FitTooltipProps",
+        "FitTooltipTrigger",
+        "FitUploadFile",
+        "FitUploadLocaleMessages",
+        "FitUploadProgressHandler",
+        "FitUploadProps",
+        "FitUploadRejectReason",
+        "FitUploadRejectedFile",
+        "FitUploadRequest",
+        "FitUploadStatus",
+        "FitVariant",
+        "UseMessageReturn",
+        "UseNotificationReturn"
+      ],
+      "typeDefinitions": {
+        "FitAlertLocaleMessages": "interface FitAlertLocaleMessages { close: string }",
+        "FitAlertProps": "interface FitAlertProps { closable?: boolean; description?: string; icon?: FitIconData; showIcon?: boolean; title?: string; type?: 'success' | 'warning' | 'danger' | 'info' }",
+        "FitAvatarProps": "interface FitAvatarProps { alt?: string; fit?: 'fill' | 'contain' | 'cover' | 'none' | 'scale-down'; icon?: FitIconData; shape?: 'circle' | 'square'; size?: FitSize | number; src?: string; srcSet?: string; text?: string }",
+        "FitBadgeProps": "interface FitBadgeProps { color?: FitColor; hidden?: boolean; isDot?: boolean; max?: number; value?: number | string }",
+        "FitBreadcrumbItemData": "interface FitBreadcrumbItemData { disabled?: boolean; href?: string; label?: string; replace?: boolean; to?: string | Record<string, unknown> }",
+        "FitBreadcrumbItemProps": "interface FitBreadcrumbItemProps { disabled?: boolean; href?: string; label?: string; replace?: boolean; to?: string | Record<string, unknown> }",
+        "FitBreadcrumbLocaleMessages": "interface FitBreadcrumbLocaleMessages { ariaLabel: string }",
+        "FitBreadcrumbProps": "interface FitBreadcrumbProps { ariaLabel?: string; items?: FitBreadcrumbItemData[]; router?: FitBreadcrumbRouter; separator?: string }",
+        "FitBreadcrumbRouter": "interface FitBreadcrumbRouter { push: (to: string | Record<string, unknown>) => void; replace: (to: string | Record<string, unknown>) => void }",
+        "FitButtonGroupProps": "interface FitButtonGroupProps { color?: FitColor; disabled?: boolean; size?: FitSize; variant?: FitVariant }",
+        "FitButtonProps": "interface FitButtonProps { block?: boolean; color?: FitColor; dashed?: boolean; disabled?: boolean; loading?: boolean; size?: FitSize; type?: 'button' | 'submit' | 'reset'; variant?: FitVariant }",
+        "FitCardProps": "interface FitCardProps { bodyClass?: string; bodyStyle?: Record<string, string>; header?: string; hoverable?: boolean; shadow?: 'always' | 'hover' | 'never' }",
+        "FitCheckboxGroupProps": "interface FitCheckboxGroupProps { disabled?: boolean; max?: number; min?: number; modelValue?: FitCheckboxValue[]; size?: FitSize }",
+        "FitCheckboxProps": "interface FitCheckboxProps { border?: boolean; disabled?: boolean; falseValue?: FitCheckboxValue; indeterminate?: boolean; label?: string; modelValue?: FitCheckboxValue | FitCheckboxValue[]; name?: string; readonly?: boolean; size?: FitSize; status?: FitFormStatus; trueValue?: FitCheckboxValue; value?: FitCheckboxValue }",
+        "FitCheckboxValue": "type FitCheckboxValue = string | number | boolean",
+        "FitCodeBlockLocaleMessages": "interface FitCodeBlockLocaleMessages { copied: string; copy: string; copyFailed: string; title: string }",
+        "FitCodeBlockProps": "interface FitCodeBlockProps { code?: string; language?: FitCodeLanguage; lineNumbers?: boolean; title?: string }",
+        "FitCodeLanguage": "type FitCodeLanguage = 'js' | 'ts' | 'html' | 'css' | 'plaintext'",
+        "FitColor": "type FitColor = 'primary' | 'neutral' | 'success' | 'warning' | 'danger' | 'info'",
+        "FitConfigProviderProps": "interface FitConfigProviderProps { locale?: string; primaryColor?: string; size?: FitSize; storageKey?: string; theme?: FitThemeMode }",
+        "FitDatePickerLocaleMessages": "interface FitDatePickerLocaleMessages { clear: string; dayLabel: (year: number, month: number, day: number) => string; dialogLabel: string; monthLabel: (year: number, month: number) => string; nextMonth: string; placeholder: string; prevMonth: string; weekdays: string[] }",
+        "FitDatePickerProps": "interface FitDatePickerProps { clearable?: boolean; describedBy?: string; disabled?: boolean; disabledDate?: (date: string) => boolean; id?: string; label?: string; max?: string; min?: string; name?: string; placeholder?: string; placement?: FitPlacement; presets?: FitDatePreset[]; readonly?: boolean; required?: boolean; size?: FitSize; status?: FitFormStatus; teleport?: boolean; validateEvent?: boolean }",
+        "FitDatePreset": "interface FitDatePreset { label: string; value: string }",
+        "FitDateRangePickerLocaleMessages": "interface FitDateRangePickerLocaleMessages { clear: string; dayLabel: (year: number, month: number, day: number) => string; dialogLabel: string; monthLabel: (year: number, month: number) => string; nextMonth: string; placeholder: string; prevMonth: string; separator: string; weekdays: string[] }",
+        "FitDateRangePickerProps": "interface FitDateRangePickerProps { clearable?: boolean; describedBy?: string; disabled?: boolean; disabledDate?: (date: string) => boolean; id?: string; label?: string; max?: string; min?: string; name?: string; placeholder?: string; placement?: FitPlacement; presets?: FitDateRangePreset[]; readonly?: boolean; required?: boolean; size?: FitSize; status?: FitFormStatus; teleport?: boolean; validateEvent?: boolean }",
+        "FitDateRangePreset": "interface FitDateRangePreset { label: string; value: [string, string] }",
+        "FitDateRangeValue": "type FitDateRangeValue = [string, string] | null",
+        "FitDateValue": "type FitDateValue = string | null",
+        "FitDialogCloseReason": "type FitDialogCloseReason = 'close-button' | 'overlay' | 'escape' | 'confirm' | 'cancel'",
+        "FitDialogLocaleMessages": "interface FitDialogLocaleMessages { cancel: string; close: string; confirm: string }",
+        "FitDialogProps": "interface FitDialogProps { beforeClose?: () => boolean | Promise<boolean>; cancelText?: string; center?: boolean; closable?: boolean; closeOnClickOverlay?: boolean; closeOnPressEscape?: boolean; confirmText?: string; destroyOnClose?: boolean; draggable?: boolean; fullscreen?: boolean; lockScroll?: boolean; showFooter?: boolean; showHeader?: boolean; teleport?: boolean; title?: string; top?: string; width?: string | number }",
+        "FitDividerProps": "interface FitDividerProps { contentPosition?: 'left' | 'center' | 'right'; direction?: 'horizontal' | 'vertical'; lineStyle?: 'solid' | 'dashed' | 'dotted' }",
+        "FitDrawerCloseReason": "type FitDrawerCloseReason = 'close-button' | 'overlay' | 'escape'",
+        "FitDrawerLocaleMessages": "interface FitDrawerLocaleMessages { close: string }",
+        "FitDrawerPosition": "type FitDrawerPosition = 'left' | 'right' | 'top' | 'bottom'",
+        "FitDrawerProps": "interface FitDrawerProps { beforeClose?: () => boolean | Promise<boolean>; closable?: boolean; closeOnPressEscape?: boolean; destroyOnClose?: boolean; lockScroll?: boolean; mask?: boolean; maskClosable?: boolean; position?: FitDrawerPosition; showFooter?: boolean; size?: FitDrawerSize; teleport?: boolean; title?: string }",
+        "FitDrawerSize": "type FitDrawerSize = 'sm' | 'md' | 'lg' | number",
+        "FitDropdownCloseReason": "type FitDropdownCloseReason = 'outside' | 'escape' | 'item' | 'trigger' | 'tab'",
+        "FitDropdownItemProps": "interface FitDropdownItemProps { command?: string | number; disabled?: boolean; divided?: boolean }",
+        "FitDropdownProps": "interface FitDropdownProps { disabled?: boolean; hideOnClick?: boolean; offset?: number; placement?: FitPlacement; teleport?: boolean; trigger?: FitDropdownTrigger }",
+        "FitDropdownTrigger": "type FitDropdownTrigger = 'click' | 'hover'",
+        "FitEmptyLocaleMessages": "interface FitEmptyLocaleMessages { description: string }",
+        "FitEmptyProps": "interface FitEmptyProps { description?: string; image?: string; imageSize?: number }",
+        "FitFormContext": "interface FitFormContext { addField: (field: FitFormField) => void; disabled: ComputedRef<boolean>; hideRequiredAsterisk: ComputedRef<boolean>; inline: ComputedRef<boolean>; labelPosition: ComputedRef<'right' | 'left' | 'top'>; labelSuffix: ComputedRef<string | undefined>; labelWidth: ComputedRef<string | undefined>; model: ComputedRef<Record<string, unknown> | undefined>; readonly: ComputedRef<boolean>; removeField: (field: FitFormField) => void; rules: ComputedRef<Record<string, FitFormRuleSource> | undefined>; showMessage: ComputedRef<boolean>; size: ComputedRef<FitSize | undefined> }",
+        "FitFormField": "interface FitFormField { clearValidate: () => void; getElement: () => HTMLElement | null; getMessage: () => string; prop: string; resetField: () => void; scrollToField: () => void; validate: (trigger?: FitFormRuleTrigger) => Promise<boolean> }",
+        "FitFormItemContext": "interface FitFormItemContext { describedBy: ComputedRef<string | undefined>; disabled: ComputedRef<boolean>; errorId: string; readonly: ComputedRef<boolean>; size: ComputedRef<FitSize | undefined>; status: ComputedRef<FitFormStatus | undefined>; validate: (trigger?: FitFormRuleTrigger) => void }",
+        "FitFormItemProps": "interface FitFormItemProps { error?: string; for?: string; label?: string; labelSuffix?: string; labelWidth?: string; prop?: string; readonly?: boolean; required?: boolean; rules?: FitFormRuleSource; showMessage?: boolean; size?: FitSize }",
+        "FitFormLocaleMessages": "interface FitFormLocaleMessages { len: (len: number) => string; maxLength: (max: number) => string; maxNumber: (max: number) => string; minLength: (min: number) => string; minNumber: (min: number) => string; pattern: string; required: string; type: Record<FitFormRuleType, string>; validateFailed: string }",
+        "FitFormProps": "interface FitFormProps { disabled?: boolean; hideRequiredAsterisk?: boolean; inline?: boolean; labelPosition?: 'right' | 'left' | 'top'; labelSuffix?: string; labelWidth?: string; model?: Record<string, unknown>; readonly?: boolean; rules?: Record<string, FitFormRuleSource>; showMessage?: boolean; size?: FitSize }",
+        "FitFormRule": "interface FitFormRule { dependencies?: string[]; len?: number; max?: number; message?: string; min?: number; pattern?: RegExp; required?: boolean; trigger?: FitFormRuleTrigger | FitFormRuleTrigger[]; type?: FitFormRuleType; validator?: ( rule: FitFormRule, value: unknown, callback: (error?: string | Error) => void, context: FitFormRuleContext, ) => void | boolean | Promise<void | boolean> }",
+        "FitFormRuleContext": "interface FitFormRuleContext { model: Record<string, unknown>; prop: string }",
+        "FitFormRuleSource": "type FitFormRuleSource = | FitFormRule | FitFormRule[] | ((model: Record<string, unknown>) => FitFormRule | FitFormRule[])",
+        "FitFormRuleTrigger": "type FitFormRuleTrigger = 'change' | 'blur'",
+        "FitFormRuleType": "type FitFormRuleType = | 'string' | 'number' | 'boolean' | 'integer' | 'float' | 'array' | 'object' | 'date' | 'url' | 'email' | 'regexp' | 'method'",
+        "FitFormStatus": "type FitFormStatus = 'error' | 'success' | 'warning'",
+        "FitGridBreakpoint": "type FitGridBreakpoint = 'sm' | 'md' | 'lg' | 'xl'",
+        "FitGridCols": "type FitGridCols = FitGridResponsive<number>",
+        "FitGridGap": "type FitGridGap = FitSize | number",
+        "FitGridItemProps": "interface FitGridItemProps { offset?: FitGridOffset; span?: FitGridSpan }",
+        "FitGridOffset": "type FitGridOffset = FitGridResponsive<number>",
+        "FitGridProps": "interface FitGridProps { cols?: FitGridCols; columnGap?: FitGridGap; gap?: FitGridGap; rowGap?: FitGridGap }",
+        "FitGridResponsive": "type FitGridResponsive<T> = T | Partial<Record<FitGridResponsiveKey, T>>",
+        "FitGridResponsiveKey": "type FitGridResponsiveKey = 'base' | FitGridBreakpoint",
+        "FitGridSpan": "type FitGridSpan = FitGridResponsive<number>",
+        "FitIconData": "interface FitIconData { body: string; viewBox: string }",
+        "FitIconProps": "interface FitIconProps { icon?: FitIconData; label?: string; name?: string; size?: FitIconSize }",
+        "FitIconSize": "type FitIconSize = 14 | 16 | 20 | 24",
+        "FitInputLocaleMessages": "interface FitInputLocaleMessages { clear: string; hidePassword: string; showPassword: string }",
+        "FitInputNumberLocaleMessages": "interface FitInputNumberLocaleMessages { decrease: string; increase: string }",
+        "FitInputNumberProps": "interface FitInputNumberProps { controls?: boolean; controlsPosition?: 'right'; disabled?: boolean; id?: string; label?: string; max?: number; min?: number; modelValue?: number | null; name?: string; placeholder?: string; precision?: number; readonly?: boolean; size?: FitSize; status?: FitFormStatus; step?: number; stepStrictly?: boolean; validateEvent?: boolean; valueOnClear?: number | null | 'min' | 'max' }",
+        "FitInputProps": "interface FitInputProps { autofocus?: boolean; clearable?: boolean; describedBy?: string; disabled?: boolean; formatter?: (value: string) => string; id?: string; inputStyle?: Record<string, string>; label?: string; maxlength?: number | string; minlength?: number | string; modelValue?: string; name?: string; parser?: (value: string) => string; placeholder?: string; prefixIcon?: FitIconData; readonly?: boolean; required?: boolean; showPassword?: boolean; showWordLimit?: boolean; size?: FitSize; status?: FitFormStatus; suffixIcon?: FitIconData; tabindex?: number | string; type?: FitInputType; validateEvent?: boolean }",
+        "FitInputType": "type FitInputType = 'text' | 'password' | 'number' | 'email' | 'url' | 'tel' | 'search'",
+        "FitLoadingLocaleMessages": "interface FitLoadingLocaleMessages { text: string }",
+        "FitLoadingProps": "interface FitLoadingProps { fullscreen?: boolean; loading?: boolean; lock?: boolean; size?: FitLoadingSize; text?: string; type?: FitLoadingType }",
+        "FitLoadingSize": "type FitLoadingSize = 'sm' | 'md' | 'lg'",
+        "FitLoadingType": "type FitLoadingType = 'spin' | 'pulse' | 'dots'",
+        "FitLocale": "type FitLocale = 'zh-CN' | 'en-US'",
+        "FitLocaleContext": "interface FitLocaleContext { locale: ComputedRef<FitLocale>; messages: ComputedRef<FitLocaleMessages> }",
+        "FitLocaleMessages": "interface FitLocaleMessages { alert: FitAlertLocaleMessages; breadcrumb: FitBreadcrumbLocaleMessages; codeBlock: FitCodeBlockLocaleMessages; datePicker: FitDatePickerLocaleMessages; dateRangePicker: FitDateRangePickerLocaleMessages; dialog: FitDialogLocaleMessages; drawer: FitDrawerLocaleMessages; empty: FitEmptyLocaleMessages; form: FitFormLocaleMessages; input: FitInputLocaleMessages; inputNumber: FitInputNumberLocaleMessages; loading: FitLoadingLocaleMessages; menu: FitMenuLocaleMessages; message: FitMessageLocaleMessages; notification: FitNotificationLocaleMessages; pagination: FitPaginationLocaleMessages; progress: FitProgressLocaleMessages; select: FitSelectLocaleMessages; table: FitTableLocaleMessages; tabs: FitTabsLocaleMessages; tag: FitTagLocaleMessages; timePicker: FitTimePickerLocaleMessages; upload: FitUploadLocaleMessages }",
+        "FitMenuItemData": "interface FitMenuItemData { children?: FitMenuItemData[]; disabled?: boolean; icon?: FitIconData; key: string; label?: string }",
+        "FitMenuItemProps": "interface FitMenuItemProps { disabled?: boolean; icon?: FitIconData; index: string; label?: string }",
+        "FitMenuLocaleMessages": "interface FitMenuLocaleMessages { ariaLabel: string }",
+        "FitMenuMode": "type FitMenuMode = 'vertical' | 'horizontal'",
+        "FitMenuProps": "interface FitMenuProps { ariaLabel?: string; collapse?: boolean; defaultOpeneds?: string[]; items?: FitMenuItemData[]; menuTrigger?: FitMenuTrigger; mode?: FitMenuMode; modelValue?: string; uniqueOpened?: boolean }",
+        "FitMenuTrigger": "type FitMenuTrigger = 'click' | 'hover'",
+        "FitMessageHandle": "interface FitMessageHandle { close(): void }",
+        "FitMessageItem": "interface FitMessageItem { content: string; count: number; duration: number; id: number; onClose?: () => void; showClose: boolean; type: FitMessageType }",
+        "FitMessageLocaleMessages": "interface FitMessageLocaleMessages { close: string }",
+        "FitMessageOptions": "interface FitMessageOptions { content: string; duration?: number; grouping?: boolean; onClose?: () => void; showClose?: boolean; type?: FitMessageType }",
+        "FitMessageParams": "type FitMessageParams = string | FitMessageOptions",
+        "FitMessageProps": "interface FitMessageProps { content?: string; count?: number; showClose?: boolean; type?: FitMessageType }",
+        "FitMessageType": "type FitMessageType = 'success' | 'warning' | 'danger' | 'info'",
+        "FitNotificationHandle": "interface FitNotificationHandle { close(): void }",
+        "FitNotificationItem": "interface FitNotificationItem { content: string; count: number; duration: number; id: number; onClick?: () => void; onClose?: () => void; position: FitNotificationPosition; showClose: boolean; title?: string; type: FitNotificationType }",
+        "FitNotificationLocaleMessages": "interface FitNotificationLocaleMessages { close: string }",
+        "FitNotificationOptions": "interface FitNotificationOptions { content: string; duration?: number; grouping?: boolean; onClick?: () => void; onClose?: () => void; position?: FitNotificationPosition; showClose?: boolean; title?: string; type?: FitNotificationType }",
+        "FitNotificationParams": "type FitNotificationParams = string | FitNotificationOptions",
+        "FitNotificationPosition": "type FitNotificationPosition = 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left'",
+        "FitNotificationProps": "interface FitNotificationProps { content?: string; count?: number; showClose?: boolean; title?: string; type?: FitNotificationType }",
+        "FitNotificationType": "type FitNotificationType = 'success' | 'warning' | 'danger' | 'info'",
+        "FitPaginationEmits": "interface FitPaginationEmits { (e: 'current-change', page: number): void; (e: 'next-click', page: number): void; (e: 'prev-click', page: number): void; (e: 'size-change', currentPage: number, pageSize: number): void }",
+        "FitPaginationExpose": "interface FitPaginationExpose { handleNext: () => void; handlePrev: () => void }",
+        "FitPaginationLayoutItem": "type FitPaginationLayoutItem = 'prev' | 'pager' | 'next' | 'jumper' | 'sizes' | 'total'",
+        "FitPaginationLocaleMessages": "interface FitPaginationLocaleMessages { ariaLabel: string; jumperLabel: string; jumperPrefix: string; jumperSuffix: string; next: string; page: (page: number) => string; prev: string; sizeOption: (size: number) => string; sizesLabel: string; total: (total: number) => string }",
+        "FitPaginationProps": "interface FitPaginationProps { ariaLabel?: string; background?: boolean; disabled?: boolean; hideOnSinglePage?: boolean; layout?: FitPaginationLayoutItem[]; nextText?: string; pageCount?: number; pageSizeOptions?: number[]; pagerCount?: number; prevText?: string; size?: FitSize; total?: number }",
+        "FitPlacement": "type FitPlacement = | 'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end' | 'left' | 'left-start' | 'left-end' | 'right' | 'right-start' | 'right-end'",
+        "FitPopoverCloseReason": "type FitPopoverCloseReason = 'outside' | 'escape' | 'trigger'",
+        "FitPopoverProps": "interface FitPopoverProps { content?: string; delay?: number; disabled?: boolean; hideDelay?: number; offset?: number; placement?: FitPlacement; showArrow?: boolean; teleport?: boolean; title?: string; trigger?: FitPopoverTrigger; width?: number | string }",
+        "FitPopoverTrigger": "type FitPopoverTrigger = 'click' | 'hover' | 'focus' | 'manual'",
+        "FitProgressLocaleMessages": "interface FitProgressLocaleMessages { ariaLabel: string }",
+        "FitProgressProps": "interface FitProgressProps { ariaLabel?: string; backgroundColor?: string; color?: string | string[]; duration?: number; format?: (percentage: number) => string; indeterminate?: boolean; percentage?: number; showText?: boolean; status?: FitProgressStatus; striped?: boolean; stripedFlow?: boolean; strokeWidth?: number; textInside?: boolean; type?: FitProgressType; width?: number }",
+        "FitProgressStatus": "type FitProgressStatus = 'success' | 'warning' | 'exception'",
+        "FitProgressType": "type FitProgressType = 'line' | 'circle' | 'dashboard'",
+        "FitRadioGroupProps": "interface FitRadioGroupProps { disabled?: boolean; modelValue?: FitRadioValue; name?: string; size?: FitSize }",
+        "FitRadioProps": "interface FitRadioProps { disabled?: boolean; label?: string; modelValue?: FitRadioValue; name?: string; readonly?: boolean; size?: FitSize; status?: FitFormStatus; value: FitRadioValue }",
+        "FitRadioValue": "type FitRadioValue = string | number | boolean",
+        "FitResolvedTheme": "type FitResolvedTheme = 'light' | 'dark'",
+        "FitResolverResult": "interface FitResolverResult { from: string; name: string }",
+        "FitResultProps": "interface FitResultProps { icon?: FitIconData; status?: 'success' | 'warning' | 'danger' | 'info'; subTitle?: string; title?: string }",
+        "FitSelectLocaleMessages": "interface FitSelectLocaleMessages { clear: string; error: string; hiddenTags: (count: number, labels: string) => string; loading: string; noData: string; noMatch: string; placeholder: string; removeTag: (label: string) => string; retry: string }",
+        "FitSelectOption": "interface FitSelectOption { children?: FitSelectOption[]; disabled?: boolean; label: string; value: string | number }",
+        "FitSelectProps": "interface FitSelectProps { clearable?: boolean; describedBy?: string; disabled?: boolean; error?: boolean; errorText?: string; filterMethod?: (query: string, option: FitSelectOption) => boolean; filterable?: boolean; id?: string; label?: string; loading?: boolean; maxTagCount?: number; modelValue?: FitSelectValue; multiple?: boolean; multipleLimit?: number; name?: string; noDataText?: string; noMatchText?: string; optionHeight?: number; options?: FitSelectOption[]; placeholder?: string; placement?: FitPlacement; readonly?: boolean; remote?: boolean; required?: boolean; size?: FitSize; status?: FitFormStatus; teleport?: boolean; validateEvent?: boolean; virtual?: boolean }",
+        "FitSelectValue": "type FitSelectValue = string | number | (string | number)[]",
+        "FitSize": "type FitSize = 'sm' | 'md' | 'lg'",
+        "FitSkeletonItemProps": "interface FitSkeletonItemProps { height?: number | string; variant?: FitSkeletonItemVariant; width?: number | string }",
+        "FitSkeletonItemVariant": "type FitSkeletonItemVariant = | 'text' | 'image' | 'circle' | 'rect' | 'button' | 'p' | 'h1' | 'h3' | 'caption'",
+        "FitSkeletonProps": "interface FitSkeletonProps { active?: boolean; animated?: boolean; avatar?: boolean; loading?: boolean; paragraph?: boolean; rows?: number; throttle?: number; title?: boolean; type?: 'text' | 'image' | 'custom' }",
+        "FitSpaceAlign": "type FitSpaceAlign = 'start' | 'center' | 'end' | 'baseline' | 'stretch'",
+        "FitSpaceDirection": "type FitSpaceDirection = 'horizontal' | 'vertical'",
+        "FitSpaceJustify": "type FitSpaceJustify = 'start' | 'center' | 'end' | 'between' | 'around' | 'evenly'",
+        "FitSpaceProps": "interface FitSpaceProps { align?: FitSpaceAlign; block?: boolean; direction?: FitSpaceDirection; justify?: FitSpaceJustify; size?: FitSpaceSize; split?: string; wrap?: boolean }",
+        "FitSpaceSize": "type FitSpaceSize = FitSize | number",
+        "FitSubMenuProps": "type FitSubMenuProps = FitMenuItemProps",
+        "FitSwitchProps": "interface FitSwitchProps { activeText?: string; activeValue?: FitSwitchValue; beforeChange?: () => boolean | Promise<boolean>; disabled?: boolean; inactiveText?: string; inactiveValue?: FitSwitchValue; loading?: boolean; modelValue?: FitSwitchValue; readonly?: boolean; size?: FitSize; status?: FitFormStatus }",
+        "FitSwitchValue": "type FitSwitchValue = boolean | string | number",
+        "FitTabItem": "interface FitTabItem { closable?: boolean; disabled?: boolean; label: string; lazy?: boolean; name: FitTabName }",
+        "FitTabName": "type FitTabName = string | number",
+        "FitTabPaneProps": "interface FitTabPaneProps { closable?: boolean; disabled?: boolean; label: string; lazy?: boolean; name?: FitTabName }",
+        "FitTableAlign": "type FitTableAlign = 'left' | 'center' | 'right'",
+        "FitTableColumn": "interface FitTableColumn<Row = FitTableRow> { align?: FitTableAlign; cellClassName?: string; className?: string; fixed?: FitTableFixed; headerClassName?: string; hidden?: boolean; index?: number | ((index: number) => number); key: keyof Row & string; label?: string; minWidth?: string | number; multiple?: boolean; resizable?: boolean; selectable?: (row: Row, index: number) => boolean; sortable?: boolean; type?: 'default' | 'selection' | 'index' | 'expand'; width?: string | number }",
+        "FitTableColumnResizePayload": "interface FitTableColumnResizePayload { key: string; width: number }",
+        "FitTableEmits": "interface FitTableEmits<Row = FitTableRow> { (e: 'cell-click', row: Row, column: FitTableColumn<Row>, value: unknown, event: MouseEvent): void; (e: 'column-resize', payload: FitTableColumnResizePayload): void; (e: 'expand-change', expandedRowKeys: (string | number)[], row: Row, expanded: boolean): void; (e: 'header-click', column: FitTableColumn<Row>, event: MouseEvent): void; (e: 'row-click', row: Row, index: number): void; (e: 'row-contextmenu', row: Row, column: FitTableColumn<Row>, event: MouseEvent): void; (e: 'row-dblclick', row: Row, index: number): void; (e: 'select', selection: Row[], row: Row): void; (e: 'select-all', selection: Row[]): void; (e: 'selection-change', selection: Row[]): void; (e: 'sort', prop: string, order: FitTableSortOrder): void; (e: 'sort-change', state: FitTableSortState | null): void; (e: 'update:expandedRowKeys', keys: (string | number)[]): void; (e: 'update:selectedRowKeys', keys: (string | number)[]): void }",
+        "FitTableEnhancement": "interface FitTableEnhancement { expandedRowKeys?: (string | number)[]; remoteSort?: boolean; rowHeight?: number; selectedRowKeys?: (string | number)[]; virtual?: boolean }",
+        "FitTableExpose": "interface FitTableExpose<Row = FitTableRow> { clearSelection: () => void; clearSort: () => void; setColumnOrder: (keys: string[]) => void; setColumnVisible: (key: string, visible: boolean) => void; setCurrentRow: (row: Row | null) => void; sort: (prop: string, order: FitTableSortOrder) => void; toggleAllSelection: () => void; toggleRowSelection: (row: Row, selected?: boolean) => void }",
+        "FitTableFixed": "type FitTableFixed = 'left' | 'right'",
+        "FitTableLocaleMessages": "interface FitTableLocaleMessages { collapseRow: (index: number) => string; empty: string; expandRow: (index: number) => string; resizeColumn: (label: string) => string; selectAll: string; selectRow: (index: number) => string; sortBy: (label: string) => string; sum: string }",
+        "FitTableProps": "interface FitTableProps<Row = FitTableRow> extends FitTableEnhancement { border?: boolean; columns?: FitTableColumn<Row>[]; currentRowKey?: string | number; data?: Row[]; defaultExpandedRowKeys?: (string | number)[]; defaultSort?: FitTableSortState; emptyText?: string; fit?: boolean; height?: string | number; highlightCurrentRow?: boolean; loading?: boolean; loadingText?: string; maxHeight?: string | number; rowClassName?: string | ((data: { row: Row; rowIndex: number }) => string); rowExpandable?: (row: Row) => boolean; rowKey?: string; rowStyle?: | Record<string, string | number> | ((data: { row: Row; rowIndex: number }) => Record<string, string | number>); showHeader?: boolean; showSummary?: boolean; size?: FitSize; spanMethod?: (data: { row: Row; column: FitTableColumn<Row>; rowIndex: number; columnIndex: number }) => FitTableSpan | undefined | null; stripe?: boolean; sumText?: string; summaryMethod?: (data: { columns: FitTableColumn<Row>[]; data: Row[] }) => (string | number)[]; tree?: FitTableTreeConfig<Row> }",
+        "FitTableRow": "type FitTableRow = Record<string, unknown>",
+        "FitTableSortOrder": "type FitTableSortOrder = 'ascending' | 'descending'",
+        "FitTableSortState": "interface FitTableSortState { order: FitTableSortOrder; prop: string }",
+        "FitTableSpan": "type FitTableSpan = [number, number] | { rowspan: number; colspan: number }",
+        "FitTableTreeConfig": "interface FitTableTreeConfig<Row = FitTableRow> { childrenKey?: string; hasChildrenKey?: string; lazy?: boolean; load?: (row: Row) => Promise<Row[]> | Row[] }",
+        "FitTabsLocaleMessages": "interface FitTabsLocaleMessages { add: string; ariaLabel: string }",
+        "FitTabsProps": "interface FitTabsProps { addable?: boolean; ariaLabel?: string; beforeLeave?: (newName: FitTabName, oldName: FitTabName) => boolean | Promise<boolean>; closable?: boolean; editable?: boolean; modelValue?: FitTabName; scrollable?: boolean; stretch?: boolean; tabs?: FitTabItem[]; type?: FitTabsType }",
+        "FitTabsType": "type FitTabsType = 'line' | 'card'",
+        "FitTagLocaleMessages": "interface FitTagLocaleMessages { close: string }",
+        "FitTagProps": "interface FitTagProps { closable?: boolean; color?: FitColor; customColor?: string; disabled?: boolean; hit?: boolean; label?: string; round?: boolean; size?: FitSize; variant?: FitVariant }",
+        "FitTeleportProps": "interface FitTeleportProps { 'data-fit-theme': FitResolvedTheme; style?: Record<string, string> }",
+        "FitTextareaAutosize": "interface FitTextareaAutosize { maxRows?: number; minRows?: number }",
+        "FitTextareaProps": "interface FitTextareaProps { autofocus?: boolean; autosize?: boolean | FitTextareaAutosize; describedBy?: string; disabled?: boolean; form?: string; id?: string; label?: string; maxlength?: number; minlength?: number; modelValue?: string; name?: string; placeholder?: string; readonly?: boolean; resize?: FitTextareaResize; rows?: number; showWordLimit?: boolean; size?: FitSize; status?: FitFormStatus; validateEvent?: boolean }",
+        "FitTextareaResize": "type FitTextareaResize = 'none' | 'both' | 'horizontal' | 'vertical'",
+        "FitThemeMode": "type FitThemeMode = 'light' | 'dark' | 'system'",
+        "FitTimePickerLocaleMessages": "interface FitTimePickerLocaleMessages { clear: string; dialogLabel: string; hourLabel: string; minuteLabel: string; placeholder: string; secondLabel: string }",
+        "FitTimePickerProps": "interface FitTimePickerProps { clearable?: boolean; describedBy?: string; disabled?: boolean; disabledTime?: (time: string) => boolean; id?: string; label?: string; max?: string; min?: string; name?: string; placeholder?: string; placement?: FitPlacement; readonly?: boolean; required?: boolean; size?: FitSize; status?: FitFormStatus; step?: number; teleport?: boolean; validateEvent?: boolean }",
+        "FitTimeValue": "type FitTimeValue = string | null",
+        "FitTooltipCloseReason": "type FitTooltipCloseReason = 'escape' | 'leave' | 'blur'",
+        "FitTooltipProps": "interface FitTooltipProps { content?: string; delay?: number; disabled?: boolean; hideDelay?: number; offset?: number; placement?: FitPlacement; teleport?: boolean; trigger?: FitTooltipTrigger }",
+        "FitTooltipTrigger": "type FitTooltipTrigger = 'hover' | 'focus' | 'manual'",
+        "FitUploadFile": "interface FitUploadFile { id: string; name: string; progress: number; raw?: File; size: number; status: FitUploadStatus; url?: string }",
+        "FitUploadLocaleMessages": "interface FitUploadLocaleMessages { ariaLabel: string; cancel: (name: string) => string; cancelled: string; dropHint: string; dropText: string; error: string; progressLabel: (name: string) => string; ready: string; remove: (name: string) => string; retry: (name: string) => string; selectFile: string; success: string; uploading: string }",
+        "FitUploadProgressHandler": "type FitUploadProgressHandler = (percent: number) => void",
+        "FitUploadProps": "interface FitUploadProps { accept?: string; autoUpload?: boolean; describedBy?: string; disabled?: boolean; drag?: boolean; id?: string; label?: string; maxCount?: number; maxSize?: number; multiple?: boolean; name?: string; readonly?: boolean; required?: boolean; size?: FitSize; status?: FitFormStatus; tip?: string; upload?: FitUploadRequest; validateEvent?: boolean }",
+        "FitUploadRejectReason": "type FitUploadRejectReason = 'type' | 'size' | 'count' | 'duplicate'",
+        "FitUploadRejectedFile": "interface FitUploadRejectedFile { name: string; reason: FitUploadRejectReason; size: number }",
+        "FitUploadRequest": "type FitUploadRequest = ( file: FitUploadFile, signal: AbortSignal, onProgress: FitUploadProgressHandler, ) => Promise<{ url?: string } | void>",
+        "FitUploadStatus": "type FitUploadStatus = 'ready' | 'uploading' | 'success' | 'error' | 'cancelled'",
+        "FitVariant": "type FitVariant = 'solid' | 'outline' | 'soft' | 'ghost' | 'text'",
+        "UseMessageReturn": "interface UseMessageReturn { closeAll(): void; danger(params: FitMessageParams): FitMessageHandle; info(params: FitMessageParams): FitMessageHandle; message(params: FitMessageParams): FitMessageHandle; success(params: FitMessageParams): FitMessageHandle; warning(params: FitMessageParams): FitMessageHandle }",
+        "UseNotificationReturn": "interface UseNotificationReturn { closeAll(): void; danger(params: FitNotificationParams): FitNotificationHandle; info(params: FitNotificationParams): FitNotificationHandle; notification(params: FitNotificationParams): FitNotificationHandle; success(params: FitNotificationParams): FitNotificationHandle; warning(params: FitNotificationParams): FitNotificationHandle }"
+      },
+      "components": {
+        "FitAlert": {
+          "subpath": "./alert",
+          "props": [
+            {
+              "name": "closable",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "description",
+              "type": "string",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "icon",
+              "type": "FitIconData",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "showIcon",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "type",
+              "type": "'success' | 'warning' | 'danger' | 'info'",
+              "required": false,
+              "default": "'info'"
+            }
+          ],
+          "events": [
+            {
+              "name": "close",
+              "payload": ""
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "props": ""
+            },
+            {
+              "name": "icon",
+              "props": ""
+            },
+            {
+              "name": "title",
+              "props": ""
+            }
+          ],
+          "exposes": []
+        },
+        "FitAvatar": {
+          "subpath": "./avatar",
+          "props": [
+            {
+              "name": "alt",
+              "type": "string",
+              "required": false,
+              "default": "''"
+            },
+            {
+              "name": "fit",
+              "type": "'fill' | 'contain' | 'cover' | 'none' | 'scale-down'",
+              "required": false,
+              "default": "'cover'"
+            },
+            {
+              "name": "icon",
+              "type": "FitIconData",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "shape",
+              "type": "'circle' | 'square'",
+              "required": false,
+              "default": "'circle'"
+            },
+            {
+              "name": "size",
+              "type": "FitSize | number",
+              "required": false,
+              "default": "md"
+            },
+            {
+              "name": "src",
+              "type": "string",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "srcSet",
+              "type": "string",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "text",
+              "type": "string",
+              "required": false,
+              "default": null
+            }
+          ],
+          "events": [
+            {
+              "name": "click",
+              "payload": "event: MouseEvent"
+            },
+            {
+              "name": "error",
+              "payload": "event: Event"
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "props": ""
+            }
+          ],
+          "exposes": []
+        },
+        "FitBadge": {
+          "subpath": "./badge",
+          "props": [
+            {
+              "name": "color",
+              "type": "FitColor",
+              "required": false,
+              "default": "'danger'"
+            },
+            {
+              "name": "hidden",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "isDot",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "max",
+              "type": "number",
+              "required": false,
+              "default": "99"
+            },
+            {
+              "name": "value",
+              "type": "number | string",
+              "required": false,
+              "default": null
+            }
+          ],
+          "events": [
+            {
+              "name": "click",
+              "payload": "event: MouseEvent"
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "props": ""
+            }
+          ],
+          "exposes": []
+        },
+        "FitBreadcrumb": {
+          "subpath": "./breadcrumb",
+          "props": [
+            {
+              "name": "ariaLabel",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "items",
+              "type": "FitBreadcrumbItemData[]",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "router",
+              "type": "FitBreadcrumbRouter",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "separator",
+              "type": "string",
+              "required": false,
+              "default": "'/'"
+            }
+          ],
+          "events": [
+            {
+              "name": "click",
+              "payload": "item: FitBreadcrumbItemData, index: number"
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "props": ""
+            },
+            {
+              "name": "item",
+              "props": "index, item"
+            },
+            {
+              "name": "separator",
+              "props": ""
+            }
+          ],
+          "exposes": []
+        },
+        "FitBreadcrumbItem": {
+          "subpath": "./breadcrumb",
+          "props": [
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "href",
+              "type": "string",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "replace",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "to",
+              "type": "string | Record<string, unknown>",
+              "required": false,
+              "default": null
+            }
+          ],
+          "events": [
+            {
+              "name": "click",
+              "payload": "event: MouseEvent"
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "props": ""
+            }
+          ],
+          "exposes": []
+        },
+        "FitButton": {
+          "subpath": "./button",
+          "props": [
+            {
+              "name": "block",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "color",
+              "type": "FitColor",
+              "required": false,
+              "default": "neutral"
+            },
+            {
+              "name": "dashed",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "loading",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "size",
+              "type": "FitSize",
+              "required": false,
+              "default": "md"
+            },
+            {
+              "name": "type",
+              "type": "'button' | 'submit' | 'reset'",
+              "required": false,
+              "default": "'button'"
+            },
+            {
+              "name": "variant",
+              "type": "FitVariant",
+              "required": false,
+              "default": "outline"
+            }
+          ],
+          "events": [
+            {
+              "name": "click",
+              "payload": "event: MouseEvent"
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "props": ""
+            },
+            {
+              "name": "icon",
+              "props": ""
+            }
+          ],
+          "exposes": [
+            {
+              "name": "blur",
+              "signature": "() => ..."
+            },
+            {
+              "name": "focus",
+              "signature": "() => ..."
+            }
+          ]
+        },
+        "FitButtonGroup": {
+          "subpath": "./button",
+          "props": [
+            {
+              "name": "color",
+              "type": "FitColor",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "size",
+              "type": "FitSize",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "variant",
+              "type": "FitVariant",
+              "required": false,
+              "default": null
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "default",
+              "props": ""
+            }
+          ],
+          "exposes": []
+        },
+        "FitCard": {
+          "subpath": "./card",
+          "props": [
+            {
+              "name": "bodyClass",
+              "type": "string",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "bodyStyle",
+              "type": "Record<string, string>",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "header",
+              "type": "string",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "hoverable",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "shadow",
+              "type": "'always' | 'hover' | 'never'",
+              "required": false,
+              "default": "'always'"
+            }
+          ],
+          "events": [
+            {
+              "name": "click",
+              "payload": "event: MouseEvent"
+            }
+          ],
+          "slots": [
+            {
+              "name": "cover",
+              "props": ""
+            },
+            {
+              "name": "default",
+              "props": ""
+            },
+            {
+              "name": "extra",
+              "props": ""
+            },
+            {
+              "name": "footer",
+              "props": ""
+            },
+            {
+              "name": "header",
+              "props": ""
+            }
+          ],
+          "exposes": []
+        },
+        "FitCheckbox": {
+          "subpath": "./checkbox",
+          "props": [
+            {
+              "name": "border",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "falseValue",
+              "type": "FitCheckboxValue",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "indeterminate",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "modelValue",
+              "type": "FitCheckboxValue | FitCheckboxValue[]",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "readonly",
+              "type": "boolean",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "size",
+              "type": "FitSize",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "status",
+              "type": "FitFormStatus",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "trueValue",
+              "type": "FitCheckboxValue",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "value",
+              "type": "FitCheckboxValue",
+              "required": false,
+              "default": "undefined"
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "payload": "value: FitCheckboxValue | FitCheckboxValue[]"
+            },
+            {
+              "name": "update:modelValue",
+              "payload": "value: FitCheckboxValue | FitCheckboxValue[]"
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "props": ""
+            }
+          ],
+          "exposes": [
+            {
+              "name": "blur",
+              "signature": "() => ..."
+            },
+            {
+              "name": "focus",
+              "signature": "() => ..."
+            }
+          ]
+        },
+        "FitCheckboxGroup": {
+          "subpath": "./checkbox",
+          "props": [
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "max",
+              "type": "number",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "min",
+              "type": "number",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "modelValue",
+              "type": "FitCheckboxValue[]",
+              "required": false,
+              "default": "[]"
+            },
+            {
+              "name": "size",
+              "type": "FitSize",
+              "required": false,
+              "default": null
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "payload": "value: FitCheckboxValue[]"
+            },
+            {
+              "name": "update:modelValue",
+              "payload": "value: FitCheckboxValue[]"
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "props": ""
+            }
+          ],
+          "exposes": []
+        },
+        "FitCodeBlock": {
+          "subpath": "./code-block",
+          "props": [
+            {
+              "name": "code",
+              "type": "string",
+              "required": false,
+              "default": "''"
+            },
+            {
+              "name": "language",
+              "type": "FitCodeLanguage",
+              "required": false,
+              "default": "'js'"
+            },
+            {
+              "name": "lineNumbers",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            }
+          ],
+          "events": [],
+          "slots": [],
+          "exposes": []
+        },
+        "FitConfigProvider": {
+          "subpath": "./config-provider",
+          "props": [
+            {
+              "name": "locale",
+              "type": "string",
+              "required": false,
+              "default": "zh-CN"
+            },
+            {
+              "name": "primaryColor",
+              "type": "string",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "size",
+              "type": "FitSize",
+              "required": false,
+              "default": "md"
+            },
+            {
+              "name": "storageKey",
+              "type": "string",
+              "required": false,
+              "default": "fit-theme"
+            },
+            {
+              "name": "theme",
+              "type": "FitThemeMode",
+              "required": false,
+              "default": null
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "default",
+              "props": ""
+            }
+          ],
+          "exposes": [
+            {
+              "name": "teleportProps",
+              "signature": "ComputedRef<FitTeleportProps>"
+            }
+          ]
+        },
+        "FitDatePicker": {
+          "subpath": "./date-picker",
+          "props": [
+            {
+              "name": "clearable",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "describedBy",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "disabledDate",
+              "type": "(date: string) => boolean",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "id",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "max",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "min",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "modelValue",
+              "type": "FitDateValue",
+              "required": false,
+              "default": "null"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "open",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "placeholder",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "placement",
+              "type": "FitPlacement",
+              "required": false,
+              "default": "'bottom-start'"
+            },
+            {
+              "name": "presets",
+              "type": "FitDatePreset[]",
+              "required": false,
+              "default": "[]"
+            },
+            {
+              "name": "readonly",
+              "type": "boolean",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "required",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "size",
+              "type": "FitSize",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "status",
+              "type": "FitFormStatus",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "teleport",
+              "type": "boolean",
+              "required": false,
+              "default": "true"
+            },
+            {
+              "name": "validateEvent",
+              "type": "boolean",
+              "required": false,
+              "default": "true"
+            }
+          ],
+          "events": [
+            {
+              "name": "blur",
+              "payload": "event: FocusEvent"
+            },
+            {
+              "name": "change",
+              "payload": "value: FitDateValue"
+            },
+            {
+              "name": "clear",
+              "payload": ""
+            },
+            {
+              "name": "focus",
+              "payload": "event: FocusEvent"
+            },
+            {
+              "name": "update:modelValue",
+              "payload": "value: FitDateValue"
+            },
+            {
+              "name": "update:open",
+              "payload": "value: boolean"
+            }
+          ],
+          "slots": [],
+          "exposes": [
+            {
+              "name": "blur",
+              "signature": "() => ..."
+            },
+            {
+              "name": "clear",
+              "signature": "() => void"
+            },
+            {
+              "name": "close",
+              "signature": "() => ..."
+            },
+            {
+              "name": "focus",
+              "signature": "() => ..."
+            },
+            {
+              "name": "open",
+              "signature": "() => ..."
+            }
+          ]
+        },
+        "FitDateRangePicker": {
+          "subpath": "./date-range-picker",
+          "props": [
+            {
+              "name": "clearable",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "describedBy",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "disabledDate",
+              "type": "(date: string) => boolean",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "id",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "max",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "min",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "modelValue",
+              "type": "FitDateRangeValue",
+              "required": false,
+              "default": "null"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "open",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "placeholder",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "placement",
+              "type": "FitPlacement",
+              "required": false,
+              "default": "'bottom-start'"
+            },
+            {
+              "name": "presets",
+              "type": "FitDateRangePreset[]",
+              "required": false,
+              "default": "[]"
+            },
+            {
+              "name": "readonly",
+              "type": "boolean",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "required",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "size",
+              "type": "FitSize",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "status",
+              "type": "FitFormStatus",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "teleport",
+              "type": "boolean",
+              "required": false,
+              "default": "true"
+            },
+            {
+              "name": "validateEvent",
+              "type": "boolean",
+              "required": false,
+              "default": "true"
+            }
+          ],
+          "events": [
+            {
+              "name": "blur",
+              "payload": "event: FocusEvent"
+            },
+            {
+              "name": "change",
+              "payload": "value: FitDateRangeValue"
+            },
+            {
+              "name": "clear",
+              "payload": ""
+            },
+            {
+              "name": "focus",
+              "payload": "event: FocusEvent"
+            },
+            {
+              "name": "update:modelValue",
+              "payload": "value: FitDateRangeValue"
+            },
+            {
+              "name": "update:open",
+              "payload": "value: boolean"
+            }
+          ],
+          "slots": [],
+          "exposes": [
+            {
+              "name": "blur",
+              "signature": "() => ..."
+            },
+            {
+              "name": "clear",
+              "signature": "() => void"
+            },
+            {
+              "name": "close",
+              "signature": "() => ..."
+            },
+            {
+              "name": "focus",
+              "signature": "() => ..."
+            },
+            {
+              "name": "open",
+              "signature": "() => ..."
+            }
+          ]
+        },
+        "FitDialog": {
+          "subpath": "./dialog",
+          "props": [
+            {
+              "name": "beforeClose",
+              "type": "() => boolean | Promise<boolean>",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "cancelText",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "center",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "closable",
+              "type": "boolean",
+              "required": false,
+              "default": "true"
+            },
+            {
+              "name": "closeOnClickOverlay",
+              "type": "boolean",
+              "required": false,
+              "default": "true"
+            },
+            {
+              "name": "closeOnPressEscape",
+              "type": "boolean",
+              "required": false,
+              "default": "true"
+            },
+            {
+              "name": "confirmText",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "destroyOnClose",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "draggable",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "fullscreen",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "lockScroll",
+              "type": "boolean",
+              "required": false,
+              "default": "true"
+            },
+            {
+              "name": "open",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "showFooter",
+              "type": "boolean",
+              "required": false,
+              "default": "true"
+            },
+            {
+              "name": "showHeader",
+              "type": "boolean",
+              "required": false,
+              "default": "true"
+            },
+            {
+              "name": "teleport",
+              "type": "boolean",
+              "required": false,
+              "default": "true"
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "top",
+              "type": "string",
+              "required": false,
+              "default": "'15vh'"
+            },
+            {
+              "name": "width",
+              "type": "string | number",
+              "required": false,
+              "default": "undefined"
+            }
+          ],
+          "events": [
+            {
+              "name": "cancel",
+              "payload": ""
+            },
+            {
+              "name": "close",
+              "payload": "reason: FitDialogCloseReason"
+            },
+            {
+              "name": "confirm",
+              "payload": ""
+            },
+            {
+              "name": "open",
+              "payload": ""
+            },
+            {
+              "name": "update:open",
+              "payload": "value: boolean"
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "props": ""
+            },
+            {
+              "name": "footer",
+              "props": ""
+            },
+            {
+              "name": "header",
+              "props": ""
+            },
+            {
+              "name": "title",
+              "props": ""
+            }
+          ],
+          "exposes": []
+        },
+        "FitDivider": {
+          "subpath": "./divider",
+          "props": [
+            {
+              "name": "contentPosition",
+              "type": "'left' | 'center' | 'right'",
+              "required": false,
+              "default": "'center'"
+            },
+            {
+              "name": "direction",
+              "type": "'horizontal' | 'vertical'",
+              "required": false,
+              "default": "'horizontal'"
+            },
+            {
+              "name": "lineStyle",
+              "type": "'solid' | 'dashed' | 'dotted'",
+              "required": false,
+              "default": "'solid'"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "default",
+              "props": ""
+            }
+          ],
+          "exposes": []
+        },
+        "FitDrawer": {
+          "subpath": "./drawer",
+          "props": [
+            {
+              "name": "beforeClose",
+              "type": "() => boolean | Promise<boolean>",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "closable",
+              "type": "boolean",
+              "required": false,
+              "default": "true"
+            },
+            {
+              "name": "closeOnPressEscape",
+              "type": "boolean",
+              "required": false,
+              "default": "true"
+            },
+            {
+              "name": "destroyOnClose",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "lockScroll",
+              "type": "boolean",
+              "required": false,
+              "default": "true"
+            },
+            {
+              "name": "mask",
+              "type": "boolean",
+              "required": false,
+              "default": "true"
+            },
+            {
+              "name": "maskClosable",
+              "type": "boolean",
+              "required": false,
+              "default": "true"
+            },
+            {
+              "name": "open",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "position",
+              "type": "FitDrawerPosition",
+              "required": false,
+              "default": "'right'"
+            },
+            {
+              "name": "showFooter",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "size",
+              "type": "FitDrawerSize",
+              "required": false,
+              "default": "'md'"
+            },
+            {
+              "name": "teleport",
+              "type": "boolean",
+              "required": false,
+              "default": "true"
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            }
+          ],
+          "events": [
+            {
+              "name": "close",
+              "payload": "reason: FitDrawerCloseReason"
+            },
+            {
+              "name": "open",
+              "payload": ""
+            },
+            {
+              "name": "update:open",
+              "payload": "value: boolean"
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "props": ""
+            },
+            {
+              "name": "footer",
+              "props": ""
+            },
+            {
+              "name": "header",
+              "props": ""
+            }
+          ],
+          "exposes": []
+        },
+        "FitDropdown": {
+          "subpath": "./dropdown",
+          "props": [
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "hideOnClick",
+              "type": "boolean",
+              "required": false,
+              "default": "true"
+            },
+            {
+              "name": "offset",
+              "type": "number",
+              "required": false,
+              "default": "4"
+            },
+            {
+              "name": "open",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "placement",
+              "type": "FitPlacement",
+              "required": false,
+              "default": "'bottom-start'"
+            },
+            {
+              "name": "teleport",
+              "type": "boolean",
+              "required": false,
+              "default": "true"
+            },
+            {
+              "name": "trigger",
+              "type": "FitDropdownTrigger",
+              "required": false,
+              "default": "'click'"
+            }
+          ],
+          "events": [
+            {
+              "name": "close",
+              "payload": "reason: FitDropdownCloseReason"
+            },
+            {
+              "name": "command",
+              "payload": "value: string | number"
+            },
+            {
+              "name": "open",
+              "payload": ""
+            },
+            {
+              "name": "update:open",
+              "payload": "value: boolean"
+            }
+          ],
+          "slots": [
+            {
+              "name": "menu",
+              "props": ""
+            },
+            {
+              "name": "trigger",
+              "props": ""
+            }
+          ],
+          "exposes": []
+        },
+        "FitDropdownItem": {
+          "subpath": "./dropdown",
+          "props": [
+            {
+              "name": "command",
+              "type": "string | number",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "divided",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "default",
+              "props": ""
+            }
+          ],
+          "exposes": []
+        },
+        "FitDropdownMenu": {
+          "subpath": "./dropdown",
+          "props": [],
+          "events": [],
+          "slots": [
+            {
+              "name": "default",
+              "props": ""
+            }
+          ],
+          "exposes": []
+        },
+        "FitEmpty": {
+          "subpath": "./empty",
+          "props": [
+            {
+              "name": "description",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "image",
+              "type": "string",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "imageSize",
+              "type": "number",
+              "required": false,
+              "default": "96"
+            }
+          ],
+          "events": [
+            {
+              "name": "click",
+              "payload": "event: MouseEvent"
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "props": ""
+            },
+            {
+              "name": "description",
+              "props": ""
+            },
+            {
+              "name": "image",
+              "props": ""
+            }
+          ],
+          "exposes": []
+        },
+        "FitForm": {
+          "subpath": "./form",
+          "props": [
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "hideRequiredAsterisk",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "inline",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "labelPosition",
+              "type": "'right' | 'left' | 'top'",
+              "required": false,
+              "default": "'right'"
+            },
+            {
+              "name": "labelSuffix",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "labelWidth",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "model",
+              "type": "Record<string, unknown>",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "readonly",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "rules",
+              "type": "Record<string, FitFormRuleSource>",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "showMessage",
+              "type": "boolean",
+              "required": false,
+              "default": "true"
+            },
+            {
+              "name": "size",
+              "type": "FitSize",
+              "required": false,
+              "default": "undefined"
+            }
+          ],
+          "events": [
+            {
+              "name": "validate",
+              "payload": "ok: boolean, invalidFields: Record<string, string>"
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "props": ""
+            }
+          ],
+          "exposes": [
+            {
+              "name": "clearValidate",
+              "signature": "(props?: string | string[]) => ..."
+            },
+            {
+              "name": "resetFields",
+              "signature": "(props?: string | string[]) => ..."
+            },
+            {
+              "name": "scrollToField",
+              "signature": "(prop: string) => ..."
+            },
+            {
+              "name": "validate",
+              "signature": "() => Promise<boolean>"
+            },
+            {
+              "name": "validateField",
+              "signature": "(props: string | string[]) => Promise<boolean>"
+            }
+          ]
+        },
+        "FitFormItem": {
+          "subpath": "./form",
+          "props": [
+            {
+              "name": "error",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "for",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "labelSuffix",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "labelWidth",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "prop",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "readonly",
+              "type": "boolean",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "required",
+              "type": "boolean",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "rules",
+              "type": "FitFormRuleSource",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "showMessage",
+              "type": "boolean",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "size",
+              "type": "FitSize",
+              "required": false,
+              "default": "undefined"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "default",
+              "props": ""
+            },
+            {
+              "name": "error",
+              "props": "message"
+            },
+            {
+              "name": "label",
+              "props": ""
+            }
+          ],
+          "exposes": [
+            {
+              "name": "clearValidate",
+              "signature": "() => ..."
+            },
+            {
+              "name": "resetField",
+              "signature": "() => ..."
+            },
+            {
+              "name": "validate",
+              "signature": "(trigger?: FitFormRuleTrigger) => Promise<boolean>"
+            }
+          ]
+        },
+        "FitGrid": {
+          "subpath": "./grid",
+          "props": [
+            {
+              "name": "cols",
+              "type": "FitGridCols",
+              "required": false,
+              "default": "12"
+            },
+            {
+              "name": "columnGap",
+              "type": "FitGridGap",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "gap",
+              "type": "FitGridGap",
+              "required": false,
+              "default": "'md'"
+            },
+            {
+              "name": "rowGap",
+              "type": "FitGridGap",
+              "required": false,
+              "default": null
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "default",
+              "props": ""
+            }
+          ],
+          "exposes": []
+        },
+        "FitGridItem": {
+          "subpath": "./grid",
+          "props": [
+            {
+              "name": "offset",
+              "type": "FitGridOffset",
+              "required": false,
+              "default": "0"
+            },
+            {
+              "name": "span",
+              "type": "FitGridSpan",
+              "required": false,
+              "default": "1"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "default",
+              "props": ""
+            }
+          ],
+          "exposes": []
+        },
+        "FitIcon": {
+          "subpath": "./icon",
+          "props": [
+            {
+              "name": "icon",
+              "type": "FitIconData",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "size",
+              "type": "FitIconSize",
+              "required": false,
+              "default": "16"
+            }
+          ],
+          "events": [],
+          "slots": [],
+          "exposes": []
+        },
+        "FitInput": {
+          "subpath": "./input",
+          "props": [
+            {
+              "name": "autofocus",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "clearable",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "describedBy",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "formatter",
+              "type": "(value: string) => string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "id",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "inputStyle",
+              "type": "Record<string, string>",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "maxlength",
+              "type": "number | string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "minlength",
+              "type": "number | string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "modelValue",
+              "type": "string",
+              "required": false,
+              "default": "''"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "parser",
+              "type": "(value: string) => string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "placeholder",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "prefixIcon",
+              "type": "FitIconData",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "readonly",
+              "type": "boolean",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "required",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "showPassword",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "showWordLimit",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "size",
+              "type": "FitSize",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "status",
+              "type": "FitFormStatus",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "suffixIcon",
+              "type": "FitIconData",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "tabindex",
+              "type": "number | string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "type",
+              "type": "FitInputType",
+              "required": false,
+              "default": "'text'"
+            },
+            {
+              "name": "validateEvent",
+              "type": "boolean",
+              "required": false,
+              "default": "true"
+            }
+          ],
+          "events": [
+            {
+              "name": "blur",
+              "payload": "event: FocusEvent"
+            },
+            {
+              "name": "change",
+              "payload": "value: string"
+            },
+            {
+              "name": "clear",
+              "payload": ""
+            },
+            {
+              "name": "focus",
+              "payload": "event: FocusEvent"
+            },
+            {
+              "name": "input",
+              "payload": "value: string"
+            },
+            {
+              "name": "keydown",
+              "payload": "event: KeyboardEvent"
+            },
+            {
+              "name": "update:modelValue",
+              "payload": "value: string"
+            }
+          ],
+          "slots": [
+            {
+              "name": "append",
+              "props": ""
+            },
+            {
+              "name": "prefix",
+              "props": ""
+            },
+            {
+              "name": "prepend",
+              "props": ""
+            },
+            {
+              "name": "suffix",
+              "props": ""
+            }
+          ],
+          "exposes": [
+            {
+              "name": "blur",
+              "signature": "() => ..."
+            },
+            {
+              "name": "clear",
+              "signature": "() => ..."
+            },
+            {
+              "name": "focus",
+              "signature": "() => ..."
+            },
+            {
+              "name": "select",
+              "signature": "() => ..."
+            }
+          ]
+        },
+        "FitInputNumber": {
+          "subpath": "./input-number",
+          "props": [
+            {
+              "name": "controls",
+              "type": "boolean",
+              "required": false,
+              "default": "true"
+            },
+            {
+              "name": "controlsPosition",
+              "type": "'right'",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "id",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "max",
+              "type": "number",
+              "required": false,
+              "default": "Infinity"
+            },
+            {
+              "name": "min",
+              "type": "number",
+              "required": false,
+              "default": "-Infinity"
+            },
+            {
+              "name": "modelValue",
+              "type": "number | null",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "placeholder",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "precision",
+              "type": "number",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "readonly",
+              "type": "boolean",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "size",
+              "type": "FitSize",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "status",
+              "type": "FitFormStatus",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "step",
+              "type": "number",
+              "required": false,
+              "default": "1"
+            },
+            {
+              "name": "stepStrictly",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "validateEvent",
+              "type": "boolean",
+              "required": false,
+              "default": "true"
+            },
+            {
+              "name": "valueOnClear",
+              "type": "number | null | 'min' | 'max'",
+              "required": false,
+              "default": "null"
+            }
+          ],
+          "events": [
+            {
+              "name": "blur",
+              "payload": "event: FocusEvent"
+            },
+            {
+              "name": "change",
+              "payload": "value: number | null, oldValue: number | null"
+            },
+            {
+              "name": "focus",
+              "payload": "event: FocusEvent"
+            },
+            {
+              "name": "update:modelValue",
+              "payload": "value: number | null"
+            }
+          ],
+          "slots": [],
+          "exposes": [
+            {
+              "name": "blur",
+              "signature": "() => ..."
+            },
+            {
+              "name": "focus",
+              "signature": "() => ..."
+            }
+          ]
+        },
+        "FitLoading": {
+          "subpath": "./loading",
+          "props": [
+            {
+              "name": "fullscreen",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "loading",
+              "type": "boolean",
+              "required": false,
+              "default": "true"
+            },
+            {
+              "name": "lock",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "size",
+              "type": "FitLoadingSize",
+              "required": false,
+              "default": "'md'"
+            },
+            {
+              "name": "text",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "type",
+              "type": "FitLoadingType",
+              "required": false,
+              "default": "'spin'"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "default",
+              "props": ""
+            }
+          ],
+          "exposes": []
+        },
+        "FitMenu": {
+          "subpath": "./menu",
+          "props": [
+            {
+              "name": "ariaLabel",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "collapse",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "defaultOpeneds",
+              "type": "string[]",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "items",
+              "type": "FitMenuItemData[]",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "menuTrigger",
+              "type": "FitMenuTrigger",
+              "required": false,
+              "default": "'click'"
+            },
+            {
+              "name": "mode",
+              "type": "FitMenuMode",
+              "required": false,
+              "default": "'vertical'"
+            },
+            {
+              "name": "modelValue",
+              "type": "string",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "uniqueOpened",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            }
+          ],
+          "events": [
+            {
+              "name": "close",
+              "payload": "key: string"
+            },
+            {
+              "name": "open",
+              "payload": "key: string"
+            },
+            {
+              "name": "select",
+              "payload": "key: string"
+            },
+            {
+              "name": "update:modelValue",
+              "payload": "key: string"
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "props": ""
+            }
+          ],
+          "exposes": []
+        },
+        "FitMenuItem": {
+          "subpath": "./menu",
+          "props": [
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "icon",
+              "type": "FitIconData",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "index",
+              "type": "string",
+              "required": true,
+              "default": null
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": false,
+              "default": null
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "default",
+              "props": ""
+            },
+            {
+              "name": "icon",
+              "props": ""
+            }
+          ],
+          "exposes": []
+        },
+        "FitMessage": {
+          "subpath": "./message",
+          "props": [
+            {
+              "name": "content",
+              "type": "string",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "count",
+              "type": "number",
+              "required": false,
+              "default": "1"
+            },
+            {
+              "name": "showClose",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "type",
+              "type": "FitMessageType",
+              "required": false,
+              "default": "'info'"
+            }
+          ],
+          "events": [
+            {
+              "name": "close",
+              "payload": ""
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "props": ""
+            }
+          ],
+          "exposes": []
+        },
+        "FitMessageHost": {
+          "subpath": "./message",
+          "props": [],
+          "events": [],
+          "slots": [],
+          "exposes": []
+        },
+        "FitNotification": {
+          "subpath": "./notification",
+          "props": [
+            {
+              "name": "content",
+              "type": "string",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "count",
+              "type": "number",
+              "required": false,
+              "default": "1"
+            },
+            {
+              "name": "showClose",
+              "type": "boolean",
+              "required": false,
+              "default": "true"
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "type",
+              "type": "FitNotificationType",
+              "required": false,
+              "default": "'info'"
+            }
+          ],
+          "events": [
+            {
+              "name": "close",
+              "payload": ""
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "props": ""
+            }
+          ],
+          "exposes": []
+        },
+        "FitNotificationHost": {
+          "subpath": "./notification",
+          "props": [],
+          "events": [],
+          "slots": [],
+          "exposes": []
+        },
+        "FitPagination": {
+          "subpath": "./pagination",
+          "props": [
+            {
+              "name": "ariaLabel",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "background",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "currentPage",
+              "type": "number",
+              "required": false,
+              "default": "1"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "hideOnSinglePage",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "layout",
+              "type": "FitPaginationLayoutItem[]",
+              "required": false,
+              "default": "['prev', 'pager', 'next', 'jumper', 'sizes', 'total']"
+            },
+            {
+              "name": "nextText",
+              "type": "string",
+              "required": false,
+              "default": "'>'"
+            },
+            {
+              "name": "pageCount",
+              "type": "number",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "pageSize",
+              "type": "number",
+              "required": false,
+              "default": "10"
+            },
+            {
+              "name": "pageSizeOptions",
+              "type": "number[]",
+              "required": false,
+              "default": "[10, 20, 30, 50, 100]"
+            },
+            {
+              "name": "pagerCount",
+              "type": "number",
+              "required": false,
+              "default": "7"
+            },
+            {
+              "name": "prevText",
+              "type": "string",
+              "required": false,
+              "default": "'<'"
+            },
+            {
+              "name": "size",
+              "type": "FitSize",
+              "required": false,
+              "default": "'md'"
+            },
+            {
+              "name": "total",
+              "type": "number",
+              "required": false,
+              "default": "0"
+            }
+          ],
+          "events": [
+            {
+              "name": "current-change",
+              "payload": "page: number"
+            },
+            {
+              "name": "next-click",
+              "payload": "page: number"
+            },
+            {
+              "name": "prev-click",
+              "payload": "page: number"
+            },
+            {
+              "name": "size-change",
+              "payload": "currentPage: number, pageSize: number"
+            },
+            {
+              "name": "update:currentPage",
+              "payload": "value: number"
+            },
+            {
+              "name": "update:pageSize",
+              "payload": "value: number"
+            }
+          ],
+          "slots": [
+            {
+              "name": "next",
+              "props": ""
+            },
+            {
+              "name": "prev",
+              "props": ""
+            }
+          ],
+          "exposes": [
+            {
+              "name": "handleNext",
+              "signature": "() => ..."
+            },
+            {
+              "name": "handlePrev",
+              "signature": "() => ..."
+            }
+          ]
+        },
+        "FitPopover": {
+          "subpath": "./popover",
+          "props": [
+            {
+              "name": "content",
+              "type": "string",
+              "required": false,
+              "default": "''"
+            },
+            {
+              "name": "delay",
+              "type": "number",
+              "required": false,
+              "default": "0"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "hideDelay",
+              "type": "number",
+              "required": false,
+              "default": "200"
+            },
+            {
+              "name": "offset",
+              "type": "number",
+              "required": false,
+              "default": "12"
+            },
+            {
+              "name": "open",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "placement",
+              "type": "FitPlacement",
+              "required": false,
+              "default": "'bottom'"
+            },
+            {
+              "name": "showArrow",
+              "type": "boolean",
+              "required": false,
+              "default": "true"
+            },
+            {
+              "name": "teleport",
+              "type": "boolean",
+              "required": false,
+              "default": "true"
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "required": false,
+              "default": "''"
+            },
+            {
+              "name": "trigger",
+              "type": "FitPopoverTrigger",
+              "required": false,
+              "default": "'click'"
+            },
+            {
+              "name": "width",
+              "type": "number | string",
+              "required": false,
+              "default": "180"
+            }
+          ],
+          "events": [
+            {
+              "name": "close",
+              "payload": "reason: FitPopoverCloseReason"
+            },
+            {
+              "name": "open",
+              "payload": ""
+            },
+            {
+              "name": "update:open",
+              "payload": "value: boolean"
+            }
+          ],
+          "slots": [
+            {
+              "name": "content",
+              "props": ""
+            },
+            {
+              "name": "default",
+              "props": ""
+            },
+            {
+              "name": "title",
+              "props": ""
+            }
+          ],
+          "exposes": []
+        },
+        "FitProgress": {
+          "subpath": "./progress",
+          "props": [
+            {
+              "name": "ariaLabel",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "backgroundColor",
+              "type": "string",
+              "required": false,
+              "default": "var(--fit-color-border)"
+            },
+            {
+              "name": "color",
+              "type": "string | string[]",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "duration",
+              "type": "number",
+              "required": false,
+              "default": "3000"
+            },
+            {
+              "name": "format",
+              "type": "(percentage: number) => string",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "indeterminate",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "percentage",
+              "type": "number",
+              "required": false,
+              "default": "0"
+            },
+            {
+              "name": "showText",
+              "type": "boolean",
+              "required": false,
+              "default": "true"
+            },
+            {
+              "name": "status",
+              "type": "FitProgressStatus",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "striped",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "stripedFlow",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "strokeWidth",
+              "type": "number",
+              "required": false,
+              "default": "6"
+            },
+            {
+              "name": "textInside",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "type",
+              "type": "FitProgressType",
+              "required": false,
+              "default": "'line'"
+            },
+            {
+              "name": "width",
+              "type": "number",
+              "required": false,
+              "default": "126"
+            }
+          ],
+          "events": [
+            {
+              "name": "click",
+              "payload": "event: MouseEvent"
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "props": ""
+            }
+          ],
+          "exposes": []
+        },
+        "FitRadio": {
+          "subpath": "./radio",
+          "props": [
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "modelValue",
+              "type": "FitRadioValue",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "readonly",
+              "type": "boolean",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "size",
+              "type": "FitSize",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "status",
+              "type": "FitFormStatus",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "value",
+              "type": "FitRadioValue",
+              "required": true,
+              "default": null
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "payload": "value: FitRadioValue"
+            },
+            {
+              "name": "update:modelValue",
+              "payload": "value: FitRadioValue"
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "props": ""
+            }
+          ],
+          "exposes": [
+            {
+              "name": "blur",
+              "signature": "() => ..."
+            },
+            {
+              "name": "focus",
+              "signature": "() => ..."
+            }
+          ]
+        },
+        "FitRadioGroup": {
+          "subpath": "./radio",
+          "props": [
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "modelValue",
+              "type": "FitRadioValue",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "size",
+              "type": "FitSize",
+              "required": false,
+              "default": null
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "payload": "value: FitRadioValue"
+            },
+            {
+              "name": "update:modelValue",
+              "payload": "value: FitRadioValue"
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "props": ""
+            }
+          ],
+          "exposes": []
+        },
+        "FitResult": {
+          "subpath": "./result",
+          "props": [
+            {
+              "name": "icon",
+              "type": "FitIconData",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "status",
+              "type": "'success' | 'warning' | 'danger' | 'info'",
+              "required": false,
+              "default": "'info'"
+            },
+            {
+              "name": "subTitle",
+              "type": "string",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "required": false,
+              "default": null
+            }
+          ],
+          "events": [
+            {
+              "name": "click",
+              "payload": "event: MouseEvent"
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "props": ""
+            },
+            {
+              "name": "extra",
+              "props": ""
+            },
+            {
+              "name": "icon",
+              "props": ""
+            },
+            {
+              "name": "subTitle",
+              "props": ""
+            },
+            {
+              "name": "title",
+              "props": ""
+            }
+          ],
+          "exposes": []
+        },
+        "FitSelect": {
+          "subpath": "./select",
+          "props": [
+            {
+              "name": "clearable",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "describedBy",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "error",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "errorText",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "filterMethod",
+              "type": "(query: string, option: FitSelectOption) => boolean",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "filterable",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "id",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "loading",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "maxTagCount",
+              "type": "number",
+              "required": false,
+              "default": "0"
+            },
+            {
+              "name": "modelValue",
+              "type": "FitSelectValue",
+              "required": false,
+              "default": "''"
+            },
+            {
+              "name": "multiple",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "multipleLimit",
+              "type": "number",
+              "required": false,
+              "default": "0"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "noDataText",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "noMatchText",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "optionHeight",
+              "type": "number",
+              "required": false,
+              "default": "32"
+            },
+            {
+              "name": "options",
+              "type": "FitSelectOption[]",
+              "required": false,
+              "default": "[]"
+            },
+            {
+              "name": "placeholder",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "placement",
+              "type": "FitPlacement",
+              "required": false,
+              "default": "'bottom-start'"
+            },
+            {
+              "name": "readonly",
+              "type": "boolean",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "remote",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "required",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "size",
+              "type": "FitSize",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "status",
+              "type": "FitFormStatus",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "teleport",
+              "type": "boolean",
+              "required": false,
+              "default": "true"
+            },
+            {
+              "name": "validateEvent",
+              "type": "boolean",
+              "required": false,
+              "default": "true"
+            },
+            {
+              "name": "virtual",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            }
+          ],
+          "events": [
+            {
+              "name": "blur",
+              "payload": "event: FocusEvent"
+            },
+            {
+              "name": "change",
+              "payload": "value: string | number | (string | number)[]"
+            },
+            {
+              "name": "clear",
+              "payload": ""
+            },
+            {
+              "name": "focus",
+              "payload": "event: FocusEvent"
+            },
+            {
+              "name": "remove-tag",
+              "payload": "value: string | number"
+            },
+            {
+              "name": "retry",
+              "payload": ""
+            },
+            {
+              "name": "search",
+              "payload": "query: string"
+            },
+            {
+              "name": "update:modelValue",
+              "payload": "value: string | number | (string | number)[]"
+            },
+            {
+              "name": "visible-change",
+              "payload": "visible: boolean"
+            }
+          ],
+          "slots": [
+            {
+              "name": "empty",
+              "props": "query"
+            },
+            {
+              "name": "error",
+              "props": "errorText, retry"
+            },
+            {
+              "name": "option",
+              "props": "active, option, selected"
+            },
+            {
+              "name": "selected",
+              "props": "label, option, value"
+            }
+          ],
+          "exposes": [
+            {
+              "name": "blur",
+              "signature": "() => ..."
+            },
+            {
+              "name": "clear",
+              "signature": "() => void"
+            },
+            {
+              "name": "focus",
+              "signature": "() => void"
+            }
+          ]
+        },
+        "FitSkeleton": {
+          "subpath": "./skeleton",
+          "props": [
+            {
+              "name": "active",
+              "type": "boolean",
+              "required": false,
+              "default": "true"
+            },
+            {
+              "name": "animated",
+              "type": "boolean",
+              "required": false,
+              "default": "true"
+            },
+            {
+              "name": "avatar",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "loading",
+              "type": "boolean",
+              "required": false,
+              "default": "true"
+            },
+            {
+              "name": "paragraph",
+              "type": "boolean",
+              "required": false,
+              "default": "true"
+            },
+            {
+              "name": "rows",
+              "type": "number",
+              "required": false,
+              "default": "3"
+            },
+            {
+              "name": "throttle",
+              "type": "number",
+              "required": false,
+              "default": "0"
+            },
+            {
+              "name": "title",
+              "type": "boolean",
+              "required": false,
+              "default": "true"
+            },
+            {
+              "name": "type",
+              "type": "'text' | 'image' | 'custom'",
+              "required": false,
+              "default": "'text'"
+            }
+          ],
+          "events": [
+            {
+              "name": "click",
+              "payload": "event: MouseEvent"
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "props": ""
+            },
+            {
+              "name": "template",
+              "props": ""
+            }
+          ],
+          "exposes": []
+        },
+        "FitSkeletonItem": {
+          "subpath": "./skeleton",
+          "props": [
+            {
+              "name": "height",
+              "type": "number | string",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "variant",
+              "type": "FitSkeletonItemVariant",
+              "required": false,
+              "default": "'text'"
+            },
+            {
+              "name": "width",
+              "type": "number | string",
+              "required": false,
+              "default": null
+            }
+          ],
+          "events": [],
+          "slots": [],
+          "exposes": []
+        },
+        "FitSpace": {
+          "subpath": "./space",
+          "props": [
+            {
+              "name": "align",
+              "type": "FitSpaceAlign",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "block",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "direction",
+              "type": "FitSpaceDirection",
+              "required": false,
+              "default": "'horizontal'"
+            },
+            {
+              "name": "justify",
+              "type": "FitSpaceJustify",
+              "required": false,
+              "default": "'start'"
+            },
+            {
+              "name": "size",
+              "type": "FitSpaceSize",
+              "required": false,
+              "default": "'md'"
+            },
+            {
+              "name": "split",
+              "type": "string",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "wrap",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "default",
+              "props": ""
+            },
+            {
+              "name": "split",
+              "props": ""
+            }
+          ],
+          "exposes": []
+        },
+        "FitSubMenu": {
+          "subpath": "./menu",
+          "props": [
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "icon",
+              "type": "FitIconData",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "index",
+              "type": "string",
+              "required": true,
+              "default": null
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": false,
+              "default": null
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "default",
+              "props": ""
+            },
+            {
+              "name": "icon",
+              "props": ""
+            },
+            {
+              "name": "title",
+              "props": ""
+            }
+          ],
+          "exposes": []
+        },
+        "FitSwitch": {
+          "subpath": "./switch",
+          "props": [
+            {
+              "name": "activeText",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "activeValue",
+              "type": "FitSwitchValue",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "beforeChange",
+              "type": "() => boolean | Promise<boolean>",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "inactiveText",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "inactiveValue",
+              "type": "FitSwitchValue",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "loading",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "modelValue",
+              "type": "FitSwitchValue",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "readonly",
+              "type": "boolean",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "size",
+              "type": "FitSize",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "status",
+              "type": "FitFormStatus",
+              "required": false,
+              "default": "undefined"
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "payload": "value: FitSwitchValue"
+            },
+            {
+              "name": "update:modelValue",
+              "payload": "value: FitSwitchValue"
+            }
+          ],
+          "slots": [],
+          "exposes": [
+            {
+              "name": "blur",
+              "signature": "() => ..."
+            },
+            {
+              "name": "focus",
+              "signature": "() => ..."
+            }
+          ]
+        },
+        "FitTabPane": {
+          "subpath": "./tabs",
+          "props": [
+            {
+              "name": "closable",
+              "type": "boolean",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": true,
+              "default": null
+            },
+            {
+              "name": "lazy",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "name",
+              "type": "FitTabName",
+              "required": false,
+              "default": null
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "default",
+              "props": ""
+            }
+          ],
+          "exposes": []
+        },
+        "FitTable": {
+          "subpath": "./table",
+          "props": [
+            {
+              "name": "border",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "columns",
+              "type": "FitTableColumn<Row>[]",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "currentRowKey",
+              "type": "string | number",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "data",
+              "type": "Row[]",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "defaultExpandedRowKeys",
+              "type": "(string | number)[]",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "defaultSort",
+              "type": "FitTableSortState",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "emptyText",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "expandedRowKeys",
+              "type": "(string | number)[]",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "fit",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "height",
+              "type": "string | number",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "highlightCurrentRow",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "loading",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "loadingText",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "maxHeight",
+              "type": "string | number",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "remoteSort",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "rowClassName",
+              "type": "string | ((data: { row: Row; rowIndex: number }) => string)",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "rowExpandable",
+              "type": "(row: Row) => boolean",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "rowHeight",
+              "type": "number",
+              "required": false,
+              "default": "44"
+            },
+            {
+              "name": "rowKey",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "rowStyle",
+              "type": " | Record<string, string | number> | ((data: { row: Row; rowIndex: number }) => Record<string, string | number>)",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "selectedRowKeys",
+              "type": "(string | number)[]",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "showHeader",
+              "type": "boolean",
+              "required": false,
+              "default": "true"
+            },
+            {
+              "name": "showSummary",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "size",
+              "type": "FitSize",
+              "required": false,
+              "default": "'md'"
+            },
+            {
+              "name": "spanMethod",
+              "type": "(data: { row: Row; column: FitTableColumn<Row>; rowIndex: number; columnIndex: number }) => FitTableSpan | undefined | null",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "stripe",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "sumText",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "summaryMethod",
+              "type": "(data: { columns: FitTableColumn<Row>[]; data: Row[] }) => (string | number)[]",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "tree",
+              "type": "FitTableTreeConfig<Row>",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "virtual",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            }
+          ],
+          "events": [
+            {
+              "name": "cell-click",
+              "payload": "row: Row, column: FitTableColumn<Row>, value: unknown, event: MouseEvent"
+            },
+            {
+              "name": "column-resize",
+              "payload": "payload: FitTableColumnResizePayload"
+            },
+            {
+              "name": "expand-change",
+              "payload": "expandedRowKeys: (string | number)[], row: Row, expanded: boolean"
+            },
+            {
+              "name": "header-click",
+              "payload": "column: FitTableColumn<Row>, event: MouseEvent"
+            },
+            {
+              "name": "row-click",
+              "payload": "row: Row, index: number"
+            },
+            {
+              "name": "row-contextmenu",
+              "payload": "row: Row, column: FitTableColumn<Row>, event: MouseEvent"
+            },
+            {
+              "name": "row-dblclick",
+              "payload": "row: Row, index: number"
+            },
+            {
+              "name": "select",
+              "payload": "selection: Row[], row: Row"
+            },
+            {
+              "name": "select-all",
+              "payload": "selection: Row[]"
+            },
+            {
+              "name": "selection-change",
+              "payload": "selection: Row[]"
+            },
+            {
+              "name": "sort",
+              "payload": "prop: string, order: FitTableSortOrder"
+            },
+            {
+              "name": "sort-change",
+              "payload": "state: FitTableSortState | null"
+            },
+            {
+              "name": "update:expandedRowKeys",
+              "payload": "keys: (string | number)[]"
+            },
+            {
+              "name": "update:selectedRowKeys",
+              "payload": "keys: (string | number)[]"
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "props": "column, index, row"
+            },
+            {
+              "name": "empty",
+              "props": ""
+            },
+            {
+              "name": "expand",
+              "props": "index, row"
+            },
+            {
+              "name": "header",
+              "props": "column, index"
+            },
+            {
+              "name": "summary",
+              "props": "column, columns, data"
+            }
+          ],
+          "exposes": [
+            {
+              "name": "clearSelection",
+              "signature": "() => ..."
+            },
+            {
+              "name": "clearSort",
+              "signature": "() => ..."
+            },
+            {
+              "name": "setColumnOrder",
+              "signature": "(keys: string[]) => ..."
+            },
+            {
+              "name": "setColumnVisible",
+              "signature": "(key: string, visible: boolean) => ..."
+            },
+            {
+              "name": "setCurrentRow",
+              "signature": "(row: FitTableRow | null) => ..."
+            },
+            {
+              "name": "sort",
+              "signature": "(prop: string, order: FitTableSortOrder) => ..."
+            },
+            {
+              "name": "toggleAllSelection",
+              "signature": "() => ..."
+            },
+            {
+              "name": "toggleRowSelection",
+              "signature": "(row: FitTableRow, selected?: boolean) => ..."
+            }
+          ]
+        },
+        "FitTabs": {
+          "subpath": "./tabs",
+          "props": [
+            {
+              "name": "addable",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "ariaLabel",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "beforeLeave",
+              "type": "(newName: FitTabName, oldName: FitTabName) => boolean | Promise<boolean>",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "closable",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "editable",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "modelValue",
+              "type": "FitTabName",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "scrollable",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "stretch",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "tabs",
+              "type": "FitTabItem[]",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "type",
+              "type": "FitTabsType",
+              "required": false,
+              "default": "'line'"
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "payload": "name: FitTabName"
+            },
+            {
+              "name": "tab-add",
+              "payload": ""
+            },
+            {
+              "name": "tab-click",
+              "payload": "name: FitTabName"
+            },
+            {
+              "name": "tab-remove",
+              "payload": "name: FitTabName"
+            },
+            {
+              "name": "update:modelValue",
+              "payload": "value: FitTabName"
+            }
+          ],
+          "slots": [
+            {
+              "name": "<dynamic>",
+              "props": ""
+            },
+            {
+              "name": "default",
+              "props": ""
+            }
+          ],
+          "exposes": []
+        },
+        "FitTag": {
+          "subpath": "./tag",
+          "props": [
+            {
+              "name": "closable",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "color",
+              "type": "FitColor",
+              "required": false,
+              "default": "'neutral'"
+            },
+            {
+              "name": "customColor",
+              "type": "string",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "hit",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": false,
+              "default": null
+            },
+            {
+              "name": "round",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "size",
+              "type": "FitSize",
+              "required": false,
+              "default": "md"
+            },
+            {
+              "name": "variant",
+              "type": "FitVariant",
+              "required": false,
+              "default": "'solid'"
+            }
+          ],
+          "events": [
+            {
+              "name": "click",
+              "payload": "event: MouseEvent"
+            },
+            {
+              "name": "close",
+              "payload": ""
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "props": ""
+            },
+            {
+              "name": "icon",
+              "props": ""
+            }
+          ],
+          "exposes": []
+        },
+        "FitTextarea": {
+          "subpath": "./textarea",
+          "props": [
+            {
+              "name": "autofocus",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "autosize",
+              "type": "boolean | FitTextareaAutosize",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "describedBy",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "form",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "id",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "maxlength",
+              "type": "number",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "minlength",
+              "type": "number",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "modelValue",
+              "type": "string",
+              "required": false,
+              "default": "''"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "placeholder",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "readonly",
+              "type": "boolean",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "resize",
+              "type": "FitTextareaResize",
+              "required": false,
+              "default": "'none'"
+            },
+            {
+              "name": "rows",
+              "type": "number",
+              "required": false,
+              "default": "2"
+            },
+            {
+              "name": "showWordLimit",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "size",
+              "type": "FitSize",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "status",
+              "type": "FitFormStatus",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "validateEvent",
+              "type": "boolean",
+              "required": false,
+              "default": "true"
+            }
+          ],
+          "events": [
+            {
+              "name": "blur",
+              "payload": "event: FocusEvent"
+            },
+            {
+              "name": "change",
+              "payload": "value: string"
+            },
+            {
+              "name": "focus",
+              "payload": "event: FocusEvent"
+            },
+            {
+              "name": "update:modelValue",
+              "payload": "value: string"
+            }
+          ],
+          "slots": [],
+          "exposes": [
+            {
+              "name": "blur",
+              "signature": "() => ..."
+            },
+            {
+              "name": "focus",
+              "signature": "() => ..."
+            },
+            {
+              "name": "resizeTextarea",
+              "signature": "() => ..."
+            },
+            {
+              "name": "select",
+              "signature": "() => ..."
+            }
+          ]
+        },
+        "FitTimePicker": {
+          "subpath": "./time-picker",
+          "props": [
+            {
+              "name": "clearable",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "describedBy",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "disabledTime",
+              "type": "(time: string) => boolean",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "id",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "max",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "min",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "modelValue",
+              "type": "FitTimeValue",
+              "required": false,
+              "default": "null"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "open",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "placeholder",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "placement",
+              "type": "FitPlacement",
+              "required": false,
+              "default": "'bottom-start'"
+            },
+            {
+              "name": "readonly",
+              "type": "boolean",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "required",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "size",
+              "type": "FitSize",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "status",
+              "type": "FitFormStatus",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "step",
+              "type": "number",
+              "required": false,
+              "default": "1"
+            },
+            {
+              "name": "teleport",
+              "type": "boolean",
+              "required": false,
+              "default": "true"
+            },
+            {
+              "name": "validateEvent",
+              "type": "boolean",
+              "required": false,
+              "default": "true"
+            }
+          ],
+          "events": [
+            {
+              "name": "blur",
+              "payload": "event: FocusEvent"
+            },
+            {
+              "name": "change",
+              "payload": "value: FitTimeValue"
+            },
+            {
+              "name": "clear",
+              "payload": ""
+            },
+            {
+              "name": "focus",
+              "payload": "event: FocusEvent"
+            },
+            {
+              "name": "update:modelValue",
+              "payload": "value: FitTimeValue"
+            },
+            {
+              "name": "update:open",
+              "payload": "value: boolean"
+            }
+          ],
+          "slots": [],
+          "exposes": [
+            {
+              "name": "blur",
+              "signature": "() => ..."
+            },
+            {
+              "name": "clear",
+              "signature": "() => void"
+            },
+            {
+              "name": "close",
+              "signature": "() => ..."
+            },
+            {
+              "name": "focus",
+              "signature": "() => ..."
+            },
+            {
+              "name": "open",
+              "signature": "() => ..."
+            }
+          ]
+        },
+        "FitTooltip": {
+          "subpath": "./tooltip",
+          "props": [
+            {
+              "name": "content",
+              "type": "string",
+              "required": false,
+              "default": "''"
+            },
+            {
+              "name": "delay",
+              "type": "number",
+              "required": false,
+              "default": "0"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "hideDelay",
+              "type": "number",
+              "required": false,
+              "default": "200"
+            },
+            {
+              "name": "offset",
+              "type": "number",
+              "required": false,
+              "default": "8"
+            },
+            {
+              "name": "open",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "placement",
+              "type": "FitPlacement",
+              "required": false,
+              "default": "'top'"
+            },
+            {
+              "name": "teleport",
+              "type": "boolean",
+              "required": false,
+              "default": "true"
+            },
+            {
+              "name": "trigger",
+              "type": "FitTooltipTrigger",
+              "required": false,
+              "default": "'hover'"
+            }
+          ],
+          "events": [
+            {
+              "name": "close",
+              "payload": "reason: FitTooltipCloseReason"
+            },
+            {
+              "name": "open",
+              "payload": ""
+            },
+            {
+              "name": "update:open",
+              "payload": "value: boolean"
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "props": ""
+            }
+          ],
+          "exposes": []
+        },
+        "FitUpload": {
+          "subpath": "./upload",
+          "props": [
+            {
+              "name": "accept",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "autoUpload",
+              "type": "boolean",
+              "required": false,
+              "default": "true"
+            },
+            {
+              "name": "describedBy",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "drag",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "id",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "maxCount",
+              "type": "number",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "maxSize",
+              "type": "number",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "modelValue",
+              "type": "FitUploadFile[]",
+              "required": false,
+              "default": "() => []"
+            },
+            {
+              "name": "multiple",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "readonly",
+              "type": "boolean",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "required",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "size",
+              "type": "FitSize",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "status",
+              "type": "FitFormStatus",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "tip",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "upload",
+              "type": "FitUploadRequest",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "validateEvent",
+              "type": "boolean",
+              "required": false,
+              "default": "true"
+            }
+          ],
+          "events": [
+            {
+              "name": "cancel",
+              "payload": "file: FitUploadFile"
+            },
+            {
+              "name": "change",
+              "payload": "files: FitUploadFile[]"
+            },
+            {
+              "name": "error",
+              "payload": "file: FitUploadFile, error: unknown"
+            },
+            {
+              "name": "progress",
+              "payload": "file: FitUploadFile"
+            },
+            {
+              "name": "reject",
+              "payload": "rejected: FitUploadRejectedFile[]"
+            },
+            {
+              "name": "remove",
+              "payload": "file: FitUploadFile"
+            },
+            {
+              "name": "retry",
+              "payload": "file: FitUploadFile"
+            },
+            {
+              "name": "success",
+              "payload": "file: FitUploadFile"
+            },
+            {
+              "name": "update:modelValue",
+              "payload": "value: FitUploadFile[]"
+            }
+          ],
+          "slots": [
+            {
+              "name": "file",
+              "props": "cancel, file, remove, retry"
+            },
+            {
+              "name": "trigger",
+              "props": ""
+            }
+          ],
+          "exposes": [
+            {
+              "name": "cancel",
+              "signature": "(id?: string) => void"
+            },
+            {
+              "name": "clear",
+              "signature": "() => void"
+            },
+            {
+              "name": "focus",
+              "signature": "() => void"
+            },
+            {
+              "name": "remove",
+              "signature": "(id: string) => void"
+            },
+            {
+              "name": "retry",
+              "signature": "(id: string) => void"
+            },
+            {
+              "name": "submit",
+              "signature": "() => void"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
