@@ -7,7 +7,7 @@
 - 集成分支 `fit2/rc-integration`（从 `dev-vite8` @ `cbd07f3` 创建），worktree `.worktrees/integration`。
 - 契约 `docs/superpowers/decisions/ADR-011-rc1-release-candidate-contract.md`；任务卡 `tasks/R02.md`–`R09.md`；端口 R02 5150/5430/5440（5391）、R03 5151/5431/5441（5392）、R04 5152/5432/5442（5393）、R05 5153/5433/5443（5394）、R06 5154/5434/5444（5395）、R07 5155/5435/5445（5396）、R08 5156/5436/5446（5397）、R09 5157/5437/5447（5398）。
 - 串行顺序：R02（公开 API 冻结清单 + `check:api-freeze` 门禁）→ R03（公开包声明与 exports 审计）→ R04（43 导出/332 旧测试迁移核对）→ R05（`apps/migration-example/` 迁移参考项目）→ R06（`apps/ai-workspace-example/` AI 工作台，现有 6 个 AI 组件）→ R07（工具链与浏览器兼容矩阵，尝试安装 Firefox/WebKit）→ R08（升级指南/FAQ/变更说明/已知限制）→ R09（Lead：本地候选 2.0.0-rc.1 / 1.0.0-rc.1 + `rc1-acceptance.md`）。
-- Beta.3（方案第七章 AI 体验升级）未执行、保持 BACKLOG；B07–B10 保持 BACKLOG。
+- **2026-12-30 调整**：负责人指示先执行 Beta.3（`fit2/beta3-integration`，任务 A04–A09，ADR-012）。RC.1 暂停：R02 已派发（FITU-27）照常完成并合并；R03–R05、R07–R09 待 Beta.3 验收后继续；R06 移交 Beta.3 A09；Beta.3 合并后 Lead 刷新 `check:api-freeze` 基线。B07–B10 保持 BACKLOG。
 - 交付停留本地 `fit2/rc-integration`；不推送、不发布、不打 tag、不合并 `dev-vite8`（待负责人指示）。
 
 ## Beta.2 企业级核心组件增强（2026-12-28，历史）
