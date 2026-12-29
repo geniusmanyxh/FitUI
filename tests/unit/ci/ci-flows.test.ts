@@ -41,6 +41,8 @@ describe('ci.mjs 五类流程定义', () => {
       'test:package',
       'test:treeshake',
       'test:consumer',
+      'playground:build',
+      'admin-example:build',
       'docs:build',
       'docs:check:api',
       'docs:check:coverage',

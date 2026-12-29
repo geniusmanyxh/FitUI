@@ -18,5 +18,6 @@ FitUI 2.0 是基于 **Vue Vapor** 与 **Vite 8** 的组件库，采用深海青�
 
 - [安装](/guide/installation)
 - [快速上手](/guide/quick-start)
+- [订单管理参考应用](/guide/reference-app)
 - [Vapor 渲染](/guide/vapor)
 - [从 1.x 迁移](/guide/migration)

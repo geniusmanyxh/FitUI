@@ -113,6 +113,7 @@ describe('消费夹具缓存键与安装失败清理', () => {
     }
     expect(pkg.scripts['test:consumer:types']).toContain('tests/consumer/types.test.ts')
     expect(pkg.scripts['test:consumer:types']).toContain('tests/consumer/fixture.test.ts')
+    expect(pkg.scripts['test:consumer:types']).toContain('tests/consumer/admin-example.test.ts')
     expect(pkg.scripts['test:consumer:styles']).toContain('style-consumption.test.ts')
     expect(pkg.scripts['test:consumer:styles']).toContain('style-browser.test.ts')
     expect(pkg.scripts['test:consumer:styles']).toContain('tests/consumer/styles.test.ts')
@@ -137,6 +138,7 @@ describe('消费夹具缓存键与安装失败清理', () => {
       'test:consumer',
       'probe:build',
       'playground:build',
+      'admin-example:build',
       'docs:build',
       'check:api',
       'check:coverage',

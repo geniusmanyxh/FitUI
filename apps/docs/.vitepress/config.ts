@@ -116,6 +116,7 @@ export default defineConfig({
             { text: '简介', link: '/guide/introduction' },
             { text: '安装', link: '/guide/installation' },
             { text: '快速上手', link: '/guide/quick-start' },
+            { text: '订单管理参考应用', link: '/guide/reference-app' },
             { text: 'Vapor 渲染', link: '/guide/vapor' },
             { text: '国际化', link: '/guide/i18n' },
             { text: '从 1.x 迁移', link: '/guide/migration' },

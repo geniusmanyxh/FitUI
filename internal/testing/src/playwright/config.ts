@@ -13,6 +13,9 @@ const baseURL = `http://localhost:${port}`
 // 组件画廊宿主（C01+ 组件浏览器验收）；画廊侧 spec 用 test.use({ baseURL: galleryURL }) 覆盖。
 const galleryPort = Number(process.env.FIT_GALLERY_TEST_PORT ?? 5310)
 const galleryURL = `http://localhost:${galleryPort}`
+// 订单管理参考应用（C15）；admin-example 侧 spec 用 test.use({ baseURL: adminURL }) 覆盖。
+const adminPort = Number(process.env.FIT_ADMIN_TEST_PORT ?? 5148)
+const adminURL = `http://localhost:${adminPort}`
 
 /** 任务卡约定的四档视口。 */
 const viewports = [
@@ -82,6 +85,15 @@ export default defineConfig({
       command: 'pnpm --filter @fit-fixtures/component-gallery dev',
       env: { FIT_GALLERY_PORT: String(galleryPort) },
       url: galleryURL,
+      reuseExistingServer: !process.env.CI,
+      timeout: 60_000,
+      stdout: 'ignore',
+      stderr: 'pipe',
+    },
+    {
+      command: 'pnpm --filter @fit-apps/admin-example dev',
+      env: { FIT_ADMIN_PORT: String(adminPort) },
+      url: adminURL,
       reuseExistingServer: !process.env.CI,
       timeout: 60_000,
       stdout: 'ignore',

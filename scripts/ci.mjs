@@ -34,6 +34,7 @@ export const FLOWS = {
     { label: 'test:consumer', args: ['test:consumer'] },
     { label: 'probe:build', args: ['probe:build'] },
     { label: 'playground:build', args: ['playground:build'] },
+    { label: 'admin-example:build', args: ['admin-example:build'] },
     { label: 'docs:build', args: ['docs:build'] },
     { label: 'docs:check:api', args: ['--filter', '@fit-apps/docs', 'check:api'] },
     { label: 'docs:check:coverage', args: ['--filter', '@fit-apps/docs', 'check:coverage'] },

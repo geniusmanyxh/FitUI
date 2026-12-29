@@ -9,6 +9,8 @@
     "internal/*/src/**/*.ts",
     "apps/playground/src/**/*.ts",
     "apps/playground/src/**/*.vue",
+    "apps/admin-example/src/**/*.ts",
+    "apps/admin-example/src/**/*.vue",
     "apps/benchmark/src/**/*.ts",
     "tests/fixtures/*/src/**/*.ts",
     "tests/fixtures/*/src/**/*.vue",
