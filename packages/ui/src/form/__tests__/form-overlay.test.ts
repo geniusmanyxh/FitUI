@@ -44,7 +44,7 @@ describe('FitForm 在 Dialog / Drawer 内联动', () => {
       expect(h.container.querySelector('.dialog-result')?.textContent).toBe('false'),
     )
     const nameInput = dialog!.querySelector('.dialog-name-input') as HTMLInputElement
-    expect(document.activeElement).toBe(nameInput)
+    await vi.waitFor(() => expect(document.activeElement).toBe(nameInput))
     expect(scrollSpy).toHaveBeenCalledTimes(1)
     expect(scrollSpy.mock.contexts[0]).toBe(nameInput.closest('.fit-form-item'))
     expect(dialog!.querySelectorAll('.fit-form-item__error')).toHaveLength(2)
@@ -106,7 +106,7 @@ describe('FitForm 在 Dialog / Drawer 内联动', () => {
       expect(h.container.querySelector('.drawer-result')?.textContent).toBe('false'),
     )
     const nameInput = drawer!.querySelector('.drawer-name-input') as HTMLInputElement
-    expect(document.activeElement).toBe(nameInput)
+    await vi.waitFor(() => expect(document.activeElement).toBe(nameInput))
     expect(scrollSpy).toHaveBeenCalledTimes(1)
     expect(scrollSpy.mock.contexts[0]).toBe(nameInput.closest('.fit-form-item'))
     expect(drawer!.querySelectorAll('.fit-form-item__error')).toHaveLength(2)
