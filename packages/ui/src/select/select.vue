@@ -172,6 +172,7 @@ const selectedOption = computed<FitSelectOption>(() => {
   return optionMap.value.get(value) ?? { value, label: displayText.value }
 })
 const hasSelectedSlot = computed(() => Boolean(slots.selected))
+const hasOptionSlot = computed(() => Boolean(slots.option))
 const showSelectedSlotInTrigger = computed(
   () => searchable.value && hasSelectedSlot.value && !multiple && hasValue.value && !open.value,
 )
@@ -195,6 +196,8 @@ interface OptionEntry {
   id: string
   index: number
   option: FitSelectOption
+  setSize?: number
+  posInSet?: number
 }
 interface GroupEntry {
   kind: 'group'
@@ -231,23 +234,13 @@ const renderEntries = computed<(OptionEntry | GroupEntry)[]>(() => {
 })
 const flatOptions = computed<OptionEntry[]>(() => {
   const out: OptionEntry[] = []
-  let index = 0
-  const walk = (list: FitSelectOption[]): void => {
-    for (const node of list) {
-      if (node.children) {
-        walk(node.children)
-      } else {
-        out.push({
-          kind: 'option',
-          id: `${listboxId}-option-${index}`,
-          index,
-          option: node,
-        })
-        index += 1
-      }
+  const walk = (entries: (OptionEntry | GroupEntry)[]): void => {
+    for (const entry of entries) {
+      if (entry.kind === 'group') walk(entry.children)
+      else out.push(entry)
     }
   }
-  walk(filteredTree.value)
+  walk(renderEntries.value)
   return out
 })
 
@@ -308,7 +301,7 @@ const visibleEntries = computed<VisibleEntry[]>(() => {
   }
   for (let index = start; index < end; index++) {
     const entry = flatOptions.value[index]
-    if (entry) entries.push(entry)
+    if (entry) entries.push({ ...entry, setSize: total, posInSet: entry.index + 1 })
   }
   const bottomHeight = (total - end) * rowHeight
   if (bottomHeight > 0) {
@@ -920,63 +913,113 @@ defineExpose({
           :style="listboxStyle"
           @scroll="onListboxScroll"
         >
-          <template v-for="entry in visibleEntries" :key="entry.id">
-            <div
-              v-if="entry.kind === 'spacer'"
-              class="fit-select__spacer"
-              role="presentation"
-              aria-hidden="true"
-              :style="{ height: `${entry.height}px` }"
-            />
-            <div
-              v-else-if="entry.kind === 'group'"
-              class="fit-select__group"
-              role="group"
-              :aria-labelledby="entry.id"
-            >
-              <div :id="entry.id" class="fit-select__group-title">{{ entry.label }}</div>
+          <template v-if="hasOptionSlot">
+            <template v-for="entry in visibleEntries" :key="entry.id">
               <div
-                v-for="child in entry.children"
-                :id="child.id"
-                :key="child.id"
+                v-if="entry.kind === 'spacer'"
+                class="fit-select__spacer"
+                role="presentation"
+                aria-hidden="true"
+                :style="{ height: `${entry.height}px` }"
+              />
+              <div
+                v-else-if="entry.kind === 'group'"
+                class="fit-select__group"
+                role="group"
+                :aria-labelledby="entry.id"
+              >
+                <div :id="entry.id" class="fit-select__group-title">{{ entry.label }}</div>
+                <div
+                  v-for="child in entry.children"
+                  :id="child.id"
+                  :key="child.id"
+                  class="fit-select__option"
+                  :class="optionClass(child)"
+                  role="option"
+                  :aria-selected="isSelected(child.option) ? 'true' : 'false'"
+                  :aria-disabled="isOptionDisabled(child.option) ? 'true' : undefined"
+                  @click="selectOption(child.option)"
+                  @mouseenter="activeIndex = child.index"
+                >
+                  <slot
+                    name="option"
+                    :option="child.option"
+                    :selected="isSelected(child.option)"
+                    :active="isActive(child)"
+                    >{{ child.option.label }}</slot
+                  >
+                </div>
+              </div>
+              <div
+                v-else
+                :id="entry.id"
                 class="fit-select__option"
-                :class="optionClass(child)"
+                :class="optionClass(entry)"
                 role="option"
-                :aria-selected="isSelected(child.option) ? 'true' : 'false'"
-                :aria-disabled="isOptionDisabled(child.option) ? 'true' : undefined"
-                @click="selectOption(child.option)"
-                @mouseenter="activeIndex = child.index"
+                :aria-selected="isSelected(entry.option) ? 'true' : 'false'"
+                :aria-disabled="isOptionDisabled(entry.option) ? 'true' : undefined"
+                :aria-setsize="entry.setSize"
+                :aria-posinset="entry.posInSet"
+                @click="selectOption(entry.option)"
+                @mouseenter="activeIndex = entry.index"
               >
                 <slot
                   name="option"
-                  :option="child.option"
-                  :selected="isSelected(child.option)"
-                  :active="isActive(child)"
-                  >{{ child.option.label }}</slot
+                  :option="entry.option"
+                  :selected="isSelected(entry.option)"
+                  :active="isActive(entry)"
+                  >{{ entry.option.label }}</slot
                 >
               </div>
-            </div>
-            <div
-              v-else
-              :id="entry.id"
-              class="fit-select__option"
-              :class="optionClass(entry)"
-              role="option"
-              :aria-selected="isSelected(entry.option) ? 'true' : 'false'"
-              :aria-disabled="isOptionDisabled(entry.option) ? 'true' : undefined"
-              :aria-setsize="virtualActive ? flatOptions.length : undefined"
-              :aria-posinset="virtualActive ? entry.index + 1 : undefined"
-              @click="selectOption(entry.option)"
-              @mouseenter="activeIndex = entry.index"
-            >
-              <slot
-                name="option"
-                :option="entry.option"
-                :selected="isSelected(entry.option)"
-                :active="isActive(entry)"
-                >{{ entry.option.label }}</slot
+            </template>
+          </template>
+          <template v-else>
+            <template v-for="entry in visibleEntries" :key="entry.id">
+              <div
+                v-if="entry.kind === 'spacer'"
+                class="fit-select__spacer"
+                role="presentation"
+                aria-hidden="true"
+                :style="{ height: `${entry.height}px` }"
+              />
+              <div
+                v-else-if="entry.kind === 'group'"
+                class="fit-select__group"
+                role="group"
+                :aria-labelledby="entry.id"
               >
-            </div>
+                <div :id="entry.id" class="fit-select__group-title">{{ entry.label }}</div>
+                <div
+                  v-for="child in entry.children"
+                  :id="child.id"
+                  :key="child.id"
+                  class="fit-select__option"
+                  :class="optionClass(child)"
+                  role="option"
+                  :aria-selected="isSelected(child.option) ? 'true' : 'false'"
+                  :aria-disabled="isOptionDisabled(child.option) ? 'true' : undefined"
+                  @click="selectOption(child.option)"
+                  @mouseenter="activeIndex = child.index"
+                >
+                  {{ child.option.label }}
+                </div>
+              </div>
+              <div
+                v-else
+                :id="entry.id"
+                class="fit-select__option"
+                :class="optionClass(entry)"
+                role="option"
+                :aria-selected="isSelected(entry.option) ? 'true' : 'false'"
+                :aria-disabled="isOptionDisabled(entry.option) ? 'true' : undefined"
+                :aria-setsize="entry.setSize"
+                :aria-posinset="entry.posInSet"
+                @click="selectOption(entry.option)"
+                @mouseenter="activeIndex = entry.index"
+              >
+                {{ entry.option.label }}
+              </div>
+            </template>
           </template>
         </div>
         <div v-if="!loading && !error && flatOptions.length === 0" class="fit-select__empty">

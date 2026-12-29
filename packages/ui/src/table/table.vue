@@ -185,6 +185,7 @@ function compareRows(a: FitTableRow, b: FitTableRow, state: FitTableSortState): 
   return (as < bs ? -1 : as > bs ? 1 : 0) * factor
 }
 const treeNodes = computed<TreeNode[]>(() => {
+  if (!tree) return []
   const build = (rows: FitTableRow[]): TreeNode[] =>
     rows.map((row) => ({ row, children: build(childrenOf(row)) }))
   let nodes = build(rawRows.value)
@@ -307,9 +308,6 @@ const treeColumnKey = computed<string | null>(() => {
   const column = visibleCols.value.find((item) => !item.type || item.type === 'default')
   return column?.key ?? null
 })
-function isTreeColumn(column: FitTableColumn): boolean {
-  return treeColumnKey.value !== null && column.key === treeColumnKey.value
-}
 const expandColumn = computed(() => visibleCols.value.find((column) => column.type === 'expand'))
 
 /* ---------- 虚拟滚动 ---------- */
@@ -512,15 +510,17 @@ function fixedStyle(column: FitTableColumn) {
   if (!info) return undefined
   return info.side === 'left' ? { left: `${info.offset}px` } : { right: `${info.offset}px` }
 }
-function fixedClasses(column: FitTableColumn) {
-  const info = fixedInfo.value.get(column.key)
-  if (!info) return {}
+function fixedClassObject(info: FixedColumnInfo) {
   return {
     'is-fixed-left': info.side === 'left',
     'is-fixed-right': info.side === 'right',
     'is-fixed-left-edge': info.side === 'left' && info.edge,
     'is-fixed-right-edge': info.side === 'right' && info.edge,
   }
+}
+function fixedClasses(column: FitTableColumn) {
+  const info = fixedInfo.value.get(column.key)
+  return info ? fixedClassObject(info) : undefined
 }
 function colStyle(column: FitTableColumn) {
   const resized = resizedWidths.value.get(column.key)
@@ -541,14 +541,29 @@ function thStyle(column: FitTableColumn) {
   if (fixed) Object.assign(style, fixed)
   return style
 }
-function cellStyle(column: FitTableColumn) {
-  return fixedStyle(column)
+function cellStyle(cell: BodyCell) {
+  if (!cell.fixed) return undefined
+  const info = fixedInfo.value.get(cell.column.key)
+  if (!info) return undefined
+  return info.side === 'left' ? { left: `${info.offset}px` } : { right: `${info.offset}px` }
 }
-function cellClass(column: FitTableColumn) {
+function cellClass(cell: BodyCell) {
+  if (!cell.fixed) return cell.baseClass
+  const info = fixedInfo.value.get(cell.column.key)
+  if (!info) return cell.baseClass
+  return [cell.baseClass, fixedClassObject(info)]
+}
+function summaryCellStyle(column: FitTableColumn) {
+  const info = fixedInfo.value.get(column.key)
+  if (!info) return undefined
+  return info.side === 'left' ? { left: `${info.offset}px` } : { right: `${info.offset}px` }
+}
+function summaryCellClass(column: FitTableColumn) {
+  const info = fixedInfo.value.get(column.key)
   return [
     'fit-table__cell',
     `fit-table__cell--${column.align ?? 'left'}`,
-    fixedClasses(column),
+    info ? fixedClassObject(info) : undefined,
     column.className,
     column.cellClassName,
   ]
@@ -591,41 +606,134 @@ function rowClass(item: VisibleRow) {
   const row = item.row
   const rowIndex = item.rowIndex
   const activeKey = activeCurrentKey.value
-  return [
-    'fit-table__row',
-    {
-      'is-current': highlightCurrentRow && activeKey !== null && rowKeyOf(row) === activeKey,
-      'is-expanded': item.treeExpanded || isRowExpanded(row),
-      'is-tree-loading': item.treeLoading,
-    },
-    typeof rowClassName === 'string' ? rowClassName : rowClassName?.({ row, rowIndex }),
-  ]
+  const isCurrent = highlightCurrentRow && activeKey !== null && rowKeyOf(row) === activeKey
+  const expanded = item.treeExpanded || (expandedKeySet.value.size > 0 && isRowExpanded(row))
+  let cls = 'fit-table__row'
+  if (isCurrent) cls += ' is-current'
+  if (expanded) cls += ' is-expanded'
+  if (item.treeLoading) cls += ' is-tree-loading'
+  const extra = typeof rowClassName === 'string' ? rowClassName : rowClassName?.({ row, rowIndex })
+  return extra ? `${cls} ${extra}` : cls
 }
 function rowStyleOf(row: FitTableRow, rowIndex: number) {
   return typeof rowStyle === 'function' ? rowStyle({ row, rowIndex }) : rowStyle
 }
+const DEFAULT_SPAN = { rowspan: 1, colspan: 1 }
+type SpanMethod = FitTableProps['spanMethod']
 /** spanMethod 归一：缺省 1×1，元组/对象两种旧版契约。 */
-function spanOf(row: FitTableRow, column: FitTableColumn, rowIndex: number, columnIndex: number) {
-  const span = spanMethod?.({ row, column, rowIndex, columnIndex })
-  if (!span) return { rowspan: 1, colspan: 1 }
+function spanOf(
+  row: FitTableRow,
+  column: FitTableColumn,
+  rowIndex: number,
+  columnIndex: number,
+  spanMethodFn: SpanMethod,
+) {
+  const span = spanMethodFn?.({ row, column, rowIndex, columnIndex })
+  if (!span) return DEFAULT_SPAN
   const [rowspan, colspan] = Array.isArray(span) ? span : [span.rowspan, span.colspan]
   return { rowspan, colspan }
 }
 
+type CellKind = 'default' | 'selection' | 'expand' | 'tree'
+interface BodyCell {
+  column: FitTableColumn
+  span: { rowspan: number; colspan: number }
+  kind: CellKind
+  fixed: boolean
+  baseClass: string
+}
+interface ColumnCellMeta {
+  column: FitTableColumn
+  kind: CellKind
+  fixed: boolean
+  baseClass: string
+}
+/** 列级单元格元数据与行无关：每次 bodyRows 求值只算一次，避免逐行重复拼接类名。 */
+function buildColumnCellMeta(columns: FitTableColumn[], treeKey: string | null) {
+  const metas: ColumnCellMeta[] = []
+  for (let columnIndex = 0; columnIndex < columns.length; columnIndex++) {
+    const column = columns[columnIndex]!
+    const kind: CellKind =
+      column.type === 'selection'
+        ? 'selection'
+        : column.type === 'expand'
+          ? 'expand'
+          : treeKey !== null && column.key === treeKey
+            ? 'tree'
+            : 'default'
+    let baseClass = `fit-table__cell fit-table__cell--${column.align ?? 'left'}`
+    if (column.className) baseClass += ` ${column.className}`
+    if (column.cellClassName) baseClass += ` ${column.cellClassName}`
+    metas.push({
+      column,
+      kind,
+      fixed: column.fixed === 'left' || column.fixed === 'right',
+      baseClass,
+    })
+  }
+  return metas
+}
+function buildCells(
+  row: FitTableRow,
+  rowIndex: number,
+  metas: ColumnCellMeta[],
+  spanMethodFn: SpanMethod,
+) {
+  const cells: BodyCell[] = []
+  for (let columnIndex = 0; columnIndex < metas.length; columnIndex++) {
+    const meta = metas[columnIndex]!
+    const span = spanOf(row, meta.column, rowIndex, columnIndex, spanMethodFn)
+    if (span.rowspan === 0 || span.colspan === 0) continue
+    cells.push({
+      column: meta.column,
+      span,
+      kind: meta.kind,
+      fixed: meta.fixed,
+      baseClass: meta.baseClass,
+    })
+  }
+  return cells
+}
+
 /** spanMethod 每单元格只求值一次：按行预计算 span 并过滤 0 跨隐藏单元格，模板直接复用。 */
 const bodyRows = computed(() => {
+  const columns = visibleCols.value
+  const metas = buildColumnCellMeta(columns, treeColumnKey.value)
+  const spanMethodFn = spanMethod
+  if (!tree && !virtualActive.value) {
+    const rows = sortedRows.value
+    const result: Array<{
+      row: FitTableRow
+      rowIndex: number
+      depth: number
+      hasChildren: boolean
+      treeExpanded: boolean
+      treeLoading: boolean
+      cells: BodyCell[]
+    }> = []
+    for (let rowIndex = 0; rowIndex < rows.length; rowIndex++) {
+      const row = rows[rowIndex]!
+      result.push({
+        row,
+        rowIndex,
+        depth: 0,
+        hasChildren: false,
+        treeExpanded: false,
+        treeLoading: false,
+        cells: buildCells(row, rowIndex, metas, spanMethodFn),
+      })
+    }
+    return result
+  }
   const rows = visibleRows.value
   const start = virtualActive.value ? virtualRange.value.start : 0
   const end = virtualActive.value ? virtualRange.value.end : rows.length
-  return rows.slice(start, end).map((item) => ({
-    ...item,
-    cells: visibleCols.value
-      .map((column, columnIndex) => ({
-        column,
-        span: spanOf(item.row, column, item.rowIndex, columnIndex),
-      }))
-      .filter(({ span }) => span.rowspan !== 0 && span.colspan !== 0),
-  }))
+  const result = []
+  for (let index = start; index < end; index++) {
+    const item = rows[index]!
+    result.push({ ...item, cells: buildCells(item.row, item.rowIndex, metas, spanMethodFn) })
+  }
+  return result
 })
 
 const summaryValues = computed<(string | number)[]>(
@@ -673,8 +781,21 @@ const rowCache = new Map<FitTableRowKey, FitTableRow>()
 function cacheRows(rows: FitTableRow[]) {
   for (const row of rows) rowCache.set(rowKeyOf(row), row)
 }
-watch(rawRows, (rows) => cacheRows(rows), { immediate: true, flush: 'sync' })
-watch(displayData, (rows) => cacheRows(rows), { flush: 'sync' })
+const hasControlledSelection = computed(() => selectedRowKeys !== undefined)
+watch(
+  [rawRows, hasControlledSelection],
+  ([rows, controlled]) => {
+    if (controlled) cacheRows(rows)
+  },
+  { immediate: true, flush: 'sync' },
+)
+watch(
+  displayData,
+  (rows) => {
+    if (hasControlledSelection.value) cacheRows(rows)
+  },
+  { flush: 'sync' },
+)
 
 const controlledCurrentKey = computed<FitTableRowKey | null>(() => currentRowKey ?? null)
 const activeCurrentKey = computed<FitTableRowKey | null>(
@@ -992,25 +1113,40 @@ function measureColumnWidths() {
   if (changed || next.size !== measuredWidths.value.size) measuredWidths.value = next
 }
 
+const needsColumnMeasure = computed(() =>
+  visibleCols.value.some(
+    (column) => column.fixed === 'left' || column.fixed === 'right' || column.resizable,
+  ),
+)
 let resizeObserver: ResizeObserver | null = null
 function refreshObservers() {
-  measureColumnWidths()
-  measureViewport()
+  const measureColumns = needsColumnMeasure.value
+  const measureViewportHeight = virtualActive.value
+  if (!measureColumns && !measureViewportHeight) {
+    resizeObserver?.disconnect()
+    return
+  }
+  if (measureColumns) measureColumnWidths()
+  if (measureViewportHeight) measureViewport()
   if (typeof ResizeObserver === 'undefined') return
   if (!resizeObserver) {
     resizeObserver = new ResizeObserver(() => {
-      measureColumnWidths()
-      measureViewport()
+      if (needsColumnMeasure.value) measureColumnWidths()
+      if (virtualActive.value) measureViewport()
     })
   }
   resizeObserver.disconnect()
-  const root = rootRef.value
-  if (root) resizeObserver.observe(root)
-  const table = tableRef.value
-  if (table) {
-    resizeObserver.observe(table)
-    const cells = table.querySelectorAll('thead th')
-    for (const cell of cells) resizeObserver.observe(cell)
+  if (measureViewportHeight) {
+    const root = rootRef.value
+    if (root) resizeObserver.observe(root)
+  }
+  if (measureColumns) {
+    const table = tableRef.value
+    if (table) {
+      resizeObserver.observe(table)
+      const cells = table.querySelectorAll('thead th')
+      for (const cell of cells) resizeObserver.observe(cell)
+    }
   }
 }
 onMounted(() => {
@@ -1177,8 +1313,8 @@ defineExpose({
               <td
                 v-for="cell in item.cells"
                 :key="cell.column.key"
-                :class="cellClass(cell.column)"
-                :style="cellStyle(cell.column)"
+                :class="cellClass(cell)"
+                :style="cellStyle(cell)"
                 :rowspan="cell.span.rowspan"
                 :colspan="cell.span.colspan"
                 @click="
@@ -1186,8 +1322,19 @@ defineExpose({
                 "
                 @contextmenu="emit('row-contextmenu', item.row, cell.column, $event)"
               >
+                <slot
+                  v-if="cell.kind === 'default'"
+                  :row="item.row"
+                  :column="cell.column"
+                  :index="item.rowIndex"
+                  >{{
+                    cell.column.type === 'index'
+                      ? indexText(cell.column, item.rowIndex)
+                      : textOf(item.row, cell.column)
+                  }}</slot
+                >
                 <FitCheckbox
-                  v-if="cell.column.type === 'selection'"
+                  v-else-if="cell.kind === 'selection'"
                   :model-value="isSelected(item.row)"
                   :disabled="!isRowSelectable(item.row, item.rowIndex)"
                   @update:model-value="
@@ -1199,7 +1346,7 @@ defineExpose({
                   }}</span>
                 </FitCheckbox>
                 <button
-                  v-else-if="cell.column.type === 'expand'"
+                  v-else-if="cell.kind === 'expand'"
                   type="button"
                   class="fit-table__expand-trigger"
                   :class="{ 'is-expanded': isRowExpanded(item.row) }"
@@ -1224,7 +1371,7 @@ defineExpose({
                   </svg>
                 </button>
                 <span
-                  v-else-if="isTreeColumn(cell.column)"
+                  v-else
                   class="fit-table__tree-cell"
                   :style="`--_fit-table-tree-depth: ${item.depth}`"
                 >
@@ -1263,11 +1410,6 @@ defineExpose({
                     textOf(item.row, cell.column)
                   }}</slot>
                 </span>
-                <slot v-else :row="item.row" :column="cell.column" :index="item.rowIndex">{{
-                  cell.column.type === 'index'
-                    ? indexText(cell.column, item.rowIndex)
-                    : textOf(item.row, cell.column)
-                }}</slot>
               </td>
             </tr>
             <tr v-if="expandColumn && isRowExpanded(item.row)" class="fit-table__expand-row">
@@ -1298,8 +1440,8 @@ defineExpose({
             <td
               v-for="(column, columnIndex) in visibleCols"
               :key="column.key"
-              :class="cellClass(column)"
-              :style="cellStyle(column)"
+              :class="summaryCellClass(column)"
+              :style="summaryCellStyle(column)"
             >
               <slot name="summary" :column="column" :columns="visibleCols" :data="displayData">{{
                 columnIndex === 0 ? resolvedSumText : String(summaryValues[columnIndex] ?? '')

@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   canonicalFormPath,
   getFormPath,
+  getFormPathSegments,
   parseFormPath,
   resetFormPathWarningCache,
   setFormPath,
@@ -119,5 +120,28 @@ describe('getFormPath / setFormPath：读写经路径解析', () => {
     expect(({} as Record<string, unknown>).polluted).toBeUndefined()
     expect(model).toEqual({ safe: 1 })
     expect(warn).toHaveBeenCalled()
+  })
+})
+
+describe('getFormPathSegments：复用已解析路径段', () => {
+  it('按预解析路径段读取嵌套值与数组下标', () => {
+    const model = {
+      user: { address: { city: 'Beijing' } },
+      items: [{ name: 'A' }, { name: 'B' }],
+    }
+    expect(getFormPathSegments(model, ['user', 'address', 'city'])).toBe('Beijing')
+    expect(getFormPathSegments(model, ['items', '1', 'name'])).toBe('B')
+  })
+
+  it('空路径段/非法路径/非对象中间值返回 undefined 且不读继承属性', () => {
+    const inherited = Object.create({ inherited: 'secret' }) as Record<string, unknown>
+    inherited.own = 'ok'
+    const model = { obj: inherited, primitive: 1 }
+    expect(getFormPathSegments(model, null)).toBeUndefined()
+    expect(getFormPathSegments(undefined, ['obj'])).toBeUndefined()
+    expect(getFormPathSegments(model, ['obj', 'inherited'])).toBeUndefined()
+    expect(getFormPathSegments(model, ['obj', 'own'])).toBe('ok')
+    expect(getFormPathSegments(model, ['primitive', 'x'])).toBeUndefined()
+    expect(getFormPathSegments(model, ['toString'])).toBeUndefined()
   })
 })

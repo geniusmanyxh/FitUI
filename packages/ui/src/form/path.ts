@@ -97,11 +97,12 @@ export function canonicalFormPath(prop: string): string | null {
   return segments ? segments.join('.') : null
 }
 
-/** 按路径读取 model 值；仅读取自有属性，非法路径返回 undefined（不读）。 */
-export function getFormPath(model: Record<string, unknown> | undefined, prop: string): unknown {
-  if (!model || !prop) return undefined
-  const segments = parseFormPath(prop)
-  if (!segments) return undefined
+/** 按已解析路径段读取 model 值；仅读取自有属性，非法路径返回 undefined（不读）。 */
+export function getFormPathSegments(
+  model: Record<string, unknown> | undefined,
+  segments: string[] | null,
+): unknown {
+  if (!model || !segments) return undefined
   let current: unknown = model
   for (const segment of segments) {
     if (current === null || typeof current !== 'object') return undefined
@@ -109,6 +110,12 @@ export function getFormPath(model: Record<string, unknown> | undefined, prop: st
     current = (current as Record<string, unknown>)[segment]
   }
   return current
+}
+
+/** 按路径读取 model 值；仅读取自有属性，非法路径返回 undefined（不读）。 */
+export function getFormPath(model: Record<string, unknown> | undefined, prop: string): unknown {
+  if (!model || !prop) return undefined
+  return getFormPathSegments(model, parseFormPath(prop))
 }
 
 /**
