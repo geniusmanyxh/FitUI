@@ -104,7 +104,7 @@ Alpha.2 按负责人方案采用串行顺序：U00 → U01 → U02 → U03 → U
 | C12 | FitTable 企业级能力升级 | fit2/c12-table | .worktrees/c12 | — | Beta.2 | ACCEPTED |
 | C13 | FitForm 表单能力增强 | fit2/c13-form | .worktrees/c13 | C12 | Beta.2 | ACCEPTED |
 | C14 | FitSelect 增强 | fit2/c14-select | .worktrees/c14 | C13 | Beta.2 | ACCEPTED |
-| C15 | 订单管理参考应用 | fit2/c15-admin-example | .worktrees/c15 | C12、C13、C14 | Beta.2 | IN_PROGRESS |
+| C15 | 订单管理参考应用 | fit2/c15-admin-example | .worktrees/c15 | C12、C13、C14 | Beta.2 | ACCEPTED |
 
 Beta.2 按负责人方案采用串行顺序：C12 → C13 → C14 → C15（设备 worker 单线程；C12/C13/C14 同改 `packages/ui/src`，C15 依赖 C12–C14 能力）。
 端口分配：C12 5145/5407/5417（docs 5386）、C13 5146/5408/5418（docs 5387）、C14 5147/5409/5419（docs 5388）、C15 5148/5410/5420（docs 5389）。
