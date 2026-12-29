@@ -159,6 +159,6 @@
 2. `303dad5` `feat(ai): 实现 FitAiActions/FitAiSources/FitAiAttachments 纯 Vapor 组件并同步生成产物与计数断言`
 3. `1c370df` `docs(ai): 新增 Actions/Sources/Attachments 文档页与画廊 A04 分片`
 4. `04ea6b2` `test(ai): 新增 A04 e2e/无障碍/视觉验收与明暗基准，更新受影响整页基准`
-5. 随后提交：`docs: A04 交付报告与门禁日志归档`（本报告 + `gate-logs/a04-*.log` + 幂等哈希清单）
+5. `9c31ea5` `docs: 归档 A04 交付报告与门禁日志（两轮自检、基准更新证据与计数同步清单）`（本报告 + `gate-logs/a04-*.log` + 幂等哈希清单）
 
 **结论**：A04 契约、示例、文档、生成产物、计数断言、浏览器验收、视觉基准与全量非浏览器门禁均已完成并验证通过，状态 **READY_FOR_REVIEW**；无阻塞项，等待 Lead 复核（重点：`app.vue` 2 行接线 diff 与整页基准更新证据）后集成合并。未执行 push / merge / tag / deploy。
