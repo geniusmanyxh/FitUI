@@ -1,6 +1,17 @@
 # PROGRESS — FitUI 2.0 开发进度（Lead 维护）
 
-## 当前阶段（Beta.2 企业级核心组件增强，2026-12-28 起）
+## 当前阶段（RC.1 发布候选，2026-12-30 起）
+
+**RC.1 启动**：Beta.2 验收通过后，负责人指示合并 `fit2/c00-integration` 至 `dev-vite8` 并推送（不合并 master）、清理不需要的 worktree 与本地分支，然后启动 RC 阶段或本地候选版本。
+
+- 已完成：`fit2/c00-integration`（50c5919）`--no-ff` 合并入 `dev-vite8` → `cbd07f3` 并推送（`625a4a4..cbd07f3`）；22 个任务 worktree 与 25 个已合并 `fit2/*` 本地分支已清理（保留 `dev-vite8`、`master`、`dev-fit-ui`、`dev_26416`）；主工作区 `F:\CodeSpace\FitUI` 的 docs 预览 5385 与 playground 5100 已重启（dev-vite8 @ cbd07f3）。
+- RC.1 集成分支 `fit2/rc-integration`（从 `dev-vite8` @ `cbd07f3` 创建），worktree `.worktrees/integration`。契约 `docs/superpowers/decisions/ADR-011-rc1-release-candidate-contract.md`；任务卡 `tasks/R02.md`–`R09.md`（方案 §8.1 八项清单映射）。
+- Beta.3（方案第七章 AI 体验升级）未执行、保持 BACKLOG；R06 AI 工作台只使用现有 6 个 AI 组件。
+- 串行顺序：R02（公开 API 冻结清单与变更对比检查）→ R03（公开包声明与 exports 审计）→ R04（43 导出/332 旧测试迁移核对）→ R05（`apps/migration-example/` 迁移参考项目）→ R06（`apps/ai-workspace-example/` AI 工作台）→ R07（工具链与浏览器兼容矩阵）→ R08（升级指南/FAQ/变更说明/已知限制）→ R09（Lead：本地候选版本 2.0.0-rc.1 / 1.0.0-rc.1 + RC.1 验收）。
+- 端口：R02 5150/5430/5440（docs 5391）、R03 5151/5431/5441（5392）、R04 5152/5432/5442（5393）、R05 5153/5433/5443（5394）、R06 5154/5434/5444（5395）、R07 5155/5435/5445（5396）、R08 5156/5436/5446（5397）、R09 5157/5437/5447（5398）。
+- 交付停留本地 `fit2/rc-integration`；合并 `dev-vite8`、推送、发布、tag、部署待负责人指示。
+
+## 历史阶段（Beta.2 企业级核心组件增强，2026-12-28 起）
 
 **Beta.2 启动（C12–C15 串行）**：按负责人方案第六章（归档 `docs/superpowers/plans/fitui-2.0-upgrade-plan.md`），
 负责人指示「下一步 Beta.2」后从 Beta.1 验收 tip `bcdbf71` 创建集成分支 `fit2/c00-integration`（worktree `.worktrees/integration`）。
