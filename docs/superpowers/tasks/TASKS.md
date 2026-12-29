@@ -107,7 +107,7 @@ Alpha.2 按负责人方案采用串行顺序：U00 → U01 → U02 → U03 → U
 | C15 | 订单管理参考应用 | fit2/c15-admin-example | .worktrees/c15 | C12、C13、C14 | Beta.2 | ACCEPTED |
 | C16 | Beta.2 性能回归修复（FitTable 渲染 / FitForm 校验 / FitSelect 键盘导航） | fit2/c16-perf-fix | .worktrees/c16 | C12、C13、C14 | Beta.2 | ACCEPTED |
 
-Beta.2 按负责人方案采用串行顺序：C12 → C13 → C14 → C15（设备 worker 单线程；C12/C13/C14 同改 `packages/ui/src`，C15 依赖 C12–C14 能力）。
+Beta.2 按负责人方案采用串行顺序：C12 → C13 → C14 → C15（设备 worker 单线程；C12/C13/C14 同改 `packages/ui/src`，C15 依赖 C12–C14 能力）。C16 为阶段验收发现的性能回归修复（C12/C13/C14 默认路径）；C13 另有全量 e2e 暴露的文档搜索词与 Drawer 滚动测试修复（`bd2b1d7` 合并）。Beta.2 阶段验收通过：`reports/beta2-acceptance.md`。
 端口分配：C12 5145/5407/5417（docs 5386）、C13 5146/5408/5418（docs 5387）、C14 5147/5409/5419（docs 5388）、C15 5148/5410/5420（docs 5389）。
 B07–B10（Beta.1 P2，BACKLOG）在 C15 订单管理参考应用需求验证后评估：订单应用不依赖树形/级联/布局组件，默认保持 BACKLOG，由负责人决定是否另起批次。
 

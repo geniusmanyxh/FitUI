@@ -58,3 +58,12 @@
 ## 四、结论
 
 ACCEPTED。C13 状态 ACCEPTED。下一任务 C14（FitSelect 增强）从 `fit2/c00-integration` 最新 tip 创建 worktree `.worktrees/c14` 派发。
+
+## 五、补记（2026-12-30）：Beta.2 全量 e2e 暴露问题修复
+
+Beta.2 阶段验收全量 Chromium e2e（4 视口）暴露 2 个 C13 引入/遗漏的问题，已由 FITU-23 在 `fit2/c13-form` 增量修复（`68e57a0` 代码、`bbd7df7` 报告），Lead 复核后 `--no-ff` 合并入 `fit2/c00-integration`（`bd2b1d7`）：
+
+1. **文档搜索分区回归（12 项 e2e：d03/d04/docs.spec × 4 视口）**：C13 在 `apps/docs/components/form.md` 新增“`scrollToField(prop)` 可单独调用”，导致“单独”一词出现在基础分区 /components/，破坏既有断言（“单独”仅 AI 分区）。修复：改为“也可直接调用”；`grep -rn '单独' apps/docs/components` 无结果。
+2. **Drawer 滚动定位 e2e 在 tablet-768 失败（1 项）**：768×1024 视口下 drawer body 内容不溢出，`el.scrollTop = el.scrollHeight` 后 scrollTop 仍为 0。修复：仅在测试内先设置 `body.style.maxHeight = '240px'` 再滚动；未改示例/产品代码与视觉基准，后续错误提示、聚焦与 `scrollTop < 50` 断言保留。
+
+Lead 在 `.worktrees/integration`（合并后）复跑受影响 e2e：`tests/e2e/components/c13.spec.ts` 4 视口 32 passed、`tests/e2e/docs/{d03,d04,docs}.spec.ts` 4 视口 72 passed（`gate-logs/beta2-acceptance-c2.log`）；FITU-23 侧验证日志 `gate-logs/c13-e2e-fix-4view.log`、`gate-logs/c13-docs-e2e-fix.log`。结论：维持 ACCEPTED。
