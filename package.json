@@ -16,6 +16,7 @@
     "lint": "oxlint .",
     "format:check": "oxfmt --check .",
     "typecheck": "vue-tsc --noEmit -p tsconfig.json",
+    "check:api-freeze": "node scripts/check-api-freeze.mjs",
     "test:unit": "vitest run",
     "test:coverage": "vitest run --coverage && node scripts/coverage-tools.mjs",
     "test:coverage:tools": "node scripts/coverage-tools.mjs",

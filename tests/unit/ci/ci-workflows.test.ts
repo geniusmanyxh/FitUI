@@ -252,6 +252,7 @@ describe('Playwright 冻结版本、Changesets 与根命令', () => {
     expect(pkg.scripts['ci:changes']).toBe('node scripts/ci-changes.mjs')
     expect(pkg.scripts['ci:playwright']).toBe('node scripts/ci-playwright.mjs')
     expect(pkg.scripts['ci:flow']).toBe('node scripts/ci.mjs')
+    expect(pkg.scripts['check:api-freeze']).toBe('node scripts/check-api-freeze.mjs')
     expect(pkg.scripts['admin-example:dev']).toBe('pnpm --filter @fit-apps/admin-example dev')
     expect(pkg.scripts['admin-example:build']).toBe('pnpm --filter @fit-apps/admin-example build')
     const verify = readFileSync(resolve(v2Root, 'scripts/verify.mjs'), 'utf-8')
@@ -259,6 +260,7 @@ describe('Playwright 冻结版本、Changesets 与根命令', () => {
       'lint',
       'format:check',
       'typecheck',
+      'check:api-freeze',
       'test:unit',
       'build:ui',
       'build:ai',
@@ -274,6 +276,10 @@ describe('Playwright 冻结版本、Changesets 与根命令', () => {
     ]) {
       expect(verify, `verify 缺少步骤 ${step}`).toContain(step)
     }
+    const verifyStepBlock = verify.match(/const steps = \[([\s\S]*?)\]\.map/)?.[1] ?? ''
+    const verifyLabels = [...verifyStepBlock.matchAll(/'([^']+)'/g)].map((match) => match[1])
+    expect(verifyLabels).toHaveLength(16)
+    expect(verifyLabels).toContain('check:api-freeze')
   })
 
   it('verify / verify-release / ci 流程保留 --steps 校验（未知步骤非零退出）', () => {

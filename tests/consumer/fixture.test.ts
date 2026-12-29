@@ -142,6 +142,7 @@ describe('消费夹具缓存键与安装失败清理', () => {
       'docs:build',
       'check:api',
       'check:coverage',
+      'check:api-freeze',
       'test:perf',
       'test:e2e',
       'test:visual',
@@ -149,6 +150,12 @@ describe('消费夹具缓存键与安装失败清理', () => {
     ]) {
       expect(script, `verify:release 缺少步骤 ${step}`).toContain(step)
     }
+    const releaseStepBlock = script.match(/const steps = \[([\s\S]*?)\n\]/)?.[1] ?? ''
+    const releaseLabels = [...releaseStepBlock.matchAll(/\[\s*'([^']+)'\s*,\s*\[/g)].map(
+      (match) => match[1],
+    )
+    expect(releaseLabels).toHaveLength(21)
+    expect(releaseLabels).toContain('check:api-freeze')
   })
 
   it('安装失败时清理本轮不完整缓存（node_modules / 锁文件 / marker）', () => {

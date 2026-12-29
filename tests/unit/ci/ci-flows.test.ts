@@ -46,10 +46,15 @@ describe('ci.mjs 五类流程定义', () => {
       'docs:build',
       'docs:check:api',
       'docs:check:coverage',
+      'check:api-freeze',
       'test:e2e:chromium',
     ]) {
       expect(labels, label).toContain(label)
     }
+    expect(labels).toHaveLength(18)
+    expect(FLOWS.integration.find((step) => step.label === 'check:api-freeze')?.args).toEqual([
+      'check:api-freeze',
+    ])
   })
 
   it('夜间流程覆盖三浏览器四视口/视觉/无障碍/全部示例', () => {
