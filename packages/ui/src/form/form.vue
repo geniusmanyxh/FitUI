@@ -1,5 +1,5 @@
 <script setup lang="ts" vapor>
-import { computed, hasInjectionContext, inject, nextTick, provide } from 'vue'
+import { computed, hasInjectionContext, inject, nextTick, onUnmounted, provide } from 'vue'
 import { CONFIG_CONTEXT_KEY } from '@fit-internal/composables'
 import type { FitSize } from '@fit-internal/theme'
 import { FORM_CONTEXT_KEY, type FitFormField } from './context'
@@ -68,22 +68,37 @@ function filterFields(props?: string | string[]): FitFormField[] {
 
 function firstFailedField(failed: FitFormField[]): FitFormField | undefined {
   if (failed.length <= 1) return failed[0]
-  const entries = failed.map((field, index) => ({ field, index, el: field.getElement() }))
-  entries.sort((a, b) => {
-    if (!a.el || !b.el || a.el === b.el) return a.index - b.index
-    const position = a.el.compareDocumentPosition(b.el)
-    if (position & 4) return -1
-    if (position & 2) return 1
-    return a.index - b.index
-  })
-  return entries[0]?.field
+  let first = failed[0]!
+  let firstEl = first.getElement()
+  for (let index = 1; index < failed.length; index++) {
+    if (!firstEl) break
+    const candidate = failed[index]!
+    const el = candidate.getElement()
+    if (!el || el === firstEl) continue
+    if (firstEl.compareDocumentPosition(el) & 2) {
+      first = candidate
+      firstEl = el
+    }
+  }
+  return first
 }
 
 let validateCallSeq = 0
 let latestValidatePromise: Promise<boolean> | null = null
+let pendingScrollFrame: number | null = null
+
+function cancelPendingScroll() {
+  if (pendingScrollFrame !== null) {
+    cancelAnimationFrame(pendingScrollFrame)
+    pendingScrollFrame = null
+  }
+}
+
+onUnmounted(cancelPendingScroll)
 
 async function validate(): Promise<boolean> {
   const callSeq = ++validateCallSeq
+  cancelPendingScroll()
   const run = (async () => {
     const snapshot = [...fields]
     const results = await Promise.all(snapshot.map((field) => field.validate()))
@@ -98,7 +113,18 @@ async function validate(): Promise<boolean> {
       await nextTick()
       if (callSeq !== validateCallSeq) return latestValidatePromise ?? false
       const failed = snapshot.filter((_, index) => !results[index])
-      firstFailedField(failed)?.scrollToField()
+      const target = firstFailedField(failed)
+      if (target) {
+        if (typeof requestAnimationFrame === 'function') {
+          pendingScrollFrame = requestAnimationFrame(() => {
+            pendingScrollFrame = null
+            if (callSeq !== validateCallSeq) return
+            target.scrollToField()
+          })
+        } else {
+          target.scrollToField()
+        }
+      }
     }
     return ok
   })()
@@ -117,14 +143,17 @@ async function validateField(props: string | string[]): Promise<boolean> {
 }
 
 function clearValidate(props?: string | string[]) {
+  cancelPendingScroll()
   for (const field of filterFields(props)) field.clearValidate()
 }
 
 function resetFields(props?: string | string[]) {
+  cancelPendingScroll()
   for (const field of filterFields(props)) field.resetField()
 }
 
 function scrollToField(prop: string) {
+  cancelPendingScroll()
   const target = fields.find((field) => matchesProp(field.prop, prop))
   target?.scrollToField()
 }

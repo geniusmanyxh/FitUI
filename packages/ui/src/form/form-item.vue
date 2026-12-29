@@ -20,7 +20,13 @@ import {
   type FitFormField,
 } from './context'
 import { useLocale } from '../locale'
-import { canonicalFormPath, getFormPath, parseFormPath, setFormPath } from './path'
+import {
+  canonicalFormPath,
+  getFormPath,
+  getFormPathSegments,
+  parseFormPath,
+  setFormPath,
+} from './path'
 import type {
   FitFormItemProps,
   FitFormRule,
@@ -55,11 +61,13 @@ const { messages } = useLocale()
 const form = hasInjectionContext() ? inject(FORM_CONTEXT_KEY, null) : null
 const rootRef = useTemplateRef<HTMLElement>('root')
 
+const EMPTY_RULES: FitFormRule[] = []
+
 function resolveRuleSource(
   source: FitFormRuleSource | undefined,
   model: Record<string, unknown>,
 ): FitFormRule[] {
-  if (!source) return []
+  if (!source) return EMPTY_RULES
   let resolved: FitFormRule | FitFormRule[]
   if (typeof source === 'function') {
     try {
@@ -68,12 +76,12 @@ function resolveRuleSource(
       if (import.meta.env.DEV) {
         console.warn('[FitForm] rules 函数求值失败，已按空规则处理。', error)
       }
-      return []
+      return EMPTY_RULES
     }
   } else {
     resolved = source
   }
-  if (!resolved) return []
+  if (!resolved) return EMPTY_RULES
   return Array.isArray(resolved) ? resolved : [resolved]
 }
 
@@ -94,7 +102,9 @@ function sharedRulesFor(propName: string): FitFormRuleSource | undefined {
 function evaluateRules(): FitFormRule[] {
   const model = form?.model.value ?? {}
   const own = resolveRuleSource(rulesProp, model)
-  const shared = prop ? resolveRuleSource(sharedRulesFor(prop), model) : []
+  const shared = prop ? resolveRuleSource(sharedRulesFor(prop), model) : EMPTY_RULES
+  if (own.length === 0) return shared
+  if (shared.length === 0) return own
   return [...own, ...shared]
 }
 
@@ -163,18 +173,22 @@ function cloneSnapshot(value: unknown): unknown {
   }
 }
 
+const parsedPath = computed<string[] | null>(() => (prop ? parseFormPath(prop) : null))
+
 // 注册时快照初始值：resetField 恢复快照而非删除键（破坏性变更，见 C04 报告）
 let initialValue: unknown
 let hasInitialValue = false
 function captureInitialValue(): void {
   if (hasInitialValue || !prop || !form?.model.value) return
-  if (parseFormPath(prop) === null) return
-  initialValue = cloneSnapshot(getFormPath(form.model.value, prop))
+  if (parsedPath.value === null) return
+  initialValue = cloneSnapshot(getFormPathSegments(form.model.value, parsedPath.value))
   hasInitialValue = true
 }
 
 function fieldValue(): unknown {
-  return prop && form?.model.value ? getFormPath(form.model.value, prop) : undefined
+  return prop && form?.model.value
+    ? getFormPathSegments(form.model.value, parsedPath.value)
+    : undefined
 }
 
 // 校验序号：每次 validate 递增，await 后序号不符即丢弃过期结果，防止旧异步覆盖最新输入
@@ -184,21 +198,39 @@ let latestValidatePromise: Promise<boolean> | null = null
 async function validate(trigger?: FitFormRuleTrigger): Promise<boolean> {
   const seq = ++validateSeq
   if (!prop) return true
-  if (parseFormPath(prop) === null) return true
+  if (parsedPath.value === null) return true
   const run = (async () => {
     const allRules = evaluateRules()
-    const activeEntries = allRules
-      .map((rule, index) => ({ rule, index }))
-      .filter(({ rule }) => {
-        if (trigger === undefined || rule.trigger === undefined) return true
-        return Array.isArray(rule.trigger)
-          ? rule.trigger.includes(trigger)
-          : rule.trigger === trigger
-      })
     const value = fieldValue()
-    const context: FitFormRuleContext = { model: form?.model.value ?? {}, prop }
-    for (const { rule, index } of activeEntries) {
-      const result = await validateRuleDetailed(rule, value, messages.value.form, context)
+    const formMessages = messages.value.form
+    const model = form?.model.value ?? {}
+    let context: FitFormRuleContext | undefined
+    let activeIndexes: number[] | null = null
+    for (let index = 0; index < allRules.length; index++) {
+      const rule = allRules[index]!
+      if (trigger !== undefined) {
+        if (rule.trigger !== undefined) {
+          const matched = Array.isArray(rule.trigger)
+            ? rule.trigger.includes(trigger)
+            : rule.trigger === trigger
+          if (!matched) continue
+        }
+        ;(activeIndexes ??= []).push(index)
+      }
+      if (!rule.validator) {
+        const builtin = resolveBuiltinRuleMessage(rule, value, formMessages)
+        if (builtin === undefined || builtin === null) continue
+        errorState.value = {
+          rule,
+          ruleIndex: index,
+          value,
+          source: rule.message !== undefined ? 'rule-message' : 'builtin',
+          message: builtin,
+        }
+        return false
+      }
+      if (!context) context = { model, prop }
+      const result = await validateRuleDetailed(rule, value, formMessages, context)
       if (seq !== validateSeq) return false
       if (result.message) {
         errorState.value = {
@@ -214,7 +246,7 @@ async function validate(trigger?: FitFormRuleTrigger): Promise<boolean> {
     const current = errorState.value
     if (
       trigger === undefined ||
-      (current !== null && activeEntries.some((entry) => entry.index === current.ruleIndex))
+      (current !== null && activeIndexes !== null && activeIndexes.includes(current.ruleIndex))
     ) {
       errorState.value = null
       externalMessage.value = ''
@@ -228,7 +260,7 @@ async function validate(trigger?: FitFormRuleTrigger): Promise<boolean> {
 }
 
 function resetField() {
-  if (prop && form?.model.value && parseFormPath(prop) !== null) {
+  if (prop && form?.model.value && parsedPath.value !== null) {
     setFormPath(form.model.value, prop, cloneSnapshot(initialValue))
   }
   validateSeq++
@@ -253,13 +285,21 @@ const FOCUSABLE_SELECTOR = [
   '[tabindex]:not([tabindex="-1"])',
 ].join(', ')
 
+function isFocusableControl(el: HTMLElement): boolean {
+  if (el.getAttribute('aria-hidden') === 'true') return false
+  if (el.hasAttribute('disabled')) return false
+  if (el.tabIndex < 0) return false
+  if (el.closest('[hidden]')) return false
+  return true
+}
+
 function findFocusableControl(root: HTMLElement): HTMLElement | null {
+  const first = root.querySelector<HTMLElement>(FOCUSABLE_SELECTOR)
+  if (!first) return null
+  if (isFocusableControl(first)) return first
   for (const el of root.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)) {
-    if (el.getAttribute('aria-hidden') === 'true') continue
-    if (el.hasAttribute('disabled')) continue
-    if (el.tabIndex < 0) continue
-    if (el.closest('[hidden]')) continue
-    return el
+    if (el === first) continue
+    if (isFocusableControl(el)) return el
   }
   return null
 }
@@ -293,7 +333,7 @@ const field: FitFormField = {
 
 let registered = false
 function syncRegistration(): void {
-  const valid = typeof prop === 'string' && prop.length > 0 && parseFormPath(prop) !== null
+  const valid = typeof prop === 'string' && prop.length > 0 && parsedPath.value !== null
   if (valid) captureInitialValue()
   if (valid && !registered) {
     form?.addField(field)
@@ -357,7 +397,7 @@ watch(
       next.values.some((value, index) => !isSameValue(value, previousDependencyValues[index]))
     previousDependencies = next.deps
     previousDependencyValues = next.values.map((value) => cloneSnapshot(value))
-    if (!depsChanged && valuesChanged && prop && parseFormPath(prop) !== null) {
+    if (!depsChanged && valuesChanged && prop && parsedPath.value !== null) {
       void validate()
     }
   },
