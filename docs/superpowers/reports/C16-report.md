@@ -33,8 +33,8 @@ TDD 红→绿证据（先按任务卡补回归测试，再对照原始实现与�
 
 | 命令 | 结果 | 退出码 | 日志 |
 | --- | --- | ---: | --- |
-| `pnpm exec vitest run packages/ui/src/table/__tests__/table-perf-regression.test.ts packages/ui/src/select/__tests__/select-perf-regression.test.ts packages/ui/src/form/__tests__/form-perf-regression.test.ts packages/ui/src/form/__tests__/form-path.test.ts`（原始实现） | 4 files failed / **10 failed / 16 passed**（无固定列表格 `getBoundingClientRect` 被调用 3 次；无 `#option` 插槽时每选项 `value` 求值 3 次 > 2；`validate()` 失败后 `scrollIntoView` 同步被调用；`validate()` 期间 `parseFormPath` 被调用 6 次；`getFormPathSegments` 不存在） | 1 | `gate-logs/c16-tdd-red.log` |
-| 同上（修复实现） | 4 files passed / **26 passed** | 0 | `gate-logs/c16-tdd-green.log` |
+| `pnpm exec vitest run packages/ui/src/table/__tests__/table-perf-regression.test.ts packages/ui/src/select/__tests__/select-perf-regression.test.ts packages/ui/src/form/__tests__/form-perf-regression.test.ts packages/ui/src/form/__tests__/form-path.test.ts`（原始实现） | 4 files failed / **10 failed / 15 passed**（无固定列表格 `getBoundingClientRect` 被调用 3 次；无 `#option` 插槽时每选项 `value` 求值 3 次 > 2；`validate()` 失败后 `scrollIntoView` 同步被调用；`validate()` 期间 `parseFormPath` 被调用 6 次；`getFormPathSegments` 不存在） | 1 | `gate-logs/c16-tdd-red.log` |
+| 同上（修复实现） | 4 files passed / **25 passed** | 0 | `gate-logs/c16-tdd-green.log` |
 
 ## 三、根因
 
@@ -57,12 +57,12 @@ TDD 红→绿证据（先按任务卡补回归测试，再对照原始实现与�
 | --- | --- |
 | `packages/ui/src/table/table.vue` | `needsColumnMeasure` computed；`refreshObservers()` 仅在存在固定列/可调整列（测列宽 + 观察 table/th）或 `virtualActive`（测视口 + 观察 root）时启用，否则断开观察器；回调内按需测量。`treeNodes` 无 `tree` 时直接返回 `[]`；`bodyRows` 非树非虚拟快速路径直接由 `sortedRows` 构建；列级 `buildColumnCellMeta`（kind / fixed / baseClass 每次求值只算一次）与 `buildCells` 复用；`spanOf` 无 `spanMethod` 返回共享 `DEFAULT_SPAN` 并提升 `spanMethod` 读取；`BodyCell` 预计算 `kind`/`fixed`/`baseClass`；`cellClass`/`cellStyle` 对非固定列直接返回 `baseClass`/`undefined`，不读取 `fixedInfo`；tfoot 改用 `summaryCellClass`/`summaryCellStyle`；`rowClass` 改为字符串拼接并在 `expandedKeySet` 为空时跳过 `isRowExpanded`；`rowCache` 仅在受控选择（`selectedRowKeys !== undefined`）时写入；模板单元格分支 default 优先，移除 `isTreeColumn`。 |
 | `packages/ui/src/select/select.vue` | 新增 `hasOptionSlot = computed(() => Boolean(slots.option))`；listbox 层按 `v-if="hasOptionSlot"` 分为带 `#option` 插槽的完整分支与无插槽的纯文本分支（默认路径无 slot-props effect、无 `<slot>` 出口）；`flatOptions` 复用 `renderEntries` 的 entry 对象；`OptionEntry` 增加可选 `setSize`/`posInSet`，虚拟分支 `visibleEntries` 写入，模板绑定 `entry.setSize`/`entry.posInSet`（不再每选项读取 `virtualActive`）。 |
-| `packages/ui/src/form/form.vue` | `firstFailedField` 改为线性扫描（等价选取 DOM 顺序最靠前的错误字段，无排序/数组分配）；`validate()` 失败后的自动滚动改为 `requestAnimationFrame` 延迟执行（无 rAF 环境回退同步）；新增 `cancelPendingScroll()`，在新 `validate()`、显式 `scrollToField()`、`clearValidate()`、`resetFields()` 与 `onUnmounted` 时取消待执行帧；回调内校验 `callSeq` 丢弃过期滚动；`scrollToField` 公开方法保持同步。 |
+| `packages/ui/src/form/form.vue` | `firstFailedField` 改为线性扫描（等价选取 DOM 顺序最靠前的错误字段，无排序/数组分配）；`validate()` 失败后的自动滚动改为可取消的 `setTimeout(0)` 单次宏任务延迟（无 `setTimeout` 环境回退同步）；新增 `cancelPendingScroll()`，在新 `validate()`、显式 `scrollToField()`、`clearValidate()`、`resetFields()` 与 `onUnmounted` 时 `clearTimeout` 取消待执行任务；回调内校验 `callSeq` 丢弃过期滚动；`scrollToField` 公开方法保持同步。 |
 | `packages/ui/src/form/form-item.vue` | 新增 `parsedPath = computed(() => (prop ? parseFormPath(prop) : null))`，`captureInitialValue`/`fieldValue`/`validate`/`resetField`/`syncRegistration`/dependencies watcher 复用；`EMPTY_RULES` 共享空数组，`resolveRuleSource`/`evaluateRules` 避免无谓分配；`validate()` 内联规则循环：无 `validator` 的内置规则同步调用 `resolveBuiltinRuleMessage`（不创建 Promise/微任务），有 `validator` 才懒创建 `context` 并 `await validateRuleDetailed`；`trigger === undefined` 时不分配 `activeIndexes`；`findFocusableControl` 先 `querySelector` 快路径并抽取 `isFocusableControl`。 |
 | `packages/ui/src/form/path.ts` | 新增内部导出 `getFormPathSegments(model, segments)`；`getFormPath` 复用之（仅 `path.ts` 内部导出，不在 `form/index.ts` 公共入口）。 |
 | `packages/ui/src/table/__tests__/table-perf-regression.test.ts`（新增） | 4 个用例：无固定/可调整列且非虚拟时挂载不读取列宽、不创建 ResizeObserver；固定列/可调整列/虚拟滚动分别按需测量与观察。 |
 | `packages/ui/src/select/__tests__/select-perf-regression.test.ts`（新增） | 3 个用例：无 `#option` 插槽时 ArrowDown 每选项选中态求值 ≤2 次；无插槽时选项纯文本、无插槽出口节点；有/无插槽两分支选项属性与 ARIA 契约一致。 |
-| `packages/ui/src/form/__tests__/form-perf-regression.test.ts`（新增） | 7 个用例：失败后不立即滚动、下一帧滚动并聚焦；帧前新校验取消过期滚动；卸载取消；显式 `scrollToField` 取消待执行帧；`clearValidate` 取消待执行帧；无 rAF 回退同步；`validate()` 期间不重复 `parseFormPath`。 |
+| `packages/ui/src/form/__tests__/form-perf-regression.test.ts`（新增） | 6 个用例：失败后不立即滚动、下一个宏任务滚动并聚焦；任务前新校验取消过期滚动；卸载取消；显式 `scrollToField` 取消待执行任务；`clearValidate` 取消待执行任务；`validate()` 期间不重复 `parseFormPath`。 |
 | `packages/ui/src/form/__tests__/form-path.test.ts` | 新增 `getFormPathSegments` 2 个用例（预解析段读取、空段/非法/继承属性安全返回 undefined）。 |
 
 未修改：`tests/perf/*`（基线/门槛/守卫）、`apps/benchmark/*`（基准脚本）、锁文件/依赖、视觉基准、e2e/a11y 既有用例、C12–C15 公共 API/契约。
@@ -71,7 +71,7 @@ TDD 红→绿证据（先按任务卡补回归测试，再对照原始实现与�
 
 - **公共 API**：无新增/删除/改名 prop、event、slot、expose 或导出类型。`getFormPathSegments` 仅为 `packages/ui/src/form/path.ts` 内部导出（`form/index.ts` 公共入口未导出）。
 - **DOM 结构/类名/可访问性属性/事件**：默认路径输出与 Beta.1 等价——FitTable 默认无新增节点、单元格类名/rowspan/colspan/事件不变；FitSelect 默认分支选项属性与带插槽分支一致（新增等价性单测锁定 id/class/role/aria-selected/aria-disabled/aria-setsize/aria-posinset）；FitForm 校验结果、错误文案、`validate`/`validateField`/`clearValidate`/`resetFields`/`scrollToField` 契约不变。
-- **时序变化（C13 行为保持）**：`validate()` 失败后的自动滚动/聚焦延迟到下一动画帧执行（显式 `scrollToField()` 仍同步），帧前的新校验/显式滚动/清除/重置/卸载会取消待执行滚动；无 `requestAnimationFrame` 环境回退同步。e2e/单测/视觉/a11y 均验证无回归。
+- **时序变化（C13 行为保持）**：`validate()` 失败后的自动滚动/聚焦延迟到下一个宏任务（`setTimeout(0)`）执行：结果 DOM 在微任务中更新可见后、`vi.waitFor` 下一次 50ms 轮询前必定已执行滚动与聚焦；显式 `scrollToField()` 仍同步；任务前的新校验/显式滚动/清除/重置/卸载会取消待执行滚动；无 `setTimeout` 环境回退同步。e2e/单测/视觉/a11y 均验证无回归。
 - **`firstFailedField` 边界**：原 `sort` 比较器在部分字段缺少 DOM 元素时非传递；现线性扫描跳过无元素字段并确定性选取文档顺序最靠前的错误字段，对全部有元素字段结果一致。
 
 ## 六、测试命令、结果与退出码
@@ -81,8 +81,8 @@ TDD 红→绿证据（先按任务卡补回归测试，再对照原始实现与�
 | `pnpm lint` | 0 warnings / 0 errors（977 files） | 0 | `gate-logs/c16-lint.log` |
 | `pnpm format:check` | All matched files use the correct format（1173 files） | 0 | `gate-logs/c16-format-check.log` |
 | `pnpm typecheck` | `vue-tsc --noEmit` 通过 | 0 | `gate-logs/c16-typecheck.log` |
-| `pnpm test:unit` | 126 files / 1869 tests passed（含新增 13 个回归用例） | 0 | `gate-logs/c16-test-unit.log` |
-| `pnpm test:coverage` | 126 files / 1869 tests passed；全文件 statements 98.38% / branches 94.19% / functions 98.93% / lines 99.52%；公共工具 100% | 0 | `gate-logs/c16-test-coverage.log` |
+| `pnpm test:unit` | 连续 3 次全绿：每次 126 files / 1868 tests passed（含新增回归用例；3 份日志 `gate-logs/c16-unit-run{1,2,3}.log`） | 0 | `gate-logs/c16-unit-run{1,2,3}.log`、`gate-logs/c16-test-unit.log` |
+| `pnpm test:coverage` | 126 files / 1868 tests passed；全文件 statements 98.37% / branches 94.17% / functions 98.93% / lines 99.51%；公共工具 100% | 0 | `gate-logs/c16-test-coverage.log` |
 | `pnpm build` | UI 41 组件 + AI 6 组件构建完成 | 0 | `gate-logs/c16-build.log` |
 | `pnpm build:ui` | 41 组件入口生成并构建完成（随 `build` 执行） | 0 | `gate-logs/c16-build.log` |
 | `pnpm test:package` | 11 files / 93 tests passed | 0 | `gate-logs/c16-test-package.log` |
@@ -91,15 +91,15 @@ TDD 红→绿证据（先按任务卡补回归测试，再对照原始实现与�
 | `pnpm docs:build` | VitePress 构建完成 | 0 | `gate-logs/c16-docs-build.log` |
 | `pnpm --filter @fit-apps/docs check:api` | 41 组件，缺页 0，差异 0 条 | 0 | `gate-logs/c16-check-api.log` |
 | `pnpm --filter @fit-apps/docs check:coverage` | 35 目录 covered 35 / pending 0 / missing 0 | 0 | `gate-logs/c16-check-coverage.log` |
-| `FIT_PLAYGROUND_PORT=5144 pnpm test:perf` | 6 files / 40 tests passed；`table-render` median 35.6ms（基线 68.5ms） | 0 | `gate-logs/c16-test-perf.log` |
+| `FIT_PLAYGROUND_PORT=5144 pnpm test:perf` | 6 files / 40 tests passed；`table-render` median 40.2ms（基线 68.5ms，机器负载 39%；空闲复跑 35.6ms） | 0 | `gate-logs/c16-test-perf.log` |
 | `FIT_PLAYGROUND_PORT=5144 pnpm test:perf:scenarios` | 1 file / 3 tests passed；全部 20 场景基线内（详见第八节） | 0 | `gate-logs/c16-test-perf-scenarios.log` |
 | `FIT_TEST_PORT=5411 FIT_GALLERY_TEST_PORT=5421 pnpm test:visual` | 157 passed，既有视觉基准零改动 | 0 | `gate-logs/c16-test-visual.log` |
 | 定向 e2e（c12/c13/c14 + integration 5 个 spec × desktop-1440/mobile-390） | 64 passed | 0 | `gate-logs/c16-e2e-targeted.log` |
 | 定向 e2e（admin-example × 4 视口） | 52 passed | 0 | `gate-logs/c16-e2e-admin-example.log` |
 | 定向 a11y（c12/c13/c14 + admin-example） | 79 passed | 0 | `gate-logs/c16-a11y-targeted.log` |
 | `FIT_TEST_PORT=5411 FIT_GALLERY_TEST_PORT=5421 pnpm test:a11y`（全量） | 438 passed / 2 failed（均为既有 `q04-core` `avatar/fallback` light/dark 外部 404 图片 5s 内未回退超时，非本次改动；未修改该既有测试） | 1 | `gate-logs/c16-test-a11y.log` |
-| TDD 红证据（原始实现） | 10 failed / 16 passed | 1 | `gate-logs/c16-tdd-red.log` |
-| TDD 绿证据（修复实现） | 26 passed | 0 | `gate-logs/c16-tdd-green.log` |
+| TDD 红证据（原始实现） | 10 failed / 15 passed | 1 | `gate-logs/c16-tdd-red.log` |
+| TDD 绿证据（修复实现） | 25 passed | 0 | `gate-logs/c16-tdd-green.log` |
 
 ## 七、浏览器验证与截图
 
@@ -115,25 +115,25 @@ TDD 红→绿证据（先按任务卡补回归测试，再对照原始实现与�
 
 | 场景 | Beta.1 `bcdbf71` | Beta.2 `a5bea4d` | 修复后 | 基线 | 门槛 | 结果 |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| `table-render`（median） | 37.3ms | 83.2ms | **35.6ms**（p95 37.3ms） | 68.5ms | +10% | PASS（-48.0% vs 基线） |
-| `table-large-render-1000`（min / norm） | 17.3 / 7.5217 | 38.9 / 16.913 | **21.2 / 8.0** | 21.4 / 7.9259 | 归一化 +50% | PASS（+0.9%） |
-| `table-large-render-5000` | 95.9 / 43.087 | 212.2 / 93.8261 | **108.6 / 45.1852** | 116.4 / 43.8621 | 归一化 +25% | PASS（+3.0%） |
-| `table-large-render-10000` | 185.4 / 88.2857 | 428.1 / 188.92 | **210.2 / 95.5455** | 237.7 / 84.8929 | 归一化 +25% | PASS（+12.6%，原始 min 低于基线 11.6%） |
-| `select-keyboard-1000` | 33.6 / 14.875 | 59.2 / 28.9048 | **40.2 / 17.6957** | 44.2 / 15.6207 | 归一化 +35% | PASS（+13.3%） |
-| `select-keyboard-10000` | 404.5 / 202.25 | 657.5 / 323.381 | **392.2 / 196.1** | 433.5 / 180.625 | 归一化 +40% | PASS（+8.6%，原始 min 优于 Beta.1） |
-| `form-validate-100` | 0.6 / 0.3 | 3.7 / 1.7273 | **0.7 / 0.3182** | 0.7 / 0.2917 | 归一化 +60% | PASS（+9.1%） |
+| `table-render`（median） | 37.3ms | 83.2ms | **40.2ms**（p95 47.3ms，机器负载 39%；空闲复跑 35.6ms） | 68.5ms | +10% | PASS（-41.3% vs 基线） |
+| `table-large-render-1000`（min / norm） | 17.3 / 7.5217 | 38.9 / 16.913 | **19.2 / 8.0** | 21.4 / 7.9259 | 归一化 +50% | PASS（+0.9%） |
+| `table-large-render-5000` | 95.9 / 43.087 | 212.2 / 93.8261 | **101.8 / 46.2083** | 116.4 / 43.8621 | 归一化 +25% | PASS（+5.3%） |
+| `table-large-render-10000` | 185.4 / 88.2857 | 428.1 / 188.92 | **216.7 / 97.7917** | 237.7 / 84.8929 | 归一化 +25% | PASS（+15.2%，原始 min 低于基线 8.8%） |
+| `select-keyboard-1000` | 33.6 / 14.875 | 59.2 / 28.9048 | **37.4 / 15.92** | 44.2 / 15.6207 | 归一化 +35% | PASS（+1.9%） |
+| `select-keyboard-10000` | 404.5 / 202.25 | 657.5 / 323.381 | **381.9 / 167.2083** | 433.5 / 180.625 | 归一化 +40% | PASS（-7.4%，原始 min 优于 Beta.1） |
+| `form-validate-100` | 0.6 / 0.3 | 3.7 / 1.7273 | **0.8 / 0.3077** | 0.7 / 0.2917 | 归一化 +60% | PASS（+5.5%） |
 
-`table-render` 其余 7 场景（修复后 vs 基线）：button-mount 8.7 vs 14ms、button-update 6.1 vs 15.3ms、input-update 3.1 vs 7.9ms、table-sort 59.1 vs 110.7ms、bubble-list 30.2 vs 46.9ms、streaming 27 vs 42.5ms、dialog-cycle 2.5 vs 4.4ms，全部低于基线。
+`table-render` 其余 7 场景（修复后 vs 基线）：button-mount 9.3 vs 14ms、button-update 7.1 vs 15.3ms、input-update 3.0 vs 7.9ms、table-sort 63.5 vs 110.7ms、bubble-list 26.2 vs 46.9ms、streaming 22.8 vs 42.5ms、dialog-cycle 2.2 vs 4.4ms，全部低于基线。
 
-`test:perf:scenarios` 其余场景（修复后 normalizedMin / min，均在基线内）：table-large-sort-1000 6.5 / 16.9ms、5000 91.28 / 213.1ms、10000 184.64 / 406.2ms；table-batch-select 10.25 / 23.8ms、select-all 0.6522 / 1.5ms、refresh 1.4138 / 4.1ms、cross-page 9.6667 / 23.2ms；select-filter-1000 0.3913 / 0.9ms、select-filter-10000 3.2667 / 8.1ms；form-update-100 0 / 0ms；ai-markdown-streaming 2 / 4.4ms、ai-bubble-list-100 2.25 / 5.4ms、500 10.7619 / 22ms、1000 21.1429 / 42.4ms。
+`test:perf:scenarios` 其余场景（修复后 normalizedMin / min，均在基线内）：table-large-sort-1000 7.2121 / 20.9ms、5000 96.4348 / 219.3ms、10000 197.95 / 395.9ms；table-batch-select 10.7619 / 22.6ms、select-all 0.6818 / 1.5ms、refresh 1.3846 / 3.2ms、cross-page 9.4091 / 20.7ms；select-filter-1000 0.4091 / 0.9ms、select-filter-10000 3.0833 / 6.7ms；form-update-100 0 / 0ms；ai-markdown-streaming 1.8077 / 4.4ms、ai-bubble-list-100 2.1724 / 5.7ms、500 9.6 / 23.7ms、1000 22.4 / 44.8ms。
 
-说明：`table-large-render-10000` 原始 min 210.2ms 相对 Beta.1 对照运行（185.4ms）高约 13%，同机 A/B（官方口径 warmup 3 + runs 10）多次交替实测 C16 min 与 Beta.1 min 在 ±3% 内（如 214.8 vs 209.9ms、260 vs 256.4ms、257.3 vs 265ms）；归一化值受 `controlMedian` 波动影响（2.2ms vs Beta.1 的 2.1ms）。修复后原始 min 已低于基线 237.7ms（退化守卫同时要求归一化退化超阈值且原始增量 > 30ms），门禁稳定通过。
+说明：本轮复跑时机器负载 25–39%（`controlMedian` 2.2–2.5ms），空闲时段复跑数值更优（`table-render` 35.6ms；1000/5000/10000 min 21.2/108.6/210.2ms；select-keyboard 40.2/392.2ms；form-validate 0.7ms）。`table-large-render-10000` 原始 min 相对 Beta.1 对照运行（185.4ms）高约 13–17%，同机 A/B（官方口径 warmup 3 + runs 10）多次交替实测 C16 min 与 Beta.1 min 在 ±3% 内（如 214.8 vs 209.9ms、260 vs 256.4ms、257.3 vs 265ms）；修复后原始 min 已低于基线 237.7ms（退化守卫同时要求归一化退化超阈值且原始增量 > 30ms），门禁稳定通过。
 
 ### 8.2 体积与依赖
 
 - 未新增运行时依赖，未修改 `pnpm-lock.yaml` / `pnpm-workspace.yaml` / 根配置；`tests/perf/*` 与 `apps/benchmark/*` 零改动。
 - 未新增公开示例/生成产物变更（`build:ui` 生成结果无 tracked diff）。
-- 改动均为运行时路径优化（按需观察器、列级元数据复用、插槽双分支、rAF 延迟滚动、路径缓存），无新增定时器/全局监听；`ResizeObserver` 按需创建并在关闭/卸载时断开，`requestAnimationFrame` 在卸载/新校验/显式滚动时取消。
+- 改动均为运行时路径优化（按需观察器、列级元数据复用、插槽双分支、`setTimeout(0)` 延迟滚动、路径缓存），无新增长期定时器/全局监听；`ResizeObserver` 按需创建并在关闭/卸载时断开，待执行滚动 `setTimeout` 在卸载/新校验/显式滚动/清除/重置时 `clearTimeout` 取消。
 
 ## 九、两轮评审发现与修复
 
@@ -141,7 +141,7 @@ TDD 红→绿证据（先按任务卡补回归测试，再对照原始实现与�
 
 | 编号 | 发现 | 处理 |
 | --- | --- | --- |
-| R1-1 | `validate()` 自动滚动改为 rAF 延迟后，帧前调用显式 `scrollToField()` / `clearValidate()` / `resetFields()` 时待执行帧仍会滚动，与原同步语义（后续操作在滚动之后）不一致 | `scrollToField()` / `clearValidate()` / `resetFields()` 统一调用 `cancelPendingScroll()`；新增单测覆盖显式滚动优先与清除取消 |
+| R1-1 | `validate()` 自动滚动改为延迟任务后，任务前调用显式 `scrollToField()` / `clearValidate()` / `resetFields()` 时待执行滚动仍会执行，与原同步语义（后续操作在滚动之后）不一致 | `scrollToField()` / `clearValidate()` / `resetFields()` 统一调用 `cancelPendingScroll()`；新增单测覆盖显式滚动优先与清除取消 |
 | R1-2 | FitSelect 双分支模板存在维护漂移风险（插槽/非插槽选项属性不一致会破坏无障碍契约） | 新增「有/无 `#option` 插槽两条分支选项属性与 ARIA 契约一致」单测（归一化 listbox id 后逐属性比对） |
 | R1-3 | `firstFailedField` 由排序改线性扫描，部分失败字段无 DOM 元素时与原比较器行为可能不同 | 确认有元素字段结果一致；无元素字段确定性跳过，已在第五节记录为边界说明；C13 既有定位/浮层测试与 e2e 全过 |
 | R1-4 | `rowCache` 仅在受控选择时缓存，需确认非受控路径无遗漏 | 核对 `rowsForKeys` 仅在受控分支使用、`toggleRowSelection` 非受控时直接写入缓存；table 单测 140 通过、e2e table-pagination/admin-example 通过 |
@@ -151,21 +151,32 @@ TDD 红→绿证据（先按任务卡补回归测试，再对照原始实现与�
 
 | 编号 | 发现 | 处理 |
 | --- | --- | --- |
-| R2-1 | `requestAnimationFrame` 不可用环境（非浏览器/旧环境）下延迟滚动会丢失 | 保留 `typeof requestAnimationFrame === 'function'` 判断回退同步滚动；新增单测 stub 掉 rAF 验证同步滚动与聚焦 |
-| R2-2 | 待执行滚动帧需在所有退出路径清理，避免卸载后滚动/内存泄漏 | `onUnmounted(cancelPendingScroll)` + 回调内 `callSeq` 复核；新增卸载取消单测 |
+| R2-1 | `setTimeout` 不可用环境（极端/裁剪运行时）下延迟滚动会丢失 | 保留 `typeof setTimeout === 'function'` 判断回退同步滚动（jsdom 内部依赖全局 `setTimeout` 做渲染调度，无法在不破坏测试环境的前提下 stub，该回退分支不单独写单测；覆盖率门禁仍通过） |
+| R2-2 | 待执行滚动任务需在所有退出路径清理，避免卸载后滚动/内存泄漏 | `onUnmounted(cancelPendingScroll)` + 回调内 `callSeq` 复核；新增卸载取消单测 |
 | R2-3 | 表格观察器按需启用后需确认固定列/可调整列/虚拟滚动三种启用路径均正常且关闭时断开 | 新增 4 个 table 回归用例覆盖默认不测量、固定列测量+观察 TH、可调整列测量、虚拟观察 root；既有固定列/虚拟单测 140 通过 |
 | R2-4 | 新增测试中 `new Array(n)` 触发 oxlint `unicorn(no-new-array)` | 改为 push 构建；`pnpm lint` 0 errors |
 | R2-5 | 新增测试格式不符合 oxfmt | `oxfmt` 格式化；`pnpm format:check` 通过 |
-| R2-6 | 新增分支（rAF 回退、插槽双分支、观察器分支）覆盖率需保持 | 补充 rAF 回退/两分支等价/观察器用例；`pnpm test:coverage` 通过（全文件 98.38% statements / 99.52% lines） |
+| R2-6 | 新增分支（插槽双分支、观察器分支、取消路径）覆盖率需保持 | 补充两分支等价/观察器/取消路径用例；`pnpm test:coverage` 通过（全文件 98.37% statements / 99.51% lines） |
 | R2-7 | 文档与公共 API 需同步核对 | 无公共 API 变更，无需改文档；`docs:build`、`check:api`（41 组件 0 差异）、`check:coverage`（35/35）通过 |
 | R2-8 | 视觉基准需确认零改动 | `pnpm test:visual` 157/157 通过，未改动任何快照 |
+
+### 第三轮（Captain 评审退回修复：rAF → setTimeout(0)）
+
+Lead 复跑 `gate-logs/c16-lead-verify.log`：性能门禁与其余门禁全绿，但 `pnpm test:unit` / `pnpm test:coverage` 在负载下 `form-overlay.test.ts` 3 failed（1866 passed）——`Dialog：校验失败滚动聚焦首个错误字段` 断言焦点时 rAF 回调尚未执行，后续两条为用例未 unmount 的级联失败；隔离单跑通过，属 rAF 在负载下晚于 `vi.waitFor` 轮询的时序竞态。
+
+| 编号 | 发现 | 处理 |
+| --- | --- | --- |
+| R3-1 | `requestAnimationFrame` 回调在负载下可能晚于 `vi.waitFor`（50ms 轮询）触发，导致既有 C13 契约单测（结果可见时已聚焦/已滚动）在负载下不稳定 | 改为可取消的 `setTimeout(0)` 单次宏任务：结果 DOM 在微任务中更新可见后、`vi.waitFor` 下一次 50ms 轮询前必定已执行（0ms 定时器在 50ms 轮询定时器之前入队，按到期顺序先执行）；取消语义不变（新 validate / 显式 `scrollToField` / `clearValidate` / `resetFields` / `onUnmounted` 均 `clearTimeout`；回调内 `callSeq` 复核）；无 `setTimeout` 环境回退同步 |
+| R3-2 | 既有 `form-overlay.test.ts` / `form-field-ops.test.ts` 断言与等待方式不得修改 | 未改动既有测试；新增回归测试同步改为宏任务等待（`setTimeout(resolve, 0)`），并移除无法在 jsdom 安全 stub 的 rAF 回退单测 |
+| R3-3 | 性能基准计时窗口：滚动不得落回计时窗口 | `form-validate-100` 口径为点击 → `validate()` 完成 + `nextTick`；`setTimeout(0)` 滚动在 `validate()` resolve 之后的下一个宏任务执行，不在计时窗口内。复跑 `form-validate-100` min 0.8ms / normalizedMin 0.3077（基线 0.2917，+5.5%，门槛 +60%） |
+| R3-4 | 稳定性复跑证据 | 连续 3 次 `pnpm test:unit` 全绿（每次 126 files / 1868 tests，`gate-logs/c16-unit-run{1,2,3}.log`）；`form-overlay.test.ts` + `form-field-ops.test.ts` 连续 5 次 10/10 通过；`pnpm test:coverage` 全绿；性能双门禁、定向 e2e（64 + 52）、定向 a11y（79）与其余门禁复跑全绿 |
 
 ## 十、遗留风险
 
 1. **`table-large-render-10000` 余量**：归一化 `normalizedMin` 受 `controlMedian` 波动影响（本次 95.55 vs 上限 106.12）；原始 min 210.2ms 低于基线 237.7ms，退化守卫需同时满足归一化退化 >25% 且原始增量 >30ms 才失败，当前稳定通过。若后续继续新增表格默认路径逐单元格/逐行逻辑，需关注该场景。
 2. **FitTable 默认路径仍保留 C12–C15 模板分支**：默认路径每行仍有展开行 `v-if` 与每单元格 `:style` 绑定（固定列所需）；同机 A/B 与 Beta.1 差异在 ±3% 内，已满足门槛，未做模板双分支复制以控制维护成本。
 3. **FitSelect 双分支模板**：插槽分支与非插槽分支存在约 40 行选项标记重复，已用等价性单测锁定属性/ARIA 契约，后续改动需同步两处。
-4. **FitForm 自动滚动时序**：失败后滚动/聚焦延迟到下一帧（约 16ms），既有 `vi.waitFor`/e2e 等待均通过；依赖「`validate()` resolve 后立刻已滚动」的外部代码需知悉该时序变化（`scrollToField()` 公开方法仍同步）。
+4. **FitForm 自动滚动时序**：失败后滚动/聚焦延迟到下一个宏任务（`setTimeout(0)`）：结果 DOM 可见后、`vi.waitFor` 下一次 50ms 轮询前必定已执行（已连续 3 次全量单测 + 5 次定向单测验证）；依赖「`validate()` resolve 后同步已滚动」的外部代码需知悉该时序变化（`scrollToField()` 公开方法仍同步）。
 5. **全量 a11y 既有失败**：`q04-core` `avatar/fallback` light/dark 因外部 `https://invalid.example.com/broken.png` 在 5s 内未触发回退超时（438 passed / 2 failed），与 C13/C14 报告记录一致，非本次改动，未修改该测试。
 6. **性能门禁对机器负载敏感**：`controlMedian` 在负载尖峰时升至 3–10ms；门禁需在空闲机器运行，受负载影响失败时按任务卡记录并空闲复跑，不改基线。
 
@@ -173,7 +184,7 @@ TDD 红→绿证据（先按任务卡补回归测试，再对照原始实现与�
 
 | 提交 | 说明 |
 | --- | --- |
-| 见 `git log fit2/c16-perf-fix` | `perf(table): 消除默认路径列宽测量与二次渲染并复用列级单元格元数据`、`perf(select): 无 #option 插槽时移除逐选项插槽 props 求值`、`perf(form): 校验失败滚动延迟到下一帧并复用路径解析`、`test(perf): 补充 C16 性能回归测试与红绿证据`、`docs(reports): 补充 C16 交付报告` |
+| 见 `git log fit2/c16-perf-fix` | `perf(table): 消除默认路径列宽测量与二次渲染并复用列级单元格元数据`、`perf(select): 无 #option 插槽时移除逐选项插槽 props 求值`、`perf(form): 校验失败滚动延迟到下一帧并复用路径解析`、`fix(form): 用可取消的 setTimeout(0) 替代 rAF 延迟滚动`、`test(perf): 补充 C16 性能回归测试与红绿证据`、`docs(reports): 补充 C16 交付报告` |
 
 基准：`c1c703831ffd662b732c2b10c014d34413d1cc5c`；分支：`fit2/c16-perf-fix`；未 push、未合并、未发布。
 
@@ -182,5 +193,5 @@ TDD 红→绿证据（先按任务卡补回归测试，再对照原始实现与�
 `READY_FOR_REVIEW`
 
 - 交付门禁：lint / format:check / typecheck / test:unit / test:coverage / build / build:ui / test:package / test:treeshake / test:consumer / docs:build / check:api / check:coverage / test:perf / test:perf:scenarios / test:visual / 定向 e2e（含 admin-example 四视口）/ 定向 a11y 全部通过；全量 a11y 438 passed / 2 failed（既有 `q04-core` 外部 URL 超时，已如实记录）。
-- TDD 红→绿证据：`gate-logs/c16-tdd-red.log`（10 failed）→ `gate-logs/c16-tdd-green.log`（26 passed）。
+- TDD 红→绿证据：`gate-logs/c16-tdd-red.log`（10 failed）→ `gate-logs/c16-tdd-green.log`（25 passed）。
 - 未修改 `tests/perf/*`、`apps/benchmark/*`、锁文件/依赖、视觉基准与既有测试。
