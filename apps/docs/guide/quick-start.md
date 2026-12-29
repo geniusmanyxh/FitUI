@@ -63,5 +63,6 @@ import { FitConfigProvider } from '@geniusmanyxh/fit-ui/config-provider'
 ## 下一步
 
 - [基础组件总览](/components/)
+- [订单管理参考应用](/guide/reference-app)
 - [暗色模式](/theme/dark-mode)
 - [Vapor 渲染](/guide/vapor)

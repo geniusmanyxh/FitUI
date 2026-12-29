@@ -1,0 +1,61 @@
+=== C15 static gates 2026-12-29T01:24:44Z ===
+--- pnpm lint ---
+
+> fitui@ lint F:\CodeSpace\FitUI\.worktrees\c15
+> oxlint .
+
+Found 0 warnings and 0 errors.
+Finished in 26ms on 974 files with 96 rules using 32 threads.
+LINT_EXIT=0
+--- pnpm format:check ---
+
+> fitui@ format:check F:\CodeSpace\FitUI\.worktrees\c15
+> oxfmt --check .
+
+Checking formatting...
+
+All matched files use the correct format.
+Finished in 21ms on 1170 files using 32 threads.
+FORMAT_EXIT=0
+--- pnpm typecheck ---
+
+> fitui@ typecheck F:\CodeSpace\FitUI\.worktrees\c15
+> vue-tsc --noEmit -p tsconfig.json
+
+TYPECHECK_EXIT=0
+--- vue-tsc -p apps/admin-example/tsconfig.json ---
+APP_TSCONFIG_EXIT=0
+--- pnpm admin-example:build ---
+
+> fitui@ admin-example:build F:\CodeSpace\FitUI\.worktrees\c15
+> pnpm --filter @fit-apps/admin-example build
+
+
+> @fit-apps/admin-example@0.0.0 build F:\CodeSpace\FitUI\.worktrees\c15\apps\admin-example
+> vite build
+
+vite v8.4.5 building client environment for production...
+transforming...
+✓ 198 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   1.14 kB │ gzip:  0.65 kB
+dist/assets/index-BbvbJLUY.css  177.42 kB │ gzip: 21.13 kB
+dist/assets/index-D3-JfO9x.js   266.61 kB │ gzip: 86.80 kB
+
+✓ built in 436ms
+ADMIN_BUILD_EXIT=0
+--- pnpm install --frozen-lockfile ---
+Scope: all 17 workspace projects
+Lockfile is up to date, resolution step is skipped
+Already up to date
+
+. preinstall$ node ./scripts/preinstall.js
+. preinstall: Done
+. prepare$ husky
+. prepare: Done
+Done in 661ms using pnpm v10.27.0
+FROZEN_EXIT=0
+--- git diff --stat pnpm-lock.yaml ---
+ pnpm-lock.yaml | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)

@@ -252,6 +252,8 @@ describe('Playwright 冻结版本、Changesets 与根命令', () => {
     expect(pkg.scripts['ci:changes']).toBe('node scripts/ci-changes.mjs')
     expect(pkg.scripts['ci:playwright']).toBe('node scripts/ci-playwright.mjs')
     expect(pkg.scripts['ci:flow']).toBe('node scripts/ci.mjs')
+    expect(pkg.scripts['admin-example:dev']).toBe('pnpm --filter @fit-apps/admin-example dev')
+    expect(pkg.scripts['admin-example:build']).toBe('pnpm --filter @fit-apps/admin-example build')
     const verify = readFileSync(resolve(v2Root, 'scripts/verify.mjs'), 'utf-8')
     for (const step of [
       'lint',
@@ -264,6 +266,7 @@ describe('Playwright 冻结版本、Changesets 与根命令', () => {
       'test:treeshake',
       'probe:build',
       'playground:build',
+      'admin-example:build',
       'docs:build',
       'test:e2e',
       'test:visual',

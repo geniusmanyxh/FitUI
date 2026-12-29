@@ -1,0 +1,55 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--fit-color-bg-page);
+  color: var(--fit-color-text-primary);
+  font-family: var(--fit-font-family);
+  font-size: var(--fit-text-body-size);
+  line-height: var(--fit-text-body-line-height);
+}
+
+#app {
+  min-height: 100vh;
+}
+
+.admin-app {
+  min-height: 100vh;
+  background: var(--fit-color-bg-page);
+  color: var(--fit-color-text-primary);
+}
+
+.admin-main {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: var(--fit-space-20) var(--fit-space-24) var(--fit-space-40);
+}
+
+.admin-panel .fit-card__body {
+  padding: var(--fit-space-16);
+}
+
+.admin-table-card .fit-card__body {
+  padding: var(--fit-space-12);
+}
+
+@media (max-width: 767px) {
+  .admin-main {
+    padding: var(--fit-space-12) var(--fit-space-12) var(--fit-space-32);
+  }
+
+  .admin-panel .fit-card__body,
+  .admin-table-card .fit-card__body {
+    padding: var(--fit-space-12);
+  }
+}
