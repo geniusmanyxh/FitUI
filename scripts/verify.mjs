@@ -1,6 +1,7 @@
 // FitUI 2.0 串行验证入口（阶段 1 版：P01/P02/P03 已接线）。
 // 后续任务按职责扩展命令列表：Q03 追加 test:perf。
-// E01：改用共享串行执行器，保留全部 15 步与 pnpm verify 全量验收能力（默认全量串行，
+// R02：接入 check:api-freeze（公开 API 冻结基线对比），步骤 15→16。
+// E01：改用共享串行执行器，保留全部 16 步与 pnpm verify 全量验收能力（默认全量串行，
 // 支持 --steps= 本地分步验收），汇总日志写入 gate-logs/verify-summary.log（含每步实际退出码），
 // 失败以失败步骤的实际退出码退出。
 import { dirname, resolve } from 'node:path'
@@ -13,6 +14,7 @@ const steps = [
   'lint',
   'format:check',
   'typecheck',
+  'check:api-freeze',
   'test:unit',
   'build:ui',
   'build:ai',

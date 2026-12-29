@@ -25,6 +25,7 @@ export const FLOWS = {
     { label: 'lint', args: ['lint'] },
     { label: 'format:check', args: ['format:check'] },
     { label: 'typecheck', args: ['typecheck'] },
+    { label: 'check:api-freeze', args: ['check:api-freeze'] },
     { label: 'test:unit', args: ['test:unit'] },
     { label: 'test:coverage', args: ['test:coverage'] },
     { label: 'build:ui', args: ['build:ui'] },
