@@ -47,6 +47,7 @@ export function parseMdApi(md: string, componentNames: string[]): MdApi
 export function parsePropsInterface(
   source: string,
   name: string,
+  seen?: Set<string>,
 ): Record<string, { optional: boolean; default: string | null }> | null
 export function parseEmitsInterface(source: string, name: string): string[] | null
 export function parseSfc(source: string): SfcApi

@@ -1,0 +1,28 @@
+=== r5-run1 ===
+date: 2026-12-27T13:11:00.525Z
+environment: node=v24.11.1 cpu=Intel(R) Core(TM) i9-14900HX cores=32 browser=chromium 161.0.8219.4 vue=3.6.0-rc.20
+cpuLoad: before=22% after=64% duration=62s
+loadFactor(raw min upper median): 1.1633 | controlFactor(control median upper median): 1.2000 | normalization: local
+scenario | metric | base | run | medianMs | minMs | ctlMed | rawDeg% | normDeg% | threshold | minDeltaMs | result
+table-large-render-1000 | min | 21.4 | 21.7 | 24.8 | 21.7 | 2.8 | 1.4 | -2.2 | 50% | 10 | PASS
+table-large-render-5000 | min | 116.4 | 142.8 | 155.4 | 142.8 | 3.5 | 22.7 | -3.3 | 25% | 15 | PASS
+table-large-render-10000 | min | 237.7 | 280.6 | 292.8 | 280.6 | 3.3 | 18.0 | -3.0 | 25% | 30 | PASS
+table-large-sort-1000 | min | 21.8 | 20.6 | 21.2 | 20.6 | 3 | -5.5 | -4.1 | 35% | 5 | PASS
+table-large-sort-5000 | min | 237.1 | 233.3 | 422.4 | 233.3 | 2.7 | -1.6 | -1.6 | 35% | 20 | PASS
+table-large-sort-10000 | best3 | 604.8 | 666.1 | 1194.2 | 641.9 | 2.7 | 10.1 | -5.7 | 35% | 100 | PASS
+table-batch-select | min | 26.2 | 29.1 | 33.6 | 29.1 | 2.8 | 11.1 | -2.5 | 45% | 3 | PASS
+table-batch-select-all | min | 1.8 | 1.9 | 2.1 | 1.9 | 2.8 | 5.6 | 3.4 | 25% | 1 | PASS
+table-batch-refresh | min | 3.6 | 3.8 | 4 | 3.8 | 2.7 | 5.6 | 0.6 | 30% | 1 | PASS
+table-batch-cross-page | min | 22.3 | 24.4 | 32.7 | 24.4 | 3 | 9.4 | -2.3 | 35% | 5 | PASS
+select-filter-1000 | min | 1 | 1.3 | 1.4 | 1.3 | 3.1 | 30.0 | 8.3 | 25% | 0.5 | PASS
+select-filter-10000 | min | 8.1 | 8.5 | 9.8 | 8.5 | 2.9 | 4.9 | -5.3 | 25% | 1 | PASS
+select-keyboard-1000 | min | 44.2 | 52 | 55.9 | 52 | 3 | 17.6 | -6.4 | 25% | 5 | PASS
+select-keyboard-10000 | min | 433.5 | 504.3 | 580.5 | 504.3 | 2.6 | 16.3 | -22.3 | 35% | 20 | PASS
+form-validate-100 | min | 0.7 | 1 | 1.3 | 1 | 3.3 | 42.9 | -19.0 | 60% | 0.5 | PASS
+form-update-100 | median(raw) | 0.1 | 0.1 | 0.1 | 0 | 5.5 | 0.0 | 0.0 | 25% | 0.5 | PASS
+ai-markdown-streaming | min | 4.9 | 7.8 | 11.3 | 7.8 | 4.6 | 59.2 | -4.6 | 35% | 1 | PASS
+ai-bubble-list-100 | min | 5.7 | 9.1 | 10.4 | 9.1 | 4.1 | 59.6 | -3.5 | 35% | 2 | PASS
+ai-bubble-list-500 | min | 26 | 39.9 | 42.5 | 39.9 | 3.8 | 53.5 | -1.3 | 30% | 10 | PASS
+ai-bubble-list-1000 | min | 50.6 | 72.3 | 89.2 | 72.3 | 3.9 | 42.9 | -12.0 | 25% | 5 | PASS
+violations: 0
+vitest: Test Files  1 passed (1) / Tests  3 passed (3)

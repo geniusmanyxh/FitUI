@@ -32,14 +32,14 @@
   background: transparent;
   color: var(--fit-color-text-primary);
   font-family: var(--fit-font-family);
-  font-size: var(--fit-font-size-body);
-  line-height: var(--fit-line-height-body);
+  font-size: var(--fit-text-body-size);
+  line-height: var(--fit-text-body-line-height);
   cursor: pointer;
   user-select: none;
   transition:
-    background-color var(--fit-duration-fast) ease,
-    border-color var(--fit-duration-fast) ease,
-    color var(--fit-duration-fast) ease;
+    background-color var(--fit-motion-duration-fast) var(--fit-motion-ease-standard),
+    border-color var(--fit-motion-duration-fast) var(--fit-motion-ease-standard),
+    color var(--fit-motion-duration-fast) var(--fit-motion-ease-standard);
 }
 
 /* ---------- 语义色 ---------- */
@@ -83,8 +83,8 @@
   --_fit-btn-icon-size: var(--fit-icon-size-14);
   height: var(--fit-control-height-sm);
   padding: 0 var(--fit-space-12);
-  font-size: var(--fit-font-size-aux);
-  line-height: var(--fit-line-height-aux);
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
 }
 .fit-button--lg {
   --_fit-btn-icon-size: var(--fit-icon-size-20);
@@ -184,7 +184,7 @@
   height: 100%;
 }
 .fit-button__spinner {
-  animation: fit-button-spin 0.8s linear infinite;
+  animation: fit-button-spin var(--fit-motion-duration-spin) var(--fit-motion-ease-linear) infinite;
 }
 @keyframes fit-button-spin {
   to {
@@ -194,11 +194,11 @@
 
 /* ---------- 状态 ---------- */
 .fit-button:disabled {
-  opacity: 0.5;
+  opacity: var(--fit-opacity-disabled);
   cursor: not-allowed;
 }
 .fit-button.is-loading {
-  opacity: 0.7;
+  opacity: var(--fit-opacity-loading);
   cursor: default;
 }
 .fit-button.is-block {
@@ -211,6 +211,13 @@
 .fit-button:focus-visible {
   outline: var(--fit-focus-ring-width) solid var(--_fit-btn-color);
   outline-offset: var(--fit-focus-ring-offset);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fit-button,
+  .fit-button__spinner {
+    transition: none;
+    animation: none;
+  }
 }
 
 /* ---------- 按钮组 ---------- */

@@ -1,0 +1,86 @@
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/c14
+
+ ❯ |unit| packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts (18 tests | 1 failed) 183ms
+     ✓ 接收 { option, selected, active } 并随状态更新 54ms
+     ✓ 分组选项内同样生效 5ms
+     ✓ 单选触发器展示自定义内容并接收 { option, value, label } 11ms
+     ✓ 单选未知值回退值本身并传入插槽 3ms
+     ✓ 无值时展示占位文本，不渲染 #selected 插槽 5ms
+     ✓ 多选标签内容自定义，关闭按钮保留 17ms
+     × filterable 单选：关闭态显示插槽，展开态显示查询输入 37ms
+     ✓ filterable 单选未提供 #selected 插槽时保持输入框回显 label 3ms
+     ✓ options 被远程结果替换后单选已选标签保留，新结果同值更新缓存 4ms
+     ✓ 多选已选标签保留，新结果同值更新，未见值回退值本身 4ms
+     ✓ 初始 options 为空后加载更新缓存；分组子项也缓存 3ms
+     ✓ 单选未知值回退 String(value) 4ms
+     ✓ 超出显示前 N 个标签 + +M 标签，可访问名称/提示包含隐藏项 4ms
+     ✓ 0/缺省/负数不限制；等于或大于已选数不显示 +M 14ms
+     ✓ 移除标签后折叠数量更新 5ms
+     ✓ 单选模式忽略 maxTagCount 2ms
+     ✓ en-US 隐藏项文案 2ms
+     ✓ 与自定义 #selected 插槽组合：仅前 N 个标签使用插槽内容 2ms
+ ❯ |unit| packages/ui/src/select/__tests__/select-virtual.test.ts (13 tests | 1 failed) 944ms
+     ✓ 仅渲染可视区 + overscan，滚动更新窗口与上下占位高度 113ms
+     ✓ 默认 optionHeight=32；自定义 optionHeight 生效 128ms
+     ✓ 非法 optionHeight 开发期告警并回退默认 32px 104ms
+     ✓ 分组选项回退普通渲染并开发期告警 6ms
+     ✓ 空选项虚拟模式：不渲染占位，展示空态 3ms
+     ✓ 键盘导航跨全量选项并滚动活动项可见 95ms
+     ✓ 打开时定位到已选项并滚动可见 66ms
+     ✓ 与 filterable 组合：过滤后仅渲染命中项并重置滚动 127ms
+     ✓ 与 multiple 组合：选择/取消选中正常 73ms
+     ✓ 与 remote 组合：远程结果替换后重新计算窗口 54ms
+     × 与 #option 插槽组合：作用域状态随虚拟窗口渲染 61ms
+     ✓ ARIA：虚拟模式标注 aria-setsize / aria-posinset 58ms
+     ✓ 鼠标悬停更新 active 并点击选中 56ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-remote.test.ts (16 tests) 146ms
+ ✓ |unit| packages/ui/src/select/__tests__/select.test.ts (48 tests) 257ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-readonly.test.ts (7 tests) 77ms
+ ✓ |unit| packages/ui/src/locale/__tests__/components.test.ts (24 tests) 457ms
+ ✓ |unit| packages/ui/src/locale/__tests__/provider.test.ts (5 tests) 38ms
+ ✓ |unit| packages/ui/src/locale/__tests__/messages.test.ts (6 tests) 12ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts > FitSelect #selected 插槽 > filterable 单选：关闭态显示插槽，展开态显示查询输入
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts:147:22
+    145|     click(input)
+    146|     await nextTick()
+    147|     expect(isOpen()).toBe(true)
+       |                      ^
+    148|     expect(host.querySelector('.fit-select__selected')).toBeNull()
+    149|     expect(input.value).toBe('')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select-virtual.test.ts > FitSelect 虚拟滚动 > 与 #option 插槽组合：作用域状态随虚拟窗口渲染
+AssertionError: expected '自定义:选项 1:unsel:idle' to be '自定义:选项 1:unsel:active' // Object.is equality
+
+Expected: "自定义:选项 1:unsel:active"
+Received: "自定义:选项 1:unsel:idle"
+
+ ❯ packages/ui/src/select/__tests__/select-virtual.test.ts:338:41
+    336|     await nextTick()
+    337|     expect(optionEls()).toHaveLength(12)
+    338|     expect(optionEls()[0]!.textContent).toBe('自定义:选项 1:unsel:active')
+       |                                         ^
+    339|     expect(optionEls()[1]!.textContent).toBe('自定义:选项 2:unsel:idle')
+    340|     h.unmount()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 6 passed (8)
+      Tests  2 failed | 135 passed (137)
+   Start at  03:31:26
+   Duration  5.42s (transform 1.61s, setup 0ms, import 3.30s, tests 2.11s, environment 4.23s)
+

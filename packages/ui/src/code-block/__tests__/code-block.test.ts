@@ -285,3 +285,142 @@ describe('highlight tokenizer', () => {
     expect(openComment[0]).toEqual([{ text: '/* abc', type: 'comment' }])
   })
 })
+
+describe('highlight tokenizer 边界（补充）', () => {
+  it('js：十六进制/二进制/八进制/科学计数/下划线数字与未闭合双引号字符串', () => {
+    const lines = highlight('0xff 0b1010 0o17 1e3 1_000 "abc', 'js')
+    const tokens = lines[0]!.map((token) => `${token.type}:${token.text}`)
+    expect(tokens).toContain('number:0xff')
+    expect(tokens).toContain('number:0b1010')
+    expect(tokens).toContain('number:0o17')
+    expect(tokens).toContain('number:1e3')
+    expect(tokens).toContain('number:1_000')
+    expect(tokens).toContain('string:"abc')
+  })
+
+  it('js：模板字符串转义与未知字符回退 plain', () => {
+    const template = highlight('`a\\`b`', 'js')
+    expect(template[0]![0]).toEqual({ text: '`a\\`b`', type: 'string' })
+    const unknown = highlight('@decorator', 'js')
+    expect(unknown[0]![0]).toEqual({ text: '@', type: 'plain' })
+    expect(unknown[0]!.map((t) => t.text).join('')).toBe('@decorator')
+  })
+
+  it('js：首尾换行产生空行占位', () => {
+    const lines = highlight('\nconst a = 1\n', 'js')
+    expect(lines).toHaveLength(3)
+    expect(lines[0]).toEqual([])
+    expect(lines[2]).toEqual([])
+  })
+
+  it('css：字符串、非属性标识符与未知字符回退', () => {
+    const lines = highlight('div { content: "hi"; color: red; } $x', 'css')
+    const tokens = lines[0]!.map((token) => `${token.type}:${token.text}`)
+    expect(tokens).toContain('plain:div')
+    expect(tokens).toContain('property:content')
+    expect(tokens).toContain('string:"hi"')
+    expect(tokens).toContain('property:color')
+    expect(tokens).toContain('plain:red')
+    expect(tokens).toContain('plain:$')
+    expect(lines[0]!.map((t) => t.text).join('')).toBe('div { content: "hi"; color: red; } $x')
+  })
+
+  it('html：DOCTYPE、非法标签名回退文本与标签内未知字符', () => {
+    const doctype = highlight('<!DOCTYPE html>', 'html')
+    expect(doctype[0]![0]).toEqual({ text: '<!DOCTYPE html>', type: 'keyword' })
+    const invalid = highlight('<1>text', 'html')
+    expect(invalid[0]!.map((t) => t.text).join('')).toBe('<1>text')
+    expect(invalid[0]![0]).toEqual({ text: '<', type: 'punctuation' })
+    expect(invalid[0]!.some((t) => t.type === 'plain' && t.text === '1>text')).toBe(true)
+    const unknownInTag = highlight('<div !>', 'html')
+    expect(unknownInTag[0]!.map((t) => t.text).join('')).toBe('<div !>')
+    expect(unknownInTag[0]!.some((t) => t.type === 'plain' && t.text === '!')).toBe(true)
+    const spaces = highlight('<div  class="a">x</div>', 'html')
+    expect(spaces[0]!.some((t) => t.type === 'plain' && t.text === '  ')).toBe(true)
+  })
+})
+
+describe('FitCodeBlock 异步高亮竞态与卸载（补充）', () => {
+  it('卸载时在途高亮模块加载完成后不写回状态', async () => {
+    vi.resetModules()
+    let release: ((mod: { highlight: typeof highlight }) => void) | undefined
+    vi.doMock(
+      '../highlight',
+      () =>
+        new Promise((resolve) => {
+          release = resolve
+        }),
+    )
+    try {
+      const h = mountVapor(FitCodeBlock, { props: { code: 'const x = 1' } })
+      await nextTick()
+      h.unmount()
+      expect(() => release?.({ highlight })).not.toThrow()
+      await new Promise((resolve) => setTimeout(resolve, 20))
+      expect(document.querySelector('.fit-code-block')).toBeNull()
+    } finally {
+      vi.doUnmock('../highlight')
+      vi.resetModules()
+    }
+  })
+
+  it('高亮模块加载期间 code 变更：仅最后一次生效', async () => {
+    vi.resetModules()
+    let release: ((mod: { highlight: typeof highlight }) => void) | undefined
+    vi.doMock(
+      '../highlight',
+      () =>
+        new Promise((resolve) => {
+          release = resolve
+        }),
+    )
+    try {
+      const h = mountVapor(FitCodeBlock, { props: { code: 'const a = 1', language: 'js' } })
+      await h.setProps({ code: 'const b = 2', language: 'js' })
+      release?.({ highlight })
+      await vi.waitFor(() => {
+        const keyword = h.container.querySelector('.fit-code-block__token--keyword')
+        expect(keyword?.textContent).toBe('const')
+      })
+      expect(h.container.querySelector('.fit-code-block__code')!.textContent).toBe('const b = 2')
+      h.unmount()
+    } finally {
+      vi.doUnmock('../highlight')
+      vi.resetModules()
+    }
+  })
+
+  it('空代码渲染单个换行占位 token，无高亮请求', async () => {
+    const h = mountVapor(FitCodeBlock, { props: { code: '', language: 'js' } })
+    await nextTick()
+    await nextTick()
+    const tokens = h.container.querySelectorAll('.fit-code-block__token')
+    expect(tokens).toHaveLength(1)
+    expect(tokens[0]!.textContent).toBe('\n')
+    expect(tokens[0]!.classList.contains('fit-code-block__token--plain')).toBe(true)
+    h.unmount()
+  })
+
+  it('clipboard 写入拒绝后降级 execCommand 成功；execCommand 抛错时显示复制失败', async () => {
+    vi.useFakeTimers()
+    stubClipboard(() => Promise.reject(new Error('denied')))
+    const execCommand = vi.fn(() => true)
+    ;(document as unknown as { execCommand: typeof execCommand }).execCommand = execCommand
+    const h = mountVapor(FitCodeBlock, { props: { code: 'fallback' } })
+    click(copyButton(h))
+    await vi.waitFor(() => expect(feedback(h).textContent).toBe('已复制'))
+    expect(execCommand).toHaveBeenCalledWith('copy')
+    h.unmount()
+
+    Reflect.deleteProperty(navigator, 'clipboard')
+    const throwing = vi.fn(() => {
+      throw new Error('execCommand unavailable')
+    })
+    ;(document as unknown as { execCommand: typeof throwing }).execCommand = throwing
+    const h2 = mountVapor(FitCodeBlock, { props: { code: 'x' } })
+    click(copyButton(h2))
+    await vi.waitFor(() => expect(feedback(h2).textContent).toBe('复制失败'))
+    expect(document.querySelector('textarea')).toBeNull()
+    h2.unmount()
+  })
+})

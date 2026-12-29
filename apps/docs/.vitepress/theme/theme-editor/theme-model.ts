@@ -2,10 +2,12 @@
 // 无 Vue / VitePress 依赖，jsdom 可单测（tests/unit/theme-editor.test.ts）。
 // 品牌派生复用主题包唯一事实源（相对路径引用，docs 无 theme alias，勿加）。
 import {
+  FIT_STATE_MATRIX_STATES,
   derivePrimaryPalette,
   normalizeHex,
   type FitResolvedTheme,
   type FitSize,
+  type FitStateDefinition,
 } from '../../../../../packages/theme/src/index'
 
 /** 编辑器状态：明暗 / 品牌色 / 控件尺寸 / 基础圆角。 */
@@ -122,6 +124,31 @@ export function serializeThemeCss(state: ThemeEditorState): string {
     .map(([key, value]) => `  ${key}: ${value};`)
     .join('\n')
   return `${selector} {\n${body}\n}\n`
+}
+
+/** 状态预览项（与状态矩阵共享同一份状态定义）。 */
+export interface StatePreviewItem {
+  state: FitStateDefinition['key']
+  label: string
+  description: string
+}
+
+/** 状态预览项：与状态矩阵共享同一份状态定义（E05）。 */
+export const STATE_PREVIEW_ITEMS: readonly StatePreviewItem[] = FIT_STATE_MATRIX_STATES.map(
+  (state) => ({ state: state.key, label: state.label, description: state.description }),
+)
+
+/**
+ * 生成状态预览根节点的 CSS 变量集：品牌四变量恒输出（默认品牌取当前明暗语义默认），
+ * 并联动控件高度与圆角变量，使预览随编辑器状态实时更新。
+ */
+export function buildStatePreviewVars(state: ThemeEditorState): Record<string, string> {
+  const brand = isCustomBrand(state)
+    ? state.brandColor
+    : state.mode === 'dark'
+      ? DARK_DEFAULT_PRIMARY
+      : DEFAULT_BRAND_COLOR
+  return { ...brandVariables(brand, state.mode), ...buildThemeVariables(state) }
 }
 
 /** 导出文件名含主题模式。 */

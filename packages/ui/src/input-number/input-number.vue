@@ -4,6 +4,7 @@ import { CONFIG_CONTEXT_KEY } from '@fit-internal/composables'
 import type { FitSize } from '@fit-internal/theme'
 import { FORM_ITEM_CONTEXT_KEY } from '../form/context'
 import type { FitFormRuleTrigger } from '../form/types'
+import { useLocale } from '../locale'
 import type { FitInputNumberProps } from './types'
 
 // boolean prop 显式 default: undefined，绕过 Boolean casting（缺省铸 false 会吞掉上下文回退）
@@ -17,7 +18,7 @@ const {
   size: sizeProp = undefined,
   status: statusProp = undefined,
   disabled: disabledProp = undefined,
-  readonly = false,
+  readonly: readonlyProp = undefined,
   controls = true,
   controlsPosition = undefined,
   name = undefined,
@@ -36,10 +37,12 @@ const emit = defineEmits<{
 
 const formItem = hasInjectionContext() ? inject(FORM_ITEM_CONTEXT_KEY, null) : null
 const config = hasInjectionContext() ? inject(CONFIG_CONTEXT_KEY, null) : null
+const { messages } = useLocale()
 
 // 生效值优先级：显式 props > FormItem > ConfigProvider（仅 size）> 组件默认
 const size = computed<FitSize>(() => sizeProp ?? formItem?.size.value ?? config?.size.value ?? 'md')
 const disabled = computed(() => disabledProp ?? formItem?.disabled.value ?? false)
+const readonly = computed(() => readonlyProp ?? formItem?.readonly.value ?? false)
 const status = computed(() => statusProp ?? formItem?.status.value)
 
 // 模块级计数器生成稳定 id（禁实例 UID）
@@ -88,7 +91,7 @@ const rootClass = computed(() => [
   `fit-input-number--${size.value}`,
   {
     'is-disabled': disabled.value,
-    'is-readonly': readonly,
+    'is-readonly': readonly.value,
     'is-without-controls': !controls,
     'is-controls-right': controlsPosition === 'right',
     'is-error': status.value === 'error',
@@ -126,19 +129,19 @@ function setCurrentValue(value: number) {
 }
 
 function increase() {
-  if (disabled.value || readonly || maxDisabled.value) return
+  if (disabled.value || readonly.value || maxDisabled.value) return
   userInput.value = false
   setCurrentValue((currentValue.value ?? 0) + step)
 }
 
 function decrease() {
-  if (disabled.value || readonly || minDisabled.value) return
+  if (disabled.value || readonly.value || minDisabled.value) return
   userInput.value = false
   setCurrentValue((currentValue.value ?? 0) - step)
 }
 
 function handleInput(event: Event) {
-  if (disabled.value || readonly) return
+  if (disabled.value || readonly.value) return
   userInput.value = true
   const target = event.target as HTMLInputElement
   let value = target.value
@@ -155,7 +158,7 @@ function handleInput(event: Event) {
 
 function handleBlur(event: FocusEvent) {
   userInput.value = false
-  if (!disabled.value && !readonly) {
+  if (!disabled.value && !readonly.value) {
     const raw = displayValue.value.trim()
     if (raw === '') {
       const oldValue = currentValue.value
@@ -225,7 +228,7 @@ let inputNumberSeed = 0
       :class="{ 'is-disabled': minDisabled }"
       :disabled="minDisabled"
       tabindex="-1"
-      aria-label="减少"
+      :aria-label="messages.inputNumber.decrease"
       @click="decrease"
     >
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -263,7 +266,7 @@ let inputNumberSeed = 0
       :class="{ 'is-disabled': maxDisabled }"
       :disabled="maxDisabled"
       tabindex="-1"
-      aria-label="增加"
+      :aria-label="messages.inputNumber.increase"
       @click="increase"
     >
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">

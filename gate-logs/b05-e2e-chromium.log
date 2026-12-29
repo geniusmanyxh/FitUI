@@ -1,0 +1,30 @@
+[WebServer] (node:25568) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:66952) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:47084) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:65156) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] docs 构建完成，用时 5.0s
+(node:63864) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+Running 10 tests using 1 worker
+
+(node:34936) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium-desktop-1440] › ..\..\tests\e2e\components\b05.spec.ts:6:1 › Space：基础水平/垂直间距与尺寸类 (505ms)
+  ok  2 [chromium-desktop-1440] › ..\..\tests\e2e\components\b05.spec.ts:44:1 › Space：尺寸映射、换行、对齐、主轴对齐与分隔符 (496ms)
+  ok  3 [chromium-desktop-1440] › ..\..\tests\e2e\components\b05.spec.ts:133:1 › Space：嵌套、响应式、条件渲染与边界场景 (888ms)
+  ok  4 [chromium-desktop-1440] › ..\..\tests\e2e\components\b05.spec.ts:214:1 › Space：暗色主题真实配色切换 (769ms)
+  ok  5 [chromium-desktop-1440] › ..\..\tests\e2e\components\b05.spec.ts:238:1 › Space：视口内布局与移动端无横向溢出 (535ms)
+(node:44432) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  6 [chromium-mobile-390] › ..\..\tests\e2e\components\b05.spec.ts:6:1 › Space：基础水平/垂直间距与尺寸类 (515ms)
+  ok  7 [chromium-mobile-390] › ..\..\tests\e2e\components\b05.spec.ts:44:1 › Space：尺寸映射、换行、对齐、主轴对齐与分隔符 (517ms)
+  ok  8 [chromium-mobile-390] › ..\..\tests\e2e\components\b05.spec.ts:133:1 › Space：嵌套、响应式、条件渲染与边界场景 (461ms)
+  ok  9 [chromium-mobile-390] › ..\..\tests\e2e\components\b05.spec.ts:214:1 › Space：暗色主题真实配色切换 (675ms)
+  ok 10 [chromium-mobile-390] › ..\..\tests\e2e\components\b05.spec.ts:238:1 › Space：视口内布局与移动端无横向溢出 (451ms)
+
+  10 passed (16.2s)

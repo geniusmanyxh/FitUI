@@ -66,7 +66,10 @@ AI 组件全部**受控**：组件只负责渲染与交互事件，**模型请�
 ```vue
 <script setup lang="ts" vapor>
 import { onUnmounted, reactive, ref } from 'vue'
-import { FitAiBubbleList, FitAiChat, FitAiSender, type FitAiMessage } from '@geniusmanyxh/fit-ai'
+import { FitAiChat } from '@geniusmanyxh/fit-ai/chat'
+import { FitAiBubbleList } from '@geniusmanyxh/fit-ai/bubble-list'
+import { FitAiSender } from '@geniusmanyxh/fit-ai/sender'
+import type { FitAiMessage } from '@geniusmanyxh/fit-ai'
 
 const messages = ref<FitAiMessage[]>([])
 const input = ref('')

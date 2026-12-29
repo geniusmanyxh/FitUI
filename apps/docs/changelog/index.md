@@ -29,6 +29,34 @@ AI 与 Core 的隔离不变）。裁决依据见
 `docs/superpowers/reports/R01-report.md` §5.2（仓库内报告）。
 :::
 
+## 2.0.0-alpha.2（本地候选，未发布 npm）
+
+发布质量修复版本：集中解决真实消费项目中的声明、样式、示例与 Table 状态问题。
+
+### 基础组件（@geniusmanyxh/fit-ui，2.0.0-alpha.2）
+
+- **发布声明自包含**：构建期生成包内公共类型模块（`FitSize` / `FitColor` / `FitVariant` /
+  `FitThemeMode` / `FitResolvedTheme` / `FitTeleportProps` 从 Core 根入口公开），发布 `.d.ts`
+  不再引用私有内部包；独立消费 `strict + skipLibCheck: false` 下 `vue-tsc --noEmit` 零错误。
+- **按需样式契约**：组件子路径（如 `@geniusmanyxh/fit-ui/button`）自动加载公共主题、自身及
+  依赖组件样式（如 `FitTable` 自动带上 `FitCheckbox` / `FitEmpty` / `FitLoading` 样式）；
+  Vapor 自动导入插件同样自动关联；根入口命名导入需配合 `@geniusmanyxh/fit-ui/style`；
+  `/theme` 仅公共主题令牌。
+- **文档示例可复制**：全部公开示例由构建期转换为公开子路径与公开类型入口，DemoFrame 展示与
+  复制共用同一份转换结果；示例独立构建与严格类型检查通过。
+- **FitTable 状态管理**：当前行与选中集合按稳定行键管理（同主键刷新保持高亮/选中、跨页选择
+  保留、重复选中幂等、事件载荷最新原始引用）；明确 `shallowRef` 数组替换数据更新契约。
+- **文档质量**：`check:api` 零差异、`check:coverage` 无缺页；`FitProgress` 补充 `ariaLabel` 说明。
+
+### AI 组件（@geniusmanyxh/fit-ai，1.0.0-alpha.2）
+
+- 保持独立版本线与 Core 隔离；6 组 AI 组件按需样式与公开示例独立消费通过。
+
+### 验收工具
+
+- 新增根命令 `test:consumer:types` / `test:consumer:styles` / `test:consumer:examples` /
+  `test:consumer` / `verify:release`，覆盖真实 tarball 独立消费、浏览器渲染与交互、文档检查与性能验收。
+
 ## 2.0.0-alpha.1（本地候选，未发布 npm）
 
 FitUI 2.0 架构升级首个 alpha 候选：Vue Vapor / Vite 8 / 深海青设计系统，

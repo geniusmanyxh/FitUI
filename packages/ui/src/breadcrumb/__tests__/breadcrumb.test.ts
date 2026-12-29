@@ -386,3 +386,24 @@ describe('FitBreadcrumb + FitBreadcrumbItem 注册模式（provide/inject）', (
     h2.unmount()
   })
 })
+
+describe('FitBreadcrumb 边界补充（E02）', () => {
+  it('组件模式纯文本项：disabled 与末项 aria-current 落在 span 上', () => {
+    const h = mountVapor(FitBreadcrumb, {
+      slots: {
+        default: () =>
+          createComponent(
+            FitBreadcrumbItem,
+            { label: () => '纯文本', disabled: () => true },
+            null,
+            true,
+          ),
+      },
+    })
+    const span = h.container.querySelector('span.fit-breadcrumb__text') as HTMLElement
+    expect(span).not.toBeNull()
+    expect(span.getAttribute('aria-disabled')).toBe('true')
+    expect(span.getAttribute('aria-current')).toBe('page')
+    h.unmount()
+  })
+})

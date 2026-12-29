@@ -1,0 +1,212 @@
+[WebServer] (node:20196) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:45148) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:13816) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:34912) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] 未选中 e2e 项目，跳过 docs 构建
+
+Running 59 tests using 1 worker
+
+(node:45304) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[q04-audit] core/button/basic light serious/critical=0 minor/moderate=[]
+  ok  1 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › button/basic light 无 serious/critical 无障碍违规 (1.8s)
+[q04-audit] core/button/group light serious/critical=0 minor/moderate=[]
+  ok  2 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › button/group light 无 serious/critical 无障碍违规 (365ms)
+[q04-audit] core/button/loading light serious/critical=0 minor/moderate=[]
+  ok  3 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › button/loading light 无 serious/critical 无障碍违规 (352ms)
+[q04-audit] core/button/sizes light serious/critical=0 minor/moderate=[]
+  ok  4 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › button/sizes light 无 serious/critical 无障碍违规 (364ms)
+[q04-audit] core/button/variants light serious/critical=0 minor/moderate=[]
+  ok  5 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › button/variants light 无 serious/critical 无障碍违规 (364ms)
+[q04-audit] core/card/basic light serious/critical=0 minor/moderate=[]
+  ok  6 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › card/basic light 无 serious/critical 无障碍违规 (341ms)
+[q04-audit] core/card/slots light serious/critical=0 minor/moderate=[]
+  ok  7 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › card/slots light 无 serious/critical 无障碍违规 (347ms)
+[q04-audit] core/config-provider/basic light serious/critical=0 minor/moderate=[{"id":"heading-order","impact":"moderate","nodes":1}]
+  ok  8 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › config-provider/basic light 无 serious/critical 无障碍违规 (329ms)
+[q04-audit] core/config-provider/dark light serious/critical=0 minor/moderate=[{"id":"heading-order","impact":"moderate","nodes":1}]
+  ok  9 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › config-provider/dark light 无 serious/critical 无障碍违规 (331ms)
+[q04-audit] core/divider/basic light serious/critical=0 minor/moderate=[]
+  ok 10 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › divider/basic light 无 serious/critical 无障碍违规 (337ms)
+[q04-audit] core/empty/basic light serious/critical=0 minor/moderate=[]
+  ok 11 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › empty/basic light 无 serious/critical 无障碍违规 (340ms)
+[q04-audit] core/empty/custom light serious/critical=0 minor/moderate=[]
+  ok 12 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › empty/custom light 无 serious/critical 无障碍违规 (341ms)
+[q04-audit] core/icon/basic light serious/critical=0 minor/moderate=[]
+  ok 13 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › icon/basic light 无 serious/critical 无障碍违规 (364ms)
+[q04-audit] core/result/basic light serious/critical=0 minor/moderate=[]
+  ok 14 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › result/basic light 无 serious/critical 无障碍违规 (334ms)
+[q04-audit] core/result/actions light serious/critical=0 minor/moderate=[]
+  ok 15 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › result/actions light 无 serious/critical 无障碍违规 (336ms)
+[q04-audit] core/skeleton/basic light serious/critical=0 minor/moderate=[]
+  ok 16 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › skeleton/basic light 无 serious/critical 无障碍违规 (334ms)
+[q04-audit] core/skeleton/item light serious/critical=0 minor/moderate=[]
+  ok 17 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › skeleton/item light 无 serious/critical 无障碍违规 (323ms)
+[q04-audit] core/skeleton/toggle light serious/critical=0 minor/moderate=[]
+  ok 18 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › skeleton/toggle light 无 serious/critical 无障碍违规 (333ms)
+[q04-audit] core/avatar/basic light serious/critical=0 minor/moderate=[]
+  ok 19 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › avatar/basic light 无 serious/critical 无障碍违规 (348ms)
+  x  20 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › avatar/fallback light 无 serious/critical 无障碍违规 (5.3s)
+(node:24036) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[q04-audit] core/badge/basic light serious/critical=0 minor/moderate=[]
+  ok 21 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › badge/basic light 无 serious/critical 无障碍违规 (672ms)
+[q04-audit] core/badge/dot light serious/critical=0 minor/moderate=[]
+  ok 22 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › badge/dot light 无 serious/critical 无障碍违规 (375ms)
+[q04-audit] core/badge/max light serious/critical=0 minor/moderate=[]
+  ok 23 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › badge/max light 无 serious/critical 无障碍违规 (340ms)
+[q04-audit] core/progress/basic light serious/critical=0 minor/moderate=[]
+  ok 24 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › progress/basic light 无 serious/critical 无障碍违规 (355ms)
+[q04-audit] core/progress/circle light serious/critical=0 minor/moderate=[]
+  ok 25 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › progress/circle light 无 serious/critical 无障碍违规 (346ms)
+[q04-audit] core/progress/custom light serious/critical=0 minor/moderate=[]
+  ok 26 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › progress/custom light 无 serious/critical 无障碍违规 (401ms)
+[q04-audit] core/tag/basic light serious/critical=0 minor/moderate=[]
+  ok 27 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › tag/basic light 无 serious/critical 无障碍违规 (358ms)
+[q04-audit] core/tag/closable light serious/critical=0 minor/moderate=[]
+  ok 28 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › tag/closable light 无 serious/critical 无障碍违规 (348ms)
+[q04-audit] core/tag/variants light serious/critical=0 minor/moderate=[]
+  ok 29 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › tag/variants light 无 serious/critical 无障碍违规 (341ms)
+[q04-audit] core/button/basic dark serious/critical=0 minor/moderate=[]
+  ok 30 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › button/basic dark 无 serious/critical 无障碍违规 (335ms)
+[q04-audit] core/button/group dark serious/critical=0 minor/moderate=[]
+  ok 31 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › button/group dark 无 serious/critical 无障碍违规 (335ms)
+[q04-audit] core/button/loading dark serious/critical=0 minor/moderate=[]
+  ok 32 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › button/loading dark 无 serious/critical 无障碍违规 (327ms)
+[q04-audit] core/button/sizes dark serious/critical=0 minor/moderate=[]
+  ok 33 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › button/sizes dark 无 serious/critical 无障碍违规 (337ms)
+[q04-audit] core/button/variants dark serious/critical=0 minor/moderate=[]
+  ok 34 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › button/variants dark 无 serious/critical 无障碍违规 (364ms)
+[q04-audit] core/card/basic dark serious/critical=0 minor/moderate=[]
+  ok 35 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › card/basic dark 无 serious/critical 无障碍违规 (340ms)
+[q04-audit] core/card/slots dark serious/critical=0 minor/moderate=[]
+  ok 36 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › card/slots dark 无 serious/critical 无障碍违规 (336ms)
+[q04-audit] core/config-provider/basic dark serious/critical=0 minor/moderate=[{"id":"heading-order","impact":"moderate","nodes":1}]
+  ok 37 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › config-provider/basic dark 无 serious/critical 无障碍违规 (335ms)
+[q04-audit] core/config-provider/dark dark serious/critical=0 minor/moderate=[{"id":"heading-order","impact":"moderate","nodes":1}]
+  ok 38 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › config-provider/dark dark 无 serious/critical 无障碍违规 (322ms)
+[q04-audit] core/divider/basic dark serious/critical=0 minor/moderate=[]
+  ok 39 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › divider/basic dark 无 serious/critical 无障碍违规 (325ms)
+[q04-audit] core/empty/basic dark serious/critical=0 minor/moderate=[]
+  ok 40 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › empty/basic dark 无 serious/critical 无障碍违规 (339ms)
+[q04-audit] core/empty/custom dark serious/critical=0 minor/moderate=[]
+  ok 41 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › empty/custom dark 无 serious/critical 无障碍违规 (336ms)
+[q04-audit] core/icon/basic dark serious/critical=0 minor/moderate=[]
+  ok 42 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › icon/basic dark 无 serious/critical 无障碍违规 (339ms)
+[q04-audit] core/result/basic dark serious/critical=0 minor/moderate=[]
+  ok 43 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › result/basic dark 无 serious/critical 无障碍违规 (340ms)
+[q04-audit] core/result/actions dark serious/critical=0 minor/moderate=[]
+  ok 44 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › result/actions dark 无 serious/critical 无障碍违规 (340ms)
+[q04-audit] core/skeleton/basic dark serious/critical=0 minor/moderate=[]
+  ok 45 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › skeleton/basic dark 无 serious/critical 无障碍违规 (329ms)
+[q04-audit] core/skeleton/item dark serious/critical=0 minor/moderate=[]
+  ok 46 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › skeleton/item dark 无 serious/critical 无障碍违规 (332ms)
+[q04-audit] core/skeleton/toggle dark serious/critical=0 minor/moderate=[]
+  ok 47 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › skeleton/toggle dark 无 serious/critical 无障碍违规 (329ms)
+[q04-audit] core/avatar/basic dark serious/critical=0 minor/moderate=[]
+  ok 48 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › avatar/basic dark 无 serious/critical 无障碍违规 (330ms)
+  x  49 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › avatar/fallback dark 无 serious/critical 无障碍违规 (5.3s)
+(node:29944) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[q04-audit] core/badge/basic dark serious/critical=0 minor/moderate=[]
+  ok 50 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › badge/basic dark 无 serious/critical 无障碍违规 (665ms)
+[q04-audit] core/badge/dot dark serious/critical=0 minor/moderate=[]
+  ok 51 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › badge/dot dark 无 serious/critical 无障碍违规 (360ms)
+[q04-audit] core/badge/max dark serious/critical=0 minor/moderate=[]
+  ok 52 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › badge/max dark 无 serious/critical 无障碍违规 (336ms)
+[q04-audit] core/progress/basic dark serious/critical=0 minor/moderate=[]
+  ok 53 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › progress/basic dark 无 serious/critical 无障碍违规 (359ms)
+[q04-audit] core/progress/circle dark serious/critical=0 minor/moderate=[]
+  ok 54 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › progress/circle dark 无 serious/critical 无障碍违规 (334ms)
+[q04-audit] core/progress/custom dark serious/critical=0 minor/moderate=[]
+  ok 55 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › progress/custom dark 无 serious/critical 无障碍违规 (351ms)
+[q04-audit] core/tag/basic dark serious/critical=0 minor/moderate=[]
+  ok 56 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › tag/basic dark 无 serious/critical 无障碍违规 (335ms)
+[q04-audit] core/tag/closable dark serious/critical=0 minor/moderate=[]
+  ok 57 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › tag/closable dark 无 serious/critical 无障碍违规 (336ms)
+[q04-audit] core/tag/variants dark serious/critical=0 minor/moderate=[]
+  ok 58 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › tag/variants dark 无 serious/critical 无障碍违规 (345ms)
+  ok 59 [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:70:1 › skeleton/toggle 加载完成态 light 无障碍违规为零 (370ms)
+
+
+  1) [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › avatar/fallback light 无 serious/critical 无障碍违规 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('.playground-main').locator('img')
+    Expected: 0
+    Received: 2
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('.playground-main').locator('img') with timeout 5000ms
+      - waiting for locator('.playground-main').locator('img')
+        14 × locator resolved to 2 elements
+           - unexpected value "2"
+
+
+      52 |       if (demo === 'avatar/fallback') {
+      53 |         // 两个 404 头像均完成回退（img 消失）后再采样，避免扫到加载中间态（c02 先例）
+    > 54 |         await expect(main.locator('img')).toHaveCount(0)
+         |                                           ^
+      55 |       }
+      56 |       // 骨架屏/进度条等含动画，统一关动画后采样（c03 先例）
+      57 |       await disableAnimations(page)
+        at F:\CodeSpace\FitUI\.worktrees\c13\tests\accessibility\components\q04-core.spec.ts:54:43
+
+    Error Context: ..\..\test-results\accessibility-components-q-4e247-ht-无-serious-critical-无障碍违规-a11y-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\accessibility-components-q-4e247-ht-无-serious-critical-无障碍违规-a11y-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\accessibility-components-q-4e247-ht-无-serious-critical-无障碍违规-a11y-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › avatar/fallback dark 无 serious/critical 无障碍违规 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('.playground-main').locator('img')
+    Expected: 0
+    Received: 2
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('.playground-main').locator('img') with timeout 5000ms
+      - waiting for locator('.playground-main').locator('img')
+        14 × locator resolved to 2 elements
+           - unexpected value "2"
+
+
+      52 |       if (demo === 'avatar/fallback') {
+      53 |         // 两个 404 头像均完成回退（img 消失）后再采样，避免扫到加载中间态（c02 先例）
+    > 54 |         await expect(main.locator('img')).toHaveCount(0)
+         |                                           ^
+      55 |       }
+      56 |       // 骨架屏/进度条等含动画，统一关动画后采样（c03 先例）
+      57 |       await disableAnimations(page)
+        at F:\CodeSpace\FitUI\.worktrees\c13\tests\accessibility\components\q04-core.spec.ts:54:43
+
+    Error Context: ..\..\test-results\accessibility-components-q-24034-rk-无-serious-critical-无障碍违规-a11y-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\accessibility-components-q-24034-rk-无-serious-critical-无障碍违规-a11y-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\accessibility-components-q-24034-rk-无-serious-critical-无障碍违规-a11y-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › avatar/fallback light 无 serious/critical 无障碍违规 
+    [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:46:5 › avatar/fallback dark 无 serious/critical 无障碍违规 
+  57 passed (40.9s)
+undefined
+F:\CodeSpace\FitUI\.worktrees\c13\internal\testing:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command "playwright" not found

@@ -300,3 +300,60 @@ describe('FitPopover', () => {
     h.unmount()
   })
 })
+
+describe('FitPopover 边界补充（E02）', () => {
+  it('初始关闭时置 disabled 不产生多余 close；hover 禁用不排程打开，恢复后可打开', async () => {
+    vi.useFakeTimers()
+    const h = mountVapor(FitPopover, {
+      props: { trigger: 'hover', disabled: true },
+      slots: { default: '触发', content: '内容' },
+    })
+    await h.setProps({ disabled: true })
+    expect(h.emitted().close).toBeUndefined()
+    mouse(trigger(h), 'mouseenter')
+    vi.advanceTimersByTime(500)
+    await nextTick()
+    expect(root().style.display).toBe('none')
+    await h.setProps({ disabled: false })
+    mouse(trigger(h), 'mouseenter')
+    await nextTick()
+    expect(root().style.display).not.toBe('none')
+    expect(h.emitted().open).toHaveLength(1)
+    h.unmount()
+  })
+
+  it('click 模式触发器 mouseenter/mouseleave 不改变显隐', async () => {
+    const h = mountVapor(FitPopover, {
+      props: { trigger: 'click' },
+      slots: { default: '触发', content: '内容' },
+    })
+    mouse(trigger(h), 'mouseenter')
+    mouse(trigger(h), 'mouseleave')
+    await nextTick()
+    expect(root().style.display).toBe('none')
+    expect(h.emitted().open).toBeUndefined()
+    h.unmount()
+  })
+
+  it('rememberFocus：activeElement 非 HTMLElement 时不记录还原目标', async () => {
+    Object.defineProperty(document, 'activeElement', {
+      configurable: true,
+      get: () => ({ tagName: 'FAKE' }),
+    })
+    try {
+      const h = mountVapor(FitPopover, {
+        props: { trigger: 'click' },
+        slots: { default: '触发', content: '内容' },
+      })
+      trigger(h).click()
+      await nextTick()
+      expect(root().style.display).not.toBe('none')
+      pressEscape()
+      await nextTick()
+      expect(root().style.display).toBe('none')
+      h.unmount()
+    } finally {
+      Reflect.deleteProperty(document, 'activeElement')
+    }
+  })
+})

@@ -1,6 +1,6 @@
 <script setup lang="ts" vapor>
 import { FitTag } from '../index'
-import type { FitSize, FitVariant } from '@fit-internal/theme'
+import type { FitSize, FitVariant } from '@geniusmanyxh/fit-ui'
 
 const variants: FitVariant[] = ['solid', 'outline', 'soft', 'ghost', 'text']
 const sizes: FitSize[] = ['sm', 'md', 'lg']

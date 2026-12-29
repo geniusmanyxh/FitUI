@@ -1,0 +1,30 @@
+[WebServer] (node:22928) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:22112) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:30332) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:49328) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] docs 构建完成，用时 4.9s
+(node:72632) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+Running 10 tests using 1 worker
+
+(node:32864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium-desktop-1440] › ..\..\tests\e2e\components\b06.spec.ts:28:1 › Grid：基础栅格、跨列与偏移布局 (593ms)
+  ok  2 [chromium-desktop-1440] › ..\..\tests\e2e\components\b06.spec.ts:101:1 › Grid：响应式列数、跨列、偏移与断点切换 (1.5s)
+  ok  3 [chromium-desktop-1440] › ..\..\tests\e2e\components\b06.spec.ts:223:1 › Grid：嵌套、条件渲染、列表与窄屏场景 (513ms)
+  ok  4 [chromium-desktop-1440] › ..\..\tests\e2e\components\b06.spec.ts:314:1 › Grid：暗色主题真实配色切换 (451ms)
+  ok  5 [chromium-desktop-1440] › ..\..\tests\e2e\components\b06.spec.ts:344:1 › Grid：视口内布局与移动端无横向溢出 (454ms)
+(node:56980) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  6 [chromium-mobile-390] › ..\..\tests\e2e\components\b06.spec.ts:28:1 › Grid：基础栅格、跨列与偏移布局 (552ms)
+  ok  7 [chromium-mobile-390] › ..\..\tests\e2e\components\b06.spec.ts:101:1 › Grid：响应式列数、跨列、偏移与断点切换 (627ms)
+  ok  8 [chromium-mobile-390] › ..\..\tests\e2e\components\b06.spec.ts:223:1 › Grid：嵌套、条件渲染、列表与窄屏场景 (506ms)
+  ok  9 [chromium-mobile-390] › ..\..\tests\e2e\components\b06.spec.ts:314:1 › Grid：暗色主题真实配色切换 (428ms)
+  ok 10 [chromium-mobile-390] › ..\..\tests\e2e\components\b06.spec.ts:344:1 › Grid：视口内布局与移动端无横向溢出 (447ms)
+
+  10 passed (16.0s)

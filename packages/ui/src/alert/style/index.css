@@ -6,7 +6,7 @@
 .fit-alert {
   --_fit-alert-color: var(--fit-color-info);
   --_fit-alert-icon-size: var(--fit-icon-size-16);
-  --_fit-alert-first-line: var(--fit-line-height-body);
+  --_fit-alert-first-line: var(--fit-text-body-line-height);
 
   display: flex;
   align-items: flex-start;
@@ -19,8 +19,8 @@
   background: color-mix(in srgb, var(--_fit-alert-color) 12%, var(--fit-color-bg-surface));
   color: var(--fit-color-text-primary);
   font-family: var(--fit-font-family);
-  font-size: var(--fit-font-size-body);
-  line-height: var(--fit-line-height-body);
+  font-size: var(--fit-text-body-size);
+  line-height: var(--fit-text-body-line-height);
 }
 
 /* ---------- 语义色 ---------- */
@@ -58,7 +58,7 @@
   min-width: 0;
 }
 .fit-alert__title {
-  font-weight: 600;
+  font-weight: var(--fit-font-weight-semibold);
 }
 .fit-alert__description {
   color: var(--fit-color-text-secondary);
@@ -70,11 +70,11 @@
 
 /* 带描述形态：标题升档，首行行高随标题（图标/关闭钮对齐首行） */
 .fit-alert.is-with-description {
-  --_fit-alert-first-line: var(--fit-line-height-title);
+  --_fit-alert-first-line: var(--fit-text-title-line-height);
 }
 .fit-alert.is-with-description .fit-alert__title {
-  font-size: var(--fit-font-size-title);
-  line-height: var(--fit-line-height-title);
+  font-size: var(--fit-text-title-size);
+  line-height: var(--fit-text-title-line-height);
 }
 
 /* ---------- 关闭按钮（沿 tag __close 先例） ---------- */
@@ -89,11 +89,11 @@
   margin-top: calc((var(--_fit-alert-first-line) - var(--fit-icon-size-14)) / 2);
   padding: 0;
   border: none;
-  border-radius: 50%;
+  border-radius: var(--fit-radius-circle);
   background: transparent;
   color: inherit;
   cursor: pointer;
-  transition: background-color var(--fit-duration-fast) ease;
+  transition: background-color var(--fit-motion-duration-fast) var(--fit-motion-ease-standard);
 }
 .fit-alert__close > svg {
   width: 100%;
@@ -102,7 +102,15 @@
 .fit-alert__close:hover {
   background: color-mix(in srgb, currentColor 16%, transparent);
 }
+.fit-alert__close:active {
+  background: color-mix(in srgb, currentColor 24%, transparent);
+}
 .fit-alert__close:focus-visible {
   outline: var(--fit-focus-ring-width) solid currentColor;
   outline-offset: var(--fit-focus-ring-offset);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fit-alert__close {
+    transition: none;
+  }
 }

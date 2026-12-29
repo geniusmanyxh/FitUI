@@ -6,10 +6,15 @@
 ## 安装及导入
 
 ```ts
-import { FitEmpty } from '@geniusmanyxh/fit-ui'
+import { FitEmpty } from '@geniusmanyxh/fit-ui/empty'
 ```
 
-样式随组件按需自动注入；全量引入时使用 `import '@geniusmanyxh/fit-ui/style'`。
+子路径入口自动加载公共主题、自身及依赖组件样式；全量引入时使用根入口并显式引入全量样式：
+
+```ts
+import { FitEmpty } from '@geniusmanyxh/fit-ui'
+import '@geniusmanyxh/fit-ui/style'
+```
 
 ## 基础用法
 
@@ -20,7 +25,7 @@ import { FitEmpty } from '@geniusmanyxh/fit-ui'
 
 ```vue
 <script setup lang="ts" vapor>
-import { FitEmpty } from '@geniusmanyxh/fit-ui'
+import { FitEmpty } from '@geniusmanyxh/fit-ui/empty'
 </script>
 
 <template>
@@ -49,11 +54,11 @@ import { FitEmpty } from '@geniusmanyxh/fit-ui'
 
 ## Props
 
-| 属性        | 说明                                           | 类型     | 默认值       |
-| ----------- | ---------------------------------------------- | -------- | ------------ |
-| image       | 自定义插图地址（渲染 img，alt 为空视为装饰性） | `string` | —            |
-| description | 描述文案（可被 description 插槽覆盖）          | `string` | `'暂无数据'` |
-| imageSize   | 插图容器宽高（px）                             | `number` | `96`         |
+| 属性        | 说明                                           | 类型     | 默认值                                                |
+| ----------- | ---------------------------------------------- | -------- | ----------------------------------------------------- |
+| image       | 自定义插图地址（渲染 img，alt 为空视为装饰性） | `string` | —                                                     |
+| description | 描述文案（可被 description 插槽覆盖）          | `string` | —（语言字典：zh-CN `'暂无数据'` / en-US `'No data'`） |
+| imageSize   | 插图容器宽高（px）                             | `number` | `96`                                                  |
 
 ## Events
 

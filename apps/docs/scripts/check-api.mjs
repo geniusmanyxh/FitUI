@@ -256,13 +256,43 @@ export function parseMdApi(md, componentNames) {
   return api
 }
 
-/** 解析 types.ts 中 Props 接口：可选性（?）与 JSDoc「默认 X」。 */
-export function parsePropsInterface(source, name) {
-  const re = new RegExp(`export interface ${name}\\s*(?:extends [^{]+)?\\{`)
+/** 从接口头部（泛型参数之后）提取 extends 子句，忽略泛型参数内部的 extends/逗号。 */
+function extractExtendsClause(header) {
+  let depth = 0
+  for (let i = 0; i < header.length; i++) {
+    const ch = header[i]
+    if (ch === '<') depth++
+    else if (ch === '>') depth = Math.max(0, depth - 1)
+    else if (
+      depth === 0 &&
+      header.startsWith('extends', i) &&
+      /\s/.test(header[i - 1] ?? ' ') &&
+      /\s/.test(header[i + 7] ?? ' ')
+    ) {
+      return header.slice(i + 7).trim()
+    }
+  }
+  return ''
+}
+
+/** 解析 types.ts 中 Props 接口：可选性（?）、JSDoc「默认 X」与 extends 继承（含泛型参数）。 */
+export function parsePropsInterface(source, name, seen = new Set()) {
+  if (seen.has(name)) return null
+  seen.add(name)
+  const re = new RegExp(`export interface ${name}\\b([^{]*)\\{`)
   const match = re.exec(source)
   if (!match) return null
   const body = extractBalanced(source, match.index + match[0].length - 1)
   const out = {}
+  const parents = extractExtendsClause(match[1] ?? '')
+    .split(',')
+    .map((part) => part.trim())
+    .filter(Boolean)
+  for (const parent of parents) {
+    const parentName = parent.replace(/<.*$/, '').trim()
+    const parentProps = parsePropsInterface(source, parentName, seen)
+    if (parentProps) Object.assign(out, parentProps)
+  }
   let doc = []
   let inDoc = false
   let depth = 0
@@ -307,7 +337,7 @@ export function parsePropsInterface(source, name) {
 
 /** 解析 types.ts 中 Emits 接口（调用签名风格）。 */
 export function parseEmitsInterface(source, name) {
-  const re = new RegExp(`export interface ${name}\\s*\\{`)
+  const re = new RegExp(`export interface ${name}\\b[^{]*\\{`)
   const match = re.exec(source)
   if (!match) return null
   const body = extractBalanced(source, match.index + match[0].length - 1)

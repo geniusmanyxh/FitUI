@@ -6,12 +6,13 @@
 ## 安装及导入
 
 ```ts
-import { FitRadio, FitRadioGroup } from '@geniusmanyxh/fit-ui'
+import { FitRadio, FitRadioGroup } from '@geniusmanyxh/fit-ui/radio'
 ```
 
-样式随组件按需自动注入（自动导入 resolver 已接线）；全量引入时使用：
+子路径入口自动加载公共主题、自身及依赖组件样式；全量引入时使用根入口并显式引入全量样式：
 
 ```ts
+import { FitRadio, FitRadioGroup } from '@geniusmanyxh/fit-ui'
 import '@geniusmanyxh/fit-ui/style'
 ```
 

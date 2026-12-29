@@ -11,12 +11,15 @@ import { FitCard } from './card/index'
 import { FitCheckbox, FitCheckboxGroup } from './checkbox/index'
 import { FitCodeBlock } from './code-block/index'
 import { FitConfigProvider } from './config-provider/index'
+import { FitDatePicker } from './date-picker/index'
+import { FitDateRangePicker } from './date-range-picker/index'
 import { FitDialog } from './dialog/index'
 import { FitDivider } from './divider/index'
 import { FitDrawer } from './drawer/index'
 import { FitDropdown, FitDropdownMenu, FitDropdownItem } from './dropdown/index'
 import { FitEmpty } from './empty/index'
 import { FitForm, FitFormItem } from './form/index'
+import { FitGrid, FitGridItem } from './grid/index'
 import { FitIcon, registerIcons, getRegisteredIcon } from './icon/index'
 import { FitInput } from './input/index'
 import { FitInputNumber } from './input-number/index'
@@ -31,12 +34,15 @@ import { FitRadio, FitRadioGroup } from './radio/index'
 import { FitResult } from './result/index'
 import { FitSelect } from './select/index'
 import { FitSkeleton, FitSkeletonItem } from './skeleton/index'
+import { FitSpace } from './space/index'
 import { FitSwitch } from './switch/index'
 import { FitTable } from './table/index'
 import { FitTabs, FitTabPane } from './tabs/index'
 import { FitTag } from './tag/index'
 import { FitTextarea } from './textarea/index'
+import { FitTimePicker } from './time-picker/index'
 import { FitTooltip } from './tooltip/index'
+import { FitUpload } from './upload/index'
 
 export * from './index'
 
@@ -53,6 +59,8 @@ export function install(app: App): void {
   app.component('FitCheckboxGroup', FitCheckboxGroup)
   app.component('FitCodeBlock', FitCodeBlock)
   app.component('FitConfigProvider', FitConfigProvider)
+  app.component('FitDatePicker', FitDatePicker)
+  app.component('FitDateRangePicker', FitDateRangePicker)
   app.component('FitDialog', FitDialog)
   app.component('FitDivider', FitDivider)
   app.component('FitDrawer', FitDrawer)
@@ -62,6 +70,8 @@ export function install(app: App): void {
   app.component('FitEmpty', FitEmpty)
   app.component('FitForm', FitForm)
   app.component('FitFormItem', FitFormItem)
+  app.component('FitGrid', FitGrid)
+  app.component('FitGridItem', FitGridItem)
   app.component('FitIcon', FitIcon)
   app.component('registerIcons', registerIcons)
   app.component('getRegisteredIcon', getRegisteredIcon)
@@ -87,13 +97,16 @@ export function install(app: App): void {
   app.component('FitSelect', FitSelect)
   app.component('FitSkeleton', FitSkeleton)
   app.component('FitSkeletonItem', FitSkeletonItem)
+  app.component('FitSpace', FitSpace)
   app.component('FitSwitch', FitSwitch)
   app.component('FitTable', FitTable)
   app.component('FitTabs', FitTabs)
   app.component('FitTabPane', FitTabPane)
   app.component('FitTag', FitTag)
   app.component('FitTextarea', FitTextarea)
+  app.component('FitTimePicker', FitTimePicker)
   app.component('FitTooltip', FitTooltip)
+  app.component('FitUpload', FitUpload)
 }
 
 export default { install }

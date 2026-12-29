@@ -1,0 +1,16 @@
+
+> fitui@ build F:\CodeSpace\FitUI\.worktrees\c16
+> pnpm build:ui && pnpm build:ai
+
+
+> fitui@ build:ui F:\CodeSpace\FitUI\.worktrees\c16
+> node internal/build/bin/build.mjs ui
+
+[build] @geniusmanyxh/fit-ui: 生成 41 个组件入口
+[build] @geniusmanyxh/fit-ui: 构建完成（41 个组件）
+
+> fitui@ build:ai F:\CodeSpace\FitUI\.worktrees\c16
+> node internal/build/bin/build.mjs ai
+
+[build] @geniusmanyxh/fit-ai: 生成 6 个组件入口
+[build] @geniusmanyxh/fit-ai: 构建完成（6 个组件）

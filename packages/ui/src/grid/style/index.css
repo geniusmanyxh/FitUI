@@ -1,0 +1,1162 @@
+/**
+ * FitGrid / FitGridItem 样式：响应式 CSS Grid 布局组件。
+ * 列数 / 跨列（1–24）与偏移（0–23）通过断点类设置 CSS 变量；
+ * 断点移动优先：sm 640px / md 768px / lg 1024px / xl 1280px；
+ * 间距与排版全部引用 Design Tokens，明暗主题自动适配。
+ */
+.fit-grid {
+  --_fit-grid-cols: 12;
+
+  display: grid;
+  grid-template-columns: repeat(var(--_fit-grid-cols), minmax(0, 1fr));
+  row-gap: var(--_fit-grid-row-gap, var(--fit-space-12));
+  column-gap: var(--_fit-grid-column-gap, var(--fit-space-12));
+  box-sizing: border-box;
+  width: 100%;
+  color: var(--fit-color-text-primary);
+  font-family: var(--fit-font-family);
+  font-size: var(--fit-text-body-size);
+  line-height: var(--fit-text-body-line-height);
+}
+
+/* ---------- 行列间距预设（数值间距由内联 CSS 变量提供） ---------- */
+.fit-grid--row-gap-sm {
+  --_fit-grid-row-gap: var(--fit-space-8);
+}
+.fit-grid--row-gap-md {
+  --_fit-grid-row-gap: var(--fit-space-12);
+}
+.fit-grid--row-gap-lg {
+  --_fit-grid-row-gap: var(--fit-space-16);
+}
+.fit-grid--column-gap-sm {
+  --_fit-grid-column-gap: var(--fit-space-8);
+}
+.fit-grid--column-gap-md {
+  --_fit-grid-column-gap: var(--fit-space-12);
+}
+.fit-grid--column-gap-lg {
+  --_fit-grid-column-gap: var(--fit-space-16);
+}
+
+/* ---------- 列数（1–24） ---------- */
+.fit-grid--cols-1 {
+  --_fit-grid-cols: 1;
+}
+.fit-grid--cols-2 {
+  --_fit-grid-cols: 2;
+}
+.fit-grid--cols-3 {
+  --_fit-grid-cols: 3;
+}
+.fit-grid--cols-4 {
+  --_fit-grid-cols: 4;
+}
+.fit-grid--cols-5 {
+  --_fit-grid-cols: 5;
+}
+.fit-grid--cols-6 {
+  --_fit-grid-cols: 6;
+}
+.fit-grid--cols-7 {
+  --_fit-grid-cols: 7;
+}
+.fit-grid--cols-8 {
+  --_fit-grid-cols: 8;
+}
+.fit-grid--cols-9 {
+  --_fit-grid-cols: 9;
+}
+.fit-grid--cols-10 {
+  --_fit-grid-cols: 10;
+}
+.fit-grid--cols-11 {
+  --_fit-grid-cols: 11;
+}
+.fit-grid--cols-12 {
+  --_fit-grid-cols: 12;
+}
+.fit-grid--cols-13 {
+  --_fit-grid-cols: 13;
+}
+.fit-grid--cols-14 {
+  --_fit-grid-cols: 14;
+}
+.fit-grid--cols-15 {
+  --_fit-grid-cols: 15;
+}
+.fit-grid--cols-16 {
+  --_fit-grid-cols: 16;
+}
+.fit-grid--cols-17 {
+  --_fit-grid-cols: 17;
+}
+.fit-grid--cols-18 {
+  --_fit-grid-cols: 18;
+}
+.fit-grid--cols-19 {
+  --_fit-grid-cols: 19;
+}
+.fit-grid--cols-20 {
+  --_fit-grid-cols: 20;
+}
+.fit-grid--cols-21 {
+  --_fit-grid-cols: 21;
+}
+.fit-grid--cols-22 {
+  --_fit-grid-cols: 22;
+}
+.fit-grid--cols-23 {
+  --_fit-grid-cols: 23;
+}
+.fit-grid--cols-24 {
+  --_fit-grid-cols: 24;
+}
+
+.fit-grid-item {
+  --_fit-grid-item-span: 1;
+  --_fit-grid-item-start: auto;
+
+  grid-column-start: var(--_fit-grid-item-start);
+  grid-column-end: span var(--_fit-grid-item-span);
+  min-width: 0;
+  box-sizing: border-box;
+  color: var(--fit-color-text-primary);
+  font-family: var(--fit-font-family);
+  font-size: var(--fit-text-body-size);
+  line-height: var(--fit-text-body-line-height);
+}
+
+/* ---------- 跨列（1–24） ---------- */
+.fit-grid-item--span-1 {
+  --_fit-grid-item-span: 1;
+}
+.fit-grid-item--span-2 {
+  --_fit-grid-item-span: 2;
+}
+.fit-grid-item--span-3 {
+  --_fit-grid-item-span: 3;
+}
+.fit-grid-item--span-4 {
+  --_fit-grid-item-span: 4;
+}
+.fit-grid-item--span-5 {
+  --_fit-grid-item-span: 5;
+}
+.fit-grid-item--span-6 {
+  --_fit-grid-item-span: 6;
+}
+.fit-grid-item--span-7 {
+  --_fit-grid-item-span: 7;
+}
+.fit-grid-item--span-8 {
+  --_fit-grid-item-span: 8;
+}
+.fit-grid-item--span-9 {
+  --_fit-grid-item-span: 9;
+}
+.fit-grid-item--span-10 {
+  --_fit-grid-item-span: 10;
+}
+.fit-grid-item--span-11 {
+  --_fit-grid-item-span: 11;
+}
+.fit-grid-item--span-12 {
+  --_fit-grid-item-span: 12;
+}
+.fit-grid-item--span-13 {
+  --_fit-grid-item-span: 13;
+}
+.fit-grid-item--span-14 {
+  --_fit-grid-item-span: 14;
+}
+.fit-grid-item--span-15 {
+  --_fit-grid-item-span: 15;
+}
+.fit-grid-item--span-16 {
+  --_fit-grid-item-span: 16;
+}
+.fit-grid-item--span-17 {
+  --_fit-grid-item-span: 17;
+}
+.fit-grid-item--span-18 {
+  --_fit-grid-item-span: 18;
+}
+.fit-grid-item--span-19 {
+  --_fit-grid-item-span: 19;
+}
+.fit-grid-item--span-20 {
+  --_fit-grid-item-span: 20;
+}
+.fit-grid-item--span-21 {
+  --_fit-grid-item-span: 21;
+}
+.fit-grid-item--span-22 {
+  --_fit-grid-item-span: 22;
+}
+.fit-grid-item--span-23 {
+  --_fit-grid-item-span: 23;
+}
+.fit-grid-item--span-24 {
+  --_fit-grid-item-span: 24;
+}
+
+/* ---------- 偏移（0–23；0 为自动放置，N 对应起始网格线 N+1） ---------- */
+.fit-grid-item--offset-0 {
+  --_fit-grid-item-start: auto;
+}
+.fit-grid-item--offset-1 {
+  --_fit-grid-item-start: 2;
+}
+.fit-grid-item--offset-2 {
+  --_fit-grid-item-start: 3;
+}
+.fit-grid-item--offset-3 {
+  --_fit-grid-item-start: 4;
+}
+.fit-grid-item--offset-4 {
+  --_fit-grid-item-start: 5;
+}
+.fit-grid-item--offset-5 {
+  --_fit-grid-item-start: 6;
+}
+.fit-grid-item--offset-6 {
+  --_fit-grid-item-start: 7;
+}
+.fit-grid-item--offset-7 {
+  --_fit-grid-item-start: 8;
+}
+.fit-grid-item--offset-8 {
+  --_fit-grid-item-start: 9;
+}
+.fit-grid-item--offset-9 {
+  --_fit-grid-item-start: 10;
+}
+.fit-grid-item--offset-10 {
+  --_fit-grid-item-start: 11;
+}
+.fit-grid-item--offset-11 {
+  --_fit-grid-item-start: 12;
+}
+.fit-grid-item--offset-12 {
+  --_fit-grid-item-start: 13;
+}
+.fit-grid-item--offset-13 {
+  --_fit-grid-item-start: 14;
+}
+.fit-grid-item--offset-14 {
+  --_fit-grid-item-start: 15;
+}
+.fit-grid-item--offset-15 {
+  --_fit-grid-item-start: 16;
+}
+.fit-grid-item--offset-16 {
+  --_fit-grid-item-start: 17;
+}
+.fit-grid-item--offset-17 {
+  --_fit-grid-item-start: 18;
+}
+.fit-grid-item--offset-18 {
+  --_fit-grid-item-start: 19;
+}
+.fit-grid-item--offset-19 {
+  --_fit-grid-item-start: 20;
+}
+.fit-grid-item--offset-20 {
+  --_fit-grid-item-start: 21;
+}
+.fit-grid-item--offset-21 {
+  --_fit-grid-item-start: 22;
+}
+.fit-grid-item--offset-22 {
+  --_fit-grid-item-start: 23;
+}
+.fit-grid-item--offset-23 {
+  --_fit-grid-item-start: 24;
+}
+
+/* ---------- 断点覆盖：sm 640px / md 768px / lg 1024px / xl 1280px ---------- */
+
+@media (min-width: 640px) {
+  .fit-grid--cols-sm-1 {
+    --_fit-grid-cols: 1;
+  }
+  .fit-grid--cols-sm-2 {
+    --_fit-grid-cols: 2;
+  }
+  .fit-grid--cols-sm-3 {
+    --_fit-grid-cols: 3;
+  }
+  .fit-grid--cols-sm-4 {
+    --_fit-grid-cols: 4;
+  }
+  .fit-grid--cols-sm-5 {
+    --_fit-grid-cols: 5;
+  }
+  .fit-grid--cols-sm-6 {
+    --_fit-grid-cols: 6;
+  }
+  .fit-grid--cols-sm-7 {
+    --_fit-grid-cols: 7;
+  }
+  .fit-grid--cols-sm-8 {
+    --_fit-grid-cols: 8;
+  }
+  .fit-grid--cols-sm-9 {
+    --_fit-grid-cols: 9;
+  }
+  .fit-grid--cols-sm-10 {
+    --_fit-grid-cols: 10;
+  }
+  .fit-grid--cols-sm-11 {
+    --_fit-grid-cols: 11;
+  }
+  .fit-grid--cols-sm-12 {
+    --_fit-grid-cols: 12;
+  }
+  .fit-grid--cols-sm-13 {
+    --_fit-grid-cols: 13;
+  }
+  .fit-grid--cols-sm-14 {
+    --_fit-grid-cols: 14;
+  }
+  .fit-grid--cols-sm-15 {
+    --_fit-grid-cols: 15;
+  }
+  .fit-grid--cols-sm-16 {
+    --_fit-grid-cols: 16;
+  }
+  .fit-grid--cols-sm-17 {
+    --_fit-grid-cols: 17;
+  }
+  .fit-grid--cols-sm-18 {
+    --_fit-grid-cols: 18;
+  }
+  .fit-grid--cols-sm-19 {
+    --_fit-grid-cols: 19;
+  }
+  .fit-grid--cols-sm-20 {
+    --_fit-grid-cols: 20;
+  }
+  .fit-grid--cols-sm-21 {
+    --_fit-grid-cols: 21;
+  }
+  .fit-grid--cols-sm-22 {
+    --_fit-grid-cols: 22;
+  }
+  .fit-grid--cols-sm-23 {
+    --_fit-grid-cols: 23;
+  }
+  .fit-grid--cols-sm-24 {
+    --_fit-grid-cols: 24;
+  }
+  .fit-grid-item--span-sm-1 {
+    --_fit-grid-item-span: 1;
+  }
+  .fit-grid-item--span-sm-2 {
+    --_fit-grid-item-span: 2;
+  }
+  .fit-grid-item--span-sm-3 {
+    --_fit-grid-item-span: 3;
+  }
+  .fit-grid-item--span-sm-4 {
+    --_fit-grid-item-span: 4;
+  }
+  .fit-grid-item--span-sm-5 {
+    --_fit-grid-item-span: 5;
+  }
+  .fit-grid-item--span-sm-6 {
+    --_fit-grid-item-span: 6;
+  }
+  .fit-grid-item--span-sm-7 {
+    --_fit-grid-item-span: 7;
+  }
+  .fit-grid-item--span-sm-8 {
+    --_fit-grid-item-span: 8;
+  }
+  .fit-grid-item--span-sm-9 {
+    --_fit-grid-item-span: 9;
+  }
+  .fit-grid-item--span-sm-10 {
+    --_fit-grid-item-span: 10;
+  }
+  .fit-grid-item--span-sm-11 {
+    --_fit-grid-item-span: 11;
+  }
+  .fit-grid-item--span-sm-12 {
+    --_fit-grid-item-span: 12;
+  }
+  .fit-grid-item--span-sm-13 {
+    --_fit-grid-item-span: 13;
+  }
+  .fit-grid-item--span-sm-14 {
+    --_fit-grid-item-span: 14;
+  }
+  .fit-grid-item--span-sm-15 {
+    --_fit-grid-item-span: 15;
+  }
+  .fit-grid-item--span-sm-16 {
+    --_fit-grid-item-span: 16;
+  }
+  .fit-grid-item--span-sm-17 {
+    --_fit-grid-item-span: 17;
+  }
+  .fit-grid-item--span-sm-18 {
+    --_fit-grid-item-span: 18;
+  }
+  .fit-grid-item--span-sm-19 {
+    --_fit-grid-item-span: 19;
+  }
+  .fit-grid-item--span-sm-20 {
+    --_fit-grid-item-span: 20;
+  }
+  .fit-grid-item--span-sm-21 {
+    --_fit-grid-item-span: 21;
+  }
+  .fit-grid-item--span-sm-22 {
+    --_fit-grid-item-span: 22;
+  }
+  .fit-grid-item--span-sm-23 {
+    --_fit-grid-item-span: 23;
+  }
+  .fit-grid-item--span-sm-24 {
+    --_fit-grid-item-span: 24;
+  }
+  .fit-grid-item--offset-sm-0 {
+    --_fit-grid-item-start: auto;
+  }
+  .fit-grid-item--offset-sm-1 {
+    --_fit-grid-item-start: 2;
+  }
+  .fit-grid-item--offset-sm-2 {
+    --_fit-grid-item-start: 3;
+  }
+  .fit-grid-item--offset-sm-3 {
+    --_fit-grid-item-start: 4;
+  }
+  .fit-grid-item--offset-sm-4 {
+    --_fit-grid-item-start: 5;
+  }
+  .fit-grid-item--offset-sm-5 {
+    --_fit-grid-item-start: 6;
+  }
+  .fit-grid-item--offset-sm-6 {
+    --_fit-grid-item-start: 7;
+  }
+  .fit-grid-item--offset-sm-7 {
+    --_fit-grid-item-start: 8;
+  }
+  .fit-grid-item--offset-sm-8 {
+    --_fit-grid-item-start: 9;
+  }
+  .fit-grid-item--offset-sm-9 {
+    --_fit-grid-item-start: 10;
+  }
+  .fit-grid-item--offset-sm-10 {
+    --_fit-grid-item-start: 11;
+  }
+  .fit-grid-item--offset-sm-11 {
+    --_fit-grid-item-start: 12;
+  }
+  .fit-grid-item--offset-sm-12 {
+    --_fit-grid-item-start: 13;
+  }
+  .fit-grid-item--offset-sm-13 {
+    --_fit-grid-item-start: 14;
+  }
+  .fit-grid-item--offset-sm-14 {
+    --_fit-grid-item-start: 15;
+  }
+  .fit-grid-item--offset-sm-15 {
+    --_fit-grid-item-start: 16;
+  }
+  .fit-grid-item--offset-sm-16 {
+    --_fit-grid-item-start: 17;
+  }
+  .fit-grid-item--offset-sm-17 {
+    --_fit-grid-item-start: 18;
+  }
+  .fit-grid-item--offset-sm-18 {
+    --_fit-grid-item-start: 19;
+  }
+  .fit-grid-item--offset-sm-19 {
+    --_fit-grid-item-start: 20;
+  }
+  .fit-grid-item--offset-sm-20 {
+    --_fit-grid-item-start: 21;
+  }
+  .fit-grid-item--offset-sm-21 {
+    --_fit-grid-item-start: 22;
+  }
+  .fit-grid-item--offset-sm-22 {
+    --_fit-grid-item-start: 23;
+  }
+  .fit-grid-item--offset-sm-23 {
+    --_fit-grid-item-start: 24;
+  }
+}
+
+@media (min-width: 768px) {
+  .fit-grid--cols-md-1 {
+    --_fit-grid-cols: 1;
+  }
+  .fit-grid--cols-md-2 {
+    --_fit-grid-cols: 2;
+  }
+  .fit-grid--cols-md-3 {
+    --_fit-grid-cols: 3;
+  }
+  .fit-grid--cols-md-4 {
+    --_fit-grid-cols: 4;
+  }
+  .fit-grid--cols-md-5 {
+    --_fit-grid-cols: 5;
+  }
+  .fit-grid--cols-md-6 {
+    --_fit-grid-cols: 6;
+  }
+  .fit-grid--cols-md-7 {
+    --_fit-grid-cols: 7;
+  }
+  .fit-grid--cols-md-8 {
+    --_fit-grid-cols: 8;
+  }
+  .fit-grid--cols-md-9 {
+    --_fit-grid-cols: 9;
+  }
+  .fit-grid--cols-md-10 {
+    --_fit-grid-cols: 10;
+  }
+  .fit-grid--cols-md-11 {
+    --_fit-grid-cols: 11;
+  }
+  .fit-grid--cols-md-12 {
+    --_fit-grid-cols: 12;
+  }
+  .fit-grid--cols-md-13 {
+    --_fit-grid-cols: 13;
+  }
+  .fit-grid--cols-md-14 {
+    --_fit-grid-cols: 14;
+  }
+  .fit-grid--cols-md-15 {
+    --_fit-grid-cols: 15;
+  }
+  .fit-grid--cols-md-16 {
+    --_fit-grid-cols: 16;
+  }
+  .fit-grid--cols-md-17 {
+    --_fit-grid-cols: 17;
+  }
+  .fit-grid--cols-md-18 {
+    --_fit-grid-cols: 18;
+  }
+  .fit-grid--cols-md-19 {
+    --_fit-grid-cols: 19;
+  }
+  .fit-grid--cols-md-20 {
+    --_fit-grid-cols: 20;
+  }
+  .fit-grid--cols-md-21 {
+    --_fit-grid-cols: 21;
+  }
+  .fit-grid--cols-md-22 {
+    --_fit-grid-cols: 22;
+  }
+  .fit-grid--cols-md-23 {
+    --_fit-grid-cols: 23;
+  }
+  .fit-grid--cols-md-24 {
+    --_fit-grid-cols: 24;
+  }
+  .fit-grid-item--span-md-1 {
+    --_fit-grid-item-span: 1;
+  }
+  .fit-grid-item--span-md-2 {
+    --_fit-grid-item-span: 2;
+  }
+  .fit-grid-item--span-md-3 {
+    --_fit-grid-item-span: 3;
+  }
+  .fit-grid-item--span-md-4 {
+    --_fit-grid-item-span: 4;
+  }
+  .fit-grid-item--span-md-5 {
+    --_fit-grid-item-span: 5;
+  }
+  .fit-grid-item--span-md-6 {
+    --_fit-grid-item-span: 6;
+  }
+  .fit-grid-item--span-md-7 {
+    --_fit-grid-item-span: 7;
+  }
+  .fit-grid-item--span-md-8 {
+    --_fit-grid-item-span: 8;
+  }
+  .fit-grid-item--span-md-9 {
+    --_fit-grid-item-span: 9;
+  }
+  .fit-grid-item--span-md-10 {
+    --_fit-grid-item-span: 10;
+  }
+  .fit-grid-item--span-md-11 {
+    --_fit-grid-item-span: 11;
+  }
+  .fit-grid-item--span-md-12 {
+    --_fit-grid-item-span: 12;
+  }
+  .fit-grid-item--span-md-13 {
+    --_fit-grid-item-span: 13;
+  }
+  .fit-grid-item--span-md-14 {
+    --_fit-grid-item-span: 14;
+  }
+  .fit-grid-item--span-md-15 {
+    --_fit-grid-item-span: 15;
+  }
+  .fit-grid-item--span-md-16 {
+    --_fit-grid-item-span: 16;
+  }
+  .fit-grid-item--span-md-17 {
+    --_fit-grid-item-span: 17;
+  }
+  .fit-grid-item--span-md-18 {
+    --_fit-grid-item-span: 18;
+  }
+  .fit-grid-item--span-md-19 {
+    --_fit-grid-item-span: 19;
+  }
+  .fit-grid-item--span-md-20 {
+    --_fit-grid-item-span: 20;
+  }
+  .fit-grid-item--span-md-21 {
+    --_fit-grid-item-span: 21;
+  }
+  .fit-grid-item--span-md-22 {
+    --_fit-grid-item-span: 22;
+  }
+  .fit-grid-item--span-md-23 {
+    --_fit-grid-item-span: 23;
+  }
+  .fit-grid-item--span-md-24 {
+    --_fit-grid-item-span: 24;
+  }
+  .fit-grid-item--offset-md-0 {
+    --_fit-grid-item-start: auto;
+  }
+  .fit-grid-item--offset-md-1 {
+    --_fit-grid-item-start: 2;
+  }
+  .fit-grid-item--offset-md-2 {
+    --_fit-grid-item-start: 3;
+  }
+  .fit-grid-item--offset-md-3 {
+    --_fit-grid-item-start: 4;
+  }
+  .fit-grid-item--offset-md-4 {
+    --_fit-grid-item-start: 5;
+  }
+  .fit-grid-item--offset-md-5 {
+    --_fit-grid-item-start: 6;
+  }
+  .fit-grid-item--offset-md-6 {
+    --_fit-grid-item-start: 7;
+  }
+  .fit-grid-item--offset-md-7 {
+    --_fit-grid-item-start: 8;
+  }
+  .fit-grid-item--offset-md-8 {
+    --_fit-grid-item-start: 9;
+  }
+  .fit-grid-item--offset-md-9 {
+    --_fit-grid-item-start: 10;
+  }
+  .fit-grid-item--offset-md-10 {
+    --_fit-grid-item-start: 11;
+  }
+  .fit-grid-item--offset-md-11 {
+    --_fit-grid-item-start: 12;
+  }
+  .fit-grid-item--offset-md-12 {
+    --_fit-grid-item-start: 13;
+  }
+  .fit-grid-item--offset-md-13 {
+    --_fit-grid-item-start: 14;
+  }
+  .fit-grid-item--offset-md-14 {
+    --_fit-grid-item-start: 15;
+  }
+  .fit-grid-item--offset-md-15 {
+    --_fit-grid-item-start: 16;
+  }
+  .fit-grid-item--offset-md-16 {
+    --_fit-grid-item-start: 17;
+  }
+  .fit-grid-item--offset-md-17 {
+    --_fit-grid-item-start: 18;
+  }
+  .fit-grid-item--offset-md-18 {
+    --_fit-grid-item-start: 19;
+  }
+  .fit-grid-item--offset-md-19 {
+    --_fit-grid-item-start: 20;
+  }
+  .fit-grid-item--offset-md-20 {
+    --_fit-grid-item-start: 21;
+  }
+  .fit-grid-item--offset-md-21 {
+    --_fit-grid-item-start: 22;
+  }
+  .fit-grid-item--offset-md-22 {
+    --_fit-grid-item-start: 23;
+  }
+  .fit-grid-item--offset-md-23 {
+    --_fit-grid-item-start: 24;
+  }
+}
+
+@media (min-width: 1024px) {
+  .fit-grid--cols-lg-1 {
+    --_fit-grid-cols: 1;
+  }
+  .fit-grid--cols-lg-2 {
+    --_fit-grid-cols: 2;
+  }
+  .fit-grid--cols-lg-3 {
+    --_fit-grid-cols: 3;
+  }
+  .fit-grid--cols-lg-4 {
+    --_fit-grid-cols: 4;
+  }
+  .fit-grid--cols-lg-5 {
+    --_fit-grid-cols: 5;
+  }
+  .fit-grid--cols-lg-6 {
+    --_fit-grid-cols: 6;
+  }
+  .fit-grid--cols-lg-7 {
+    --_fit-grid-cols: 7;
+  }
+  .fit-grid--cols-lg-8 {
+    --_fit-grid-cols: 8;
+  }
+  .fit-grid--cols-lg-9 {
+    --_fit-grid-cols: 9;
+  }
+  .fit-grid--cols-lg-10 {
+    --_fit-grid-cols: 10;
+  }
+  .fit-grid--cols-lg-11 {
+    --_fit-grid-cols: 11;
+  }
+  .fit-grid--cols-lg-12 {
+    --_fit-grid-cols: 12;
+  }
+  .fit-grid--cols-lg-13 {
+    --_fit-grid-cols: 13;
+  }
+  .fit-grid--cols-lg-14 {
+    --_fit-grid-cols: 14;
+  }
+  .fit-grid--cols-lg-15 {
+    --_fit-grid-cols: 15;
+  }
+  .fit-grid--cols-lg-16 {
+    --_fit-grid-cols: 16;
+  }
+  .fit-grid--cols-lg-17 {
+    --_fit-grid-cols: 17;
+  }
+  .fit-grid--cols-lg-18 {
+    --_fit-grid-cols: 18;
+  }
+  .fit-grid--cols-lg-19 {
+    --_fit-grid-cols: 19;
+  }
+  .fit-grid--cols-lg-20 {
+    --_fit-grid-cols: 20;
+  }
+  .fit-grid--cols-lg-21 {
+    --_fit-grid-cols: 21;
+  }
+  .fit-grid--cols-lg-22 {
+    --_fit-grid-cols: 22;
+  }
+  .fit-grid--cols-lg-23 {
+    --_fit-grid-cols: 23;
+  }
+  .fit-grid--cols-lg-24 {
+    --_fit-grid-cols: 24;
+  }
+  .fit-grid-item--span-lg-1 {
+    --_fit-grid-item-span: 1;
+  }
+  .fit-grid-item--span-lg-2 {
+    --_fit-grid-item-span: 2;
+  }
+  .fit-grid-item--span-lg-3 {
+    --_fit-grid-item-span: 3;
+  }
+  .fit-grid-item--span-lg-4 {
+    --_fit-grid-item-span: 4;
+  }
+  .fit-grid-item--span-lg-5 {
+    --_fit-grid-item-span: 5;
+  }
+  .fit-grid-item--span-lg-6 {
+    --_fit-grid-item-span: 6;
+  }
+  .fit-grid-item--span-lg-7 {
+    --_fit-grid-item-span: 7;
+  }
+  .fit-grid-item--span-lg-8 {
+    --_fit-grid-item-span: 8;
+  }
+  .fit-grid-item--span-lg-9 {
+    --_fit-grid-item-span: 9;
+  }
+  .fit-grid-item--span-lg-10 {
+    --_fit-grid-item-span: 10;
+  }
+  .fit-grid-item--span-lg-11 {
+    --_fit-grid-item-span: 11;
+  }
+  .fit-grid-item--span-lg-12 {
+    --_fit-grid-item-span: 12;
+  }
+  .fit-grid-item--span-lg-13 {
+    --_fit-grid-item-span: 13;
+  }
+  .fit-grid-item--span-lg-14 {
+    --_fit-grid-item-span: 14;
+  }
+  .fit-grid-item--span-lg-15 {
+    --_fit-grid-item-span: 15;
+  }
+  .fit-grid-item--span-lg-16 {
+    --_fit-grid-item-span: 16;
+  }
+  .fit-grid-item--span-lg-17 {
+    --_fit-grid-item-span: 17;
+  }
+  .fit-grid-item--span-lg-18 {
+    --_fit-grid-item-span: 18;
+  }
+  .fit-grid-item--span-lg-19 {
+    --_fit-grid-item-span: 19;
+  }
+  .fit-grid-item--span-lg-20 {
+    --_fit-grid-item-span: 20;
+  }
+  .fit-grid-item--span-lg-21 {
+    --_fit-grid-item-span: 21;
+  }
+  .fit-grid-item--span-lg-22 {
+    --_fit-grid-item-span: 22;
+  }
+  .fit-grid-item--span-lg-23 {
+    --_fit-grid-item-span: 23;
+  }
+  .fit-grid-item--span-lg-24 {
+    --_fit-grid-item-span: 24;
+  }
+  .fit-grid-item--offset-lg-0 {
+    --_fit-grid-item-start: auto;
+  }
+  .fit-grid-item--offset-lg-1 {
+    --_fit-grid-item-start: 2;
+  }
+  .fit-grid-item--offset-lg-2 {
+    --_fit-grid-item-start: 3;
+  }
+  .fit-grid-item--offset-lg-3 {
+    --_fit-grid-item-start: 4;
+  }
+  .fit-grid-item--offset-lg-4 {
+    --_fit-grid-item-start: 5;
+  }
+  .fit-grid-item--offset-lg-5 {
+    --_fit-grid-item-start: 6;
+  }
+  .fit-grid-item--offset-lg-6 {
+    --_fit-grid-item-start: 7;
+  }
+  .fit-grid-item--offset-lg-7 {
+    --_fit-grid-item-start: 8;
+  }
+  .fit-grid-item--offset-lg-8 {
+    --_fit-grid-item-start: 9;
+  }
+  .fit-grid-item--offset-lg-9 {
+    --_fit-grid-item-start: 10;
+  }
+  .fit-grid-item--offset-lg-10 {
+    --_fit-grid-item-start: 11;
+  }
+  .fit-grid-item--offset-lg-11 {
+    --_fit-grid-item-start: 12;
+  }
+  .fit-grid-item--offset-lg-12 {
+    --_fit-grid-item-start: 13;
+  }
+  .fit-grid-item--offset-lg-13 {
+    --_fit-grid-item-start: 14;
+  }
+  .fit-grid-item--offset-lg-14 {
+    --_fit-grid-item-start: 15;
+  }
+  .fit-grid-item--offset-lg-15 {
+    --_fit-grid-item-start: 16;
+  }
+  .fit-grid-item--offset-lg-16 {
+    --_fit-grid-item-start: 17;
+  }
+  .fit-grid-item--offset-lg-17 {
+    --_fit-grid-item-start: 18;
+  }
+  .fit-grid-item--offset-lg-18 {
+    --_fit-grid-item-start: 19;
+  }
+  .fit-grid-item--offset-lg-19 {
+    --_fit-grid-item-start: 20;
+  }
+  .fit-grid-item--offset-lg-20 {
+    --_fit-grid-item-start: 21;
+  }
+  .fit-grid-item--offset-lg-21 {
+    --_fit-grid-item-start: 22;
+  }
+  .fit-grid-item--offset-lg-22 {
+    --_fit-grid-item-start: 23;
+  }
+  .fit-grid-item--offset-lg-23 {
+    --_fit-grid-item-start: 24;
+  }
+}
+
+@media (min-width: 1280px) {
+  .fit-grid--cols-xl-1 {
+    --_fit-grid-cols: 1;
+  }
+  .fit-grid--cols-xl-2 {
+    --_fit-grid-cols: 2;
+  }
+  .fit-grid--cols-xl-3 {
+    --_fit-grid-cols: 3;
+  }
+  .fit-grid--cols-xl-4 {
+    --_fit-grid-cols: 4;
+  }
+  .fit-grid--cols-xl-5 {
+    --_fit-grid-cols: 5;
+  }
+  .fit-grid--cols-xl-6 {
+    --_fit-grid-cols: 6;
+  }
+  .fit-grid--cols-xl-7 {
+    --_fit-grid-cols: 7;
+  }
+  .fit-grid--cols-xl-8 {
+    --_fit-grid-cols: 8;
+  }
+  .fit-grid--cols-xl-9 {
+    --_fit-grid-cols: 9;
+  }
+  .fit-grid--cols-xl-10 {
+    --_fit-grid-cols: 10;
+  }
+  .fit-grid--cols-xl-11 {
+    --_fit-grid-cols: 11;
+  }
+  .fit-grid--cols-xl-12 {
+    --_fit-grid-cols: 12;
+  }
+  .fit-grid--cols-xl-13 {
+    --_fit-grid-cols: 13;
+  }
+  .fit-grid--cols-xl-14 {
+    --_fit-grid-cols: 14;
+  }
+  .fit-grid--cols-xl-15 {
+    --_fit-grid-cols: 15;
+  }
+  .fit-grid--cols-xl-16 {
+    --_fit-grid-cols: 16;
+  }
+  .fit-grid--cols-xl-17 {
+    --_fit-grid-cols: 17;
+  }
+  .fit-grid--cols-xl-18 {
+    --_fit-grid-cols: 18;
+  }
+  .fit-grid--cols-xl-19 {
+    --_fit-grid-cols: 19;
+  }
+  .fit-grid--cols-xl-20 {
+    --_fit-grid-cols: 20;
+  }
+  .fit-grid--cols-xl-21 {
+    --_fit-grid-cols: 21;
+  }
+  .fit-grid--cols-xl-22 {
+    --_fit-grid-cols: 22;
+  }
+  .fit-grid--cols-xl-23 {
+    --_fit-grid-cols: 23;
+  }
+  .fit-grid--cols-xl-24 {
+    --_fit-grid-cols: 24;
+  }
+  .fit-grid-item--span-xl-1 {
+    --_fit-grid-item-span: 1;
+  }
+  .fit-grid-item--span-xl-2 {
+    --_fit-grid-item-span: 2;
+  }
+  .fit-grid-item--span-xl-3 {
+    --_fit-grid-item-span: 3;
+  }
+  .fit-grid-item--span-xl-4 {
+    --_fit-grid-item-span: 4;
+  }
+  .fit-grid-item--span-xl-5 {
+    --_fit-grid-item-span: 5;
+  }
+  .fit-grid-item--span-xl-6 {
+    --_fit-grid-item-span: 6;
+  }
+  .fit-grid-item--span-xl-7 {
+    --_fit-grid-item-span: 7;
+  }
+  .fit-grid-item--span-xl-8 {
+    --_fit-grid-item-span: 8;
+  }
+  .fit-grid-item--span-xl-9 {
+    --_fit-grid-item-span: 9;
+  }
+  .fit-grid-item--span-xl-10 {
+    --_fit-grid-item-span: 10;
+  }
+  .fit-grid-item--span-xl-11 {
+    --_fit-grid-item-span: 11;
+  }
+  .fit-grid-item--span-xl-12 {
+    --_fit-grid-item-span: 12;
+  }
+  .fit-grid-item--span-xl-13 {
+    --_fit-grid-item-span: 13;
+  }
+  .fit-grid-item--span-xl-14 {
+    --_fit-grid-item-span: 14;
+  }
+  .fit-grid-item--span-xl-15 {
+    --_fit-grid-item-span: 15;
+  }
+  .fit-grid-item--span-xl-16 {
+    --_fit-grid-item-span: 16;
+  }
+  .fit-grid-item--span-xl-17 {
+    --_fit-grid-item-span: 17;
+  }
+  .fit-grid-item--span-xl-18 {
+    --_fit-grid-item-span: 18;
+  }
+  .fit-grid-item--span-xl-19 {
+    --_fit-grid-item-span: 19;
+  }
+  .fit-grid-item--span-xl-20 {
+    --_fit-grid-item-span: 20;
+  }
+  .fit-grid-item--span-xl-21 {
+    --_fit-grid-item-span: 21;
+  }
+  .fit-grid-item--span-xl-22 {
+    --_fit-grid-item-span: 22;
+  }
+  .fit-grid-item--span-xl-23 {
+    --_fit-grid-item-span: 23;
+  }
+  .fit-grid-item--span-xl-24 {
+    --_fit-grid-item-span: 24;
+  }
+  .fit-grid-item--offset-xl-0 {
+    --_fit-grid-item-start: auto;
+  }
+  .fit-grid-item--offset-xl-1 {
+    --_fit-grid-item-start: 2;
+  }
+  .fit-grid-item--offset-xl-2 {
+    --_fit-grid-item-start: 3;
+  }
+  .fit-grid-item--offset-xl-3 {
+    --_fit-grid-item-start: 4;
+  }
+  .fit-grid-item--offset-xl-4 {
+    --_fit-grid-item-start: 5;
+  }
+  .fit-grid-item--offset-xl-5 {
+    --_fit-grid-item-start: 6;
+  }
+  .fit-grid-item--offset-xl-6 {
+    --_fit-grid-item-start: 7;
+  }
+  .fit-grid-item--offset-xl-7 {
+    --_fit-grid-item-start: 8;
+  }
+  .fit-grid-item--offset-xl-8 {
+    --_fit-grid-item-start: 9;
+  }
+  .fit-grid-item--offset-xl-9 {
+    --_fit-grid-item-start: 10;
+  }
+  .fit-grid-item--offset-xl-10 {
+    --_fit-grid-item-start: 11;
+  }
+  .fit-grid-item--offset-xl-11 {
+    --_fit-grid-item-start: 12;
+  }
+  .fit-grid-item--offset-xl-12 {
+    --_fit-grid-item-start: 13;
+  }
+  .fit-grid-item--offset-xl-13 {
+    --_fit-grid-item-start: 14;
+  }
+  .fit-grid-item--offset-xl-14 {
+    --_fit-grid-item-start: 15;
+  }
+  .fit-grid-item--offset-xl-15 {
+    --_fit-grid-item-start: 16;
+  }
+  .fit-grid-item--offset-xl-16 {
+    --_fit-grid-item-start: 17;
+  }
+  .fit-grid-item--offset-xl-17 {
+    --_fit-grid-item-start: 18;
+  }
+  .fit-grid-item--offset-xl-18 {
+    --_fit-grid-item-start: 19;
+  }
+  .fit-grid-item--offset-xl-19 {
+    --_fit-grid-item-start: 20;
+  }
+  .fit-grid-item--offset-xl-20 {
+    --_fit-grid-item-start: 21;
+  }
+  .fit-grid-item--offset-xl-21 {
+    --_fit-grid-item-start: 22;
+  }
+  .fit-grid-item--offset-xl-22 {
+    --_fit-grid-item-start: 23;
+  }
+  .fit-grid-item--offset-xl-23 {
+    --_fit-grid-item-start: 24;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fit-grid,
+  .fit-grid-item {
+    transition: none;
+    animation: none;
+  }
+}

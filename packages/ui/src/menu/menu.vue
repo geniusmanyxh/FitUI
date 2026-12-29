@@ -1,5 +1,6 @@
 <script setup lang="ts" vapor>
 import { computed, provide, ref, shallowRef, watch } from 'vue'
+import { useLocale } from '../locale'
 import MenuItems from './menu-items.vue'
 import { MENU_CONTEXT_KEY, type FitMenuContext, type FitMenuEntry } from './context'
 import type { FitMenuProps } from './types'
@@ -12,8 +13,10 @@ const {
   defaultOpeneds,
   uniqueOpened = false,
   menuTrigger = 'click',
-  ariaLabel = '导航菜单',
+  ariaLabel = undefined,
 } = defineProps<FitMenuProps>()
+const { messages } = useLocale()
+const resolvedAriaLabel = computed(() => ariaLabel ?? messages.value.menu.ariaLabel)
 const emit = defineEmits<{
   'update:modelValue': [key: string]
   select: [key: string]
@@ -176,7 +179,7 @@ provide(MENU_CONTEXT_KEY, context)
   <nav
     class="fit-menu"
     :class="[`fit-menu--${mode}`, { 'is-collapsed': collapse }]"
-    :aria-label="ariaLabel"
+    :aria-label="resolvedAriaLabel"
     @keydown="onKeydown"
   >
     <ul class="fit-menu__list" role="list">

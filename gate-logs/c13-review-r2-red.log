@@ -1,0 +1,36 @@
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/c13
+
+ ❯ |unit| packages/ui/src/form/__tests__/form-dependencies.test.ts (7 tests | 1 failed) 1976ms
+     ✓ validator 第 4 参数接收 { model, prop }，与当前字段值 166ms
+     ✓ 三参数 validator 保持向后兼容；validateRule 可显式传入上下文 2ms
+     ✓ 依赖字段变化时自动重新校验本字段（含错误出现与消失） 124ms
+     ✓ 多个依赖字段任一变化均触发；嵌套依赖路径同样生效  310ms
+     ✓ 依赖为数组/对象时深层变化也能触发重校验 126ms
+     × Form.validate 进行中依赖触发的新校验通过时，过期字段结果不导致 validate 失败 1084ms
+     ✓ 动态规则函数返回的 dependencies 生效；卸载后依赖变化不再触发校验 163ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| packages/ui/src/form/__tests__/form-dependencies.test.ts > FitForm 多字段关联校验：dependencies 自动重校验 > Form.validate 进行中依赖触发的新校验通过时，过期字段结果不导致 validate 失败
+AssertionError: expected 'false' to be 'true' // Object.is equality
+
+Expected: "true"
+Received: "false"
+
+ ❯ packages/ui/src/form/__tests__/form-dependencies.test.ts:222:86
+    220|     await vi.waitFor(() => expect(errors(h.container)).toEqual([]))
+    221|     gates['a:a']?.()
+    222|     await vi.waitFor(() => expect(h.container.querySelector('.result')…
+       |                                                                                      ^
+    223|     expect(h.emitted().validate).toEqual([[true, {}]])
+    224|     h.unmount()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  01:37:01
+   Duration  3.71s (transform 572ms, setup 0ms, import 1.14s, tests 1.98s, environment 474ms)
+

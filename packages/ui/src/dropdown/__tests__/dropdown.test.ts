@@ -436,3 +436,65 @@ describe('FitDropdown', () => {
     h4.unmount()
   })
 })
+
+describe('FitDropdown 边界补充（E02）', () => {
+  it('hover 未打开时 mouseleave 不排程关闭；触发器非导航键不响应', async () => {
+    vi.useFakeTimers()
+    const h = mountVapor(FitDropdown, {
+      props: { trigger: 'hover' },
+      slots: { trigger: '触发', menu: menuSlot() },
+    })
+    mouse(trigger(h), 'mouseleave')
+    vi.advanceTimersByTime(500)
+    await nextTick()
+    expect(menu().style.display).toBe('none')
+    expect(h.emitted().close).toBeUndefined()
+    const other = key(trigger(h), 'a')
+    expect(other.defaultPrevented).toBe(false)
+    await nextTick()
+    expect(menu().style.display).toBe('none')
+    h.unmount()
+  })
+
+  it('openMenu 在 nextTick 前被外部点击关闭：不聚焦菜单项', async () => {
+    const h = mountVapor(FitDropdown, { slots: { trigger: '触发', menu: menuSlot() } })
+    key(trigger(h), 'Enter')
+    document.body.click()
+    await nextTick()
+    expect(menu().style.display).toBe('none')
+    expect(itemEls().some((el) => el === document.activeElement)).toBe(false)
+    expect(h.emitted().close).toEqual([['outside']])
+    h.unmount()
+  })
+
+  it('初始关闭时置 disabled 不产生多余 close；恢复 enabled 后可正常打开', async () => {
+    const h = mountVapor(FitDropdown, { slots: { trigger: '触发', menu: menuSlot() } })
+    await h.setProps({ disabled: true })
+    expect(h.emitted().close).toBeUndefined()
+    await h.setProps({ disabled: false })
+    trigger(h).click()
+    await nextTick()
+    expect(menu().style.display).not.toBe('none')
+    expect(h.emitted().open).toHaveLength(1)
+    h.unmount()
+  })
+
+  it('rememberFocus：activeElement 非 HTMLElement 时不记录还原目标', async () => {
+    Object.defineProperty(document, 'activeElement', {
+      configurable: true,
+      get: () => ({ tagName: 'FAKE' }),
+    })
+    try {
+      const h = mountVapor(FitDropdown, { slots: { trigger: '触发', menu: menuSlot() } })
+      trigger(h).click()
+      await nextTick()
+      expect(menu().style.display).not.toBe('none')
+      pressEscape()
+      await nextTick()
+      expect(menu().style.display).toBe('none')
+      h.unmount()
+    } finally {
+      Reflect.deleteProperty(document, 'activeElement')
+    }
+  })
+})

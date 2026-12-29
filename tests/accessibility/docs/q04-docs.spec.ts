@@ -27,6 +27,7 @@ const pages = [
   ['Button 文档页', '/components/button.html'],
   ['AI 组件总览', '/ai/'],
   ['主题编辑器', '/theme/editor.html'],
+  ['组件状态矩阵', '/theme/states.html'],
 ] as const
 
 test.use({ baseURL: DOCS_URL })

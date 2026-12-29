@@ -1,0 +1,204 @@
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/c12
+
+ ❯ |unit| packages/ui/src/table/__tests__/table-fixed-resize.test.ts (12 tests | 12 failed) 88ms
+     × 左/右固定列：sticky 类名、偏移计算、表头与表体对齐、分隔阴影边缘类 44ms
+     × 多列右固定：偏移从右向左累加，最左的右固定列带分隔阴影 5ms
+     × 固定列与合计行组合：tfoot 单元格同样应用固定类与偏移 7ms
+     × 固定列无表头（showHeader=false）时表体仍按声明宽度计算偏移 5ms
+     × ResizeObserver 测量实际列宽后更新固定列偏移（覆盖测量分支） 6ms
+     × 可调整列渲染可访问手柄：role=separator、本地化 aria-label、aria 值与 tabindex 4ms
+     × 指针拖动实时更新列宽并发出 column-resize；最小宽度钳制；pointerup 结束拖拽 3ms
+     × 缺省最小宽度 48px：拖动到负值仍钳制在 48px 2ms
+     × 键盘 ArrowLeft/ArrowRight 调整列宽（步长 10px，钳制最小宽度，其他键忽略） 2ms
+     × 拖动手柄不触发表头点击/排序；点击手柄不冒泡 4ms
+     × 固定列调整宽度后后续固定列偏移同步更新 3ms
+     × 拖拽中卸载组件会清理 window 监听器（后续 pointermove 不再发事件） 2ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-fixed-resize.test.ts > FitTable 固定列 > 左/右固定列：sticky 类名、偏移计算、表头与表体对齐、分隔阴影边缘类
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/ui/src/table/__tests__/table-fixed-resize.test.ts:45:57
+     43|     const cells = cellsOf(rowsOf(h.container)[0]!)
+     44|
+     45|     expect(ths[0]!.classList.contains('is-fixed-left')).toBe(true)
+       |                                                         ^
+     46|     expect(ths[1]!.classList.contains('is-fixed-left')).toBe(true)
+     47|     expect(ths[2]!.classList.contains('is-fixed-left')).toBe(true)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-fixed-resize.test.ts > FitTable 固定列 > 多列右固定：偏移从右向左累加，最左的右固定列带分隔阴影
+AssertionError: expected '' to be '100px' // Object.is equality
+
+- Expected
++ Received
+
+- 100px
+
+ ❯ packages/ui/src/table/__tests__/table-fixed-resize.test.ts:83:33
+     81|     const h = mountVapor(FitTable, { props: { data, columns: cols, row…
+     82|     const ths = headersOf(h.container)
+     83|     expect(ths[2]!.style.right).toBe('100px')
+       |                                 ^
+     84|     expect(ths[3]!.style.right).toBe('0px')
+     85|     expect(ths[2]!.classList.contains('is-fixed-right-edge')).toBe(tru…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-fixed-resize.test.ts > FitTable 固定列 > 固定列与合计行组合：tfoot 单元格同样应用固定类与偏移
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/ui/src/table/__tests__/table-fixed-resize.test.ts:95:63
+     93|     })
+     94|     const footCells = Array.from(h.container.querySelectorAll<HTMLElem…
+     95|     expect(footCells[0]!.classList.contains('is-fixed-left')).toBe(tru…
+       |                                                               ^
+     96|     expect(footCells[2]!.style.left).toBe('104px')
+     97|     expect(footCells[5]!.classList.contains('is-fixed-right')).toBe(tr…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-fixed-resize.test.ts > FitTable 固定列 > 固定列无表头（showHeader=false）时表体仍按声明宽度计算偏移
+AssertionError: expected '' to be '104px' // Object.is equality
+
+- Expected
++ Received
+
+- 104px
+
+ ❯ packages/ui/src/table/__tests__/table-fixed-resize.test.ts:107:34
+    105|     })
+    106|     const cells = cellsOf(rowsOf(h.container)[0]!)
+    107|     expect(cells[2]!.style.left).toBe('104px')
+       |                                  ^
+    108|     expect(cells[5]!.style.right).toBe('0px')
+    109|     h.unmount()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-fixed-resize.test.ts > FitTable 固定列 > ResizeObserver 测量实际列宽后更新固定列偏移（覆盖测量分支）
+AssertionError: expected 0 to be greater than 0
+ ❯ packages/ui/src/table/__tests__/table-fixed-resize.test.ts:140:30
+    138|         }) as DOMRect
+    139|     })
+    140|     expect(callbacks.length).toBeGreaterThan(0)
+       |                              ^
+    141|     callbacks.at(-1)!()
+    142|     await h.rerender()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-fixed-resize.test.ts > FitTable 列宽调整 > 可调整列渲染可访问手柄：role=separator、本地化 aria-label、aria 值与 tabindex
+AssertionError: expected null not to be null
+ ❯ packages/ui/src/table/__tests__/table-fixed-resize.test.ts:163:28
+    161|     const nameHandle = ths[0]!.querySelector<HTMLElement>('.fit-table_…
+    162|     const ageHandle = ths[1]!.querySelector<HTMLElement>('.fit-table__…
+    163|     expect(nameHandle).not.toBeNull()
+       |                            ^
+    164|     expect(ageHandle).not.toBeNull()
+    165|     expect(ths[2]!.querySelector('.fit-table__resize-handle')).toBeNul…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-fixed-resize.test.ts > FitTable 列宽调整 > 指针拖动实时更新列宽并发出 column-resize；最小宽度钳制；pointerup 结束拖拽
+TypeError: Cannot read properties of null (reading 'dispatchEvent')
+ ❯ pointer packages/ui/src/table/__tests__/table-fixed-resize.test.ts:31:10
+     29| }
+     30| function pointer(type: string, clientX: number, target: EventTarget = …
+     31|   target.dispatchEvent(new MouseEvent(type, { clientX, button: 0, bubb…
+       |          ^
+     32| }
+     33|
+ ❯ packages/ui/src/table/__tests__/table-fixed-resize.test.ts:184:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/12]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-fixed-resize.test.ts > FitTable 列宽调整 > 缺省最小宽度 48px：拖动到负值仍钳制在 48px
+TypeError: Cannot read properties of null (reading 'dispatchEvent')
+ ❯ pointer packages/ui/src/table/__tests__/table-fixed-resize.test.ts:31:10
+     29| }
+     30| function pointer(type: string, clientX: number, target: EventTarget = …
+     31|   target.dispatchEvent(new MouseEvent(type, { clientX, button: 0, bubb…
+       |          ^
+     32| }
+     33|
+ ❯ packages/ui/src/table/__tests__/table-fixed-resize.test.ts:222:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/12]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-fixed-resize.test.ts > FitTable 列宽调整 > 键盘 ArrowLeft/ArrowRight 调整列宽（步长 10px，钳制最小宽度，其他键忽略）
+TypeError: Cannot read properties of null (reading 'dispatchEvent')
+ ❯ packages/ui/src/table/__tests__/table-fixed-resize.test.ts:235:12
+    233|       '.fit-table__resize-handle',
+    234|     )!
+    235|     handle.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRig…
+       |            ^
+    236|     await h.rerender()
+    237|     expect(h.emitted()['column-resize']).toEqual([[{ key: 'name', widt…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/12]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-fixed-resize.test.ts > FitTable 列宽调整 > 拖动手柄不触发表头点击/排序；点击手柄不冒泡
+TypeError: Cannot read properties of null (reading 'click')
+ ❯ packages/ui/src/table/__tests__/table-fixed-resize.test.ts:265:12
+    263|       '.fit-table__resize-handle',
+    264|     )!
+    265|     handle.click()
+       |            ^
+    266|     await h.rerender()
+    267|     expect(h.emitted()['header-click']).toBeUndefined()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/12]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-fixed-resize.test.ts > FitTable 列宽调整 > 固定列调整宽度后后续固定列偏移同步更新
+AssertionError: expected '' to be '120px' // Object.is equality
+
+- Expected
++ Received
+
+- 120px
+
+ ❯ packages/ui/src/table/__tests__/table-fixed-resize.test.ts:281:51
+    279|     ]
+    280|     const h = mountVapor(FitTable, { props: { data, columns: cols, row…
+    281|     expect(headersOf(h.container)[1]!.style.left).toBe('120px')
+       |                                                   ^
+    282|     const handle = headersOf(h.container)[0]!.querySelector<HTMLElemen…
+    283|       '.fit-table__resize-handle',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/12]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-fixed-resize.test.ts > FitTable 列宽调整 > 拖拽中卸载组件会清理 window 监听器（后续 pointermove 不再发事件）
+TypeError: Cannot read properties of null (reading 'dispatchEvent')
+ ❯ pointer packages/ui/src/table/__tests__/table-fixed-resize.test.ts:31:10
+     29| }
+     30| function pointer(type: string, clientX: number, target: EventTarget = …
+     31|   target.dispatchEvent(new MouseEvent(type, { clientX, button: 0, bubb…
+       |          ^
+     32| }
+     33|
+ ❯ packages/ui/src/table/__tests__/table-fixed-resize.test.ts:298:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/12]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  12 failed (12)
+   Start at  16:10:08
+   Duration  1.93s (transform 625ms, setup 0ms, import 1.10s, tests 88ms, environment 585ms)
+

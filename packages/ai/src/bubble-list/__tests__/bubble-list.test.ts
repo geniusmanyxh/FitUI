@@ -3,6 +3,7 @@ import { nextTick, reactive } from 'vue'
 import { mountVapor } from '../../../../../internal/testing/src/mount'
 import type { FitAiMessage } from '../../types'
 import FitAiBubbleList from '../bubble-list.vue'
+import ExposeHost from './expose-host.vue'
 
 function msg(id: string, overrides: Partial<FitAiMessage> = {}): FitAiMessage {
   return { id, role: 'assistant', content: `消息 ${id}`, status: 'completed', ...overrides }
@@ -212,5 +213,29 @@ describe('FitAiBubbleList', () => {
     const removeSpy = vi.spyOn(log, 'removeEventListener')
     h.unmount()
     expect(removeSpy.mock.calls.some(([type]) => type === 'scroll')).toBe(true)
+  })
+})
+
+describe('FitAiBubbleList 边界补充（E02）', () => {
+  it('挂载后下一拍若已暂停跟随则不强制落底', async () => {
+    const h = mountVapor(FitAiBubbleList, { props: { items: [msg('a'), msg('b')] } })
+    const el = scroller(h.container)
+    const state = mockGeometry(el, 600, 200)
+    el.dispatchEvent(new Event('scroll'))
+    expect(h.emitted()['follow-change']).toEqual([[false]])
+    await nextTick()
+    expect(state.scrollTop).toBe(0)
+    h.unmount()
+  })
+
+  it('defineExpose：scrollToBottom 回底并恢复跟随', () => {
+    const h = mountVapor(ExposeHost)
+    const el = scroller(h.container)
+    const state = mockGeometry(el, 600, 200)
+    el.dispatchEvent(new Event('scroll'))
+    expect(state.scrollTop).toBe(0)
+    h.container.querySelector<HTMLButtonElement>('.scroll-trigger')!.click()
+    expect(state.scrollTop).toBe(400)
+    h.unmount()
   })
 })

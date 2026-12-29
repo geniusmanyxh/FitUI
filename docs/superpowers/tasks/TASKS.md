@@ -3,6 +3,12 @@
 状态流：BACKLOG → READY → IN_PROGRESS → SELF_TESTED → IN_REVIEW → APPROVED → MERGED → ACCEPTED；阻塞记 BLOCKED。
 任务卡详情：本目录 `<ID>.md`（派发时由 Lead 补基准 SHA/路径/端口）。范围依据计划第七/八/九/十二章。
 
+> **2026-12-27 状态纠正（U00）**：按 `docs/superpowers/reports/I06-final-acceptance.md` 与
+> `gate-logs/lead-final-verify2.log`（VERIFY_EXIT=0，unit995/package48/treeshake29/e2e2772/
+> visual59/a11y294）及 `fdc3f30` 合并入 `dev-vite8` 的证据，纠正历史任务状态：
+> C05/C06/C08 `READY`→`ACCEPTED`；C07/C09/C10/C11/D03/Q01/A01/A02/D04/A03/D05/Q02/Q03/Q04/R01
+> `BACKLOG`→`ACCEPTED`；I01-I06 `持续`→`ACCEPTED`。历史状态保留于 Git 历史（`625a4a4` 及更早）。
+
 | ID      | 标题                                                              | 分支                  | Worktree                 | 依赖                    | 阶段 | 状态     |
 | ------- | ----------------------------------------------------------------- | --------------------- | ------------------------ | ----------------------- | ---- | -------- |
 | I00     | 阶段0：骨架/版本/验证/规范/任务卡                                 | fit2/integration      | .worktrees/integration   | —                       | 0    | ACCEPTED |
@@ -15,28 +21,95 @@
 | C02     | Tag/Badge/Avatar/Progress                                         | fit2/c02-display      | .worktrees/c02（已回收） | C01                     | 3A   | ACCEPTED |
 | C03     | Card/Empty/Skeleton/Result                                        | fit2/c03-content      | .worktrees/c03（已回收） | C01                     | 3A   | ACCEPTED |
 | C04     | Checkbox/Radio/Switch/Form                                        | fit2/c04-form         | .worktrees/c04（已回收） | C01                     | 3A   | ACCEPTED |
-| C05     | Input/InputNumber/Textarea                                        | fit2/c05-input        | .worktrees/c05           | C04(表单上下文)         | 3B   | READY    |
-| C06     | Dialog/Drawer/Loading + 公共浮层管理                              | fit2/c06-overlay      | .worktrees/c06           | C01                     | 3B   | READY    |
-| C08     | Alert/Message/Notification                                        | fit2/c08-feedback     | .worktrees/c08           | C01（浮层联调依赖 C06） | 3B   | READY    |
-| C07     | Tooltip/Popover/Dropdown                                          | fit2/c07-popup        | .worktrees/c07           | C06(浮层接口)           | 4A   | BACKLOG  |
-| C09     | Table/Pagination                                                  | fit2/c09-table        | .worktrees/c09           | C01                     | 4A   | BACKLOG  |
-| C10     | Menu/Tabs/Breadcrumb                                              | fit2/c10-nav          | .worktrees/c10           | C01                     | 4A   | BACKLOG  |
-| C11     | Select/CodeBlock                                                  | fit2/c11-select       | .worktrees/c11           | C06,C05,C07             | 4B   | BACKLOG  |
-| D03     | 基础组件文档总览/搜索/API 检查                                    | fit2/d03-docs-core    | .worktrees/d03           | C02-C10,D01,D02         | 4B   | BACKLOG  |
-| Q01     | 基础组件全量 E2E 与迁移对照矩阵                                   | fit2/q01-e2e          | .worktrees/q01           | C02-C11                 | 4B   | BACKLOG  |
-| A01     | FitAiMarkdown/FitAiBubble                                         | fit2/a01-markdown     | .worktrees/a01           | 阶段4验收               | 5A   | BACKLOG  |
-| A02     | FitAiSender/FitAiPrompts                                          | fit2/a02-sender       | .worktrees/a02           | 阶段4验收               | 5A   | BACKLOG  |
-| D04     | AI 独立文档区与聊天示例框架                                       | fit2/d04-docs-ai      | .worktrees/d04           | D01,D02                 | 5A   | BACKLOG  |
-| A03     | FitAiBubbleList/FitAiChat                                         | fit2/a03-chat         | .worktrees/a03           | A01,A02                 | 5B   | BACKLOG  |
-| D05     | 在线主题编辑器                                                    | fit2/d05-theme-editor | .worktrees/d05           | P02,D02                 | 5B   | BACKLOG  |
-| Q02     | AI 交互/流式/Markdown 测试                                        | fit2/q02-ai-test      | .worktrees/q02           | A01-A03                 | 5B   | BACKLOG  |
-| Q03     | 性能基准/构建体积/Tree Shaking                                    | fit2/q03-perf         | .worktrees/q03           | 阶段5验收               | 6    | BACKLOG  |
-| Q04     | 无障碍/视觉回归/移动端                                            | fit2/q04-quality      | .worktrees/q04           | 阶段5验收               | 6    | BACKLOG  |
-| R01     | 迁移指南/发布说明/Changesets                                      | fit2/r01-release      | .worktrees/r01           | Q01                     | 6    | BACKLOG  |
-| I01-I06 | Lead：调度/公共配置/评审/集成/最终切换与候选包                    | fit2/integration      | .worktrees/integration   | 各阶段                  | 0-6  | 持续     |
+| C05     | Input/InputNumber/Textarea                                        | fit2/c05-input        | .worktrees/c05（已回收） | C04(表单上下文)         | 3B   | ACCEPTED |
+| C06     | Dialog/Drawer/Loading + 公共浮层管理                              | fit2/c06-overlay      | .worktrees/c06（已回收） | C01                     | 3B   | ACCEPTED |
+| C08     | Alert/Message/Notification                                        | fit2/c08-feedback     | .worktrees/c08（已回收） | C01（浮层联调依赖 C06） | 3B   | ACCEPTED |
+| C07     | Tooltip/Popover/Dropdown                                          | fit2/c07-popup        | .worktrees/c07（已回收） | C06(浮层接口)           | 4A   | ACCEPTED |
+| C09     | Table/Pagination                                                  | fit2/c09-table        | .worktrees/c09（已回收） | C01                     | 4A   | ACCEPTED |
+| C10     | Menu/Tabs/Breadcrumb                                              | fit2/c10-nav          | .worktrees/c10（已回收） | C01                     | 4A   | ACCEPTED |
+| C11     | Select/CodeBlock                                                  | fit2/c11-select       | .worktrees/c11（已回收） | C06,C05,C07             | 4B   | ACCEPTED |
+| D03     | 基础组件文档总览/搜索/API 检查                                    | fit2/d03-docs-core    | .worktrees/d03（已回收） | C02-C10,D01,D02         | 4B   | ACCEPTED |
+| Q01     | 基础组件全量 E2E 与迁移对照矩阵                                   | fit2/q01-e2e          | .worktrees/q01（已回收） | C02-C11                 | 4B   | ACCEPTED |
+| A01     | FitAiMarkdown/FitAiBubble                                         | fit2/a01-markdown     | .worktrees/a01（已回收） | 阶段4验收               | 5A   | ACCEPTED |
+| A02     | FitAiSender/FitAiPrompts                                          | fit2/a02-sender       | .worktrees/a02（已回收） | 阶段4验收               | 5A   | ACCEPTED |
+| D04     | AI 独立文档区与聊天示例框架                                       | fit2/d04-docs-ai      | .worktrees/d04（已回收） | D01,D02                 | 5A   | ACCEPTED |
+| A03     | FitAiBubbleList/FitAiChat                                         | fit2/a03-chat         | .worktrees/a03（已回收） | A01,A02                 | 5B   | ACCEPTED |
+| D05     | 在线主题编辑器                                                    | fit2/d05-theme-editor | .worktrees/d05（已回收） | P02,D02                 | 5B   | ACCEPTED |
+| Q02     | AI 交互/流式/Markdown 测试                                        | fit2/q02-ai-test      | .worktrees/q02（已回收） | A01-A03                 | 5B   | ACCEPTED |
+| Q03     | 性能基准/构建体积/Tree Shaking                                    | fit2/q03-perf         | .worktrees/q03（已回收） | 阶段5验收               | 6    | ACCEPTED |
+| Q04     | 无障碍/视觉回归/移动端                                            | fit2/q04-quality      | .worktrees/q04（已回收） | 阶段5验收               | 6    | ACCEPTED |
+| R01     | 迁移指南/发布说明/Changesets                                      | fit2/r01-release      | .worktrees/r01（已回收） | Q01                     | 6    | ACCEPTED |
+| I01-I06 | Lead：调度/公共配置/评审/集成/最终切换与候选包                    | fit2/integration      | .worktrees/integration   | 各阶段                  | 0-6  | ACCEPTED |
+
+## Alpha.2 升级任务（2026-12-27 起）
+
+| ID  | 标题                              | 分支                 | Worktree                 | 依赖            | 阶段    | 状态        |
+| --- | --------------------------------- | -------------------- | ------------------------ | --------------- | ------- | ----------- |
+| U00 | 建立升级基线及任务管理            | fit2/u00-integration | .worktrees/integration   | —               | Alpha.2 | ACCEPTED    |
+| U01 | 修复发布包 TypeScript 声明        | fit2/u01-public-types | .worktrees/u01          | U00             | Alpha.2 | ACCEPTED    |
+| U02 | 修复按需样式与依赖关系            | fit2/u02-style-deps  | .worktrees/u02           | U01             | Alpha.2 | ACCEPTED    |
+| U03 | 修复文档示例复制与文档质量检查    | fit2/u03-doc-examples | .worktrees/u03          | U01、U02        | Alpha.2 | ACCEPTED    |
+| U04 | 修复 FitTable 核心状态管理        | fit2/u04-table-state | .worktrees/u04           | U00             | Alpha.2 | ACCEPTED    |
+| U05 | 建立真实发布包消费验收体系        | fit2/u05-consumer    | .worktrees/u05           | U01～U04        | Alpha.2 | ACCEPTED    |
+
+## Alpha.3 工程体系升级任务（2026-12-27 起）
+
+契约：`docs/superpowers/decisions/ADR-008-alpha3-engineering-contracts.md`；集成分支 `fit2/e00-integration`（从 Alpha.2 验收 tip `157ac0d` 创建）。
+
+| ID  | 标题             | 分支                  | Worktree               | 依赖     | 阶段    | 状态    |
+| --- | ---------------- | --------------------- | ---------------------- | -------- | ------- | ------- |
+| E01 | 优化 CI 持续集成 | fit2/e01-ci           | .worktrees/e01         | —        | Alpha.3 | ACCEPTED |
+| E02 | 提高测试覆盖质量 | fit2/e02-coverage     | .worktrees/e02         | E01      | Alpha.3 | ACCEPTED |
+| E03 | 性能基准制度化   | fit2/e03-perf         | .worktrees/e03         | E01      | Alpha.3 | ACCEPTED |
+| E04 | 国际化体系       | fit2/e04-i18n         | .worktrees/e04         | E02、E03 | Alpha.3 | ACCEPTED |
+| E05 | 设计系统完善     | fit2/e05-design-system | .worktrees/e05        | E04      | Alpha.3 | ACCEPTED |
+
+Alpha.3 按负责人方案采用串行顺序：E01 → E02 → E03 → E04 → E05（设备 worker 单线程；E04/E05 同改组件源码与样式，串行避免冲突）。
+端口分配：E01 5134/5386/5396、E02 5135/5387/5397、E03 5136/5388/5398、E04 5137/5389/5399（docs 5358）、E05 5138/5390/5400（docs 5359）。
+
+阶段验收：`reports/alpha3-acceptance.md`（2026-12-28 通过；集成 tip `f2cde56`；E01–E05 全部 ACCEPTED）。
+
+## Beta.1 基础组件能力补齐任务（2026-12-28 起）
+
+契约：`docs/superpowers/decisions/ADR-009-beta1-component-contracts.md`；集成分支 `fit2/b00-integration`（从 Alpha.3 验收 tip `659af09` 创建）。
+
+| ID  | 标题 | 分支 | Worktree | 依赖 | 阶段 | 状态 |
+| --- | --- | --- | --- | --- | --- | --- |
+| B01 | FitDatePicker 日期选择器 | fit2/b01-date-picker | .worktrees/b01 | — | Beta.1 | ACCEPTED |
+| B02 | FitDateRangePicker 日期区间选择器 | fit2/b02-date-range-picker | .worktrees/b02 | B01 | Beta.1 | ACCEPTED |
+| B03 | FitTimePicker 时间选择器 | fit2/b03-time-picker | .worktrees/b03 | B01、B02 | Beta.1 | ACCEPTED |
+| B04 | FitUpload 上传 | fit2/b04-upload | .worktrees/b04 | B03 | Beta.1 | ACCEPTED |
+| B05 | FitSpace 间距 | fit2/b05-space | .worktrees/b05 | B04 | Beta.1 | ACCEPTED |
+| B06 | FitGrid / FitGridItem 栅格 | fit2/b06-grid | .worktrees/b06 | B05 | Beta.1 | ACCEPTED |
+| B07 | FitTree 树形控件 | fit2/b07-tree | .worktrees/b07 | Beta.2 C15 | Beta.1 | BACKLOG |
+| B08 | FitTreeSelect 树形选择 | fit2/b08-tree-select | .worktrees/b08 | Beta.2 C15 | Beta.1 | BACKLOG |
+| B09 | FitCascader 级联选择 | fit2/b09-cascader | .worktrees/b09 | Beta.2 C15 | Beta.1 | BACKLOG |
+| B10 | FitLayout 布局 | fit2/b10-layout | .worktrees/b10 | Beta.2 C15 | Beta.1 | BACKLOG |
+
+Beta.1 按负责人方案采用串行顺序：B01 → B02 → B03 → B04 → B05 → B06（设备 worker 单线程；B01–B03 共享日期/时间工具与弹层模式，串行避免冲突）。B07–B10（P2）待 Beta.2 C15 订单管理参考应用需求验证后另行派发。
+端口分配：B01 5139/5401/5411（docs 5379）、B02 5140/5402/5412（docs 5380）、B03 5141/5403/5413（docs 5381）、B04 5142/5404/5414（docs 5382）、B05 5143/5405/5415（docs 5383）、B06 5144/5406/5416（docs 5384）；B07–B10 待分配。
+
+阶段验收：`reports/beta1-acceptance.md`（2026-12-28 通过；集成 tip `7719cae`；B01–B06 全部 ACCEPTED；B07–B10 保持 BACKLOG）。
 
 批次并行规则：同一批次 ≤3 开发智能体；评审智能体占名额；依赖未满足不派发。
-每批次集成后 Lead 跑 `pnpm verify` + 受影响模块测试；阶段门槛见计划第十二章。
+Alpha.2 按负责人方案采用串行顺序：U00 → U01 → U02 → U03 → U04 → U05。
+每批次集成后 Lead 跑 `pnpm verify` + 受影响模块测试；阶段门槛见计划第十二章与 ADR-007 §5。
+
+## Beta.2 企业级核心组件增强任务（2026-12-28 起）
+
+契约：`docs/superpowers/decisions/ADR-010-beta2-enterprise-contracts.md`；集成分支 `fit2/c00-integration`（从 Beta.1 验收 tip `bcdbf71` 创建）。
+
+| ID  | 标题 | 分支 | Worktree | 依赖 | 阶段 | 状态 |
+| --- | --- | --- | --- | --- | --- | --- |
+| C12 | FitTable 企业级能力升级 | fit2/c12-table | .worktrees/c12 | — | Beta.2 | ACCEPTED |
+| C13 | FitForm 表单能力增强 | fit2/c13-form | .worktrees/c13 | C12 | Beta.2 | ACCEPTED |
+| C14 | FitSelect 增强 | fit2/c14-select | .worktrees/c14 | C13 | Beta.2 | ACCEPTED |
+| C15 | 订单管理参考应用 | fit2/c15-admin-example | .worktrees/c15 | C12、C13、C14 | Beta.2 | ACCEPTED |
+| C16 | Beta.2 性能回归修复（FitTable 渲染 / FitForm 校验 / FitSelect 键盘导航） | fit2/c16-perf-fix | .worktrees/c16 | C12、C13、C14 | Beta.2 | ACCEPTED |
+
+Beta.2 按负责人方案采用串行顺序：C12 → C13 → C14 → C15（设备 worker 单线程；C12/C13/C14 同改 `packages/ui/src`，C15 依赖 C12–C14 能力）。C16 为阶段验收发现的性能回归修复（C12/C13/C14 默认路径）；C13 另有全量 e2e 暴露的文档搜索词与 Drawer 滚动测试修复（`bd2b1d7` 合并）。Beta.2 阶段验收通过：`reports/beta2-acceptance.md`。
+端口分配：C12 5145/5407/5417（docs 5386）、C13 5146/5408/5418（docs 5387）、C14 5147/5409/5419（docs 5388）、C15 5148/5410/5420（docs 5389）。
+B07–B10（Beta.1 P2，BACKLOG）在 C15 订单管理参考应用需求验证后评估：订单应用不依赖树形/级联/布局组件，默认保持 BACKLOG，由负责人决定是否另起批次。
 
 ## 交付报告归档
 

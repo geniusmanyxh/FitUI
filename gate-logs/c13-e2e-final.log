@@ -1,0 +1,37 @@
+[WebServer] (node:21232) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:24624) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:33552) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:5540) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] docs 构建完成，用时 4.7s
+(node:46892) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+Running 16 tests using 1 worker
+
+(node:26856) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium-desktop-1440] › ..\..\tests\e2e\components\c13.spec.ts:6:1 › Form 嵌套字段路径：校验、错误提示与重置 (1.9s)
+  ok  2 [chromium-desktop-1440] › ..\..\tests\e2e\components\c13.spec.ts:35:1 › Form 数组字段：动态增删、数组整体规则与子项规则并存 (719ms)
+  ok  3 [chromium-desktop-1440] › ..\..\tests\e2e\components\c13.spec.ts:82:1 › Form 动态规则：条件规则与 required 星号同步 (478ms)
+  ok  4 [chromium-desktop-1440] › ..\..\tests\e2e\components\c13.spec.ts:113:1 › Form 关联校验：dependencies 自动重校验与 validator 上下文 (301ms)
+  ok  5 [chromium-desktop-1440] › ..\..\tests\e2e\components\c13.spec.ts:137:1 › Form 异步竞态：慢速旧校验结果不覆盖最新输入 (2.3s)
+  ok  6 [chromium-desktop-1440] › ..\..\tests\e2e\components\c13.spec.ts:162:1 › Form 在 Dialog 内：校验失败定位首个错误字段、关闭后重置 (1.1s)
+  ok  7 [chromium-desktop-1440] › ..\..\tests\e2e\components\c13.spec.ts:194:1 › Form 在 Drawer 内：校验失败定位首个错误字段、关闭后重置 (665ms)
+  ok  8 [chromium-desktop-1440] › ..\..\tests\e2e\components\c13.spec.ts:222:1 › Form readonly 上下文：传导到控件并可切换 (585ms)
+(node:34204) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  9 [chromium-mobile-390] › ..\..\tests\e2e\components\c13.spec.ts:6:1 › Form 嵌套字段路径：校验、错误提示与重置 (766ms)
+  ok 10 [chromium-mobile-390] › ..\..\tests\e2e\components\c13.spec.ts:35:1 › Form 数组字段：动态增删、数组整体规则与子项规则并存 (685ms)
+  ok 11 [chromium-mobile-390] › ..\..\tests\e2e\components\c13.spec.ts:82:1 › Form 动态规则：条件规则与 required 星号同步 (456ms)
+  ok 12 [chromium-mobile-390] › ..\..\tests\e2e\components\c13.spec.ts:113:1 › Form 关联校验：dependencies 自动重校验与 validator 上下文 (297ms)
+  ok 13 [chromium-mobile-390] › ..\..\tests\e2e\components\c13.spec.ts:137:1 › Form 异步竞态：慢速旧校验结果不覆盖最新输入 (2.3s)
+  ok 14 [chromium-mobile-390] › ..\..\tests\e2e\components\c13.spec.ts:162:1 › Form 在 Dialog 内：校验失败定位首个错误字段、关闭后重置 (997ms)
+  ok 15 [chromium-mobile-390] › ..\..\tests\e2e\components\c13.spec.ts:194:1 › Form 在 Drawer 内：校验失败定位首个错误字段、关闭后重置 (625ms)
+  ok 16 [chromium-mobile-390] › ..\..\tests\e2e\components\c13.spec.ts:222:1 › Form readonly 上下文：传导到控件并可切换 (504ms)
+
+  16 passed (24.5s)
+EXIT:0

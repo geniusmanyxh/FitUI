@@ -15,7 +15,8 @@
 
 ```vue
 <script setup lang="ts" vapor>
-import { FitConfigProvider, FitNotificationHost, useNotification } from '@geniusmanyxh/fit-ui'
+import { FitConfigProvider } from '@geniusmanyxh/fit-ui/config-provider'
+import { FitNotificationHost, useNotification } from '@geniusmanyxh/fit-ui/notification'
 
 const { notification } = useNotification()
 </script>
@@ -49,10 +50,19 @@ const { notification } = useNotification()
 ## 安装及导入
 
 ```ts
-import { FitNotification, FitNotificationHost, useNotification } from '@geniusmanyxh/fit-ui'
+import {
+  FitNotification,
+  FitNotificationHost,
+  useNotification,
+} from '@geniusmanyxh/fit-ui/notification'
 ```
 
-样式随组件按需自动注入；全量引入时使用 `import '@geniusmanyxh/fit-ui/style'`。
+子路径入口自动加载公共主题、自身及依赖组件样式；全量引入时使用根入口并显式引入全量样式：
+
+```ts
+import { FitNotification, FitNotificationHost, useNotification } from '@geniusmanyxh/fit-ui'
+import '@geniusmanyxh/fit-ui/style'
+```
 
 ## 基础用法
 
@@ -60,12 +70,9 @@ import { FitNotification, FitNotificationHost, useNotification } from '@geniusma
 
 ```vue
 <script setup lang="ts" vapor>
-import {
-  FitButton,
-  FitConfigProvider,
-  FitNotificationHost,
-  useNotification,
-} from '@geniusmanyxh/fit-ui'
+import { FitButton } from '@geniusmanyxh/fit-ui/button'
+import { FitConfigProvider } from '@geniusmanyxh/fit-ui/config-provider'
+import { FitNotificationHost, useNotification } from '@geniusmanyxh/fit-ui/notification'
 
 const { notification, success, closeAll } = useNotification()
 </script>
@@ -176,8 +183,8 @@ import {
 
 - 四象限容器**恒渲染**并带 `aria-live="polite"`（persistent live region）：
   live region 先于内容存在，读屏才能可靠播报插入的通知。
-- 关闭按钮带 `aria-label="关闭通知"` 与 `:focus-visible` 焦点环；
-  状态图标为装饰性 SVG（`aria-hidden="true"`）。
+- 关闭按钮 `aria-label` 取语言字典（zh-CN「关闭通知」/ en-US `Close notification`）与
+  `:focus-visible` 焦点环；状态图标为装饰性 SVG（`aria-hidden="true"`）。
 - 计数徽标为状态色底 + elevated 前景，明暗两套对比度均 ≥5:1。
 - 入场动画尊重 `prefers-reduced-motion: reduce`（直接禁用动画）。
 

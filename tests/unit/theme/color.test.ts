@@ -68,3 +68,22 @@ describe('theme：自定义品牌色派生 hover/active/on-primary', () => {
     expect(dark.onPrimary).toBe('#ffffff')
   })
 })
+
+describe('derivePrimaryPalette HSL 分支补充（E02）', () => {
+  it('红/绿/蓝主色与 g<b 环绕均派生合法 hex', () => {
+    for (const color of ['#ff0000', '#ff0080', '#00ff00', '#0000ff']) {
+      const light = derivePrimaryPalette(color, 'light')
+      const dark = derivePrimaryPalette(color, 'dark')
+      for (const value of [light.hover, light.active, dark.hover, dark.active]) {
+        expect(value).toMatch(/^#[0-9a-f]{6}$/)
+      }
+      expect(contrastRatio(light.primary, light.onPrimary)).toBeGreaterThanOrEqual(4.5)
+    }
+  })
+
+  it('中间亮度品牌色两候选均不足 4.5:1 时退回纯黑前景', () => {
+    const p = derivePrimaryPalette('#777777', 'light')
+    expect(p.onPrimary).toBe('#000000')
+    expect(contrastRatio(p.primary, p.onPrimary)).toBeGreaterThanOrEqual(4.5)
+  })
+})

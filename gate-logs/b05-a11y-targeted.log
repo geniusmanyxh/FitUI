@@ -1,0 +1,24 @@
+[WebServer] (node:10116) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:12744) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:20320) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:29088) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] 未选中 e2e 项目，跳过 docs 构建
+
+Running 8 tests using 1 worker
+
+(node:44184) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [a11y-chromium] › ..\..\tests\accessibility\components\b05.spec.ts:17:5 › space/basic light 无 serious/critical 无障碍违规 (1.8s)
+  ok 2 [a11y-chromium] › ..\..\tests\accessibility\components\b05.spec.ts:17:5 › space/features light 无 serious/critical 无障碍违规 (502ms)
+  ok 3 [a11y-chromium] › ..\..\tests\accessibility\components\b05.spec.ts:17:5 › space/states light 无 serious/critical 无障碍违规 (477ms)
+  ok 4 [a11y-chromium] › ..\..\tests\accessibility\components\b05.spec.ts:17:5 › space/basic dark 无 serious/critical 无障碍违规 (404ms)
+  ok 5 [a11y-chromium] › ..\..\tests\accessibility\components\b05.spec.ts:17:5 › space/features dark 无 serious/critical 无障碍违规 (472ms)
+  ok 6 [a11y-chromium] › ..\..\tests\accessibility\components\b05.spec.ts:17:5 › space/states dark 无 serious/critical 无障碍违规 (439ms)
+  ok 7 [a11y-chromium] › ..\..\tests\accessibility\components\b05.spec.ts:27:5 › 动态交互态 › Space 条件渲染隐藏中间项 light 无障碍违规为零 (453ms)
+  ok 8 [a11y-chromium] › ..\..\tests\accessibility\components\b05.spec.ts:27:5 › 动态交互态 › Space 条件渲染隐藏中间项 dark 无障碍违规为零 (449ms)
+
+  8 passed (9.1s)

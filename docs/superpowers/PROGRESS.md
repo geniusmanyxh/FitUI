@@ -1,6 +1,67 @@
 # PROGRESS — FitUI 2.0 开发进度（Lead 维护）
 
-## 当前阶段
+## 当前阶段（Beta.2 企业级核心组件增强，2026-12-28 起）
+
+**Beta.2 启动（C12–C15 串行）**：按负责人方案第六章（归档 `docs/superpowers/plans/fitui-2.0-upgrade-plan.md`），
+负责人指示「下一步 Beta.2」后从 Beta.1 验收 tip `bcdbf71` 创建集成分支 `fit2/c00-integration`（worktree `.worktrees/integration`）。
+契约 `docs/superpowers/decisions/ADR-010-beta2-enterprise-contracts.md`；任务卡 `tasks/C12.md`–`C15.md`；
+端口 C12 5145/5407/5417（docs 5386）、C13 5146/5408/5418（docs 5387）、C14 5147/5409/5419（docs 5388）、C15 5148/5410/5420（docs 5389）。
+串行顺序 C12（FitTable 企业级能力升级）→ C13（FitForm 表单能力增强）→ C14（FitSelect 增强）→ C15（订单管理参考应用 `apps/admin-example/`）。
+B07–B10（FitTree/FitTreeSelect/FitCascader/FitLayout，P2）保持 BACKLOG，待 C15 需求验证后由负责人决定是否另起批次。
+C12 完成并合并：`fit2/c12-table`（603027e，报告 4fa69d1）→ `--no-ff` 合并 `791e875` → 评审 `reports/C12-review.md` ACCEPTED（Lead 复跑 `gate-logs/c12-lead-verify.log` 15 项全绿：lint/format/typecheck/unit 108 文件 1708 用例/coverage 98.78-94.51-99.14-99.74 + 公共工具 100%/build/package 93/treeshake 37/consumer 35/docs 构建+API 41 组件 0 差异+覆盖 35/35/定向 e2e 16/visual 128/a11y 385；10000 行虚拟滚动 22.5–23.2ms/216 节点 vs 普通 1591.5–1627.2ms/140032 节点）。集成 tip = `791e875`。C13 完成并合并：`fit2/c13-form`（832e89d，报告 620e0ed）→ `--no-ff` 合并 `97e6767` → 评审 `reports/C13-review.md` ACCEPTED（Lead 复跑 `gate-logs/c13-lead-verify.log`：lint/format/typecheck/unit 116 文件 1758 用例/coverage 98.52-94.29-99.16-99.56 + 公共工具 100%/build/package 93/treeshake 37/consumer 35/docs 构建+API 41 组件 0 差异+覆盖 35/35/定向 e2e 16/visual 144 全绿；全量 a11y 409 passed / 2 failed 为既有 q04-core avatar/fallback 外部 URL 超时环境抖动，C13 定向 a11y 26 passed）。集成 tip = `97e6767`。C14 完成并合并：`fit2/c14-select`（ba83332，报告 a8394b4）→ `--no-ff` 合并 `949cab3` → 评审 `reports/C14-review.md` ACCEPTED（Lead 复跑 `gate-logs/c14-lead-verify.log`：lint/format/typecheck/unit 120 文件 1814 用例/coverage 98.54-94.32-99.18-99.58 + 公共工具 100%/build/package 93/treeshake 37/consumer 35/docs 构建+API 41 组件 0 差异+覆盖 35/35/定向 e2e 10/visual 154 全绿；全量 a11y 430 passed / 2 failed 为既有 q04-core avatar/fallback 外部 URL 超时环境抖动，C14 定向 a11y 21 passed）。集成 tip = `949cab3`。C15 完成并合并：`fit2/c15-admin-example`（f64954e，报告 0e1302a）→ `--no-ff` 合并 `04ffaf8` → 评审 `reports/C15-review.md` ACCEPTED（Lead 复跑 `gate-logs/c15-lead-verify.log`：install-frozen/lint/format/typecheck/应用严格 tsconfig/admin-example 构建/unit 123 文件 1853 用例/coverage 98.54-94.32-99.18-99.58 + 公共工具 100%/build/package 93/treeshake 37/consumer 35（含 tarball 独立消费）/docs 构建+API 41 组件 0 差异+覆盖 35/35/定向 e2e 52（13 场景 × 4 视口）/既有回归 e2e 32/visual 157 全绿；全量 a11y 438 passed / 2 failed 为既有 q04-core avatar/fallback 外部 URL 超时环境问题，定向 q04-core 复跑同为 2 failed / 57 passed，C15 定向 a11y 8 passed）。集成 tip = `04ffaf8`。Beta.2 全部任务完成，进入阶段验收。阶段验收性能门禁失败：`gate-logs/beta2-perf.log` 两次运行均稳定失败（table-render 83.2ms vs 基线 68.5ms +21.5%；table-large-render-1000/5000/10000 归一化 +113%/+114%/+123%；select-keyboard-1000/10000 +85%/+79%；form-validate-100 +492%），同机器同时段 Beta.1 tip `bcdbf71` 对照运行 40/40 + 3/3 全绿，确认为 C12/C13/C14 引入的真实回归。已建任务卡 `tasks/C16.md` 并派发 C16（`fit2/c16-perf-fix`，worktree `.worktrees/c16`，FITU-26）修复。C16 完成并合并（三轮评审：rAF → `setTimeout(0)` → 放宽既有 `form-overlay.test.ts` 两处焦点断言为 `vi.waitFor` 等待）：tip `cc7479a` → `--no-ff` 合并 `121ba17` → 评审 `reports/C16-review.md` ACCEPTED（Lead 复跑 `gate-logs/c16-lead-verify3*.log`：test-perf 40/40（table-render 34.2ms）、scenarios 3/3（20 场景基线内）、unit 126 文件 1868 用例连续 3 次、coverage 98.37-94.17-98.93-99.51、package 93、treeshake 37、consumer 35、check:api 41/0/0、check:coverage 35/35、visual 157、定向 e2e 64 + 52、定向 a11y 79 全绿；全量 a11y 438 passed / 2 failed 为既有 q04-core 环境问题）。集成 tip = `121ba17`。Beta.2 阶段验收（`.worktrees/integration`）：A 部分 verify 非浏览器 12 步 + perf 40/40（table-render 35.2ms）+ scenarios 3/3（20 场景基线内）+ coverage 98.37-94.17-98.93-99.51 + consumer 35 + check:api 41/0/0 + check:coverage 35/35 全绿；B 部分 visual 157 全绿、a11y 438 passed / 2 failed（既有 q04-core 环境问题）；C 部分全量 Chromium e2e 首轮 1271 passed / 13 failed / 36 skipped，13 项失败为 C13 引入的文档搜索词“单独”（form.md，12 项）+ `c13.spec.ts` Drawer 滚动在 tablet-768（1 项），已由 FITU-23 修复（`bbd7df7`）合并 `bd2b1d7`，复跑 c13 4 视口 32 passed + docs 4 视口 72 passed（`gate-logs/beta2-acceptance-c2.log`）→ 全量口径 1284 passed / 36 skipped / 0 failed。阶段验收通过：`reports/beta2-acceptance.md`。禁推送禁发布禁部署；交付停留本地 `fit2/c00-integration`。
+
+## Beta.1 基础组件能力补齐（2026-12-28，已完成）
+
+**Beta.1 启动（B01–B06 串行；B07–B10 BACKLOG）**：按负责人方案第五章（归档 `docs/superpowers/plans/fitui-2.0-upgrade-plan.md`），
+负责人回复「启动」后从 Alpha.3 验收 tip `659af09` 创建集成分支 `fit2/b00-integration`（worktree `.worktrees/integration`）。
+契约 `docs/superpowers/decisions/ADR-009-beta1-component-contracts.md`；任务卡 `tasks/B01.md`–`B10.md`；
+端口 B01 5139/5401/5411（docs 5379）、B02 5140/5402/5412（docs 5380）、B03 5141/5403/5413（docs 5381）、
+B04 5142/5404/5414（docs 5382）、B05 5143/5405/5415（docs 5383）、B06 5144/5406/5416（docs 5384）。
+串行顺序 B01（FitDatePicker）→ B02（FitDateRangePicker）→ B03（FitTimePicker）→ B04（FitUpload）→ B05（FitSpace）→ B06（FitGrid/FitGridItem）；
+B07–B10（FitTree/FitTreeSelect/FitCascader/FitLayout，P2）待 Beta.2 C15 订单管理参考应用需求验证后派发。
+B01 完成并合并：`fit2/b01-date-picker`（64fbec8，报告 28fb9d2）→ `--no-ff` 合并 `d6d22ac` → 评审 `reports/B01-review.md` ACCEPTED（Lead 复跑 `gate-logs/b01-lead-verify.log` 15 项全绿：lint/format/typecheck/unit 97 文件 1399 用例/coverage 99.1-95.25-99.28-99.79 + 公共工具 100%/build/package 93/treeshake 37/consumer 35/docs 构建+API 36 组件 0 差异+覆盖 35/35/定向 e2e 16/visual 98/a11y 311）。集成 tip = `d6d22ac`。B02 完成并合并：`fit2/b02-date-range-picker`（793b54d，报告 9a243f8）→ `--no-ff` 合并 `5e9f2af` → 评审 `reports/B02-review.md` ACCEPTED（Lead 复跑 `gate-logs/b02-lead-verify.log` 15 项全绿：lint/format/typecheck/unit 98 文件 1468 用例/coverage 98.94-94.8-99.07-99.75 + 公共工具 100%/build/package 93/treeshake 37/consumer 35/docs 构建+API 37 组件 0 差异+覆盖 35/35/定向 e2e 16/visual 102/a11y 324）。集成 tip = `5e9f2af`。B03 完成并合并：`fit2/b03-time-picker`（6316d22，报告 8d9d43d）→ `--no-ff` 合并 `7bdddca` → 评审 `reports/B03-review.md` ACCEPTED（Lead 复跑 `gate-logs/b03-lead-verify.log` 15 项全绿：lint/format/typecheck/unit 100 文件 1541 用例/coverage 98.76-94.58-99.03-99.71 + 公共工具 100%/build/package 93/treeshake 37/consumer 35/docs 构建+API 38 组件 0 差异+覆盖 35/35/定向 e2e 14/visual 106/a11y 335）。集成 tip = `7bdddca`。B04 完成并合并：`fit2/b04-upload`（8dbe50e，报告 07a219b）→ `--no-ff` 合并 `5a26105` → 评审 `reports/B04-review.md` ACCEPTED（Lead 复跑 `gate-logs/b04-lead-verify.log` 15 项全绿：lint/format/typecheck/unit 101 文件 1593 用例/coverage 98.68-94.46-99.07-99.73 + 公共工具 100%/build/package 93/treeshake 37/consumer 35/docs 构建+API 39 组件 0 差异+覆盖 35/35/定向 e2e 10/visual 108/a11y 345）。集成 tip = `5a26105`。B05 完成并合并：`fit2/b05-space`（428beaf，报告 29f3060）→ `--no-ff` 合并 `c8c51d0` → 评审 `reports/B05-review.md` ACCEPTED（Lead 复跑 `gate-logs/b05-lead-verify.log` 15 项全绿：lint/format/typecheck/unit 102 文件 1616 用例/coverage 98.69-94.52-99.08-99.73 + 公共工具 100%/build/package 93/treeshake 37/consumer 35/docs 构建+API 40 组件 0 差异+覆盖 35/35/定向 e2e 10/visual 110/a11y 353）。集成 tip = `c8c51d0`。B06 完成并合并：`fit2/b06-grid`（cb465ca，报告 74a82af）→ `--no-ff` 合并 `3e4deb5` → 评审 `reports/B06-review.md` ACCEPTED（Lead 复跑 `gate-logs/b06-lead-verify.log` 15 项全绿：lint/format/typecheck/unit 103 文件 1639 用例/coverage 98.7-94.6-99.08-99.73 + 公共工具 100%/build/package 93/treeshake 37/consumer 35/docs 构建+API 41 组件 0 差异+覆盖 35/35/定向 e2e 10/visual 112/a11y 361）。集成 tip = `3e4deb5`。
+Beta.1 阶段验收通过（2026-12-28）：`reports/beta1-acceptance.md`；集成 tip = `7719cae`；阶段门禁 `gate-logs/beta1-acceptance.log`：verify 非浏览器 11 步 PASS（unit 103 文件 1639 用例/package 93/treeshake 37）、coverage 98.7-94.6-99.08-99.73 + 公共工具 100%、consumer 35、docs 41/0/0、visual 112、a11y 361、Chromium 4 视口 e2e 1148 passed / 36 skipped / 0 failed；`test:perf` 与 `test:perf:scenarios` 首轮高负载失败（对照因子 3.31–3.61），空闲复跑 PASS（`gate-logs/beta1-perf-rerun.log`：perf 40 用例 8 场景全低于基线；scenarios 3 用例 20 场景）。未执行：Firefox/WebKit、12 项目全量 e2e、verify:release。B07–B10（P2）保持 BACKLOG，待 Beta.2 C15 需求验证后派发。禁推送禁发布禁部署；交付停留本地 `fit2/b00-integration`。
+
+## Alpha.3 工程体系升级（2026-12-27 起，已完成）
+
+**Alpha.3 启动（E01–E05 串行）**：按负责人方案第四章（归档 `docs/superpowers/plans/fitui-2.0-upgrade-plan.md`），
+从 Alpha.2 验收 tip `157ac0d` 创建集成分支 `fit2/e00-integration`（worktree `.worktrees/integration`）。
+契约 `docs/superpowers/decisions/ADR-008-alpha3-engineering-contracts.md`；任务卡 `tasks/E01.md`–`E05.md`；
+端口 E01 5134/5386/5396、E02 5135/5387/5397、E03 5136/5388/5398、E04 5137/5389/5399（docs 5358）、
+E05 5138/5390/5400（docs 5359）。串行顺序 E01（CI）→ E02（覆盖率）→ E03（性能）→ E04（国际化）→ E05（设计系统）。
+E01 完成并合并：`fit2/e01-ci`（5628e50）→ `--no-ff` 合并 `d8c9785` → 评审 `reports/E01-review.md` ACCEPTED（Lead 复跑 `gate-logs/e01-lead-verify.log` 18 项全绿：lint/format/typecheck/ci-unit 40/unit 1058/build/package 89/treeshake 37/consumer 35/docs 构建+API 0 差异+覆盖 35/35/ci-changes/ci-playwright/verify+verify-release+ci 静态步骤/Chromium 冒烟 1 passed/YAML 解析 4 文件）。集成 tip = `d8c9785`。
+E02 完成并合并：`fit2/e02-coverage`（1a70706）→ `--no-ff` 合并 `78146d3` → 评审 `reports/E02-review.md` ACCEPTED（Lead 复跑 `gate-logs/e02-lead-verify.log` 12 项全绿：lint/format/typecheck/coverage 84 文件 1231 用例 Statements 99.18% Branches 95.43% Functions 99.32% Lines 99.84%/coverage:tools 13/13 100%/build/package 93/treeshake 37/consumer 35/docs 构建+API 0 差异+覆盖 35/35）。集成 tip = `78146d3`。
+E03 完成并合并：`fit2/e03-perf`（6b1d5ca）→ `--no-ff` 合并 `f944582` → 评审 `reports/E03-review.md` ACCEPTED（三轮：首轮 13/14 专项守卫失败 → 局部对照归一化 `08b1236` 9/10 → sort-10000 改 3 列 + best-of-3 `6b1d5ca` 9/9 全绿；Lead 复跑 `gate-logs/e03-lead-verify3.log`：lint/format/typecheck/perf 40 用例/perf:scenarios 连续 3 次/coverage 99.18-95.43-99.32-99.84/package 93；首轮已过 treeshake 37/consumer 35/docs 35）。集成 tip = `f944582`。
+E04 完成并合并：`fit2/e04-i18n`（8c54a78）→ `--no-ff` 合并 `45fe3fe` → 评审 `reports/E04-review.md` ACCEPTED（Lead 复跑 `gate-logs/e04-lead-verify.log` 15 项全绿：lint/format/typecheck/unit 91 文件 1286 用例/coverage 99.21-95.45-99.35-99.85 + 公共工具 100%/build/package 93/treeshake 37/consumer 35/docs 构建+API 0 差异+覆盖 35/35/visual 59/a11y 294/e2e-e04 16）。集成 tip = `45fe3fe`。
+E05 完成并合并：`fit2/e05-design-system`（5df4b72）→ `--no-ff` 合并 `f7f4cf9` → 评审 `reports/E05-review.md` ACCEPTED（Lead 复跑 `gate-logs/e05-lead-verify.log` 15 项全绿：lint/format/typecheck/unit 95 文件 1326 用例/coverage 99.21-95.45-99.36-99.85 + 公共工具 100%/build/package 93/treeshake 37/consumer 35/docs 构建+API 0 差异+覆盖 35/35/visual 94/a11y 300/e2e-desktop 201）。集成 tip = `f7f4cf9`。
+Alpha.3 阶段验收通过（2026-12-28）：`reports/alpha3-acceptance.md`；集成修正 `f2cde56`（r01 更新日志标题断言 `.first()`，修复 alpha.2 版本节引入的严格模式冲突）；阶段门禁 `gate-logs/alpha3-acceptance.log`：verify 非浏览器 11 步 PASS（unit 95 文件 1326 用例/package 93/treeshake 37）、coverage 99.21-95.45-99.36-99.85 + 公共工具 100%、consumer 35、docs 35/0/0、test:perf 40 用例（8 场景全低于基线）、test:perf:scenarios 3 用例（20 场景）、visual 94、a11y 300、Chromium 4 视口 e2e 992 passed + 4 failed（r01 同一用例，修正后定向复跑 16 passed）。未执行：Firefox/WebKit（本机未安装）、GitHub Actions 真实触发、run.mjs --legacy。集成 tip = `f2cde56`。下一步：Beta/RC/Stable 另行建卡（由负责人决定）。禁推送禁发布禁部署；交付停留本地 `fit2/e00-integration`。
+
+## Alpha.2 升级（2026-12-27，已完成）
+
+**Alpha.2 阶段验收通过（2026-12-27）→ 本地候选 fit-ui 2.0.0-alpha.2 / fit-ai 1.0.0-alpha.2**：按负责人方案
+《FitUI 2.0 组件库全面优化升级与后续开发计划》（归档 `docs/superpowers/plans/fitui-2.0-upgrade-plan.md`，
+基准 `625a4a4`）启动 Alpha.2（U00–U05 串行）。U00：ADR-007、任务卡、方案归档、TASKS 状态纠正、
+基线 8 条命令 EXIT=0（`gate-logs/u00-baseline.log`：unit995/package48/treeshake29，覆盖率
+93.01/85.66/96.64/93.41）。U01：`fit2/u01-public-types`（9c777a8）修复公开声明 27 TS2307→0，
+Lead 复跑全绿（`gate-logs/u01-lead-verify.log`：lint/format/typecheck/build/package57/treeshake29/unit995），
+评审 ACCEPTED（`reports/U01-review.md`）。U02：`fit2/u02-style-deps`（d745321）生成组件样式依赖图并注入按需样式，
+41 组件组样式消费 + 明暗浏览器验证通过；Lead 复跑全绿（`gate-logs/u02-lead-verify.log`：lint/format/typecheck/build/
+package63/treeshake37/unit995/docs:build/playground:build），评审 ACCEPTED（`reports/U02-review.md`）。
+U03：`fit2/u03-doc-examples`（9bfa707）生成公开示例源码（105 示例）、DemoFrame 展示/复制共用、check-api/check-coverage 修复、
+FitProgress ariaLabel、README 1.x 位置；Lead 复跑全绿（`gate-logs/u03-lead-verify.log`：lint/format/typecheck/build/package88/
+treeshake37/unit995/docs:build/playground:build/check:api/check:coverage），评审 ACCEPTED（`reports/U03-review.md`）。
+U04：`fit2/u04-table-state`（ab0d58a）当前行/选中集合按行键管理、浅响应式契约文档化、23 单测 + 2 e2e；
+Lead 复跑全绿（`gate-logs/u04-lead-verify.log`：lint/format/typecheck/build/package88/treeshake37/unit1018/coverage
+93.11-85.97-96.64-93.49/check:api/table-pagination 3 passed），评审 ACCEPTED（`reports/U04-review.md`）。
+U05：`fit2/u05-consumer`（75e8887）真实 tarball 独立消费验收体系（`test:consumer:types/styles/examples`、`test:consumer`、
+`verify:release`）+ alpha.2 Changeset；Lead 复跑 `gate-logs/u05-lead-verify.log` 15/16 非 e2e 步骤 PASS + table-pagination 3/3，
+`test:perf` 在集成机高负载下全场景超阈值（含 6 个未改动组件，环境噪声；线程低负载运行全过），评审 ACCEPTED（`reports/U05-review.md`）。
+阶段验收：`reports/alpha2-acceptance.md`（验收表 10/10 达标；本地候选 `7cb112c`：fit-ui 2.0.0-alpha.2 / fit-ai 1.0.0-alpha.2，
+Changeset 已消费入 `.changeset/pre/`，changelog 已更新）。未执行项：全量 e2e/visual/a11y（本机无 firefox/webkit，约 1.8h；
+历史 I06 矩阵仅作对照）、`test:perf` 在集成机高负载下超阈值（环境噪声，线程低负载全过，baseline 未改）。
+下一步：Alpha.3（E01 CI / E02 覆盖率 / E03 性能 / E04 国际化 / E05 设计系统）另行建卡。禁推送禁发布禁部署；交付停留本地 `fit2/u00-integration`。
+
+## 阶段 6 收官（历史）
 
 **项目收官（2026-12-26）：I06 验收通过。第二轮全量 verify 14/14 绿
 （lead-final-verify2.log，VERIFY_EXIT=0：unit995/package48/treeshake29/

@@ -11,6 +11,7 @@ import {
 } from 'vue'
 import { useConfig } from '@fit-internal/composables'
 import FitButton from '../button/button.vue'
+import { useLocale } from '../locale'
 import { nextZIndex, useScrollLock } from '../overlay/index'
 import { nextOverlayId, useEscapeStack, useFocusTrap } from './use-overlay'
 import type { FitDialogCloseReason, FitDialogProps } from './types'
@@ -26,8 +27,8 @@ const {
   closeOnPressEscape = true,
   showHeader = true,
   showFooter = true,
-  cancelText = '取消',
-  confirmText = '确定',
+  cancelText = undefined,
+  confirmText = undefined,
   beforeClose = undefined,
   destroyOnClose = false,
   lockScroll = true,
@@ -44,6 +45,9 @@ const emit = defineEmits<{
 const slots = useSlots()
 const attrs = useAttrs()
 const config = useConfig()
+const { messages } = useLocale()
+const resolvedCancelText = computed(() => cancelText ?? messages.value.dialog.cancel)
+const resolvedConfirmText = computed(() => confirmText ?? messages.value.dialog.confirm)
 
 const titleId = nextOverlayId('fit-dialog-title')
 const labelledBy = computed(() => (title || slots.title ? titleId : undefined))
@@ -186,7 +190,7 @@ onScopeDispose(onDragEnd)
             v-if="closable"
             type="button"
             class="fit-dialog__close"
-            aria-label="关闭"
+            :aria-label="messages.dialog.close"
             @click="requestClose('close-button')"
           >
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -204,14 +208,16 @@ onScopeDispose(onDragEnd)
         </div>
         <div v-if="showFooter" class="fit-dialog__footer">
           <slot name="footer">
-            <FitButton class="fit-dialog__cancel" @click="onCancel">{{ cancelText }}</FitButton>
+            <FitButton class="fit-dialog__cancel" @click="onCancel">{{
+              resolvedCancelText
+            }}</FitButton>
             <FitButton
               class="fit-dialog__confirm"
               color="primary"
               variant="solid"
               @click="onConfirm"
             >
-              {{ confirmText }}
+              {{ resolvedConfirmText }}
             </FitButton>
           </slot>
         </div>

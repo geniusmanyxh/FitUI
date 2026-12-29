@@ -8,12 +8,13 @@ FitMenuItem / FitSubMenu 注册双模式。
 ## 安装及导入
 
 ```ts
-import { FitMenu, FitMenuItem, FitSubMenu } from '@geniusmanyxh/fit-ui'
+import { FitMenu, FitMenuItem, FitSubMenu } from '@geniusmanyxh/fit-ui/menu'
 ```
 
-样式随组件按需自动注入（自动导入 resolver 已接线）；全量引入时使用：
+子路径入口自动加载公共主题、自身及依赖组件样式；全量引入时使用根入口并显式引入全量样式：
 
 ```ts
+import { FitMenu, FitMenuItem, FitSubMenu } from '@geniusmanyxh/fit-ui'
 import '@geniusmanyxh/fit-ui/style'
 ```
 
@@ -61,16 +62,16 @@ vertical 恒为 click 触发）。
 
 ### FitMenu
 
-| 属性           | 说明                                       | 类型                         | 默认值       |
-| -------------- | ------------------------------------------ | ---------------------------- | ------------ |
-| mode           | 菜单方向                                   | `'vertical' \| 'horizontal'` | `'vertical'` |
-| collapse       | 是否折叠（仅显示图标，原生 title 提示）    | `boolean`                    | `false`      |
-| items          | 数据驱动模式的菜单项；缺省走组件注册模式   | `FitMenuItemData[]`          | —            |
-| modelValue     | 当前激活菜单项标识（v-model）              | `string`                     | —            |
-| defaultOpeneds | 初始展开的子菜单 index 数组                | `string[]`                   | —            |
-| uniqueOpened   | 同级子菜单是否互斥展开                     | `boolean`                    | `false`      |
-| menuTrigger    | 子菜单触发方式（hover 仅 horizontal 生效） | `'click' \| 'hover'`         | `'click'`    |
-| ariaLabel      | nav 无障碍名称                             | `string`                     | `'导航菜单'` |
+| 属性           | 说明                                       | 类型                         | 默认值                                                        |
+| -------------- | ------------------------------------------ | ---------------------------- | ------------------------------------------------------------- |
+| mode           | 菜单方向                                   | `'vertical' \| 'horizontal'` | `'vertical'`                                                  |
+| collapse       | 是否折叠（仅显示图标，原生 title 提示）    | `boolean`                    | `false`                                                       |
+| items          | 数据驱动模式的菜单项；缺省走组件注册模式   | `FitMenuItemData[]`          | —                                                             |
+| modelValue     | 当前激活菜单项标识（v-model）              | `string`                     | —                                                             |
+| defaultOpeneds | 初始展开的子菜单 index 数组                | `string[]`                   | —                                                             |
+| uniqueOpened   | 同级子菜单是否互斥展开                     | `boolean`                    | `false`                                                       |
+| menuTrigger    | 子菜单触发方式（hover 仅 horizontal 生效） | `'click' \| 'hover'`         | `'click'`                                                     |
+| ariaLabel      | nav 无障碍名称                             | `string`                     | —（语言字典：zh-CN `'导航菜单'` / en-US `'Navigation menu'`） |
 
 `FitMenuItemData`：`{ key: string; label?: string; icon?: FitIconData; disabled?: boolean; children?: FitMenuItemData[] }`。
 
@@ -145,7 +146,8 @@ FitMenuItem / FitSubMenu：无（交互事件统一由 FitMenu 发出）。
 
 ## 无障碍
 
-- 语义选型：`nav aria-label` + `ul role="list"` + 原生 `<button>` 菜单项，
+- 语义选型：`nav aria-label`（缺省取语言字典：zh-CN「导航菜单」/ en-US `Navigation menu`）+
+  `ul role="list"` + 原生 `<button>` 菜单项，
   而非 `role="menu"/"menuitem"`——本组件面向页面导航（nav 地标）而非应用命令菜单，
   button 保留 Tab 逐项链焦与原生 Enter/Space 激活，axe 明暗两主题零严重违规。
 - 键盘：vertical `Up` / `Down`、horizontal `Left` / `Right` 在可见可用项间循环移动焦点；

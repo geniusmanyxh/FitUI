@@ -1,0 +1,74 @@
+C15 订单管理参考应用 — 门禁与验证记录（2026-12-29，worktree F:/CodeSpace/FitUI/.worktrees/c15）
+==========================================================================================
+
+说明：本文件汇总本次任务实际执行的命令、观察到的结果与退出码；原始静态门禁日志见
+gate-logs/c15-static.log，TDD 红证据见 gate-logs/c15-tdd-red.log。
+
+1. TDD 红证据（gate-logs/c15-tdd-red.log）
+   - pnpm exec vitest run tests/unit/admin-example tests/unit/ci/ci-workflows.test.ts tests/unit/ci/ci-flows.test.ts
+     → 5 files failed / 9 failed / 16 passed，EXIT=1
+   - pnpm exec vitest run --config tests/consumer/vitest.config.ts tests/consumer/fixture.test.ts
+     → 1 failed / 5 passed，EXIT=1
+
+2. 静态门禁（gate-logs/c15-static.log）
+   - pnpm lint → Found 0 warnings and 0 errors，EXIT=0
+   - pnpm format:check → All matched files use the correct format，EXIT=0
+   - pnpm typecheck → EXIT=0
+   - pnpm exec vue-tsc --noEmit -p apps/admin-example/tsconfig.json → EXIT=0
+   - pnpm admin-example:build → 198 modules transformed；dist/index.html 1.14 kB；
+     dist/assets/index-BbvbJLUY.css 177.42 kB (gzip 21.13 kB)；
+     dist/assets/index-D3-JfO9x.js 266.61 kB (gzip 86.80 kB)；EXIT=0
+   - pnpm install --frozen-lockfile → Lockfile is up to date；EXIT=0
+   - git diff --stat pnpm-lock.yaml → pnpm-lock.yaml | 16 ++++++++++++++++（仅 apps/admin-example importer）
+
+3. 单元测试与覆盖率（最终树，评审修复后重跑）
+   - pnpm test:unit → 123 files passed / 1853 tests passed，EXIT=0
+   - pnpm test:coverage → EXIT=0；阈值 95/95/97/90 通过；
+     [coverage:tools] packages/shared/src/demo-protocol.ts 13/13 (100.00%)，结果 PASS
+   - 定向：pnpm exec vitest run tests/unit/admin-example tests/unit/ci/ci-workflows.test.ts tests/unit/ci/ci-flows.test.ts
+     → 5 files / 56 tests passed，EXIT=0
+
+4. 构建与包/消费门禁
+   - pnpm build → build:ui 41 组件 + build:ai 6 组件，EXIT=0
+   - pnpm build:ui → 41 组件，EXIT=0
+   - pnpm test:package → 11 files / 93 tests passed，EXIT=0
+   - pnpm test:treeshake → 6 files / 37 tests passed，EXIT=0（与 test:package 串行执行）
+   - pnpm test:consumer → EXIT=0：
+     * test:consumer:types（含 tests/consumer/admin-example.test.ts tarball 独立消费：严格 vue-tsc + vite build）
+     * test:consumer:styles → 4 files / 14 tests passed
+     * test:consumer:examples → 1 file / 4 tests passed（公开示例 148）
+     * size-audit → 1 file / 8 tests passed
+   - 定向：pnpm exec vitest run --config tests/consumer/vitest.config.ts tests/consumer/admin-example.test.ts
+     → 1 file / 1 test passed，EXIT=0
+
+5. 文档门禁
+   - pnpm docs:build → build complete，EXIT=0
+   - pnpm --filter @fit-apps/docs check:api → 合计 41 组件，缺页 0，差异 0 条，EXIT=0
+   - pnpm --filter @fit-apps/docs check:coverage → 合计 35 目录：covered 35 / pending 0 / missing 0，EXIT=0
+
+6. 浏览器门禁（FIT_TEST_PORT=5410 FIT_GALLERY_TEST_PORT=5420，admin-example 默认 5148）
+   - pnpm test:visual → 157 passed，EXIT=0
+     * 含 admin-example 亮/暗基准与明暗差异断言 3 passed
+     * admin-example 明暗基准差异像素数: 1296000（1440×900 全像素）
+     * playground-{light,dark}.png 既有基准未改动且通过（157 全绿）
+   - 定向：pnpm --filter @fit-internal/testing exec playwright test --config=../../playwright.config.ts
+     --project=visual-chromium tests/visual/admin-example/admin-example.spec.ts
+     → 3 passed，EXIT=0
+   - pnpm test:a11y → 438 passed / 2 failed，EXIT=1
+     * 2 项失败均为既有 tests/accessibility/components/q04-core.spec.ts avatar/fallback light/dark：
+       expect(main.locator('img')).toHaveCount(0) 收到 2（404 头像回退依赖外部图片加载环境，与本任务无关）
+     * 定向 admin-example a11y：8 passed，EXIT=0（明暗主视图、抽屉、模拟与日志、错误态、空数据态、确认弹窗、mobile-390）
+   - 定向 e2e admin-example（Chromium 四档视口）：
+     pnpm --filter @fit-internal/testing exec playwright test --config=../../playwright.config.ts
+     --project=chromium-desktop-1440 --project=chromium-laptop-1280 --project=chromium-tablet-768 --project=chromium-mobile-390
+     tests/e2e/admin-example/admin-example.spec.ts
+     → 52 passed（13 tests × 4 viewports），EXIT=0
+   - 既有相关回归 e2e（chromium-desktop-1440）：
+     tests/e2e/components/c12.spec.ts c13.spec.ts c14.spec.ts
+     tests/e2e/integration/table-pagination.spec.ts overlay-form.spec.ts form-input.spec.ts
+     tabs-keyboard.spec.ts dropdown-overlay.spec.ts
+     → 32 passed，EXIT=0
+
+7. 端口与清理
+   - 运行结束后检查 5148 / 5410 / 5420 / 5389 / 5379 均无 LISTENING 残留。
+   - Playwright webServer 自行启动/停止 admin-example dev server（5148，strictPort）。

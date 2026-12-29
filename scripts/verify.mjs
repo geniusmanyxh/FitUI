@@ -1,8 +1,11 @@
 // FitUI 2.0 串行验证入口（阶段 1 版：P01/P02/P03 已接线）。
 // 后续任务按职责扩展命令列表：Q03 追加 test:perf。
-import { spawnSync } from 'node:child_process'
-import { fileURLToPath } from 'node:url'
+// E01：改用共享串行执行器，保留全部 15 步与 pnpm verify 全量验收能力（默认全量串行，
+// 支持 --steps= 本地分步验收），汇总日志写入 gate-logs/verify-summary.log（含每步实际退出码），
+// 失败以失败步骤的实际退出码退出。
 import { dirname, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { parseStepsArg, runSteps } from './lib/step-runner.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -17,32 +20,24 @@ const steps = [
   'test:treeshake',
   'probe:build',
   'playground:build',
+  'admin-example:build',
   'docs:build',
   'test:e2e',
   'test:visual',
   'test:a11y',
-]
+].map((script) => [script, [script]])
 
 const env = { ...process.env, LANG: 'en_US.UTF-8', LC_ALL: 'en_US.UTF-8' }
-const results = []
-
-for (const script of steps) {
-  console.log(`\n=== verify: pnpm ${script} ===`)
-  const r = spawnSync('pnpm', [script], {
-    cwd: root,
-    env,
-    stdio: 'inherit',
-    shell: process.platform === 'win32',
-  })
-  const ok = r.status === 0
-  results.push([script, ok])
-  if (!ok) {
-    console.error(`\n[verify] 失败：pnpm ${script}（exit ${r.status}）`)
-    break
-  }
+const { selected, error } = parseStepsArg(
+  process.argv.slice(2),
+  steps.map(([label]) => label),
+)
+if (error) {
+  console.error(`[verify] ${error}`)
+  process.exit(1)
 }
-
-console.log('\n=== verify 汇总 ===')
-for (const [script, ok] of results) console.log(`${ok ? 'PASS' : 'FAIL'}  ${script}`)
-const failed = results.some(([, ok]) => !ok) || results.length < steps.length
-process.exit(failed ? 1 : 0)
+if (selected) {
+  console.log(`[verify] 仅执行指定步骤：${[...selected].join(', ')}`)
+}
+const result = runSteps({ label: 'verify', steps, root, env, selected })
+process.exit(result.exitCode)

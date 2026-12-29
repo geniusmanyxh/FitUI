@@ -1,0 +1,23 @@
+[WebServer] (node:61688) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:1056) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:46848) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:51644) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] 未选中 e2e 项目，跳过 docs 构建
+
+Running 3 tests using 1 worker
+
+(node:50916) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+F:\CodeSpace\FitUI\.worktrees\b03\tests\visual\__snapshots__\visual-chromium\playground-light.png is re-generated, writing actual.
+  ok 1 [visual-chromium] › ..\..\tests\visual\theme-baseline.spec.ts:14:1 › playground 亮色基准 (2.8s)
+F:\CodeSpace\FitUI\.worktrees\b03\tests\visual\__snapshots__\visual-chromium\playground-dark.png is re-generated, writing actual.
+  ok 2 [visual-chromium] › ..\..\tests\visual\theme-baseline.spec.ts:21:1 › playground 暗色基准 (1.4s)
+明暗基准差异像素数: 5807520
+  ok 3 [visual-chromium] › ..\..\tests\visual\theme-baseline.spec.ts:28:1 › 明暗基准确为不同渲染结果（差异像素数 > 0） (208ms)
+
+  3 passed (8.6s)
+EXIT:0

@@ -7,12 +7,13 @@ separator prop / 插槽两种分隔符定制、`to` / `href` 链接与可选路�
 ## 安装及导入
 
 ```ts
-import { FitBreadcrumb, FitBreadcrumbItem } from '@geniusmanyxh/fit-ui'
+import { FitBreadcrumb, FitBreadcrumbItem } from '@geniusmanyxh/fit-ui/breadcrumb'
 ```
 
-样式随组件按需自动注入（自动导入 resolver 已接线）；全量引入时使用：
+子路径入口自动加载公共主题、自身及依赖组件样式；全量引入时使用根入口并显式引入全量样式：
 
 ```ts
+import { FitBreadcrumb, FitBreadcrumbItem } from '@geniusmanyxh/fit-ui'
 import '@geniusmanyxh/fit-ui/style'
 ```
 
@@ -52,12 +53,12 @@ import '@geniusmanyxh/fit-ui/style'
 
 ### FitBreadcrumb
 
-| 属性      | 说明                                         | 类型                      | 默认值     |
-| --------- | -------------------------------------------- | ------------------------- | ---------- |
-| separator | 分隔符文本（可被 separator 插槽覆盖）        | `string`                  | `'/'`      |
-| items     | 数据驱动模式的面包屑项；缺省走组件注册模式   | `FitBreadcrumbItemData[]` | —          |
-| router    | 可选路由集成注入；缺省时对象 to 降级为纯文本 | `{ push, replace }`       | —          |
-| ariaLabel | nav 无障碍名称                               | `string`                  | `'面包屑'` |
+| 属性      | 说明                                         | 类型                      | 默认值                                                 |
+| --------- | -------------------------------------------- | ------------------------- | ------------------------------------------------------ |
+| separator | 分隔符文本（可被 separator 插槽覆盖）        | `string`                  | `'/'`                                                  |
+| items     | 数据驱动模式的面包屑项；缺省走组件注册模式   | `FitBreadcrumbItemData[]` | —                                                      |
+| router    | 可选路由集成注入；缺省时对象 to 降级为纯文本 | `{ push, replace }`       | —                                                      |
+| ariaLabel | nav 无障碍名称                               | `string`                  | —（语言字典：zh-CN `'面包屑'` / en-US `'Breadcrumb'`） |
 
 `FitBreadcrumbItemData`：`{ label?: string; to?: string | Record<string, unknown>; href?: string; replace?: boolean; disabled?: boolean }`。
 
@@ -121,7 +122,8 @@ import '@geniusmanyxh/fit-ui/style'
 
 ## 无障碍
 
-- `nav aria-label="面包屑"` 地标 + `ol role="list"` 有序层级语义。
+- `nav` 地标 `aria-label` 取语言字典（zh-CN「面包屑」/ en-US `Breadcrumb`，可用 `ariaLabel` 覆盖）+
+  `ol role="list"` 有序层级语义。
 - 末项 `aria-current="page"`；分隔符 `aria-hidden="true"` 不被朗读。
 - 链接项渲染原生 `<a>`，支持 Tab 聚焦与 Enter 激活；`disabled` 项标注
   `aria-disabled="true"` 且链接 `tabindex="-1"` 移出焦点序列。

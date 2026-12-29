@@ -23,9 +23,9 @@ export interface FitDialogProps {
   showHeader?: boolean
   /** 显示底部（默认取消/确定按钮，footer 插槽覆盖），默认 true。 */
   showFooter?: boolean
-  /** 取消按钮文本，默认 取消。 */
+  /** 取消按钮文本，默认语言字典（zh-CN：取消 / en-US：Cancel）。 */
   cancelText?: string
-  /** 确认按钮文本，默认 确定。 */
+  /** 确认按钮文本，默认语言字典（zh-CN：确定 / en-US：Confirm）。 */
   confirmText?: string
   /** 关闭前回调：返回 false 或 Promise<false> 阻止关闭。 */
   beforeClose?: () => boolean | Promise<boolean>

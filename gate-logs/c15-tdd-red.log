@@ -1,0 +1,255 @@
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/c15
+
+ ❯ |unit| tests/unit/admin-example/store.test.ts (0 test)
+ ❯ |unit| tests/unit/ci/ci-workflows.test.ts (10 tests | 1 failed) 241ms
+     ✓ 所有 workflow YAML 可本地解析且包含 name/on/jobs 63ms
+     ✓ fit2-ci.yml 触发覆盖 dev-vite8、fit2/** 与相关 PR，并支持手动触发 5ms
+     ✓ fit2-ci.yml 包含变更检测、PR 检查与集成分支检查 4ms
+     ✓ 夜间/性能/发布候选 workflow 覆盖对应流程与触发 4ms
+     ✓ Playwright 安装使用冻结版本 1.66.1 与系统依赖（--with-deps） 1ms
+     ✓ Changesets baseBranch 统一为 dev-vite8 11ms
+     × 根命令保留 verify / verify:release 并新增 CI 脚本 4ms
+     ✓ verify / verify-release / ci 流程保留 --steps 校验（未知步骤非零退出） 138ms
+     ✓ 每个执行 CI 流程的 job 都保留状态日志与失败产物（报告/截图/trace/退出码） 4ms
+     ✓ 共享消费夹具任务串行：无 matrix 并发、执行器串行、消费 vitest 单 worker 5ms
+ ❯ |unit| tests/unit/admin-example/mock-api.test.ts (0 test)
+ ❯ |unit| tests/unit/admin-example/app-source.test.ts (8 tests | 7 failed) 10ms
+     ✓ workspace 包名、脚本与依赖仅使用现有 catalog 与 workspace fit-ui 2ms
+     × 独立 tsconfig 严格模式（strict + noUncheckedIndexedAccess + skipLibCheck:false + 无 paths/extends） 3ms
+     × Vite 配置使用 @vitejs/plugin-vue、strictPort 与 5148 默认端口 0ms
+     × index.html 与 Vapor 入口：createVaporApp + 主题防闪烁脚本 0ms
+     × 全部 .vue 使用 <script setup lang="ts" vapor> 且无 VDOM/实例逃逸写法 0ms
+     × 只导入公开包 API，禁止 @fit-internal / packages 源码 / 未公开子路径 0ms
+     × 不发起真实网络请求（无 fetch / XHR / WebSocket / axios / sendBeacon） 0ms
+     × 应用结构完整：入口、store、模拟 API、视图与抽屉组件 2ms
+ ❯ |unit| tests/unit/ci/ci-flows.test.ts (7 tests | 1 failed) 85ms
+     ✓ 包含 pr / integration / nightly / perf / release 五类流程 2ms
+     ✓ PR 流程覆盖 lint/format/typecheck/unit/coverage/build/消费测试/浏览器冒烟 1ms
+     × 集成流程覆盖完整包检查/Tree Shaking/文档构建/浏览器回归 4ms
+     ✓ 夜间流程覆盖三浏览器四视口/视觉/无障碍/全部示例 0ms
+     ✓ 性能流程包含现有 8 场景与新增专项场景钩子；发布候选执行 verify:release 1ms
+     ✓ 变更检测输出控制 PR 可选步骤；full 强制全部执行 1ms
+     ✓ CLI --help 列出五类流程，未知流程非零退出 74ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/unit/admin-example/mock-api.test.ts [ tests/unit/admin-example/mock-api.test.ts ]
+Error: Failed to resolve import "../../../apps/admin-example/src/data/seed" from "tests/unit/admin-example/mock-api.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: F:/CodeSpace/FitUI/.worktrees/c15/tests/unit/admin-example/mock-api.test.ts:8:34
+  2  |  import { describe, expect, it } from "vitest";
+  3  |  import { createMockApi, DEFAULT_MOCK_CONFIG } from "../../../apps/admin-example/src/api/mock-api";
+  4  |  import { CUSTOMERS, ORDERS } from "../../../apps/admin-example/src/data/seed";
+     |                                     ^
+  5  |  function config(patch = {}) {
+  6  |  	return {
+ ❯ TransformPluginContext._formatLog node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9372:39
+ ❯ TransformPluginContext.error node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9369:14
+ ❯ resolveId node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28604:18
+ ❯ node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28703:23
+ ❯ TransformPluginContext.transform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28676:4
+ ❯ EnvironmentPluginContainer.transform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9138:14
+ ❯ loadAndTransform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:19892:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  |unit| tests/unit/admin-example/store.test.ts [ tests/unit/admin-example/store.test.ts ]
+Error: Failed to resolve import "../../../apps/admin-example/src/store" from "tests/unit/admin-example/store.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: F:/CodeSpace/FitUI/.worktrees/c15/tests/unit/admin-example/store.test.ts:5:33
+  2  |  import { describe, expect, it, vi } from "vitest";
+  3  |  import { cloneOrder, ORDERS } from "../../../apps/admin-example/src/data/seed";
+  4  |  import { createAdminStore } from "../../../apps/admin-example/src/store";
+     |                                    ^
+  5  |  function deferred() {
+  6  |  	let resolve;
+ ❯ TransformPluginContext._formatLog node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9372:39
+ ❯ TransformPluginContext.error node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9369:14
+ ❯ resolveId node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28604:18
+ ❯ node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28703:23
+ ❯ TransformPluginContext.transform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28676:4
+ ❯ EnvironmentPluginContainer.transform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9138:14
+ ❯ loadAndTransform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:19892:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/unit/admin-example/app-source.test.ts > admin-example 包与构建配置 > 独立 tsconfig 严格模式（strict + noUncheckedIndexedAccess + skipLibCheck:false + 无 paths/extends）
+Error: ENOENT: no such file or directory, open 'F:\CodeSpace\FitUI\.worktrees\c15\apps\admin-example\tsconfig.json'
+ ❯ readAppFile tests/unit/admin-example/app-source.test.ts:50:10
+     48|
+     49| function readAppFile(name: string): string {
+     50|   return readFileSync(resolve(APP_DIR, name), 'utf-8')
+       |          ^
+     51| }
+     52|
+ ❯ tests/unit/admin-example/app-source.test.ts:86:33
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  |unit| tests/unit/admin-example/app-source.test.ts > admin-example 包与构建配置 > Vite 配置使用 @vitejs/plugin-vue、strictPort 与 5148 默认端口
+Error: ENOENT: no such file or directory, open 'F:\CodeSpace\FitUI\.worktrees\c15\apps\admin-example\vite.config.ts'
+ ❯ readAppFile tests/unit/admin-example/app-source.test.ts:50:10
+     48|
+     49| function readAppFile(name: string): string {
+     50|   return readFileSync(resolve(APP_DIR, name), 'utf-8')
+       |          ^
+     51| }
+     52|
+ ❯ tests/unit/admin-example/app-source.test.ts:101:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  |unit| tests/unit/admin-example/app-source.test.ts > admin-example 包与构建配置 > index.html 与 Vapor 入口：createVaporApp + 主题防闪烁脚本
+Error: ENOENT: no such file or directory, open 'F:\CodeSpace\FitUI\.worktrees\c15\apps\admin-example\index.html'
+ ❯ readAppFile tests/unit/admin-example/app-source.test.ts:50:10
+     48|
+     49| function readAppFile(name: string): string {
+     50|   return readFileSync(resolve(APP_DIR, name), 'utf-8')
+       |          ^
+     51| }
+     52|
+ ❯ tests/unit/admin-example/app-source.test.ts:110:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+ FAIL  |unit| tests/unit/admin-example/app-source.test.ts > admin-example 源码约束 > 全部 .vue 使用 <script setup lang="ts" vapor> 且无 VDOM/实例逃逸写法
+Error: ENOENT: no such file or directory, scandir 'F:\CodeSpace\FitUI\.worktrees\c15\apps\admin-example\src'
+ ❯ walk tests/unit/admin-example/app-source.test.ts:41:23
+     39| function walk(dir: string): string[] {
+     40|   const files: string[] = []
+     41|   for (const entry of readdirSync(dir)) {
+       |                       ^
+     42|     const full = join(dir, entry)
+     43|     if (statSync(full).isDirectory()) files.push(...walk(full))
+ ❯ srcFiles tests/unit/admin-example/app-source.test.ts:54:10
+ ❯ tests/unit/admin-example/app-source.test.ts:124:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+
+ FAIL  |unit| tests/unit/admin-example/app-source.test.ts > admin-example 源码约束 > 只导入公开包 API，禁止 @fit-internal / packages 源码 / 未公开子路径
+Error: ENOENT: no such file or directory, scandir 'F:\CodeSpace\FitUI\.worktrees\c15\apps\admin-example\src'
+ ❯ walk tests/unit/admin-example/app-source.test.ts:41:23
+     39| function walk(dir: string): string[] {
+     40|   const files: string[] = []
+     41|   for (const entry of readdirSync(dir)) {
+       |                       ^
+     42|     const full = join(dir, entry)
+     43|     if (statSync(full).isDirectory()) files.push(...walk(full))
+ ❯ srcFiles tests/unit/admin-example/app-source.test.ts:54:10
+ ❯ tests/unit/admin-example/app-source.test.ts:137:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
+
+ FAIL  |unit| tests/unit/admin-example/app-source.test.ts > admin-example 源码约束 > 不发起真实网络请求（无 fetch / XHR / WebSocket / axios / sendBeacon）
+Error: ENOENT: no such file or directory, scandir 'F:\CodeSpace\FitUI\.worktrees\c15\apps\admin-example\src'
+ ❯ walk tests/unit/admin-example/app-source.test.ts:41:23
+     39| function walk(dir: string): string[] {
+     40|   const files: string[] = []
+     41|   for (const entry of readdirSync(dir)) {
+       |                       ^
+     42|     const full = join(dir, entry)
+     43|     if (statSync(full).isDirectory()) files.push(...walk(full))
+ ❯ srcFiles tests/unit/admin-example/app-source.test.ts:54:10
+ ❯ tests/unit/admin-example/app-source.test.ts:155:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯
+
+ FAIL  |unit| tests/unit/admin-example/app-source.test.ts > admin-example 源码约束 > 应用结构完整：入口、store、模拟 API、视图与抽屉组件
+AssertionError: src/main.ts: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/unit/admin-example/app-source.test.ts:179:56
+    177|       'src/components/debug-view.vue',
+    178|     ]) {
+    179|       expect(existsSync(resolve(APP_DIR, file)), file).toBe(true)
+       |                                                        ^
+    180|     }
+    181|     const app = readAppFile('src/app.vue')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯
+
+ FAIL  |unit| tests/unit/ci/ci-flows.test.ts > ci.mjs 五类流程定义 > 集成流程覆盖完整包检查/Tree Shaking/文档构建/浏览器回归
+AssertionError: admin-example:build: expected [ 'lint', 'format:check', …(14) ] to include 'admin-example:build'
+ ❯ tests/unit/ci/ci-flows.test.ts:51:29
+     49|       'test:e2e:chromium',
+     50|     ]) {
+     51|       expect(labels, label).toContain(label)
+       |                             ^
+     52|     }
+     53|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/11]⎯
+
+ FAIL  |unit| tests/unit/ci/ci-workflows.test.ts > Playwright 冻结版本、Changesets 与根命令 > 根命令保留 verify / verify:release 并新增 CI 脚本
+AssertionError: expected undefined to be 'pnpm --filter @fit-apps/admin-example…' // Object.is equality
+
+- Expected:
+"pnpm --filter @fit-apps/admin-example dev"
+
++ Received:
+undefined
+
+ ❯ tests/unit/ci/ci-workflows.test.ts:255:46
+    253|     expect(pkg.scripts['ci:playwright']).toBe('node scripts/ci-playwri…
+    254|     expect(pkg.scripts['ci:flow']).toBe('node scripts/ci.mjs')
+    255|     expect(pkg.scripts['admin-example:dev']).toBe('pnpm --filter @fit-…
+       |                                              ^
+    256|     expect(pkg.scripts['admin-example:build']).toBe('pnpm --filter @fi…
+    257|     const verify = readFileSync(resolve(v2Root, 'scripts/verify.mjs'),…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/11]⎯
+
+
+ Test Files  5 failed (5)
+      Tests  9 failed | 16 passed (25)
+   Start at  08:10:47
+   Duration  2.48s (transform 114ms, setup 0ms, import 292ms, tests 336ms, environment 2.98s)
+
+EXIT=1
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/c15
+
+(node:32916) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ❯ tests/consumer/fixture.test.ts (6 tests | 1 failed) 265ms
+     ✓ 缓存键包含 tarball、消费清单与工具版本：任一变化都会改变摘要 19ms
+     ✓ 工具版本读取真实安装版本（node/pnpm/typescript/vue-tsc/vite/plugin-vue/vue） 222ms
+     ✓ 命中缓存不重复安装；清单变化触发重装 14ms
+     ✓ 消费侧子进程环境剥离 NODE_PATH 与 VITEST_*（防止回退解析 monorepo 内部包） 1ms
+     × 根命令与 verify:release 接线完整（串行消费验证 + 原有 verify + 覆盖率 + 文档检查 + 性能） 4ms
+     ✓ 安装失败时清理本轮不完整缓存（node_modules / 锁文件 / marker） 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/consumer/fixture.test.ts > 消费夹具缓存键与安装失败清理 > 根命令与 verify:release 接线完整（串行消费验证 + 原有 verify + 覆盖率 + 文档检查 + 性能）
+AssertionError: expected 'vitest run --config tests/consumer/vi…' to contain 'tests/consumer/admin-example.test.ts'
+
+Expected: "tests/consumer/admin-example.test.ts"
+Received: "vitest run --config tests/consumer/vitest.config.ts tests/consumer/types.test.ts tests/consumer/fixture.test.ts"
+
+ ❯ tests/consumer/fixture.test.ts:116:48
+    114|     expect(pkg.scripts['test:consumer:types']).toContain('tests/consum…
+    115|     expect(pkg.scripts['test:consumer:types']).toContain('tests/consum…
+    116|     expect(pkg.scripts['test:consumer:types']).toContain('tests/consum…
+       |                                                ^
+    117|     expect(pkg.scripts['test:consumer:styles']).toContain('style-consu…
+    118|     expect(pkg.scripts['test:consumer:styles']).toContain('style-brows…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  08:10:53
+   Duration  508ms (transform 34ms, setup 0ms, import 120ms, tests 265ms, environment 0ms)
+
+EXIT=1

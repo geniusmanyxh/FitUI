@@ -65,19 +65,21 @@ pnpm add @geniusmanyxh/fit-ai
 const { FButton, FModal } = require('fit-ui')
 import { FButton, FModal } from 'fit-ui'
 
-// 2.0：仅 ESM，按新包名导入
-import { FitButton, FitDialog } from '@geniusmanyxh/fit-ui'
-import { FitAiChat } from '@geniusmanyxh/fit-ai'
+// 2.0：仅 ESM，按新包名与组件子路径导入
+import { FitButton } from '@geniusmanyxh/fit-ui/button'
+import { FitDialog } from '@geniusmanyxh/fit-ui/dialog'
+import { FitAiChat } from '@geniusmanyxh/fit-ai/chat'
 ```
 
 消费方式（详见[安装](/guide/installation)与[基础组件安装](/components/installation)）：
 
 - **按需子路径**：`import { FitButton } from '@geniusmanyxh/fit-ui/button'`，
-  样式经 `@geniusmanyxh/fit-ui/button/style.css` 自动关联。
+  自动加载公共主题、自身及依赖组件样式（无需再手动引入主题或 `style.css`）。
 - **自动导入**：Vite 插件 / `FitUIResolver`（AI 侧 `FitAiResolver`）自动注入
-  组件与样式导入，两侧白名单互相隔离。
-- **全量注册**：`@geniusmanyxh/fit-ui/full` 入口。
-- **主题**：无论哪种方式，全局引入一次 `import '@geniusmanyxh/fit-ui/theme'`。
+  组件导入，样式随子路径入口自动关联，两侧白名单互相隔离。
+- **全量注册**：`@geniusmanyxh/fit-ui/full` 入口（全量注册 + 全量样式）。
+- **根入口命名导入**：需显式引入 `import '@geniusmanyxh/fit-ui/style'` 全量样式。
+- **主题**：`@geniusmanyxh/fit-ui/theme` 仅公共主题令牌，用于主题定制，不包含组件样式。
 
 ## 组件与 API 映射
 
@@ -255,21 +257,29 @@ BEM 命名，状态类统一 `is-*`。样式覆盖、测试选择器、事件委
 const { FButton } = require('fit-ui')
 
 // 2.0
-import { FitButton } from '@geniusmanyxh/fit-ui'
+import { FitButton } from '@geniusmanyxh/fit-ui/button'
 ```
 
 ### 手动全局样式 → 组件自动样式关联
 
-不再需要手动引入全量 CSS；组件样式随导入自动关联（sideEffects 白名单 +
-子路径 `style.css` + 自动导入插件 / Resolver），只需引入一次主题：
+不再需要手动引入全量 CSS；组件子路径入口自动关联公共主题、自身及依赖组件样式：
 
 ```ts
 // 1.x
 import 'fit-ui/dist/index.css'
 
-// 2.0：组件样式自动关联，仅显式引入主题
-import '@geniusmanyxh/fit-ui/theme'
+// 2.0：子路径按需，自动加载主题、自身及依赖组件样式
+import { FitButton } from '@geniusmanyxh/fit-ui/button'
 ```
+
+根入口命名导入时需显式引入全量样式：
+
+```ts
+import { FitButton } from '@geniusmanyxh/fit-ui'
+import '@geniusmanyxh/fit-ui/style'
+```
+
+`@geniusmanyxh/fit-ui/theme` 仅包含公共主题令牌，用于主题定制，不包含组件样式。
 
 ### 全局反馈 API：Message / Notification / Loading
 
@@ -287,7 +297,7 @@ success({ content: 'hi', duration: 0 }) // 0 = 不自动关闭
 const { notify } = useNotification()
 notify({ title: 't', content: 'm' })
 // Loading 函数指令：业务模板仍写 v-loading="busy"，全屏 v-loading.fullscreen
-import { vLoading } from '@geniusmanyxh/fit-ui'
+import { vLoading } from '@geniusmanyxh/fit-ui/loading'
 ```
 
 `dangerouslyUseHTMLString`/`appendTo`/`zIndex`/`offset` 等移除：content 纯文本
@@ -380,7 +390,7 @@ export const checkIcon: FitIconData = {
 
 ```vue
 <script setup lang="ts" vapor>
-import { FitIcon } from '@geniusmanyxh/fit-ui'
+import { FitIcon } from '@geniusmanyxh/fit-ui/icon'
 import { checkIcon } from './icons'
 </script>
 
@@ -393,7 +403,7 @@ import { checkIcon } from './icons'
 方式二：显式注册后按名取用（未注册名会告警并渲染空图标）：
 
 ```ts
-import { registerIcons } from '@geniusmanyxh/fit-ui'
+import { registerIcons } from '@geniusmanyxh/fit-ui/icon'
 import { checkIcon } from './icons'
 
 registerIcons({ check: checkIcon })
@@ -413,8 +423,7 @@ registerIcons({ check: checkIcon })
 
 ```vue
 <script setup lang="ts" vapor>
-import { FitConfigProvider } from '@geniusmanyxh/fit-ui'
-import '@geniusmanyxh/fit-ui/theme'
+import { FitConfigProvider } from '@geniusmanyxh/fit-ui/config-provider'
 </script>
 
 <template>
@@ -449,8 +458,9 @@ import '@geniusmanyxh/fit-ui/theme'
    `createVaporApp`，或按 [Vapor 指南](/guide/vapor)做 VDOM 互操作。
 2. **`require is not defined` / 导入失败**：2.0 仅 ESM，改 `import`；
    包名须为 `@geniusmanyxh/fit-ui`（旧 `fit-ui` 包名不再更新）。
-3. **组件无样式 / 令牌缺失**：忘记引入主题。全局执行一次
-   `import '@geniusmanyxh/fit-ui/theme'`。
+3. **组件无样式 / 令牌缺失**：根入口命名导入未引入全量样式。改用组件子路径
+   （自动加载主题、自身及依赖组件样式），或根入口配合
+   `import '@geniusmanyxh/fit-ui/style'`；`@geniusmanyxh/fit-ui/theme` 仅提供公共主题令牌。
 4. **`type="primary"` 不生效**：FitButton/FitTag/FitBadge 已改名 `color`；
    `error`/`warn`/`default` 色值改 `danger`/`warning`/`neutral`。
 5. **`size="large"` 告警或回落默认**：尺寸词表改 `sm/md/lg`。

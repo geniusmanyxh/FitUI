@@ -50,11 +50,19 @@ export default {
 
 ### 手动按需（子路径）
 
-每个组件提供独立子路径入口与样式（exports 由生成器随组件发布产出，与基础包一致）：
+每个组件提供独立子路径入口，自动加载公共主题、自身及依赖组件样式（如 `FitAiChat`
+自动加载 `FitAiBubbleList` / `FitAiBubble` / `FitAiMarkdown` / `FitAiSender` /
+`FitAiPrompts`）：
 
 ```ts
 import { FitAiChat } from '@geniusmanyxh/fit-ai/chat'
-import '@geniusmanyxh/fit-ai/chat/style.css'
+```
+
+根入口命名导入需显式引入全量样式：
+
+```ts
+import { FitAiChat } from '@geniusmanyxh/fit-ai'
+import '@geniusmanyxh/fit-ai/style'
 ```
 
 ## 全量引入
@@ -71,16 +79,31 @@ createVaporApp(App).use(FitAi).mount('#app')
 
 ## 主题样式
 
-主题样式与基础组件共用深海青设计令牌：
+组件子路径入口会自动加载公共主题令牌，无需单独引入。`@geniusmanyxh/fit-ai/theme`
+仅包含公共主题令牌，用于主题定制，不包含组件样式；根入口命名导入需配合
+`@geniusmanyxh/fit-ai/style` 全量样式。
 
-```ts
-import '@geniusmanyxh/fit-ai/theme'
+### 语言配置（FitAiConfigProvider）
+
+AI 包内置独立语言配置入口 `FitAiConfigProvider`，无需安装基础包即可切换 `zh-CN` / `en-US`：
+
+```vue
+<script setup lang="ts" vapor>
+import { FitAiChat, FitAiConfigProvider } from '@geniusmanyxh/fit-ai/chat'
+</script>
+
+<template>
+  <FitAiConfigProvider locale="en-US">
+    <FitAiChat :items="items" />
+  </FitAiConfigProvider>
+</template>
 ```
 
 ### 与基础组件共存（FitConfigProvider 跨包用法）
 
-`FitConfigProvider` 属于基础包 `@geniusmanyxh/fit-ui`（AI 包不重复提供）。
-需要统一控制主题 / 尺寸 / 语言时，同时安装基础包并用它包裹 AI 组件：
+同时安装基础包 `@geniusmanyxh/fit-ui` 时，可用 `FitConfigProvider` 统一控制主题 / 尺寸 /
+品牌色 / 语言；`FitAiConfigProvider` 嵌套其中会继承主题、尺寸、品牌色与 Teleport 配置，
+仅覆盖语言。配置上下文使用全局 Symbol 键，Core 的 `FitConfigProvider` 也可直接为 AI 组件提供语言：
 
 ```sh
 pnpm add @geniusmanyxh/fit-ui
@@ -88,8 +111,8 @@ pnpm add @geniusmanyxh/fit-ui
 
 ```vue
 <script setup lang="ts" vapor>
-import { FitConfigProvider } from '@geniusmanyxh/fit-ui'
-import '@geniusmanyxh/fit-ui/theme'
+import { FitConfigProvider } from '@geniusmanyxh/fit-ui/config-provider'
+import { FitAiChat } from '@geniusmanyxh/fit-ai/chat'
 </script>
 
 <template>

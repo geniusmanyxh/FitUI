@@ -6,3 +6,12 @@ import './style/index.css'
 
 export { default as FitConfigProvider } from './config-provider.vue'
 export type { FitConfigProviderProps } from './types'
+export {
+  enUSLocaleMessages,
+  fitLocaleMessages,
+  getFitLocaleMessages,
+  resolveFitLocale,
+  useLocale,
+  zhCNLocaleMessages,
+} from '../locale'
+export type { FitLocaleContext } from '../locale'

@@ -10,13 +10,14 @@ streaming 光标指示、error/cancelled 语义色提示，completed 无提示�
 ## 安装及导入
 
 ```ts
-import { FitAiBubble } from '@geniusmanyxh/fit-ai'
+import { FitAiBubble } from '@geniusmanyxh/fit-ai/bubble'
 import type { FitAiMessage } from '@geniusmanyxh/fit-ai'
 ```
 
-样式随组件按需自动注入（自动导入 resolver 已接线）；全量引入时使用：
+子路径入口自动加载公共主题、自身及依赖组件样式；全量引入时使用根入口并显式引入全量样式：
 
 ```ts
+import { FitAiBubble } from '@geniusmanyxh/fit-ai'
 import '@geniusmanyxh/fit-ai/style'
 ```
 
@@ -64,11 +65,11 @@ error 提示用 danger 语义色并描边气泡；cancelled 用次级文本色�
 
 ## Slots
 
-| 插槽    | 说明                                        | 作用域参数                  |
-| ------- | ------------------------------------------- | --------------------------- |
-| default | 自定义内容区（替换默认 FitAiMarkdown 渲染） | `{ message: FitAiMessage }` |
-| avatar  | 自定义头像（需自备可访问名）                | 无                          |
-| name    | 自定义名称（默认：我 / 助手 / 系统）        | 无                          |
+| 插槽    | 说明                                                                                     | 作用域参数                  |
+| ------- | ---------------------------------------------------------------------------------------- | --------------------------- |
+| default | 自定义内容区（替换默认 FitAiMarkdown 渲染）                                              | `{ message: FitAiMessage }` |
+| avatar  | 自定义头像（需自备可访问名）                                                             | 无                          |
+| name    | 自定义名称（默认取 AI 语言字典：zh-CN 我 / 助手 / 系统，en-US You / Assistant / System） | 无                          |
 
 ## Exposes
 
@@ -94,10 +95,12 @@ error 提示用 danger 语义色并描边气泡；cancelled 用次级文本色�
 ## 无障碍
 
 - 根元素为 `<article>`；多条消息用 `ul > li` 列表语义组织（示例已示范）。
-- 默认头像 `role="img"` + `aria-label`（用户头像/助手头像/系统头像），
-  装饰性字符不进入读屏。
-- 状态文案（等待响应…/正在生成…/生成失败/已取消生成）经 `role="status"`
-  live region 播报；pending 三点与 streaming 光标 `aria-hidden`，不干扰读屏。
+- 默认头像 `role="img"` + `aria-label` 取 AI 语言字典（zh-CN「用户头像/助手头像/系统头像」/
+  en-US `User avatar` / `Assistant avatar` / `System avatar`），装饰性字符不进入读屏。
+- 角色名称与状态文案取 AI 语言字典（zh-CN：我/助手/系统，等待响应…/正在生成…/生成失败/
+  已取消生成；en-US：You/Assistant/System，Waiting for response…/Generating…/Generation failed/
+  Generation cancelled），经 `role="status"` live region 播报；pending 三点与 streaming 光标
+  `aria-hidden`，不干扰读屏。
 - 内容经 FitAiMarkdown 安全渲染（原始 HTML 转义、链接协议白名单）。
 - 明暗配色由语义变量驱动，对比度达标。
 

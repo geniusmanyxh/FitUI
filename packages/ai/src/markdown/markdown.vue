@@ -1,6 +1,7 @@
 <script setup lang="ts" vapor>
 import { computed, onScopeDispose, shallowRef, watch } from 'vue'
 import type { BundledLanguage } from 'shiki'
+import { useFitAiLocale } from '../locale'
 import {
   isHighlightableLang,
   parseMarkdownBlocks,
@@ -11,6 +12,7 @@ import type { FitAiCodeLine } from './parse'
 import type { FitAiMarkdownProps } from './types'
 
 const { content = '' } = defineProps<FitAiMarkdownProps>()
+const { messages } = useFitAiLocale()
 
 const blocks = computed(() => parseMarkdownBlocks(content))
 
@@ -93,7 +95,9 @@ function linesFor(block: { lang: string; code: string }): FitAiCodeLine[] {
         class="fit-ai-markdown__pre"
         tabindex="0"
         role="group"
-        :aria-label="block.lang ? `${block.lang} 代码块` : '代码块'"
+        :aria-label="
+          block.lang ? messages.markdown.codeBlock(block.lang) : messages.markdown.codeBlockPlain
+        "
       ><code class="fit-ai-markdown__code"><span
           v-for="(line, lineIndex) in linesFor(block)"
           :key="lineIndex"

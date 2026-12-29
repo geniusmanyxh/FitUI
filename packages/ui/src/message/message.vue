@@ -2,11 +2,13 @@
 import { computed } from 'vue'
 import { FitIcon } from '../icon'
 import type { FitIconData } from '../icon/types'
+import { useLocale } from '../locale'
 import { messageDangerIcon, messageInfoIcon, messageSuccessIcon, messageWarningIcon } from './icons'
 import type { FitMessageProps } from './types'
 
 const { type = 'info', content, showClose = false, count = 1 } = defineProps<FitMessageProps>()
 const emit = defineEmits<{ close: [] }>()
+const { messages } = useLocale()
 
 const typeIcons: Record<NonNullable<FitMessageProps['type']>, FitIconData> = {
   success: messageSuccessIcon,
@@ -31,7 +33,7 @@ function onClose() {
       v-if="showClose"
       class="fit-message__close"
       type="button"
-      aria-label="关闭消息"
+      :aria-label="messages.message.close"
       @click="onClose"
     >
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">

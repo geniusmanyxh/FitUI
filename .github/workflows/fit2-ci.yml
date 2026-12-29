@@ -1,34 +1,62 @@
-# FitUI 2.0 CI（I06 最终切换版：v2/ 已提升为仓库根目录）。
+# FitUI 2.0 CI（Alpha.3 E01）：
+# - PR 检查：lint / format / typecheck / unit / coverage / build / 消费测试 / 关键浏览器冒烟
+# - 集成分支检查：完整包检查 / Tree Shaking / 文档构建 / 浏览器回归
+# - 夜间检查见 fit2-nightly.yml；固定设备性能检查见 fit2-perf.yml；发布候选检查见 fit2-release.yml
 name: fit2-ci
 
 on:
   push:
-    branches: ['fit2/**']
-    paths:
-      - 'apps/**'
-      - 'packages/**'
-      - 'internal/**'
-      - 'tests/**'
-      - 'scripts/**'
-      - 'package.json'
-      - 'pnpm-lock.yaml'
-      - 'pnpm-workspace.yaml'
-      - '.github/workflows/fit2-ci.yml'
+    branches:
+      - dev-vite8
+      - 'fit2/**'
   pull_request:
-    paths:
-      - 'apps/**'
-      - 'packages/**'
-      - 'internal/**'
-      - 'tests/**'
-      - 'scripts/**'
-      - 'package.json'
-      - 'pnpm-lock.yaml'
-      - 'pnpm-workspace.yaml'
-      - '.github/workflows/fit2-ci.yml'
+    branches:
+      - dev-vite8
+      - 'fit2/**'
+  workflow_dispatch:
+
+concurrency:
+  group: fit2-ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  FIT_PLAYGROUND_PORT: '5134'
+  FIT_TEST_PORT: '5386'
+  FIT_GALLERY_TEST_PORT: '5396'
+  FIT_CONSUMER_BROWSER_PORT: '5386'
 
 jobs:
-  verify:
+  changes:
+    name: 变更检测
     runs-on: ubuntu-latest
+    outputs:
+      any: ${{ steps.detect.outputs.any }}
+      code: ${{ steps.detect.outputs.code }}
+      docs: ${{ steps.detect.outputs.docs }}
+      browser: ${{ steps.detect.outputs.browser }}
+      consumer: ${{ steps.detect.outputs.consumer }}
+      perf: ${{ steps.detect.outputs.perf }}
+      full: ${{ steps.detect.outputs.full }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: 检测变更范围（根测试/构建/Changesets/工作区配置纳入 full）
+        id: detect
+        run: node scripts/ci-changes.mjs
+
+  pr-check:
+    name: PR 检查
+    needs: changes
+    if: github.event_name == 'pull_request' && needs.changes.outputs.any == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -39,5 +67,81 @@ jobs:
           node-version: 24
           cache: pnpm
           cache-dependency-path: pnpm-lock.yaml
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm verify
+      - name: 安装依赖（冻结锁文件）
+        run: pnpm install --frozen-lockfile
+      - name: 安装 Playwright 1.66.1 浏览器与系统依赖（Chromium）
+        run: node scripts/ci-playwright.mjs --browsers=chromium --with-deps
+      - name: PR 检查（lint/format/typecheck/unit/coverage/build/消费测试/关键浏览器冒烟）
+        run: node scripts/ci.mjs --flow=pr
+        env:
+          FIT_CI_CHANGES: ${{ toJSON(needs.changes.outputs) }}
+      - name: 记录作业状态与步骤结果
+        if: always()
+        run: node scripts/ci-job-status.mjs
+        env:
+          FIT_CI_JOB: pr-check
+          FIT_CI_JOB_STATUS: ${{ job.status }}
+          FIT_CI_STEPS_JSON: ${{ toJSON(steps) }}
+      - name: 上传失败产物（报告/截图/trace/退出码）
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pr-check-artifacts
+          path: |
+            test-results/
+            playwright-report/
+            coverage/
+            gate-logs/
+            node_modules/.cache/u05-consumer-browser/
+            node_modules/.cache/u02-style-browser/
+          if-no-files-found: ignore
+          retention-days: 14
+          include-hidden-files: true
+
+  integration-check:
+    name: 集成分支检查
+    needs: changes
+    if: (github.event_name == 'push' && (needs.changes.outputs.code == 'true' || needs.changes.outputs.full == 'true')) || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.27.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+      - name: 安装依赖（冻结锁文件）
+        run: pnpm install --frozen-lockfile
+      - name: 安装 Playwright 1.66.1 浏览器与系统依赖（Chromium）
+        run: node scripts/ci-playwright.mjs --browsers=chromium --with-deps
+      - name: 集成分支检查（完整包检查/Tree Shaking/文档构建/浏览器回归）
+        run: node scripts/ci.mjs --flow=integration
+        env:
+          FIT_CI_CHANGES: ${{ toJSON(needs.changes.outputs) }}
+      - name: 记录作业状态与步骤结果
+        if: always()
+        run: node scripts/ci-job-status.mjs
+        env:
+          FIT_CI_JOB: integration-check
+          FIT_CI_JOB_STATUS: ${{ job.status }}
+          FIT_CI_STEPS_JSON: ${{ toJSON(steps) }}
+      - name: 上传失败产物（报告/截图/trace/退出码）
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: integration-check-artifacts
+          path: |
+            test-results/
+            playwright-report/
+            coverage/
+            gate-logs/
+            apps/benchmark/results/
+            node_modules/.cache/u05-consumer-browser/
+            node_modules/.cache/u02-style-browser/
+          if-no-files-found: ignore
+          retention-days: 14
+          include-hidden-files: true

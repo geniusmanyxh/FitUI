@@ -1,6 +1,6 @@
 <script setup lang="ts" vapor>
 import { FitAvatar } from '../index'
-import type { FitSize } from '@fit-internal/theme'
+import type { FitSize } from '@geniusmanyxh/fit-ui'
 
 const sizes: FitSize[] = ['sm', 'md', 'lg']
 </script>

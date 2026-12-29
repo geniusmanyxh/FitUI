@@ -109,10 +109,10 @@ export default defineConfig({
         'internal/testing/src/playwright/**', // 浏览器侧助手，由 Playwright 套件覆盖
       ],
       thresholds: {
-        statements: 90,
-        lines: 90,
-        functions: 90,
-        branches: 85,
+        statements: 95,
+        lines: 95,
+        functions: 97,
+        branches: 90,
       },
     },
   },

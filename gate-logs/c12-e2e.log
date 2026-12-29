@@ -1,0 +1,50 @@
+[WebServer] (node:70020) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:55876) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:47424) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:64504) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] docs 构建完成，用时 5.0s
+(node:35136) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+Running 30 tests using 1 worker
+
+(node:12304) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium-desktop-1440] › ..\..\tests\e2e\components\c09.spec.ts:7:1 › Table：th 整格排序循环 desc→取消→asc→desc 与 aria-sort，按钮路径不双发 (2.0s)
+  ok  2 [chromium-desktop-1440] › ..\..\tests\e2e\components\c09.spec.ts:43:1 › Table：多选/全选半选/不可选行与单选替换 (485ms)
+  ok  3 [chromium-desktop-1440] › ..\..\tests\e2e\components\c09.spec.ts:73:1 › Table：空态文案与合并单元格/合计行 (278ms)
+  ok  4 [chromium-desktop-1440] › ..\..\tests\e2e\components\c09.spec.ts:92:1 › Table+Pagination：受控切片组合与 sizes 切换不重置页码 (318ms)
+  ok  5 [chromium-desktop-1440] › ..\..\tests\e2e\components\c09.spec.ts:114:1 › Pagination：页码/prev/next 边界与键盘可达 (375ms)
+  ok  6 [chromium-desktop-1440] › ..\..\tests\e2e\components\c09.spec.ts:134:1 › Pagination：jumper 钳制/Enter 单次提交与 sizes 联动页数 (350ms)
+  ok  7 [chromium-desktop-1440] › ..\..\tests\e2e\components\c09.spec.ts:167:3 › 画廊 C09 分片 › 排序/选择半选/合并/空态/分页矩阵与暗色切换 (914ms)
+  ok  8 [chromium-desktop-1440] › ..\..\tests\e2e\components\c12.spec.ts:6:1 › Table：remoteSort 仅通知业务、sort-change 取消传 null 且 sort 保持旧契约 (1.0s)
+  ok  9 [chromium-desktop-1440] › ..\..\tests\e2e\components\c12.spec.ts:40:1 › Table：受控 selectedRowKeys 跨页保持与外部更新 (525ms)
+  ok 10 [chromium-desktop-1440] › ..\..\tests\e2e\components\c12.spec.ts:79:1 › Table：固定列 sticky 偏移、边缘阴影与横向滚动对齐 (344ms)
+  ok 11 [chromium-desktop-1440] › ..\..\tests\e2e\components\c12.spec.ts:131:1 › Table：列宽调整拖动、键盘、minWidth 钳制与 column-resize 事件 (388ms)
+  ok 12 [chromium-desktop-1440] › ..\..\tests\e2e\components\c12.spec.ts:169:1 › Table：树形展开/收起、缩进、懒加载加载态与可见行选择 (731ms)
+  ok 13 [chromium-desktop-1440] › ..\..\tests\e2e\components\c12.spec.ts:210:1 › Table：虚拟滚动仅渲染可视区、键盘滚动、选择/排序/固定列正确 (494ms)
+  ok 14 [chromium-desktop-1440] › ..\..\tests\e2e\components\c12.spec.ts:268:1 › Table：行展开 #expand 插槽、rowExpandable 禁用与受控展开键 (366ms)
+  ok 15 [chromium-desktop-1440] › ..\..\tests\e2e\components\c12.spec.ts:301:1 › Table：列配置显示隐藏、顺序调整与 localStorage 持久化 (678ms)
+(node:34628) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 16 [chromium-mobile-390] › ..\..\tests\e2e\components\c09.spec.ts:7:1 › Table：th 整格排序循环 desc→取消→asc→desc 与 aria-sort，按钮路径不双发 (851ms)
+  ok 17 [chromium-mobile-390] › ..\..\tests\e2e\components\c09.spec.ts:43:1 › Table：多选/全选半选/不可选行与单选替换 (447ms)
+  ok 18 [chromium-mobile-390] › ..\..\tests\e2e\components\c09.spec.ts:73:1 › Table：空态文案与合并单元格/合计行 (269ms)
+  ok 19 [chromium-mobile-390] › ..\..\tests\e2e\components\c09.spec.ts:92:1 › Table+Pagination：受控切片组合与 sizes 切换不重置页码 (310ms)
+  ok 20 [chromium-mobile-390] › ..\..\tests\e2e\components\c09.spec.ts:114:1 › Pagination：页码/prev/next 边界与键盘可达 (360ms)
+  ok 21 [chromium-mobile-390] › ..\..\tests\e2e\components\c09.spec.ts:134:1 › Pagination：jumper 钳制/Enter 单次提交与 sizes 联动页数 (315ms)
+  ok 22 [chromium-mobile-390] › ..\..\tests\e2e\components\c09.spec.ts:167:3 › 画廊 C09 分片 › 排序/选择半选/合并/空态/分页矩阵与暗色切换 (893ms)
+  ok 23 [chromium-mobile-390] › ..\..\tests\e2e\components\c12.spec.ts:6:1 › Table：remoteSort 仅通知业务、sort-change 取消传 null 且 sort 保持旧契约 (1.5s)
+  ok 24 [chromium-mobile-390] › ..\..\tests\e2e\components\c12.spec.ts:40:1 › Table：受控 selectedRowKeys 跨页保持与外部更新 (523ms)
+  ok 25 [chromium-mobile-390] › ..\..\tests\e2e\components\c12.spec.ts:79:1 › Table：固定列 sticky 偏移、边缘阴影与横向滚动对齐 (362ms)
+  ok 26 [chromium-mobile-390] › ..\..\tests\e2e\components\c12.spec.ts:131:1 › Table：列宽调整拖动、键盘、minWidth 钳制与 column-resize 事件 (371ms)
+  ok 27 [chromium-mobile-390] › ..\..\tests\e2e\components\c12.spec.ts:169:1 › Table：树形展开/收起、缩进、懒加载加载态与可见行选择 (714ms)
+  ok 28 [chromium-mobile-390] › ..\..\tests\e2e\components\c12.spec.ts:210:1 › Table：虚拟滚动仅渲染可视区、键盘滚动、选择/排序/固定列正确 (509ms)
+  ok 29 [chromium-mobile-390] › ..\..\tests\e2e\components\c12.spec.ts:268:1 › Table：行展开 #expand 插槽、rowExpandable 禁用与受控展开键 (368ms)
+  ok 30 [chromium-mobile-390] › ..\..\tests\e2e\components\c12.spec.ts:301:1 › Table：列配置显示隐藏、顺序调整与 localStorage 持久化 (668ms)
+
+  30 passed (28.1s)

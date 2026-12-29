@@ -28,6 +28,7 @@ function formItemContext(overrides: Partial<FitFormItemContext> = {}): FitFormIt
     status: computed(() => 'error' as const),
     size: computed(() => 'lg' as const),
     disabled: computed(() => false),
+    readonly: computed(() => false),
     validate: vi.fn(),
     ...overrides,
   }
@@ -352,6 +353,16 @@ describe('FitCheckboxGroup', () => {
     expect(box(h.container).checked).toBe(true)
     root(h.container).click()
     expect(toggle).toHaveBeenCalledWith('x')
+    h.unmount()
+  })
+})
+
+describe('FitCheckbox 边界补充（E02）', () => {
+  it('无 value/label 时组标识回退空串，独立使用可正常切换', () => {
+    const h = mountVapor(FitCheckbox, { props: { modelValue: false } })
+    expect(root(h.container).classList.contains('fit-checkbox--md')).toBe(true)
+    root(h.container).click()
+    expect(h.emitted()['update:modelValue']).toEqual([[true]])
     h.unmount()
   })
 })

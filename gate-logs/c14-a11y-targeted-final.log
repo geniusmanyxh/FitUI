@@ -1,0 +1,55 @@
+[WebServer] (node:34400) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:44160) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:43100) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:37224) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] 未选中 e2e 项目，跳过 docs 构建
+
+Running 39 tests using 1 worker
+
+(node:46036) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:20:5 › select/basic light 无 serious/critical 无障碍违规 (1.8s)
+  ok  2 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:20:5 › select/multiple light 无 serious/critical 无障碍违规 (517ms)
+  ok  3 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:20:5 › select/filterable light 无 serious/critical 无障碍违规 (484ms)
+  ok  4 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:20:5 › select/form light 无 serious/critical 无障碍违规 (460ms)
+  ok  5 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:20:5 › code-block/basic light 无 serious/critical 无障碍违规 (439ms)
+  ok  6 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:20:5 › code-block/languages light 无 serious/critical 无障碍违规 (436ms)
+  ok  7 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:20:5 › select/basic dark 无 serious/critical 无障碍违规 (448ms)
+  ok  8 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:20:5 › select/multiple dark 无 serious/critical 无障碍违规 (385ms)
+  ok  9 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:20:5 › select/filterable dark 无 serious/critical 无障碍违规 (410ms)
+  ok 10 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:20:5 › select/form dark 无 serious/critical 无障碍违规 (420ms)
+  ok 11 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:20:5 › code-block/basic dark 无 serious/critical 无障碍违规 (483ms)
+  ok 12 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:20:5 › code-block/languages dark 无 serious/critical 无障碍违规 (436ms)
+  ok 13 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:31:5 › 动态交互态 › Select 单选展开态 light 无障碍违规为零 (491ms)
+  ok 14 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:31:5 › 动态交互态 › Select 单选展开态 dark 无障碍违规为零 (501ms)
+  ok 15 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:41:3 › 动态交互态 › Select 搜索过滤态（IME 提交后）无障碍违规为零 (494ms)
+  ok 16 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:50:3 › 动态交互态 › Select 表单错误态（aria-invalid/describedby 接线后）无障碍违规为零 (547ms)
+  ok 17 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:67:5 › 画廊 C11 分片 › 画廊 light 无 serious/critical 无障碍违规 (1.8s)
+  ok 18 [a11y-chromium] › ..\..\tests\accessibility\components\c11.spec.ts:67:5 › 画廊 C11 分片 › 画廊 dark 无 serious/critical 无障碍违规 (1.8s)
+  ok 19 [a11y-chromium] › ..\..\tests\accessibility\components\c14.spec.ts:20:5 › select/remote light 无 serious/critical 无障碍违规 (331ms)
+  ok 20 [a11y-chromium] › ..\..\tests\accessibility\components\c14.spec.ts:20:5 › select/readonly light 无 serious/critical 无障碍违规 (400ms)
+  ok 21 [a11y-chromium] › ..\..\tests\accessibility\components\c14.spec.ts:20:5 › select/virtual light 无 serious/critical 无障碍违规 (435ms)
+  ok 22 [a11y-chromium] › ..\..\tests\accessibility\components\c14.spec.ts:20:5 › select/custom light 无 serious/critical 无障碍违规 (404ms)
+  ok 23 [a11y-chromium] › ..\..\tests\accessibility\components\c14.spec.ts:20:5 › select/tags light 无 serious/critical 无障碍违规 (369ms)
+  ok 24 [a11y-chromium] › ..\..\tests\accessibility\components\c14.spec.ts:20:5 › select/remote dark 无 serious/critical 无障碍违规 (333ms)
+  ok 25 [a11y-chromium] › ..\..\tests\accessibility\components\c14.spec.ts:20:5 › select/readonly dark 无 serious/critical 无障碍违规 (357ms)
+  ok 26 [a11y-chromium] › ..\..\tests\accessibility\components\c14.spec.ts:20:5 › select/virtual dark 无 serious/critical 无障碍违规 (362ms)
+  ok 27 [a11y-chromium] › ..\..\tests\accessibility\components\c14.spec.ts:20:5 › select/custom dark 无 serious/critical 无障碍违规 (424ms)
+  ok 28 [a11y-chromium] › ..\..\tests\accessibility\components\c14.spec.ts:20:5 › select/tags dark 无 serious/critical 无障碍违规 (401ms)
+  ok 29 [a11y-chromium] › ..\..\tests\accessibility\components\c14.spec.ts:29:3 › 动态交互态 › 远程搜索 loading 态无障碍违规为零 (396ms)
+  ok 30 [a11y-chromium] › ..\..\tests\accessibility\components\c14.spec.ts:39:3 › 动态交互态 › 远程搜索 error 态无障碍违规为零 (1.2s)
+  ok 31 [a11y-chromium] › ..\..\tests\accessibility\components\c14.spec.ts:49:3 › 动态交互态 › 远程搜索结果态无障碍违规为零 (1.2s)
+  ok 32 [a11y-chromium] › ..\..\tests\accessibility\components\c14.spec.ts:59:3 › 动态交互态 › 只读聚焦态无障碍违规为零 (339ms)
+  ok 33 [a11y-chromium] › ..\..\tests\accessibility\components\c14.spec.ts:66:3 › 动态交互态 › 只读切换为可编辑态无障碍违规为零 (372ms)
+  ok 34 [a11y-chromium] › ..\..\tests\accessibility\components\c14.spec.ts:74:3 › 动态交互态 › 虚拟滚动展开态无障碍违规为零 (459ms)
+  ok 35 [a11y-chromium] › ..\..\tests\accessibility\components\c14.spec.ts:83:3 › 动态交互态 › 自定义选项展开态无障碍违规为零 (443ms)
+  ok 36 [a11y-chromium] › ..\..\tests\accessibility\components\c14.spec.ts:91:3 › 动态交互态 › 自定义错误态无障碍违规为零 (419ms)
+  ok 37 [a11y-chromium] › ..\..\tests\accessibility\components\c14.spec.ts:99:3 › 动态交互态 › 标签折叠移除后无障碍违规为零 (381ms)
+  ok 38 [a11y-chromium] › ..\..\tests\accessibility\components\c14.spec.ts:116:5 › 画廊 C14 回归 › 画廊 light 无 serious/critical 无障碍违规 (1.6s)
+  ok 39 [a11y-chromium] › ..\..\tests\accessibility\components\c14.spec.ts:116:5 › 画廊 C14 回归 › 画廊 dark 无 serious/critical 无障碍违规 (1.6s)
+
+  39 passed (29.9s)

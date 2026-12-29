@@ -7,10 +7,15 @@
 ## 安装及导入
 
 ```ts
-import { FitProgress } from '@geniusmanyxh/fit-ui'
+import { FitProgress } from '@geniusmanyxh/fit-ui/progress'
 ```
 
-样式随组件按需自动注入；全量引入时使用 `import '@geniusmanyxh/fit-ui/style'`。
+子路径入口自动加载公共主题、自身及依赖组件样式；全量引入时使用根入口并显式引入全量样式：
+
+```ts
+import { FitProgress } from '@geniusmanyxh/fit-ui'
+import '@geniusmanyxh/fit-ui/style'
+```
 
 ## 基础用法
 
@@ -22,7 +27,7 @@ import { FitProgress } from '@geniusmanyxh/fit-ui'
 ```vue
 <script setup lang="ts" vapor>
 import { ref } from 'vue'
-import { FitProgress } from '@geniusmanyxh/fit-ui'
+import { FitProgress } from '@geniusmanyxh/fit-ui/progress'
 
 const percentage = ref(40)
 </script>
@@ -67,22 +72,23 @@ const percentage = ref(40)
 
 ## Props
 
-| 属性            | 说明                                           | 类型                                    | 默认值                    |
-| --------------- | ---------------------------------------------- | --------------------------------------- | ------------------------- |
-| percentage      | 百分比（越界自动钳制到 0-100）                 | `number`                                | `0`                       |
-| type            | 形态                                           | `'line' \| 'circle' \| 'dashboard'`     | `'line'`                  |
-| status          | 状态色（exception 映射 danger）                | `'success' \| 'warning' \| 'exception'` | —                         |
-| strokeWidth     | 进度条宽度（线形 px 高度；环形 viewBox 单位）  | `number`                                | `6`                       |
-| textInside      | 文本置于进度条内部（仅线形）                   | `boolean`                               | `false`                   |
-| width           | 环形 / 仪表盘画布尺寸（px）                    | `number`                                | `126`                     |
-| showText        | 显示文本                                       | `boolean`                               | `true`                    |
-| color           | 自定义进度色：字符串或分段数组（按百分比取段） | `string \| string[]`                    | —                         |
-| backgroundColor | 轨道背景色                                     | `string`                                | `var(--fit-color-border)` |
-| format          | 自定义文本格式函数                             | `(percentage: number) => string`        | —                         |
-| indeterminate   | 不确定态：循环动画，不输出 aria-valuenow       | `boolean`                               | `false`                   |
-| duration        | 不确定态动画周期（ms）                         | `number`                                | `3000`                    |
-| striped         | 条纹样式（仅线形）                             | `boolean`                               | `false`                   |
-| stripedFlow     | 条纹流动动画（隐含 striped）                   | `boolean`                               | `false`                   |
+| 属性            | 说明                                                       | 类型                                    | 默认值                                             |
+| --------------- | ---------------------------------------------------------- | --------------------------------------- | -------------------------------------------------- |
+| percentage      | 百分比（越界自动钳制到 0-100）                             | `number`                                | `0`                                                |
+| type            | 形态                                                       | `'line' \| 'circle' \| 'dashboard'`     | `'line'`                                           |
+| status          | 状态色（exception 映射 danger）                            | `'success' \| 'warning' \| 'exception'` | —                                                  |
+| strokeWidth     | 进度条宽度（线形 px 高度；环形 viewBox 单位）              | `number`                                | `6`                                                |
+| textInside      | 文本置于进度条内部（仅线形）                               | `boolean`                               | `false`                                            |
+| width           | 环形 / 仪表盘画布尺寸（px）                                | `number`                                | `126`                                              |
+| showText        | 显示文本                                                   | `boolean`                               | `true`                                             |
+| color           | 自定义进度色：字符串或分段数组（按百分比取段）             | `string \| string[]`                    | —                                                  |
+| backgroundColor | 轨道背景色                                                 | `string`                                | `var(--fit-color-border)`                          |
+| format          | 自定义文本格式函数                                         | `(percentage: number) => string`        | —                                                  |
+| indeterminate   | 不确定态：循环动画，不输出 aria-valuenow                   | `boolean`                               | `false`                                            |
+| duration        | 不确定态动画周期（ms）                                     | `number`                                | `3000`                                             |
+| striped         | 条纹样式（仅线形）                                         | `boolean`                               | `false`                                            |
+| stripedFlow     | 条纹流动动画（隐含 striped）                               | `boolean`                               | `false`                                            |
+| ariaLabel       | 无障碍名称；外部 `aria-labelledby` 经 attrs 透传时优先生效 | `string`                                | —（语言字典：zh-CN `'进度'` / en-US `'Progress'`） |
 
 ## Events
 
@@ -116,7 +122,8 @@ const percentage = ref(40)
 
 - 根节点 `role="progressbar"`，`aria-valuemin="0"` / `aria-valuemax="100"` /
   `aria-valuenow` 随百分比联动；`indeterminate` 时不输出 `aria-valuenow`。
-- 组件无内建可访问名称，使用时请提供 `aria-label`（如"任务进度"）。
+- 默认 `aria-label` 取语言字典（zh-CN「进度」/ en-US `Progress`），可用 `ariaLabel` 属性自定义；
+  外部传入 `aria-labelledby` 时经 attrs 透传到根节点，按 ARIA 规范优先于 `aria-label` 生效。
 - 环形 / 仪表盘 svg 装饰性 `aria-hidden`，数值经文本与 aria 语义传达。
 
 ## Vue 3.6 Vapor 使用说明

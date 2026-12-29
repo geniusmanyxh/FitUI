@@ -1,0 +1,23 @@
+// E03 专项性能场景清单（六类）：运行器与回归守卫共用，保证场景 ID 与 URL 单一来源。
+export const SPECIAL_SCENARIOS = [
+  { id: 'table-large-render-1000', url: '/table-large.html?scenario=render-1000' },
+  { id: 'table-large-render-5000', url: '/table-large.html?scenario=render-5000' },
+  { id: 'table-large-render-10000', url: '/table-large.html?scenario=render-10000' },
+  { id: 'table-large-sort-1000', url: '/table-large.html?scenario=sort-1000' },
+  { id: 'table-large-sort-5000', url: '/table-large.html?scenario=sort-5000' },
+  { id: 'table-large-sort-10000', url: '/table-large.html?scenario=sort-10000' },
+  { id: 'table-batch-select', url: '/table-batch.html?scenario=select' },
+  { id: 'table-batch-select-all', url: '/table-batch.html?scenario=select-all' },
+  { id: 'table-batch-refresh', url: '/table-batch.html?scenario=refresh' },
+  { id: 'table-batch-cross-page', url: '/table-batch.html?scenario=cross-page' },
+  { id: 'select-filter-1000', url: '/select-large.html?scenario=filter-1000' },
+  { id: 'select-filter-10000', url: '/select-large.html?scenario=filter-10000' },
+  { id: 'select-keyboard-1000', url: '/select-large.html?scenario=keyboard-1000' },
+  { id: 'select-keyboard-10000', url: '/select-large.html?scenario=keyboard-10000' },
+  { id: 'form-validate-100', url: '/form.html?scenario=validate' },
+  { id: 'form-update-100', url: '/form.html?scenario=update' },
+  { id: 'ai-markdown-streaming', url: '/markdown.html' },
+  { id: 'ai-bubble-list-100', url: '/bubble-list-scale.html?scenario=100' },
+  { id: 'ai-bubble-list-500', url: '/bubble-list-scale.html?scenario=500' },
+  { id: 'ai-bubble-list-1000', url: '/bubble-list-scale.html?scenario=1000' },
+]

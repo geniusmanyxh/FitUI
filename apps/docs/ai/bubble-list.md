@@ -9,13 +9,14 @@ AI 会话消息列表：受控 `items` 渲染 [FitAiBubble](/ai/bubble) 列表�
 ## 安装及导入
 
 ```ts
-import { FitAiBubbleList } from '@geniusmanyxh/fit-ai'
+import { FitAiBubbleList } from '@geniusmanyxh/fit-ai/bubble-list'
 import type { FitAiMessage } from '@geniusmanyxh/fit-ai'
 ```
 
-样式随组件按需自动注入（自动导入 resolver 已接线）；全量引入时使用：
+子路径入口自动加载公共主题、自身及依赖组件样式；全量引入时使用根入口并显式引入全量样式：
 
 ```ts
+import { FitAiBubbleList } from '@geniusmanyxh/fit-ai'
 import '@geniusmanyxh/fit-ai/style'
 ```
 
@@ -45,11 +46,11 @@ import '@geniusmanyxh/fit-ai/style'
 
 ## Props
 
-| 属性            | 说明                                                       | 类型             | 默认值       |
-| --------------- | ---------------------------------------------------------- | ---------------- | ------------ |
-| items           | 消息列表（受控）：以消息 id 为稳定 key，流式增量不重建节点 | `FitAiMessage[]` | 必填         |
-| label           | 可访问名称（滚动容器 aria-label）                          | `string`         | `'消息列表'` |
-| followThreshold | 回底判定阈值（px）：距底 ≤ 该值视为在底部，超出暂停跟随    | `number`         | `24`         |
+| 属性            | 说明                                                       | 类型             | 默认值                                                        |
+| --------------- | ---------------------------------------------------------- | ---------------- | ------------------------------------------------------------- |
+| items           | 消息列表（受控）：以消息 id 为稳定 key，流式增量不重建节点 | `FitAiMessage[]` | 必填                                                          |
+| label           | 可访问名称（滚动容器 aria-label）                          | `string`         | —（AI 语言字典：zh-CN `'消息列表'` / en-US `'Message list'`） |
+| followThreshold | 回底判定阈值（px）：距底 ≤ 该值视为在底部，超出暂停跟随    | `number`         | `24`                                                          |
 
 主题不提供 prop：明暗随祖先 `data-fit-theme` 语义变量自动切换。
 
@@ -88,12 +89,12 @@ import '@geniusmanyxh/fit-ai/style'
 ## 无障碍
 
 - 滚动容器 `role="log"` + `aria-live="polite"`：新消息与增量内容由读屏按序
-  礼貌播报；`aria-label` 取 `label` prop。
+  礼貌播报；`aria-label` 取 `label` prop（缺省取 AI 语言字典：zh-CN「消息列表」/ en-US `Message list`）。
 - 滚动容器 `tabindex="0"` 键盘可聚焦，聚焦后可用方向键 / PageUp / PageDown
   滚动；聚焦显示焦点环。
 - 列表为 `ul > li` 语义，条数可被 AT 感知；单条气泡语义见 FitAiBubble。
-- 「新消息」按钮为原生 `<button type="button">`，天然进入 Tab 序列并支持
-  Enter/Space 触发；装饰性箭头 SVG `aria-hidden`。
+- 「新消息」按钮为原生 `<button type="button">`，文案取 AI 语言字典（zh-CN「新消息」/
+  en-US `New messages`），天然进入 Tab 序列并支持 Enter/Space 触发；装饰性箭头 SVG `aria-hidden`。
 - 卸载时清理滚动监听（`onScopeDispose`），无泄漏。
 
 ## Vue 3.6 Vapor 使用说明

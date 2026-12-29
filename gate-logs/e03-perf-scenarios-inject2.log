@@ -1,0 +1,93 @@
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/e03
+
+ ❯ tests/perf/scenarios/regression.test.ts (3 tests | 1 failed) 19ms
+     ✓ 基线覆盖全部 20 个专项场景并记录环境、口径、最小样本与门槛依据 7ms
+     ✓ 最近一次专项运行覆盖全部 20 场景（缺结果显式失败提示先跑 test:perf:scenarios） 5ms
+     × 逐场景退化不超过基线门槛（最小样本 best-of-n + 局部对照归一化 + 逐场景门槛 + 微基准绝对下限） 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/perf/scenarios/regression.test.ts > 专项性能场景回归守卫（最小样本退化超过门槛阻止集成） > 逐场景退化不超过基线门槛（最小样本 best-of-n + 局部对照归一化 + 逐场景门槛 + 微基准绝对下限）
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "table-large-sort-10000: best-of-3 中位数 原始 1028.6ms 对基线 604.8ms（原始退化 70.1%），局部对照归一化 439.84 对基线 252 退化 74.5%（>35%，对照因子 1.00）",
++ ]
+
+ ❯ tests/perf/scenarios/regression.test.ts:188:24
+    186|     expect(loadFactor).toBeGreaterThan(0)
+    187|     expect(Number.isFinite(loadFactor)).toBe(true)
+    188|     expect(violations).toEqual([])
+       |                        ^
+    189|   })
+    190| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  21:16:16
+   Duration  278ms (transform 41ms, setup 0ms, import 116ms, tests 19ms, environment 0ms)
+
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/e03
+
+ ✓ tests/perf/scenarios/regression.test.ts (3 tests) 13ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  21:16:17
+   Duration  277ms (transform 38ms, setup 0ms, import 110ms, tests 13ms, environment 0ms)
+
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/e03
+
+ ❯ tests/perf/scenarios/regression.test.ts (3 tests | 1 failed) 18ms
+     ✓ 基线覆盖全部 20 个专项场景并记录环境、口径、最小样本与门槛依据 6ms
+     ✓ 最近一次专项运行覆盖全部 20 场景（缺结果显式失败提示先跑 test:perf:scenarios） 5ms
+     × 逐场景退化不超过基线门槛（最小样本 best-of-n + 局部对照归一化 + 逐场景门槛 + 微基准绝对下限） 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/perf/scenarios/regression.test.ts > 专项性能场景回归守卫（最小样本退化超过门槛阻止集成） > 逐场景退化不超过基线门槛（最小样本 best-of-n + 局部对照归一化 + 逐场景门槛 + 微基准绝对下限）
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "table-large-render-1000: 最小样本 原始 44.4ms 对基线 21.4ms（原始退化 107.5%），局部对照归一化 15.8572 对基线 7.9259 退化 100.1%（>50%，对照因子 1.07）",
++ ]
+
+ ❯ tests/perf/scenarios/regression.test.ts:188:24
+    186|     expect(loadFactor).toBeGreaterThan(0)
+    187|     expect(Number.isFinite(loadFactor)).toBe(true)
+    188|     expect(violations).toEqual([])
+       |                        ^
+    189|   })
+    190| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  21:16:23
+   Duration  279ms (transform 40ms, setup 0ms, import 114ms, tests 18ms, environment 0ms)
+
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/e03
+
+ ✓ tests/perf/scenarios/regression.test.ts (3 tests) 14ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  21:16:24
+   Duration  292ms (transform 42ms, setup 0ms, import 123ms, tests 14ms, environment 0ms)

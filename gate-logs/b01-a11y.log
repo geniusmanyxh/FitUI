@@ -1,0 +1,23 @@
+[WebServer] (node:55164) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:59136) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] 未选中 e2e 项目，跳过 docs 构建
+
+Running 11 tests using 1 worker
+
+(node:32484) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [a11y-chromium] › ..\..\tests\accessibility\components\b01.spec.ts:17:5 › date-picker/basic light 无 serious/critical 无障碍违规 (1.8s)
+  ok  2 [a11y-chromium] › ..\..\tests\accessibility\components\b01.spec.ts:17:5 › date-picker/features light 无 serious/critical 无障碍违规 (472ms)
+  ok  3 [a11y-chromium] › ..\..\tests\accessibility\components\b01.spec.ts:17:5 › date-picker/states light 无 serious/critical 无障碍违规 (475ms)
+  ok  4 [a11y-chromium] › ..\..\tests\accessibility\components\b01.spec.ts:17:5 › date-picker/basic dark 无 serious/critical 无障碍违规 (389ms)
+  ok  5 [a11y-chromium] › ..\..\tests\accessibility\components\b01.spec.ts:17:5 › date-picker/features dark 无 serious/critical 无障碍违规 (418ms)
+  ok  6 [a11y-chromium] › ..\..\tests\accessibility\components\b01.spec.ts:17:5 › date-picker/states dark 无 serious/critical 无障碍违规 (469ms)
+  ok  7 [a11y-chromium] › ..\..\tests\accessibility\components\b01.spec.ts:27:5 › 动态交互态 › DatePicker 日历展开态 light 无障碍违规为零 (499ms)
+  ok  8 [a11y-chromium] › ..\..\tests\accessibility\components\b01.spec.ts:35:5 › 动态交互态 › DatePicker 快捷选择展开态 light 无障碍违规为零 (506ms)
+  ok  9 [a11y-chromium] › ..\..\tests\accessibility\components\b01.spec.ts:27:5 › 动态交互态 › DatePicker 日历展开态 dark 无障碍违规为零 (500ms)
+  ok 10 [a11y-chromium] › ..\..\tests\accessibility\components\b01.spec.ts:35:5 › 动态交互态 › DatePicker 快捷选择展开态 dark 无障碍违规为零 (515ms)
+  ok 11 [a11y-chromium] › ..\..\tests\accessibility\components\b01.spec.ts:44:3 › 动态交互态 › DatePicker 表单错误态无障碍违规为零 (514ms)
+
+  11 passed (9.3s)

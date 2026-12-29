@@ -40,6 +40,7 @@ function formItemContext(overrides: Partial<FitFormItemContext> = {}): FitFormIt
     status: computed(() => 'error' as const),
     size: computed(() => 'lg' as const),
     disabled: computed(() => false),
+    readonly: computed(() => false),
     validate: vi.fn(),
     ...overrides,
   }
@@ -385,6 +386,75 @@ describe('FitInputNumber', () => {
     expect(document.activeElement).toBe(el)
     ;(h.container.querySelector('.blur-trigger') as HTMLButtonElement).click()
     expect(document.activeElement).not.toBe(el)
+    h.unmount()
+  })
+})
+
+describe('FitInputNumber 边界补充（E02）', () => {
+  it('stepStrictly：小数步长按小数位缩放取整（1.3 → 1.5，step=0.5）', () => {
+    const h = mountVapor(FitInputNumber, {
+      props: { modelValue: 1, step: 0.5, stepStrictly: true },
+    })
+    type(input(h.container), '1.3')
+    blur(input(h.container))
+    expect(h.emitted()['update:modelValue']).toEqual([[1.5]])
+    h.unmount()
+  })
+
+  it('decrease：到达 min、readonly 阻断；null 起步以 0 为基数', () => {
+    const atMin = mountVapor(FitInputNumber, { props: { modelValue: 1, min: 1 } })
+    btn(atMin.container, 'decrease').click()
+    expect(atMin.emitted()['update:modelValue']).toBeUndefined()
+    atMin.unmount()
+
+    const readonly = mountVapor(FitInputNumber, { props: { modelValue: 1, readonly: true } })
+    btn(readonly.container, 'decrease').click()
+    expect(readonly.emitted()['update:modelValue']).toBeUndefined()
+    readonly.unmount()
+
+    const fromNull = mountVapor(FitInputNumber, { props: { modelValue: null } })
+    btn(fromNull.container, 'decrease').click()
+    expect(fromNull.emitted()['update:modelValue']).toEqual([[-1]])
+    fromNull.unmount()
+  })
+
+  it('precision：0 位小数输入截断到整数；无小数点输入不截断', () => {
+    const zero = mountVapor(FitInputNumber, { props: { modelValue: 1, precision: 0 } })
+    type(input(zero.container), '2.9')
+    expect(input(zero.container).value).toBe('2')
+    blur(input(zero.container))
+    expect(zero.emitted()['update:modelValue']).toEqual([[2]])
+    zero.unmount()
+
+    const noDot = mountVapor(FitInputNumber, { props: { modelValue: 1, precision: 2 } })
+    type(input(noDot.container), '3')
+    expect(input(noDot.container).value).toBe('3')
+    blur(input(noDot.container))
+    expect(noDot.emitted()['update:modelValue']).toEqual([[3]])
+    noDot.unmount()
+  })
+
+  it('valueOnClear：max 非有限回退 null；旧值已为 null 清空不发 change', () => {
+    const h = mountVapor(FitInputNumber, { props: { modelValue: 5, valueOnClear: 'max' } })
+    type(input(h.container), '')
+    blur(input(h.container))
+    expect(h.emitted()['update:modelValue']).toEqual([[null]])
+    h.unmount()
+
+    const alreadyNull = mountVapor(FitInputNumber, { props: { modelValue: null } })
+    type(input(alreadyNull.container), '')
+    blur(input(alreadyNull.container))
+    expect(alreadyNull.emitted()['update:modelValue']).toEqual([[null]])
+    expect(alreadyNull.emitted().change).toBeUndefined()
+    alreadyNull.unmount()
+  })
+
+  it('键盘：非方向键不阻止默认行为、不步进', () => {
+    const h = mountVapor(FitInputNumber, { props: { modelValue: 5 } })
+    const enter = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })
+    input(h.container).dispatchEvent(enter)
+    expect(enter.defaultPrevented).toBe(false)
+    expect(h.emitted()['update:modelValue']).toBeUndefined()
     h.unmount()
   })
 })

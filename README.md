@@ -17,7 +17,7 @@
 - **纯 Vapor 渲染**：组件一律 `<script setup lang="ts" vapor>`，应用使用 `createVaporApp`，无 VDOM 运行时开销。
 - **双包拆分**：基础组件 `@geniusmanyxh/fit-ui` 与 AI 组件 `@geniusmanyxh/fit-ai` 独立版本线，AI 包零 Core 运行时依赖。
 - **深海青设计系统**：`--fit-*` 设计令牌，明暗主题 `[data-fit-theme]`，`FitConfigProvider` 全局配置。
-- **按需消费**：仅 ESM；组件样式自动关联（子路径 `style.css` + 自动导入插件 / `FitUIResolver` / `FitAiResolver`）；主题显式引入 `@geniusmanyxh/fit-ui/theme`。
+- **按需消费**：仅 ESM；组件子路径（如 `@geniusmanyxh/fit-ui/button`）自动加载公共主题、自身及依赖组件样式；Vapor 自动导入插件同样自动关联；根入口命名导入需配合 `@geniusmanyxh/fit-ui/style` 全量样式；`@geniusmanyxh/fit-ui/theme` 仅公共主题令牌。
 - **TypeScript**：strict 模式，完整类型定义与中文 JSDoc。
 - **质量门禁**：单元 / 真实浏览器 e2e（Chromium、Firefox、WebKit）/ 视觉回归 / axe 无障碍 / 移动端 / 性能基准 / Tree Shaking 真实消费验证。
 
@@ -25,7 +25,7 @@
 
 FitUI 2.0 目前处于 **alpha 预发布阶段**：上游 Vue 3.6 仍为预发布版本
 （`vue: ^3.6.0-rc.20`），现阶段仅交付本地候选版本，**尚未发布 npm**。
-1.x 稳定版文档见 <http://fitui.itbooks.work>；1.x 源码保留在 `dev-vite8` 分支与 Git 历史中。
+1.x 稳定版文档见 <http://fitui.itbooks.work>；1.x 源码保留在 Git 历史中（参考提交 `7959d1f`，可用 `git show 7959d1f:<path>` 或 `git worktree add` 检出查阅）。
 
 ## 快速开始
 
@@ -37,7 +37,7 @@ pnpm add @geniusmanyxh/fit-ai
 
 ```vue
 <script setup lang="ts" vapor>
-import { FitButton } from '@geniusmanyxh/fit-ui'
+import { FitButton } from '@geniusmanyxh/fit-ui/button'
 </script>
 
 <template>
@@ -49,12 +49,29 @@ import { FitButton } from '@geniusmanyxh/fit-ui'
 // main.ts —— 应用入口必须使用 Vapor
 import { createVaporApp } from 'vue'
 import App from './App.vue'
-import '@geniusmanyxh/fit-ui/theme'
 
 createVaporApp(App).mount('#app')
 ```
 
-组件样式随按需导入自动关联；完整安装与自动导入配置见文档站「安装」与「快速开始」。
+组件子路径入口会自动加载公共主题、组件自身及依赖组件样式（如 `FitTable` 自动带上
+`FitCheckbox` / `FitEmpty` / `FitLoading` 样式），无需再手动引入主题或 `style.css`。
+
+| 使用方式                                       | 样式行为                         | 定位     |
+| ---------------------------------------------- | -------------------------------- | -------- |
+| `@geniusmanyxh/fit-ui/button` 等组件子路径     | 自动加载主题、自身及依赖组件样式 | 默认推荐 |
+| Vapor 自动导入插件 `@geniusmanyxh/fit-ui/vite` | 自动加载对应组件及依赖样式       | 推荐     |
+| 包根命名导入 + `@geniusmanyxh/fit-ui/style`    | 全量样式                         | 手动导入 |
+| `@geniusmanyxh/fit-ui/full`                    | 全量注册及全量样式               | 全量安装 |
+| `@geniusmanyxh/fit-ui/theme`                   | 仅公共主题令牌                   | 主题定制 |
+
+根入口命名导入示例：
+
+```ts
+import { FitButton } from '@geniusmanyxh/fit-ui'
+import '@geniusmanyxh/fit-ui/style'
+```
+
+完整安装与自动导入配置见文档站「安装」与「快速开始」。
 
 ## 从 1.x 迁移
 

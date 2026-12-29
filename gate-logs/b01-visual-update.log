@@ -1,0 +1,20 @@
+[WebServer] (node:28072) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:17484) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] 未选中 e2e 项目，跳过 docs 构建
+
+Running 4 tests using 1 worker
+
+(node:52536) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+A snapshot doesn't exist at F:\CodeSpace\FitUI\.worktrees\b01\tests\visual\__snapshots__\visual-chromium\b01-light.png, writing actual.
+  ok 1 [visual-chromium] › ..\..\tests\visual\components\b01.spec.ts:11:1 › B01 状态示例亮色基准 (958ms)
+A snapshot doesn't exist at F:\CodeSpace\FitUI\.worktrees\b01\tests\visual\__snapshots__\visual-chromium\b01-dark.png, writing actual.
+  ok 2 [visual-chromium] › ..\..\tests\visual\components\b01.spec.ts:21:1 › B01 状态示例暗色基准 (545ms)
+A snapshot doesn't exist at F:\CodeSpace\FitUI\.worktrees\b01\tests\visual\__snapshots__\visual-chromium\b01-panel-light.png, writing actual.
+  ok 3 [visual-chromium] › ..\..\tests\visual\components\b01.spec.ts:31:1 › B01 日历浮层亮色基准 (521ms)
+A snapshot doesn't exist at F:\CodeSpace\FitUI\.worktrees\b01\tests\visual\__snapshots__\visual-chromium\b01-panel-dark.png, writing actual.
+  ok 4 [visual-chromium] › ..\..\tests\visual\components\b01.spec.ts:42:1 › B01 日历浮层暗色基准 (566ms)
+
+  4 passed (4.9s)

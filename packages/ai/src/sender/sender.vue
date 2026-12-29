@@ -1,6 +1,7 @@
 <script setup lang="ts" vapor>
 import { computed, nextTick, onMounted, ref, useTemplateRef, watch } from 'vue'
 import { useConfig } from '@fit-internal/composables'
+import { useFitAiLocale } from '../locale'
 import type { FitAiSenderProps } from './types'
 
 // boolean prop 显式 default: undefined，绕过 Boolean casting（缺省铸 false 会吞掉回退）
@@ -12,7 +13,7 @@ const {
   size: sizeProp = undefined,
   autosize = true,
   maxlength = undefined,
-  label = '消息输入',
+  label = undefined,
   id = undefined,
   error = undefined,
 } = defineProps<FitAiSenderProps>()
@@ -23,9 +24,11 @@ const emit = defineEmits<{
 }>()
 
 const config = useConfig()
+const { messages } = useFitAiLocale()
 
 // 生效值优先级：显式 props > ConfigProvider（仅 size）> 组件默认
 const size = computed(() => sizeProp ?? config.size.value)
+const resolvedLabel = computed(() => label ?? messages.value.sender.label)
 const disabled = computed(() => disabledProp ?? false)
 
 // 模块级计数器生成稳定 id（禁实例 UID）；显式 id 响应式优先（O-2）
@@ -44,7 +47,11 @@ const autosizeOverflow = ref<'hidden' | 'auto'>('hidden')
 const hasError = computed(() => Boolean(error))
 const canSubmit = computed(() => !disabled.value && !loading && modelValue.trim() !== '')
 const statusText = computed(() =>
-  loading ? '正在生成回复' : justStopped.value ? '已停止生成' : '',
+  loading
+    ? messages.value.sender.generating
+    : justStopped.value
+      ? messages.value.sender.stopped
+      : '',
 )
 const rows = computed(() =>
   autosize ? (typeof autosize === 'object' ? (autosize.minRows ?? 1) : 1) : 2,
@@ -150,7 +157,7 @@ let senderSeed = 0
 
 <template>
   <div :class="rootClass">
-    <label class="fit-ai-sender__label" :for="inputId">{{ label }}</label>
+    <label class="fit-ai-sender__label" :for="inputId">{{ resolvedLabel }}</label>
     <div class="fit-ai-sender__body">
       <textarea
         ref="textarea"
@@ -174,7 +181,7 @@ let senderSeed = 0
           v-if="loading"
           type="button"
           class="fit-ai-sender__action fit-ai-sender__action--stop"
-          aria-label="停止生成"
+          :aria-label="messages.sender.stop"
           :disabled="disabled"
           @click="handleStop"
         >
@@ -186,7 +193,7 @@ let senderSeed = 0
           v-else
           type="button"
           class="fit-ai-sender__action fit-ai-sender__action--send"
-          aria-label="发送"
+          :aria-label="messages.sender.send"
           :disabled="!canSubmit"
           @click="handleSubmit"
         >

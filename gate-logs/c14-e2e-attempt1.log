@@ -1,0 +1,179 @@
+[WebServer] (node:40680) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:31072) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:11132) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:38476) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] docs 构建完成，用时 5.0s
+(node:43780) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+Running 10 tests using 1 worker
+
+(node:34096) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium-desktop-1440] › ..\..\tests\e2e\components\c14.spec.ts:7:1 › Select 远程搜索：防抖、loading、结果替换、标签缓存与 IME (4.6s)
+  x   2 [chromium-desktop-1440] › ..\..\tests\e2e\components\c14.spec.ts:58:1 › Select 只读：不可打开、隐藏清空、继承表单只读上下文 (652ms)
+(node:43068) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  3 [chromium-desktop-1440] › ..\..\tests\e2e\components\c14.spec.ts:96:1 › Select 虚拟滚动：仅渲染可视区、滚动与键盘跨全量选项、过滤 (938ms)
+  x   4 [chromium-desktop-1440] › ..\..\tests\e2e\components\c14.spec.ts:148:1 › Select 自定义插槽：选项、已选项、空态与错误态 (338ms)
+(node:43524) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  5 [chromium-desktop-1440] › ..\..\tests\e2e\components\c14.spec.ts:186:1 › Select 多选标签折叠：+M、隐藏项提示与移除更新 (655ms)
+(node:11152) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  6 [chromium-mobile-390] › ..\..\tests\e2e\components\c14.spec.ts:7:1 › Select 远程搜索：防抖、loading、结果替换、标签缓存与 IME (3.5s)
+  x   7 [chromium-mobile-390] › ..\..\tests\e2e\components\c14.spec.ts:58:1 › Select 只读：不可打开、隐藏清空、继承表单只读上下文 (678ms)
+(node:45900) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  8 [chromium-mobile-390] › ..\..\tests\e2e\components\c14.spec.ts:96:1 › Select 虚拟滚动：仅渲染可视区、滚动与键盘跨全量选项、过滤 (954ms)
+  x   9 [chromium-mobile-390] › ..\..\tests\e2e\components\c14.spec.ts:148:1 › Select 自定义插槽：选项、已选项、空态与错误态 (307ms)
+(node:40380) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 10 [chromium-mobile-390] › ..\..\tests\e2e\components\c14.spec.ts:186:1 › Select 多选标签折叠：+M、隐藏项提示与移除更新 (653ms)
+
+
+  1) [chromium-desktop-1440] › ..\..\tests\e2e\components\c14.spec.ts:58:1 › Select 只读：不可打开、隐藏清空、继承表单只读上下文 
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator: getByTestId('select-readonly-form-city').getByRole('combobox')
+    Expected: "北京"
+    Error: Not an input element
+
+    Call log:
+      - Expect "toHaveValue" getByTestId('select-readonly-form-city').getByRole('combobox') with timeout 5000ms
+      - waiting for getByTestId('select-readonly-form-city').getByRole('combobox')
+
+
+      88 |   await expect(page.getByRole('listbox')).toBeVisible()
+      89 |   await page.getByRole('option', { name: '北京' }).click()
+    > 90 |   await expect(formCombobox).toHaveValue('北京')
+         |                              ^
+      91 |   await formSelect.hover()
+      92 |   await formSelect.getByRole('button', { name: '清空' }).click()
+      93 |   await expect(formCombobox).toHaveValue('请选择')
+        at F:\CodeSpace\FitUI\.worktrees\c14\tests\e2e\components\c14.spec.ts:90:30
+
+    Error Context: ..\..\test-results\e2e-components-c14-Select-只读：不可打开、隐藏清空、继承表单只读上下文-chromium-desktop-1440\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-components-c14-Select-只读：不可打开、隐藏清空、继承表单只读上下文-chromium-desktop-1440\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-components-c14-Select-只读：不可打开、隐藏清空、继承表单只读上下文-chromium-desktop-1440\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium-desktop-1440] › ..\..\tests\e2e\components\c14.spec.ts:148:1 › Select 自定义插槽：选项、已选项、空态与错误态 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('select-custom-single').locator('.select-custom-example__selected')
+    Expected substring: "专业版"
+    Error: strict mode violation: getByTestId('select-custom-single').locator('.select-custom-example__selected') resolved to 2 elements:
+        1) <span class="select-custom-example__selected">…</span> aka getByText('专业版pro').first()
+        2) <span class="select-custom-example__selected">…</span> aka getByText('专业版pro').nth(1)
+
+    Call log:
+      - Expect "toContainText" getByTestId('select-custom-single').locator('.select-custom-example__selected') with timeout 5000ms
+      - waiting for getByTestId('select-custom-single').locator('.select-custom-example__selected')
+
+
+      149 |   await page.goto('/demo/core/select/custom?theme=light')
+      150 |   const single = page.getByTestId('select-custom-single')
+    > 151 |   await expect(single.locator('.select-custom-example__selected')).toContainText('专业版')
+          |                                                                    ^
+      152 |   await expect(single.locator('.select-custom-example__selected')).toContainText('pro')
+      153 |   await single.getByRole('combobox').click()
+      154 |   await expect(page.locator('.select-custom-example__option')).toHaveCount(3)
+        at F:\CodeSpace\FitUI\.worktrees\c14\tests\e2e\components\c14.spec.ts:151:68
+
+    Error Context: ..\..\test-results\e2e-components-c14-Select-自定义插槽：选项、已选项、空态与错误态-chromium-desktop-1440\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-components-c14-Select-自定义插槽：选项、已选项、空态与错误态-chromium-desktop-1440\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-components-c14-Select-自定义插槽：选项、已选项、空态与错误态-chromium-desktop-1440\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium-mobile-390] › ..\..\tests\e2e\components\c14.spec.ts:58:1 › Select 只读：不可打开、隐藏清空、继承表单只读上下文 
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator: getByTestId('select-readonly-form-city').getByRole('combobox')
+    Expected: "北京"
+    Error: Not an input element
+
+    Call log:
+      - Expect "toHaveValue" getByTestId('select-readonly-form-city').getByRole('combobox') with timeout 5000ms
+      - waiting for getByTestId('select-readonly-form-city').getByRole('combobox')
+
+
+      88 |   await expect(page.getByRole('listbox')).toBeVisible()
+      89 |   await page.getByRole('option', { name: '北京' }).click()
+    > 90 |   await expect(formCombobox).toHaveValue('北京')
+         |                              ^
+      91 |   await formSelect.hover()
+      92 |   await formSelect.getByRole('button', { name: '清空' }).click()
+      93 |   await expect(formCombobox).toHaveValue('请选择')
+        at F:\CodeSpace\FitUI\.worktrees\c14\tests\e2e\components\c14.spec.ts:90:30
+
+    Error Context: ..\..\test-results\e2e-components-c14-Select-只读：不可打开、隐藏清空、继承表单只读上下文-chromium-mobile-390\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-components-c14-Select-只读：不可打开、隐藏清空、继承表单只读上下文-chromium-mobile-390\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-components-c14-Select-只读：不可打开、隐藏清空、继承表单只读上下文-chromium-mobile-390\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [chromium-mobile-390] › ..\..\tests\e2e\components\c14.spec.ts:148:1 › Select 自定义插槽：选项、已选项、空态与错误态 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('select-custom-single').locator('.select-custom-example__selected')
+    Expected substring: "专业版"
+    Error: strict mode violation: getByTestId('select-custom-single').locator('.select-custom-example__selected') resolved to 2 elements:
+        1) <span class="select-custom-example__selected">…</span> aka getByText('专业版pro').first()
+        2) <span class="select-custom-example__selected">…</span> aka getByText('专业版pro').nth(1)
+
+    Call log:
+      - Expect "toContainText" getByTestId('select-custom-single').locator('.select-custom-example__selected') with timeout 5000ms
+      - waiting for getByTestId('select-custom-single').locator('.select-custom-example__selected')
+
+
+      149 |   await page.goto('/demo/core/select/custom?theme=light')
+      150 |   const single = page.getByTestId('select-custom-single')
+    > 151 |   await expect(single.locator('.select-custom-example__selected')).toContainText('专业版')
+          |                                                                    ^
+      152 |   await expect(single.locator('.select-custom-example__selected')).toContainText('pro')
+      153 |   await single.getByRole('combobox').click()
+      154 |   await expect(page.locator('.select-custom-example__option')).toHaveCount(3)
+        at F:\CodeSpace\FitUI\.worktrees\c14\tests\e2e\components\c14.spec.ts:151:68
+
+    Error Context: ..\..\test-results\e2e-components-c14-Select-自定义插槽：选项、已选项、空态与错误态-chromium-mobile-390\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-components-c14-Select-自定义插槽：选项、已选项、空态与错误态-chromium-mobile-390\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-components-c14-Select-自定义插槽：选项、已选项、空态与错误态-chromium-mobile-390\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4 failed
+    [chromium-desktop-1440] › ..\..\tests\e2e\components\c14.spec.ts:58:1 › Select 只读：不可打开、隐藏清空、继承表单只读上下文 
+    [chromium-desktop-1440] › ..\..\tests\e2e\components\c14.spec.ts:148:1 › Select 自定义插槽：选项、已选项、空态与错误态 
+    [chromium-mobile-390] › ..\..\tests\e2e\components\c14.spec.ts:58:1 › Select 只读：不可打开、隐藏清空、继承表单只读上下文 
+    [chromium-mobile-390] › ..\..\tests\e2e\components\c14.spec.ts:148:1 › Select 自定义插槽：选项、已选项、空态与错误态 
+  6 passed (28.1s)
+undefined
+F:\CodeSpace\FitUI\.worktrees\c14\internal\testing:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command "playwright" not found

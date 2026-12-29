@@ -1,5 +1,6 @@
 <script setup lang="ts" vapor>
 import { computed } from 'vue'
+import { useLocale } from '../locale'
 import type { FitProgressProps } from './types'
 
 const {
@@ -17,8 +18,10 @@ const {
   duration = 3000,
   striped = false,
   stripedFlow = false,
-  ariaLabel = '进度',
+  ariaLabel = undefined,
 } = defineProps<FitProgressProps>()
+const { messages } = useLocale()
+const resolvedAriaLabel = computed(() => ariaLabel ?? messages.value.progress.ariaLabel)
 const emit = defineEmits<{ click: [event: MouseEvent] }>()
 
 const clamped = computed(() => Math.min(100, Math.max(0, percentage)))
@@ -99,7 +102,7 @@ function onClick(event: MouseEvent) {
   <div
     :class="rootClass"
     role="progressbar"
-    :aria-label="ariaLabel"
+    :aria-label="resolvedAriaLabel"
     aria-valuemin="0"
     aria-valuemax="100"
     :aria-valuenow="indeterminate ? undefined : clamped"

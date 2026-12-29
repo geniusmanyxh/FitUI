@@ -3,6 +3,8 @@
  * 颜色一律走语义 tokens；回退底色由文字主色透明混合派生，明暗自适应。
  */
 .fit-avatar {
+  --_fit-avatar-icon-ratio: 60%;
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -13,14 +15,14 @@
   background: color-mix(in srgb, var(--fit-color-text-primary) 16%, transparent);
   color: var(--fit-color-text-primary);
   font-family: var(--fit-font-family);
-  font-size: var(--fit-font-size-body);
+  font-size: var(--fit-text-body-size);
   line-height: 1;
   vertical-align: middle;
 }
 
 /* ---------- 形状 ---------- */
 .fit-avatar--circle {
-  border-radius: 50%;
+  border-radius: var(--fit-radius-circle);
 }
 .fit-avatar--square {
   border-radius: var(--fit-radius-md);
@@ -30,12 +32,12 @@
 .fit-avatar--sm {
   width: var(--fit-control-height-sm);
   height: var(--fit-control-height-sm);
-  font-size: var(--fit-font-size-aux);
+  font-size: var(--fit-text-aux-size);
 }
 .fit-avatar--lg {
   width: var(--fit-control-height-lg);
   height: var(--fit-control-height-lg);
-  font-size: var(--fit-font-size-title);
+  font-size: var(--fit-text-title-size);
 }
 
 /* ---------- 内容 ---------- */
@@ -48,8 +50,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 60%;
-  height: 60%;
+  width: var(--_fit-avatar-icon-ratio);
+  height: var(--_fit-avatar-icon-ratio);
 }
 .fit-avatar__icon svg {
   width: 100%;

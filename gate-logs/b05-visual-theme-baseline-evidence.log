@@ -1,0 +1,2 @@
+light {"expected":"1440x4129","actual":"1440x4225","delta":96,"diffPixels":45564,"diffRatio":0.0077,"diffBox":{"minX":24,"minY":2732,"maxX":239,"maxY":4128},"shiftChecked":2011680,"shiftMismatch":0,"bottomMismatch":0}
+dark {"expected":"1440x4129","actual":"1440x4225","delta":96,"diffPixels":45599,"diffRatio":0.0077,"diffBox":{"minX":24,"minY":2732,"maxX":239,"maxY":4128},"shiftChecked":2011680,"shiftMismatch":0,"bottomMismatch":0}

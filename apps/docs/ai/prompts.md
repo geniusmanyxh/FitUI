@@ -7,12 +7,13 @@
 ## 安装及导入
 
 ```ts
-import { FitAiPrompts } from '@geniusmanyxh/fit-ai'
+import { FitAiPrompts } from '@geniusmanyxh/fit-ai/prompts'
 ```
 
-样式随组件按需自动注入（自动导入 resolver 已接线）；全量引入时使用：
+子路径入口自动加载公共主题、自身及依赖组件样式；全量引入时使用根入口并显式引入全量样式：
 
 ```ts
+import { FitAiPrompts } from '@geniusmanyxh/fit-ai'
 import '@geniusmanyxh/fit-ai/style'
 ```
 
@@ -42,12 +43,12 @@ import '@geniusmanyxh/fit-ai/style'
 
 ## Props
 
-| 属性   | 说明                            | 类型                   | 默认值                   |
-| ------ | ------------------------------- | ---------------------- | ------------------------ |
-| items  | 提示词列表（扁平默认形态）      | `FitAiPrompt[]`        | `[]`                     |
-| groups | 分组展示：提供时优先于 items    | `FitAiPromptGroup[]`   | —                        |
-| label  | 可访问名称（根节点 aria-label） | `string`               | `'提示词'`               |
-| size   | 尺寸档位                        | `'sm' \| 'md' \| 'lg'` | `'md'`（可继承全局配置） |
+| 属性   | 说明                            | 类型                   | 默认值                                                 |
+| ------ | ------------------------------- | ---------------------- | ------------------------------------------------------ |
+| items  | 提示词列表（扁平默认形态）      | `FitAiPrompt[]`        | `[]`                                                   |
+| groups | 分组展示：提供时优先于 items    | `FitAiPromptGroup[]`   | —                                                      |
+| label  | 可访问名称（根节点 aria-label） | `string`               | —（AI 语言字典：zh-CN `'提示词'` / en-US `'Prompts'`） |
+| size   | 尺寸档位                        | `'sm' \| 'md' \| 'lg'` | `'md'`（可继承全局配置）                               |
 
 生效值优先级：显式 props > FitConfigProvider（仅 size）> 组件默认。
 
@@ -100,7 +101,8 @@ import '@geniusmanyxh/fit-ai/style'
 
 ## 无障碍
 
-- 根节点 `role="group"` + `aria-label`（`label` prop）标注提示词区域。
+- 根节点 `role="group"` + `aria-label`（`label` prop，缺省取 AI 语言字典：zh-CN「提示词」/
+  en-US `Prompts`）标注提示词区域。
 - 条目为原生 `<button type="button">`，天然进入 Tab 序列并支持 Enter/Space 触发。
 - 分组标题为 `<h3>`，经 id 与组内 `<ul>` 的 `aria-labelledby` 关联；
   扁平形态列表以 `label` 作为 `aria-label`。

@@ -6,12 +6,11 @@
 pnpm add @geniusmanyxh/fit-ui
 ```
 
-## 2. 引入主题样式
+## 2. 创建 Vapor 应用入口
 
 ```ts
 // main.ts
 import { createVaporApp } from 'vue'
-import '@geniusmanyxh/fit-ui/theme'
 import App from './App.vue'
 
 createVaporApp(App).mount('#app')
@@ -23,11 +22,26 @@ FitUI 组件全部为 Vapor 模式编译，应用入口须使用 `createVaporApp
 
 ## 3. 使用组件
 
+默认推荐组件子路径导入：入口会自动加载公共主题、组件自身及依赖组件样式，无需手动引入主题或 `style.css`。
+
+```vue
+<script setup lang="ts" vapor>
+import { FitButton } from '@geniusmanyxh/fit-ui/button'
+</script>
+
+<template>
+  <FitButton color="primary">你好 FitUI</FitButton>
+</template>
+```
+
+组合组件同样自动关联依赖样式，例如 `FitTable` 会加载 `FitCheckbox` / `FitEmpty` /
+`FitLoading`，`FitAiChat` 会加载消息区、输入区、提示词与 Markdown 样式。
+
 以全局配置提供者为例，注入主题模式、控件尺寸与语言：
 
 ```vue
-<script setup lang="ts">
-import { FitConfigProvider } from '@geniusmanyxh/fit-ui'
+<script setup lang="ts" vapor>
+import { FitConfigProvider } from '@geniusmanyxh/fit-ui/config-provider'
 </script>
 
 <template>
@@ -39,8 +53,16 @@ import { FitConfigProvider } from '@geniusmanyxh/fit-ui'
 
 `FitConfigProvider` 支持嵌套局部覆盖（如子树暗色 + 自定义品牌色），详见基础组件分区。
 
+## 其他样式方式
+
+- 根入口命名导入 + 全量样式：`import { FitButton } from '@geniusmanyxh/fit-ui'` 与 `import '@geniusmanyxh/fit-ui/style'`。
+- 全量注册：`@geniusmanyxh/fit-ui/full` 注册全部组件并引入全量样式。
+- 主题定制：`@geniusmanyxh/fit-ui/theme` 仅包含公共主题令牌，不包含组件样式。
+- Vapor 自动导入插件：`@geniusmanyxh/fit-ui/vite` 自动注入组件导入并加载对应及依赖样式。
+
 ## 下一步
 
 - [基础组件总览](/components/)
+- [订单管理参考应用](/guide/reference-app)
 - [暗色模式](/theme/dark-mode)
 - [Vapor 渲染](/guide/vapor)

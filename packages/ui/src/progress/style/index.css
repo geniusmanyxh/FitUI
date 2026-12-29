@@ -5,10 +5,11 @@
  */
 .fit-progress {
   --_fit-progress-color: var(--fit-color-primary);
+  --_fit-progress-height: 6px;
 
   font-family: var(--fit-font-family);
-  font-size: var(--fit-font-size-aux);
-  line-height: var(--fit-line-height-aux);
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
   color: var(--fit-color-text-primary);
 }
 .fit-progress--line {
@@ -36,8 +37,8 @@
 }
 .fit-progress__outer {
   flex: 1;
-  height: 6px;
-  border-radius: 999px;
+  height: var(--_fit-progress-height);
+  border-radius: var(--fit-radius-pill);
   background: var(--fit-color-border);
   overflow: hidden;
 }
@@ -46,9 +47,9 @@
   align-items: center;
   justify-content: flex-end;
   height: 100%;
-  border-radius: 999px;
+  border-radius: var(--fit-radius-pill);
   background: var(--_fit-progress-color);
-  transition: width 0.3s ease;
+  transition: width var(--fit-motion-duration-progress) var(--fit-motion-ease-standard);
 }
 .fit-progress__text {
   flex: none;
@@ -76,7 +77,8 @@
   background-size: var(--fit-space-16) var(--fit-space-16);
 }
 .fit-progress__inner.is-striped-flow {
-  animation: fit-progress-striped-flow 1s linear infinite;
+  animation: fit-progress-striped-flow var(--fit-motion-duration-bounce)
+    var(--fit-motion-ease-linear) infinite;
 }
 @keyframes fit-progress-striped-flow {
   from {
@@ -90,7 +92,8 @@
 /* ---------- 不确定态（线形：往返滑动） ---------- */
 .fit-progress__inner.is-indeterminate {
   width: 40%;
-  animation: fit-progress-indeterminate 1.5s linear infinite;
+  animation: fit-progress-indeterminate var(--fit-motion-duration-indeterminate)
+    var(--fit-motion-ease-linear) infinite;
 }
 @keyframes fit-progress-indeterminate {
   from {
@@ -112,7 +115,7 @@
   height: 100%;
 }
 .fit-progress__path {
-  transition: stroke-dashoffset 0.3s ease;
+  transition: stroke-dashoffset var(--fit-motion-duration-progress) var(--fit-motion-ease-standard);
 }
 .fit-progress__circle .fit-progress__text {
   position: absolute;
@@ -124,10 +127,22 @@
 /* 不确定态（环形：固定四分之一弧旋转） */
 .fit-progress__path.is-indeterminate {
   transform-origin: 50% 50%;
-  animation: fit-progress-rotate 1.5s linear infinite;
+  animation: fit-progress-rotate var(--fit-motion-duration-indeterminate)
+    var(--fit-motion-ease-linear) infinite;
 }
 @keyframes fit-progress-rotate {
   to {
     transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fit-progress__inner,
+  .fit-progress__path {
+    transition: none;
+  }
+  .fit-progress__inner.is-striped-flow,
+  .fit-progress__inner.is-indeterminate,
+  .fit-progress__path.is-indeterminate {
+    animation: none;
   }
 }

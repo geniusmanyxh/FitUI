@@ -1,0 +1,64 @@
+# FitUI 2.0 夜间检查（Alpha.3 E01）：三浏览器 × 四视口 e2e、视觉回归、无障碍、全部示例。
+# 全部步骤串行执行（共享消费夹具禁止并发覆盖构建目录）。
+name: fit2-nightly
+
+on:
+  schedule:
+    - cron: '0 18 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: fit2-nightly-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  FIT_PLAYGROUND_PORT: '5134'
+  FIT_TEST_PORT: '5386'
+  FIT_GALLERY_TEST_PORT: '5396'
+  FIT_CONSUMER_BROWSER_PORT: '5386'
+
+jobs:
+  nightly:
+    name: 夜间检查（三浏览器/四视口/视觉/无障碍/全部示例）
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.27.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+      - name: 安装依赖（冻结锁文件）
+        run: pnpm install --frozen-lockfile
+      - name: 安装 Playwright 1.66.1 浏览器与系统依赖（Chromium/Firefox/WebKit）
+        run: node scripts/ci-playwright.mjs --browsers=all --with-deps
+      - name: 夜间检查（三浏览器/四视口/视觉/无障碍/全部示例）
+        run: node scripts/ci.mjs --flow=nightly
+      - name: 记录作业状态与步骤结果
+        if: always()
+        run: node scripts/ci-job-status.mjs
+        env:
+          FIT_CI_JOB: nightly
+          FIT_CI_JOB_STATUS: ${{ job.status }}
+          FIT_CI_STEPS_JSON: ${{ toJSON(steps) }}
+      - name: 上传失败产物（报告/截图/trace/退出码）
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightly-artifacts
+          path: |
+            test-results/
+            playwright-report/
+            gate-logs/
+            node_modules/.cache/u05-consumer-browser/
+            node_modules/.cache/u02-style-browser/
+          if-no-files-found: ignore
+          retention-days: 14
+          include-hidden-files: true

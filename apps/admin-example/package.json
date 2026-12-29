@@ -1,0 +1,20 @@
+{
+  "name": "@fit-apps/admin-example",
+  "version": "0.0.0",
+  "private": true,
+  "description": "FitUI 2.0 订单管理参考应用（Vue Vapor + Vite）",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@geniusmanyxh/fit-ui": "workspace:*"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "catalog:",
+    "vite": "catalog:",
+    "vue": "catalog:"
+  }
+}

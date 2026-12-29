@@ -1,0 +1,31 @@
+[WebServer] (node:47036) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:34792) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:45772) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:66276) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] docs 构建完成，用时 5.0s
+(node:25376) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+Running 10 tests using 1 worker
+
+(node:57688) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium-desktop-1440] › ..\..\tests\e2e\components\b04.spec.ts:6:1 › Upload：文件选择、自动上传进度、成功链接与移除 (2.6s)
+  ok  2 [chromium-desktop-1440] › ..\..\tests\e2e\components\b04.spec.ts:36:1 › Upload：拖拽上传、取消与重试、类型/重复拒绝与手动提交 (1.8s)
+  ok  3 [chromium-desktop-1440] › ..\..\tests\e2e\components\b04.spec.ts:98:1 › Upload：状态类、文件状态列表与表单校验联动（含上传中提交） (1.3s)
+  ok  4 [chromium-desktop-1440] › ..\..\tests\e2e\components\b04.spec.ts:155:1 › Upload：暗色主题真实配色切换 (418ms)
+  ok  5 [chromium-desktop-1440] › ..\..\tests\e2e\components\b04.spec.ts:171:1 › Upload：视口内布局、触控尺寸与移动端无横向溢出 (290ms)
+(node:10500) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  6 [chromium-mobile-390] › ..\..\tests\e2e\components\b04.spec.ts:6:1 › Upload：文件选择、自动上传进度、成功链接与移除 (1.6s)
+  ok  7 [chromium-mobile-390] › ..\..\tests\e2e\components\b04.spec.ts:36:1 › Upload：拖拽上传、取消与重试、类型/重复拒绝与手动提交 (2.0s)
+  ok  8 [chromium-mobile-390] › ..\..\tests\e2e\components\b04.spec.ts:98:1 › Upload：状态类、文件状态列表与表单校验联动（含上传中提交） (1.5s)
+  ok  9 [chromium-mobile-390] › ..\..\tests\e2e\components\b04.spec.ts:155:1 › Upload：暗色主题真实配色切换 (488ms)
+  ok 10 [chromium-mobile-390] › ..\..\tests\e2e\components\b04.spec.ts:171:1 › Upload：视口内布局、触控尺寸与移动端无横向溢出 (347ms)
+
+  10 passed (23.3s)
+EXIT:0

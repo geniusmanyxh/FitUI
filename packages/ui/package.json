@@ -1,6 +1,6 @@
 {
   "name": "@geniusmanyxh/fit-ui",
-  "version": "2.0.0-alpha.1",
+  "version": "2.0.0-alpha.2",
   "description": "FitUI 2.0 基础组件库（Vue Vapor）",
   "license": "MIT",
   "repository": {
@@ -47,6 +47,10 @@
     "./code-block/style.css": "./src/code-block/style/index.css",
     "./config-provider": "./src/config-provider/index.ts",
     "./config-provider/style.css": "./src/config-provider/style/index.css",
+    "./date-picker": "./src/date-picker/index.ts",
+    "./date-picker/style.css": "./src/date-picker/style/index.css",
+    "./date-range-picker": "./src/date-range-picker/index.ts",
+    "./date-range-picker/style.css": "./src/date-range-picker/style/index.css",
     "./dialog": "./src/dialog/index.ts",
     "./dialog/style.css": "./src/dialog/style/index.css",
     "./divider": "./src/divider/index.ts",
@@ -59,6 +63,8 @@
     "./empty/style.css": "./src/empty/style/index.css",
     "./form": "./src/form/index.ts",
     "./form/style.css": "./src/form/style/index.css",
+    "./grid": "./src/grid/index.ts",
+    "./grid/style.css": "./src/grid/style/index.css",
     "./icon": "./src/icon/index.ts",
     "./icon/style.css": "./src/icon/style/index.css",
     "./input": "./src/input/index.ts",
@@ -87,6 +93,8 @@
     "./select/style.css": "./src/select/style/index.css",
     "./skeleton": "./src/skeleton/index.ts",
     "./skeleton/style.css": "./src/skeleton/style/index.css",
+    "./space": "./src/space/index.ts",
+    "./space/style.css": "./src/space/style/index.css",
     "./switch": "./src/switch/index.ts",
     "./switch/style.css": "./src/switch/style/index.css",
     "./table": "./src/table/index.ts",
@@ -97,8 +105,12 @@
     "./tag/style.css": "./src/tag/style/index.css",
     "./textarea": "./src/textarea/index.ts",
     "./textarea/style.css": "./src/textarea/style/index.css",
+    "./time-picker": "./src/time-picker/index.ts",
+    "./time-picker/style.css": "./src/time-picker/style/index.css",
     "./tooltip": "./src/tooltip/index.ts",
     "./tooltip/style.css": "./src/tooltip/style/index.css",
+    "./upload": "./src/upload/index.ts",
+    "./upload/style.css": "./src/upload/style/index.css",
     "./package.json": "./package.json"
   },
   "publishConfig": {
@@ -166,6 +178,16 @@
         "import": "./dist/config-provider/index.js"
       },
       "./config-provider/style.css": "./dist/config-provider/style.css",
+      "./date-picker": {
+        "types": "./dist/date-picker/index.d.ts",
+        "import": "./dist/date-picker/index.js"
+      },
+      "./date-picker/style.css": "./dist/date-picker/style.css",
+      "./date-range-picker": {
+        "types": "./dist/date-range-picker/index.d.ts",
+        "import": "./dist/date-range-picker/index.js"
+      },
+      "./date-range-picker/style.css": "./dist/date-range-picker/style.css",
       "./dialog": {
         "types": "./dist/dialog/index.d.ts",
         "import": "./dist/dialog/index.js"
@@ -196,6 +218,11 @@
         "import": "./dist/form/index.js"
       },
       "./form/style.css": "./dist/form/style.css",
+      "./grid": {
+        "types": "./dist/grid/index.d.ts",
+        "import": "./dist/grid/index.js"
+      },
+      "./grid/style.css": "./dist/grid/style.css",
       "./icon": {
         "types": "./dist/icon/index.d.ts",
         "import": "./dist/icon/index.js"
@@ -266,6 +293,11 @@
         "import": "./dist/skeleton/index.js"
       },
       "./skeleton/style.css": "./dist/skeleton/style.css",
+      "./space": {
+        "types": "./dist/space/index.d.ts",
+        "import": "./dist/space/index.js"
+      },
+      "./space/style.css": "./dist/space/style.css",
       "./switch": {
         "types": "./dist/switch/index.d.ts",
         "import": "./dist/switch/index.js"
@@ -291,11 +323,21 @@
         "import": "./dist/textarea/index.js"
       },
       "./textarea/style.css": "./dist/textarea/style.css",
+      "./time-picker": {
+        "types": "./dist/time-picker/index.d.ts",
+        "import": "./dist/time-picker/index.js"
+      },
+      "./time-picker/style.css": "./dist/time-picker/style.css",
       "./tooltip": {
         "types": "./dist/tooltip/index.d.ts",
         "import": "./dist/tooltip/index.js"
       },
       "./tooltip/style.css": "./dist/tooltip/style.css",
+      "./upload": {
+        "types": "./dist/upload/index.d.ts",
+        "import": "./dist/upload/index.js"
+      },
+      "./upload/style.css": "./dist/upload/style.css",
       "./package.json": "./package.json"
     },
     "access": "public"

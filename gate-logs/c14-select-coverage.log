@@ -1,0 +1,26 @@
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/c14
+      Coverage enabled with v8
+
+ ✓ |unit| packages/ui/src/select/__tests__/select.test.ts (48 tests) 298ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-virtual.test.ts (13 tests) 1260ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts (18 tests) 185ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-readonly.test.ts (7 tests) 102ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-remote.test.ts (16 tests) 170ms
+
+ Test Files  5 passed (5)
+      Tests  102 passed (102)
+   Start at  03:38:35
+   Duration  3.96s (transform 976ms, setup 0ms, import 2.24s, tests 2.02s, environment 2.60s)
+
+ % Coverage report from v8
+--------------|---------|----------|---------|---------|-------------------
+File          | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+--------------|---------|----------|---------|---------|-------------------
+All files     |   98.47 |    96.34 |   96.64 |   99.57 |                   
+ select       |   98.47 |    96.34 |   96.64 |   99.57 |                   
+  index.ts    |       0 |        0 |       0 |       0 |                   
+  select.vue  |   98.47 |    96.34 |   96.64 |   99.57 | 803,834           
+ select/style |       0 |        0 |       0 |       0 |                   
+  index.css   |       0 |        0 |       0 |       0 |                   
+--------------|---------|----------|---------|---------|-------------------

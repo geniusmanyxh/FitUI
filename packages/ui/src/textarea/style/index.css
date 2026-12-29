@@ -3,7 +3,7 @@
  * 颜色一律走语义 tokens；暗色由 data-fit-theme 驱动 token 自动切换。
  */
 .fit-textarea {
-  --_fit-ta-font-size: var(--fit-font-size-body);
+  --_fit-ta-font-size: var(--fit-text-body-size);
   --_fit-ta-padding-y: var(--fit-space-8);
   --_fit-ta-padding-x: var(--fit-space-12);
 
@@ -13,7 +13,7 @@
   color: var(--fit-color-text-primary);
   font-family: var(--fit-font-family);
   font-size: var(--_fit-ta-font-size);
-  line-height: var(--fit-line-height-body);
+  line-height: var(--fit-text-body-line-height);
 }
 
 .fit-textarea__inner {
@@ -27,10 +27,15 @@
   color: inherit;
   font-family: inherit;
   font-size: inherit;
-  line-height: var(--fit-line-height-body);
-  transition: border-color var(--fit-duration-fast) ease;
+  line-height: var(--fit-text-body-line-height);
+  transition: border-color var(--fit-motion-duration-fast) var(--fit-motion-ease-standard);
 }
-.fit-textarea:not(.is-disabled):not(.is-readonly) .fit-textarea__inner:hover {
+.fit-textarea:where(
+    :not(.is-disabled):not(.is-readonly):not(.is-error):not(.is-invalid):not(.is-success):not(
+        .is-warning
+      ):not(:focus-within)
+  )
+  .fit-textarea__inner:hover {
   border-color: var(--fit-color-primary-hover);
 }
 .fit-textarea__inner:focus {
@@ -50,13 +55,13 @@
   padding: 0 var(--fit-space-4);
   background: var(--fit-color-bg-surface);
   color: var(--fit-color-text-secondary);
-  font-size: var(--fit-font-size-aux);
-  line-height: var(--fit-line-height-aux);
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
 }
 
 /* ---------- 尺寸（md 即基样式） ---------- */
 .fit-textarea--sm {
-  --_fit-ta-font-size: var(--fit-font-size-aux);
+  --_fit-ta-font-size: var(--fit-text-aux-size);
   --_fit-ta-padding-y: var(--fit-space-4);
   --_fit-ta-padding-x: var(--fit-space-8);
 }
@@ -70,20 +75,39 @@
 .fit-textarea.is-error .fit-textarea__inner {
   border-color: var(--fit-color-danger);
 }
+.fit-textarea.is-error .fit-textarea__inner:focus {
+  border-color: var(--fit-color-danger);
+  outline-color: var(--fit-color-danger);
+}
 .fit-textarea.is-success .fit-textarea__inner {
   border-color: var(--fit-color-success);
+}
+.fit-textarea.is-success .fit-textarea__inner:focus {
+  border-color: var(--fit-color-success);
+  outline-color: var(--fit-color-success);
 }
 .fit-textarea.is-warning .fit-textarea__inner {
   border-color: var(--fit-color-warning);
 }
+.fit-textarea.is-warning .fit-textarea__inner:focus {
+  border-color: var(--fit-color-warning);
+  outline-color: var(--fit-color-warning);
+}
 
 /* ---------- 禁用 / 只读 ---------- */
 .fit-textarea.is-disabled {
-  opacity: 0.5;
+  opacity: var(--fit-opacity-disabled);
 }
 .fit-textarea.is-disabled .fit-textarea__inner {
   cursor: not-allowed;
 }
 .fit-textarea.is-readonly .fit-textarea__inner {
+  border-color: var(--fit-color-border);
+  background: var(--fit-color-bg-page);
   cursor: default;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fit-textarea__inner {
+    transition: none;
+  }
 }

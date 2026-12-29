@@ -6,7 +6,7 @@ export type FitLoadingSize = 'sm' | 'md' | 'lg'
 
 /** FitLoading 属性（组件形态；指令形态见 vLoading）。 */
 export interface FitLoadingProps {
-  /** 加载文案（无文案时以 aria-label 兜底）。 */
+  /** 加载文案（无文案时以语言字典 aria-label 兜底）。 */
   text?: string
   /** 指示器形态，默认 spin。 */
   type?: FitLoadingType
