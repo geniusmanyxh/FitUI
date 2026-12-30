@@ -1,0 +1,28 @@
+[WebServer] (node:33764) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:49680) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:58652) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:18492) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:42520) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:59296) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:59548) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:57940) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] 未选中 e2e 项目，跳过 docs 构建
+
+Running 3 tests using 1 worker
+
+(node:36800) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [visual-chromium] › ..\..\tests\visual\ai-workspace-example\ai-workspace-example.spec.ts:36:1 › ai-workspace-example 亮色基准 (2.1s)
+  ok 2 [visual-chromium] › ..\..\tests\visual\ai-workspace-example\ai-workspace-example.spec.ts:42:1 › ai-workspace-example 暗色基准 (2.0s)
+ai-workspace-example 明暗基准差异像素数: 1296000
+  ok 3 [visual-chromium] › ..\..\tests\visual\ai-workspace-example\ai-workspace-example.spec.ts:48:1 › ai-workspace-example 明暗基准确为不同渲染结果（差异像素数 > 0） (318ms)
+
+  3 passed (23.3s)

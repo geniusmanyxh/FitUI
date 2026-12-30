@@ -1,0 +1,31 @@
+[WebServer] (node:42288) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:55968) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:5964) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:54536) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:51984) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:22228) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:20904) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:46908) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] 未选中 e2e 项目，跳过 docs 构建
+
+Running 7 tests using 1 worker
+
+(node:37988) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [a11y-chromium] › ..\..\tests\accessibility\ai-workspace-example\ai-workspace-example.spec.ts:23:3 › ai-workspace-example light 主视图无 serious/critical 无障碍违规 (2.6s)
+  ok 2 [a11y-chromium] › ..\..\tests\accessibility\ai-workspace-example\ai-workspace-example.spec.ts:23:3 › ai-workspace-example dark 主视图无 serious/critical 无障碍违规 (2.3s)
+  ok 3 [a11y-chromium] › ..\..\tests\accessibility\ai-workspace-example\ai-workspace-example.spec.ts:30:1 › ai-workspace-example 空会话欢迎区无 serious/critical 无障碍违规 (2.2s)
+  ok 4 [a11y-chromium] › ..\..\tests\accessibility\ai-workspace-example\ai-workspace-example.spec.ts:39:1 › ai-workspace-example 历史会话与来源/操作检查器无 serious/critical 无障碍违规 (2.5s)
+  ok 5 [a11y-chromium] › ..\..\tests\accessibility\ai-workspace-example\ai-workspace-example.spec.ts:50:1 › ai-workspace-example 失败错误态无 serious/critical 无障碍违规 (2.8s)
+  ok 6 [a11y-chromium] › ..\..\tests\accessibility\ai-workspace-example\ai-workspace-example.spec.ts:65:1 › ai-workspace-example 清空确认弹窗无 serious/critical 无障碍违规 (2.5s)
+  ok 7 [a11y-chromium] › ..\..\tests\accessibility\ai-workspace-example\ai-workspace-example.spec.ts:78:3 › mobile-390 › ai-workspace-example 移动端主视图与欢迎区无 serious/critical 无障碍违规 (2.8s)
+
+  7 passed (37.6s)

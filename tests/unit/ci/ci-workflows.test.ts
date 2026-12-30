@@ -254,6 +254,12 @@ describe('Playwright 冻结版本、Changesets 与根命令', () => {
     expect(pkg.scripts['ci:flow']).toBe('node scripts/ci.mjs')
     expect(pkg.scripts['admin-example:dev']).toBe('pnpm --filter @fit-apps/admin-example dev')
     expect(pkg.scripts['admin-example:build']).toBe('pnpm --filter @fit-apps/admin-example build')
+    expect(pkg.scripts['ai-workspace-example:dev']).toBe(
+      'pnpm --filter @fit-apps/ai-workspace-example dev',
+    )
+    expect(pkg.scripts['ai-workspace-example:build']).toBe(
+      'pnpm --filter @fit-apps/ai-workspace-example build',
+    )
     const verify = readFileSync(resolve(v2Root, 'scripts/verify.mjs'), 'utf-8')
     for (const step of [
       'lint',
@@ -267,6 +273,7 @@ describe('Playwright 冻结版本、Changesets 与根命令', () => {
       'probe:build',
       'playground:build',
       'admin-example:build',
+      'ai-workspace-example:build',
       'docs:build',
       'test:e2e',
       'test:visual',
@@ -274,6 +281,10 @@ describe('Playwright 冻结版本、Changesets 与根命令', () => {
     ]) {
       expect(verify, `verify 缺少步骤 ${step}`).toContain(step)
     }
+    expect(verify.indexOf('admin-example:build')).toBeLessThan(
+      verify.indexOf('ai-workspace-example:build'),
+    )
+    expect(verify.indexOf('ai-workspace-example:build')).toBeLessThan(verify.indexOf('docs:build'))
   })
 
   it('verify / verify-release / ci 流程保留 --steps 校验（未知步骤非零退出）', () => {

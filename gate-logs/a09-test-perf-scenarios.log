@@ -1,0 +1,69 @@
+
+> fitui@ test:perf:scenarios F:\CodeSpace\FitUI\.worktrees\a09
+> node apps/benchmark/run-scenarios.mjs && vitest run --config tests/perf/vitest.scenarios.config.ts
+
+[scenarios] table-large-render-1000: median=139.3ms min=116.5ms normalizedMin=11.1455 controlMedian=10.4ms
+[scenarios] table-large-render-5000: median=664.4ms min=618.8ms normalizedMin=65.5686 controlMedian=9.3ms
+[scenarios] table-large-render-10000: median=1309.7ms min=1281.5ms normalizedMin=124.9717 controlMedian=9.9ms
+[scenarios] table-large-sort-1000: median=89.7ms min=83.7ms normalizedMin=7.8962 controlMedian=10.6ms
+[scenarios] table-large-sort-5000: median=1224.8ms min=1134.2ms normalizedMin=108.019 controlMedian=9.8ms
+[scenarios] table-large-sort-10000: median=2519.8ms min=1999.5ms normalizedMin=177.1034 controlMedian=9.7ms
+[scenarios] table-batch-select: median=124.1ms min=113.9ms normalizedMin=11.5051 controlMedian=9.7ms
+[scenarios] table-batch-select-all: median=10.2ms min=9.1ms normalizedMin=0.9293 controlMedian=9.9ms
+[scenarios] table-batch-refresh: median=15.4ms min=14.2ms normalizedMin=1.449 controlMedian=9.6ms
+[scenarios] table-batch-cross-page: median=152.6ms min=141.4ms normalizedMin=14.14 controlMedian=9.8ms
+[scenarios] select-filter-1000: median=5.2ms min=4.3ms normalizedMin=0.4433 controlMedian=9.7ms
+[scenarios] select-filter-10000: median=42ms min=35.4ms normalizedMin=3.766 controlMedian=9.6ms
+[scenarios] select-keyboard-1000: median=183ms min=161.7ms normalizedMin=16.8437 controlMedian=9.9ms
+[scenarios] select-keyboard-10000: median=2520.3ms min=2232.3ms normalizedMin=237.9293 controlMedian=10.1ms
+[scenarios] form-validate-100: median=5.1ms min=3.9ms normalizedMin=0.39 controlMedian=10.1ms
+[scenarios] form-update-100: median=0.2ms min=0.1ms normalizedMin=0.01 controlMedian=10.6ms
+[scenarios] ai-markdown-streaming: median=15.3ms min=14.5ms normalizedMin=1.45 controlMedian=9.7ms
+[scenarios] ai-bubble-list-100: median=34.2ms min=30.3ms normalizedMin=2.931 controlMedian=10ms
+[scenarios] ai-bubble-list-500: median=146.7ms min=126.7ms normalizedMin=14.3398 controlMedian=9.7ms
+[scenarios] ai-bubble-list-1000: median=280.8ms min=264.4ms normalizedMin=27.2551 controlMedian=9.8ms
+结果已写入 F:\CodeSpace\FitUI\.worktrees\a09\apps\benchmark\results（scenarios-2026-12-30T14-16-14-500Z.json / scenarios-latest.json）
+(node:49828) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/a09
+
+ ❯ tests/perf/scenarios/regression.test.ts (3 tests | 1 failed) 71ms
+     ✓ 基线覆盖全部 20 个专项场景并记录环境、口径、最小样本与门槛依据 25ms
+     ✓ 最近一次专项运行覆盖全部 20 场景（缺结果显式失败提示先跑 test:perf:scenarios） 21ms
+     × 逐场景退化不超过基线门槛（最小样本 best-of-n + 局部对照归一化 + 逐场景门槛 + 微基准绝对下限） 21ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/perf/scenarios/regression.test.ts > 专项性能场景回归守卫（最小样本退化超过门槛阻止集成） > 逐场景退化不超过基线门槛（最小样本 best-of-n + 局部对照归一化 + 逐场景门槛 + 微基准绝对下限）
+AssertionError: expected [ …(5) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "table-large-render-5000: 最小样本 原始 618.8ms 对基线 116.4ms（原始退化 431.6%），局部对照归一化 65.5686 对基线 43.8621 退化 49.5%（>25%，对照因子 3.32）",
++   "table-large-render-10000: 最小样本 原始 1281.5ms 对基线 237.7ms（原始退化 439.1%），局部对照归一化 124.9717 对基线 84.8929 退化 47.2%（>25%，对照因子 3.41）",
++   "table-batch-select-all: 最小样本 原始 9.1ms 对基线 1.8ms（原始退化 405.6%），局部对照归一化 0.9293 对基线 0.6667 退化 39.4%（>25%，对照因子 3.81）",
++   "table-batch-cross-page: 最小样本 原始 141.4ms 对基线 22.3ms（原始退化 534.1%），局部对照归一化 14.14 对基线 8.92 退化 58.5%（>35%，对照因子 3.92）",
++   "ai-bubble-list-500: 最小样本 原始 126.7ms 对基线 26ms（原始退化 387.3%），局部对照归一化 14.3398 对基线 10.56 退化 35.8%（>30%，对照因子 3.88）",
++ ]
+
+ ❯ tests/perf/scenarios/regression.test.ts:188:24
+    186|     expect(loadFactor).toBeGreaterThan(0)
+    187|     expect(Number.isFinite(loadFactor)).toBe(true)
+    188|     expect(violations).toEqual([])
+       |                        ^
+    189|   })
+    190| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  22:16:18
+   Duration  864ms (transform 146ms, setup 0ms, import 251ms, tests 71ms, environment 0ms)
+
+ ELIFECYCLE  Command failed with exit code 1.

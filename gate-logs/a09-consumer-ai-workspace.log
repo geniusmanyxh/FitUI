@@ -1,0 +1,13 @@
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/a09
+
+(node:31852) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/consumer/ai-workspace-example.test.ts (1 test) 59345ms
+     ✓ 复制到仓库外消费夹具、安装真实 tarball、严格类型检查与生产构建通过  59341ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:14:25
+   Duration  60.22s (transform 173ms, setup 0ms, import 327ms, tests 59.35s, environment 0ms)
+
