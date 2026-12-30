@@ -1,0 +1,227 @@
+/**
+ * FitAiThinking 样式（design-system.md + C01 冻结样板）。
+ * 颜色一律走语义 tokens（明暗由 data-fit-theme 自动切换，禁硬编码色值）；
+ * 组件内部变量以 --_fit-ai-thinking- 前缀，须在本选择器作用域内解析。
+ */
+.fit-ai-thinking {
+  --_fit-ai-thinking-indicator: var(--fit-icon-size-20);
+  --_fit-ai-thinking-step-icon: var(--fit-icon-size-16);
+  --_fit-ai-thinking-chevron: var(--fit-icon-size-16);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--fit-space-8);
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  padding: var(--fit-space-8) var(--fit-space-12);
+  border: var(--fit-border-width) solid var(--fit-color-border);
+  border-radius: var(--fit-radius-md);
+  background: var(--fit-color-bg-surface);
+  color: var(--fit-color-text-primary);
+  font-family: var(--fit-font-family);
+  font-size: var(--fit-text-body-size);
+  line-height: var(--fit-text-body-line-height);
+}
+
+.fit-ai-thinking__header {
+  display: flex;
+  align-items: center;
+  gap: var(--fit-space-8);
+  min-width: 0;
+}
+
+.fit-ai-thinking__indicator {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--_fit-ai-thinking-indicator);
+  height: var(--_fit-ai-thinking-indicator);
+  color: var(--fit-color-text-secondary);
+}
+.fit-ai-thinking__indicator svg {
+  width: 100%;
+  height: 100%;
+}
+.fit-ai-thinking.is-running .fit-ai-thinking__indicator {
+  color: var(--fit-color-primary);
+}
+.fit-ai-thinking.is-done .fit-ai-thinking__indicator {
+  color: var(--fit-color-success);
+}
+.fit-ai-thinking.is-error .fit-ai-thinking__indicator {
+  color: var(--fit-color-danger);
+}
+
+.fit-ai-thinking__toggle {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--fit-space-8);
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: var(--fit-control-height-sm);
+  padding: var(--fit-space-4) var(--fit-space-8);
+  border: none;
+  border-radius: var(--fit-radius-sm);
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--fit-motion-duration-fast) var(--fit-motion-ease-standard);
+}
+button.fit-ai-thinking__toggle:hover {
+  background: var(--fit-state-hover-bg);
+}
+button.fit-ai-thinking__toggle:active {
+  background: var(--fit-state-active-bg);
+}
+button.fit-ai-thinking__toggle:focus-visible {
+  outline: var(--fit-focus-ring-width) solid var(--fit-color-primary);
+  outline-offset: var(--fit-focus-ring-offset);
+}
+.fit-ai-thinking__toggle--static {
+  cursor: default;
+}
+
+.fit-ai-thinking__title {
+  flex: 1;
+  min-width: 0;
+  font-weight: var(--fit-font-weight-medium);
+  overflow-wrap: anywhere;
+}
+.fit-ai-thinking__duration {
+  flex: none;
+  color: var(--fit-color-text-secondary);
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
+}
+.fit-ai-thinking__chevron {
+  flex: none;
+  width: var(--_fit-ai-thinking-chevron);
+  height: var(--_fit-ai-thinking-chevron);
+  color: var(--fit-color-text-secondary);
+  transition: transform var(--fit-motion-duration-fast) var(--fit-motion-ease-standard);
+}
+.fit-ai-thinking.is-open .fit-ai-thinking__chevron {
+  transform: rotate(90deg);
+}
+
+.fit-ai-thinking__status {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  color: var(--fit-color-text-secondary);
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
+}
+.fit-ai-thinking__status--running {
+  color: var(--fit-color-primary);
+}
+.fit-ai-thinking__status--done {
+  color: var(--fit-color-success);
+}
+.fit-ai-thinking__status--error {
+  color: var(--fit-color-danger);
+}
+
+.fit-ai-thinking__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fit-space-8);
+  min-width: 0;
+  padding-top: var(--fit-space-4);
+  border-top: var(--fit-border-width) solid var(--fit-color-border);
+}
+.fit-ai-thinking__panel[hidden] {
+  display: none;
+}
+
+.fit-ai-thinking__content {
+  margin: 0;
+  color: var(--fit-color-text-primary);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.fit-ai-thinking__steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fit-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fit-ai-thinking__step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--fit-space-8);
+  min-width: 0;
+}
+.fit-ai-thinking__step-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--_fit-ai-thinking-step-icon);
+  height: var(--_fit-ai-thinking-step-icon);
+  margin-top: 2px;
+  color: var(--fit-color-text-secondary);
+}
+.fit-ai-thinking__step-icon svg {
+  width: 100%;
+  height: 100%;
+}
+.fit-ai-thinking__step.is-running .fit-ai-thinking__step-icon {
+  color: var(--fit-color-primary);
+}
+.fit-ai-thinking__step.is-done .fit-ai-thinking__step-icon {
+  color: var(--fit-color-success);
+}
+.fit-ai-thinking__step.is-error .fit-ai-thinking__step-icon {
+  color: var(--fit-color-danger);
+}
+.fit-ai-thinking__step-label {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.fit-ai-thinking__step-status {
+  flex: none;
+  color: var(--fit-color-text-secondary);
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
+}
+.fit-ai-thinking__step.is-running .fit-ai-thinking__step-status {
+  color: var(--fit-color-primary);
+}
+.fit-ai-thinking__step.is-done .fit-ai-thinking__step-status {
+  color: var(--fit-color-success);
+}
+.fit-ai-thinking__step.is-error .fit-ai-thinking__step-status {
+  color: var(--fit-color-danger);
+}
+
+.fit-ai-thinking__spinner {
+  animation: fit-ai-thinking-spin var(--fit-motion-duration-spin) var(--fit-motion-ease-linear)
+    infinite;
+}
+@keyframes fit-ai-thinking-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fit-ai-thinking__toggle,
+  .fit-ai-thinking__chevron {
+    transition: none;
+  }
+  .fit-ai-thinking__spinner {
+    animation: none;
+  }
+}

@@ -1,0 +1,72 @@
+
+> fitui@ test:e2e:chromium F:\CodeSpace\FitUI\.worktrees\a06
+> pnpm --filter @fit-internal/testing exec playwright test --config=../../playwright.config.ts --project=chromium-* "tests/e2e/components/a06.spec.ts"
+
+[WebServer] (node:35564) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:43192) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:38056) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:37760) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:47580) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:36612) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] docs 构建完成，用时 5.3s
+(node:37664) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+Running 40 tests using 1 worker
+
+(node:8248) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium-desktop-1440] › ..\..\tests\e2e\components\a06.spec.ts:17:1 › Thinking 基础：默认标题/状态/用时、受控折叠、键盘、最小渲染与 running 默认展开 (1.9s)
+  ok  2 [chromium-desktop-1440] › ..\..\tests\e2e\components\a06.spec.ts:77:1 › Thinking 步骤：状态图标与文案、缺省继承状态、折叠展开 (503ms)
+  ok  3 [chromium-desktop-1440] › ..\..\tests\e2e\components\a06.spec.ts:125:1 › Thinking 受控折叠与状态切换：v-model:open 与 status 驱动指示器/播报 (565ms)
+  ok  4 [chromium-desktop-1440] › ..\..\tests\e2e\components\a06.spec.ts:161:1 › Thinking 插槽：title/status/default 替换内容并保持 aria 名称 (333ms)
+  ok  5 [chromium-desktop-1440] › ..\..\tests\e2e\components\a06.spec.ts:186:1 › ToolCall 基础：标题/工具名/状态/参数结果等宽纯文本与折叠键盘 (419ms)
+  ok  6 [chromium-desktop-1440] › ..\..\tests\e2e\components\a06.spec.ts:248:1 › ToolCall 四种状态：可访问文本、error 默认展开与重试事件 (462ms)
+  ok  7 [chromium-desktop-1440] › ..\..\tests\e2e\components\a06.spec.ts:303:1 › ToolCall 受控折叠与长内容滚动 (408ms)
+  ok  8 [chromium-desktop-1440] › ..\..\tests\e2e\components\a06.spec.ts:340:1 › ToolCall 插槽：icon/arguments/result/actions 与 retry 回调 (334ms)
+  ok  9 [chromium-desktop-1440] › ..\..\tests\e2e\components\a06.spec.ts:359:1 › reduced-motion：running 旋转动画默认播放、偏好减少动态效果时关闭 (833ms)
+  ok 10 [chromium-desktop-1440] › ..\..\tests\e2e\components\a06.spec.ts:393:1 › 明暗主题：新组件暗色语义色生效且移动端不横向溢出 (488ms)
+(node:49320) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 11 [chromium-laptop-1280] › ..\..\tests\e2e\components\a06.spec.ts:17:1 › Thinking 基础：默认标题/状态/用时、受控折叠、键盘、最小渲染与 running 默认展开 (743ms)
+  ok 12 [chromium-laptop-1280] › ..\..\tests\e2e\components\a06.spec.ts:77:1 › Thinking 步骤：状态图标与文案、缺省继承状态、折叠展开 (402ms)
+  ok 13 [chromium-laptop-1280] › ..\..\tests\e2e\components\a06.spec.ts:125:1 › Thinking 受控折叠与状态切换：v-model:open 与 status 驱动指示器/播报 (507ms)
+  ok 14 [chromium-laptop-1280] › ..\..\tests\e2e\components\a06.spec.ts:161:1 › Thinking 插槽：title/status/default 替换内容并保持 aria 名称 (300ms)
+  ok 15 [chromium-laptop-1280] › ..\..\tests\e2e\components\a06.spec.ts:186:1 › ToolCall 基础：标题/工具名/状态/参数结果等宽纯文本与折叠键盘 (385ms)
+  ok 16 [chromium-laptop-1280] › ..\..\tests\e2e\components\a06.spec.ts:248:1 › ToolCall 四种状态：可访问文本、error 默认展开与重试事件 (462ms)
+  ok 17 [chromium-laptop-1280] › ..\..\tests\e2e\components\a06.spec.ts:303:1 › ToolCall 受控折叠与长内容滚动 (363ms)
+  ok 18 [chromium-laptop-1280] › ..\..\tests\e2e\components\a06.spec.ts:340:1 › ToolCall 插槽：icon/arguments/result/actions 与 retry 回调 (275ms)
+  ok 19 [chromium-laptop-1280] › ..\..\tests\e2e\components\a06.spec.ts:359:1 › reduced-motion：running 旋转动画默认播放、偏好减少动态效果时关闭 (791ms)
+  ok 20 [chromium-laptop-1280] › ..\..\tests\e2e\components\a06.spec.ts:393:1 › 明暗主题：新组件暗色语义色生效且移动端不横向溢出 (505ms)
+(node:8844) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 21 [chromium-tablet-768] › ..\..\tests\e2e\components\a06.spec.ts:17:1 › Thinking 基础：默认标题/状态/用时、受控折叠、键盘、最小渲染与 running 默认展开 (740ms)
+  ok 22 [chromium-tablet-768] › ..\..\tests\e2e\components\a06.spec.ts:77:1 › Thinking 步骤：状态图标与文案、缺省继承状态、折叠展开 (414ms)
+  ok 23 [chromium-tablet-768] › ..\..\tests\e2e\components\a06.spec.ts:125:1 › Thinking 受控折叠与状态切换：v-model:open 与 status 驱动指示器/播报 (525ms)
+  ok 24 [chromium-tablet-768] › ..\..\tests\e2e\components\a06.spec.ts:161:1 › Thinking 插槽：title/status/default 替换内容并保持 aria 名称 (331ms)
+  ok 25 [chromium-tablet-768] › ..\..\tests\e2e\components\a06.spec.ts:186:1 › ToolCall 基础：标题/工具名/状态/参数结果等宽纯文本与折叠键盘 (369ms)
+  ok 26 [chromium-tablet-768] › ..\..\tests\e2e\components\a06.spec.ts:248:1 › ToolCall 四种状态：可访问文本、error 默认展开与重试事件 (445ms)
+  ok 27 [chromium-tablet-768] › ..\..\tests\e2e\components\a06.spec.ts:303:1 › ToolCall 受控折叠与长内容滚动 (375ms)
+  ok 28 [chromium-tablet-768] › ..\..\tests\e2e\components\a06.spec.ts:340:1 › ToolCall 插槽：icon/arguments/result/actions 与 retry 回调 (317ms)
+  ok 29 [chromium-tablet-768] › ..\..\tests\e2e\components\a06.spec.ts:359:1 › reduced-motion：running 旋转动画默认播放、偏好减少动态效果时关闭 (775ms)
+  ok 30 [chromium-tablet-768] › ..\..\tests\e2e\components\a06.spec.ts:393:1 › 明暗主题：新组件暗色语义色生效且移动端不横向溢出 (475ms)
+(node:40076) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 31 [chromium-mobile-390] › ..\..\tests\e2e\components\a06.spec.ts:17:1 › Thinking 基础：默认标题/状态/用时、受控折叠、键盘、最小渲染与 running 默认展开 (725ms)
+  ok 32 [chromium-mobile-390] › ..\..\tests\e2e\components\a06.spec.ts:77:1 › Thinking 步骤：状态图标与文案、缺省继承状态、折叠展开 (426ms)
+  ok 33 [chromium-mobile-390] › ..\..\tests\e2e\components\a06.spec.ts:125:1 › Thinking 受控折叠与状态切换：v-model:open 与 status 驱动指示器/播报 (516ms)
+  ok 34 [chromium-mobile-390] › ..\..\tests\e2e\components\a06.spec.ts:161:1 › Thinking 插槽：title/status/default 替换内容并保持 aria 名称 (299ms)
+  ok 35 [chromium-mobile-390] › ..\..\tests\e2e\components\a06.spec.ts:186:1 › ToolCall 基础：标题/工具名/状态/参数结果等宽纯文本与折叠键盘 (366ms)
+  ok 36 [chromium-mobile-390] › ..\..\tests\e2e\components\a06.spec.ts:248:1 › ToolCall 四种状态：可访问文本、error 默认展开与重试事件 (446ms)
+  ok 37 [chromium-mobile-390] › ..\..\tests\e2e\components\a06.spec.ts:303:1 › ToolCall 受控折叠与长内容滚动 (381ms)
+  ok 38 [chromium-mobile-390] › ..\..\tests\e2e\components\a06.spec.ts:340:1 › ToolCall 插槽：icon/arguments/result/actions 与 retry 回调 (310ms)
+  ok 39 [chromium-mobile-390] › ..\..\tests\e2e\components\a06.spec.ts:359:1 › reduced-motion：running 旋转动画默认播放、偏好减少动态效果时关闭 (701ms)
+  ok 40 [chromium-mobile-390] › ..\..\tests\e2e\components\a06.spec.ts:393:1 › 明暗主题：新组件暗色语义色生效且移动端不横向溢出 (457ms)
+
+  40 passed (36.5s)

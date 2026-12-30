@@ -1,0 +1,43 @@
+
+> fitui@ test:perf F:\CodeSpace\FitUI\.worktrees\a06
+> node apps/benchmark/run.mjs && vitest run --config tests/perf/vitest.config.ts
+
+(!) Failed to run dependency scan. Skipping dependency pre-bundling. Error: The following dependencies are imported but could not be resolved:
+
+  @legacy-style (imported by F:/CodeSpace/FitUI/.worktrees/a06/apps/benchmark/src/legacy/entry.js)
+  @legacy-src/FInput/index2.js (imported by F:/CodeSpace/FitUI/.worktrees/a06/apps/benchmark/src/legacy/scenarios.js)
+  @legacy-src/FButton/index2.js (imported by F:/CodeSpace/FitUI/.worktrees/a06/apps/benchmark/src/legacy/scenarios.js)
+  @legacy-src/FTable/index2.js (imported by F:/CodeSpace/FitUI/.worktrees/a06/apps/benchmark/src/legacy/scenarios.js)
+  @legacy-src/FModal/index2.js (imported by F:/CodeSpace/FitUI/.worktrees/a06/apps/benchmark/src/legacy/scenarios.js)
+
+Are they installed?
+    at file:///F:/CodeSpace/FitUI/.worktrees/a06/node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:30640:33
+    at async file:///F:/CodeSpace/FitUI/.worktrees/a06/node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:37299:15
+[v2] button-mount: median=9.2ms p95=12.9ms
+[v2] button-update: median=7.2ms p95=11.8ms
+[v2] input-update: median=3.2ms p95=3.8ms
+[v2] table-render: median=41.5ms p95=43.3ms
+[v2] table-sort: median=63.7ms p95=435.1ms
+[v2] bubble-list: median=27.6ms p95=34.5ms
+[v2] streaming: median=28ms p95=33.7ms
+[v2] dialog-cycle: median=2.9ms p95=3.3ms
+结果已写入 F:\CodeSpace\FitUI\.worktrees\a06\apps\benchmark\results（2026-12-30T02-07-53-236Z.json / latest.json）
+(node:9768) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/a06
+
+ ✓ tests/perf/methodology.test.ts (9 tests) 7ms
+ ✓ tests/perf/guard.test.ts (17 tests) 16ms
+ ✓ tests/perf/baseline-integrity.test.ts (3 tests) 7ms
+ ✓ tests/perf/regression.test.ts (3 tests) 5ms
+ ✓ tests/perf/scenario-assertions.test.ts (4 tests) 9ms
+(node:34820) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/perf/consumer-fixture.test.ts (4 tests) 302ms
+
+ Test Files  6 passed (6)
+      Tests  40 passed (40)
+   Start at  10:07:54
+   Duration  629ms (transform 244ms, setup 0ms, import 615ms, tests 345ms, environment 1ms)
+

@@ -1,4 +1,6 @@
 import type { FitAiAttachmentStatus } from '../attachments/types'
+import type { FitAiThinkingStatus } from '../thinking/types'
+import type { FitAiToolCallStatus } from '../tool-call/types'
 import type { FitAiMessageStatus, FitAiRole } from '../types'
 
 /** AI 包内置语言标记（首批支持 zh-CN / en-US，未识别值回退 zh-CN）。 */
@@ -122,6 +124,39 @@ export interface FitAiWelcomeLocaleMessages {
   description: string
 }
 
+/** 思考过程文案。 */
+export interface FitAiThinkingLocaleMessages {
+  /** 默认标题。 */
+  title: string
+  /** 状态文案。 */
+  status: Record<FitAiThinkingStatus, string>
+  /** 用时文案（插值毫秒，按秒展示）。 */
+  duration: (ms: number) => string
+}
+
+/** 工具调用文案。 */
+export interface FitAiToolCallLocaleMessages {
+  /** 根节点无障碍名称（插值工具名）。 */
+  label: (name: string) => string
+  /** 状态文案。 */
+  status: Record<FitAiToolCallStatus, string>
+  /** 参数区标签。 */
+  arguments: string
+  /** 结果区标签。 */
+  result: string
+  /** 错误区标签。 */
+  error: string
+  /** 重试按钮文案。 */
+  retry: string
+}
+
+/** 将毫秒格式化为秒文本（整数去尾零，非法值回退 0）。 */
+function formatAiDurationSeconds(ms: number): string {
+  const safe = typeof ms === 'number' && Number.isFinite(ms) && ms >= 0 ? ms : 0
+  const seconds = Math.round(safe / 100) / 10
+  return Number.isInteger(seconds) ? String(seconds) : seconds.toFixed(1)
+}
+
 /** FitAI 组件文案字典（按组件分组，函数项用于插值）。 */
 export interface FitAiLocaleMessages {
   actions: FitAiActionsLocaleMessages
@@ -135,6 +170,8 @@ export interface FitAiLocaleMessages {
   sender: FitAiSenderLocaleMessages
   sources: FitAiSourcesLocaleMessages
   suggestion: FitAiSuggestionLocaleMessages
+  thinking: FitAiThinkingLocaleMessages
+  toolCall: FitAiToolCallLocaleMessages
   welcome: FitAiWelcomeLocaleMessages
 }
 
@@ -194,6 +231,29 @@ export const zhCNAiLocaleMessages: FitAiLocaleMessages = {
     showLess: '收起来源',
   },
   suggestion: { label: '推荐操作' },
+  thinking: {
+    title: '思考过程',
+    status: {
+      pending: '等待中',
+      running: '思考中…',
+      done: '已完成',
+      error: '思考失败',
+    },
+    duration: (ms) => `用时 ${formatAiDurationSeconds(ms)} 秒`,
+  },
+  toolCall: {
+    label: (name) => `工具调用 ${name}`,
+    status: {
+      pending: '等待执行',
+      running: '执行中…',
+      success: '执行成功',
+      error: '执行失败',
+    },
+    arguments: '参数',
+    result: '结果',
+    error: '错误',
+    retry: '重试',
+  },
   welcome: {
     title: '有什么可以帮你？',
     description: '开始新的对话，或从下方建议快速开始。',
@@ -256,6 +316,29 @@ export const enUSAiLocaleMessages: FitAiLocaleMessages = {
     showLess: 'Show fewer sources',
   },
   suggestion: { label: 'Suggestions' },
+  thinking: {
+    title: 'Thinking',
+    status: {
+      pending: 'Pending',
+      running: 'Thinking…',
+      done: 'Completed',
+      error: 'Failed',
+    },
+    duration: (ms) => `Took ${formatAiDurationSeconds(ms)}s`,
+  },
+  toolCall: {
+    label: (name) => `Tool call ${name}`,
+    status: {
+      pending: 'Pending',
+      running: 'Running…',
+      success: 'Succeeded',
+      error: 'Failed',
+    },
+    arguments: 'Arguments',
+    result: 'Result',
+    error: 'Error',
+    retry: 'Retry',
+  },
   welcome: {
     title: 'How can I help you?',
     description: 'Start a new conversation or pick a suggestion below.',

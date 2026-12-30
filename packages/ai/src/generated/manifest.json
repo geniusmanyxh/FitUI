@@ -113,6 +113,26 @@
       "status": "stable"
     },
     {
+      "name": "FitAiThinking",
+      "dir": "thinking",
+      "category": "feedback",
+      "description": "AI 思考过程摘要：展示业务提供的公开进度与步骤（不请求模型、不暴露隐藏推理内容）、可折叠 aria-expanded、running 动效与 reduced-motion、状态播报与 title/default/status 插槽",
+      "exports": ["FitAiThinking"],
+      "docs": "ai/thinking",
+      "examples": ["basic", "steps", "collapsible", "slots"],
+      "status": "stable"
+    },
+    {
+      "name": "FitAiToolCall",
+      "dir": "tool-call",
+      "category": "data",
+      "description": "AI 工具调用状态与结果展示：pending/running/success/error 状态标签（可访问文本）、参数/结果/错误纯文本等宽渲染、长内容滚动折叠、错误重试与 icon/arguments/result/actions 插槽",
+      "exports": ["FitAiToolCall"],
+      "docs": "ai/tool-call",
+      "examples": ["basic", "status", "collapsible", "slots"],
+      "status": "stable"
+    },
+    {
       "name": "FitAiWelcome",
       "dir": "welcome",
       "category": "data",

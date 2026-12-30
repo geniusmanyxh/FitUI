@@ -51,6 +51,10 @@
     "./sources/style.css": "./src/sources/style/index.css",
     "./suggestion": "./src/suggestion/index.ts",
     "./suggestion/style.css": "./src/suggestion/style/index.css",
+    "./thinking": "./src/thinking/index.ts",
+    "./thinking/style.css": "./src/thinking/style/index.css",
+    "./tool-call": "./src/tool-call/index.ts",
+    "./tool-call/style.css": "./src/tool-call/style/index.css",
     "./welcome": "./src/welcome/index.ts",
     "./welcome/style.css": "./src/welcome/style/index.css",
     "./package.json": "./package.json"
@@ -130,6 +134,16 @@
         "import": "./dist/suggestion/index.js"
       },
       "./suggestion/style.css": "./dist/suggestion/style.css",
+      "./thinking": {
+        "types": "./dist/thinking/index.d.ts",
+        "import": "./dist/thinking/index.js"
+      },
+      "./thinking/style.css": "./dist/thinking/style.css",
+      "./tool-call": {
+        "types": "./dist/tool-call/index.d.ts",
+        "import": "./dist/tool-call/index.js"
+      },
+      "./tool-call/style.css": "./dist/tool-call/style.css",
       "./welcome": {
         "types": "./dist/welcome/index.d.ts",
         "import": "./dist/welcome/index.js"

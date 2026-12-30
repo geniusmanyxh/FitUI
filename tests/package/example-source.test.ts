@@ -28,6 +28,8 @@ const AI_DIRS = new Set([
   'sender',
   'sources',
   'suggestion',
+  'thinking',
+  'tool-call',
   'welcome',
 ])
 

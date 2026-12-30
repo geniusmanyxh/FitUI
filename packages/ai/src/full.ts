@@ -13,6 +13,8 @@ import { FitAiPrompts } from './prompts/index'
 import { FitAiSender } from './sender/index'
 import { FitAiSources } from './sources/index'
 import { FitAiSuggestion } from './suggestion/index'
+import { FitAiThinking } from './thinking/index'
+import { FitAiToolCall } from './tool-call/index'
 import { FitAiWelcome } from './welcome/index'
 
 export * from './index'
@@ -30,6 +32,8 @@ export function install(app: App): void {
   app.component('FitAiSender', FitAiSender)
   app.component('FitAiSources', FitAiSources)
   app.component('FitAiSuggestion', FitAiSuggestion)
+  app.component('FitAiThinking', FitAiThinking)
+  app.component('FitAiToolCall', FitAiToolCall)
   app.component('FitAiWelcome', FitAiWelcome)
 }
 

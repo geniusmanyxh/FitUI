@@ -12,5 +12,7 @@ export const whitelist: Record<string, string> = {
   FitAiSender: 'sender',
   FitAiSources: 'sources',
   FitAiSuggestion: 'suggestion',
+  FitAiThinking: 'thinking',
+  FitAiToolCall: 'tool-call',
   FitAiWelcome: 'welcome',
 }

@@ -19,6 +19,7 @@ import A02Section from './sections/a02.vue'
 import A03Section from './sections/a03.vue'
 import A04Section from './sections/a04.vue'
 import A05Section from './sections/a05.vue'
+import A06Section from './sections/a06.vue'
 
 // 初始主题读 URL ?theme=（ADR-003 第 2/4 节），供视觉基准与 e2e 驱动
 const initialTheme =
@@ -59,6 +60,7 @@ function toggleTheme() {
     <A03Section />
     <A04Section />
     <A05Section />
+    <A06Section />
   </main>
 </template>
 
