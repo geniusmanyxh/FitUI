@@ -5,12 +5,18 @@
       "version": "1.0.0-alpha.2",
       "exports": [
         ".",
+        "./actions",
+        "./actions/style.css",
+        "./attachments",
+        "./attachments/style.css",
         "./bubble",
         "./bubble-list",
         "./bubble-list/style.css",
         "./bubble/style.css",
         "./chat",
         "./chat/style.css",
+        "./conversations",
+        "./conversations/style.css",
         "./full",
         "./markdown",
         "./markdown/style.css",
@@ -20,28 +26,55 @@
         "./resolver",
         "./sender",
         "./sender/style.css",
+        "./sources",
+        "./sources/style.css",
         "./style",
+        "./suggestion",
+        "./suggestion/style.css",
         "./theme",
-        "./vite"
+        "./thinking",
+        "./thinking/style.css",
+        "./tool-call",
+        "./tool-call/style.css",
+        "./vite",
+        "./welcome",
+        "./welcome/style.css"
       ],
       "values": [
+        "FitAiActions",
+        "FitAiAttachments",
         "FitAiBubble",
         "FitAiBubbleList",
         "FitAiChat",
         "FitAiConfigProvider",
+        "FitAiConversations",
         "FitAiMarkdown",
         "FitAiPrompts",
         "FitAiResolver",
         "FitAiSender",
+        "FitAiSources",
+        "FitAiSuggestion",
+        "FitAiThinking",
+        "FitAiToolCall",
+        "FitAiWelcome",
         "createVaporAutoImport",
         "install",
         "useFitAiLocale"
       ],
       "types": [
+        "FitAiActionItem",
+        "FitAiActionsProps",
+        "FitAiActionsSize",
+        "FitAiAttachment",
+        "FitAiAttachmentStatus",
+        "FitAiAttachmentsProps",
         "FitAiBubbleListProps",
         "FitAiBubbleProps",
         "FitAiChatProps",
         "FitAiConfigProviderProps",
+        "FitAiConversation",
+        "FitAiConversationsProps",
+        "FitAiFeedback",
         "FitAiLocale",
         "FitAiLocaleMessages",
         "FitAiMarkdownProps",
@@ -55,15 +88,34 @@
         "FitAiSenderAutosize",
         "FitAiSenderProps",
         "FitAiSenderSize",
+        "FitAiSource",
+        "FitAiSourcesProps",
+        "FitAiSuggestionItem",
+        "FitAiSuggestionProps",
+        "FitAiThinkingProps",
+        "FitAiThinkingStatus",
+        "FitAiThinkingStep",
+        "FitAiToolCallProps",
+        "FitAiToolCallStatus",
+        "FitAiWelcomeProps",
         "FitResolverResult"
       ],
       "typeDefinitions": {
-        "FitAiBubbleListProps": "interface FitAiBubbleListProps { followThreshold?: number; items: FitAiMessage[]; label?: string }",
+        "FitAiActionItem": "interface FitAiActionItem { danger?: boolean; disabled?: boolean; id: string; label: string }",
+        "FitAiActionsProps": "interface FitAiActionsProps { actions?: FitAiActionItem[]; content?: string; copyable?: boolean; disabled?: boolean; feedback?: FitAiFeedback | null; feedbackable?: boolean; label?: string; retryable?: boolean; size?: FitAiActionsSize }",
+        "FitAiActionsSize": "type FitAiActionsSize = 'sm' | 'md' | 'lg'",
+        "FitAiAttachment": "interface FitAiAttachment { id: string; name: string; size?: number; status?: FitAiAttachmentStatus; type?: string; url?: string }",
+        "FitAiAttachmentStatus": "type FitAiAttachmentStatus = 'pending' | 'uploading' | 'done' | 'error'",
+        "FitAiAttachmentsProps": "interface FitAiAttachmentsProps { disabled?: boolean; items: FitAiAttachment[]; label?: string; removable?: boolean; size?: FitAiActionsSize | 'sm' | 'md' | 'lg' }",
+        "FitAiBubbleListProps": "interface FitAiBubbleListProps { followThreshold?: number; hasMore?: boolean; historyError?: boolean; historyThreshold?: number; items: FitAiMessage[]; label?: string; loadingHistory?: boolean; renderBatchSize?: number }",
         "FitAiBubbleProps": "interface FitAiBubbleProps { message: FitAiMessage }",
         "FitAiChatProps": "interface FitAiChatProps { items?: FitAiMessage[]; label?: string; loading?: boolean; modelValue?: string; prompts?: FitAiPrompt[] }",
         "FitAiConfigProviderProps": "interface FitAiConfigProviderProps { locale?: string }",
+        "FitAiConversation": "interface FitAiConversation { group?: string; id: string; pinned?: boolean; title: string; updatedAt?: number }",
+        "FitAiConversationsProps": "interface FitAiConversationsProps { disabled?: boolean; items: FitAiConversation[]; label?: string; modelValue?: string | null; renameable?: boolean }",
+        "FitAiFeedback": "type FitAiFeedback = 'up' | 'down'",
         "FitAiLocale": "type FitAiLocale = 'zh-CN' | 'en-US'",
-        "FitAiLocaleMessages": "interface FitAiLocaleMessages { bubble: FitAiBubbleLocaleMessages; bubbleList: FitAiBubbleListLocaleMessages; chat: FitAiChatLocaleMessages; markdown: FitAiMarkdownLocaleMessages; prompts: FitAiPromptsLocaleMessages; sender: FitAiSenderLocaleMessages }",
+        "FitAiLocaleMessages": "interface FitAiLocaleMessages { actions: FitAiActionsLocaleMessages; attachments: FitAiAttachmentsLocaleMessages; bubble: FitAiBubbleLocaleMessages; bubbleList: FitAiBubbleListLocaleMessages; chat: FitAiChatLocaleMessages; conversations: FitAiConversationsLocaleMessages; markdown: FitAiMarkdownLocaleMessages; prompts: FitAiPromptsLocaleMessages; sender: FitAiSenderLocaleMessages; sources: FitAiSourcesLocaleMessages; suggestion: FitAiSuggestionLocaleMessages; thinking: FitAiThinkingLocaleMessages; toolCall: FitAiToolCallLocaleMessages; welcome: FitAiWelcomeLocaleMessages }",
         "FitAiMarkdownProps": "interface FitAiMarkdownProps { content?: string }",
         "FitAiMessage": "interface FitAiMessage { content: string; createdAt?: number; id: string; role: FitAiRole; status?: FitAiMessageStatus }",
         "FitAiMessageStatus": "type FitAiMessageStatus = 'pending' | 'streaming' | 'completed' | 'cancelled' | 'error'",
@@ -75,9 +127,163 @@
         "FitAiSenderAutosize": "interface FitAiSenderAutosize { maxRows?: number; minRows?: number }",
         "FitAiSenderProps": "interface FitAiSenderProps { autosize?: boolean | FitAiSenderAutosize; disabled?: boolean; error?: string; id?: string; label?: string; loading?: boolean; maxlength?: number; modelValue?: string; placeholder?: string; size?: FitAiSenderSize }",
         "FitAiSenderSize": "type FitAiSenderSize = 'sm' | 'md' | 'lg'",
+        "FitAiSource": "interface FitAiSource { id: string; site?: string; snippet?: string; title: string; url?: string }",
+        "FitAiSourcesProps": "interface FitAiSourcesProps { label?: string; max?: number; sources: FitAiSource[] }",
+        "FitAiSuggestionItem": "interface FitAiSuggestionItem { description?: string; disabled?: boolean; id: string; label: string }",
+        "FitAiSuggestionProps": "interface FitAiSuggestionProps { items: FitAiSuggestionItem[]; label?: string; size?: 'sm' | 'md' | 'lg' }",
+        "FitAiThinkingProps": "interface FitAiThinkingProps { content?: string; duration?: number; open?: boolean; status?: FitAiThinkingStatus; steps?: FitAiThinkingStep[]; title?: string }",
+        "FitAiThinkingStatus": "type FitAiThinkingStatus = 'pending' | 'running' | 'done' | 'error'",
+        "FitAiThinkingStep": "interface FitAiThinkingStep { id: string; label: string; status?: FitAiThinkingStatus }",
+        "FitAiToolCallProps": "interface FitAiToolCallProps { arguments?: string; error?: string; name: string; open?: boolean; result?: string; status?: FitAiToolCallStatus; title?: string }",
+        "FitAiToolCallStatus": "type FitAiToolCallStatus = 'pending' | 'running' | 'success' | 'error'",
+        "FitAiWelcomeProps": "interface FitAiWelcomeProps { description?: string; title?: string }",
         "FitResolverResult": "interface FitResolverResult { from: string; name: string }"
       },
       "components": {
+        "FitAiActions": {
+          "subpath": "./actions",
+          "props": [
+            {
+              "name": "actions",
+              "type": "FitAiActionItem[]",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "content",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "copyable",
+              "type": "boolean",
+              "required": false,
+              "default": "true"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "feedback",
+              "type": "FitAiFeedback | null",
+              "required": false,
+              "default": "null"
+            },
+            {
+              "name": "feedbackable",
+              "type": "boolean",
+              "required": false,
+              "default": "true"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "retryable",
+              "type": "boolean",
+              "required": false,
+              "default": "true"
+            },
+            {
+              "name": "size",
+              "type": "FitAiActionsSize",
+              "required": false,
+              "default": "undefined"
+            }
+          ],
+          "events": [
+            {
+              "name": "action",
+              "payload": "item: FitAiActionItem"
+            },
+            {
+              "name": "copy",
+              "payload": "payload: { text: string; ok: boolean }"
+            },
+            {
+              "name": "feedback",
+              "payload": "value: FitAiFeedback | null"
+            },
+            {
+              "name": "retry",
+              "payload": ""
+            },
+            {
+              "name": "update:feedback",
+              "payload": "value: FitAiFeedback | null"
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "props": "disabled, size"
+            }
+          ],
+          "exposes": []
+        },
+        "FitAiAttachments": {
+          "subpath": "./attachments",
+          "props": [
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "items",
+              "type": "FitAiAttachment[]",
+              "required": true,
+              "default": null
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "removable",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "size",
+              "type": "FitAiActionsSize | 'sm' | 'md' | 'lg'",
+              "required": false,
+              "default": "undefined"
+            }
+          ],
+          "events": [
+            {
+              "name": "remove",
+              "payload": "item: FitAiAttachment"
+            },
+            {
+              "name": "select",
+              "payload": "item: FitAiAttachment"
+            }
+          ],
+          "slots": [
+            {
+              "name": "empty",
+              "props": ""
+            },
+            {
+              "name": "item",
+              "props": "disabled, index, item, status"
+            }
+          ],
+          "exposes": []
+        },
         "FitAiBubble": {
           "subpath": "./bubble",
           "props": [
@@ -115,6 +321,24 @@
               "default": "24"
             },
             {
+              "name": "hasMore",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "historyError",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "historyThreshold",
+              "type": "number",
+              "required": false,
+              "default": "48"
+            },
+            {
               "name": "items",
               "type": "FitAiMessage[]",
               "required": true,
@@ -125,12 +349,28 @@
               "type": "string",
               "required": false,
               "default": "undefined"
+            },
+            {
+              "name": "loadingHistory",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "renderBatchSize",
+              "type": "number",
+              "required": false,
+              "default": "0"
             }
           ],
           "events": [
             {
               "name": "follow-change",
               "payload": "following: boolean"
+            },
+            {
+              "name": "load-history",
+              "payload": ""
             }
           ],
           "slots": [],
@@ -228,6 +468,78 @@
             {
               "name": "default",
               "props": ""
+            }
+          ],
+          "exposes": []
+        },
+        "FitAiConversations": {
+          "subpath": "./conversations",
+          "props": [
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            },
+            {
+              "name": "items",
+              "type": "FitAiConversation[]",
+              "required": true,
+              "default": null
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "modelValue",
+              "type": "string | null",
+              "required": false,
+              "default": "null"
+            },
+            {
+              "name": "renameable",
+              "type": "boolean",
+              "required": false,
+              "default": "false"
+            }
+          ],
+          "events": [
+            {
+              "name": "group-toggle",
+              "payload": "payload: { group: string; collapsed: boolean }"
+            },
+            {
+              "name": "rename",
+              "payload": "payload: { id: string; title: string }"
+            },
+            {
+              "name": "select",
+              "payload": "conversation: FitAiConversation"
+            },
+            {
+              "name": "update:modelValue",
+              "payload": "value: string"
+            }
+          ],
+          "slots": [
+            {
+              "name": "empty",
+              "props": ""
+            },
+            {
+              "name": "footer",
+              "props": "count, disabled"
+            },
+            {
+              "name": "header",
+              "props": "count, disabled"
+            },
+            {
+              "name": "item",
+              "props": "active, cancel-rename, conversation, disabled, draft, renaming, select, set-draft, start-rename, submit-rename"
             }
           ],
           "exposes": []
@@ -372,6 +684,269 @@
               "signature": "() => ..."
             }
           ]
+        },
+        "FitAiSources": {
+          "subpath": "./sources",
+          "props": [
+            {
+              "name": "label",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "max",
+              "type": "number",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "sources",
+              "type": "FitAiSource[]",
+              "required": true,
+              "default": null
+            }
+          ],
+          "events": [
+            {
+              "name": "source-click",
+              "payload": "source: FitAiSource"
+            }
+          ],
+          "slots": [
+            {
+              "name": "empty",
+              "props": ""
+            },
+            {
+              "name": "item",
+              "props": "index, source"
+            }
+          ],
+          "exposes": []
+        },
+        "FitAiSuggestion": {
+          "subpath": "./suggestion",
+          "props": [
+            {
+              "name": "items",
+              "type": "FitAiSuggestionItem[]",
+              "required": true,
+              "default": null
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "size",
+              "type": "'sm' | 'md' | 'lg'",
+              "required": false,
+              "default": "undefined"
+            }
+          ],
+          "events": [
+            {
+              "name": "select",
+              "payload": "item: FitAiSuggestionItem"
+            }
+          ],
+          "slots": [
+            {
+              "name": "empty",
+              "props": ""
+            },
+            {
+              "name": "item",
+              "props": "disabled, index, item"
+            }
+          ],
+          "exposes": []
+        },
+        "FitAiThinking": {
+          "subpath": "./thinking",
+          "props": [
+            {
+              "name": "content",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "duration",
+              "type": "number",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "open",
+              "type": "boolean",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "status",
+              "type": "FitAiThinkingStatus",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "steps",
+              "type": "FitAiThinkingStep[]",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            }
+          ],
+          "events": [
+            {
+              "name": "toggle",
+              "payload": "open: boolean"
+            },
+            {
+              "name": "update:open",
+              "payload": "open: boolean"
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "props": "content, status, steps"
+            },
+            {
+              "name": "status",
+              "props": "status"
+            },
+            {
+              "name": "title",
+              "props": "open, status, title"
+            }
+          ],
+          "exposes": []
+        },
+        "FitAiToolCall": {
+          "subpath": "./tool-call",
+          "props": [
+            {
+              "name": "arguments",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "error",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": true,
+              "default": null
+            },
+            {
+              "name": "open",
+              "type": "boolean",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "result",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "status",
+              "type": "FitAiToolCallStatus",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            }
+          ],
+          "events": [
+            {
+              "name": "retry",
+              "payload": ""
+            },
+            {
+              "name": "toggle",
+              "payload": "open: boolean"
+            },
+            {
+              "name": "update:open",
+              "payload": "open: boolean"
+            }
+          ],
+          "slots": [
+            {
+              "name": "actions",
+              "props": "retry, status, tool-name"
+            },
+            {
+              "name": "arguments",
+              "props": "arguments, tool-name"
+            },
+            {
+              "name": "icon",
+              "props": "status, tool-name"
+            },
+            {
+              "name": "result",
+              "props": "result, status, tool-name"
+            }
+          ],
+          "exposes": []
+        },
+        "FitAiWelcome": {
+          "subpath": "./welcome",
+          "props": [
+            {
+              "name": "description",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "required": false,
+              "default": "undefined"
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": "default",
+              "props": ""
+            },
+            {
+              "name": "description",
+              "props": ""
+            },
+            {
+              "name": "icon",
+              "props": ""
+            },
+            {
+              "name": "title",
+              "props": ""
+            }
+          ],
+          "exposes": []
         }
       }
     },
