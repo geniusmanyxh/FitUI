@@ -24,6 +24,14 @@ export interface FitAiBubbleListLocaleMessages {
   label: string
   /** 新消息回底按钮文案。 */
   newMessages: string
+  /** 加载更早历史消息按钮文案。 */
+  loadHistory: string
+  /** 历史消息加载中状态文案。 */
+  loadingHistory: string
+  /** 历史消息加载失败提示文案。 */
+  historyError: string
+  /** 重试加载历史消息按钮文案。 */
+  retryHistory: string
 }
 
 /** 会话布局文案。 */
@@ -208,7 +216,14 @@ export const zhCNAiLocaleMessages: FitAiLocaleMessages = {
       error: '生成失败',
     },
   },
-  bubbleList: { label: '消息列表', newMessages: '新消息' },
+  bubbleList: {
+    label: '消息列表',
+    newMessages: '新消息',
+    loadHistory: '加载更早消息',
+    loadingHistory: '正在加载历史消息…',
+    historyError: '历史消息加载失败',
+    retryHistory: '重试加载历史消息',
+  },
   chat: { label: 'AI 会话' },
   conversations: {
     label: '历史会话',
@@ -293,7 +308,14 @@ export const enUSAiLocaleMessages: FitAiLocaleMessages = {
       error: 'Generation failed',
     },
   },
-  bubbleList: { label: 'Message list', newMessages: 'New messages' },
+  bubbleList: {
+    label: 'Message list',
+    newMessages: 'New messages',
+    loadHistory: 'Load earlier messages',
+    loadingHistory: 'Loading earlier messages…',
+    historyError: 'Failed to load earlier messages',
+    retryHistory: 'Retry loading earlier messages',
+  },
   chat: { label: 'AI conversation' },
   conversations: {
     label: 'Conversation history',

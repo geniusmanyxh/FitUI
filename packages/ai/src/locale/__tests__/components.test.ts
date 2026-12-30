@@ -146,6 +146,46 @@ describe('FitAiBubbleList 国际化', () => {
     )
     custom.unmount()
   })
+
+  it('历史加载文案：en-US 与 zh-CN（加载/加载中/失败/重试）', () => {
+    const enLoad = mountWithAiLocale(FitAiBubbleList, { items: [msg('a')], hasMore: true })
+    expect(text(enLoad.container, '.fit-ai-bubble-list__history-button')).toBe(
+      'Load earlier messages',
+    )
+    enLoad.unmount()
+
+    const enLoading = mountWithAiLocale(FitAiBubbleList, {
+      items: [msg('a')],
+      hasMore: true,
+      loadingHistory: true,
+    })
+    expect(text(enLoading.container, '.fit-ai-bubble-list__history-loading')).toBe(
+      'Loading earlier messages…',
+    )
+    enLoading.unmount()
+
+    const enError = mountWithAiLocale(FitAiBubbleList, {
+      items: [msg('a')],
+      hasMore: true,
+      historyError: true,
+    })
+    expect(text(enError.container, '.fit-ai-bubble-list__history-error')).toBe(
+      'Failed to load earlier messages',
+    )
+    expect(text(enError.container, '.fit-ai-bubble-list__history-button')).toBe(
+      'Retry loading earlier messages',
+    )
+    enError.unmount()
+
+    const zhError = mountWithAiLocale(
+      FitAiBubbleList,
+      { items: [msg('a')], hasMore: true, historyError: true },
+      'zh-CN',
+    )
+    expect(text(zhError.container, '.fit-ai-bubble-list__history-error')).toBe('历史消息加载失败')
+    expect(text(zhError.container, '.fit-ai-bubble-list__history-button')).toBe('重试加载历史消息')
+    zhError.unmount()
+  })
 })
 
 describe('FitAiChat / FitAiMarkdown / FitAiPrompts 国际化', () => {

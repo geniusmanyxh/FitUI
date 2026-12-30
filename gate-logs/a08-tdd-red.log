@@ -1,0 +1,472 @@
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/a08
+
+ ❯ |unit| packages/ai/src/bubble-list/__tests__/bubble-list-history.test.ts (10 tests | 7 failed) 81ms
+     ✓ 默认不渲染历史加载区（hasMore 默认 false，既有 DOM 不变） 25ms
+     × hasMore 显示加载按钮：原生 button 可点击触发 load-history，loading 态替换为状态文案 6ms
+     ✓ hasMore=false 时忽略 loadingHistory/historyError（不渲染历史区） 2ms
+     × 滚动接近顶部触发 load-history：防重复触发，滚动离开阈值后可再次触发，loading 期间不触发 6ms
+     × historyThreshold 默认 48、可定制：距顶 ≤ 阈值触发，超出不触发 4ms
+     × historyError 显示失败提示与重试按钮：失败时不自动触发，点击重试触发，loading 优先于 error 4ms
+     × 历史 prepend 锚定原首条可见消息：滚动补偿、稳定 key 复用、不显示「新消息」按钮、不改变跟随态 15ms
+     × 历史 prepend 同时追加新消息：锚点保持且显示「新消息」按钮 9ms
+     ✓ 跟随态 prepend：保持底部（不触发锚点补偿分支） 5ms
+     × 完整历史加载链路：触发 → loading → prepend 锚定保持 → 再次滚顶触发下一页 5ms
+ ❯ |unit| packages/ai/src/bubble-list/__tests__/bubble-list-batch.test.ts (14 tests | 12 failed) 143ms
+     ✓ renderBatchSize 默认 0：一次性渲染全部，不调度任何计时器 48ms
+     × renderBatchSize > 0：初始仅渲染末尾批量，按帧分批补全且稳定 key 复用既有节点 15ms
+     ✓ renderBatchSize >= 消息数：全部同步渲染且不调度计时器 4ms
+     × 分批补全保持阅读位置：上滚暂停后锚定首条可见消息，不显示「新消息」按钮 13ms
+     × 跟随态分批补全：持续保持底部，不出现「新消息」按钮 8ms
+     × requestAnimationFrame 可用时按帧补全，卸载取消挂起帧 5ms
+     × 卸载清理回退定时器 5ms
+     × renderBatchSize 动态变化：0 → 正数开启分批补全，正数 → 0 立即全部渲染并取消挂起帧 9ms
+     × renderBatchSize 正数调整：保留当前已渲染窗口并按新批量继续补全 8ms
+     × items 替换为不同会话：重置窗口为末尾批量并继续补全 5ms
+     × items 缩短到窗口起点之前：按末尾批量重新计算窗口 5ms
+     × 分批窗口内追加新消息：新消息立即可见且既有节点保持 5ms
+     × 分批窗口内 prepend：保持已渲染窗口对应旧消息不变，前插消息随补全呈现 5ms
+     × 空列表追加一批消息：按末尾批量渲染并补全 8ms
+ ❯ |unit| packages/ai/src/locale/__tests__/messages.test.ts (6 tests | 2 failed) 15ms
+     ✓ 内置 zh-CN 与 en-US 结构完全一致 8ms
+     × zh-CN 默认文案保持既有中文契约 5ms
+     × en-US 文案完整且插值正确 1ms
+     ✓ 字典内全部插值函数可调用且返回非空字符串 1ms
+     ✓ resolveFitAiLocale：仅识别 zh-CN / en-US，其余回退 zh-CN 0ms
+     ✓ getFitAiLocaleMessages：按语言取字典，未知回退中文 0ms
+ ❯ |unit| packages/ai/src/locale/__tests__/components.test.ts (8 tests | 1 failed) 100ms
+     ✓ en-US 角色名 / 头像标签 / 头像字符 / 状态文案 35ms
+     ✓ en-US aria-label / 新消息按钮，显式 label 优先，运行时切换 11ms
+     × 历史加载文案：en-US 与 zh-CN（加载/加载中/失败/重试） 5ms
+     ✓ FitAiChat en-US aria-label、显式 label 优先、运行时切换 32ms
+     ✓ FitAiMarkdown 代码块 aria-label 随语言切换 3ms
+     ✓ FitAiPrompts en-US aria-label、显式 label 优先、运行时切换 3ms
+     ✓ en-US label / 发送 / 停止 / 状态播报与运行时切换 7ms
+     ✓ 长文案：长状态与错误信息完整渲染，发送/停止操作保留 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 22 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| packages/ai/src/bubble-list/__tests__/bubble-list-batch.test.ts > FitAiBubbleList 分批渲染 > renderBatchSize > 0：初始仅渲染末尾批量，按帧分批补全且稳定 key 复用既有节点
+AssertionError: expected [ <li …(1)>…(1)</li>, …(11) ] to have a length of 5 but got 12
+
+- Expected
++ Received
+
+- 5
++ 12
+
+ ❯ packages/ai/src/bubble-list/__tests__/bubble-list-batch.test.ts:93:17
+     91|     const h = mountVapor(FitAiBubbleList, { props: { items: list, rend…
+     92|     let lis = items(h.container)
+     93|     expect(lis).toHaveLength(5)
+       |                 ^
+     94|     expect(lis[0]?.textContent).toContain('消息 m7')
+     95|     expect(lis[4]?.textContent).toContain('消息 m11')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/22]⎯
+
+ FAIL  |unit| packages/ai/src/bubble-list/__tests__/bubble-list-batch.test.ts > FitAiBubbleList 分批渲染 > 分批补全保持阅读位置：上滚暂停后锚定首条可见消息，不显示「新消息」按钮
+AssertionError: expected 'AI助手消息 m1\n' to contain '消息 m11'
+
+- Expected
++ Received
+
+- 消息 m11
++ AI助手消息 m1
++
+
+ ❯ packages/ai/src/bubble-list/__tests__/bubble-list-batch.test.ts:135:32
+    133|     expect(h.emitted()['follow-change']).toEqual([[false]])
+    134|     const anchor = items(h.container)[1]!
+    135|     expect(anchor.textContent).toContain('消息 m11')
+       |                                ^
+    136|     const beforeTop = anchor.getBoundingClientRect().top - log.getBoun…
+    137|     expect(beforeTop).toBe(-50)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/22]⎯
+
+ FAIL  |unit| packages/ai/src/bubble-list/__tests__/bubble-list-batch.test.ts > FitAiBubbleList 分批渲染 > 跟随态分批补全：持续保持底部，不出现「新消息」按钮
+AssertionError: expected [ <li …(1)>…(1)</li>, …(9) ] to have a length of 4 but got 10
+
+- Expected
++ Received
+
+- 4
++ 10
+
+ ❯ packages/ai/src/bubble-list/__tests__/bubble-list-batch.test.ts:169:32
+    167|     const layout = mockItemLayout(log, 100, 0)
+    168|     await nextTick()
+    169|     expect(items(h.container)).toHaveLength(4)
+       |                                ^
+    170|     expect(layout.state.scrollTop).toBe(200)
+    171|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/22]⎯
+
+ FAIL  |unit| packages/ai/src/bubble-list/__tests__/bubble-list-batch.test.ts > FitAiBubbleList 分批渲染 > requestAnimationFrame 可用时按帧补全，卸载取消挂起帧
+AssertionError: expected "vi.fn()" to be called 1 times, but got 0 times
+ ❯ packages/ai/src/bubble-list/__tests__/bubble-list-batch.test.ts:202:17
+    200|     const list = reactive(Array.from({ length: 6 }, (_, index) => msg(…
+    201|     const h = mountVapor(FitAiBubbleList, { props: { items: list, rend…
+    202|     expect(raf).toHaveBeenCalledTimes(1)
+       |                 ^
+    203|     const firstId = raf.mock.results[0]?.value as number
+    204|     const first = frames.get(firstId)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/22]⎯
+
+ FAIL  |unit| packages/ai/src/bubble-list/__tests__/bubble-list-batch.test.ts > FitAiBubbleList 分批渲染 > 卸载清理回退定时器
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ packages/ai/src/bubble-list/__tests__/bubble-list-batch.test.ts:219:32
+    217|     const list = reactive(Array.from({ length: 6 }, (_, index) => msg(…
+    218|     const h = mountVapor(FitAiBubbleList, { props: { items: list, rend…
+    219|     expect(vi.getTimerCount()).toBe(1)
+       |                                ^
+    220|     h.unmount()
+    221|     expect(vi.getTimerCount()).toBe(0)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/22]⎯
+
+ FAIL  |unit| packages/ai/src/bubble-list/__tests__/bubble-list-batch.test.ts > FitAiBubbleList 分批渲染 > renderBatchSize 动态变化：0 → 正数开启分批补全，正数 → 0 立即全部渲染并取消挂起帧
+AssertionError: expected [ <li …(1)>…(1)</li>, …(11) ] to have a length of 4 but got 12
+
+- Expected
++ Received
+
+- 4
++ 12
+
+ ❯ packages/ai/src/bubble-list/__tests__/bubble-list-batch.test.ts:231:32
+    229|
+    230|     await h.setProps({ renderBatchSize: 4 })
+    231|     expect(items(h.container)).toHaveLength(4)
+       |                                ^
+    232|     expect(items(h.container)[0]?.textContent).toContain('消息 m8')
+    233|     expect(vi.getTimerCount()).toBe(1)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/22]⎯
+
+ FAIL  |unit| packages/ai/src/bubble-list/__tests__/bubble-list-batch.test.ts > FitAiBubbleList 分批渲染 > renderBatchSize 正数调整：保留当前已渲染窗口并按新批量继续补全
+AssertionError: expected [ <li …(1)>…(1)</li>, …(9) ] to have a length of 4 but got 10
+
+- Expected
++ Received
+
+- 4
++ 10
+
+ ❯ packages/ai/src/bubble-list/__tests__/bubble-list-batch.test.ts:251:32
+    249|       props: { items: list, renderBatchSize: 4 },
+    250|     })
+    251|     expect(items(h.container)).toHaveLength(4)
+       |                                ^
+    252|     await h.setProps({ renderBatchSize: 3 })
+    253|     expect(items(h.container)).toHaveLength(4)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/22]⎯
+
+ FAIL  |unit| packages/ai/src/bubble-list/__tests__/bubble-list-batch.test.ts > FitAiBubbleList 分批渲染 > items 替换为不同会话：重置窗口为末尾批量并继续补全
+AssertionError: expected [ <li …(1)>…(1)</li>, …(5) ] to have a length of 3 but got 6
+
+- Expected
++ Received
+
+- 3
++ 6
+
+ ❯ packages/ai/src/bubble-list/__tests__/bubble-list-batch.test.ts:263:32
+    261|     const list = reactive(Array.from({ length: 6 }, (_, index) => msg(…
+    262|     const h = mountVapor(FitAiBubbleList, { props: { items: list, rend…
+    263|     expect(items(h.container)).toHaveLength(3)
+       |                                ^
+    264|     expect(items(h.container)[0]?.textContent).toContain('消息 a3')
+    265|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/22]⎯
+
+ FAIL  |unit| packages/ai/src/bubble-list/__tests__/bubble-list-batch.test.ts > FitAiBubbleList 分批渲染 > items 缩短到窗口起点之前：按末尾批量重新计算窗口
+AssertionError: expected [ <li …(1)>…(1)</li>, …(5) ] to have a length of 3 but got 6
+
+- Expected
++ Received
+
+- 3
++ 6
+
+ ❯ packages/ai/src/bubble-list/__tests__/bubble-list-batch.test.ts:286:32
+    284|     const list = reactive(Array.from({ length: 6 }, (_, index) => msg(…
+    285|     const h = mountVapor(FitAiBubbleList, { props: { items: list, rend…
+    286|     expect(items(h.container)).toHaveLength(3)
+       |                                ^
+    287|     list.splice(2)
+    288|     await nextTick()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/22]⎯
+
+ FAIL  |unit| packages/ai/src/bubble-list/__tests__/bubble-list-batch.test.ts > FitAiBubbleList 分批渲染 > 分批窗口内追加新消息：新消息立即可见且既有节点保持
+AssertionError: expected [ <li …(1)>…(1)</li>, …(5) ] to have a length of 3 but got 6
+
+- Expected
++ Received
+
+- 3
++ 6
+
+ ❯ packages/ai/src/bubble-list/__tests__/bubble-list-batch.test.ts:298:20
+    296|     const h = mountVapor(FitAiBubbleList, { props: { items: list, rend…
+    297|     const before = items(h.container)
+    298|     expect(before).toHaveLength(3)
+       |                    ^
+    299|     list.push(msg('m6'))
+    300|     await nextTick()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/22]⎯
+
+ FAIL  |unit| packages/ai/src/bubble-list/__tests__/bubble-list-batch.test.ts > FitAiBubbleList 分批渲染 > 分批窗口内 prepend：保持已渲染窗口对应旧消息不变，前插消息随补全呈现
+AssertionError: expected [ <li …(1)>…(1)</li>, …(5) ] to have a length of 3 but got 6
+
+- Expected
++ Received
+
+- 3
++ 6
+
+ ❯ packages/ai/src/bubble-list/__tests__/bubble-list-batch.test.ts:313:20
+    311|     const h = mountVapor(FitAiBubbleList, { props: { items: list, rend…
+    312|     const before = items(h.container)
+    313|     expect(before).toHaveLength(3)
+       |                    ^
+    314|     expect(before[0]?.textContent).toContain('消息 m3')
+    315|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/22]⎯
+
+ FAIL  |unit| packages/ai/src/bubble-list/__tests__/bubble-list-batch.test.ts > FitAiBubbleList 分批渲染 > 空列表追加一批消息：按末尾批量渲染并补全
+AssertionError: expected [ <li …(1)>…(1)</li>, …(9) ] to have a length of 5 but got 10
+
+- Expected
++ Received
+
+- 5
++ 10
+
+ ❯ packages/ai/src/bubble-list/__tests__/bubble-list-batch.test.ts:341:32
+    339|     list.push(...Array.from({ length: 10 }, (_, index) => msg(`m${inde…
+    340|     await nextTick()
+    341|     expect(items(h.container)).toHaveLength(5)
+       |                                ^
+    342|     expect(items(h.container)[0]?.textContent).toContain('消息 m5')
+    343|     expect(vi.getTimerCount()).toBe(1)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/22]⎯
+
+ FAIL  |unit| packages/ai/src/bubble-list/__tests__/bubble-list-history.test.ts > FitAiBubbleList 历史消息加载 > hasMore 显示加载按钮：原生 button 可点击触发 load-history，loading 态替换为状态文案
+AssertionError: expected null not to be null
+ ❯ packages/ai/src/bubble-list/__tests__/bubble-list-history.test.ts:107:25
+    105|     const h = mountVapor(FitAiBubbleList, { props: { items: [msg('a')]…
+    106|     const history = h.container.querySelector('.fit-ai-bubble-list__hi…
+    107|     expect(history).not.toBeNull()
+       |                         ^
+    108|     expect(history?.getAttribute('aria-busy')).toBe('false')
+    109|     const button = history?.querySelector<HTMLButtonElement>('.fit-ai-…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/22]⎯
+
+ FAIL  |unit| packages/ai/src/bubble-list/__tests__/bubble-list-history.test.ts > FitAiBubbleList 历史消息加载 > 滚动接近顶部触发 load-history：防重复触发，滚动离开阈值后可再次触发，loading 期间不触发
+AssertionError: expected undefined to deeply equal [ [] ]
+
+- Expected:
+[
+  [],
+]
+
++ Received:
+undefined
+
+ ❯ packages/ai/src/bubble-list/__tests__/bubble-list-history.test.ts:146:41
+    144|     log.dispatchEvent(new Event('scroll'))
+    145|     log.dispatchEvent(new Event('scroll'))
+    146|     expect(h.emitted()['load-history']).toEqual([[]])
+       |                                         ^
+    147|
+    148|     // 离开顶部阈值（> 48）重置；滚回顶部再次触发
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/22]⎯
+
+ FAIL  |unit| packages/ai/src/bubble-list/__tests__/bubble-list-history.test.ts > FitAiBubbleList 历史消息加载 > historyThreshold 默认 48、可定制：距顶 ≤ 阈值触发，超出不触发
+AssertionError: expected undefined to deeply equal [ [] ]
+
+- Expected:
+[
+  [],
+]
+
++ Received:
+undefined
+
+ ❯ packages/ai/src/bubble-list/__tests__/bubble-list-history.test.ts:175:41
+    173|     geo.scrollTop = 48
+    174|     log.dispatchEvent(new Event('scroll'))
+    175|     expect(h.emitted()['load-history']).toEqual([[]])
+       |                                         ^
+    176|     h.unmount()
+    177|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/22]⎯
+
+ FAIL  |unit| packages/ai/src/bubble-list/__tests__/bubble-list-history.test.ts > FitAiBubbleList 历史消息加载 > historyError 显示失败提示与重试按钮：失败时不自动触发，点击重试触发，loading 优先于 error
+AssertionError: expected undefined to be 'alert' // Object.is equality
+
+- Expected:
+"alert"
+
++ Received:
+undefined
+
+ ❯ packages/ai/src/bubble-list/__tests__/bubble-list-history.test.ts:203:41
+    201|     await nextTick()
+    202|     const error = h.container.querySelector('.fit-ai-bubble-list__hist…
+    203|     expect(error?.getAttribute('role')).toBe('alert')
+       |                                         ^
+    204|     expect(error?.textContent?.trim()).toBe('历史消息加载失败')
+    205|     const retry = h.container.querySelector<HTMLButtonElement>(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/22]⎯
+
+ FAIL  |unit| packages/ai/src/bubble-list/__tests__/bubble-list-history.test.ts > FitAiBubbleList 历史消息加载 > 历史 prepend 锚定原首条可见消息：滚动补偿、稳定 key 复用、不显示「新消息」按钮、不改变跟随态
+AssertionError: expected 350 to be 550 // Object.is equality
+
+- Expected
++ Received
+
+- 550
++ 350
+
+ ❯ packages/ai/src/bubble-list/__tests__/bubble-list-history.test.ts:257:36
+    255|     layout.patch()
+    256|
+    257|     expect(layout.state.scrollTop).toBe(beforeScroll + 200)
+       |                                    ^
+    258|     expect(anchor.getBoundingClientRect().top - log.getBoundingClientR…
+    259|       beforeTop,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/22]⎯
+
+ FAIL  |unit| packages/ai/src/bubble-list/__tests__/bubble-list-history.test.ts > FitAiBubbleList 历史消息加载 > 历史 prepend 同时追加新消息：锚点保持且显示「新消息」按钮
+AssertionError: expected 150 to be 250 // Object.is equality
+
+- Expected
++ Received
+
+- 250
++ 150
+
+ ❯ packages/ai/src/bubble-list/__tests__/bubble-list-history.test.ts:288:36
+    286|     await nextTick()
+    287|     layout.patch()
+    288|     expect(layout.state.scrollTop).toBe(250)
+       |                                    ^
+    289|     expect(anchor.getBoundingClientRect().top - log.getBoundingClientR…
+    290|       beforeTop,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/22]⎯
+
+ FAIL  |unit| packages/ai/src/bubble-list/__tests__/bubble-list-history.test.ts > FitAiBubbleList 历史消息加载 > 完整历史加载链路：触发 → loading → prepend 锚定保持 → 再次滚顶触发下一页
+AssertionError: expected undefined to deeply equal [ [] ]
+
+- Expected:
+[
+  [],
+]
+
++ Received:
+undefined
+
+ ❯ packages/ai/src/bubble-list/__tests__/bubble-list-history.test.ts:320:41
+    318|     log.dispatchEvent(new Event('scroll'))
+    319|     await nextTick()
+    320|     expect(h.emitted()['load-history']).toEqual([[]])
+       |                                         ^
+    321|     const anchor = items(h.container)[1]!
+    322|     const beforeTop = anchor.getBoundingClientRect().top - log.getBoun…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/22]⎯
+
+ FAIL  |unit| packages/ai/src/locale/__tests__/components.test.ts > FitAiBubbleList 国际化 > 历史加载文案：en-US 与 zh-CN（加载/加载中/失败/重试）
+Error: 未找到元素：.fit-ai-bubble-list__history-button
+ ❯ q packages/ai/src/locale/__tests__/components.test.ts:31:18
+     29| function q<T extends Element = HTMLElement>(container: HTMLElement, se…
+     30|   const el = container.querySelector<T>(selector)
+     31|   if (!el) throw new Error(`未找到元素：${selector}`)
+       |                  ^
+     32|   return el
+     33| }
+ ❯ text packages/ai/src/locale/__tests__/components.test.ts:36:10
+ ❯ packages/ai/src/locale/__tests__/components.test.ts:152:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/22]⎯
+
+ FAIL  |unit| packages/ai/src/locale/__tests__/messages.test.ts > FitAI 文案字典 > zh-CN 默认文案保持既有中文契约
+AssertionError: expected { label: '消息列表', newMessages: '新消息' } to deeply equal { label: '消息列表', …(5) }
+
+- Expected
++ Received
+
+  {
+-   "historyError": "历史消息加载失败",
+    "label": "消息列表",
+-   "loadHistory": "加载更早消息",
+-   "loadingHistory": "正在加载历史消息…",
+    "newMessages": "新消息",
+-   "retryHistory": "重试加载历史消息",
+  }
+
+ ❯ packages/ai/src/locale/__tests__/messages.test.ts:58:27
+     56|       error: '生成失败',
+     57|     })
+     58|     expect(zh.bubbleList).toEqual({
+       |                           ^
+     59|       label: '消息列表',
+     60|       newMessages: '新消息',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/22]⎯
+
+ FAIL  |unit| packages/ai/src/locale/__tests__/messages.test.ts > FitAI 文案字典 > en-US 文案完整且插值正确
+AssertionError: expected { label: 'Message list', …(1) } to deeply equal { label: 'Message list', …(5) }
+
+- Expected
++ Received
+
+  {
+-   "historyError": "Failed to load earlier messages",
+    "label": "Message list",
+-   "loadHistory": "Load earlier messages",
+-   "loadingHistory": "Loading earlier messages…",
+    "newMessages": "New messages",
+-   "retryHistory": "Retry loading earlier messages",
+  }
+
+ ❯ packages/ai/src/locale/__tests__/messages.test.ts:95:27
+     93|       error: 'Generation failed',
+     94|     })
+     95|     expect(en.bubbleList).toEqual({
+       |                           ^
+     96|       label: 'Message list',
+     97|       newMessages: 'New messages',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/22]⎯
+
+
+ Test Files  4 failed (4)
+      Tests  22 failed | 16 passed (38)
+   Start at  14:06:50
+   Duration  2.90s (transform 1.06s, setup 0ms, import 2.32s, tests 339ms, environment 2.22s)
+
