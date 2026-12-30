@@ -161,10 +161,12 @@ describe('消费夹具缓存键与安装失败清理', () => {
     expect(releaseLabels).toHaveLength(22)
     expect(releaseLabels).toContain('check:api-freeze')
     expect(releaseLabels).toContain('ai-workspace-example:build')
-    expect(script.indexOf('admin-example:build')).toBeLessThan(
-      script.indexOf('ai-workspace-example:build'),
+    expect(releaseLabels.indexOf('admin-example:build')).toBeLessThan(
+      releaseLabels.indexOf('ai-workspace-example:build'),
     )
-    expect(script.indexOf('ai-workspace-example:build')).toBeLessThan(script.indexOf('docs:build'))
+    expect(releaseLabels.indexOf('ai-workspace-example:build')).toBeLessThan(
+      releaseLabels.indexOf('docs:build'),
+    )
   })
 
   it('安装失败时清理本轮不完整缓存（node_modules / 锁文件 / marker）', () => {

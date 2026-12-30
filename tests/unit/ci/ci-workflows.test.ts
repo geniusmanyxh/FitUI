@@ -288,10 +288,13 @@ describe('Playwright 冻结版本、Changesets 与根命令', () => {
     expect(verifyLabels).toHaveLength(17)
     expect(verifyLabels).toContain('check:api-freeze')
     expect(verifyLabels).toContain('ai-workspace-example:build')
-    expect(verify.indexOf('admin-example:build')).toBeLessThan(
-      verify.indexOf('ai-workspace-example:build'),
+    expect(verifyLabels.indexOf('check:api-freeze')).toBeLessThan(verifyLabels.indexOf('test:unit'))
+    expect(verifyLabels.indexOf('admin-example:build')).toBeLessThan(
+      verifyLabels.indexOf('ai-workspace-example:build'),
     )
-    expect(verify.indexOf('ai-workspace-example:build')).toBeLessThan(verify.indexOf('docs:build'))
+    expect(verifyLabels.indexOf('ai-workspace-example:build')).toBeLessThan(
+      verifyLabels.indexOf('docs:build'),
+    )
   })
 
   it('verify / verify-release / ci 流程保留 --steps 校验（未知步骤非零退出）', () => {
