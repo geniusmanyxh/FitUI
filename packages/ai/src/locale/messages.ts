@@ -96,6 +96,32 @@ export interface FitAiAttachmentsLocaleMessages {
   status: Record<FitAiAttachmentStatus, string>
 }
 
+/** 历史会话列表文案。 */
+export interface FitAiConversationsLocaleMessages {
+  /** 根节点无障碍名称。 */
+  label: string
+  /** 重命名按钮与行内输入框无障碍名称（插值会话标题）。 */
+  rename: (title: string) => string
+  /** 空列表文案。 */
+  empty: string
+  /** 置顶标记读屏文本。 */
+  pinned: string
+}
+
+/** 推荐操作文案。 */
+export interface FitAiSuggestionLocaleMessages {
+  /** 根节点无障碍名称。 */
+  label: string
+}
+
+/** 空会话欢迎区域文案。 */
+export interface FitAiWelcomeLocaleMessages {
+  /** 默认标题。 */
+  title: string
+  /** 默认描述。 */
+  description: string
+}
+
 /** FitAI 组件文案字典（按组件分组，函数项用于插值）。 */
 export interface FitAiLocaleMessages {
   actions: FitAiActionsLocaleMessages
@@ -103,10 +129,13 @@ export interface FitAiLocaleMessages {
   bubble: FitAiBubbleLocaleMessages
   bubbleList: FitAiBubbleListLocaleMessages
   chat: FitAiChatLocaleMessages
+  conversations: FitAiConversationsLocaleMessages
   markdown: FitAiMarkdownLocaleMessages
   prompts: FitAiPromptsLocaleMessages
   sender: FitAiSenderLocaleMessages
   sources: FitAiSourcesLocaleMessages
+  suggestion: FitAiSuggestionLocaleMessages
+  welcome: FitAiWelcomeLocaleMessages
 }
 
 /** 简体中文文案（默认语言）。 */
@@ -144,6 +173,12 @@ export const zhCNAiLocaleMessages: FitAiLocaleMessages = {
   },
   bubbleList: { label: '消息列表', newMessages: '新消息' },
   chat: { label: 'AI 会话' },
+  conversations: {
+    label: '历史会话',
+    rename: (title) => `重命名 ${title}`,
+    empty: '暂无历史会话',
+    pinned: '已置顶',
+  },
   markdown: { codeBlock: (lang) => `${lang} 代码块`, codeBlockPlain: '代码块' },
   prompts: { label: '提示词' },
   sender: {
@@ -157,6 +192,11 @@ export const zhCNAiLocaleMessages: FitAiLocaleMessages = {
     label: '来源',
     showMore: (count) => `展开其余 ${count} 条来源`,
     showLess: '收起来源',
+  },
+  suggestion: { label: '推荐操作' },
+  welcome: {
+    title: '有什么可以帮你？',
+    description: '开始新的对话，或从下方建议快速开始。',
   },
 }
 
@@ -195,6 +235,12 @@ export const enUSAiLocaleMessages: FitAiLocaleMessages = {
   },
   bubbleList: { label: 'Message list', newMessages: 'New messages' },
   chat: { label: 'AI conversation' },
+  conversations: {
+    label: 'Conversation history',
+    rename: (title) => `Rename ${title}`,
+    empty: 'No conversations yet',
+    pinned: 'Pinned',
+  },
   markdown: { codeBlock: (lang) => `${lang} code block`, codeBlockPlain: 'Code block' },
   prompts: { label: 'Prompts' },
   sender: {
@@ -208,6 +254,11 @@ export const enUSAiLocaleMessages: FitAiLocaleMessages = {
     label: 'Sources',
     showMore: (count) => `Show ${count} more sources`,
     showLess: 'Show fewer sources',
+  },
+  suggestion: { label: 'Suggestions' },
+  welcome: {
+    title: 'How can I help you?',
+    description: 'Start a new conversation or pick a suggestion below.',
   },
 }
 

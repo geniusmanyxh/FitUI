@@ -1,0 +1,261 @@
+
+> fitui@ test:visual F:\CodeSpace\FitUI\.worktrees\a05
+> pnpm --filter @fit-internal/testing exec playwright test --config=../../playwright.config.ts --project=visual-chromium "tests/visual/components/gallery.spec.ts" "tests/visual/theme-baseline.spec.ts"
+
+[WebServer] (node:48452) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:46448) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:20372) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:25200) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:30160) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:37064) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] 未选中 e2e 项目，跳过 docs 构建
+
+Running 5 tests using 1 worker
+
+(node:29248) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [visual-chromium] › ..\..\tests\visual\components\gallery.spec.ts:12:1 › 画廊亮色基准 (7.0s)
+(node:46932) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 [visual-chromium] › ..\..\tests\visual\components\gallery.spec.ts:19:1 › 画廊暗色基准 (8.0s)
+(node:54736) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  3 [visual-chromium] › ..\..\tests\visual\theme-baseline.spec.ts:14:1 › playground 亮色基准 (1.9s)
+(node:27228) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  4 [visual-chromium] › ..\..\tests\visual\theme-baseline.spec.ts:21:1 › playground 暗色基准 (2.0s)
+(node:34400) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+明暗基准差异像素数: 7604640
+  ok 5 [visual-chromium] › ..\..\tests\visual\theme-baseline.spec.ts:28:1 › 明暗基准确为不同渲染结果（差异像素数 > 0） (826ms)
+
+
+  1) [visual-chromium] › ..\..\tests\visual\components\gallery.spec.ts:12:1 › 画廊亮色基准 ───────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      Expected an image 1440px by 19052px, received 1440px by 20702px. 
+
+      Snapshot: gallery-light.png
+
+    Call log:
+      - Expect "toHaveScreenshot(gallery-light.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - Expected an image 1440px by 19052px, received 1440px by 20702px.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - Expected an image 1440px by 19052px, received 1440px by 20702px.
+
+
+       at ..\internal\testing\src\playwright\visual.ts:57
+
+      55 |  */
+      56 | export async function expectVisualBaseline(page: Page, name: string): Promise<void> {
+    > 57 |   await expect(page).toHaveScreenshot(`${name}.png`, {
+         |                      ^
+      58 |     fullPage: true,
+      59 |     maxDiffPixelRatio: VISUAL_MAX_DIFF_PIXEL_RATIO,
+      60 |   })
+        at expectVisualBaseline (F:\CodeSpace\FitUI\.worktrees\a05\internal\testing\src\playwright\visual.ts:57:22)
+        at F:\CodeSpace\FitUI\.worktrees\a05\tests\visual\components\gallery.spec.ts:16:9
+
+    attachment #1: gallery-light (image/png) ───────────────────────────────────────────────────────
+    Expected: ..\..\tests\visual\__snapshots__\visual-chromium\gallery-light.png
+    Received: ..\..\test-results\visual-components-gallery-画廊亮色基准-visual-chromium\gallery-light-actual.png
+    Diff:     ..\..\test-results\visual-components-gallery-画廊亮色基准-visual-chromium\gallery-light-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test-results\visual-components-gallery-画廊亮色基准-visual-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\visual-components-gallery-画廊亮色基准-visual-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\visual-components-gallery-画廊亮色基准-visual-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [visual-chromium] › ..\..\tests\visual\components\gallery.spec.ts:19:1 › 画廊暗色基准 ───────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      Expected an image 1440px by 19052px, received 1440px by 20702px. 2324675 pixels (ratio 0.08 of all image pixels) are different.
+
+      Snapshot: gallery-dark.png
+
+    Call log:
+      - Expect "toHaveScreenshot(gallery-dark.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - Expected an image 1440px by 19052px, received 1440px by 20702px. 2324675 pixels (ratio 0.08 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - Expected an image 1440px by 19052px, received 1440px by 20702px. 2324675 pixels (ratio 0.08 of all image pixels) are different.
+
+
+       at ..\internal\testing\src\playwright\visual.ts:57
+
+      55 |  */
+      56 | export async function expectVisualBaseline(page: Page, name: string): Promise<void> {
+    > 57 |   await expect(page).toHaveScreenshot(`${name}.png`, {
+         |                      ^
+      58 |     fullPage: true,
+      59 |     maxDiffPixelRatio: VISUAL_MAX_DIFF_PIXEL_RATIO,
+      60 |   })
+        at expectVisualBaseline (F:\CodeSpace\FitUI\.worktrees\a05\internal\testing\src\playwright\visual.ts:57:22)
+        at F:\CodeSpace\FitUI\.worktrees\a05\tests\visual\components\gallery.spec.ts:23:9
+
+    attachment #1: gallery-dark (image/png) ────────────────────────────────────────────────────────
+    Expected: ..\..\tests\visual\__snapshots__\visual-chromium\gallery-dark.png
+    Received: ..\..\test-results\visual-components-gallery-画廊暗色基准-visual-chromium\gallery-dark-actual.png
+    Diff:     ..\..\test-results\visual-components-gallery-画廊暗色基准-visual-chromium\gallery-dark-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test-results\visual-components-gallery-画廊暗色基准-visual-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\visual-components-gallery-画廊暗色基准-visual-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\visual-components-gallery-画廊暗色基准-visual-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [visual-chromium] › ..\..\tests\visual\theme-baseline.spec.ts:14:1 › playground 亮色基准 ──────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      Expected an image 1440px by 5281px, received 1440px by 5505px. 
+
+      Snapshot: playground-light.png
+
+    Call log:
+      - Expect "toHaveScreenshot(playground-light.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - Expected an image 1440px by 5281px, received 1440px by 5505px.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - Expected an image 1440px by 5281px, received 1440px by 5505px.
+
+
+       at ..\internal\testing\src\playwright\visual.ts:57
+
+      55 |  */
+      56 | export async function expectVisualBaseline(page: Page, name: string): Promise<void> {
+    > 57 |   await expect(page).toHaveScreenshot(`${name}.png`, {
+         |                      ^
+      58 |     fullPage: true,
+      59 |     maxDiffPixelRatio: VISUAL_MAX_DIFF_PIXEL_RATIO,
+      60 |   })
+        at expectVisualBaseline (F:\CodeSpace\FitUI\.worktrees\a05\internal\testing\src\playwright\visual.ts:57:22)
+        at F:\CodeSpace\FitUI\.worktrees\a05\tests\visual\theme-baseline.spec.ts:18:9
+
+    attachment #1: playground-light (image/png) ────────────────────────────────────────────────────
+    Expected: ..\..\tests\visual\__snapshots__\visual-chromium\playground-light.png
+    Received: ..\..\test-results\visual-theme-baseline-playground-亮色基准-visual-chromium\playground-light-actual.png
+    Diff:     ..\..\test-results\visual-theme-baseline-playground-亮色基准-visual-chromium\playground-light-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test-results\visual-theme-baseline-playground-亮色基准-visual-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\visual-theme-baseline-playground-亮色基准-visual-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\visual-theme-baseline-playground-亮色基准-visual-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [visual-chromium] › ..\..\tests\visual\theme-baseline.spec.ts:21:1 › playground 暗色基准 ──────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      Expected an image 1440px by 5281px, received 1440px by 5505px. 325693 pixels (ratio 0.05 of all image pixels) are different.
+
+      Snapshot: playground-dark.png
+
+    Call log:
+      - Expect "toHaveScreenshot(playground-dark.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - Expected an image 1440px by 5281px, received 1440px by 5505px. 325693 pixels (ratio 0.05 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - Expected an image 1440px by 5281px, received 1440px by 5505px. 325693 pixels (ratio 0.05 of all image pixels) are different.
+
+
+       at ..\internal\testing\src\playwright\visual.ts:57
+
+      55 |  */
+      56 | export async function expectVisualBaseline(page: Page, name: string): Promise<void> {
+    > 57 |   await expect(page).toHaveScreenshot(`${name}.png`, {
+         |                      ^
+      58 |     fullPage: true,
+      59 |     maxDiffPixelRatio: VISUAL_MAX_DIFF_PIXEL_RATIO,
+      60 |   })
+        at expectVisualBaseline (F:\CodeSpace\FitUI\.worktrees\a05\internal\testing\src\playwright\visual.ts:57:22)
+        at F:\CodeSpace\FitUI\.worktrees\a05\tests\visual\theme-baseline.spec.ts:25:9
+
+    attachment #1: playground-dark (image/png) ─────────────────────────────────────────────────────
+    Expected: ..\..\tests\visual\__snapshots__\visual-chromium\playground-dark.png
+    Received: ..\..\test-results\visual-theme-baseline-playground-暗色基准-visual-chromium\playground-dark-actual.png
+    Diff:     ..\..\test-results\visual-theme-baseline-playground-暗色基准-visual-chromium\playground-dark-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test-results\visual-theme-baseline-playground-暗色基准-visual-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\visual-theme-baseline-playground-暗色基准-visual-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\visual-theme-baseline-playground-暗色基准-visual-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4 failed
+    [visual-chromium] › ..\..\tests\visual\components\gallery.spec.ts:12:1 › 画廊亮色基准 ────────────────
+    [visual-chromium] › ..\..\tests\visual\components\gallery.spec.ts:19:1 › 画廊暗色基准 ────────────────
+    [visual-chromium] › ..\..\tests\visual\theme-baseline.spec.ts:14:1 › playground 亮色基准 ───────────
+    [visual-chromium] › ..\..\tests\visual\theme-baseline.spec.ts:21:1 › playground 暗色基准 ───────────
+  1 passed (30.9s)
+undefined
+F:\CodeSpace\FitUI\.worktrees\a05\internal\testing:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command "playwright" not found
+ ELIFECYCLE  Command failed with exit code 1.
+EXIT=1

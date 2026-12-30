@@ -1,0 +1,65 @@
+
+> fitui@ test:e2e:chromium F:\CodeSpace\FitUI\.worktrees\a05
+> pnpm --filter @fit-internal/testing exec playwright test --config=../../playwright.config.ts --project=chromium-* "tests/e2e/components/gallery.spec.ts"
+
+[WebServer] (node:18360) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:10808) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:44972) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:44768) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:49584) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:33928) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] docs 构建完成，用时 5.2s
+(node:21452) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+Running 32 tests using 1 worker
+
+(node:34088) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium-desktop-1440] › ..\..\tests\e2e\components\gallery.spec.ts:11:1 › 点击计数与键盘 Enter/Space 触发 (1.9s)
+  ok  2 [chromium-desktop-1440] › ..\..\tests\e2e\components\gallery.spec.ts:23:1 › disabled 原生禁用且阻断点击 (898ms)
+  ok  3 [chromium-desktop-1440] › ..\..\tests\e2e\components\gallery.spec.ts:31:1 › loading 切换：aria-busy/spinner 与点击阻断 (892ms)
+  ok  4 [chromium-desktop-1440] › ..\..\tests\e2e\components\gallery.spec.ts:49:1 › 主题切换控件驱动 data-fit-theme 与真实配色 (1.0s)
+  ok  5 [chromium-desktop-1440] › ..\..\tests\e2e\components\gallery.spec.ts:63:1 › URL ?theme=dark 初始即暗色 (1.0s)
+  ok  6 [chromium-desktop-1440] › ..\..\tests\e2e\components\gallery.spec.ts:68:1 › 图标真实渲染：对象/注册表/可访问名称/尺寸 (825ms)
+  ok  7 [chromium-desktop-1440] › ..\..\tests\e2e\components\gallery.spec.ts:90:1 › 尺寸档位与分组继承 (878ms)
+  ok  8 [chromium-desktop-1440] › ..\..\tests\e2e\components\gallery.spec.ts:102:1 › Divider 语义与形态 (740ms)
+(node:49624) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  9 [chromium-laptop-1280] › ..\..\tests\e2e\components\gallery.spec.ts:11:1 › 点击计数与键盘 Enter/Space 触发 (1.2s)
+  ok 10 [chromium-laptop-1280] › ..\..\tests\e2e\components\gallery.spec.ts:23:1 › disabled 原生禁用且阻断点击 (726ms)
+  ok 11 [chromium-laptop-1280] › ..\..\tests\e2e\components\gallery.spec.ts:31:1 › loading 切换：aria-busy/spinner 与点击阻断 (931ms)
+  ok 12 [chromium-laptop-1280] › ..\..\tests\e2e\components\gallery.spec.ts:49:1 › 主题切换控件驱动 data-fit-theme 与真实配色 (978ms)
+  ok 13 [chromium-laptop-1280] › ..\..\tests\e2e\components\gallery.spec.ts:63:1 › URL ?theme=dark 初始即暗色 (1.2s)
+  ok 14 [chromium-laptop-1280] › ..\..\tests\e2e\components\gallery.spec.ts:68:1 › 图标真实渲染：对象/注册表/可访问名称/尺寸 (772ms)
+  ok 15 [chromium-laptop-1280] › ..\..\tests\e2e\components\gallery.spec.ts:90:1 › 尺寸档位与分组继承 (775ms)
+  ok 16 [chromium-laptop-1280] › ..\..\tests\e2e\components\gallery.spec.ts:102:1 › Divider 语义与形态 (694ms)
+(node:52352) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 17 [chromium-tablet-768] › ..\..\tests\e2e\components\gallery.spec.ts:11:1 › 点击计数与键盘 Enter/Space 触发 (1.1s)
+  ok 18 [chromium-tablet-768] › ..\..\tests\e2e\components\gallery.spec.ts:23:1 › disabled 原生禁用且阻断点击 (873ms)
+  ok 19 [chromium-tablet-768] › ..\..\tests\e2e\components\gallery.spec.ts:31:1 › loading 切换：aria-busy/spinner 与点击阻断 (994ms)
+  ok 20 [chromium-tablet-768] › ..\..\tests\e2e\components\gallery.spec.ts:49:1 › 主题切换控件驱动 data-fit-theme 与真实配色 (1.1s)
+  ok 21 [chromium-tablet-768] › ..\..\tests\e2e\components\gallery.spec.ts:63:1 › URL ?theme=dark 初始即暗色 (956ms)
+  ok 22 [chromium-tablet-768] › ..\..\tests\e2e\components\gallery.spec.ts:68:1 › 图标真实渲染：对象/注册表/可访问名称/尺寸 (765ms)
+  ok 23 [chromium-tablet-768] › ..\..\tests\e2e\components\gallery.spec.ts:90:1 › 尺寸档位与分组继承 (701ms)
+  ok 24 [chromium-tablet-768] › ..\..\tests\e2e\components\gallery.spec.ts:102:1 › Divider 语义与形态 (843ms)
+(node:33720) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 25 [chromium-mobile-390] › ..\..\tests\e2e\components\gallery.spec.ts:11:1 › 点击计数与键盘 Enter/Space 触发 (1.2s)
+  ok 26 [chromium-mobile-390] › ..\..\tests\e2e\components\gallery.spec.ts:23:1 › disabled 原生禁用且阻断点击 (772ms)
+  ok 27 [chromium-mobile-390] › ..\..\tests\e2e\components\gallery.spec.ts:31:1 › loading 切换：aria-busy/spinner 与点击阻断 (957ms)
+  ok 28 [chromium-mobile-390] › ..\..\tests\e2e\components\gallery.spec.ts:49:1 › 主题切换控件驱动 data-fit-theme 与真实配色 (1.2s)
+  ok 29 [chromium-mobile-390] › ..\..\tests\e2e\components\gallery.spec.ts:63:1 › URL ?theme=dark 初始即暗色 (1.1s)
+  ok 30 [chromium-mobile-390] › ..\..\tests\e2e\components\gallery.spec.ts:68:1 › 图标真实渲染：对象/注册表/可访问名称/尺寸 (772ms)
+  ok 31 [chromium-mobile-390] › ..\..\tests\e2e\components\gallery.spec.ts:90:1 › 尺寸档位与分组继承 (708ms)
+  ok 32 [chromium-mobile-390] › ..\..\tests\e2e\components\gallery.spec.ts:102:1 › Divider 语义与形态 (678ms)
+
+  32 passed (45.0s)
+EXIT=0

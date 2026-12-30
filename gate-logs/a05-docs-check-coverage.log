@@ -1,0 +1,42 @@
+
+> @fit-apps/docs@0.0.0 check:coverage F:\CodeSpace\FitUI\.worktrees\a05\apps\docs
+> node scripts/check-coverage.mjs
+
+covered  icon
+covered  button
+covered  divider
+covered  tag
+covered  badge
+covered  avatar
+covered  progress
+covered  card
+covered  empty
+covered  skeleton
+covered  result
+covered  checkbox
+covered  radio
+covered  switch
+covered  form
+covered  input
+covered  input-number
+covered  textarea
+covered  dialog
+covered  drawer
+covered  loading
+covered  tooltip
+covered  popover
+covered  dropdown
+covered  alert
+covered  message
+covered  notification
+covered  table
+covered  pagination
+covered  menu
+covered  tabs
+covered  breadcrumb
+covered  select
+covered  code-block
+covered  config-provider
+
+合计 35 目录：covered 35 / pending 0 / missing 0
+EXIT=0
