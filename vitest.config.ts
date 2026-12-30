@@ -68,7 +68,11 @@ export default defineConfig({
         test: {
           name: 'unit',
           environment: 'jsdom',
-          include: ['packages/*/src/**/__tests__/**/*.test.ts', 'tests/unit/**/*.test.ts'],
+          include: [
+            'packages/*/src/**/__tests__/**/*.test.ts',
+            'apps/ai-workspace-example/src/**/__tests__/**/*.test.ts',
+            'tests/unit/**/*.test.ts',
+          ],
           server: vueInlineDeps,
         },
       },
