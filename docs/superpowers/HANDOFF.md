@@ -7,7 +7,8 @@
 - Beta.3（`fit2/beta3-integration`，契约 ADR-012，任务 A04–A09）阶段验收通过（2026-12-31）：`reports/beta3-acceptance.md`，验收 tip `24d5464`（代码验证状态 `64243f8`）；A04–A09 全部 ACCEPTED；AI 组件 6→14、公开示例 148→174、视觉套件 166 passed；已 `--no-ff` 合并入 `fit2/rc-integration`。
 - R02 ACCEPTED（合并 `9d9010a`，评审 `reports/R02-review.md`）：`docs/superpowers/api/public-api-freeze.json` + `scripts/check-api-freeze.mjs` + `check:api-freeze` 门禁；Beta.3 已合并入 `fit2/rc-integration`（`07cafd0`，测试顺序断言修正 `b6e3887`）；Lead 执行 `pnpm check:api-freeze --write` 刷新冻结基线（`d73bbc1`：AI 15 组件/37 类型/35 子路径/19 公开值；Core 55 组件/179 类型/89 子路径/80 公开值）；合并 tip 非浏览器门禁复跑全绿（`gate-logs/beta3-rc-merge-verify.log`）。
 - 合并后门禁接线：verify 17 步、verify-release 22 步、ci integration 19 步（R02 `check:api-freeze` + A09 `ai-workspace-example:build`），计数断言已同步。
-- RC.1 剩余串行顺序：R03（公开包声明与 exports 审计，按 14 个 AI 组件）→ R04（43 导出/332 旧测试迁移核对）→ R05（迁移参考应用）→ R07（工具链与浏览器兼容矩阵）→ R08（升级文档与已知限制）→ R09（本地候选 2.0.0-rc.1 / 1.0.0-rc.1 + `rc1-acceptance.md`）。原 R06 已由 A09 完成。
+- R03 ACCEPTED（合并 `06263fd`，评审 `reports/R03-review.md`）：公开包声明与 exports 审计（14 测试纳入 `test:package` → 12 文件/107；ui 41/89/134、ai 14/35/53 无缺陷；tarball 洁净）；合并 tip 18 步 Lead 复跑全绿（`gate-logs/r03-lead-verify.log`）；Playwright 浏览器已按冻结 1.66.1 重新安装（chromium-1260/headless_shell-1260/firefox-1589/webkit-2413），`test:consumer` 浏览器用例直接通过。
+- RC.1 剩余串行顺序：R04（43 导出/332 旧测试迁移核对）→ R05（迁移参考应用）→ R07（工具链与浏览器兼容矩阵，Firefox/WebKit 可用）→ R08（升级文档与已知限制）→ R09（本地候选 2.0.0-rc.1 / 1.0.0-rc.1 + `rc1-acceptance.md`）。原 R06 已由 A09 完成。
 - 端口：R03 5151/5431/5441（5392）、R04 5152/5432/5442（5393）、R05 5153/5433/5443（5394）、R07 5155/5435/5445（5396）、R08 5156/5436/5446（5397）、R09 5157/5437/5447（5398）。
 - 交付停留本地 `fit2/rc-integration`；不推送、不发布、不打 tag、不合并 `dev-vite8`（待负责人指示）；B07–B10 保持 BACKLOG。
 
