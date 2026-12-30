@@ -1,0 +1,15 @@
+[markdown-perf] parse-plain: median=0.22ms min=0.2ms p95=0.24ms
+[markdown-perf] mount-plain: median=0.8ms min=0.7ms p95=1.3ms
+[markdown-perf] update-plain: median=0.4ms min=0.3ms p95=0.5ms
+[markdown-perf] parse-code: median=0.12ms min=0.1ms p95=0.13ms
+[markdown-perf] mount-code: median=2ms min=1.7ms p95=3.1ms
+[markdown-perf] update-code: median=1.2ms min=1.1ms p95=1.4ms
+[markdown-perf] parse-table: median=0.92ms min=0.82ms p95=1.07ms
+[markdown-perf] mount-table: median=2.3ms min=2.2ms p95=2.5ms
+[markdown-perf] update-table: median=0.8ms min=0.7ms p95=1.1ms
+[markdown-perf] parse-mixed: median=0.37ms min=0.34ms p95=0.39ms
+[markdown-perf] mount-mixed: median=1.6ms min=1.3ms p95=1.7ms
+[markdown-perf] update-mixed: median=0.6ms min=0.5ms p95=0.7ms
+[markdown-perf] stream-plain: median=47ms min=42.5ms p95=51.5ms
+[markdown-perf] stream-mixed: median=70.3ms min=68.3ms p95=74ms
+结果已写入 F:\CodeSpace\FitUI\.worktrees\a07\apps\benchmark\results（markdown-perf-before.json）

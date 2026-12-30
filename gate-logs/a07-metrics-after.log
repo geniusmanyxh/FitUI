@@ -1,0 +1,13 @@
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[markdown-metrics] 首屏 JS: raw=173969 gzip=68828（assets/index-UrLL1bX4.js）
+[markdown-metrics] 首次高亮新增异步请求: raw=640048 gzip=253844 count=4
+  - /assets/dist-Wm9izqAP.js raw=242023 gzip=75918
+  - /assets/wasm-4KdTHw0F.js raw=211962 gzip=158866
+  - /assets/github-light-EUqPIrTm.js raw=11181 gzip=2504
+  - /assets/javascript-zLl7Dr0s.js raw=174882 gzip=16556
+[markdown-metrics] 全部异步资源: raw=10705175 gzip=1954841（js gzip=1954841 css gzip=0，329 文件）
+[markdown-metrics] 纯文本页 shiki 请求数: 0；高亮 token 出现: true
