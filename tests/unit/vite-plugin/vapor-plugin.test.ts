@@ -419,6 +419,16 @@ describe('vite 入口（生成产物）', () => {
     expect(aiSuite2Result!.code).toContain(
       "import { FitAiSuggestion } from '@geniusmanyxh/fit-ai/suggestion'",
     )
+    const aiSuite3Result = aiTransform(
+      '<script setup lang="ts" vapor>\n</script>\n<template><FitAiThinking /><FitAiToolCall /></template>',
+      '/proj/src/app.vue',
+    )
+    expect(aiSuite3Result!.code).toContain(
+      "import { FitAiThinking } from '@geniusmanyxh/fit-ai/thinking'",
+    )
+    expect(aiSuite3Result!.code).toContain(
+      "import { FitAiToolCall } from '@geniusmanyxh/fit-ai/tool-call'",
+    )
   })
 
   it('vite 入口重新导出 createVaporAutoImport', () => {
@@ -466,6 +476,14 @@ describe('resolver 入口（生成产物）', () => {
     expect(resolve('FitAiSuggestion')).toEqual({
       name: 'FitAiSuggestion',
       from: '@geniusmanyxh/fit-ai/suggestion',
+    })
+    expect(resolve('FitAiThinking')).toEqual({
+      name: 'FitAiThinking',
+      from: '@geniusmanyxh/fit-ai/thinking',
+    })
+    expect(resolve('FitAiToolCall')).toEqual({
+      name: 'FitAiToolCall',
+      from: '@geniusmanyxh/fit-ai/tool-call',
     })
     expect(resolve('FitAiConfigProvider')).toEqual({
       name: 'FitAiConfigProvider',
@@ -570,6 +588,8 @@ describe('full 入口（生成产物）', () => {
       'FitAiSender',
       'FitAiSources',
       'FitAiSuggestion',
+      'FitAiThinking',
+      'FitAiToolCall',
       'FitAiWelcome',
     ])
     expect(aiFull.FitAiChat).toBeDefined()
@@ -579,10 +599,12 @@ describe('full 入口（生成产物）', () => {
     expect(aiFull.FitAiConversations).toBeDefined()
     expect(aiFull.FitAiWelcome).toBeDefined()
     expect(aiFull.FitAiSuggestion).toBeDefined()
+    expect(aiFull.FitAiThinking).toBeDefined()
+    expect(aiFull.FitAiToolCall).toBeDefined()
     expect(aiFull.FitAiConfigProvider).toBeDefined()
     expect(aiFull.default.install).toBe(aiFull.install)
     const app2 = { component: vi.fn() } as unknown as App
     aiFull.default.install(app2)
-    expect(vi.mocked(app2.component)).toHaveBeenCalledTimes(13)
+    expect(vi.mocked(app2.component)).toHaveBeenCalledTimes(15)
   })
 })
