@@ -1,0 +1,118 @@
+
+> fitui@ test:consumer F:\CodeSpace\FitUI\.worktrees\r03
+> pnpm test:consumer:types && pnpm test:consumer:styles && pnpm test:consumer:examples && vitest run --config tests/consumer/vitest.config.ts tests/treeshake/size-audit.test.ts
+
+
+> fitui@ test:consumer:types F:\CodeSpace\FitUI\.worktrees\r03
+> vitest run --config tests/consumer/vitest.config.ts tests/consumer/types.test.ts tests/consumer/fixture.test.ts tests/consumer/admin-example.test.ts tests/consumer/ai-workspace-example.test.ts
+
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/r03
+
+(node:12304) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/consumer/fixture.test.ts (6 tests) 364ms
+     ✓ 工具版本读取真实安装版本（node/pnpm/typescript/vue-tsc/vite/plugin-vue/vue）  317ms
+(node:55344) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/consumer/types.test.ts (3 tests) 30515ms
+     ✓ Core 单独安装：隔离消费、私有模块不可解析、全部入口与正负类型通过  14951ms
+     ✓ AI 单独安装：不依赖 Core、隔离消费、全部入口与正负类型通过  7957ms
+     ✓ 两包共同安装：隔离消费、全部入口与正负类型通过  7605ms
+(node:5928) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/consumer/ai-workspace-example.test.ts (1 test) 17318ms
+     ✓ 复制到仓库外消费夹具、安装真实 tarball、严格类型检查与生产构建通过  17316ms
+(node:15968) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/consumer/admin-example.test.ts (1 test) 14244ms
+     ✓ 复制到仓库外消费夹具、安装真实 tarball、严格类型检查与生产构建通过  14242ms
+
+ Test Files  4 passed (4)
+      Tests  11 passed (11)
+   Start at  03:52:49
+   Duration  63.51s (transform 104ms, setup 0ms, import 376ms, tests 62.44s, environment 0ms)
+
+
+> fitui@ test:consumer:styles F:\CodeSpace\FitUI\.worktrees\r03
+> vitest run --config tests/consumer/vitest.config.ts tests/treeshake/style-consumption.test.ts tests/treeshake/style-browser.test.ts tests/consumer/styles.test.ts tests/consumer/browser.test.ts
+
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/r03
+
+(node:38536) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ❯ tests/consumer/browser.test.ts (2 tests | 2 failed) 16702ms
+     × UI 子路径消费：点击/输入/勾选/弹窗/排序/选择/当前行与明暗主题 14306ms
+     × AI Chat 子路径消费：发送消息/提示词选择/明暗主题与无页面错误 2395ms
+(node:51628) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/treeshake/style-consumption.test.ts (6 tests) 42233ms
+     ✓ 55 个组件组子路径 JS 入口按依赖图导入 CSS（依赖在前、自身在后、去重、主题仅一次）  12110ms
+     ✓ 55 个组件组真实 Vite 构建：仅加载自身与依赖样式，主题仅 1 次，无全量样式预引入  26867ms
+     ✓ Vapor 自动导入插件：FitTable 与 FitAiChat 自动加载依赖样式，主题仅 1 次  1531ms
+     ✓ 单独导入 Button：不引入 Table/Dialog/AI/Shiki，主题仅 1 次  505ms
+     ✓ 异步导入 Table：首屏不含 Table 及依赖样式，异步 chunk 含 Checkbox/Empty/Loading/Table 样式  374ms
+     ✓ 根入口 + /style 全量样式；/theme 仅公共主题令牌；根入口保持纯 JS  843ms
+(node:61840) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/treeshake/style-browser.test.ts (2 tests) 15381ms
+     ✓ UI 子路径：Button 36px、Table 选择框/空态/加载态，明暗主题计算样式与截图  13059ms
+     ✓ AI Chat 单独导入：消息区/输入区/提示词/Markdown，明暗主题计算样式与截图  2321ms
+(node:26760) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/consumer/styles.test.ts (4 tests) 9025ms
+     ✓ 消费项目脱离仓库、仅安装 tarball 包且版本与打包清单一致  8931ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/consumer/browser.test.ts > 真实发布包浏览器渲染与交互（Playwright Chromium） > UI 子路径消费：点击/输入/勾选/弹窗/排序/选择/当前行与明暗主题
+AssertionError: 页面错误：console: Failed to load resource: the server responded with a status of 404 (Not Found): expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
++ ]
+
+ ❯ tests/consumer/browser.test.ts:291:67
+    289|       expect(lightShot.equals(darkShot)).toBe(false)
+    290|
+    291|       expect(session.errors, `页面错误：${session.errors.join('\n')}`).toEq…
+       |                                                                   ^
+    292|     } finally {
+    293|       await closePage(session)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/consumer/browser.test.ts > 真实发布包浏览器渲染与交互（Playwright Chromium） > AI Chat 子路径消费：发送消息/提示词选择/明暗主题与无页面错误
+AssertionError: 页面错误：console: Failed to load resource: the server responded with a status of 404 (Not Found): expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
++ ]
+
+ ❯ tests/consumer/browser.test.ts:384:67
+    382|       expect(lightShot.equals(darkShot)).toBe(false)
+    383|
+    384|       expect(session.errors, `页面错误：${session.errors.join('\n')}`).toEq…
+       |                                                                   ^
+    385|     } finally {
+    386|       await closePage(session)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  2 failed | 12 passed (14)
+   Start at  03:53:53
+   Duration  84.63s (transform 84ms, setup 0ms, import 780ms, tests 83.34s, environment 0ms)
+
+ ELIFECYCLE  Command failed with exit code 1.
+ ELIFECYCLE  Command failed with exit code 1.

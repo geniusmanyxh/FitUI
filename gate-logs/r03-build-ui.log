@@ -1,0 +1,6 @@
+
+> fitui@ build:ui F:\CodeSpace\FitUI\.worktrees\r03
+> node internal/build/bin/build.mjs ui
+
+[build] @geniusmanyxh/fit-ui: 生成 41 个组件入口
+[build] @geniusmanyxh/fit-ui: 构建完成（41 个组件）
