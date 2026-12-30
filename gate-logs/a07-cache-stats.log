@@ -1,0 +1,4 @@
+[markdown-cache] plain: steps=261 incremental=259 full=2 parsedChars=27812/2188210 (1.3%) reusedBlocks=25988 renderedBlocks=449 equivalent=true
+[markdown-cache] code: steps=533 incremental=532 full=1 parsedChars=9102579/9107899 (99.9%) reusedBlocks=532 renderedBlocks=535 equivalent=true
+[markdown-cache] table: steps=172 incremental=171 full=1 parsedChars=950788/952156 (99.9%) reusedBlocks=171 renderedBlocks=174 equivalent=true
+[markdown-cache] mixed: steps=239 incremental=238 full=1 parsedChars=272638/1835513 (14.8%) reusedBlocks=17931 renderedBlocks=334 equivalent=true
