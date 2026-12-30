@@ -119,7 +119,7 @@ B07–B10（Beta.1 P2，BACKLOG）在 C15 订单管理参考应用需求验证�
 
 | ID  | 标题 | 分支 | Worktree | 依赖 | 阶段 | 状态 |
 | --- | --- | --- | --- | --- | --- | --- |
-| R02 | 公开 API 冻结清单与变更对比检查 | fit2/r02-api-freeze | .worktrees/r02（已回收） | — | RC.1 | ACCEPTED（合并 `9d9010a`，`reports/R02-review.md`；基线已按 Beta.3 刷新） |
+| R02 | 公开 API 冻结清单与变更对比检查 | fit2/r02-api-freeze | .worktrees/r02（已回收） | — | RC.1 | ACCEPTED（合并 `9d9010a`，`reports/R02-review.md`；基线已按 Beta.3 刷新 `d73bbc1`） |
 | R03 | 公开包声明与 exports 审计 | fit2/r03-package-audit | .worktrees/r03 | R02 | RC.1 | READY（Beta.3 已并入，FITU-34） |
 | R04 | 旧公开导出（43）与旧测试（332）迁移核对 | fit2/r04-migration-audit | .worktrees/r04 | R03 | RC.1 | PENDING（待 R03） |
 | R05 | 1.x → 2.0 迁移参考项目 `apps/migration-example/` | fit2/r05-migration-example | .worktrees/r05 | R04 | RC.1 | PENDING（待 R04） |
@@ -147,7 +147,7 @@ RC.1 按负责人方案 §8.1 八项清单执行。Beta.3 先行（A04–A09，`
 
 Beta.3 串行顺序：A04 → A05 → A06 → A07 → A08 → A09（设备 worker 单线程；A04–A06 都改 `packages/ai/src/generated/*`、`packages/ai/package.json`、AI 文档、playground 基准与计数断言）。
 端口分配：A04 5158/5450/5460（docs 5399）、A05 5159/5451/5461（5400）、A06 5160/5452/5462（5401）、A07 5161/5453/5463（5402）、A08 5162/5454/5464（5403）、A09 5163/5455/5465（5404）。
-Beta.3 阶段验收通过：`reports/beta3-acceptance.md`（2026-12-31，验收 tip `24d5464`；A04–A09 全部 ACCEPTED；AI 组件 6→14、公开示例 148→174、视觉套件 166）。`fit2/beta3-integration` 已合并入 `fit2/rc-integration`（本地），Lead 已刷新 API 冻结基线，RC.1 继续 R03–R05、R07–R09。
+Beta.3 阶段验收通过：`reports/beta3-acceptance.md`（2026-12-31，验收 tip `24d5464`；A04–A09 全部 ACCEPTED；AI 组件 6→14、公开示例 148→174、视觉套件 166）。`fit2/beta3-integration` 已合并入 `fit2/rc-integration`（本地，合并 `07cafd0`、顺序断言修正 `b6e3887`、基线刷新 `d73bbc1`），Lead 已刷新 API 冻结基线，RC.1 继续 R03–R05、R07–R09。
 
 ## 交付报告归档
 
