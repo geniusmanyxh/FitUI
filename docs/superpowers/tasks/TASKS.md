@@ -126,7 +126,7 @@ B07–B10（Beta.1 P2，BACKLOG）在 C15 订单管理参考应用需求验证�
 
 Beta.3 串行顺序：A04 → A05 → A06 → A07 → A08 → A09（设备 worker 单线程；A04–A06 都改 `packages/ai/src/generated/*`、`packages/ai/package.json`、AI 文档、playground 基准与计数断言）。
 端口分配：A04 5158/5450/5460（docs 5399）、A05 5159/5451/5461（5400）、A06 5160/5452/5462（5401）、A07 5161/5453/5463（5402）、A08 5162/5454/5464（5403）、A09 5163/5455/5465（5404）。
-Beta.3 验收通过后 `fit2/beta3-integration` 合并入 `fit2/rc-integration`（本地），Lead 刷新 API 冻结基线后继续 RC.1 R03–R05、R07–R09。
+Beta.3 阶段验收通过：`reports/beta3-acceptance.md`（2026-12-31，验收 tip `24d5464`；A04–A09 全部 ACCEPTED；AI 组件 6→14、公开示例 148→174、视觉套件 166）。下一步 `fit2/beta3-integration` 合并入 `fit2/rc-integration`（本地），Lead 刷新 API 冻结基线后继续 RC.1 R03–R05、R07–R09。
 
 ## 交付报告归档
 

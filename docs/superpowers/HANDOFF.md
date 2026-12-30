@@ -7,7 +7,8 @@
 - 契约 `docs/superpowers/decisions/ADR-012-beta3-ai-suite-contract.md`；任务卡 `tasks/A04.md`–`A09.md`；端口 A04 5158/5450/5460（5399）、A05 5159/5451/5461（5400）、A06 5160/5452/5462（5401）、A07 5161/5453/5463（5402）、A08 5162/5454/5464（5403）、A09 5163/5455/5465（5404）。
 - 串行顺序：A04（FitAiActions/FitAiSources/FitAiAttachments）→ A05（FitAiConversations/FitAiWelcome/FitAiSuggestion）→ A06（FitAiThinking/FitAiToolCall）→ A07（Markdown 性能优化 §7.3）→ A08（BubbleList 长会话优化 §7.4）→ A09（AI 工作台参考应用 §7.5 `apps/ai-workspace-example/`）。
 - 既有 AI 组件 API 只允许向后兼容的可选新增并在报告列出；新组件须同步生成器产物、`packages/ai/package.json` exports（`pnpm build:ai` 自动同步）、AI 文档 API 表（check:api 0 差异）、硬编码计数断言与 playground/gallery 基准（仅像素 diff 证据）。
-- Beta.3 验收通过后 `fit2/beta3-integration` 合并入 `fit2/rc-integration`（本地），Lead 用 `pnpm check:api-freeze --write` 刷新公开 API 冻结基线后继续 RC.1 R03–R05、R07–R09。
+- **Beta.3 阶段验收通过（2026-12-31）**：`reports/beta3-acceptance.md`，验收 tip `24d5464`；A04–A09 全部 ACCEPTED；AI 组件 6→14、公开示例 148→174、视觉套件 166 passed；最终复跑 unit 147/2103、coverage 98.37/94.25/98.98/99.57、package 93、treeshake 37、consumer 11+14+4+8、check:api 41/0/0、check:coverage 35/35、e2e 116、visual 166、a11y 7、perf 40、scenarios 3（controlMedian 2.2–2.4ms；A09 线程期 perf 失败为机器高负载环境偏差，Lead 空闲复跑通过）。
+- 下一步：`fit2/beta3-integration` `--no-ff` 合并入 `fit2/rc-integration`（本地，解决 R02/A09 门禁接线 → verify 17 步、verify-release 22 步、ci integration 19 步并同步计数断言）→ Lead 在 `.worktrees/integration` 执行 `pnpm check:api-freeze --write` 刷新公开 API 冻结基线（纳入 8 个新 AI 组件与新增 API）→ 继续 RC.1 R03（包审计）→ R04（43/332 迁移核对）→ R05（迁移参考应用）→ R07（兼容矩阵）→ R08（升级文档）→ R09（本地候选 2.0.0-rc.1 / 1.0.0-rc.1 + rc1-acceptance.md）。
 - 交付停留本地；不推送、不合并 `dev-vite8`、不发布、不打 tag（除非负责人指示）。
 
 ## Beta.2 企业级核心组件增强（2026-12-28，历史）

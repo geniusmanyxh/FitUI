@@ -7,7 +7,9 @@
 - 范围：方案 §7.2 新增 8 个 AI 组件（A04 FitAiActions/FitAiSources/FitAiAttachments；A05 FitAiConversations/FitAiWelcome/FitAiSuggestion；A06 FitAiThinking/FitAiToolCall）+ §7.3 Markdown 性能优化（A07）+ §7.4 BubbleList 长会话优化（A08）+ §7.5 AI 工作台参考应用 `apps/ai-workspace-example/`（A09）。
 - 串行顺序：A04 → A05 → A06 → A07 → A08 → A09（设备 worker 单线程）。
 - 端口：A04 5158/5450/5460（docs 5399）、A05 5159/5451/5461（5400）、A06 5160/5452/5462（5401）、A07 5161/5453/5463（5402）、A08 5162/5454/5464（5403）、A09 5163/5455/5465（5404）。
-- 交付停留本地 `fit2/beta3-integration`；Beta.3 验收通过后合并入 `fit2/rc-integration`（本地），不推送、不合并 `dev-vite8`、不发布、不打 tag（除非负责人指示）。
+- **Beta.3 阶段验收通过（2026-12-31）**：`docs/superpowers/reports/beta3-acceptance.md`，验收 tip `24d5464`（代码验证状态 `64243f8`）；A04–A09 全部 ACCEPTED（A04 `fba1685`、A05 `0a349cb`、A06 `8b601c8`、A07 `d4e070c`、A08 `3c76cc3`、A09 `64243f8`）；AI 组件 6→14、公开示例 148→174、视觉套件 166 passed；最终复跑 unit 147/2103、coverage 98.37/94.25/98.98/99.57、package 93、treeshake 37、consumer 11+14+4+8、check:api 41/0/0、check:coverage 35/35、e2e 116、visual 166、a11y 7、perf 40、scenarios 3（controlMedian 2.2–2.4ms）。
+- 下一步：`fit2/beta3-integration` 合并入 `fit2/rc-integration`（本地）→ 解决 R02/A09 门禁接线（verify 17 步、verify-release 22 步、ci integration 19 步）→ Lead 执行 `pnpm check:api-freeze --write` 刷新冻结基线 → 继续 RC.1 R03–R05、R07–R09（原 R06 已由 A09 完成，R09 复验）。
+- 交付停留本地；不推送、不合并 `dev-vite8`、不发布、不打 tag（除非负责人指示）。
 
 ## 历史阶段（Beta.2 企业级核心组件增强，2026-12-28 起）
 
