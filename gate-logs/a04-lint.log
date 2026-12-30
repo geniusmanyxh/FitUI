@@ -1,0 +1,6 @@
+
+> fitui@ lint F:\CodeSpace\FitUI\.worktrees\a04
+> oxlint .
+
+Found 0 warnings and 0 errors.
+Finished in 40ms on 1009 files with 96 rules using 32 threads.

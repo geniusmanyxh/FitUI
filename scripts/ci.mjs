@@ -36,6 +36,7 @@ export const FLOWS = {
     { label: 'probe:build', args: ['probe:build'] },
     { label: 'playground:build', args: ['playground:build'] },
     { label: 'admin-example:build', args: ['admin-example:build'] },
+    { label: 'ai-workspace-example:build', args: ['ai-workspace-example:build'] },
     { label: 'docs:build', args: ['docs:build'] },
     { label: 'docs:check:api', args: ['--filter', '@fit-apps/docs', 'check:api'] },
     { label: 'docs:check:coverage', args: ['--filter', '@fit-apps/docs', 'check:coverage'] },

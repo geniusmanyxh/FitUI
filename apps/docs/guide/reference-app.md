@@ -48,3 +48,7 @@ pnpm admin-example:build
 - tarball 独立消费：`tests/consumer/admin-example.test.ts` 将应用复制到仓库外消费夹具，安装真实 `@geniusmanyxh/fit-ui` tarball 后执行严格类型检查与生产构建。
 - 浏览器验收：`tests/e2e/admin-example/`（完整流程与异常态）、`tests/visual/admin-example/`（明暗基准）、`tests/accessibility/admin-example/`（axe 零 serious/critical）。
 - 门禁接入：根脚本 `admin-example:build` 已加入 `scripts/verify.mjs`、`scripts/verify-release.mjs` 与 `scripts/ci.mjs` 集成流程。
+
+## 相关参考应用
+
+AI 工作台参考应用见 [AI 工作台参考应用](/ai/workspace-example)，使用 `@geniusmanyxh/fit-ai` 全部组件与本地模拟流式服务演示会话、流式回答、停止与失败重试、历史消息分页等流程。

@@ -1,0 +1,113 @@
+/**
+ * FitAiSuggestion 样式（design-system.md + C01 冻结样板）。
+ * 颜色一律走语义 tokens（明暗由 data-fit-theme 自动切换，禁硬编码色值）；
+ * 组件内部变量以 --_fit-ai-suggestion- 前缀，须在本选择器作用域内解析。
+ */
+.fit-ai-suggestion {
+  --_fit-ai-suggestion-min-height: var(--fit-control-height-md);
+
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  font-family: var(--fit-font-family);
+}
+
+.fit-ai-suggestion__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fit-space-8);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fit-ai-suggestion__entry {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.fit-ai-suggestion__item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--fit-space-4);
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  min-height: var(--_fit-ai-suggestion-min-height);
+  padding: var(--fit-space-8) var(--fit-space-12);
+  border: var(--fit-border-width) solid var(--fit-color-border-control);
+  border-radius: var(--fit-radius-md);
+  background: var(--fit-color-bg-surface);
+  color: var(--fit-color-text-primary);
+  font-family: var(--fit-font-family);
+  font-size: var(--fit-text-body-size);
+  line-height: var(--fit-text-body-line-height);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--fit-motion-duration-fast) var(--fit-motion-ease-standard),
+    background-color var(--fit-motion-duration-fast) var(--fit-motion-ease-standard),
+    color var(--fit-motion-duration-fast) var(--fit-motion-ease-standard);
+}
+.fit-ai-suggestion__item:hover:not(:disabled) {
+  border-color: var(--fit-color-primary-hover);
+  background: color-mix(in srgb, var(--fit-color-primary) 8%, var(--fit-color-bg-surface));
+}
+.fit-ai-suggestion__item:active:not(:disabled) {
+  border-color: var(--fit-color-primary-active);
+  background: color-mix(in srgb, var(--fit-color-primary) 14%, var(--fit-color-bg-surface));
+}
+.fit-ai-suggestion__item:focus-visible {
+  outline: var(--fit-focus-ring-width) solid var(--fit-color-primary);
+  outline-offset: var(--fit-focus-ring-offset);
+}
+.fit-ai-suggestion__item.is-disabled,
+.fit-ai-suggestion__item:disabled {
+  opacity: var(--fit-opacity-disabled);
+  cursor: not-allowed;
+}
+
+.fit-ai-suggestion__item-label {
+  max-width: 100%;
+  font-weight: var(--fit-font-weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.fit-ai-suggestion__item-desc {
+  max-width: 100%;
+  color: var(--fit-color-text-secondary);
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
+  overflow-wrap: anywhere;
+}
+
+.fit-ai-suggestion__empty {
+  color: var(--fit-color-text-secondary);
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
+}
+
+/* ---------- 尺寸（md 即基样式） ---------- */
+.fit-ai-suggestion--sm {
+  --_fit-ai-suggestion-min-height: var(--fit-control-height-sm);
+}
+.fit-ai-suggestion--sm .fit-ai-suggestion__item {
+  padding: var(--fit-space-4) var(--fit-space-8);
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
+}
+.fit-ai-suggestion--lg {
+  --_fit-ai-suggestion-min-height: var(--fit-control-height-lg);
+}
+.fit-ai-suggestion--lg .fit-ai-suggestion__item {
+  padding: var(--fit-space-12) var(--fit-space-16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fit-ai-suggestion__item {
+    transition: none;
+  }
+}

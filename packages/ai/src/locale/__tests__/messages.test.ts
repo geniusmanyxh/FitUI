@@ -55,7 +55,14 @@ describe('FitAI 文案字典', () => {
       cancelled: '已取消生成',
       error: '生成失败',
     })
-    expect(zh.bubbleList).toEqual({ label: '消息列表', newMessages: '新消息' })
+    expect(zh.bubbleList).toEqual({
+      label: '消息列表',
+      newMessages: '新消息',
+      loadHistory: '加载更早消息',
+      loadingHistory: '正在加载历史消息…',
+      historyError: '历史消息加载失败',
+      retryHistory: '重试加载历史消息',
+    })
     expect(zh.chat.label).toBe('AI 会话')
     expect(zh.markdown.codeBlock('js')).toBe('js 代码块')
     expect(zh.markdown.codeBlockPlain).toBe('代码块')
@@ -85,7 +92,14 @@ describe('FitAI 文案字典', () => {
       cancelled: 'Generation cancelled',
       error: 'Generation failed',
     })
-    expect(en.bubbleList).toEqual({ label: 'Message list', newMessages: 'New messages' })
+    expect(en.bubbleList).toEqual({
+      label: 'Message list',
+      newMessages: 'New messages',
+      loadHistory: 'Load earlier messages',
+      loadingHistory: 'Loading earlier messages…',
+      historyError: 'Failed to load earlier messages',
+      retryHistory: 'Retry loading earlier messages',
+    })
     expect(en.chat.label).toBe('AI conversation')
     expect(en.markdown.codeBlock('js')).toBe('js code block')
     expect(en.markdown.codeBlockPlain).toBe('Code block')

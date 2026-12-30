@@ -1,0 +1,79 @@
+
+> fitui@ test:perf F:\CodeSpace\FitUI\.worktrees\a09
+> node apps/benchmark/run.mjs && vitest run --config tests/perf/vitest.config.ts
+
+(!) Failed to run dependency scan. Skipping dependency pre-bundling. Error: The following dependencies are imported but could not be resolved:
+
+  @legacy-style (imported by F:/CodeSpace/FitUI/.worktrees/a09/apps/benchmark/src/legacy/entry.js)
+  @legacy-src/FInput/index2.js (imported by F:/CodeSpace/FitUI/.worktrees/a09/apps/benchmark/src/legacy/scenarios.js)
+  @legacy-src/FModal/index2.js (imported by F:/CodeSpace/FitUI/.worktrees/a09/apps/benchmark/src/legacy/scenarios.js)
+  @legacy-src/FButton/index2.js (imported by F:/CodeSpace/FitUI/.worktrees/a09/apps/benchmark/src/legacy/scenarios.js)
+  @legacy-src/FTable/index2.js (imported by F:/CodeSpace/FitUI/.worktrees/a09/apps/benchmark/src/legacy/scenarios.js)
+
+Are they installed?
+    at file:///F:/CodeSpace/FitUI/.worktrees/a09/node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:30640:33
+    at async file:///F:/CodeSpace/FitUI/.worktrees/a09/node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:37299:15
+[v2] button-mount: median=49.2ms p95=59.2ms
+[v2] button-update: median=32ms p95=48.1ms
+[v2] input-update: median=14ms p95=26.3ms
+[v2] table-render: median=225.5ms p95=229.3ms
+[v2] table-sort: median=246ms p95=1875.1ms
+[v2] bubble-list: median=158.5ms p95=171.7ms
+[v2] streaming: median=172.2ms p95=179.9ms
+[v2] dialog-cycle: median=15.5ms p95=21.5ms
+结果已写入 F:\CodeSpace\FitUI\.worktrees\a09\apps\benchmark\results（2026-12-30T14-07-35-919Z.json / latest.json）
+(node:52652) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/a09
+
+ ✓ tests/perf/methodology.test.ts (9 tests) 25ms
+ ✓ tests/perf/guard.test.ts (17 tests) 52ms
+ ✓ tests/perf/scenario-assertions.test.ts (4 tests) 25ms
+ ✓ tests/perf/baseline-integrity.test.ts (3 tests) 20ms
+ ❯ tests/perf/regression.test.ts (3 tests | 1 failed) 35ms
+     ✓ 基线覆盖计划 13.7 全部 8 场景且阈值为 10% 7ms
+     ✓ 最近一次运行覆盖全部 8 场景（缺结果提示先跑 test:perf） 2ms
+     × 逐场景中位数退化不超过基线 10% 21ms
+(node:27264) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/perf/consumer-fixture.test.ts (4 tests) 1010ms
+     ✓ 失败清理半残 node_modules/锁文件/marker/pnpm 调试日志，下一次调用干净重装成功  913ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/perf/regression.test.ts > 性能回归守卫（中位数退化 >10% 阻止集成） > 逐场景中位数退化不超过基线 10%
+AssertionError: expected [ …(8) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "button-mount: 中位数 49.2ms 对基线 14ms 退化 251.4%（>10%）",
++   "button-update: 中位数 32ms 对基线 15.3ms 退化 109.2%（>10%）",
++   "input-update: 中位数 14ms 对基线 7.9ms 退化 77.2%（>10%）",
++   "table-render: 中位数 225.5ms 对基线 68.5ms 退化 229.2%（>10%）",
++   "table-sort: 中位数 246ms 对基线 110.7ms 退化 122.2%（>10%）",
++   "bubble-list: 中位数 158.5ms 对基线 46.9ms 退化 238.0%（>10%）",
++   "streaming: 中位数 172.2ms 对基线 42.5ms 退化 305.2%（>10%）",
++   "dialog-cycle: 中位数 15.5ms 对基线 4.4ms 退化 252.3%（>10%）",
++ ]
+
+ ❯ tests/perf/regression.test.ts:53:24
+     51|     const latest = readLatest()
+     52|     const { violations } = evaluateRegression(baseline, latest, REQUIR…
+     53|     expect(violations).toEqual([])
+       |                        ^
+     54|   })
+     55| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  1 failed | 39 passed (40)
+   Start at  22:07:40
+   Duration  1.87s (transform 652ms, setup 0ms, import 1.38s, tests 1.17s, environment 2ms)
+
+ ELIFECYCLE  Command failed with exit code 1.

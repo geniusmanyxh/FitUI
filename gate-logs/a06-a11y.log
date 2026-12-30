@@ -1,0 +1,43 @@
+
+> fitui@ test:a11y F:\CodeSpace\FitUI\.worktrees\a06
+> pnpm --filter @fit-internal/testing exec playwright test --config=../../playwright.config.ts --project=a11y-chromium "tests/accessibility/components/a06.spec.ts"
+
+[WebServer] (node:19020) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:41572) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:13596) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:45744) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:42624) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:24380) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] 未选中 e2e 项目，跳过 docs 构建
+
+Running 19 tests using 1 worker
+
+(node:8068) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [a11y-chromium] › ..\..\tests\accessibility\components\a06.spec.ts:23:5 › thinking/basic light 无 serious/critical 无障碍违规 (2.2s)
+  ok  2 [a11y-chromium] › ..\..\tests\accessibility\components\a06.spec.ts:23:5 › thinking/steps light 无 serious/critical 无障碍违规 (1.4s)
+  ok  3 [a11y-chromium] › ..\..\tests\accessibility\components\a06.spec.ts:23:5 › thinking/collapsible light 无 serious/critical 无障碍违规 (1.3s)
+  ok  4 [a11y-chromium] › ..\..\tests\accessibility\components\a06.spec.ts:23:5 › thinking/slots light 无 serious/critical 无障碍违规 (1.4s)
+  ok  5 [a11y-chromium] › ..\..\tests\accessibility\components\a06.spec.ts:23:5 › tool-call/basic light 无 serious/critical 无障碍违规 (1.4s)
+  ok  6 [a11y-chromium] › ..\..\tests\accessibility\components\a06.spec.ts:23:5 › tool-call/status light 无 serious/critical 无障碍违规 (1.5s)
+  ok  7 [a11y-chromium] › ..\..\tests\accessibility\components\a06.spec.ts:23:5 › tool-call/collapsible light 无 serious/critical 无障碍违规 (1.4s)
+  ok  8 [a11y-chromium] › ..\..\tests\accessibility\components\a06.spec.ts:23:5 › tool-call/slots light 无 serious/critical 无障碍违规 (1.4s)
+  ok  9 [a11y-chromium] › ..\..\tests\accessibility\components\a06.spec.ts:23:5 › thinking/basic dark 无 serious/critical 无障碍违规 (1.4s)
+  ok 10 [a11y-chromium] › ..\..\tests\accessibility\components\a06.spec.ts:23:5 › thinking/steps dark 无 serious/critical 无障碍违规 (1.4s)
+  ok 11 [a11y-chromium] › ..\..\tests\accessibility\components\a06.spec.ts:23:5 › thinking/collapsible dark 无 serious/critical 无障碍违规 (1.3s)
+  ok 12 [a11y-chromium] › ..\..\tests\accessibility\components\a06.spec.ts:23:5 › thinking/slots dark 无 serious/critical 无障碍违规 (1.4s)
+  ok 13 [a11y-chromium] › ..\..\tests\accessibility\components\a06.spec.ts:23:5 › tool-call/basic dark 无 serious/critical 无障碍违规 (1.4s)
+  ok 14 [a11y-chromium] › ..\..\tests\accessibility\components\a06.spec.ts:23:5 › tool-call/status dark 无 serious/critical 无障碍违规 (1.5s)
+  ok 15 [a11y-chromium] › ..\..\tests\accessibility\components\a06.spec.ts:23:5 › tool-call/collapsible dark 无 serious/critical 无障碍违规 (1.4s)
+  ok 16 [a11y-chromium] › ..\..\tests\accessibility\components\a06.spec.ts:23:5 › tool-call/slots dark 无 serious/critical 无障碍违规 (1.4s)
+  ok 17 [a11y-chromium] › ..\..\tests\accessibility\components\a06.spec.ts:31:1 › A06 语义断言：折叠按钮 aria 关联与键盘、live region、步骤列表、重试按钮与代码区可聚焦 (3.2s)
+  ok 18 [a11y-chromium] › ..\..\tests\accessibility\components\a06.spec.ts:113:5 › 画廊 A06 分片 › 画廊 light 无 serious/critical 无障碍违规 (4.5s)
+  ok 19 [a11y-chromium] › ..\..\tests\accessibility\components\a06.spec.ts:113:5 › 画廊 A06 分片 › 画廊 dark 无 serious/critical 无障碍违规 (4.3s)
+
+  19 passed (51.3s)

@@ -3,6 +3,26 @@
   "kind": "ai",
   "components": [
     {
+      "name": "FitAiActions",
+      "dir": "actions",
+      "category": "feedback",
+      "description": "AI 消息操作条：复制（成功/失败反馈与短暂已复制状态）、重试、赞/踩反馈（v-model:feedback）、自定义操作与默认插槽",
+      "exports": ["FitAiActions"],
+      "docs": "ai/actions",
+      "examples": ["basic", "feedback", "custom"],
+      "status": "stable"
+    },
+    {
+      "name": "FitAiAttachments",
+      "dir": "attachments",
+      "category": "data",
+      "description": "AI 附件列表：图片缩略图（alt/加载失败回退文件图标）与文件名称/大小格式化、pending/uploading/done/error 状态、安全 URL 校验、可移除与 item/empty 插槽",
+      "exports": ["FitAiAttachments"],
+      "docs": "ai/attachments",
+      "examples": ["basic", "status", "removable"],
+      "status": "stable"
+    },
+    {
       "name": "FitAiBubble",
       "dir": "bubble",
       "category": "data",
@@ -16,10 +36,10 @@
       "name": "FitAiBubbleList",
       "dir": "bubble-list",
       "category": "data",
-      "description": "AI 消息列表：受控 items 渲染 FitAiBubble，自动跟随滚动到底，上滚暂停跟随并以「新消息」按钮回底恢复，流式增量稳定 key 不重建",
+      "description": "AI 消息列表：受控 items 渲染 FitAiBubble，自动跟随滚动到底，上滚暂停跟随并以「新消息」按钮回底恢复，支持向上加载历史与 prepend 位置锚定、分批渲染，流式增量稳定 key 不重建",
       "exports": ["FitAiBubbleList"],
       "docs": "ai/bubble-list",
-      "examples": ["basic", "follow"],
+      "examples": ["basic", "follow", "history", "batch"],
       "status": "stable"
     },
     {
@@ -30,6 +50,16 @@
       "exports": ["FitAiChat", "FitAiConfigProvider"],
       "docs": "ai/chat",
       "examples": ["basic", "full-chat", "locale", "state-matrix"],
+      "status": "stable"
+    },
+    {
+      "name": "FitAiConversations",
+      "dir": "conversations",
+      "category": "nav",
+      "description": "AI 历史会话列表：分组与折叠、置顶排序、受控切换（v-model/aria-current）、行内重命名（Enter 提交/Esc 取消/失焦取消）与 header/item/empty/footer 插槽",
+      "exports": ["FitAiConversations"],
+      "docs": "ai/conversations",
+      "examples": ["basic", "groups", "rename"],
       "status": "stable"
     },
     {
@@ -60,6 +90,56 @@
       "exports": ["FitAiSender"],
       "docs": "ai/sender",
       "examples": ["basic", "conversation"],
+      "status": "stable"
+    },
+    {
+      "name": "FitAiSources",
+      "dir": "sources",
+      "category": "data",
+      "description": "AI 来源引用列表：序号/标题/站点/摘要、安全 URL 校验（仅 http/https 或站内相对路径，危险协议降级为仅事件）、max 折叠展开与 item/empty 插槽",
+      "exports": ["FitAiSources"],
+      "docs": "ai/sources",
+      "examples": ["basic", "rich", "unsafe-url"],
+      "status": "stable"
+    },
+    {
+      "name": "FitAiSuggestion",
+      "dir": "suggestion",
+      "category": "nav",
+      "description": "AI 后续问题与推荐操作：原生按钮列表（label/description/disabled）、三档尺寸、换行布局、item/empty 插槽与键盘可达",
+      "exports": ["FitAiSuggestion"],
+      "docs": "ai/suggestion",
+      "examples": ["basic", "custom"],
+      "status": "stable"
+    },
+    {
+      "name": "FitAiThinking",
+      "dir": "thinking",
+      "category": "feedback",
+      "description": "AI 思考过程摘要：展示业务提供的公开进度与步骤（不请求模型、不暴露隐藏推理内容）、可折叠 aria-expanded、running 动效与 reduced-motion、状态播报与 title/default/status 插槽",
+      "exports": ["FitAiThinking"],
+      "docs": "ai/thinking",
+      "examples": ["basic", "steps", "collapsible", "slots"],
+      "status": "stable"
+    },
+    {
+      "name": "FitAiToolCall",
+      "dir": "tool-call",
+      "category": "data",
+      "description": "AI 工具调用状态与结果展示：pending/running/success/error 状态标签（可访问文本）、参数/结果/错误纯文本等宽渲染、长内容滚动折叠、错误重试与 icon/arguments/result/actions 插槽",
+      "exports": ["FitAiToolCall"],
+      "docs": "ai/tool-call",
+      "examples": ["basic", "status", "collapsible", "slots"],
+      "status": "stable"
+    },
+    {
+      "name": "FitAiWelcome",
+      "dir": "welcome",
+      "category": "data",
+      "description": "AI 空会话欢迎区域：默认语言字典标题/描述、居中布局、icon/title/description/default 插槽（可嵌入提示词或推荐操作）与明暗自适应",
+      "exports": ["FitAiWelcome"],
+      "docs": "ai/welcome",
+      "examples": ["basic", "slots"],
       "status": "stable"
     }
   ]

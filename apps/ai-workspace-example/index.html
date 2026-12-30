@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FitUI AI 工作台参考应用</title>
+    <script>
+      // 防闪烁：模块加载前按 ?theme > localStorage(fit-theme) > light 设置 data-fit-theme。
+      ;(function () {
+        var theme = 'light'
+        try {
+          var params = new URLSearchParams(window.location.search)
+          var param = params.get('theme')
+          if (param === 'light' || param === 'dark') {
+            theme = param
+          } else {
+            var stored = window.localStorage.getItem('fit-theme')
+            if (stored === 'light' || stored === 'dark') theme = stored
+          }
+        } catch (e) {
+          /* 存储不可用等场景回落 light */
+        }
+        document.documentElement.setAttribute('data-fit-theme', theme)
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,265 @@
+/**
+ * FitAiToolCall 样式（design-system.md + C01 冻结样板）。
+ * 颜色一律走语义 tokens（明暗由 data-fit-theme 自动切换，禁硬编码色值）；
+ * 组件内部变量以 --_fit-ai-tool-call- 前缀，须在本选择器作用域内解析。
+ */
+.fit-ai-tool-call {
+  --_fit-ai-tool-call-icon: var(--fit-icon-size-16);
+  --_fit-ai-tool-call-chevron: var(--fit-icon-size-16);
+  --_fit-ai-tool-call-code-max-height: 240px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--fit-space-8);
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  padding: var(--fit-space-8) var(--fit-space-12);
+  border: var(--fit-border-width) solid var(--fit-color-border);
+  border-radius: var(--fit-radius-md);
+  background: var(--fit-color-bg-surface);
+  color: var(--fit-color-text-primary);
+  font-family: var(--fit-font-family);
+  font-size: var(--fit-text-body-size);
+  line-height: var(--fit-text-body-line-height);
+}
+.fit-ai-tool-call.is-running {
+  border-color: var(--fit-color-primary);
+}
+.fit-ai-tool-call.is-error {
+  border-color: var(--fit-color-danger);
+}
+
+.fit-ai-tool-call__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--fit-space-8);
+  min-width: 0;
+}
+
+.fit-ai-tool-call__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--_fit-ai-tool-call-icon);
+  height: var(--_fit-ai-tool-call-icon);
+  color: var(--fit-color-text-secondary);
+}
+.fit-ai-tool-call__icon svg {
+  width: 100%;
+  height: 100%;
+}
+.fit-ai-tool-call.is-running .fit-ai-tool-call__icon {
+  color: var(--fit-color-primary);
+}
+.fit-ai-tool-call.is-success .fit-ai-tool-call__icon {
+  color: var(--fit-color-success);
+}
+.fit-ai-tool-call.is-error .fit-ai-tool-call__icon {
+  color: var(--fit-color-danger);
+}
+
+.fit-ai-tool-call__toggle {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--fit-space-8);
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: var(--fit-control-height-sm);
+  padding: var(--fit-space-4) var(--fit-space-8);
+  border: none;
+  border-radius: var(--fit-radius-sm);
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--fit-motion-duration-fast) var(--fit-motion-ease-standard);
+}
+button.fit-ai-tool-call__toggle:hover {
+  background: var(--fit-state-hover-bg);
+}
+button.fit-ai-tool-call__toggle:active {
+  background: var(--fit-state-active-bg);
+}
+button.fit-ai-tool-call__toggle:focus-visible {
+  outline: var(--fit-focus-ring-width) solid var(--fit-color-primary);
+  outline-offset: var(--fit-focus-ring-offset);
+}
+.fit-ai-tool-call__toggle--static {
+  cursor: default;
+}
+
+.fit-ai-tool-call__title {
+  min-width: 0;
+  font-weight: var(--fit-font-weight-medium);
+  overflow-wrap: anywhere;
+}
+.fit-ai-tool-call__name {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0 var(--fit-space-8);
+  overflow: hidden;
+  border-radius: var(--fit-radius-pill);
+  background: var(--fit-color-bg-page);
+  color: var(--fit-color-text-secondary);
+  font-family: var(--fit-font-family-code);
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fit-ai-tool-call__chevron {
+  flex: none;
+  width: var(--_fit-ai-tool-call-chevron);
+  height: var(--_fit-ai-tool-call-chevron);
+  color: var(--fit-color-text-secondary);
+  transition: transform var(--fit-motion-duration-fast) var(--fit-motion-ease-standard);
+}
+.fit-ai-tool-call.is-open .fit-ai-tool-call__chevron {
+  transform: rotate(90deg);
+}
+
+.fit-ai-tool-call__status {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  color: var(--fit-color-text-secondary);
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
+}
+.fit-ai-tool-call__status--running {
+  color: var(--fit-color-primary);
+}
+.fit-ai-tool-call__status--success {
+  color: var(--fit-color-success);
+}
+.fit-ai-tool-call__status--error {
+  color: var(--fit-color-danger);
+}
+
+.fit-ai-tool-call__actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--fit-space-4);
+  margin-left: auto;
+}
+.fit-ai-tool-call__retry {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fit-space-4);
+  box-sizing: border-box;
+  min-height: var(--fit-control-height-sm);
+  padding: 0 var(--fit-space-8);
+  border: var(--fit-border-width) solid var(--fit-color-border-control);
+  border-radius: var(--fit-radius-sm);
+  background: var(--fit-color-bg-surface);
+  color: var(--fit-color-text-primary);
+  font-family: inherit;
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
+  cursor: pointer;
+  transition:
+    border-color var(--fit-motion-duration-fast) var(--fit-motion-ease-standard),
+    background-color var(--fit-motion-duration-fast) var(--fit-motion-ease-standard),
+    color var(--fit-motion-duration-fast) var(--fit-motion-ease-standard);
+}
+.fit-ai-tool-call__retry svg {
+  width: var(--fit-icon-size-14);
+  height: var(--fit-icon-size-14);
+}
+.fit-ai-tool-call__retry:hover {
+  border-color: var(--fit-color-primary-hover);
+  background: color-mix(in srgb, var(--fit-color-primary) 8%, var(--fit-color-bg-surface));
+}
+.fit-ai-tool-call__retry:active {
+  border-color: var(--fit-color-primary-active);
+  background: color-mix(in srgb, var(--fit-color-primary) 14%, var(--fit-color-bg-surface));
+}
+.fit-ai-tool-call__retry:focus-visible {
+  outline: var(--fit-focus-ring-width) solid var(--fit-color-primary);
+  outline-offset: var(--fit-focus-ring-offset);
+}
+
+.fit-ai-tool-call__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fit-space-8);
+  min-width: 0;
+  padding-top: var(--fit-space-4);
+  border-top: var(--fit-border-width) solid var(--fit-color-border);
+}
+.fit-ai-tool-call__panel[hidden] {
+  display: none;
+}
+.fit-ai-tool-call__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fit-space-4);
+  min-width: 0;
+}
+.fit-ai-tool-call__section-label {
+  color: var(--fit-color-text-secondary);
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
+  font-weight: var(--fit-font-weight-medium);
+}
+.fit-ai-tool-call__section--error .fit-ai-tool-call__section-label {
+  color: var(--fit-color-danger);
+}
+.fit-ai-tool-call__code {
+  box-sizing: border-box;
+  max-height: var(--_fit-ai-tool-call-code-max-height);
+  margin: 0;
+  padding: var(--fit-space-8) var(--fit-space-12);
+  overflow: auto;
+  border: var(--fit-border-width) solid var(--fit-color-border);
+  border-radius: var(--fit-radius-sm);
+  background: var(--fit-color-bg-page);
+  color: var(--fit-color-text-primary);
+  font-family: var(--fit-font-family-code);
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-body-line-height);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.fit-ai-tool-call__code code {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+.fit-ai-tool-call__code:focus-visible {
+  outline: var(--fit-focus-ring-width) solid var(--fit-color-primary);
+  outline-offset: var(--fit-focus-ring-offset);
+}
+.fit-ai-tool-call__code--error {
+  border-color: var(--fit-color-danger);
+}
+
+.fit-ai-tool-call__spinner {
+  animation: fit-ai-tool-call-spin var(--fit-motion-duration-spin) var(--fit-motion-ease-linear)
+    infinite;
+}
+@keyframes fit-ai-tool-call-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fit-ai-tool-call__toggle,
+  .fit-ai-tool-call__chevron,
+  .fit-ai-tool-call__retry {
+    transition: none;
+  }
+  .fit-ai-tool-call__spinner {
+    animation: none;
+  }
+}

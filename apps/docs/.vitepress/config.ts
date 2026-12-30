@@ -124,7 +124,13 @@ export default defineConfig({
         },
       ],
       '/components/': buildComponentSidebar(uiNav, 'components'),
-      '/ai/': buildComponentSidebar(aiNav, 'ai'),
+      '/ai/': [
+        ...buildComponentSidebar(aiNav, 'ai'),
+        {
+          text: '参考应用',
+          items: [{ text: 'AI 工作台参考应用', link: '/ai/workspace-example' }],
+        },
+      ],
       '/theme/': [
         {
           text: '主题设计',

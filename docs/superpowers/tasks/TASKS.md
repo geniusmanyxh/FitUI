@@ -111,26 +111,43 @@ Beta.2 按负责人方案采用串行顺序：C12 → C13 → C14 → C15（设�
 端口分配：C12 5145/5407/5417（docs 5386）、C13 5146/5408/5418（docs 5387）、C14 5147/5409/5419（docs 5388）、C15 5148/5410/5420（docs 5389）。
 B07–B10（Beta.1 P2，BACKLOG）在 C15 订单管理参考应用需求验证后评估：订单应用不依赖树形/级联/布局组件，默认保持 BACKLOG，由负责人决定是否另起批次。
 
-## RC.1 发布候选任务（2026-12-30 起）
+## RC.1 发布候选任务（2026-12-30 起；Beta.3 已验收并入）
 
-> **2026-12-30 调整**：负责人指示先执行 Beta.3（见本文件 Beta.3 段与 `docs/superpowers/decisions/ADR-012-beta3-ai-suite-contract.md`）。R02 已派发（FITU-27）照常完成并合并；R03–R05、R07–R09 暂停待 Beta.3 验收后继续；R06 移交 Beta.3 A09（`tasks/A09.md`）。Beta.3 合并后 Lead 刷新 `check:api-freeze` 冻结基线。
+> **2026-12-30 调整**：负责人指示先执行 Beta.3（见下方 Beta.3 段与 `docs/superpowers/decisions/ADR-012-beta3-ai-suite-contract.md`）。R02 照常完成并合并；R06 移交 Beta.3 A09。Beta.3 于 2026-12-31 阶段验收通过并合并入 `fit2/rc-integration`；Lead 已刷新 `check:api-freeze` 冻结基线，RC.1 恢复推进。
 
-契约：`docs/superpowers/decisions/ADR-011-rc1-release-candidate-contract.md`；集成分支 `fit2/rc-integration`（从 `dev-vite8` @ `cbd07f3` 创建；Beta.2 验收 tip `50c5919` 已合并入 `dev-vite8` → `cbd07f3` 并推送，Beta.1/Beta.2 任务 worktree 与已合并 `fit2/*` 本地分支已清理）。
+契约：`docs/superpowers/decisions/ADR-011-rc1-release-candidate-contract.md`；集成分支 `fit2/rc-integration`（从 `dev-vite8` @ `cbd07f3` 创建；Beta.2 验收 tip `50c5919` 已合并入 `dev-vite8` → `cbd07f3` 并推送，Beta.1/Beta.2 任务 worktree 与已合并 `fit2/*` 本地分支已清理；Beta.3 已并入）。
 
 | ID  | 标题 | 分支 | Worktree | 依赖 | 阶段 | 状态 |
 | --- | --- | --- | --- | --- | --- | --- |
-| R02 | 公开 API 冻结清单与变更对比检查 | fit2/r02-api-freeze | .worktrees/r02（已回收） | — | RC.1 | ACCEPTED（合并 `9d9010a`，`reports/R02-review.md`；基线待 Beta.3 后刷新） |
-| R03 | 公开包声明与 exports 审计 | fit2/r03-package-audit | .worktrees/r03 | R02 | RC.1 | PAUSED（待 Beta.3） |
-| R04 | 旧公开导出（43）与旧测试（332）迁移核对 | fit2/r04-migration-audit | .worktrees/r04 | R02、R03 | RC.1 | PAUSED（待 Beta.3） |
-| R05 | 1.x → 2.0 迁移参考项目 `apps/migration-example/` | fit2/r05-migration-example | .worktrees/r05 | R04 | RC.1 | PAUSED（待 Beta.3） |
-| R06 | AI 工作台参考应用 `apps/ai-workspace-example/` | —（移交 Beta.3 A09） | .worktrees/a09 | A04–A08 | RC.1→Beta.3 | MOVED（A09） |
-| R07 | 工具链与浏览器兼容矩阵 | fit2/r07-compat-matrix | .worktrees/r07 | R05、A09 | RC.1 | PAUSED（待 Beta.3） |
-| R08 | 升级指南、FAQ、版本变更说明与已知限制 | fit2/r08-release-docs | .worktrees/r08 | R07 | RC.1 | PAUSED（待 Beta.3） |
-| R09 | 本地候选版本 2.0.0-rc.1 / 1.0.0-rc.1 与 RC.1 验收 | fit2/rc-integration（Lead） | .worktrees/integration | R02–R08 | RC.1 | PAUSED（待 Beta.3） |
+| R02 | 公开 API 冻结清单与变更对比检查 | fit2/r02-api-freeze | .worktrees/r02（已回收） | — | RC.1 | ACCEPTED（合并 `9d9010a`，`reports/R02-review.md`；基线已按 Beta.3 刷新） |
+| R03 | 公开包声明与 exports 审计 | fit2/r03-package-audit | .worktrees/r03 | R02 | RC.1 | READY（Beta.3 已并入，FITU-34） |
+| R04 | 旧公开导出（43）与旧测试（332）迁移核对 | fit2/r04-migration-audit | .worktrees/r04 | R03 | RC.1 | PENDING（待 R03） |
+| R05 | 1.x → 2.0 迁移参考项目 `apps/migration-example/` | fit2/r05-migration-example | .worktrees/r05 | R04 | RC.1 | PENDING（待 R04） |
+| R06 | AI 工作台参考应用 `apps/ai-workspace-example/` | —（移交 Beta.3 A09） | .worktrees/a09（已回收） | A04–A08 | RC.1→Beta.3 | DONE（A09 ACCEPTED，合并 `64243f8`；R09 复验） |
+| R07 | 工具链与浏览器兼容矩阵 | fit2/r07-compat-matrix | .worktrees/r07 | R05 | RC.1 | PENDING（待 R05） |
+| R08 | 升级指南、FAQ、版本变更说明与已知限制 | fit2/r08-release-docs | .worktrees/r08 | R07 | RC.1 | PENDING（待 R07） |
+| R09 | 本地候选版本 2.0.0-rc.1 / 1.0.0-rc.1 与 RC.1 验收 | fit2/rc-integration（Lead） | .worktrees/integration | R03–R08 | RC.1 | PENDING（待 R08） |
 
-RC.1 按负责人方案 §8.1 八项清单执行。原「Beta.3 未执行、R06 只用现有 6 个 AI 组件」的假设已按负责人 2026-12-30 指示修订：Beta.3 先行（A04–A09，`fit2/beta3-integration`），验收后合并入 `fit2/rc-integration` 再继续 RC.1。串行顺序：R02 →（Beta.3 A04–A09）→ R03 → R04 → R05 → R07 → R08 → R09（设备 worker 单线程）。
+RC.1 按负责人方案 §8.1 八项清单执行。Beta.3 先行（A04–A09，`fit2/beta3-integration`）已验收并合并入 `fit2/rc-integration`；RC.1 剩余串行顺序：R03 → R04 → R05 → R07 → R08 → R09（设备 worker 单线程）。R03 起以 Beta.3 后的实际状态为准（AI 组件 14 个、公开示例 174 个、新增参考应用 `apps/ai-workspace-example/`）。
 端口分配：R02 5150/5430/5440（docs 5391）、R03 5151/5431/5441（docs 5392）、R04 5152/5432/5442（docs 5393）、R05 5153/5433/5443（docs 5394）、R06 5154/5434/5444（docs 5395）、R07 5155/5435/5445（docs 5396）、R08 5156/5436/5446（docs 5397）、R09 5157/5437/5447（docs 5398）。
 交付停留本地 `fit2/rc-integration`；合并 `dev-vite8`、推送、发布、tag、部署待负责人指示。
+
+## Beta.3 AI 组件体系升级任务（2026-12-30 起，2026-12-31 验收通过）
+
+契约：`docs/superpowers/decisions/ADR-012-beta3-ai-suite-contract.md`；集成分支 `fit2/beta3-integration`（从 `dev-vite8` @ `cbd07f3` 创建，worktree `.worktrees/beta3-integration`）。负责人 2026-12-30 指示先执行 Beta.3（AI 工作台参考应用依赖 Beta.3）；RC.1 暂停推进（R02 已派发的 API 冻结工具照常完成；R03–R05、R07–R09 待 Beta.3 验收后继续；原 RC.1 R06 AI 工作台移交本阶段 A09）。
+
+| ID  | 标题 | 分支 | Worktree | 依赖 | 阶段 | 状态 |
+| --- | --- | --- | --- | --- | --- | --- |
+| A04 | 新增 FitAiActions / FitAiSources / FitAiAttachments | fit2/a04-ai-actions-sources-attachments | .worktrees/a04（已回收） | — | Beta.3 | ACCEPTED（合并 `fba1685`，`reports/A04-review.md`） |
+| A05 | 新增 FitAiConversations / FitAiWelcome / FitAiSuggestion | fit2/a05-ai-conversations-welcome-suggestion | .worktrees/a05（已回收） | A04 | Beta.3 | ACCEPTED（合并 `0a349cb`，`reports/A05-review.md`） |
+| A06 | 新增 FitAiThinking / FitAiToolCall | fit2/a06-ai-thinking-toolcall | .worktrees/a06（已回收） | A05 | Beta.3 | ACCEPTED（合并 `8b601c8`，`reports/A06-review.md`） |
+| A07 | Markdown 性能优化（方案 §7.3） | fit2/a07-markdown-perf | .worktrees/a07（已回收） | A06 | Beta.3 | ACCEPTED（合并 `d4e070c`，`reports/A07-review.md`） |
+| A08 | BubbleList 长会话优化（方案 §7.4） | fit2/a08-bubble-list-history | .worktrees/a08（已回收） | A07 | Beta.3 | ACCEPTED（合并 `3c76cc3`，`reports/A08-review.md`） |
+| A09 | AI 工作台参考应用 `apps/ai-workspace-example/`（方案 §7.5） | fit2/a09-ai-workspace-example | .worktrees/a09（已回收） | A04–A08 | Beta.3 | ACCEPTED（合并 `64243f8`，`reports/A09-review.md`） |
+
+Beta.3 串行顺序：A04 → A05 → A06 → A07 → A08 → A09（设备 worker 单线程；A04–A06 都改 `packages/ai/src/generated/*`、`packages/ai/package.json`、AI 文档、playground 基准与计数断言）。
+端口分配：A04 5158/5450/5460（docs 5399）、A05 5159/5451/5461（5400）、A06 5160/5452/5462（5401）、A07 5161/5453/5463（5402）、A08 5162/5454/5464（5403）、A09 5163/5455/5465（5404）。
+Beta.3 阶段验收通过：`reports/beta3-acceptance.md`（2026-12-31，验收 tip `24d5464`；A04–A09 全部 ACCEPTED；AI 组件 6→14、公开示例 148→174、视觉套件 166）。`fit2/beta3-integration` 已合并入 `fit2/rc-integration`（本地），Lead 已刷新 API 冻结基线，RC.1 继续 R03–R05、R07–R09。
 
 ## 交付报告归档
 

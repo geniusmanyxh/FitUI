@@ -114,6 +114,9 @@ describe('消费夹具缓存键与安装失败清理', () => {
     expect(pkg.scripts['test:consumer:types']).toContain('tests/consumer/types.test.ts')
     expect(pkg.scripts['test:consumer:types']).toContain('tests/consumer/fixture.test.ts')
     expect(pkg.scripts['test:consumer:types']).toContain('tests/consumer/admin-example.test.ts')
+    expect(pkg.scripts['test:consumer:types']).toContain(
+      'tests/consumer/ai-workspace-example.test.ts',
+    )
     expect(pkg.scripts['test:consumer:styles']).toContain('style-consumption.test.ts')
     expect(pkg.scripts['test:consumer:styles']).toContain('style-browser.test.ts')
     expect(pkg.scripts['test:consumer:styles']).toContain('tests/consumer/styles.test.ts')
@@ -139,6 +142,7 @@ describe('消费夹具缓存键与安装失败清理', () => {
       'probe:build',
       'playground:build',
       'admin-example:build',
+      'ai-workspace-example:build',
       'docs:build',
       'check:api',
       'check:coverage',
@@ -154,8 +158,13 @@ describe('消费夹具缓存键与安装失败清理', () => {
     const releaseLabels = [...releaseStepBlock.matchAll(/\[\s*'([^']+)'\s*,\s*\[/g)].map(
       (match) => match[1],
     )
-    expect(releaseLabels).toHaveLength(21)
+    expect(releaseLabels).toHaveLength(22)
     expect(releaseLabels).toContain('check:api-freeze')
+    expect(releaseLabels).toContain('ai-workspace-example:build')
+    expect(script.indexOf('admin-example:build')).toBeLessThan(
+      script.indexOf('ai-workspace-example:build'),
+    )
+    expect(script.indexOf('ai-workspace-example:build')).toBeLessThan(script.indexOf('docs:build'))
   })
 
   it('安装失败时清理本轮不完整缓存（node_modules / 锁文件 / marker）', () => {

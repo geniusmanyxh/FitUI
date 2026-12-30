@@ -1,0 +1,46 @@
+
+> fitui@ test:a11y F:\CodeSpace\FitUI\.worktrees\a04
+> pnpm --filter @fit-internal/testing exec playwright test --config=../../playwright.config.ts --project=a11y-chromium "tests/accessibility/components/a04.spec.ts"
+
+[WebServer] (node:49752) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:41416) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:49176) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:38584) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:38124) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:5384) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] 未选中 e2e 项目，跳过 docs 构建
+
+Running 21 tests using 1 worker
+
+(node:56236) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [a11y-chromium] › ..\..\tests\accessibility\components\a04.spec.ts:29:5 › actions/basic light 无 serious/critical 无障碍违规 (760ms)
+  ok  2 [a11y-chromium] › ..\..\tests\accessibility\components\a04.spec.ts:29:5 › actions/feedback light 无 serious/critical 无障碍违规 (442ms)
+  ok  3 [a11y-chromium] › ..\..\tests\accessibility\components\a04.spec.ts:29:5 › actions/custom light 无 serious/critical 无障碍违规 (476ms)
+  ok  4 [a11y-chromium] › ..\..\tests\accessibility\components\a04.spec.ts:29:5 › sources/basic light 无 serious/critical 无障碍违规 (438ms)
+  ok  5 [a11y-chromium] › ..\..\tests\accessibility\components\a04.spec.ts:29:5 › sources/rich light 无 serious/critical 无障碍违规 (435ms)
+  ok  6 [a11y-chromium] › ..\..\tests\accessibility\components\a04.spec.ts:29:5 › sources/unsafe-url light 无 serious/critical 无障碍违规 (408ms)
+  ok  7 [a11y-chromium] › ..\..\tests\accessibility\components\a04.spec.ts:29:5 › attachments/basic light 无 serious/critical 无障碍违规 (422ms)
+  ok  8 [a11y-chromium] › ..\..\tests\accessibility\components\a04.spec.ts:29:5 › attachments/status light 无 serious/critical 无障碍违规 (436ms)
+  ok  9 [a11y-chromium] › ..\..\tests\accessibility\components\a04.spec.ts:29:5 › attachments/removable light 无 serious/critical 无障碍违规 (434ms)
+  ok 10 [a11y-chromium] › ..\..\tests\accessibility\components\a04.spec.ts:29:5 › actions/basic dark 无 serious/critical 无障碍违规 (454ms)
+  ok 11 [a11y-chromium] › ..\..\tests\accessibility\components\a04.spec.ts:29:5 › actions/feedback dark 无 serious/critical 无障碍违规 (405ms)
+  ok 12 [a11y-chromium] › ..\..\tests\accessibility\components\a04.spec.ts:29:5 › actions/custom dark 无 serious/critical 无障碍违规 (428ms)
+  ok 13 [a11y-chromium] › ..\..\tests\accessibility\components\a04.spec.ts:29:5 › sources/basic dark 无 serious/critical 无障碍违规 (382ms)
+  ok 14 [a11y-chromium] › ..\..\tests\accessibility\components\a04.spec.ts:29:5 › sources/rich dark 无 serious/critical 无障碍违规 (393ms)
+  ok 15 [a11y-chromium] › ..\..\tests\accessibility\components\a04.spec.ts:29:5 › sources/unsafe-url dark 无 serious/critical 无障碍违规 (426ms)
+  ok 16 [a11y-chromium] › ..\..\tests\accessibility\components\a04.spec.ts:29:5 › attachments/basic dark 无 serious/critical 无障碍违规 (444ms)
+  ok 17 [a11y-chromium] › ..\..\tests\accessibility\components\a04.spec.ts:29:5 › attachments/status dark 无 serious/critical 无障碍违规 (424ms)
+  ok 18 [a11y-chromium] › ..\..\tests\accessibility\components\a04.spec.ts:29:5 › attachments/removable dark 无 serious/critical 无障碍违规 (427ms)
+  ok 19 [a11y-chromium] › ..\..\tests\accessibility\components\a04.spec.ts:37:1 › A04 语义断言：操作组/aria-pressed、来源安全降级、附件 aria-busy/错误文本/移除命名 (1.3s)
+  ok 20 [a11y-chromium] › ..\..\tests\accessibility\components\a04.spec.ts:98:5 › 画廊 A04 分片 › 画廊 light 无 serious/critical 无障碍违规 (1.1s)
+  ok 21 [a11y-chromium] › ..\..\tests\accessibility\components\a04.spec.ts:98:5 › 画廊 A04 分片 › 画廊 dark 无 serious/critical 无障碍违规 (990ms)
+
+  21 passed (17.2s)
+A11Y_EXIT=0

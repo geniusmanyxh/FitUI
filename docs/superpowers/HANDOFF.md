@@ -1,14 +1,15 @@
 # HANDOFF — FitUI 2.0 会话交接
 
-## RC.1 发布候选（2026-12-30，当前）
+## RC.1 发布候选（2026-12-30，当前；Beta.3 已验收并入）
 
-- 负责人指示：合并 `fit2/c00-integration` 至 `dev-vite8` 并推送（不合并 master）、清理不需要的 worktree 与本地分支，然后启动 RC 阶段或本地候选版本。
-- 已完成：合并推送（`dev-vite8` = `cbd07f3`）；22 个任务 worktree 与 25 个已合并 `fit2/*` 分支清理；主工作区预览 docs 5385 / playground 5100 重启。
-- 集成分支 `fit2/rc-integration`（从 `dev-vite8` @ `cbd07f3` 创建），worktree `.worktrees/integration`。
-- 契约 `docs/superpowers/decisions/ADR-011-rc1-release-candidate-contract.md`；任务卡 `tasks/R02.md`–`R09.md`；端口 R02 5150/5430/5440（5391）、R03 5151/5431/5441（5392）、R04 5152/5432/5442（5393）、R05 5153/5433/5443（5394）、R06 5154/5434/5444（5395）、R07 5155/5435/5445（5396）、R08 5156/5436/5446（5397）、R09 5157/5437/5447（5398）。
-- 串行顺序：R02（公开 API 冻结清单 + `check:api-freeze` 门禁）→ R03（公开包声明与 exports 审计）→ R04（43 导出/332 旧测试迁移核对）→ R05（`apps/migration-example/` 迁移参考项目）→ R06（`apps/ai-workspace-example/` AI 工作台，现有 6 个 AI 组件）→ R07（工具链与浏览器兼容矩阵，尝试安装 Firefox/WebKit）→ R08（升级指南/FAQ/变更说明/已知限制）→ R09（Lead：本地候选 2.0.0-rc.1 / 1.0.0-rc.1 + `rc1-acceptance.md`）。
-- **2026-12-30 调整**：负责人指示先执行 Beta.3（`fit2/beta3-integration`，任务 A04–A09，ADR-012）。RC.1 暂停：R02 已派发（FITU-27）照常完成并合并；R03–R05、R07–R09 待 Beta.3 验收后继续；R06 移交 Beta.3 A09；Beta.3 合并后 Lead 刷新 `check:api-freeze` 基线。B07–B10 保持 BACKLOG。
-- 交付停留本地 `fit2/rc-integration`；不推送、不发布、不打 tag、不合并 `dev-vite8`（待负责人指示）。
+- 负责人指示（2026-12-30）：合并 `fit2/c00-integration` 至 `dev-vite8` 并推送（不合并 master）、清理 worktree/分支，然后启动 RC 阶段；随后指出 AI 工作台参考应用验收依赖 Beta.3（方案第七章），指示先执行 Beta.3。
+- 已完成：合并推送（`dev-vite8` = `cbd07f3`）；22 任务 worktree + 25 已合并 `fit2/*` 分支清理；主工作区预览重启（docs 5385 / playground 5100）；RC.1 集成分支 `fit2/rc-integration`（worktree `.worktrees/integration`），契约 ADR-011，任务卡 `tasks/R02.md`–`R09.md`。
+- Beta.3（`fit2/beta3-integration`，契约 ADR-012，任务 A04–A09）阶段验收通过（2026-12-31）：`reports/beta3-acceptance.md`，验收 tip `24d5464`（代码验证状态 `64243f8`）；A04–A09 全部 ACCEPTED；AI 组件 6→14、公开示例 148→174、视觉套件 166 passed；已 `--no-ff` 合并入 `fit2/rc-integration`。
+- R02 ACCEPTED（合并 `9d9010a`，评审 `reports/R02-review.md`）：`docs/superpowers/api/public-api-freeze.json` + `scripts/check-api-freeze.mjs` + `check:api-freeze` 门禁；Beta.3 合并后由 Lead 执行 `pnpm check:api-freeze --write` 刷新冻结基线（纳入 8 个新 AI 组件与新增 API）。
+- 合并后门禁接线：verify 17 步、verify-release 22 步、ci integration 19 步（R02 `check:api-freeze` + A09 `ai-workspace-example:build`），计数断言已同步。
+- RC.1 剩余串行顺序：R03（公开包声明与 exports 审计，按 14 个 AI 组件）→ R04（43 导出/332 旧测试迁移核对）→ R05（迁移参考应用）→ R07（工具链与浏览器兼容矩阵）→ R08（升级文档与已知限制）→ R09（本地候选 2.0.0-rc.1 / 1.0.0-rc.1 + `rc1-acceptance.md`）。原 R06 已由 A09 完成。
+- 端口：R03 5151/5431/5441（5392）、R04 5152/5432/5442（5393）、R05 5153/5433/5443（5394）、R07 5155/5435/5445（5396）、R08 5156/5436/5446（5397）、R09 5157/5437/5447（5398）。
+- 交付停留本地 `fit2/rc-integration`；不推送、不发布、不打 tag、不合并 `dev-vite8`（待负责人指示）；B07–B10 保持 BACKLOG。
 
 ## Beta.2 企业级核心组件增强（2026-12-28，历史）
 
