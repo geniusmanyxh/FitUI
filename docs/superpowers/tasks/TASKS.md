@@ -120,7 +120,7 @@ B07–B10（Beta.1 P2，BACKLOG）在 C15 订单管理参考应用需求验证�
 | A04 | 新增 FitAiActions / FitAiSources / FitAiAttachments | fit2/a04-ai-actions-sources-attachments | .worktrees/a04（已回收） | — | Beta.3 | ACCEPTED（合并 `fba1685`，`reports/A04-review.md`） |
 | A05 | 新增 FitAiConversations / FitAiWelcome / FitAiSuggestion | fit2/a05-ai-conversations-welcome-suggestion | .worktrees/a05（已回收） | A04 | Beta.3 | ACCEPTED（合并 `0a349cb`，`reports/A05-review.md`） |
 | A06 | 新增 FitAiThinking / FitAiToolCall | fit2/a06-ai-thinking-toolcall | .worktrees/a06（已回收） | A05 | Beta.3 | ACCEPTED（合并 `8b601c8`，`reports/A06-review.md`） |
-| A07 | Markdown 性能优化（方案 §7.3） | fit2/a07-markdown-perf | .worktrees/a07 | A06 | Beta.3 | READY |
+| A07 | Markdown 性能优化（方案 §7.3） | fit2/a07-markdown-perf | .worktrees/a07（已回收） | A06 | Beta.3 | ACCEPTED（合并 `d4e070c`，`reports/A07-review.md`） |
 | A08 | BubbleList 长会话优化（方案 §7.4） | fit2/a08-bubble-list-history | .worktrees/a08 | A07 | Beta.3 | READY |
 | A09 | AI 工作台参考应用 `apps/ai-workspace-example/`（方案 §7.5） | fit2/a09-ai-workspace-example | .worktrees/a09 | A04–A08 | Beta.3 | READY |
 
