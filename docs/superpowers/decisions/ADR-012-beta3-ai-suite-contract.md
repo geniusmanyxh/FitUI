@@ -111,7 +111,7 @@
   }
   export interface FitAiAttachmentsProps {
     items: FitAiAttachment[]
-    removable?: boolean
+    removable?: boolean // 默认 false（原写默认 true；A04 评审接受默认 false，见 reports/A04-review.md）
     disabled?: boolean
     label?: string
     size?: FitAiActionsSize | 'sm' | 'md' | 'lg'
