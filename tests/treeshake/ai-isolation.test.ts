@@ -90,6 +90,9 @@ describe('AI 隔离 tree-shaking（真实包 tarball 消费侧构建）', () => 
       'fit-ai-actions',
       'fit-ai-sources',
       'fit-ai-attachments',
+      'fit-ai-conversations',
+      'fit-ai-welcome',
+      'fit-ai-suggestion',
       'fit-button',
     ]) {
       expect(out.js).not.toContain(cls)
@@ -104,6 +107,9 @@ describe('AI 隔离 tree-shaking（真实包 tarball 消费侧构建）', () => 
       '.fit-ai-actions',
       '.fit-ai-sources',
       '.fit-ai-attachments',
+      '.fit-ai-conversations',
+      '.fit-ai-welcome',
+      '.fit-ai-suggestion',
       '.fit-button',
     ]) {
       expect(out.css).not.toContain(cls)

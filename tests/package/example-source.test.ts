@@ -22,10 +22,13 @@ const AI_DIRS = new Set([
   'bubble',
   'bubble-list',
   'chat',
+  'conversations',
   'markdown',
   'prompts',
   'sender',
   'sources',
+  'suggestion',
+  'welcome',
 ])
 
 function convertUi(source: string, overrides: Record<string, unknown> = {}) {
