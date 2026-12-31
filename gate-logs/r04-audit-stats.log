@@ -1,0 +1,278 @@
+{
+  "exports": {
+    "total": 43,
+    "dirs": 34,
+    "conclusions": {
+      "破坏替代": 39,
+      "等价": 4
+    },
+    "indexUnchanged": 11,
+    "indexChanged": 32,
+    "indexChangedList": [
+      {
+        "oldName": "FIcon",
+        "newName": "FitIcon",
+        "from": 32,
+        "to": 38
+      },
+      {
+        "oldName": "FTag",
+        "newName": "FitTag",
+        "from": 66,
+        "to": 74
+      },
+      {
+        "oldName": "FDivider",
+        "newName": "FitDivider",
+        "from": 22,
+        "to": 26
+      },
+      {
+        "oldName": "FProgress",
+        "newName": "FitProgress",
+        "from": 50,
+        "to": 56
+      },
+      {
+        "oldName": "FInput",
+        "newName": "FitInput",
+        "from": 34,
+        "to": 40
+      },
+      {
+        "oldName": "FInputNumber",
+        "newName": "FitInputNumber",
+        "from": 36,
+        "to": 42
+      },
+      {
+        "oldName": "FTextarea",
+        "newName": "FitTextarea",
+        "from": 68,
+        "to": 76
+      },
+      {
+        "oldName": "FSelect",
+        "newName": "FitSelect",
+        "from": 56,
+        "to": 62
+      },
+      {
+        "oldName": "FRadio",
+        "newName": "FitRadio",
+        "from": 52,
+        "to": 58
+      },
+      {
+        "oldName": "FRadioGroup",
+        "newName": "FitRadioGroup",
+        "from": 52,
+        "to": 58
+      },
+      {
+        "oldName": "FSwitch",
+        "newName": "FitSwitch",
+        "from": 60,
+        "to": 68
+      },
+      {
+        "oldName": "FForm",
+        "newName": "FitForm",
+        "from": 30,
+        "to": 34
+      },
+      {
+        "oldName": "FFormItem",
+        "newName": "FitFormItem",
+        "from": 30,
+        "to": 34
+      },
+      {
+        "oldName": "FTable",
+        "newName": "FitTable",
+        "from": 62,
+        "to": 70
+      },
+      {
+        "oldName": "FPagination",
+        "newName": "FitPagination",
+        "from": 46,
+        "to": 52
+      },
+      {
+        "oldName": "FEmpty",
+        "newName": "FitEmpty",
+        "from": 28,
+        "to": 32
+      },
+      {
+        "oldName": "FSkeleton",
+        "newName": "FitSkeleton",
+        "from": 58,
+        "to": 64
+      },
+      {
+        "oldName": "FSkeletonItem",
+        "newName": "FitSkeletonItem",
+        "from": 58,
+        "to": 64
+      },
+      {
+        "oldName": "FMenu",
+        "newName": "FitMenu",
+        "from": 40,
+        "to": 46
+      },
+      {
+        "oldName": "FTabs",
+        "newName": "FitTabs",
+        "from": 64,
+        "to": 72
+      },
+      {
+        "oldName": "FTabPane",
+        "newName": "FitTabPane",
+        "from": 64,
+        "to": 72
+      },
+      {
+        "oldName": "FDropdown",
+        "newName": "FitDropdown",
+        "from": 26,
+        "to": 30
+      },
+      {
+        "oldName": "FDropdownMenu",
+        "newName": "FitDropdownMenu",
+        "from": 26,
+        "to": 30
+      },
+      {
+        "oldName": "FDropdownItem",
+        "newName": "FitDropdownItem",
+        "from": 26,
+        "to": 30
+      },
+      {
+        "oldName": "FMessage",
+        "newName": "FitMessage",
+        "from": 42,
+        "to": 48
+      },
+      {
+        "oldName": "FNotification",
+        "newName": "FitNotification",
+        "from": 44,
+        "to": 50
+      },
+      {
+        "oldName": "FLoading",
+        "newName": "FitLoading",
+        "from": 38,
+        "to": 44
+      },
+      {
+        "oldName": "FModal",
+        "newName": "FitDialog",
+        "from": 20,
+        "to": 24
+      },
+      {
+        "oldName": "FDrawer",
+        "newName": "FitDrawer",
+        "from": 24,
+        "to": 28
+      },
+      {
+        "oldName": "FPopover",
+        "newName": "FitPopover",
+        "from": 48,
+        "to": 54
+      },
+      {
+        "oldName": "FToolTip",
+        "newName": "FitTooltip",
+        "from": 70,
+        "to": 80
+      },
+      {
+        "oldName": "FResult",
+        "newName": "FitResult",
+        "from": 54,
+        "to": 60
+      }
+    ]
+  },
+  "tests": {
+    "total": 332,
+    "conclusions": {
+      "破坏替代": 41,
+      "等价": 241,
+      "改名": 50
+    },
+    "rowsWithTargets": 329,
+    "rowsWithoutTargets": [
+      {
+        "section": 1,
+        "oldFile": "icon.test.ts",
+        "oldIndex": 3,
+        "oldName": "spin prop adds spin class"
+      },
+      {
+        "section": 2,
+        "oldFile": "button.test.ts",
+        "oldIndex": 5,
+        "oldName": "circle prop"
+      },
+      {
+        "section": 2,
+        "oldFile": "button.test.ts",
+        "oldIndex": 13,
+        "oldName": "round prop"
+      }
+    ],
+    "targetRefs": 382,
+    "uniqueTargets": 337,
+    "movedRefs": 128,
+    "sameRefs": 253,
+    "addedRefs": 1,
+    "changedConclusions": [
+      {
+        "section": 7,
+        "oldFile": "progress.test.ts",
+        "oldIndex": 10,
+        "oldName": "custom background color",
+        "from": "破坏替代：默认 #e5e7eb→var(--fit-color-border)",
+        "to": "等价",
+        "note": "旧用例测自定义 backgroundColor 透传（保留）；默认轨道色变更（BC-23）未被该旧用例覆盖"
+      },
+      {
+        "section": 28,
+        "oldFile": "table.test.ts",
+        "oldIndex": 21,
+        "oldName": "expose methods",
+        "from": "破坏替代：expose sort 不 emit（行为取舍）",
+        "to": "等价",
+        "note": "expose 方法保留；1.x expose sort 本就不 emit sort，C12 起状态变化发 sort-change（新增事件）"
+      },
+      {
+        "section": 31,
+        "oldFile": "tabs.test.ts",
+        "oldIndex": 8,
+        "oldName": "should handle tabs without keys correctly",
+        "from": "破坏替代：key 移除以 name 标识；default→line、border-card/tabPosition 移除",
+        "to": "等价",
+        "note": "无 key 的 tabs 数据仍渲染；BC-54/55 的 key→name/type 变更未被该旧用例覆盖"
+      },
+      {
+        "section": 32,
+        "oldFile": "breadcrumb.test.ts",
+        "oldIndex": 5,
+        "oldName": "item slot",
+        "from": "破坏替代：separatorIcon 移除→separator 插槽",
+        "to": "等价",
+        "note": "item 作用域插槽保留；BC-56 separatorIcon 移除未被该旧用例覆盖"
+      }
+    ]
+  }
+}

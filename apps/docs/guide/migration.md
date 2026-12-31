@@ -3,7 +3,8 @@
 FitUI 2.0 是一次全面重构：Vue Vapor 渲染、深海青设计系统、基础 / AI 双包拆分。
 本页是 1.x → 2.0 的权威迁移入口，覆盖计划 16.3 全部映射项与 **43 个原公开导出**的
 逐一迁移结果；用例级审计依据为 Q01 迁移矩阵（332 条旧用例全闭环，见
-`docs/superpowers/reports/Q01-migration-matrix.md`，仓库内报告）。
+`docs/superpowers/reports/Q01-migration-matrix.md`，仓库内报告），RC.1 已按当前 HEAD 重新核对
+43 导出入口与 332 条测试定位（见 `docs/superpowers/reports/RC-migration-audit.md`）。
 
 ::: tip 迁移顺序建议
 先完成「环境升级」与「包名与导入变更」，再按「组件与 API 映射」逐项替换，
@@ -44,15 +45,16 @@ Vue 3.6 仍处于预发布阶段，FitUI 2.0 现阶段只交付本地发布候�
 
 2.0 拆分为两个独立发布、独立版本线的包：
 
-- 基础组件：`@geniusmanyxh/fit-ui`
-- AI 组件：`@geniusmanyxh/fit-ai`（不再与基础组件同包）
+- 基础组件：`@geniusmanyxh/fit-ui`（沿用 1.x 包名，2.0 为主版本升级）
+- AI 组件：`@geniusmanyxh/fit-ai`（2.0 新增独立包；1.x 不含 AI 组件）
+
+升级同名基础包（版本策略见[更新日志](/changelog/)）：
 
 ```sh
-pnpm remove fit-ui
 pnpm add @geniusmanyxh/fit-ui
 ```
 
-需要 AI 组件时单独安装：
+需要 AI 组件时另行安装：
 
 ```sh
 pnpm add @geniusmanyxh/fit-ai
@@ -62,10 +64,10 @@ pnpm add @geniusmanyxh/fit-ai
 
 ```ts
 // 1.x：单包 + CJS 仍可用
-const { FButton, FModal } = require('fit-ui')
-import { FButton, FModal } from 'fit-ui'
+const { FButton, FModal } = require('@geniusmanyxh/fit-ui')
+import { FButton, FModal } from '@geniusmanyxh/fit-ui'
 
-// 2.0：仅 ESM，按新包名与组件子路径导入
+// 2.0：仅 ESM，按包名与组件子路径导入
 import { FitButton } from '@geniusmanyxh/fit-ui/button'
 import { FitDialog } from '@geniusmanyxh/fit-ui/dialog'
 import { FitAiChat } from '@geniusmanyxh/fit-ai/chat'
@@ -250,11 +252,11 @@ BEM 命名，状态类统一 `is-*`。样式覆盖、测试选择器、事件委
 
 ### CJS Require → ESM Import
 
-包产物仅 ESM（exports 无 `require` 条件），`require('fit-ui')` 不可用：
+包产物仅 ESM（exports 无 `require` 条件），`require('@geniusmanyxh/fit-ui')` 不可用：
 
 ```ts
 // 1.x
-const { FButton } = require('fit-ui')
+const { FButton } = require('@geniusmanyxh/fit-ui')
 
 // 2.0
 import { FitButton } from '@geniusmanyxh/fit-ui/button'
@@ -266,7 +268,7 @@ import { FitButton } from '@geniusmanyxh/fit-ui/button'
 
 ```ts
 // 1.x
-import 'fit-ui/dist/index.css'
+import '@geniusmanyxh/fit-ui/style.css'
 
 // 2.0：子路径按需，自动加载主题、自身及依赖组件样式
 import { FitButton } from '@geniusmanyxh/fit-ui/button'
@@ -306,10 +308,11 @@ import { vLoading } from '@geniusmanyxh/fit-ui/loading'
 
 ## 公开导出覆盖核对表（43 项）
 
-1.x `components.ts` 的 43 个公开导出在 2.0 **全部保留能力并改名迁移**，无静默移除；
-其中 2 个特例改名（FModal→FitDialog、FToolTip→FitTooltip）。逐项用例级判决
-（等价 / 改名 / 破坏替代）见 Q01 权威矩阵
-`docs/superpowers/reports/Q01-migration-matrix.md` §一/§二（仓库内报告）。
+1.x `components.ts` 的 43 个公开导出在 2.0 **全部有对应导出并完成改名映射**，无静默移除；
+其中 2 个特例改名（FModal→FitDialog、FToolTip→FitTooltip）。表内「改名」仅表示导出名映射，
+部分组件伴随破坏性 API 变更（逐项见 R01 清单）；用例级判决（等价 / 改名 / 破坏替代）见
+Q01 矩阵 `docs/superpowers/reports/Q01-migration-matrix.md` §一/§二 与 RC.1 重核报告
+`docs/superpowers/reports/RC-migration-audit.md`（仓库内报告）。
 
 <div id="r01-export-coverage">
 
@@ -361,10 +364,11 @@ import { vLoading } from '@geniusmanyxh/fit-ui/loading'
 
 </div>
 
-2.0 新增导出（1.x 无对照）：`FitConfigProvider`、`FitMenuItem`、`FitSubMenu`、
-`FitMessageHost`、`useMessage`、`FitNotificationHost`、`useNotification`、
-`vLoading`、`registerIcons`、`getRegisteredIcon`；AI 侧 6 个 `FitAi*` 组件见
-[AI 组件](/ai/)。
+2.0 新增导出（1.x 无对照）：`FitConfigProvider`、`FitDatePicker`、`FitDateRangePicker`、
+`FitTimePicker`、`FitUpload`、`FitSpace`、`FitGrid`、`FitGridItem`、`FitMenuItem`、`FitSubMenu`、
+`FitMessageHost`、`useMessage`、`FitNotificationHost`、`useNotification`、`vLoading`、
+`registerIcons`、`getRegisteredIcon`；AI 侧 14 个 `FitAi*` 组件与 `FitAiConfigProvider`
+（共 15 个组件导出）见 [AI 组件](/ai/)。
 
 ## 图标消费方式
 
@@ -413,8 +417,9 @@ registerIcons({ check: checkIcon })
 <FitIcon name="check" />
 ```
 
-其它组件的图标 prop（FitMenuItem / FitAlert / FitButton `#icon` 插槽等）同样
-接收 `FitIconData` 对象，不再接收字符串图标名。
+其它组件的图标 prop（如 `FitMenuItem` / `FitAlert` 的 `icon` prop）同样接收
+`FitIconData` 对象，不再接收字符串图标名；`FitButton` 的 `#icon` 插槽内直接渲染
+`<FitIcon :icon="…" />`。
 
 ## ConfigProvider 与主题迁移
 
@@ -457,7 +462,8 @@ import { FitConfigProvider } from '@geniusmanyxh/fit-ui/config-provider'
 1. **组件渲染为空 / 报 Vapor 相关错误**：入口仍用 `createApp`。改
    `createVaporApp`，或按 [Vapor 指南](/guide/vapor)做 VDOM 互操作。
 2. **`require is not defined` / 导入失败**：2.0 仅 ESM，改 `import`；
-   包名须为 `@geniusmanyxh/fit-ui`（旧 `fit-ui` 包名不再更新）。
+   基础包沿用 `@geniusmanyxh/fit-ui`（1.x 即此包名，2.0 为主版本升级），
+   AI 组件改用独立包 `@geniusmanyxh/fit-ai`。
 3. **组件无样式 / 令牌缺失**：根入口命名导入未引入全量样式。改用组件子路径
    （自动加载主题、自身及依赖组件样式），或根入口配合
    `import '@geniusmanyxh/fit-ui/style'`；`@geniusmanyxh/fit-ui/theme` 仅提供公共主题令牌。
@@ -484,6 +490,9 @@ import { FitConfigProvider } from '@geniusmanyxh/fit-ui/config-provider'
 每项附影响组件、旧→新代码对照与来源引用，见
 `docs/superpowers/reports/R01-breaking-changes.md`（仓库内报告，不随文档站发布）；
 用例级权威判决见 `docs/superpowers/reports/Q01-migration-matrix.md`（332 条）。
+RC.1 核对补充：Beta.1/Beta.2 新增组件与能力（B01–B06、C12–C16）未在 R01 中新增
+BC 编号；R01 勘误（Select `remote`/`loading` 由 C14 重新提供、`expose sort` 旧行为、
+Select 未知值回退等）见 `docs/superpowers/reports/RC-migration-audit.md` §五。
 
 高影响项速览（详情与完整清单见上述报告）：
 
@@ -493,11 +502,14 @@ import { FitConfigProvider } from '@geniusmanyxh/fit-ui/config-provider'
   （BC-10）、`variant`（BC-11）、`.fit-*`/`--fit-*`（BC-06/07）。
 - **组件级**：Button `circle/round/link` 移除（BC-12）、Icon 数据化（BC-14~16）、
   Dialog/Drawer/Popover `v-model:open`（BC-35/36/40）、Dropdown 结构与默认触发
-  变更（BC-41/42）、Message/Notification 宿主化（BC-43~46）、Select 远程搜索等
-  11 个 props 移除（BC-58）、CodeBlock 渲染管线更换（BC-59/60）等。
+  变更（BC-41/42）、Message/Notification 宿主化（BC-43~46）、Select
+  `remoteMethod`/`allowCreate` 等 9 个 props 移除（BC-58；`remote`/`loading` 已由
+  C14 以新语义重新提供）、CodeBlock 渲染管线更换（BC-59/60）等。
 
 ::: warning 纯移除能力
 以下 1.x 能力在 2.0 无等价替代，迁移时需调整交互设计：Button `circle`/`round`、
 Icon `spin`、Divider `content` prop、Tabs `border-card` 型与 `tabPosition`、
-Select 远程搜索内置支持（改使用方受控 `options`）等，完整列表见报告 §三。
+Select 的 `remoteMethod` 等内置远程请求能力（改使用方受控 `options` + `search`
+事件；C14 已新增 `remote`/`loading`/`error`/`retry`/`virtual`/`maxTagCount`）等，
+完整列表见报告 §三。
 :::

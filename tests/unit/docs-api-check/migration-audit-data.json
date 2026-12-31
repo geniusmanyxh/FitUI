@@ -1,0 +1,5528 @@
+{
+  "note": "R04 RC.1 迁移核对数据：43 个 1.x 公开导出映射 + 332 条旧测试当前 2.0 用例定位（行号见 docs/superpowers/reports/RC-migration-audit.md；本文件供一致性单测校验符号与用例存在性）。",
+  "exports": [
+    {
+      "oldName": "FButton",
+      "newName": "FitButton",
+      "dir": "button",
+      "subpath": "./button",
+      "styleSubpath": "./button/style.css",
+      "conclusion": "破坏替代"
+    },
+    {
+      "oldName": "FButtonGroup",
+      "newName": "FitButtonGroup",
+      "dir": "button",
+      "subpath": "./button",
+      "styleSubpath": "./button/style.css",
+      "conclusion": "等价"
+    },
+    {
+      "oldName": "FIcon",
+      "newName": "FitIcon",
+      "dir": "icon",
+      "subpath": "./icon",
+      "styleSubpath": "./icon/style.css",
+      "conclusion": "破坏替代"
+    },
+    {
+      "oldName": "FTag",
+      "newName": "FitTag",
+      "dir": "tag",
+      "subpath": "./tag",
+      "styleSubpath": "./tag/style.css",
+      "conclusion": "破坏替代"
+    },
+    {
+      "oldName": "FBadge",
+      "newName": "FitBadge",
+      "dir": "badge",
+      "subpath": "./badge",
+      "styleSubpath": "./badge/style.css",
+      "conclusion": "破坏替代"
+    },
+    {
+      "oldName": "FAvatar",
+      "newName": "FitAvatar",
+      "dir": "avatar",
+      "subpath": "./avatar",
+      "styleSubpath": "./avatar/style.css",
+      "conclusion": "破坏替代"
+    },
+    {
+      "oldName": "FDivider",
+      "newName": "FitDivider",
+      "dir": "divider",
+      "subpath": "./divider",
+      "styleSubpath": "./divider/style.css",
+      "conclusion": "破坏替代"
+    },
+    {
+      "oldName": "FProgress",
+      "newName": "FitProgress",
+      "dir": "progress",
+      "subpath": "./progress",
+      "styleSubpath": "./progress/style.css",
+      "conclusion": "破坏替代"
+    },
+    {
+      "oldName": "FInput",
+      "newName": "FitInput",
+      "dir": "input",
+      "subpath": "./input",
+      "styleSubpath": "./input/style.css",
+      "conclusion": "破坏替代"
+    },
+    {
+      "oldName": "FInputNumber",
+      "newName": "FitInputNumber",
+      "dir": "input-number",
+      "subpath": "./input-number",
+      "styleSubpath": "./input-number/style.css",
+      "conclusion": "破坏替代"
+    },
+    {
+      "oldName": "FTextarea",
+      "newName": "FitTextarea",
+      "dir": "textarea",
+      "subpath": "./textarea",
+      "styleSubpath": "./textarea/style.css",
+      "conclusion": "等价"
+    },
+    {
+      "oldName": "FSelect",
+      "newName": "FitSelect",
+      "dir": "select",
+      "subpath": "./select",
+      "styleSubpath": "./select/style.css",
+      "conclusion": "破坏替代"
+    },
+    {
+      "oldName": "FCheckbox",
+      "newName": "FitCheckbox",
+      "dir": "checkbox",
+      "subpath": "./checkbox",
+      "styleSubpath": "./checkbox/style.css",
+      "conclusion": "破坏替代"
+    },
+    {
+      "oldName": "FCheckboxGroup",
+      "newName": "FitCheckboxGroup",
+      "dir": "checkbox",
+      "subpath": "./checkbox",
+      "styleSubpath": "./checkbox/style.css",
+      "conclusion": "破坏替代"
+    },
+    {
+      "oldName": "FRadio",
+      "newName": "FitRadio",
+      "dir": "radio",
+      "subpath": "./radio",
+      "styleSubpath": "./radio/style.css",
+      "conclusion": "破坏替代"
+    },
+    {
+      "oldName": "FRadioGroup",
+      "newName": "FitRadioGroup",
+      "dir": "radio",
+      "subpath": "./radio",
+      "styleSubpath": "./radio/style.css",
+      "conclusion": "破坏替代"
+    },
+    {
+      "oldName": "FSwitch",
+      "newName": "FitSwitch",
+      "dir": "switch",
+      "subpath": "./switch",
+      "styleSubpath": "./switch/style.css",
+      "conclusion": "破坏替代"
+    },
+    {
+      "oldName": "FForm",
+      "newName": "FitForm",
+      "dir": "form",
+      "subpath": "./form",
+      "styleSubpath": "./form/style.css",
+      "conclusion": "破坏替代"
+    },
+    {
+      "oldName": "FFormItem",
+      "newName": "FitFormItem",
+      "dir": "form",
+      "subpath": "./form",
+      "styleSubpath": "./form/style.css",
+      "conclusion": "破坏替代"
+    },
+    {
+      "oldName": "FTable",
+      "newName": "FitTable",
+      "dir": "table",
+      "subpath": "./table",
+      "styleSubpath": "./table/style.css",
+      "conclusion": "破坏替代"
+    },
+    {
+      "oldName": "FCard",
+      "newName": "FitCard",
+      "dir": "card",
+      "subpath": "./card",
+      "styleSubpath": "./card/style.css",
+      "conclusion": "等价"
+    },
+    {
+      "oldName": "FPagination",
+      "newName": "FitPagination",
+      "dir": "pagination",
+      "subpath": "./pagination",
+      "styleSubpath": "./pagination/style.css",
+      "conclusion": "破坏替代"
+    },
+    {
+      "oldName": "FEmpty",
+      "newName": "FitEmpty",
+      "dir": "empty",
+      "subpath": "./empty",
+      "styleSubpath": "./empty/style.css",
+      "conclusion": "等价"
+    },
+    {
+      "oldName": "FSkeleton",
+      "newName": "FitSkeleton",
+      "dir": "skeleton",
+      "subpath": "./skeleton",
+      "styleSubpath": "./skeleton/style.css",
+      "conclusion": "破坏替代"
+    },
+    {
+      "oldName": "FSkeletonItem",
+      "newName": "FitSkeletonItem",
+      "dir": "skeleton",
+      "subpath": "./skeleton",
+      "styleSubpath": "./skeleton/style.css",
+      "conclusion": "破坏替代"
+    },
+    {
+      "oldName": "FCodeBlock",
+      "newName": "FitCodeBlock",
+      "dir": "code-block",
+      "subpath": "./code-block",
+      "styleSubpath": "./code-block/style.css",
+      "conclusion": "破坏替代"
+    },
+    {
+      "oldName": "FMenu",
+      "newName": "FitMenu",
+      "dir": "menu",
+      "subpath": "./menu",
+      "styleSubpath": "./menu/style.css",
+      "conclusion": "破坏替代"
+    },
+    {
+      "oldName": "FTabs",
+      "newName": "FitTabs",
+      "dir": "tabs",
+      "subpath": "./tabs",
+      "styleSubpath": "./tabs/style.css",
+      "conclusion": "破坏替代"
+    },
+    {
+      "oldName": "FTabPane",
+      "newName": "FitTabPane",
+      "dir": "tabs",
+      "subpath": "./tabs",
+      "styleSubpath": "./tabs/style.css",
+      "conclusion": "破坏替代"
+    },
+    {
+      "oldName": "FBreadcrumb",
+      "newName": "FitBreadcrumb",
+      "dir": "breadcrumb",
+      "subpath": "./breadcrumb",
+      "styleSubpath": "./breadcrumb/style.css",
+      "conclusion": "破坏替代"
+    },
+    {
+      "oldName": "FBreadcrumbItem",
+      "newName": "FitBreadcrumbItem",
+      "dir": "breadcrumb",
+      "subpath": "./breadcrumb",
+      "styleSubpath": "./breadcrumb/style.css",
+      "conclusion": "破坏替代"
+    },
+    {
+      "oldName": "FDropdown",
+      "newName": "FitDropdown",
+      "dir": "dropdown",
+      "subpath": "./dropdown",
+      "styleSubpath": "./dropdown/style.css",
+      "conclusion": "破坏替代"
+    },
+    {
+      "oldName": "FDropdownMenu",
+      "newName": "FitDropdownMenu",
+      "dir": "dropdown",
+      "subpath": "./dropdown",
+      "styleSubpath": "./dropdown/style.css",
+      "conclusion": "破坏替代"
+    },
+    {
+      "oldName": "FDropdownItem",
+      "newName": "FitDropdownItem",
+      "dir": "dropdown",
+      "subpath": "./dropdown",
+      "styleSubpath": "./dropdown/style.css",
+      "conclusion": "破坏替代"
+    },
+    {
+      "oldName": "FAlert",
+      "newName": "FitAlert",
+      "dir": "alert",
+      "subpath": "./alert",
+      "styleSubpath": "./alert/style.css",
+      "conclusion": "破坏替代"
+    },
+    {
+      "oldName": "FMessage",
+      "newName": "FitMessage",
+      "dir": "message",
+      "subpath": "./message",
+      "styleSubpath": "./message/style.css",
+      "conclusion": "破坏替代"
+    },
+    {
+      "oldName": "FNotification",
+      "newName": "FitNotification",
+      "dir": "notification",
+      "subpath": "./notification",
+      "styleSubpath": "./notification/style.css",
+      "conclusion": "破坏替代"
+    },
+    {
+      "oldName": "FLoading",
+      "newName": "FitLoading",
+      "dir": "loading",
+      "subpath": "./loading",
+      "styleSubpath": "./loading/style.css",
+      "conclusion": "破坏替代"
+    },
+    {
+      "oldName": "FModal",
+      "newName": "FitDialog",
+      "dir": "dialog",
+      "subpath": "./dialog",
+      "styleSubpath": "./dialog/style.css",
+      "conclusion": "破坏替代"
+    },
+    {
+      "oldName": "FDrawer",
+      "newName": "FitDrawer",
+      "dir": "drawer",
+      "subpath": "./drawer",
+      "styleSubpath": "./drawer/style.css",
+      "conclusion": "破坏替代"
+    },
+    {
+      "oldName": "FPopover",
+      "newName": "FitPopover",
+      "dir": "popover",
+      "subpath": "./popover",
+      "styleSubpath": "./popover/style.css",
+      "conclusion": "破坏替代"
+    },
+    {
+      "oldName": "FToolTip",
+      "newName": "FitTooltip",
+      "dir": "tooltip",
+      "subpath": "./tooltip",
+      "styleSubpath": "./tooltip/style.css",
+      "conclusion": "破坏替代"
+    },
+    {
+      "oldName": "FResult",
+      "newName": "FitResult",
+      "dir": "result",
+      "subpath": "./result",
+      "styleSubpath": "./result/style.css",
+      "conclusion": "破坏替代"
+    }
+  ],
+  "tests": [
+    {
+      "seq": 1,
+      "section": 1,
+      "component": "icon",
+      "oldFile": "icon.test.ts",
+      "oldIndex": 1,
+      "oldName": "renders icon class",
+      "conclusion": "破坏替代",
+      "targets": [
+        {
+          "file": "packages/ui/src/icon/__tests__/icon.test.ts",
+          "name": "icon 对象渲染 svg：默认 size=16、装饰性 aria-hidden、focusable=false"
+        },
+        {
+          "file": "packages/ui/src/icon/__tests__/icon.test.ts",
+          "name": "name 经注册表解析渲染"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "section": 1,
+      "component": "icon",
+      "oldFile": "icon.test.ts",
+      "oldIndex": 2,
+      "oldName": "color prop sets color style",
+      "conclusion": "破坏替代",
+      "targets": [
+        {
+          "file": "tests/e2e/components/gallery.spec.ts",
+          "name": "图标真实渲染：对象/注册表/可访问名称/尺寸"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "section": 1,
+      "component": "icon",
+      "oldFile": "icon.test.ts",
+      "oldIndex": 3,
+      "oldName": "spin prop adds spin class",
+      "conclusion": "破坏替代",
+      "targets": []
+    },
+    {
+      "seq": 4,
+      "section": 2,
+      "component": "button",
+      "oldFile": "button.test.ts",
+      "oldIndex": 1,
+      "oldName": "mount @vue/test-utils",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/button/__tests__/button.test.ts",
+          "name": "渲染原生 button：默认 type=button、neutral/outline/md"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "section": 2,
+      "component": "button",
+      "oldFile": "button.test.ts",
+      "oldIndex": 2,
+      "oldName": "type prop",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/button/__tests__/button.test.ts",
+          "name": "color/variant/size/type 显式属性生效"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "section": 2,
+      "component": "button",
+      "oldFile": "button.test.ts",
+      "oldIndex": 3,
+      "oldName": "disabled prop",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/button/__tests__/button.test.ts",
+          "name": "disabled：原生 disabled、不发出 click"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "section": 2,
+      "component": "button",
+      "oldFile": "button.test.ts",
+      "oldIndex": 4,
+      "oldName": "loading prop",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/button/__tests__/button.test.ts",
+          "name": "loading：aria-disabled/aria-busy、保持可聚焦、拦截 click、渲染 spinner"
+        },
+        {
+          "file": "packages/ui/src/button/__tests__/button.test.ts",
+          "name": "loading 时 spinner 替换 icon 插槽内容"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "section": 2,
+      "component": "button",
+      "oldFile": "button.test.ts",
+      "oldIndex": 5,
+      "oldName": "circle prop",
+      "conclusion": "破坏替代",
+      "targets": []
+    },
+    {
+      "seq": 9,
+      "section": 2,
+      "component": "button",
+      "oldFile": "button.test.ts",
+      "oldIndex": 6,
+      "oldName": "link prop",
+      "conclusion": "破坏替代",
+      "targets": [
+        {
+          "file": "packages/ui/src/button/__tests__/button.test.ts",
+          "name": "color/variant/size/type 显式属性生效"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "section": 2,
+      "component": "button",
+      "oldFile": "button.test.ts",
+      "oldIndex": 7,
+      "oldName": "text prop",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/button/__tests__/button.test.ts",
+          "name": "color/variant/size/type 显式属性生效"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "section": 2,
+      "component": "button",
+      "oldFile": "button.test.ts",
+      "oldIndex": 8,
+      "oldName": "nativeType prop",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/button/__tests__/button.test.ts",
+          "name": "渲染原生 button：默认 type=button、neutral/outline/md"
+        },
+        {
+          "file": "packages/ui/src/button/__tests__/button.test.ts",
+          "name": "color/variant/size/type 显式属性生效"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "section": 2,
+      "component": "button",
+      "oldFile": "button.test.ts",
+      "oldIndex": 9,
+      "oldName": "click event",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/button/__tests__/button.test.ts",
+          "name": "点击发出 click 事件并携带原生事件对象"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "section": 2,
+      "component": "button",
+      "oldFile": "button.test.ts",
+      "oldIndex": 10,
+      "oldName": "disabled click does not emit",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/button/__tests__/button.test.ts",
+          "name": "disabled：原生 disabled、不发出 click"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "section": 2,
+      "component": "button",
+      "oldFile": "button.test.ts",
+      "oldIndex": 11,
+      "oldName": "loading click does not emit",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/button/__tests__/button.test.ts",
+          "name": "loading：aria-disabled/aria-busy、保持可聚焦、拦截 click、渲染 spinner"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "section": 2,
+      "component": "button",
+      "oldFile": "button.test.ts",
+      "oldIndex": 12,
+      "oldName": "size prop",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/button/__tests__/button.test.ts",
+          "name": "color/variant/size/type 显式属性生效"
+        },
+        {
+          "file": "tests/e2e/components/gallery.spec.ts",
+          "name": "尺寸档位与分组继承"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "section": 2,
+      "component": "button",
+      "oldFile": "button.test.ts",
+      "oldIndex": 13,
+      "oldName": "round prop",
+      "conclusion": "破坏替代",
+      "targets": []
+    },
+    {
+      "seq": 17,
+      "section": 2,
+      "component": "button",
+      "oldFile": "button.test.ts",
+      "oldIndex": 14,
+      "oldName": "plain prop",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/button/__tests__/button.test.ts",
+          "name": "渲染原生 button：默认 type=button、neutral/outline/md"
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "section": 3,
+      "component": "divider",
+      "oldFile": "divider.test.ts",
+      "oldIndex": 1,
+      "oldName": "mount with default",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/divider/__tests__/divider.test.ts",
+          "name": "默认渲染 role=separator：horizontal/solid、无文字状态类"
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "section": 3,
+      "component": "divider",
+      "oldFile": "divider.test.ts",
+      "oldIndex": 2,
+      "oldName": "direction",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/divider/__tests__/divider.test.ts",
+          "name": "direction=vertical：类与 aria-orientation=vertical"
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "section": 3,
+      "component": "divider",
+      "oldFile": "divider.test.ts",
+      "oldIndex": 3,
+      "oldName": "content position",
+      "conclusion": "破坏替代",
+      "targets": [
+        {
+          "file": "packages/ui/src/divider/__tests__/divider.test.ts",
+          "name": "文字插槽：is-with-text、内容渲染、contentPosition 类"
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "section": 3,
+      "component": "divider",
+      "oldFile": "divider.test.ts",
+      "oldIndex": 4,
+      "oldName": "border style",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/divider/__tests__/divider.test.ts",
+          "name": "lineStyle dashed/dotted 类切换"
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "section": 3,
+      "component": "divider",
+      "oldFile": "divider.test.ts",
+      "oldIndex": 5,
+      "oldName": "content slot",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/divider/__tests__/divider.test.ts",
+          "name": "文字插槽：is-with-text、内容渲染、contentPosition 类"
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "section": 4,
+      "component": "tag",
+      "oldFile": "tag.test.ts",
+      "oldIndex": 1,
+      "oldName": "mount with default props",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/tag/__tests__/tag.test.ts",
+          "name": "默认渲染：span 根节点、neutral/solid/md、label 文本"
+        }
+      ]
+    },
+    {
+      "seq": 24,
+      "section": 4,
+      "component": "tag",
+      "oldFile": "tag.test.ts",
+      "oldIndex": 2,
+      "oldName": "renders different types",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/tag/__tests__/tag.test.ts",
+          "name": "语义色全集：primary/neutral/success/warning/danger/info 类切换"
+        }
+      ]
+    },
+    {
+      "seq": 25,
+      "section": 4,
+      "component": "tag",
+      "oldFile": "tag.test.ts",
+      "oldIndex": 3,
+      "oldName": "renders different sizes",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/tag/__tests__/tag.test.ts",
+          "name": "尺寸档位 sm/md/lg 类切换"
+        },
+        {
+          "file": "tests/e2e/components/c02.spec.ts",
+          "name": "Tag 尺寸档位高度"
+        }
+      ]
+    },
+    {
+      "seq": 26,
+      "section": 4,
+      "component": "tag",
+      "oldFile": "tag.test.ts",
+      "oldIndex": 4,
+      "oldName": "closable tag emits close event",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/tag/__tests__/tag.test.ts",
+          "name": "closable：原生关闭按钮可访问名称，点击发出 close 且不冒泡 click"
+        },
+        {
+          "file": "tests/e2e/components/c02.spec.ts",
+          "name": "Tag 关闭：close 事件移除标签，disabled 吞掉关闭"
+        }
+      ]
+    },
+    {
+      "seq": 27,
+      "section": 4,
+      "component": "tag",
+      "oldFile": "tag.test.ts",
+      "oldIndex": 5,
+      "oldName": "disabled tag cannot be closed",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/tag/__tests__/tag.test.ts",
+          "name": "disabled：is-disabled 类、关闭按钮原生禁用、close 不发出；click 仍发出（旧行为）"
+        },
+        {
+          "file": "packages/ui/src/tag/__tests__/tag.test.ts",
+          "name": "disabled 守卫：合成 click 直达关闭处理器仍不发出 close"
+        },
+        {
+          "file": "tests/e2e/components/c02.spec.ts",
+          "name": "Tag 关闭：close 事件移除标签，disabled 吞掉关闭"
+        }
+      ]
+    },
+    {
+      "seq": 28,
+      "section": 4,
+      "component": "tag",
+      "oldFile": "tag.test.ts",
+      "oldIndex": 6,
+      "oldName": "round prop adds round class",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/tag/__tests__/tag.test.ts",
+          "name": "round 添加 is-round 类"
+        }
+      ]
+    },
+    {
+      "seq": 29,
+      "section": 4,
+      "component": "tag",
+      "oldFile": "tag.test.ts",
+      "oldIndex": 7,
+      "oldName": "click event",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/tag/__tests__/tag.test.ts",
+          "name": "click 事件携带原生 MouseEvent"
+        },
+        {
+          "file": "tests/e2e/components/c02.spec.ts",
+          "name": "Tag 根节点 click 事件计数"
+        }
+      ]
+    },
+    {
+      "seq": 30,
+      "section": 4,
+      "component": "tag",
+      "oldFile": "tag.test.ts",
+      "oldIndex": 8,
+      "oldName": "hit prop adds hit class",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/tag/__tests__/tag.test.ts",
+          "name": "hit 添加 is-hit 类（高亮边框）"
+        }
+      ]
+    },
+    {
+      "seq": 31,
+      "section": 4,
+      "component": "tag",
+      "oldFile": "tag.test.ts",
+      "oldIndex": 9,
+      "oldName": "color prop sets custom color",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/tag/__tests__/tag.test.ts",
+          "name": "customColor 设置自定义背景与边框色"
+        }
+      ]
+    },
+    {
+      "seq": 32,
+      "section": 4,
+      "component": "tag",
+      "oldFile": "tag.test.ts",
+      "oldIndex": 10,
+      "oldName": "renders with slot content",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/tag/__tests__/tag.test.ts",
+          "name": "default 插槽覆盖 label；icon 插槽装饰性渲染"
+        }
+      ]
+    },
+    {
+      "seq": 33,
+      "section": 5,
+      "component": "badge",
+      "oldFile": "badge.test.ts",
+      "oldIndex": 1,
+      "oldName": "mount with default",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/badge/__tests__/badge.test.ts",
+          "name": "独立模式：默认 danger 色，数值内容 role=status 可读"
+        }
+      ]
+    },
+    {
+      "seq": 34,
+      "section": 5,
+      "component": "badge",
+      "oldFile": "badge.test.ts",
+      "oldIndex": 2,
+      "oldName": "value display",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/badge/__tests__/badge.test.ts",
+          "name": "独立模式：默认 danger 色，数值内容 role=status 可读"
+        },
+        {
+          "file": "packages/ui/src/badge/__tests__/badge.test.ts",
+          "name": "数值响应式更新"
+        }
+      ]
+    },
+    {
+      "seq": 35,
+      "section": 5,
+      "component": "badge",
+      "oldFile": "badge.test.ts",
+      "oldIndex": 3,
+      "oldName": "max value",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/badge/__tests__/badge.test.ts",
+          "name": "max 溢出：默认 99，超过显示 99+；自定义 max 生效"
+        },
+        {
+          "file": "tests/e2e/components/c02.spec.ts",
+          "name": "Badge 数值溢出：max 生效（99+ / 10+）"
+        }
+      ]
+    },
+    {
+      "seq": 36,
+      "section": 5,
+      "component": "badge",
+      "oldFile": "badge.test.ts",
+      "oldIndex": 4,
+      "oldName": "dot mode",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/badge/__tests__/badge.test.ts",
+          "name": "isDot：小红点无文本、装饰性 aria-hidden"
+        },
+        {
+          "file": "tests/e2e/components/c02.spec.ts",
+          "name": "Badge 小红点为装饰语义"
+        }
+      ]
+    },
+    {
+      "seq": 37,
+      "section": 5,
+      "component": "badge",
+      "oldFile": "badge.test.ts",
+      "oldIndex": 5,
+      "oldName": "hidden state",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/badge/__tests__/badge.test.ts",
+          "name": "hidden：不渲染徽标内容"
+        }
+      ]
+    },
+    {
+      "seq": 38,
+      "section": 5,
+      "component": "badge",
+      "oldFile": "badge.test.ts",
+      "oldIndex": 6,
+      "oldName": "type variants",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/badge/__tests__/badge.test.ts",
+          "name": "语义色全集类切换"
+        }
+      ]
+    },
+    {
+      "seq": 39,
+      "section": 5,
+      "component": "badge",
+      "oldFile": "badge.test.ts",
+      "oldIndex": 7,
+      "oldName": "click event",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/badge/__tests__/badge.test.ts",
+          "name": "click 事件携带原生 MouseEvent"
+        }
+      ]
+    },
+    {
+      "seq": 40,
+      "section": 5,
+      "component": "badge",
+      "oldFile": "badge.test.ts",
+      "oldIndex": 8,
+      "oldName": "slot content",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/badge/__tests__/badge.test.ts",
+          "name": "包裹模式：default 插槽内容渲染，徽标 is-fixed 定位"
+        }
+      ]
+    },
+    {
+      "seq": 41,
+      "section": 6,
+      "component": "avatar",
+      "oldFile": "avatar.test.ts",
+      "oldIndex": 1,
+      "oldName": "mount with default",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/avatar/__tests__/avatar.test.ts",
+          "name": "默认渲染：span 根节点、circle/md，default 插槽兜底"
+        }
+      ]
+    },
+    {
+      "seq": 42,
+      "section": 6,
+      "component": "avatar",
+      "oldFile": "avatar.test.ts",
+      "oldIndex": 2,
+      "oldName": "size classes",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/avatar/__tests__/avatar.test.ts",
+          "name": "预设尺寸档位 sm/lg 类切换（数字 size 不加档位类）"
+        }
+      ]
+    },
+    {
+      "seq": 43,
+      "section": 6,
+      "component": "avatar",
+      "oldFile": "avatar.test.ts",
+      "oldIndex": 3,
+      "oldName": "custom size",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/avatar/__tests__/avatar.test.ts",
+          "name": "数字 size：width/height 像素值，fontSize 为一半"
+        }
+      ]
+    },
+    {
+      "seq": 44,
+      "section": 6,
+      "component": "avatar",
+      "oldFile": "avatar.test.ts",
+      "oldIndex": 4,
+      "oldName": "shape variants",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/avatar/__tests__/avatar.test.ts",
+          "name": "默认渲染：span 根节点、circle/md，default 插槽兜底"
+        },
+        {
+          "file": "packages/ui/src/avatar/__tests__/avatar.test.ts",
+          "name": "shape square 类切换"
+        }
+      ]
+    },
+    {
+      "seq": 45,
+      "section": 6,
+      "component": "avatar",
+      "oldFile": "avatar.test.ts",
+      "oldIndex": 5,
+      "oldName": "image source",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/avatar/__tests__/avatar.test.ts",
+          "name": "src 渲染 img：alt 默认空串（装饰性）、object-fit 默认 cover"
+        },
+        {
+          "file": "packages/ui/src/avatar/__tests__/avatar.test.ts",
+          "name": "srcSet/alt/fit 透传"
+        }
+      ]
+    },
+    {
+      "seq": 46,
+      "section": 6,
+      "component": "avatar",
+      "oldFile": "avatar.test.ts",
+      "oldIndex": 6,
+      "oldName": "icon",
+      "conclusion": "破坏替代",
+      "targets": [
+        {
+          "file": "packages/ui/src/avatar/__tests__/avatar.test.ts",
+          "name": "icon 直接渲染（无 src）"
+        },
+        {
+          "file": "packages/ui/src/avatar/__tests__/avatar.test.ts",
+          "name": "加载失败回退到 icon（复用 FitIcon 渲染 svg）"
+        }
+      ]
+    },
+    {
+      "seq": 47,
+      "section": 6,
+      "component": "avatar",
+      "oldFile": "avatar.test.ts",
+      "oldIndex": 7,
+      "oldName": "text",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/avatar/__tests__/avatar.test.ts",
+          "name": "text 回退渲染文字"
+        }
+      ]
+    },
+    {
+      "seq": 48,
+      "section": 6,
+      "component": "avatar",
+      "oldFile": "avatar.test.ts",
+      "oldIndex": 8,
+      "oldName": "fit mode",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/avatar/__tests__/avatar.test.ts",
+          "name": "srcSet/alt/fit 透传"
+        }
+      ]
+    },
+    {
+      "seq": 49,
+      "section": 6,
+      "component": "avatar",
+      "oldFile": "avatar.test.ts",
+      "oldIndex": 9,
+      "oldName": "error event",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/avatar/__tests__/avatar.test.ts",
+          "name": "加载失败：发出 error 并回退到 text"
+        },
+        {
+          "file": "packages/ui/src/avatar/__tests__/avatar.test.ts",
+          "name": "加载失败回退到 icon（复用 FitIcon 渲染 svg）"
+        },
+        {
+          "file": "tests/e2e/components/c02.spec.ts",
+          "name": "Avatar 加载失败回退链：文字 / 图标"
+        }
+      ]
+    },
+    {
+      "seq": 50,
+      "section": 6,
+      "component": "avatar",
+      "oldFile": "avatar.test.ts",
+      "oldIndex": 10,
+      "oldName": "click event",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/avatar/__tests__/avatar.test.ts",
+          "name": "click 事件携带原生 MouseEvent"
+        }
+      ]
+    },
+    {
+      "seq": 51,
+      "section": 6,
+      "component": "avatar",
+      "oldFile": "avatar.test.ts",
+      "oldIndex": 11,
+      "oldName": "default slot",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/avatar/__tests__/avatar.test.ts",
+          "name": "默认渲染：span 根节点、circle/md，default 插槽兜底"
+        },
+        {
+          "file": "packages/ui/src/avatar/__tests__/avatar.test.ts",
+          "name": "回退链优先级：src > icon > text > default 插槽"
+        }
+      ]
+    },
+    {
+      "seq": 52,
+      "section": 7,
+      "component": "progress",
+      "oldFile": "progress.test.ts",
+      "oldIndex": 1,
+      "oldName": "mount with default",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/progress/__tests__/progress.test.ts",
+          "name": "默认线形：progressbar 语义、0% 宽度与文本"
+        }
+      ]
+    },
+    {
+      "seq": 53,
+      "section": 7,
+      "component": "progress",
+      "oldFile": "progress.test.ts",
+      "oldIndex": 2,
+      "oldName": "percentage display",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/progress/__tests__/progress.test.ts",
+          "name": "percentage 更新：宽度、aria-valuenow、文本联动"
+        },
+        {
+          "file": "tests/e2e/components/c02.spec.ts",
+          "name": "Progress 更新与 0-100 clamp"
+        }
+      ]
+    },
+    {
+      "seq": 54,
+      "section": 7,
+      "component": "progress",
+      "oldFile": "progress.test.ts",
+      "oldIndex": 3,
+      "oldName": "type variants",
+      "conclusion": "破坏替代",
+      "targets": [
+        {
+          "file": "packages/ui/src/progress/__tests__/progress.test.ts",
+          "name": "环形：svg viewBox、宽度、dashoffset 按周长比例"
+        },
+        {
+          "file": "packages/ui/src/progress/__tests__/progress.test.ts",
+          "name": "仪表盘：270° 弧，dashoffset 按 0.75 周长比例"
+        }
+      ]
+    },
+    {
+      "seq": 55,
+      "section": 7,
+      "component": "progress",
+      "oldFile": "progress.test.ts",
+      "oldIndex": 4,
+      "oldName": "status variants",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/progress/__tests__/progress.test.ts",
+          "name": "status 类切换：success/warning/exception"
+        }
+      ]
+    },
+    {
+      "seq": 56,
+      "section": 7,
+      "component": "progress",
+      "oldFile": "progress.test.ts",
+      "oldIndex": 5,
+      "oldName": "stroke width",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/progress/__tests__/progress.test.ts",
+          "name": "环形：svg viewBox、宽度、dashoffset 按周长比例"
+        }
+      ]
+    },
+    {
+      "seq": 57,
+      "section": 7,
+      "component": "progress",
+      "oldFile": "progress.test.ts",
+      "oldIndex": 6,
+      "oldName": "text inside",
+      "conclusion": "破坏替代",
+      "targets": [
+        {
+          "file": "packages/ui/src/progress/__tests__/progress.test.ts",
+          "name": "textInside：文本置于进度条内部"
+        }
+      ]
+    },
+    {
+      "seq": 58,
+      "section": 7,
+      "component": "progress",
+      "oldFile": "progress.test.ts",
+      "oldIndex": 7,
+      "oldName": "show text",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/progress/__tests__/progress.test.ts",
+          "name": "showText=false 隐藏文本"
+        }
+      ]
+    },
+    {
+      "seq": 59,
+      "section": 7,
+      "component": "progress",
+      "oldFile": "progress.test.ts",
+      "oldIndex": 8,
+      "oldName": "custom color",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/progress/__tests__/progress.test.ts",
+          "name": "color 字符串设置进度条颜色"
+        }
+      ]
+    },
+    {
+      "seq": 60,
+      "section": 7,
+      "component": "progress",
+      "oldFile": "progress.test.ts",
+      "oldIndex": 9,
+      "oldName": "gradient colors",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/progress/__tests__/progress.test.ts",
+          "name": "color 数组按百分比取段"
+        }
+      ]
+    },
+    {
+      "seq": 61,
+      "section": 7,
+      "component": "progress",
+      "oldFile": "progress.test.ts",
+      "oldIndex": 10,
+      "oldName": "custom background color",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/progress/__tests__/progress.test.ts",
+          "name": "backgroundColor 设置轨道色（线形 outer / 环形 track）"
+        }
+      ]
+    },
+    {
+      "seq": 62,
+      "section": 7,
+      "component": "progress",
+      "oldFile": "progress.test.ts",
+      "oldIndex": 11,
+      "oldName": "circle width",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/progress/__tests__/progress.test.ts",
+          "name": "环形：svg viewBox、宽度、dashoffset 按周长比例"
+        }
+      ]
+    },
+    {
+      "seq": 63,
+      "section": 7,
+      "component": "progress",
+      "oldFile": "progress.test.ts",
+      "oldIndex": 12,
+      "oldName": "default slot",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/progress/__tests__/progress.test.ts",
+          "name": "default 插槽覆盖显示文本"
+        }
+      ]
+    },
+    {
+      "seq": 64,
+      "section": 7,
+      "component": "progress",
+      "oldFile": "progress.test.ts",
+      "oldIndex": 13,
+      "oldName": "click event",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/progress/__tests__/progress.test.ts",
+          "name": "click 事件携带原生 MouseEvent"
+        }
+      ]
+    },
+    {
+      "seq": 65,
+      "section": 8,
+      "component": "card",
+      "oldFile": "card.test.ts",
+      "oldIndex": 1,
+      "oldName": "mount with default",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/card/__tests__/card.test.ts",
+          "name": "默认渲染：fit-card 根节点与 always 阴影修饰类"
+        }
+      ]
+    },
+    {
+      "seq": 66,
+      "section": 8,
+      "component": "card",
+      "oldFile": "card.test.ts",
+      "oldIndex": 2,
+      "oldName": "header slot",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/card/__tests__/card.test.ts",
+          "name": "header 属性渲染标题文本"
+        },
+        {
+          "file": "packages/ui/src/card/__tests__/card.test.ts",
+          "name": "header 插槽覆盖 header 属性；extra 插槽渲染额外操作区"
+        }
+      ]
+    },
+    {
+      "seq": 67,
+      "section": 8,
+      "component": "card",
+      "oldFile": "card.test.ts",
+      "oldIndex": 3,
+      "oldName": "body content",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/card/__tests__/card.test.ts",
+          "name": "默认插槽内容渲染在 body 内"
+        }
+      ]
+    },
+    {
+      "seq": 68,
+      "section": 8,
+      "component": "card",
+      "oldFile": "card.test.ts",
+      "oldIndex": 4,
+      "oldName": "shadow variants",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/card/__tests__/card.test.ts",
+          "name": "shadow 变体：hover / never 修饰类"
+        }
+      ]
+    },
+    {
+      "seq": 69,
+      "section": 8,
+      "component": "card",
+      "oldFile": "card.test.ts",
+      "oldIndex": 5,
+      "oldName": "body style and class",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/card/__tests__/card.test.ts",
+          "name": "bodyStyle / bodyClass 透传到 body"
+        }
+      ]
+    },
+    {
+      "seq": 70,
+      "section": 8,
+      "component": "card",
+      "oldFile": "card.test.ts",
+      "oldIndex": 6,
+      "oldName": "click event",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/card/__tests__/card.test.ts",
+          "name": "点击发出 click 事件并携带原生事件对象"
+        }
+      ]
+    },
+    {
+      "seq": 71,
+      "section": 9,
+      "component": "empty",
+      "oldFile": "empty.test.ts",
+      "oldIndex": 1,
+      "oldName": "mount with default",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/empty/__tests__/empty.test.ts",
+          "name": "默认渲染：fit-empty 根节点与默认描述文案"
+        }
+      ]
+    },
+    {
+      "seq": 72,
+      "section": 9,
+      "component": "empty",
+      "oldFile": "empty.test.ts",
+      "oldIndex": 2,
+      "oldName": "custom description",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/empty/__tests__/empty.test.ts",
+          "name": "description 属性自定义描述"
+        }
+      ]
+    },
+    {
+      "seq": 73,
+      "section": 9,
+      "component": "empty",
+      "oldFile": "empty.test.ts",
+      "oldIndex": 3,
+      "oldName": "custom image",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/empty/__tests__/empty.test.ts",
+          "name": "image 属性渲染 img 并携带 src"
+        }
+      ]
+    },
+    {
+      "seq": 74,
+      "section": 9,
+      "component": "empty",
+      "oldFile": "empty.test.ts",
+      "oldIndex": 4,
+      "oldName": "image slot",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/empty/__tests__/empty.test.ts",
+          "name": "image 插槽替换默认插图"
+        }
+      ]
+    },
+    {
+      "seq": 75,
+      "section": 9,
+      "component": "empty",
+      "oldFile": "empty.test.ts",
+      "oldIndex": 5,
+      "oldName": "description slot",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/empty/__tests__/empty.test.ts",
+          "name": "description 插槽替换默认描述"
+        }
+      ]
+    },
+    {
+      "seq": 76,
+      "section": 9,
+      "component": "empty",
+      "oldFile": "empty.test.ts",
+      "oldIndex": 6,
+      "oldName": "default slot",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/empty/__tests__/empty.test.ts",
+          "name": "default 插槽渲染操作区，缺省不出现"
+        }
+      ]
+    },
+    {
+      "seq": 77,
+      "section": 9,
+      "component": "empty",
+      "oldFile": "empty.test.ts",
+      "oldIndex": 7,
+      "oldName": "click event",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/empty/__tests__/empty.test.ts",
+          "name": "点击发出 click 事件并携带原生事件对象"
+        }
+      ]
+    },
+    {
+      "seq": 78,
+      "section": 10,
+      "component": "skeleton",
+      "oldFile": "skeleton.test.ts",
+      "oldIndex": 1,
+      "oldName": "mount with default",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/skeleton/__tests__/skeleton.test.ts",
+          "name": "默认渲染：loading=true 显示骨架，text 修饰类"
+        }
+      ]
+    },
+    {
+      "seq": 79,
+      "section": 10,
+      "component": "skeleton",
+      "oldFile": "skeleton.test.ts",
+      "oldIndex": 2,
+      "oldName": "loading prop",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/skeleton/__tests__/skeleton.test.ts",
+          "name": "loading=false 且无默认插槽时不渲染骨架"
+        }
+      ]
+    },
+    {
+      "seq": 80,
+      "section": 10,
+      "component": "skeleton",
+      "oldFile": "skeleton.test.ts",
+      "oldIndex": 3,
+      "oldName": "type variants",
+      "conclusion": "破坏替代",
+      "targets": [
+        {
+          "file": "packages/ui/src/skeleton/__tests__/skeleton.test.ts",
+          "name": "type 变体：image / custom 修饰类"
+        }
+      ]
+    },
+    {
+      "seq": 81,
+      "section": 10,
+      "component": "skeleton",
+      "oldFile": "skeleton.test.ts",
+      "oldIndex": 4,
+      "oldName": "rows prop",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/skeleton/__tests__/skeleton.test.ts",
+          "name": "rows 属性控制段落行数"
+        }
+      ]
+    },
+    {
+      "seq": 82,
+      "section": 10,
+      "component": "skeleton",
+      "oldFile": "skeleton.test.ts",
+      "oldIndex": 5,
+      "oldName": "animated prop",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/skeleton/__tests__/skeleton.test.ts",
+          "name": "animated 开关控制动画修饰类"
+        }
+      ]
+    },
+    {
+      "seq": 83,
+      "section": 10,
+      "component": "skeleton",
+      "oldFile": "skeleton.test.ts",
+      "oldIndex": 6,
+      "oldName": "avatar prop",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/skeleton/__tests__/skeleton.test.ts",
+          "name": "avatar 属性在 image 形态下渲染头像占位"
+        }
+      ]
+    },
+    {
+      "seq": 84,
+      "section": 10,
+      "component": "skeleton",
+      "oldFile": "skeleton.test.ts",
+      "oldIndex": 7,
+      "oldName": "title and paragraph props",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/skeleton/__tests__/skeleton.test.ts",
+          "name": "title=false 且 paragraph=false 时不渲染标题与段落"
+        }
+      ]
+    },
+    {
+      "seq": 85,
+      "section": 10,
+      "component": "skeleton",
+      "oldFile": "skeleton.test.ts",
+      "oldIndex": 8,
+      "oldName": "active prop",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/skeleton/__tests__/skeleton.test.ts",
+          "name": "active 开关控制 is-active 状态类"
+        }
+      ]
+    },
+    {
+      "seq": 86,
+      "section": 10,
+      "component": "skeleton",
+      "oldFile": "skeleton.test.ts",
+      "oldIndex": 9,
+      "oldName": "default slot",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/skeleton/__tests__/skeleton.test.ts",
+          "name": "loading=false 时默认插槽内容包裹在 fit-skeleton 容器内"
+        }
+      ]
+    },
+    {
+      "seq": 87,
+      "section": 10,
+      "component": "skeleton",
+      "oldFile": "skeleton.test.ts",
+      "oldIndex": 10,
+      "oldName": "template slot",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/skeleton/__tests__/skeleton.test.ts",
+          "name": "template 插槽替换默认骨架形态"
+        }
+      ]
+    },
+    {
+      "seq": 88,
+      "section": 10,
+      "component": "skeleton",
+      "oldFile": "skeleton.test.ts",
+      "oldIndex": 11,
+      "oldName": "click event",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/skeleton/__tests__/skeleton.test.ts",
+          "name": "点击发出 click 事件并携带原生事件对象"
+        }
+      ]
+    },
+    {
+      "seq": 89,
+      "section": 11,
+      "component": "result",
+      "oldFile": "result.test.ts",
+      "oldIndex": 1,
+      "oldName": "mount with default",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/result/__tests__/result.test.ts",
+          "name": "默认渲染：fit-result 根节点与 info 状态修饰类"
+        }
+      ]
+    },
+    {
+      "seq": 90,
+      "section": 11,
+      "component": "result",
+      "oldFile": "result.test.ts",
+      "oldIndex": 2,
+      "oldName": "status variants",
+      "conclusion": "破坏替代",
+      "targets": [
+        {
+          "file": "packages/ui/src/result/__tests__/result.test.ts",
+          "name": "status 变体：success / danger（旧 error 破坏性更名为 danger）"
+        },
+        {
+          "file": "packages/ui/src/result/__tests__/result.test.ts",
+          "name": "status 变体：warning / info 修饰类"
+        }
+      ]
+    },
+    {
+      "seq": 91,
+      "section": 11,
+      "component": "result",
+      "oldFile": "result.test.ts",
+      "oldIndex": 3,
+      "oldName": "title and subtitle",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/result/__tests__/result.test.ts",
+          "name": "title / subTitle 属性渲染标题与副标题"
+        }
+      ]
+    },
+    {
+      "seq": 92,
+      "section": 11,
+      "component": "result",
+      "oldFile": "result.test.ts",
+      "oldIndex": 4,
+      "oldName": "custom icon",
+      "conclusion": "破坏替代",
+      "targets": [
+        {
+          "file": "packages/ui/src/result/__tests__/result.test.ts",
+          "name": "icon 属性接收 FitIconData 对象（旧字符串名破坏性变更的替代用法）"
+        }
+      ]
+    },
+    {
+      "seq": 93,
+      "section": 11,
+      "component": "result",
+      "oldFile": "result.test.ts",
+      "oldIndex": 5,
+      "oldName": "icon slot",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/result/__tests__/result.test.ts",
+          "name": "icon 插槽替换状态图标"
+        }
+      ]
+    },
+    {
+      "seq": 94,
+      "section": 11,
+      "component": "result",
+      "oldFile": "result.test.ts",
+      "oldIndex": 6,
+      "oldName": "title slot",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/result/__tests__/result.test.ts",
+          "name": "title 插槽替换标题文本"
+        }
+      ]
+    },
+    {
+      "seq": 95,
+      "section": 11,
+      "component": "result",
+      "oldFile": "result.test.ts",
+      "oldIndex": 7,
+      "oldName": "subTitle slot",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/result/__tests__/result.test.ts",
+          "name": "subTitle 插槽替换副标题文本"
+        }
+      ]
+    },
+    {
+      "seq": 96,
+      "section": 11,
+      "component": "result",
+      "oldFile": "result.test.ts",
+      "oldIndex": 8,
+      "oldName": "extra slot",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/result/__tests__/result.test.ts",
+          "name": "extra 插槽渲染操作区，缺省不出现"
+        }
+      ]
+    },
+    {
+      "seq": 97,
+      "section": 11,
+      "component": "result",
+      "oldFile": "result.test.ts",
+      "oldIndex": 9,
+      "oldName": "default slot",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/result/__tests__/result.test.ts",
+          "name": "default 插槽渲染主要内容区，缺省不出现"
+        }
+      ]
+    },
+    {
+      "seq": 98,
+      "section": 11,
+      "component": "result",
+      "oldFile": "result.test.ts",
+      "oldIndex": 10,
+      "oldName": "click event",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/result/__tests__/result.test.ts",
+          "name": "点击发出 click 事件并携带原生事件对象"
+        }
+      ]
+    },
+    {
+      "seq": 99,
+      "section": 12,
+      "component": "checkbox",
+      "oldFile": "checkbox.test.ts",
+      "oldIndex": 1,
+      "oldName": "should render correctly",
+      "conclusion": "破坏替代",
+      "targets": [
+        {
+          "file": "packages/ui/src/checkbox/__tests__/checkbox.test.ts",
+          "name": "默认渲染：label 根 + 视觉隐藏原生 input + md 尺寸"
+        }
+      ]
+    },
+    {
+      "seq": 100,
+      "section": 12,
+      "component": "checkbox",
+      "oldFile": "checkbox.test.ts",
+      "oldIndex": 2,
+      "oldName": "should render with label slot",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/checkbox/__tests__/checkbox.test.ts",
+          "name": "label 属性与默认插槽渲染标签文本（插槽优先）"
+        }
+      ]
+    },
+    {
+      "seq": 101,
+      "section": 12,
+      "component": "checkbox",
+      "oldFile": "checkbox.test.ts",
+      "oldIndex": 3,
+      "oldName": "should be disabled when disabled prop is true",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/checkbox/__tests__/checkbox.test.ts",
+          "name": "disabled：is-disabled、aria-disabled、原生 disabled"
+        }
+      ]
+    },
+    {
+      "seq": 102,
+      "section": 12,
+      "component": "checkbox",
+      "oldFile": "checkbox.test.ts",
+      "oldIndex": 4,
+      "oldName": "should emit update:modelValue event when clicked",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/checkbox/__tests__/checkbox.test.ts",
+          "name": "点击发出 update:modelValue 与 change（受控回流后视觉同步）"
+        }
+      ]
+    },
+    {
+      "seq": 103,
+      "section": 12,
+      "component": "checkbox",
+      "oldFile": "checkbox.test.ts",
+      "oldIndex": 5,
+      "oldName": "should not emit event when disabled",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/checkbox/__tests__/checkbox.test.ts",
+          "name": "disabled 点击不发出事件"
+        }
+      ]
+    },
+    {
+      "seq": 104,
+      "section": 12,
+      "component": "checkbox",
+      "oldFile": "checkbox.test.ts",
+      "oldIndex": 6,
+      "oldName": "should respond to keyboard events",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/checkbox/__tests__/checkbox.test.ts",
+          "name": "Enter 键切换（原生 checkbox 不响应 Enter，组件补齐）"
+        },
+        {
+          "file": "tests/e2e/components/c04.spec.ts",
+          "name": "Checkbox：点击/Space/Enter 切换与 v-model 同步"
+        }
+      ]
+    },
+    {
+      "seq": 105,
+      "section": 12,
+      "component": "checkbox",
+      "oldFile": "checkbox.test.ts",
+      "oldIndex": 7,
+      "oldName": "should have correct aria attributes",
+      "conclusion": "破坏替代",
+      "targets": [
+        {
+          "file": "packages/ui/src/checkbox/__tests__/checkbox.test.ts",
+          "name": "原生语义：input type=checkbox 承载选中态（Space 由原生 click 冒泡）"
+        }
+      ]
+    },
+    {
+      "seq": 106,
+      "section": 12,
+      "component": "checkbox",
+      "oldFile": "checkbox.test.ts",
+      "oldIndex": 8,
+      "oldName": "should support indeterminate",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/checkbox/__tests__/checkbox.test.ts",
+          "name": "indeterminate：is-indeterminate、原生 indeterminate、aria-checked=mixed"
+        }
+      ]
+    },
+    {
+      "seq": 107,
+      "section": 12,
+      "component": "checkbox",
+      "oldFile": "checkbox.test.ts",
+      "oldIndex": 9,
+      "oldName": "should support border prop",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/checkbox/__tests__/checkbox.test.ts",
+          "name": "border：is-bordered 状态类"
+        }
+      ]
+    },
+    {
+      "seq": 108,
+      "section": 13,
+      "component": "radio",
+      "oldFile": "radio.test.ts",
+      "oldIndex": 1,
+      "oldName": "should render correctly",
+      "conclusion": "破坏替代",
+      "targets": [
+        {
+          "file": "packages/ui/src/radio/__tests__/radio.test.ts",
+          "name": "默认渲染：label 根 + 视觉隐藏原生 radio + md 尺寸"
+        }
+      ]
+    },
+    {
+      "seq": 109,
+      "section": 13,
+      "component": "radio",
+      "oldFile": "radio.test.ts",
+      "oldIndex": 2,
+      "oldName": "should render with label slot",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/radio/__tests__/radio.test.ts",
+          "name": "label 属性与默认插槽渲染标签文本（插槽优先）"
+        }
+      ]
+    },
+    {
+      "seq": 110,
+      "section": 13,
+      "component": "radio",
+      "oldFile": "radio.test.ts",
+      "oldIndex": 3,
+      "oldName": "should be disabled when disabled prop is true",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/radio/__tests__/radio.test.ts",
+          "name": "disabled：is-disabled、aria-disabled、原生 disabled"
+        }
+      ]
+    },
+    {
+      "seq": 111,
+      "section": 13,
+      "component": "radio",
+      "oldFile": "radio.test.ts",
+      "oldIndex": 4,
+      "oldName": "should emit update:modelValue event when clicked",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/radio/__tests__/radio.test.ts",
+          "name": "点击发出 update:modelValue 与 change（值为选项 value）"
+        }
+      ]
+    },
+    {
+      "seq": 112,
+      "section": 13,
+      "component": "radio",
+      "oldFile": "radio.test.ts",
+      "oldIndex": 5,
+      "oldName": "should not emit event when disabled",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/radio/__tests__/radio.test.ts",
+          "name": "disabled 点击不发出事件"
+        }
+      ]
+    },
+    {
+      "seq": 113,
+      "section": 13,
+      "component": "radio",
+      "oldFile": "radio.test.ts",
+      "oldIndex": 6,
+      "oldName": "should show as checked when value matches modelValue",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/radio/__tests__/radio.test.ts",
+          "name": "value === modelValue 时选中（is-checked + 原生 checked）"
+        }
+      ]
+    },
+    {
+      "seq": 114,
+      "section": 13,
+      "component": "radio",
+      "oldFile": "radio.test.ts",
+      "oldIndex": 7,
+      "oldName": "should have correct aria attributes",
+      "conclusion": "破坏替代",
+      "targets": [
+        {
+          "file": "packages/ui/src/radio/__tests__/radio.test.ts",
+          "name": "原生语义：input type=radio 承载选中态；已选中再点击不发出事件"
+        },
+        {
+          "file": "tests/e2e/components/c04.spec.ts",
+          "name": "Radio：点击互斥与同名组方向键切换"
+        }
+      ]
+    },
+    {
+      "seq": 115,
+      "section": 14,
+      "component": "switch",
+      "oldFile": "switch.test.ts",
+      "oldIndex": 1,
+      "oldName": "should render correctly",
+      "conclusion": "破坏替代",
+      "targets": [
+        {
+          "file": "packages/ui/src/switch/__tests__/switch.test.ts",
+          "name": "默认渲染：button role=switch、aria-checked=false、md 尺寸"
+        }
+      ]
+    },
+    {
+      "seq": 116,
+      "section": 14,
+      "component": "switch",
+      "oldFile": "switch.test.ts",
+      "oldIndex": 2,
+      "oldName": "should render with activeText/inactiveText",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/switch/__tests__/switch.test.ts",
+          "name": "activeText/inactiveText 渲染当前态文本"
+        }
+      ]
+    },
+    {
+      "seq": 117,
+      "section": 14,
+      "component": "switch",
+      "oldFile": "switch.test.ts",
+      "oldIndex": 3,
+      "oldName": "should be disabled when disabled prop is true",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/switch/__tests__/switch.test.ts",
+          "name": "disabled：is-disabled、aria-disabled、原生 disabled"
+        }
+      ]
+    },
+    {
+      "seq": 118,
+      "section": 14,
+      "component": "switch",
+      "oldFile": "switch.test.ts",
+      "oldIndex": 4,
+      "oldName": "should emit update:modelValue event when clicked",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/switch/__tests__/switch.test.ts",
+          "name": "点击发出 update:modelValue 与 change（受控回流后 aria-checked 同步）"
+        }
+      ]
+    },
+    {
+      "seq": 119,
+      "section": 14,
+      "component": "switch",
+      "oldFile": "switch.test.ts",
+      "oldIndex": 5,
+      "oldName": "should not emit event when disabled",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/switch/__tests__/switch.test.ts",
+          "name": "disabled 点击不发出事件"
+        }
+      ]
+    },
+    {
+      "seq": 120,
+      "section": 14,
+      "component": "switch",
+      "oldFile": "switch.test.ts",
+      "oldIndex": 6,
+      "oldName": "should respond to keyboard events",
+      "conclusion": "破坏替代",
+      "targets": [
+        {
+          "file": "packages/ui/src/switch/__tests__/switch.test.ts",
+          "name": "键盘语义：原生 button 承载 Space/Enter 激活（真实按键由浏览器测试覆盖）"
+        },
+        {
+          "file": "tests/e2e/components/c04.spec.ts",
+          "name": "Switch：点击/Space/Enter 切换与 role=switch"
+        }
+      ]
+    },
+    {
+      "seq": 121,
+      "section": 14,
+      "component": "switch",
+      "oldFile": "switch.test.ts",
+      "oldIndex": 7,
+      "oldName": "should have correct aria attributes",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/switch/__tests__/switch.test.ts",
+          "name": "默认渲染：button role=switch、aria-checked=false、md 尺寸"
+        },
+        {
+          "file": "packages/ui/src/switch/__tests__/switch.test.ts",
+          "name": "modelValue=true 时 aria-checked=true"
+        }
+      ]
+    },
+    {
+      "seq": 122,
+      "section": 14,
+      "component": "switch",
+      "oldFile": "switch.test.ts",
+      "oldIndex": 8,
+      "oldName": "should show loading state",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/switch/__tests__/switch.test.ts",
+          "name": "loading：is-loading、aria-busy/aria-disabled、spinner、保持可聚焦、拦截点击"
+        }
+      ]
+    },
+    {
+      "seq": 123,
+      "section": 14,
+      "component": "switch",
+      "oldFile": "switch.test.ts",
+      "oldIndex": 9,
+      "oldName": "should support custom activeValue/inactiveValue",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/switch/__tests__/switch.test.ts",
+          "name": "activeValue/inactiveValue 自定义值"
+        }
+      ]
+    },
+    {
+      "seq": 124,
+      "section": 15,
+      "component": "form",
+      "oldFile": "form.test.ts",
+      "oldIndex": 1,
+      "oldName": "mount with default",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/form/__tests__/form.test.ts",
+          "name": "默认渲染：form 元素 + novalidate + right 标签位"
+        }
+      ]
+    },
+    {
+      "seq": 125,
+      "section": 15,
+      "component": "form",
+      "oldFile": "form.test.ts",
+      "oldIndex": 2,
+      "oldName": "label position",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/form/__tests__/form.test.ts",
+          "name": "labelPosition：left/top 状态类"
+        }
+      ]
+    },
+    {
+      "seq": 126,
+      "section": 15,
+      "component": "form",
+      "oldFile": "form.test.ts",
+      "oldIndex": 3,
+      "oldName": "inline mode",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/form/__tests__/form.test.ts",
+          "name": "inline/disabled 状态类"
+        }
+      ]
+    },
+    {
+      "seq": 127,
+      "section": 15,
+      "component": "form",
+      "oldFile": "form.test.ts",
+      "oldIndex": 4,
+      "oldName": "disabled state",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/form/__tests__/form.test.ts",
+          "name": "inline/disabled 状态类"
+        }
+      ]
+    },
+    {
+      "seq": 128,
+      "section": 15,
+      "component": "form",
+      "oldFile": "form.test.ts",
+      "oldIndex": 5,
+      "oldName": "size classes",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/form/__tests__/form.test.ts",
+          "name": "size 状态类（sm/lg）与 ConfigProvider 继承、显式优先"
+        }
+      ]
+    },
+    {
+      "seq": 129,
+      "section": 15,
+      "component": "form",
+      "oldFile": "form.test.ts",
+      "oldIndex": 6,
+      "oldName": "validate method",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/form/__tests__/form.test.ts",
+          "name": "validate：失败返回 false 并发出 validate 事件（含 invalidFields）"
+        }
+      ]
+    },
+    {
+      "seq": 130,
+      "section": 15,
+      "component": "form",
+      "oldFile": "form.test.ts",
+      "oldIndex": 7,
+      "oldName": "resetFields method",
+      "conclusion": "破坏替代",
+      "targets": [
+        {
+          "file": "packages/ui/src/form/__tests__/form.test.ts",
+          "name": "resetFields：恢复注册时快照并清除错误（破坏性变更：不再删除 model 键）"
+        }
+      ]
+    },
+    {
+      "seq": 131,
+      "section": 15,
+      "component": "form",
+      "oldFile": "form.test.ts",
+      "oldIndex": 8,
+      "oldName": "clearValidate method",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/form/__tests__/form.test.ts",
+          "name": "clearValidate：仅清错误不改数据"
+        }
+      ]
+    },
+    {
+      "seq": 132,
+      "section": 15,
+      "component": "form",
+      "oldFile": "form.test.ts",
+      "oldIndex": 9,
+      "oldName": "validateField method",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/form/__tests__/form.test.ts",
+          "name": "validateField：单字段与数组"
+        }
+      ]
+    },
+    {
+      "seq": 133,
+      "section": 15,
+      "component": "form",
+      "oldFile": "form.test.ts",
+      "oldIndex": 10,
+      "oldName": "mount with default（FormItem）",
+      "conclusion": "破坏替代",
+      "targets": [
+        {
+          "file": "packages/ui/src/form/__tests__/form-item.test.ts",
+          "name": "默认渲染：fit-form-item + 标签文本，未显式 for 时不渲染 for"
+        }
+      ]
+    },
+    {
+      "seq": 134,
+      "section": 15,
+      "component": "form",
+      "oldFile": "form.test.ts",
+      "oldIndex": 11,
+      "oldName": "required asterisk（FormItem）",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/form/__tests__/form-item.test.ts",
+          "name": "required 星号：is-required + aria-hidden；hideRequiredAsterisk 仅隐藏星号"
+        }
+      ]
+    },
+    {
+      "seq": 135,
+      "section": 15,
+      "component": "form",
+      "oldFile": "form.test.ts",
+      "oldIndex": 12,
+      "oldName": "error state（FormItem）",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/form/__tests__/form-item.test.ts",
+          "name": "error 属性：is-error + role=alert 文案，响应式更新与清除"
+        }
+      ]
+    },
+    {
+      "seq": 136,
+      "section": 15,
+      "component": "form",
+      "oldFile": "form.test.ts",
+      "oldIndex": 13,
+      "oldName": "label width（FormItem）",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/form/__tests__/form-item.test.ts",
+          "name": "labelWidth：项级优先于 Form；labelSuffix 同理"
+        }
+      ]
+    },
+    {
+      "seq": 137,
+      "section": 15,
+      "component": "form",
+      "oldFile": "form.test.ts",
+      "oldIndex": 14,
+      "oldName": "size classes（FormItem）",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/form/__tests__/form-item.test.ts",
+          "name": "size 状态类：项级 sm/lg 与 Form 上下文回退"
+        }
+      ]
+    },
+    {
+      "seq": 138,
+      "section": 15,
+      "component": "form",
+      "oldFile": "form.test.ts",
+      "oldIndex": 15,
+      "oldName": "validate method（FormItem）",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/form/__tests__/form-item.test.ts",
+          "name": "validate：项级规则失败显示错误，修正后通过"
+        }
+      ]
+    },
+    {
+      "seq": 139,
+      "section": 15,
+      "component": "form",
+      "oldFile": "form.test.ts",
+      "oldIndex": 16,
+      "oldName": "clearValidate method（FormItem）",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/form/__tests__/form-item.test.ts",
+          "name": "clearValidate：清除外部 error 展示"
+        }
+      ]
+    },
+    {
+      "seq": 140,
+      "section": 15,
+      "component": "form",
+      "oldFile": "form.test.ts",
+      "oldIndex": 17,
+      "oldName": "resetField method（FormItem）",
+      "conclusion": "破坏替代",
+      "targets": [
+        {
+          "file": "packages/ui/src/form/__tests__/form-item.test.ts",
+          "name": "resetField：恢复注册时快照并清错误（破坏性变更：不再删除 model 键）"
+        }
+      ]
+    },
+    {
+      "seq": 141,
+      "section": 15,
+      "component": "form",
+      "oldFile": "form.test.ts",
+      "oldIndex": 18,
+      "oldName": "label suffix（FormItem）",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/form/__tests__/form-item.test.ts",
+          "name": "labelWidth：项级优先于 Form；labelSuffix 同理"
+        }
+      ]
+    },
+    {
+      "seq": 142,
+      "section": 15,
+      "component": "form",
+      "oldFile": "form-item.test.ts",
+      "oldIndex": 1,
+      "oldName": "required asterisk",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/form/__tests__/form-item.test.ts",
+          "name": "required 星号：is-required + aria-hidden；hideRequiredAsterisk 仅隐藏星号"
+        },
+        {
+          "file": "packages/ui/src/form/__tests__/form-item.test.ts",
+          "name": "required 由规则推导（项级与 Form rules[prop]）"
+        }
+      ]
+    },
+    {
+      "seq": 143,
+      "section": 15,
+      "component": "form",
+      "oldFile": "form-item.test.ts",
+      "oldIndex": 2,
+      "oldName": "error state",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/form/__tests__/form-item.test.ts",
+          "name": "error 属性：is-error + role=alert 文案，响应式更新与清除"
+        }
+      ]
+    },
+    {
+      "seq": 144,
+      "section": 15,
+      "component": "form",
+      "oldFile": "form-item.test.ts",
+      "oldIndex": 3,
+      "oldName": "validate method",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/form/__tests__/form-item.test.ts",
+          "name": "validate：项级规则失败显示错误，修正后通过"
+        }
+      ]
+    },
+    {
+      "seq": 145,
+      "section": 15,
+      "component": "form",
+      "oldFile": "form-item.test.ts",
+      "oldIndex": 4,
+      "oldName": "resetField method",
+      "conclusion": "破坏替代",
+      "targets": [
+        {
+          "file": "packages/ui/src/form/__tests__/form-item.test.ts",
+          "name": "resetField：恢复注册时快照并清错误（破坏性变更：不再删除 model 键）"
+        }
+      ]
+    },
+    {
+      "seq": 146,
+      "section": 15,
+      "component": "form",
+      "oldFile": "form-item.test.ts",
+      "oldIndex": 5,
+      "oldName": "label suffix",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/form/__tests__/form-item.test.ts",
+          "name": "labelWidth：项级优先于 Form；labelSuffix 同理"
+        }
+      ]
+    },
+    {
+      "seq": 147,
+      "section": 16,
+      "component": "input",
+      "oldFile": "input.test.ts",
+      "oldIndex": 1,
+      "oldName": "基础渲染",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/input/__tests__/input.test.ts",
+          "name": "默认渲染：fit-input 根 + md 尺寸 + 原生 text 输入"
+        }
+      ]
+    },
+    {
+      "seq": 148,
+      "section": 16,
+      "component": "input",
+      "oldFile": "input.test.ts",
+      "oldIndex": 2,
+      "oldName": "v-model 双向绑定",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/input/__tests__/input.test.ts",
+          "name": "v-model：输入发出 update:modelValue 与 input，回流后展示同步"
+        }
+      ]
+    },
+    {
+      "seq": 149,
+      "section": 16,
+      "component": "input",
+      "oldFile": "input.test.ts",
+      "oldIndex": 3,
+      "oldName": "password 和 number 类型",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/input/__tests__/input.test.ts",
+          "name": "type：password/number 透传原生类型"
+        }
+      ]
+    },
+    {
+      "seq": 150,
+      "section": 16,
+      "component": "input",
+      "oldFile": "input.test.ts",
+      "oldIndex": 4,
+      "oldName": "textarea 类型",
+      "conclusion": "破坏替代",
+      "targets": [
+        {
+          "file": "packages/ui/src/textarea/__tests__/textarea.test.ts",
+          "name": "默认渲染：md 尺寸 + rows=2"
+        },
+        {
+          "file": "packages/ui/src/textarea/__tests__/textarea.test.ts",
+          "name": "v-model：输入发出 update:modelValue，回流后展示同步"
+        }
+      ]
+    },
+    {
+      "seq": 151,
+      "section": 16,
+      "component": "input",
+      "oldFile": "input.test.ts",
+      "oldIndex": 5,
+      "oldName": "textarea rows 属性",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/textarea/__tests__/textarea.test.ts",
+          "name": "rows 属性透传"
+        },
+        {
+          "file": "packages/ui/src/textarea/__tests__/textarea.test.ts",
+          "name": "默认渲染：md 尺寸 + rows=2"
+        }
+      ]
+    },
+    {
+      "seq": 152,
+      "section": 16,
+      "component": "input",
+      "oldFile": "input.test.ts",
+      "oldIndex": 6,
+      "oldName": "size 样式类",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/input/__tests__/input.test.ts",
+          "name": "size：sm/lg 修饰类"
+        }
+      ]
+    },
+    {
+      "seq": 153,
+      "section": 16,
+      "component": "input",
+      "oldFile": "input.test.ts",
+      "oldIndex": 7,
+      "oldName": "disabled 状态",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/input/__tests__/input.test.ts",
+          "name": "disabled：is-disabled + 原生 disabled"
+        }
+      ]
+    },
+    {
+      "seq": 154,
+      "section": 16,
+      "component": "input",
+      "oldFile": "input.test.ts",
+      "oldIndex": 8,
+      "oldName": "readonly 状态",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/input/__tests__/input.test.ts",
+          "name": "readonly：is-readonly + 原生 readonly，保持可聚焦"
+        }
+      ]
+    },
+    {
+      "seq": 155,
+      "section": 16,
+      "component": "input",
+      "oldFile": "input.test.ts",
+      "oldIndex": 9,
+      "oldName": "invalid 状态",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/input/__tests__/input.test.ts",
+          "name": "status：error/success/warning 状态类与 aria-invalid"
+        }
+      ]
+    },
+    {
+      "seq": 156,
+      "section": 16,
+      "component": "input",
+      "oldFile": "input.test.ts",
+      "oldIndex": 10,
+      "oldName": "clearable - 有值且 hover 时显示清除按钮",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/input/__tests__/input.test.ts",
+          "name": "clearable：有值且悬停时显示清空按钮，点击清空并发出事件"
+        }
+      ]
+    },
+    {
+      "seq": 157,
+      "section": 16,
+      "component": "input",
+      "oldFile": "input.test.ts",
+      "oldIndex": 11,
+      "oldName": "clearable - 禁用时不显示",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/input/__tests__/input.test.ts",
+          "name": "clearable：聚焦时显示；禁用/只读/空值不显示"
+        }
+      ]
+    },
+    {
+      "seq": 158,
+      "section": 16,
+      "component": "input",
+      "oldFile": "input.test.ts",
+      "oldIndex": 12,
+      "oldName": "showPassword - 切换密码可见性",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/input/__tests__/input.test.ts",
+          "name": "showPassword：切换明文/密文并更新 aria-label"
+        },
+        {
+          "file": "packages/ui/src/input/__tests__/input.test.ts",
+          "name": "showPassword：空值或禁用时不显示切换按钮"
+        }
+      ]
+    },
+    {
+      "seq": 159,
+      "section": 16,
+      "component": "input",
+      "oldFile": "input.test.ts",
+      "oldIndex": 13,
+      "oldName": "showWordLimit - 字数统计",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/input/__tests__/input.test.ts",
+          "name": "showWordLimit：字数统计（旧格式 \"5 / 10\"）"
+        }
+      ]
+    },
+    {
+      "seq": 160,
+      "section": 16,
+      "component": "input",
+      "oldFile": "input.test.ts",
+      "oldIndex": 14,
+      "oldName": "showWordLimit - textarea 模式字数统计",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/textarea/__tests__/textarea.test.ts",
+          "name": "maxlength + showWordLimit：计数（旧格式 \"4/100\"）+ describedBy 关联"
+        }
+      ]
+    },
+    {
+      "seq": 161,
+      "section": 16,
+      "component": "input",
+      "oldFile": "input.test.ts",
+      "oldIndex": 15,
+      "oldName": "showWordLimit - 不显示（没有 maxlength）",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/input/__tests__/input.test.ts",
+          "name": "showWordLimit：无 maxlength / 非 text / 禁用时不显示"
+        }
+      ]
+    },
+    {
+      "seq": 162,
+      "section": 16,
+      "component": "input",
+      "oldFile": "input.test.ts",
+      "oldIndex": 16,
+      "oldName": "prefix 插槽",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/input/__tests__/input.test.ts",
+          "name": "prefix/suffix/prepend/append 插槽与修饰类"
+        }
+      ]
+    },
+    {
+      "seq": 163,
+      "section": 16,
+      "component": "input",
+      "oldFile": "input.test.ts",
+      "oldIndex": 17,
+      "oldName": "suffix 插槽",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/input/__tests__/input.test.ts",
+          "name": "prefix/suffix/prepend/append 插槽与修饰类"
+        }
+      ]
+    },
+    {
+      "seq": 164,
+      "section": 16,
+      "component": "input",
+      "oldFile": "input.test.ts",
+      "oldIndex": 18,
+      "oldName": "prepend 插槽",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/input/__tests__/input.test.ts",
+          "name": "prefix/suffix/prepend/append 插槽与修饰类"
+        }
+      ]
+    },
+    {
+      "seq": 165,
+      "section": 16,
+      "component": "input",
+      "oldFile": "input.test.ts",
+      "oldIndex": 19,
+      "oldName": "append 插槽",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/input/__tests__/input.test.ts",
+          "name": "prefix/suffix/prepend/append 插槽与修饰类"
+        }
+      ]
+    },
+    {
+      "seq": 166,
+      "section": 16,
+      "component": "input",
+      "oldFile": "input.test.ts",
+      "oldIndex": 20,
+      "oldName": "focus 和 blur 事件",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/input/__tests__/input.test.ts",
+          "name": "focus/blur 事件透传 FocusEvent"
+        }
+      ]
+    },
+    {
+      "seq": 167,
+      "section": 16,
+      "component": "input",
+      "oldFile": "input.test.ts",
+      "oldIndex": 21,
+      "oldName": "change 事件",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/input/__tests__/input.test.ts",
+          "name": "change 事件：原生 change 发出值"
+        }
+      ]
+    },
+    {
+      "seq": 168,
+      "section": 16,
+      "component": "input",
+      "oldFile": "input.test.ts",
+      "oldIndex": 22,
+      "oldName": "keydown 事件",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/input/__tests__/input.test.ts",
+          "name": "keydown 事件透传"
+        }
+      ]
+    },
+    {
+      "seq": 169,
+      "section": 16,
+      "component": "input",
+      "oldFile": "input.test.ts",
+      "oldIndex": 23,
+      "oldName": "aria-required 和 id",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/input/__tests__/input.test.ts",
+          "name": "aria-required 与稳定 id：缺省 fit-input-N 唯一，显式 id 优先"
+        }
+      ]
+    },
+    {
+      "seq": 170,
+      "section": 16,
+      "component": "input",
+      "oldFile": "input.test.ts",
+      "oldIndex": 24,
+      "oldName": "aria-describedby",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/input/__tests__/input.test.ts",
+          "name": "describedBy 属性输出 aria-describedby"
+        },
+        {
+          "file": "packages/ui/src/input/__tests__/input.test.ts",
+          "name": "FormItem 上下文：size/status/disabled 继承 + describedBy 合并 + 校验回报"
+        }
+      ]
+    },
+    {
+      "seq": 171,
+      "section": 16,
+      "component": "input",
+      "oldFile": "input.test.ts",
+      "oldIndex": 25,
+      "oldName": "expose focus / blur / select / clear",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/input/__tests__/input.test.ts",
+          "name": "expose：focus/blur/select/clear"
+        }
+      ]
+    },
+    {
+      "seq": 172,
+      "section": 16,
+      "component": "input",
+      "oldFile": "input.test.ts",
+      "oldIndex": 26,
+      "oldName": "maxlength 属性传递到 input",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/input/__tests__/input.test.ts",
+          "name": "maxlength/minlength/name/placeholder/tabindex/autofocus/inputStyle 落原生 input"
+        }
+      ]
+    },
+    {
+      "seq": 173,
+      "section": 16,
+      "component": "input",
+      "oldFile": "input.test.ts",
+      "oldIndex": 27,
+      "oldName": "placeholder 属性",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/input/__tests__/input.test.ts",
+          "name": "maxlength/minlength/name/placeholder/tabindex/autofocus/inputStyle 落原生 input"
+        }
+      ]
+    },
+    {
+      "seq": 174,
+      "section": 17,
+      "component": "input-number",
+      "oldFile": "inputnumber.test.ts",
+      "oldIndex": 1,
+      "oldName": "mount with default",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/input-number/__tests__/input-number.test.ts",
+          "name": "默认渲染：md 尺寸 + 空值 textbox 语义 + 空值展示空串"
+        }
+      ]
+    },
+    {
+      "seq": 175,
+      "section": 17,
+      "component": "input-number",
+      "oldFile": "inputnumber.test.ts",
+      "oldIndex": 2,
+      "oldName": "v-model updates",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/input-number/__tests__/input-number.test.ts",
+          "name": "v-model：increase/decrease 按钮步进并发出 change（含旧值）"
+        }
+      ]
+    },
+    {
+      "seq": 176,
+      "section": 17,
+      "component": "input-number",
+      "oldFile": "inputnumber.test.ts",
+      "oldIndex": 3,
+      "oldName": "min and max constraints",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/input-number/__tests__/input-number.test.ts",
+          "name": "min/max：输入中不 clamp 不 emit，blur 提交时截断"
+        }
+      ]
+    },
+    {
+      "seq": 177,
+      "section": 17,
+      "component": "input-number",
+      "oldFile": "inputnumber.test.ts",
+      "oldIndex": 4,
+      "oldName": "step control",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/input-number/__tests__/input-number.test.ts",
+          "name": "step：自定义步长"
+        }
+      ]
+    },
+    {
+      "seq": 178,
+      "section": 17,
+      "component": "input-number",
+      "oldFile": "inputnumber.test.ts",
+      "oldIndex": 5,
+      "oldName": "precision control",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/input-number/__tests__/input-number.test.ts",
+          "name": "precision：展示格式化 + 步进浮点误差按精度取整"
+        },
+        {
+          "file": "packages/ui/src/input-number/__tests__/input-number.test.ts",
+          "name": "precision：输入中超位小数即时截断"
+        }
+      ]
+    },
+    {
+      "seq": 179,
+      "section": 17,
+      "component": "input-number",
+      "oldFile": "inputnumber.test.ts",
+      "oldIndex": 6,
+      "oldName": "size classes",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/input-number/__tests__/input-number.test.ts",
+          "name": "size：sm/lg 修饰类"
+        }
+      ]
+    },
+    {
+      "seq": 180,
+      "section": 17,
+      "component": "input-number",
+      "oldFile": "inputnumber.test.ts",
+      "oldIndex": 7,
+      "oldName": "disabled state",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/input-number/__tests__/input-number.test.ts",
+          "name": "disabled：is-disabled + 原生 disabled + 按钮禁用 + 阻断步进"
+        }
+      ]
+    },
+    {
+      "seq": 181,
+      "section": 17,
+      "component": "input-number",
+      "oldFile": "inputnumber.test.ts",
+      "oldIndex": 8,
+      "oldName": "controls position",
+      "conclusion": "破坏替代",
+      "targets": [
+        {
+          "file": "packages/ui/src/input-number/__tests__/input-number.test.ts",
+          "name": "controlsPosition=right：右侧竖排渲染加减双按钮（修正旧版缺陷）"
+        }
+      ]
+    },
+    {
+      "seq": 182,
+      "section": 17,
+      "component": "input-number",
+      "oldFile": "inputnumber.test.ts",
+      "oldIndex": 9,
+      "oldName": "without controls",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/input-number/__tests__/input-number.test.ts",
+          "name": "controls=false：is-without-controls 且不渲染按钮"
+        }
+      ]
+    },
+    {
+      "seq": 183,
+      "section": 17,
+      "component": "input-number",
+      "oldFile": "inputnumber.test.ts",
+      "oldIndex": 10,
+      "oldName": "keyboard navigation",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/input-number/__tests__/input-number.test.ts",
+          "name": "键盘：ArrowUp/ArrowDown 步进并阻止默认行为"
+        }
+      ]
+    },
+    {
+      "seq": 184,
+      "section": 17,
+      "component": "input-number",
+      "oldFile": "inputnumber.test.ts",
+      "oldIndex": 11,
+      "oldName": "focus and blur events",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/input-number/__tests__/input-number.test.ts",
+          "name": "focus/blur 事件透传 FocusEvent"
+        }
+      ]
+    },
+    {
+      "seq": 185,
+      "section": 17,
+      "component": "input-number",
+      "oldFile": "inputnumber.test.ts",
+      "oldIndex": 12,
+      "oldName": "step strictly",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/input-number/__tests__/input-number.test.ts",
+          "name": "stepStrictly：提交值取整到 step 倍数（5 → 6，step=3）"
+        }
+      ]
+    },
+    {
+      "seq": 186,
+      "section": 17,
+      "component": "input-number",
+      "oldFile": "inputnumber.test.ts",
+      "oldIndex": 13,
+      "oldName": "min disabled when at minimum",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/input-number/__tests__/input-number.test.ts",
+          "name": "边界：到达 min/max 时对应按钮禁用（<=/>= 旧语义）"
+        }
+      ]
+    },
+    {
+      "seq": 187,
+      "section": 17,
+      "component": "input-number",
+      "oldFile": "inputnumber.test.ts",
+      "oldIndex": 14,
+      "oldName": "max disabled when at maximum",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/input-number/__tests__/input-number.test.ts",
+          "name": "边界：到达 min/max 时对应按钮禁用（<=/>= 旧语义）"
+        }
+      ]
+    },
+    {
+      "seq": 188,
+      "section": 18,
+      "component": "textarea",
+      "oldFile": "textarea.test.ts",
+      "oldIndex": 1,
+      "oldName": "mount with default",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/textarea/__tests__/textarea.test.ts",
+          "name": "默认渲染：md 尺寸 + rows=2"
+        }
+      ]
+    },
+    {
+      "seq": 189,
+      "section": 18,
+      "component": "textarea",
+      "oldFile": "textarea.test.ts",
+      "oldIndex": 2,
+      "oldName": "v-model updates",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/textarea/__tests__/textarea.test.ts",
+          "name": "v-model：输入发出 update:modelValue，回流后展示同步"
+        }
+      ]
+    },
+    {
+      "seq": 190,
+      "section": 18,
+      "component": "textarea",
+      "oldFile": "textarea.test.ts",
+      "oldIndex": 3,
+      "oldName": "change event",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/textarea/__tests__/textarea.test.ts",
+          "name": "change 事件：原生 change 发出值"
+        }
+      ]
+    },
+    {
+      "seq": 191,
+      "section": 18,
+      "component": "textarea",
+      "oldFile": "textarea.test.ts",
+      "oldIndex": 4,
+      "oldName": "size classes",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/textarea/__tests__/textarea.test.ts",
+          "name": "size：sm/lg 修饰类"
+        }
+      ]
+    },
+    {
+      "seq": 192,
+      "section": 18,
+      "component": "textarea",
+      "oldFile": "textarea.test.ts",
+      "oldIndex": 5,
+      "oldName": "disabled state",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/textarea/__tests__/textarea.test.ts",
+          "name": "disabled：is-disabled + 原生 disabled + aria-disabled"
+        }
+      ]
+    },
+    {
+      "seq": 193,
+      "section": 18,
+      "component": "textarea",
+      "oldFile": "textarea.test.ts",
+      "oldIndex": 6,
+      "oldName": "readonly state",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/textarea/__tests__/textarea.test.ts",
+          "name": "readonly：is-readonly + 原生 readonly + aria-readonly"
+        }
+      ]
+    },
+    {
+      "seq": 194,
+      "section": 18,
+      "component": "textarea",
+      "oldFile": "textarea.test.ts",
+      "oldIndex": 7,
+      "oldName": "maxlength and word limit",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/textarea/__tests__/textarea.test.ts",
+          "name": "maxlength + showWordLimit：计数（旧格式 \"4/100\"）+ describedBy 关联"
+        }
+      ]
+    },
+    {
+      "seq": 195,
+      "section": 18,
+      "component": "textarea",
+      "oldFile": "textarea.test.ts",
+      "oldIndex": 8,
+      "oldName": "minlength",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/textarea/__tests__/textarea.test.ts",
+          "name": "maxlength/minlength 绑定原生 textarea（与旧版硬限制语义一致）"
+        },
+        {
+          "file": "packages/ui/src/textarea/__tests__/textarea.test.ts",
+          "name": "超长/不足：is-invalid + aria-invalid"
+        }
+      ]
+    },
+    {
+      "seq": 196,
+      "section": 18,
+      "component": "textarea",
+      "oldFile": "textarea.test.ts",
+      "oldIndex": 9,
+      "oldName": "resize prop",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/textarea/__tests__/textarea.test.ts",
+          "name": "resize：行内 resize 样式"
+        }
+      ]
+    },
+    {
+      "seq": 197,
+      "section": 18,
+      "component": "textarea",
+      "oldFile": "textarea.test.ts",
+      "oldIndex": 10,
+      "oldName": "autosize",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/textarea/__tests__/textarea.test.ts",
+          "name": "autosize=true：is-autosize + 挂载后按行高计算高度"
+        }
+      ]
+    },
+    {
+      "seq": 198,
+      "section": 18,
+      "component": "textarea",
+      "oldFile": "textarea.test.ts",
+      "oldIndex": 11,
+      "oldName": "rows prop",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/textarea/__tests__/textarea.test.ts",
+          "name": "rows 属性透传"
+        }
+      ]
+    },
+    {
+      "seq": 199,
+      "section": 18,
+      "component": "textarea",
+      "oldFile": "textarea.test.ts",
+      "oldIndex": 12,
+      "oldName": "placeholder",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/textarea/__tests__/textarea.test.ts",
+          "name": "placeholder/name/form/autofocus 落原生 textarea"
+        }
+      ]
+    },
+    {
+      "seq": 200,
+      "section": 18,
+      "component": "textarea",
+      "oldFile": "textarea.test.ts",
+      "oldIndex": 13,
+      "oldName": "focus and blur events",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/textarea/__tests__/textarea.test.ts",
+          "name": "focus/blur 事件透传 FocusEvent"
+        }
+      ]
+    },
+    {
+      "seq": 201,
+      "section": 18,
+      "component": "textarea",
+      "oldFile": "textarea.test.ts",
+      "oldIndex": 14,
+      "oldName": "aria attributes",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/textarea/__tests__/textarea.test.ts",
+          "name": "label → aria-label；稳定 id 显式优先且缺省唯一"
+        },
+        {
+          "file": "packages/ui/src/textarea/__tests__/textarea.test.ts",
+          "name": "disabled：is-disabled + 原生 disabled + aria-disabled"
+        },
+        {
+          "file": "packages/ui/src/textarea/__tests__/textarea.test.ts",
+          "name": "readonly：is-readonly + 原生 readonly + aria-readonly"
+        }
+      ]
+    },
+    {
+      "seq": 202,
+      "section": 18,
+      "component": "textarea",
+      "oldFile": "textarea.test.ts",
+      "oldIndex": 15,
+      "oldName": "expose methods",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/textarea/__tests__/textarea.test.ts",
+          "name": "expose：focus/blur/select/resizeTextarea"
+        }
+      ]
+    },
+    {
+      "seq": 203,
+      "section": 18,
+      "component": "textarea",
+      "oldFile": "textarea.test.ts",
+      "oldIndex": 16,
+      "oldName": "autosize with minRows and maxRows",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/textarea/__tests__/textarea.test.ts",
+          "name": "autosize：minRows/maxRows 高度截断 + 溢出滚动"
+        }
+      ]
+    },
+    {
+      "seq": 204,
+      "section": 19,
+      "component": "dialog",
+      "oldFile": "modal.test.ts",
+      "oldIndex": 1,
+      "oldName": "should emit update:modelValue event when close button is clicked",
+      "conclusion": "破坏替代",
+      "targets": [
+        {
+          "file": "packages/ui/src/dialog/__tests__/dialog.test.ts",
+          "name": "关闭按钮：update:open false + close(close-button)（旧 FModal 用例 1）"
+        }
+      ]
+    },
+    {
+      "seq": 205,
+      "section": 19,
+      "component": "dialog",
+      "oldFile": "modal.test.ts",
+      "oldIndex": 2,
+      "oldName": "should emit confirm event when confirm button is clicked",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/dialog/__tests__/dialog.test.ts",
+          "name": "默认 footer 确认按钮：confirm + update:open false（旧 FModal 用例 2）"
+        }
+      ]
+    },
+    {
+      "seq": 206,
+      "section": 19,
+      "component": "dialog",
+      "oldFile": "modal.test.ts",
+      "oldIndex": 3,
+      "oldName": "should emit cancel event when cancel button is clicked",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/dialog/__tests__/dialog.test.ts",
+          "name": "默认 footer 取消按钮：cancel + update:open false（旧 FModal 用例 3）"
+        }
+      ]
+    },
+    {
+      "seq": 207,
+      "section": 20,
+      "component": "drawer",
+      "oldFile": "drawer.test.ts",
+      "oldIndex": 1,
+      "oldName": "mount with default",
+      "conclusion": "破坏替代",
+      "targets": [
+        {
+          "file": "packages/ui/src/drawer/__tests__/drawer.test.ts",
+          "name": "默认挂载：Teleport body + role=dialog + aria-modal，默认 right/md（旧用例 1）"
+        }
+      ]
+    },
+    {
+      "seq": 208,
+      "section": 20,
+      "component": "drawer",
+      "oldFile": "drawer.test.ts",
+      "oldIndex": 2,
+      "oldName": "position variants",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/drawer/__tests__/drawer.test.ts",
+          "name": "position 变体：left/top/bottom 方向类名与贴边尺寸轴（旧用例 2）"
+        }
+      ]
+    },
+    {
+      "seq": 209,
+      "section": 20,
+      "component": "drawer",
+      "oldFile": "drawer.test.ts",
+      "oldIndex": 3,
+      "oldName": "size variants",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/drawer/__tests__/drawer.test.ts",
+          "name": "size 档位：sm=300px、lg=700px（旧 small/large 改名 sm/lg，旧用例 3）"
+        }
+      ]
+    },
+    {
+      "seq": 210,
+      "section": 20,
+      "component": "drawer",
+      "oldFile": "drawer.test.ts",
+      "oldIndex": 4,
+      "oldName": "custom size",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/drawer/__tests__/drawer.test.ts",
+          "name": "自定义尺寸：数字 px（旧用例 4）"
+        }
+      ]
+    },
+    {
+      "seq": 211,
+      "section": 20,
+      "component": "drawer",
+      "oldFile": "drawer.test.ts",
+      "oldIndex": 5,
+      "oldName": "title",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/drawer/__tests__/drawer.test.ts",
+          "name": "title 文本与 aria-labelledby（旧用例 5）"
+        }
+      ]
+    },
+    {
+      "seq": 212,
+      "section": 20,
+      "component": "drawer",
+      "oldFile": "drawer.test.ts",
+      "oldIndex": 6,
+      "oldName": "closable",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/drawer/__tests__/drawer.test.ts",
+          "name": "closable：默认显示关闭按钮，false 隐藏（旧用例 6）"
+        }
+      ]
+    },
+    {
+      "seq": 213,
+      "section": 20,
+      "component": "drawer",
+      "oldFile": "drawer.test.ts",
+      "oldIndex": 7,
+      "oldName": "mask",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/drawer/__tests__/drawer.test.ts",
+          "name": "mask：默认渲染遮罩，mask=false 不渲染（旧用例 7）"
+        }
+      ]
+    },
+    {
+      "seq": 214,
+      "section": 20,
+      "component": "drawer",
+      "oldFile": "drawer.test.ts",
+      "oldIndex": 8,
+      "oldName": "mask closable",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/drawer/__tests__/drawer.test.ts",
+          "name": "maskClosable：点击遮罩 update:open false + close(overlay)，false 阻断（旧用例 8）"
+        }
+      ]
+    },
+    {
+      "seq": 215,
+      "section": 20,
+      "component": "drawer",
+      "oldFile": "drawer.test.ts",
+      "oldIndex": 9,
+      "oldName": "show footer",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/drawer/__tests__/drawer.test.ts",
+          "name": "showFooter：默认不渲染 footer，true 渲染默认关闭按钮（旧用例 9）"
+        }
+      ]
+    },
+    {
+      "seq": 216,
+      "section": 20,
+      "component": "drawer",
+      "oldFile": "drawer.test.ts",
+      "oldIndex": 10,
+      "oldName": "close event",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/drawer/__tests__/drawer.test.ts",
+          "name": "close 事件：关闭按钮 update:open false + close(close-button)（旧用例 10）"
+        }
+      ]
+    },
+    {
+      "seq": 217,
+      "section": 20,
+      "component": "drawer",
+      "oldFile": "drawer.test.ts",
+      "oldIndex": 11,
+      "oldName": "header slot",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/drawer/__tests__/drawer.test.ts",
+          "name": "header 插槽覆盖默认头部（旧用例 11）"
+        }
+      ]
+    },
+    {
+      "seq": 218,
+      "section": 20,
+      "component": "drawer",
+      "oldFile": "drawer.test.ts",
+      "oldIndex": 12,
+      "oldName": "footer slot",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/drawer/__tests__/drawer.test.ts",
+          "name": "footer 插槽：未开 showFooter 也渲染，覆盖默认按钮（旧用例 12）"
+        }
+      ]
+    },
+    {
+      "seq": 219,
+      "section": 21,
+      "component": "loading",
+      "oldFile": "loading.test.ts",
+      "oldIndex": 1,
+      "oldName": "should render correctly",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/loading/__tests__/loading.test.ts",
+          "name": "text 文案渲染 + role=status（旧用例 1）"
+        }
+      ]
+    },
+    {
+      "seq": 220,
+      "section": 21,
+      "component": "loading",
+      "oldFile": "loading.test.ts",
+      "oldIndex": 2,
+      "oldName": "should render with different sizes",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/loading/__tests__/loading.test.ts",
+          "name": "size 档位：sm/md/lg 指示器类名（旧 small/medium/large 改名，旧用例 2）"
+        }
+      ]
+    },
+    {
+      "seq": 221,
+      "section": 21,
+      "component": "loading",
+      "oldFile": "loading.test.ts",
+      "oldIndex": 3,
+      "oldName": "should render with different types",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/loading/__tests__/loading.test.ts",
+          "name": "type 变体：spin/pulse/dots 指示器类名（旧用例 3）"
+        }
+      ]
+    },
+    {
+      "seq": 222,
+      "section": 21,
+      "component": "loading",
+      "oldFile": "loading.test.ts",
+      "oldIndex": 4,
+      "oldName": "should render without text",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/loading/__tests__/loading.test.ts",
+          "name": "无 text：不渲染文本节点，aria-label 兜底（旧用例 4）"
+        }
+      ]
+    },
+    {
+      "seq": 223,
+      "section": 22,
+      "component": "tooltip",
+      "oldFile": "tooltip.test.ts",
+      "oldIndex": 1,
+      "oldName": "mount with content",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/tooltip/__tests__/tooltip.test.ts",
+          "name": "打开渲染：content + role=tooltip + aria-describedby + Teleport body + 主题继承（旧用例1/3 对照与替代）"
+        }
+      ]
+    },
+    {
+      "seq": 224,
+      "section": 22,
+      "component": "tooltip",
+      "oldFile": "tooltip.test.ts",
+      "oldIndex": 2,
+      "oldName": "renders different positions",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/tooltip/__tests__/tooltip.test.ts",
+          "name": "四主侧 placement 均可渲染并标注实际方位（旧用例2 对照）"
+        }
+      ]
+    },
+    {
+      "seq": 225,
+      "section": 22,
+      "component": "tooltip",
+      "oldFile": "tooltip.test.ts",
+      "oldIndex": 3,
+      "oldName": "renders different modes",
+      "conclusion": "破坏替代",
+      "targets": [
+        {
+          "file": "packages/ui/src/tooltip/__tests__/tooltip.test.ts",
+          "name": "打开渲染：content + role=tooltip + aria-describedby + Teleport body + 主题继承（旧用例1/3 对照与替代）"
+        }
+      ]
+    },
+    {
+      "seq": 226,
+      "section": 22,
+      "component": "tooltip",
+      "oldFile": "tooltip.test.ts",
+      "oldIndex": 4,
+      "oldName": "applies custom zIndex",
+      "conclusion": "破坏替代",
+      "targets": [
+        {
+          "file": "packages/ui/src/tooltip/__tests__/tooltip.test.ts",
+          "name": "关闭态 v-show 隐藏且无 aria-describedby；z-index 经 nextZIndex 分配递增（旧用例4 替代）"
+        }
+      ]
+    },
+    {
+      "seq": 227,
+      "section": 22,
+      "component": "tooltip",
+      "oldFile": "tooltip.test.ts",
+      "oldIndex": 5,
+      "oldName": "renders with slot content",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/tooltip/__tests__/tooltip.test.ts",
+          "name": "default 插槽触发器渲染于 wrapper 内（旧用例5 对照）"
+        }
+      ]
+    },
+    {
+      "seq": 228,
+      "section": 23,
+      "component": "popover",
+      "oldFile": "popover.test.ts",
+      "oldIndex": 1,
+      "oldName": "mount with default",
+      "conclusion": "破坏替代",
+      "targets": [
+        {
+          "file": "packages/ui/src/popover/__tests__/popover.test.ts",
+          "name": "打开渲染：Teleport body + role=dialog 非模态 + aria-labelledby + 主题继承（旧用例1/2 对照，visible→v-model:open）"
+        }
+      ]
+    },
+    {
+      "seq": 229,
+      "section": 23,
+      "component": "popover",
+      "oldFile": "popover.test.ts",
+      "oldIndex": 2,
+      "oldName": "visible prop",
+      "conclusion": "破坏替代",
+      "targets": [
+        {
+          "file": "packages/ui/src/popover/__tests__/popover.test.ts",
+          "name": "打开渲染：Teleport body + role=dialog 非模态 + aria-labelledby + 主题继承（旧用例1/2 对照，visible→v-model:open）"
+        }
+      ]
+    },
+    {
+      "seq": 230,
+      "section": 23,
+      "component": "popover",
+      "oldFile": "popover.test.ts",
+      "oldIndex": 3,
+      "oldName": "trigger variants",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/popover/__tests__/popover.test.ts",
+          "name": "default 插槽渲染于触发器 wrapper 内（旧用例3/8 对照）"
+        },
+        {
+          "file": "packages/ui/src/popover/__tests__/popover.test.ts",
+          "name": "click 触发：再点触发器 close(trigger)；浮层内点击不关；外部点击 close(outside)"
+        },
+        {
+          "file": "packages/ui/src/popover/__tests__/popover.test.ts",
+          "name": "hover 触发：mouseenter 开 / mouseleave 延时关；浮层 mouseenter 取消隐藏"
+        },
+        {
+          "file": "packages/ui/src/popover/__tests__/popover.test.ts",
+          "name": "focus 触发：focusin 开 / focusout 延时关"
+        },
+        {
+          "file": "packages/ui/src/popover/__tests__/popover.test.ts",
+          "name": "manual 触发：点击不打开，仅 v-model:open 控制"
+        }
+      ]
+    },
+    {
+      "seq": 231,
+      "section": 23,
+      "component": "popover",
+      "oldFile": "popover.test.ts",
+      "oldIndex": 4,
+      "oldName": "placement variants",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/popover/__tests__/popover.test.ts",
+          "name": "placement 可配置并标注实际方位（旧用例4 对照）"
+        }
+      ]
+    },
+    {
+      "seq": 232,
+      "section": 23,
+      "component": "popover",
+      "oldFile": "popover.test.ts",
+      "oldIndex": 5,
+      "oldName": "width prop",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/popover/__tests__/popover.test.ts",
+          "name": "width：默认 180px，数字为 px、字符串原样（旧用例5 对照）"
+        }
+      ]
+    },
+    {
+      "seq": 233,
+      "section": 23,
+      "component": "popover",
+      "oldFile": "popover.test.ts",
+      "oldIndex": 6,
+      "oldName": "show arrow",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/popover/__tests__/popover.test.ts",
+          "name": "showArrow：默认显示箭头，false 移除（旧用例6 对照）"
+        }
+      ]
+    },
+    {
+      "seq": 234,
+      "section": 23,
+      "component": "popover",
+      "oldFile": "popover.test.ts",
+      "oldIndex": 7,
+      "oldName": "disabled state",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/popover/__tests__/popover.test.ts",
+          "name": "disabled：触发无效；打开中置 disabled 立即关闭（旧用例7 对照）"
+        }
+      ]
+    },
+    {
+      "seq": 235,
+      "section": 23,
+      "component": "popover",
+      "oldFile": "popover.test.ts",
+      "oldIndex": 8,
+      "oldName": "default slot",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/popover/__tests__/popover.test.ts",
+          "name": "default 插槽渲染于触发器 wrapper 内（旧用例3/8 对照）"
+        }
+      ]
+    },
+    {
+      "seq": 236,
+      "section": 23,
+      "component": "popover",
+      "oldFile": "popover.test.ts",
+      "oldIndex": 9,
+      "oldName": "content slot",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/popover/__tests__/popover.test.ts",
+          "name": "title/content 插槽优先于 prop（旧用例9 对照）"
+        }
+      ]
+    },
+    {
+      "seq": 237,
+      "section": 24,
+      "component": "dropdown",
+      "oldFile": "dropdown.test.ts",
+      "oldIndex": 1,
+      "oldName": "should render correctly with default props",
+      "conclusion": "破坏替代",
+      "targets": [
+        {
+          "file": "packages/ui/src/dropdown/__tests__/dropdown.test.ts",
+          "name": "打开渲染：trigger/menu 插槽 + role=menu/menuitem + aria-haspopup/expanded/controls + 主题继承（旧用例1/2/3 对照，listbox→menu）"
+        }
+      ]
+    },
+    {
+      "seq": 238,
+      "section": 24,
+      "component": "dropdown",
+      "oldFile": "dropdown.test.ts",
+      "oldIndex": 2,
+      "oldName": "should have trigger element",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/dropdown/__tests__/dropdown.test.ts",
+          "name": "打开渲染：trigger/menu 插槽 + role=menu/menuitem + aria-haspopup/expanded/controls + 主题继承（旧用例1/2/3 对照，listbox→menu）"
+        }
+      ]
+    },
+    {
+      "seq": 239,
+      "section": 24,
+      "component": "dropdown",
+      "oldFile": "dropdown.test.ts",
+      "oldIndex": 3,
+      "oldName": "should have correct aria attributes",
+      "conclusion": "破坏替代",
+      "targets": [
+        {
+          "file": "packages/ui/src/dropdown/__tests__/dropdown.test.ts",
+          "name": "打开渲染：trigger/menu 插槽 + role=menu/menuitem + aria-haspopup/expanded/controls + 主题继承（旧用例1/2/3 对照，listbox→menu）"
+        }
+      ]
+    },
+    {
+      "seq": 240,
+      "section": 25,
+      "component": "alert",
+      "oldFile": "alert.test.ts",
+      "oldIndex": 1,
+      "oldName": "should render correctly",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/alert/__tests__/alert.test.ts",
+          "name": "迁移①：title + 默认插槽 + closable 渲染（role=alert）"
+        }
+      ]
+    },
+    {
+      "seq": 241,
+      "section": 25,
+      "component": "alert",
+      "oldFile": "alert.test.ts",
+      "oldIndex": 2,
+      "oldName": "should render with different types",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/alert/__tests__/alert.test.ts",
+          "name": "迁移②：四类型修饰类（旧 error 破坏性更名为 danger）"
+        }
+      ]
+    },
+    {
+      "seq": 242,
+      "section": 25,
+      "component": "alert",
+      "oldFile": "alert.test.ts",
+      "oldIndex": 3,
+      "oldName": "should emit close event when close button is clicked",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/alert/__tests__/alert.test.ts",
+          "name": "迁移③：点击关闭按钮发出 close 并自隐藏"
+        }
+      ]
+    },
+    {
+      "seq": 243,
+      "section": 25,
+      "component": "alert",
+      "oldFile": "alert.test.ts",
+      "oldIndex": 4,
+      "oldName": "should not show close button when closable is false",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/alert/__tests__/alert.test.ts",
+          "name": "迁移④：closable=false（默认）不渲染关闭按钮"
+        }
+      ]
+    },
+    {
+      "seq": 244,
+      "section": 25,
+      "component": "alert",
+      "oldFile": "alert.test.ts",
+      "oldIndex": 5,
+      "oldName": "should render without title",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/alert/__tests__/alert.test.ts",
+          "name": "迁移⑤：无 title 时不渲染标题区，仅默认插槽内容"
+        }
+      ]
+    },
+    {
+      "seq": 245,
+      "section": 26,
+      "component": "message",
+      "oldFile": "message.test.ts",
+      "oldIndex": 1,
+      "oldName": "mount with default message",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/message/__tests__/message.test.ts",
+          "name": "迁移①：content 渲染（旧 msg 字段破坏性更名为 content），root role=alert"
+        },
+        {
+          "file": "packages/ui/src/message/__tests__/queue.test.ts",
+          "name": "入队默认值：type=info、duration=3000、showClose=false、count=1；字符串简写"
+        }
+      ]
+    },
+    {
+      "seq": 246,
+      "section": 26,
+      "component": "message",
+      "oldFile": "message.test.ts",
+      "oldIndex": 2,
+      "oldName": "renders different message types",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/message/__tests__/message.test.ts",
+          "name": "迁移②：四类型修饰类（旧 default→info、warn→warning、error→danger）"
+        }
+      ]
+    },
+    {
+      "seq": 247,
+      "section": 26,
+      "component": "message",
+      "oldFile": "message.test.ts",
+      "oldIndex": 3,
+      "oldName": "shows close button when showClose is true",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/message/__tests__/message.test.ts",
+          "name": "迁移③④：showClose 控制关闭按钮，点击发出 close；默认无按钮"
+        }
+      ]
+    },
+    {
+      "seq": 248,
+      "section": 26,
+      "component": "message",
+      "oldFile": "message.test.ts",
+      "oldIndex": 4,
+      "oldName": "emits close event when close button clicked",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/message/__tests__/message.test.ts",
+          "name": "迁移③④：showClose 控制关闭按钮，点击发出 close；默认无按钮"
+        },
+        {
+          "file": "packages/ui/src/message/__tests__/message.test.ts",
+          "name": "点击关闭按钮：移除队列项并触发 onClose"
+        }
+      ]
+    },
+    {
+      "seq": 249,
+      "section": 26,
+      "component": "message",
+      "oldFile": "message.test.ts",
+      "oldIndex": 5,
+      "oldName": "auto closes after duration",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/message/__tests__/message.test.ts",
+          "name": "迁移⑤：duration=1000 到时自动关闭（fake timers）"
+        }
+      ]
+    },
+    {
+      "seq": 250,
+      "section": 26,
+      "component": "message",
+      "oldFile": "message.test.ts",
+      "oldIndex": 6,
+      "oldName": "does not auto close when duration is 'notime'",
+      "conclusion": "破坏替代",
+      "targets": [
+        {
+          "file": "packages/ui/src/message/__tests__/message.test.ts",
+          "name": "迁移⑥替代：duration=0（旧 notime）不自动关闭且默认 showClose"
+        },
+        {
+          "file": "packages/ui/src/message/__tests__/queue.test.ts",
+          "name": "duration=0（旧 notime 的替代）默认 showClose=true；显式 showClose 优先"
+        }
+      ]
+    },
+    {
+      "seq": 251,
+      "section": 26,
+      "component": "message",
+      "oldFile": "message.test.ts",
+      "oldIndex": 7,
+      "oldName": "applies custom zIndex",
+      "conclusion": "破坏替代",
+      "targets": [
+        {
+          "file": "packages/ui/src/message/__tests__/message.test.ts",
+          "name": "迁移⑦替代：入队渲染到 body（Teleport），z-index 由 nextZIndex 分配（≥2001，旧自定义 zIndex 移除）"
+        }
+      ]
+    },
+    {
+      "seq": 252,
+      "section": 26,
+      "component": "message",
+      "oldFile": "message.test.ts",
+      "oldIndex": 8,
+      "oldName": "renders with slot content",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/message/__tests__/message.test.ts",
+          "name": "迁移⑧：默认插槽覆盖 content 文本"
+        }
+      ]
+    },
+    {
+      "seq": 253,
+      "section": 27,
+      "component": "notification",
+      "oldFile": "notification.test.ts",
+      "oldIndex": 1,
+      "oldName": "mount with default",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/notification/__tests__/notification.test.ts",
+          "name": "迁移①③：title + content 渲染（旧 message 字段破坏性更名为 content）"
+        },
+        {
+          "file": "packages/ui/src/notification/__tests__/queue.test.ts",
+          "name": "入队默认值：type=info、duration=4500、showClose=true、position=top-right、count=1"
+        }
+      ]
+    },
+    {
+      "seq": 254,
+      "section": 27,
+      "component": "notification",
+      "oldFile": "notification.test.ts",
+      "oldIndex": 2,
+      "oldName": "type variants",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/notification/__tests__/notification.test.ts",
+          "name": "迁移②：类型修饰类（旧 error 破坏性更名为 danger）"
+        }
+      ]
+    },
+    {
+      "seq": 255,
+      "section": 27,
+      "component": "notification",
+      "oldFile": "notification.test.ts",
+      "oldIndex": 3,
+      "oldName": "title and message",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/notification/__tests__/notification.test.ts",
+          "name": "迁移①③：title + content 渲染（旧 message 字段破坏性更名为 content）"
+        }
+      ]
+    },
+    {
+      "seq": 256,
+      "section": 27,
+      "component": "notification",
+      "oldFile": "notification.test.ts",
+      "oldIndex": 4,
+      "oldName": "position variants",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/notification/__tests__/notification.test.ts",
+          "name": "迁移④替代：position 落入对应象限，四象限独立堆叠"
+        }
+      ]
+    },
+    {
+      "seq": 257,
+      "section": 27,
+      "component": "notification",
+      "oldFile": "notification.test.ts",
+      "oldIndex": 5,
+      "oldName": "show close button",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/notification/__tests__/notification.test.ts",
+          "name": "迁移⑤：showClose 默认 true 渲染关闭按钮；false 不渲染"
+        }
+      ]
+    },
+    {
+      "seq": 258,
+      "section": 27,
+      "component": "notification",
+      "oldFile": "notification.test.ts",
+      "oldIndex": 6,
+      "oldName": "close event",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/notification/__tests__/notification.test.ts",
+          "name": "迁移⑥：点击关闭按钮发出 close"
+        }
+      ]
+    },
+    {
+      "seq": 259,
+      "section": 28,
+      "component": "table",
+      "oldFile": "table.test.ts",
+      "oldIndex": 1,
+      "oldName": "mount with default",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/table/__tests__/table.test.ts",
+          "name": "迁移 T01 mount default：fit-table 根节点与默认 md 尺寸"
+        }
+      ]
+    },
+    {
+      "seq": 260,
+      "section": 28,
+      "component": "table",
+      "oldFile": "table.test.ts",
+      "oldIndex": 2,
+      "oldName": "render data",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/table/__tests__/table.test.ts",
+          "name": "迁移 T02 render data：按数据渲染行"
+        }
+      ]
+    },
+    {
+      "seq": 261,
+      "section": 28,
+      "component": "table",
+      "oldFile": "table.test.ts",
+      "oldIndex": 3,
+      "oldName": "render columns",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/table/__tests__/table.test.ts",
+          "name": "迁移 T03 render columns：表头单元格数量与文案"
+        }
+      ]
+    },
+    {
+      "seq": 262,
+      "section": 28,
+      "component": "table",
+      "oldFile": "table.test.ts",
+      "oldIndex": 4,
+      "oldName": "size classes",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/table/__tests__/table.test.ts",
+          "name": "迁移 T04 size classes：sm/lg 尺寸类（旧 small/large 改名）"
+        }
+      ]
+    },
+    {
+      "seq": 263,
+      "section": 28,
+      "component": "table",
+      "oldFile": "table.test.ts",
+      "oldIndex": 5,
+      "oldName": "stripe mode",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/table/__tests__/table.test.ts",
+          "name": "迁移 T05 stripe mode：is-striped 根类（条纹由 CSS nth-child 驱动，视觉基准覆盖）"
+        }
+      ]
+    },
+    {
+      "seq": 264,
+      "section": 28,
+      "component": "table",
+      "oldFile": "table.test.ts",
+      "oldIndex": 6,
+      "oldName": "border mode",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/table/__tests__/table.test.ts",
+          "name": "迁移 T06 border mode：is-bordered 根类"
+        }
+      ]
+    },
+    {
+      "seq": 265,
+      "section": 28,
+      "component": "table",
+      "oldFile": "table.test.ts",
+      "oldIndex": 7,
+      "oldName": "fit mode",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/table/__tests__/table.test.ts",
+          "name": "迁移 T07 fit mode：is-fit 根类（table-layout: fixed 由 CSS 驱动）"
+        }
+      ]
+    },
+    {
+      "seq": 266,
+      "section": 28,
+      "component": "table",
+      "oldFile": "table.test.ts",
+      "oldIndex": 8,
+      "oldName": "highlight current row",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/table/__tests__/table.test.ts",
+          "name": "迁移 T08 highlight current row：点击行加 is-current，未开启时不加"
+        }
+      ]
+    },
+    {
+      "seq": 267,
+      "section": 28,
+      "component": "table",
+      "oldFile": "table.test.ts",
+      "oldIndex": 9,
+      "oldName": "sortable column",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/table/__tests__/table.test.ts",
+          "name": "迁移 T09 sortable column：点击 th 整格 asc → desc → 取消循环，取消不 emit sort（旧契约）"
+        },
+        {
+          "file": "tests/e2e/components/c09.spec.ts",
+          "name": "Table：th 整格排序循环 desc→取消→asc→desc 与 aria-sort，按钮路径不双发"
+        }
+      ]
+    },
+    {
+      "seq": 268,
+      "section": 28,
+      "component": "table",
+      "oldFile": "table.test.ts",
+      "oldIndex": 10,
+      "oldName": "cell align",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/table/__tests__/table.test.ts",
+          "name": "迁移 T10 cell align：left/center/right 对齐类"
+        }
+      ]
+    },
+    {
+      "seq": 269,
+      "section": 28,
+      "component": "table",
+      "oldFile": "table.test.ts",
+      "oldIndex": 11,
+      "oldName": "empty data",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/table/__tests__/table.test.ts",
+          "name": "迁移 T11 empty data：空态渲染 FitEmpty 与默认文案"
+        }
+      ]
+    },
+    {
+      "seq": 270,
+      "section": 28,
+      "component": "table",
+      "oldFile": "table.test.ts",
+      "oldIndex": 12,
+      "oldName": "custom empty text",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/table/__tests__/table.test.ts",
+          "name": "迁移 T12 custom empty text：自定义空态文案"
+        }
+      ]
+    },
+    {
+      "seq": 271,
+      "section": 28,
+      "component": "table",
+      "oldFile": "table.test.ts",
+      "oldIndex": 13,
+      "oldName": "hide header",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/table/__tests__/table.test.ts",
+          "name": "迁移 T13 hide header：showHeader=false 不渲染表头"
+        }
+      ]
+    },
+    {
+      "seq": 272,
+      "section": 28,
+      "component": "table",
+      "oldFile": "table.test.ts",
+      "oldIndex": 14,
+      "oldName": "maxHeight",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/table/__tests__/table.test.ts",
+          "name": "迁移 T14 maxHeight/height：归一 px 落到根样式"
+        }
+      ]
+    },
+    {
+      "seq": 273,
+      "section": 28,
+      "component": "table",
+      "oldFile": "table.test.ts",
+      "oldIndex": 15,
+      "oldName": "row click event",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/table/__tests__/table.test.ts",
+          "name": "迁移 T15 row click：row-click(row, index)，行对象保持原始引用"
+        }
+      ]
+    },
+    {
+      "seq": 274,
+      "section": 28,
+      "component": "table",
+      "oldFile": "table.test.ts",
+      "oldIndex": 16,
+      "oldName": "row dblclick event",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/table/__tests__/table.test.ts",
+          "name": "迁移 T16 row dblclick：row-dblclick(row, index)"
+        }
+      ]
+    },
+    {
+      "seq": 275,
+      "section": 28,
+      "component": "table",
+      "oldFile": "table.test.ts",
+      "oldIndex": 17,
+      "oldName": "cell click event",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/table/__tests__/table.test.ts",
+          "name": "迁移 T17 cell click：cell-click(row, column, value, event)"
+        }
+      ]
+    },
+    {
+      "seq": 276,
+      "section": 28,
+      "component": "table",
+      "oldFile": "table.test.ts",
+      "oldIndex": 18,
+      "oldName": "header click event",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/table/__tests__/table.test.ts",
+          "name": "迁移 T18 header click：header-click(column, event)"
+        }
+      ]
+    },
+    {
+      "seq": 277,
+      "section": 28,
+      "component": "table",
+      "oldFile": "table.test.ts",
+      "oldIndex": 19,
+      "oldName": "custom cell slot",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/table/__tests__/table.test.ts",
+          "name": "迁移 T19 cell slot → default 插槽（破坏性改名）：作用域 { row, column, index }"
+        }
+      ]
+    },
+    {
+      "seq": 278,
+      "section": 28,
+      "component": "table",
+      "oldFile": "table.test.ts",
+      "oldIndex": 20,
+      "oldName": "custom header slot",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/table/__tests__/table.test.ts",
+          "name": "迁移 T20 header slot：作用域 { column, index }"
+        }
+      ]
+    },
+    {
+      "seq": 279,
+      "section": 28,
+      "component": "table",
+      "oldFile": "table.test.ts",
+      "oldIndex": 21,
+      "oldName": "expose methods",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/table/__tests__/table.test.ts",
+          "name": "迁移 T21 expose：sort/clearSort/toggleRowSelection/clearSelection/toggleAllSelection/setCurrentRow"
+        }
+      ]
+    },
+    {
+      "seq": 280,
+      "section": 29,
+      "component": "pagination",
+      "oldFile": "pagination.test.ts",
+      "oldIndex": 1,
+      "oldName": "mount with default",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/pagination/__tests__/pagination.test.ts",
+          "name": "迁移 P01 mount default：fit-pagination 根节点与默认 md 尺寸（旧 medium 改名）"
+        }
+      ]
+    },
+    {
+      "seq": 281,
+      "section": 29,
+      "component": "pagination",
+      "oldFile": "pagination.test.ts",
+      "oldIndex": 2,
+      "oldName": "total display",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/pagination/__tests__/pagination.test.ts",
+          "name": "迁移 P02 total display：共 N 条"
+        }
+      ]
+    },
+    {
+      "seq": 282,
+      "section": 29,
+      "component": "pagination",
+      "oldFile": "pagination.test.ts",
+      "oldIndex": 3,
+      "oldName": "page count calculation",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/pagination/__tests__/pagination.test.ts",
+          "name": "迁移 P03 page count calculation：total/pageSize 推算页数"
+        }
+      ]
+    },
+    {
+      "seq": 283,
+      "section": 29,
+      "component": "pagination",
+      "oldFile": "pagination.test.ts",
+      "oldIndex": 4,
+      "oldName": "current page",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/pagination/__tests__/pagination.test.ts",
+          "name": "迁移 P04 current page：is-active 当前页（旧 __item--active 改 is-*）"
+        }
+      ]
+    },
+    {
+      "seq": 284,
+      "section": 29,
+      "component": "pagination",
+      "oldFile": "pagination.test.ts",
+      "oldIndex": 5,
+      "oldName": "prev button",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/pagination/__tests__/pagination.test.ts",
+          "name": "迁移 P05 prev button：update:currentPage / current-change / prev-click"
+        }
+      ]
+    },
+    {
+      "seq": 285,
+      "section": 29,
+      "component": "pagination",
+      "oldFile": "pagination.test.ts",
+      "oldIndex": 6,
+      "oldName": "next button",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/pagination/__tests__/pagination.test.ts",
+          "name": "迁移 P06 next button：update:currentPage / current-change / next-click"
+        }
+      ]
+    },
+    {
+      "seq": 286,
+      "section": 29,
+      "component": "pagination",
+      "oldFile": "pagination.test.ts",
+      "oldIndex": 7,
+      "oldName": "page click",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/pagination/__tests__/pagination.test.ts",
+          "name": "迁移 P07 page click：点击页码发出 update 与 current-change"
+        }
+      ]
+    },
+    {
+      "seq": 287,
+      "section": 29,
+      "component": "pagination",
+      "oldFile": "pagination.test.ts",
+      "oldIndex": 8,
+      "oldName": "size classes",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/pagination/__tests__/pagination.test.ts",
+          "name": "迁移 P08 size classes：sm/lg 尺寸类（旧 small/large 改名）"
+        }
+      ]
+    },
+    {
+      "seq": 288,
+      "section": 29,
+      "component": "pagination",
+      "oldFile": "pagination.test.ts",
+      "oldIndex": 9,
+      "oldName": "disabled state",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/pagination/__tests__/pagination.test.ts",
+          "name": "迁移 P09 disabled state：is-disabled 根类且控件原生禁用、点击不 emit"
+        }
+      ]
+    },
+    {
+      "seq": 289,
+      "section": 29,
+      "component": "pagination",
+      "oldFile": "pagination.test.ts",
+      "oldIndex": 10,
+      "oldName": "background mode",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/pagination/__tests__/pagination.test.ts",
+          "name": "迁移 P10 background mode：is-background 根类"
+        }
+      ]
+    },
+    {
+      "seq": 290,
+      "section": 29,
+      "component": "pagination",
+      "oldFile": "pagination.test.ts",
+      "oldIndex": 11,
+      "oldName": "page size options",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/pagination/__tests__/pagination.test.ts",
+          "name": "迁移 P11 page size options：切换每页条数发出 update:pageSize 与 size-change"
+        }
+      ]
+    },
+    {
+      "seq": 291,
+      "section": 29,
+      "component": "pagination",
+      "oldFile": "pagination.test.ts",
+      "oldIndex": 12,
+      "oldName": "jumper",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/pagination/__tests__/pagination.test.ts",
+          "name": "迁移 P12 jumper：change 提交发出 update:currentPage 与 current-change"
+        }
+      ]
+    },
+    {
+      "seq": 292,
+      "section": 29,
+      "component": "pagination",
+      "oldFile": "pagination.test.ts",
+      "oldIndex": 13,
+      "oldName": "custom prev/next slots",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/pagination/__tests__/pagination.test.ts",
+          "name": "迁移 P13 custom prev/next slots：prev/next 插槽覆盖默认文案"
+        }
+      ]
+    },
+    {
+      "seq": 293,
+      "section": 29,
+      "component": "pagination",
+      "oldFile": "pagination.test.ts",
+      "oldIndex": 14,
+      "oldName": "hide on single page",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/pagination/__tests__/pagination.test.ts",
+          "name": "迁移 P14 hide on single page：单页隐藏，未开启时保留"
+        }
+      ]
+    },
+    {
+      "seq": 294,
+      "section": 29,
+      "component": "pagination",
+      "oldFile": "pagination.test.ts",
+      "oldIndex": 15,
+      "oldName": "pager count",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/pagination/__tests__/pagination.test.ts",
+          "name": "迁移 P15 pager count：页码按钮数量不超过 pagerCount"
+        }
+      ]
+    },
+    {
+      "seq": 295,
+      "section": 29,
+      "component": "pagination",
+      "oldFile": "pagination.test.ts",
+      "oldIndex": 16,
+      "oldName": "expose methods",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/pagination/__tests__/pagination.test.ts",
+          "name": "迁移 P16 expose methods：handlePrev / handleNext 驱动受控页码"
+        }
+      ]
+    },
+    {
+      "seq": 296,
+      "section": 30,
+      "component": "menu",
+      "oldFile": "menu.test.ts",
+      "oldIndex": 1,
+      "oldName": "mount with default",
+      "conclusion": "破坏替代",
+      "targets": [
+        {
+          "file": "packages/ui/src/menu/__tests__/menu.test.ts",
+          "name": "默认渲染：vertical 类与 nav+list 语义（迁移 menu#1：light 主题类移除，主题走容器）"
+        }
+      ]
+    },
+    {
+      "seq": 297,
+      "section": 30,
+      "component": "menu",
+      "oldFile": "menu.test.ts",
+      "oldIndex": 2,
+      "oldName": "mode variants",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/menu/__tests__/menu.test.ts",
+          "name": "mode=horizontal 渲染 horizontal 类（迁移 menu#2）"
+        }
+      ]
+    },
+    {
+      "seq": 298,
+      "section": 30,
+      "component": "menu",
+      "oldFile": "menu.test.ts",
+      "oldIndex": 3,
+      "oldName": "theme variants",
+      "conclusion": "破坏替代",
+      "targets": [
+        {
+          "file": "packages/ui/src/menu/__tests__/menu.test.ts",
+          "name": "theme prop 移除（迁移 menu#3 替代测试）：明暗由容器 data-fit-theme 决定"
+        }
+      ]
+    },
+    {
+      "seq": 299,
+      "section": 30,
+      "component": "menu",
+      "oldFile": "menu.test.ts",
+      "oldIndex": 4,
+      "oldName": "collapse mode",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/menu/__tests__/menu.test.ts",
+          "name": "collapse 渲染 is-collapsed 类并给按钮原生 title 提示（迁移 menu#4）"
+        }
+      ]
+    },
+    {
+      "seq": 300,
+      "section": 30,
+      "component": "menu",
+      "oldFile": "menu.test.ts",
+      "oldIndex": 5,
+      "oldName": "menu item click",
+      "conclusion": "破坏替代",
+      "targets": [
+        {
+          "file": "packages/ui/src/menu/__tests__/menu.test.ts",
+          "name": "点击菜单项发出 select 并标记 active + aria-current（迁移 menu#5：select 仅携带 key）"
+        }
+      ]
+    },
+    {
+      "seq": 301,
+      "section": 30,
+      "component": "menu",
+      "oldFile": "menu.test.ts",
+      "oldIndex": 6,
+      "oldName": "submenu toggle",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/menu/__tests__/menu.test.ts",
+          "name": "子菜单标题点击展开/收起，发出 open/close（迁移 menu#6）"
+        }
+      ]
+    },
+    {
+      "seq": 302,
+      "section": 30,
+      "component": "menu",
+      "oldFile": "menu.test.ts",
+      "oldIndex": 7,
+      "oldName": "disabled item",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/menu/__tests__/menu.test.ts",
+          "name": "disabled 项：is-disabled 类 + 原生 disabled，点击不发出 select（迁移 menu#7）"
+        }
+      ]
+    },
+    {
+      "seq": 303,
+      "section": 31,
+      "component": "tabs",
+      "oldFile": "tabs.test.ts",
+      "oldIndex": 1,
+      "oldName": "should render correctly with default props",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/tabs/__tests__/tabs.test.ts",
+          "name": "默认渲染：2 个导航项与 2 个面板（迁移 tabs#1）"
+        }
+      ]
+    },
+    {
+      "seq": 304,
+      "section": 31,
+      "component": "tabs",
+      "oldFile": "tabs.test.ts",
+      "oldIndex": 2,
+      "oldName": "should activate the first tab by default",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/tabs/__tests__/tabs.test.ts",
+          "name": "默认激活首个标签（迁移 tabs#2）"
+        }
+      ]
+    },
+    {
+      "seq": 305,
+      "section": 31,
+      "component": "tabs",
+      "oldFile": "tabs.test.ts",
+      "oldIndex": 3,
+      "oldName": "should activate the specified tab when activeKey is provided",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/tabs/__tests__/tabs.test.ts",
+          "name": "modelValue 指定激活项（迁移 tabs#3：activeKey 更名 modelValue，key 移除以 name 为标识）"
+        }
+      ]
+    },
+    {
+      "seq": 306,
+      "section": 31,
+      "component": "tabs",
+      "oldFile": "tabs.test.ts",
+      "oldIndex": 4,
+      "oldName": "should emit update:activeKey event when tab is clicked",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/tabs/__tests__/tabs.test.ts",
+          "name": "点击发出 update:modelValue 与 change（迁移 tabs#4）"
+        }
+      ]
+    },
+    {
+      "seq": 307,
+      "section": 31,
+      "component": "tabs",
+      "oldFile": "tabs.test.ts",
+      "oldIndex": 5,
+      "oldName": "should emit tabClick event when tab is clicked",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/tabs/__tests__/tabs.test.ts",
+          "name": "点击发出 tab-click（迁移 tabs#5：tabClick 更名 tab-click）；重复点击不重复 change"
+        }
+      ]
+    },
+    {
+      "seq": 308,
+      "section": 31,
+      "component": "tabs",
+      "oldFile": "tabs.test.ts",
+      "oldIndex": 6,
+      "oldName": "should render scrollable tabs when scrollable prop is true",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/tabs/__tests__/tabs.test.ts",
+          "name": "scrollable 渲染滚动容器类（迁移 tabs#6）"
+        }
+      ]
+    },
+    {
+      "seq": 309,
+      "section": 31,
+      "component": "tabs",
+      "oldFile": "tabs.test.ts",
+      "oldIndex": 7,
+      "oldName": "should handle keydown events correctly",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/tabs/__tests__/tabs.test.ts",
+          "name": "ArrowRight/ArrowLeft 循环切换（迁移 tabs#7），跳过 disabled"
+        },
+        {
+          "file": "tests/e2e/components/c10.spec.ts",
+          "name": "Tabs：键盘 Left/Right 循环跳过禁用、Home/End 与焦点跟随"
+        }
+      ]
+    },
+    {
+      "seq": 310,
+      "section": 31,
+      "component": "tabs",
+      "oldFile": "tabs.test.ts",
+      "oldIndex": 8,
+      "oldName": "should handle tabs without keys correctly",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/tabs/__tests__/tabs.test.ts",
+          "name": "无 key 的 tabs 数据正常渲染（迁移 tabs#8：新 API 仅 name 标识）"
+        }
+      ]
+    },
+    {
+      "seq": 311,
+      "section": 32,
+      "component": "breadcrumb",
+      "oldFile": "breadcrumb.test.ts",
+      "oldIndex": 1,
+      "oldName": "mount with default",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/breadcrumb/__tests__/breadcrumb.test.ts",
+          "name": "默认渲染：nav+ol 语义与 aria-label（迁移 breadcrumb#1）"
+        }
+      ]
+    },
+    {
+      "seq": 312,
+      "section": 32,
+      "component": "breadcrumb",
+      "oldFile": "breadcrumb.test.ts",
+      "oldIndex": 2,
+      "oldName": "custom separator",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/breadcrumb/__tests__/breadcrumb.test.ts",
+          "name": "自定义 separator=\">\"（迁移 breadcrumb#2）；默认 \"/\"；末项无分隔符"
+        }
+      ]
+    },
+    {
+      "seq": 313,
+      "section": 32,
+      "component": "breadcrumb",
+      "oldFile": "breadcrumb.test.ts",
+      "oldIndex": 3,
+      "oldName": "item click",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/breadcrumb/__tests__/breadcrumb.test.ts",
+          "name": "点击项发出 click[item, index]，携带原 item 对象（迁移 breadcrumb#3）"
+        }
+      ]
+    },
+    {
+      "seq": 314,
+      "section": 32,
+      "component": "breadcrumb",
+      "oldFile": "breadcrumb.test.ts",
+      "oldIndex": 4,
+      "oldName": "disabled item",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/breadcrumb/__tests__/breadcrumb.test.ts",
+          "name": "disabled 项：is-disabled 类 + aria-disabled + tabindex=-1，点击阻断且不发出（迁移 breadcrumb#4）"
+        }
+      ]
+    },
+    {
+      "seq": 315,
+      "section": 32,
+      "component": "breadcrumb",
+      "oldFile": "breadcrumb.test.ts",
+      "oldIndex": 5,
+      "oldName": "item slot",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/breadcrumb/__tests__/breadcrumb.test.ts",
+          "name": "item 作用域插槽自定义内容（迁移 breadcrumb#5，经宿主 #item=\"{ item }\"）"
+        }
+      ]
+    },
+    {
+      "seq": 316,
+      "section": 33,
+      "component": "select",
+      "oldFile": "select.test.ts",
+      "oldIndex": 1,
+      "oldName": "mount with default",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/select/__tests__/select.test.ts",
+          "name": "默认渲染：根节点 + md 尺寸档（旧用例1 对照，medium→md）"
+        }
+      ]
+    },
+    {
+      "seq": 317,
+      "section": 33,
+      "component": "select",
+      "oldFile": "select.test.ts",
+      "oldIndex": 2,
+      "oldName": "v-model updates (single)",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/select/__tests__/select.test.ts",
+          "name": "单选 v-model：点击选项发出 update:modelValue 与 change 并关闭（旧用例2 对照）"
+        },
+        {
+          "file": "tests/e2e/components/c11.spec.ts",
+          "name": "Select：单选展开/选择/禁用项与 aria 契约"
+        }
+      ]
+    },
+    {
+      "seq": 318,
+      "section": 33,
+      "component": "select",
+      "oldFile": "select.test.ts",
+      "oldIndex": 3,
+      "oldName": "v-model updates (multiple)",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/select/__tests__/select.test.ts",
+          "name": "多选 v-model：逐次追加且浮层保持打开（旧用例3 对照）"
+        },
+        {
+          "file": "tests/e2e/components/c11.spec.ts",
+          "name": "Select：多选标签切换、remove-tag 与 multipleLimit 上限"
+        }
+      ]
+    },
+    {
+      "seq": 319,
+      "section": 33,
+      "component": "select",
+      "oldFile": "select.test.ts",
+      "oldIndex": 4,
+      "oldName": "size classes",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/select/__tests__/select.test.ts",
+          "name": "尺寸类：sm/lg（旧用例4 对照，small/large→sm/lg）"
+        },
+        {
+          "file": "tests/e2e/components/c11.spec.ts",
+          "name": "Select：外部点击关闭、清空按钮与禁用/尺寸/错误状态"
+        }
+      ]
+    },
+    {
+      "seq": 320,
+      "section": 33,
+      "component": "select",
+      "oldFile": "select.test.ts",
+      "oldIndex": 5,
+      "oldName": "disabled state",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/select/__tests__/select.test.ts",
+          "name": "禁用：is-disabled 类且点击不展开（旧用例5 对照）"
+        }
+      ]
+    },
+    {
+      "seq": 321,
+      "section": 33,
+      "component": "select",
+      "oldFile": "select.test.ts",
+      "oldIndex": 6,
+      "oldName": "clearable",
+      "conclusion": "破坏替代",
+      "targets": [
+        {
+          "file": "packages/ui/src/select/__tests__/select.test.ts",
+          "name": "可清空：悬停显示清空按钮，点击发出 clear 并置空（旧用例6 对照）"
+        }
+      ]
+    },
+    {
+      "seq": 322,
+      "section": 33,
+      "component": "select",
+      "oldFile": "select.test.ts",
+      "oldIndex": 7,
+      "oldName": "filterable",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/select/__tests__/select.test.ts",
+          "name": "可搜索：内嵌输入框存在，输入按 label 过滤（旧用例7 对照）"
+        },
+        {
+          "file": "tests/e2e/components/c11.spec.ts",
+          "name": "Select：filterable 搜索过滤与 IME 组合保护（场景 4）"
+        }
+      ]
+    },
+    {
+      "seq": 323,
+      "section": 33,
+      "component": "select",
+      "oldFile": "select.test.ts",
+      "oldIndex": 8,
+      "oldName": "remove tag (multiple)",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/select/__tests__/select.test.ts",
+          "name": "移除标签：点击标签关闭按钮发出 update 与 remove-tag（旧用例8 对照）"
+        }
+      ]
+    },
+    {
+      "seq": 324,
+      "section": 33,
+      "component": "select",
+      "oldFile": "select.test.ts",
+      "oldIndex": 9,
+      "oldName": "multiple limit",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/select/__tests__/select.test.ts",
+          "name": "multipleLimit：超限不截断已选值，且阻止继续新增（旧用例9 对照）"
+        },
+        {
+          "file": "tests/e2e/components/c11.spec.ts",
+          "name": "Select：多选标签切换、remove-tag 与 multipleLimit 上限"
+        }
+      ]
+    },
+    {
+      "seq": 325,
+      "section": 33,
+      "component": "select",
+      "oldFile": "select.test.ts",
+      "oldIndex": 10,
+      "oldName": "disabled option",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/select/__tests__/select.test.ts",
+          "name": "禁用选项：点击不更新值且 aria-disabled 标注（旧用例10 对照）"
+        }
+      ]
+    },
+    {
+      "seq": 326,
+      "section": 33,
+      "component": "select",
+      "oldFile": "select.test.ts",
+      "oldIndex": 11,
+      "oldName": "grouped options",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/select/__tests__/select.test.ts",
+          "name": "分组选项：分组标题不可选，子选项正常选中（旧用例11 对照）"
+        },
+        {
+          "file": "packages/ui/src/select/__tests__/select.test.ts",
+          "name": "分组过滤：仅保留命中子选项的分组"
+        }
+      ]
+    },
+    {
+      "seq": 327,
+      "section": 33,
+      "component": "select",
+      "oldFile": "select.test.ts",
+      "oldIndex": 12,
+      "oldName": "keyboard navigation",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/select/__tests__/select.test.ts",
+          "name": "键盘：ArrowDown 展开并移动 active、Enter 选中、Esc 关闭（旧用例12 对照）"
+        },
+        {
+          "file": "packages/ui/src/select/__tests__/select.test.ts",
+          "name": "键盘：ArrowUp/Home/End 循环并跳过禁用项"
+        },
+        {
+          "file": "tests/e2e/components/c11.spec.ts",
+          "name": "Select：键盘 listbox（Arrow/Enter/Esc/Home/End/Space/Tab）与焦点还原"
+        }
+      ]
+    },
+    {
+      "seq": 328,
+      "section": 33,
+      "component": "select",
+      "oldFile": "select.test.ts",
+      "oldIndex": 13,
+      "oldName": "focus and blur events",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/select/__tests__/select.test.ts",
+          "name": "focus/blur 事件（旧用例13 对照）"
+        }
+      ]
+    },
+    {
+      "seq": 329,
+      "section": 34,
+      "component": "code-block",
+      "oldFile": "codeblock.test.ts",
+      "oldIndex": 1,
+      "oldName": "mount 能渲染默认标题与语言",
+      "conclusion": "等价",
+      "targets": [
+        {
+          "file": "packages/ui/src/code-block/__tests__/code-block.test.ts",
+          "name": "默认渲染：默认标题「代码示例」与语言 js（旧用例1 对照）"
+        }
+      ]
+    },
+    {
+      "seq": 330,
+      "section": 34,
+      "component": "code-block",
+      "oldFile": "codeblock.test.ts",
+      "oldIndex": 2,
+      "oldName": "接受 title、lang、theme 并正确渲染",
+      "conclusion": "破坏替代",
+      "targets": [
+        {
+          "file": "packages/ui/src/code-block/__tests__/code-block.test.ts",
+          "name": "接受 title/language 并正确渲染（旧用例2 对照，lang→language、theme prop 移除）"
+        }
+      ]
+    },
+    {
+      "seq": 331,
+      "section": 34,
+      "component": "code-block",
+      "oldFile": "codeblock.test.ts",
+      "oldIndex": 3,
+      "oldName": "语言切换不报错",
+      "conclusion": "改名",
+      "targets": [
+        {
+          "file": "packages/ui/src/code-block/__tests__/code-block.test.ts",
+          "name": "语言切换不报错且标签更新（旧用例3 对照）"
+        }
+      ]
+    },
+    {
+      "seq": 332,
+      "section": 34,
+      "component": "code-block",
+      "oldFile": "codeblock.test.ts",
+      "oldIndex": 4,
+      "oldName": "主题切换不报错",
+      "conclusion": "破坏替代",
+      "targets": [
+        {
+          "file": "packages/ui/src/code-block/__tests__/code-block.test.ts",
+          "name": "主题随 data-fit-theme 明暗切换（旧用例4 替代：theme prop→环境主题）"
+        }
+      ]
+    }
+  ]
+}

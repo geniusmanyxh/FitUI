@@ -1,0 +1,99 @@
+$ mv tests/unit/docs-api-check/migration-audit-data.json /tmp (模拟数据未落地)
+$ pnpm exec vitest run tests/unit/docs-api-check/migration-audit.test.ts
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/r04
+
+ ❯ |unit| tests/unit/docs-api-check/migration-audit.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/unit/docs-api-check/migration-audit.test.ts [ tests/unit/docs-api-check/migration-audit.test.ts ]
+Error: ENOENT: no such file or directory, open 'F:\CodeSpace\FitUI\.worktrees\r04\tests\unit\docs-api-check\migration-audit-data.json'
+ ❯ tests/unit/docs-api-check/migration-audit.test.ts:43:3
+     41|
+     42| const data = JSON.parse(
+     43|   readFileSync(resolve(repoRoot, 'tests/unit/docs-api-check/migration-…
+       |   ^
+     44| ) as AuditData
+     45|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  07:37:57
+   Duration  703ms (transform 27ms, setup 0ms, import 0ms, tests 0ms, environment 499ms)
+
+EXIT:1
+
+--- 变异负向（改错 1 个导出映射 newName）---
+$ pnpm exec vitest run tests/unit/docs-api-check/migration-audit.test.ts
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/r04
+
+ ❯ |unit| tests/unit/docs-api-check/migration-audit.test.ts (7 tests | 3 failed) 22ms
+     ✓ 43/43 导出覆盖 34 目录，结论分类计数为 破坏替代 39 / 等价 4 / 改名 0 / 移除 0 3ms
+     × 映射规则与两个特例正确：FModal→FitDialog、FToolTip→FitTooltip，其余 F*→Fit* 4ms
+     × 与 packages/ui/src/index.ts 当前导出无矛盾：43 个新导出均在、旧名均不在 2ms
+     × 与 R02 冻结基线、R03 manifest/包声明子路径一致 1ms
+     ✓ 332 条闭环：35 个旧测试文件计数与迁移清单一致，结论计数 等价 241 / 改名 50 / 破坏替代 41 1ms
+     ✓ 每条旧测试的唯一键不重复，且仅 3 条纯移除行无替代定位 0ms
+     ✓ 329 条有替代定位的旧测试均指向当前真实存在的测试文件与用例名 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/unit/docs-api-check/migration-audit.test.ts > R04 迁移核对：43 个旧公开导出映射 > 映射规则与两个特例正确：FModal→FitDialog、FToolTip→FitTooltip，其余 F*→Fit*
+AssertionError: FButton: expected 'FitButtonX' to be 'FitButton' // Object.is equality
+
+Expected: "FitButton"
+Received: "FitButtonX"
+
+ ❯ tests/unit/docs-api-check/migration-audit.test.ts:162:42
+    160|     for (const item of data.exports) {
+    161|       const expected = special.get(item.oldName) ?? item.oldName.repla…
+    162|       expect(item.newName, item.oldName).toBe(expected)
+       |                                          ^
+    163|       expect(item.subpath).toBe(`./${item.dir}`)
+    164|       expect(item.styleSubpath).toBe(`./${item.dir}/style.css`)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |unit| tests/unit/docs-api-check/migration-audit.test.ts > R04 迁移核对：43 个旧公开导出映射 > 与 packages/ui/src/index.ts 当前导出无矛盾：43 个新导出均在、旧名均不在
+AssertionError: FitButtonX 应导出于 index.ts: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/unit/docs-api-check/migration-audit.test.ts:171:79
+    169|     const indexExports = parseIndexExports()
+    170|     for (const item of data.exports) {
+    171|       expect(indexExports.has(item.newName), `${item.newName} 应导出于 ind…
+       |                                                                               ^
+    172|       expect(indexExports.has(item.oldName), `${item.oldName} 不应再导出于 i…
+    173|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |unit| tests/unit/docs-api-check/migration-audit.test.ts > R04 迁移核对：43 个旧公开导出映射 > 与 R02 冻结基线、R03 manifest/包声明子路径一致
+AssertionError: FitButtonX 应在冻结 values: expected [ 'FORM_CONTEXT_KEY', …(79) ] to include 'FitButtonX'
+ ❯ tests/unit/docs-api-check/migration-audit.test.ts:184:62
+    182|     }
+    183|     for (const item of data.exports) {
+    184|       expect(uiFreeze.values, `${item.newName} 应在冻结 values`).toContain…
+       |                                                              ^
+    185|       expect(uiFreeze.values, `${item.oldName} 不应在冻结 values`).not.toCo…
+    186|       const frozen = uiFreeze.components[item.newName]
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 4 passed (7)
+   Start at  07:37:59
+   Duration  710ms (transform 34ms, setup 0ms, import 81ms, tests 22ms, environment 472ms)
+
+EXIT:1
