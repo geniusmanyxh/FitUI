@@ -1,0 +1,354 @@
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/r05
+
+ ❯ |unit| apps/migration-example/src/__tests__/store.test.ts (0 test)
+ ❯ |unit| tests/unit/ci/ci-workflows.test.ts (10 tests | 1 failed) 760ms
+     ✓ 所有 workflow YAML 可本地解析且包含 name/on/jobs 141ms
+     ✓ fit2-ci.yml 触发覆盖 dev-vite8、fit2/** 与相关 PR，并支持手动触发 23ms
+     ✓ fit2-ci.yml 包含变更检测、PR 检查与集成分支检查 28ms
+     ✓ 夜间/性能/发布候选 workflow 覆盖对应流程与触发 21ms
+     ✓ Playwright 安装使用冻结版本 1.66.1 与系统依赖（--with-deps） 4ms
+     ✓ Changesets baseBranch 统一为 dev-vite8 17ms
+     × 根命令保留 verify / verify:release 并新增 CI 脚本 15ms
+     ✓ verify / verify-release / ci 流程保留 --steps 校验（未知步骤非零退出）  463ms
+     ✓ 每个执行 CI 流程的 job 都保留状态日志与失败产物（报告/截图/trace/退出码） 22ms
+     ✓ 共享消费夹具任务串行：无 matrix 并发、执行器串行、消费 vitest 单 worker 20ms
+ ❯ |unit| apps/migration-example/src/__tests__/app-source.test.ts (10 tests | 9 failed) 45ms
+     × workspace 包名、脚本与依赖仅使用现有 catalog 与 fit-ui workspace 12ms
+     × 独立 tsconfig 严格模式（strict + noUncheckedIndexedAccess + skipLibCheck:false + 无 paths/extends） 2ms
+     × Vite 配置启用 Vapor 自动导入插件、strictPort 与 5153 默认端口 1ms
+     × index.html 与 Vapor 入口：createVaporApp + /theme 令牌 + /style 全量样式 + 主题防闪烁脚本 1ms
+     × 全部 .vue 使用 <script setup lang="ts" vapor> 且无 VDOM/实例逃逸写法 3ms
+     × 只导入公开包 API，禁止 @fit-internal / packages 源码 / 未公开子路径 / fit-ai / 第三方库 2ms
+     × 样式契约：根入口仅 app.vue 值导入并配合 /style；自动导入文件不手写 Fit* 值导入；显式子路径导入齐全 14ms
+     × 组件覆盖：迁移涉及的核心 1.x 组件在 2.0 均有对应使用 3ms
+     ✓ 不发起真实网络请求，且源码中无外部 URL 1ms
+     × 应用结构完整：入口、store、模拟 API、数据、工具、组件与 README 齐全 2ms
+ ❯ |unit| apps/migration-example/src/__tests__/profile.test.ts (0 test)
+ ❯ |unit| apps/migration-example/src/__tests__/migration-comparison.test.ts (0 test)
+ ❯ |unit| tests/unit/ci/ci-flows.test.ts (7 tests | 1 failed) 318ms
+     ✓ 包含 pr / integration / nightly / perf / release 五类流程 6ms
+     ✓ PR 流程覆盖 lint/format/typecheck/unit/coverage/build/消费测试/浏览器冒烟 4ms
+     × 集成流程覆盖完整包检查/Tree Shaking/文档构建/浏览器回归 11ms
+     ✓ 夜间流程覆盖三浏览器四视口/视觉/无障碍/全部示例 1ms
+     ✓ 性能流程包含现有 8 场景与新增专项场景钩子；发布候选执行 verify:release 3ms
+     ✓ 变更检测输出控制 PR 可选步骤；full 强制全部执行 3ms
+     ✓ CLI --help 列出五类流程，未知流程非零退出 284ms
+ ❯ |unit| apps/migration-example/src/__tests__/mock-api.test.ts (0 test)
+ ❯ |unit| apps/migration-example/src/__tests__/theme.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| apps/migration-example/src/__tests__/migration-comparison.test.ts [ apps/migration-example/src/__tests__/migration-comparison.test.ts ]
+Error: Failed to resolve import "../data/migration-comparison" from "apps/migration-example/src/__tests__/migration-comparison.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: F:/CodeSpace/FitUI/.worktrees/r05/apps/migration-example/src/__tests__/migration-comparison.test.ts:3:49
+  1  |  // R05 迁移参考应用：迁移对照与样式契约数据单测（结构完整、主题覆盖、与迁移指南事实一致）。
+  2  |  import { describe, expect, it } from "vitest";
+  3  |  import { MIGRATION_ITEMS, STYLE_CONTRACTS } from "../data/migration-comparison";
+     |                                                    ^
+  4  |  const REQUIRED_ITEM_IDS = [
+  5  |  	"vapor-entry",
+ ❯ TransformPluginContext._formatLog node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9372:39
+ ❯ TransformPluginContext.error node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9369:14
+ ❯ resolveId node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28604:18
+ ❯ node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28703:23
+ ❯ TransformPluginContext.transform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28676:4
+ ❯ EnvironmentPluginContainer.transform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9138:14
+ ❯ loadAndTransform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:19892:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/16]⎯
+
+ FAIL  |unit| apps/migration-example/src/__tests__/mock-api.test.ts [ apps/migration-example/src/__tests__/mock-api.test.ts ]
+Error: Failed to resolve import "../api/mock-api" from "apps/migration-example/src/__tests__/mock-api.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: F:/CodeSpace/FitUI/.worktrees/r05/apps/migration-example/src/__tests__/mock-api.test.ts:3:71
+  1  |  // R05 迁移参考应用：本地模拟 API 单测（延迟/中止/一次性失败/重置/监听器清理）。
+  2  |  import { afterEach, describe, expect, it, vi } from "vitest";
+  3  |  import { createMockApi, DEFAULT_MOCK_CONFIG } from "../api/mock-api";
+     |                                                      ^
+  4  |  function draft(patch = {}) {
+  5  |  	return {
+ ❯ TransformPluginContext._formatLog node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9372:39
+ ❯ TransformPluginContext.error node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9369:14
+ ❯ resolveId node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28604:18
+ ❯ node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28703:23
+ ❯ TransformPluginContext.transform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28676:4
+ ❯ EnvironmentPluginContainer.transform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9138:14
+ ❯ loadAndTransform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:19892:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/16]⎯
+
+ FAIL  |unit| apps/migration-example/src/__tests__/profile.test.ts [ apps/migration-example/src/__tests__/profile.test.ts ]
+Error: Failed to resolve import "../utils/profile" from "apps/migration-example/src/__tests__/profile.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: F:/CodeSpace/FitUI/.worktrees/r05/apps/migration-example/src/__tests__/profile.test.ts:21:7
+  2  |  import { describe, expect, it } from "vitest";
+  3  |  import { DEPARTMENT_OPTIONS, PERMISSION_OPTIONS, ROLE_OPTIONS, SEED_MEMBERS, SEED_PROFILE } from "../data/seed";
+  4  |  ...FILE_MESSAGES, toProfileDraft, validateProfileDraft } from "../utils/profile";
+     |                                                                 ^
+  5  |  function validDraft(patch = {}) {
+  6  |  	return {
+ ❯ TransformPluginContext._formatLog node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9372:39
+ ❯ TransformPluginContext.error node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9369:14
+ ❯ resolveId node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28604:18
+ ❯ node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28703:23
+ ❯ TransformPluginContext.transform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28676:4
+ ❯ EnvironmentPluginContainer.transform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9138:14
+ ❯ loadAndTransform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:19892:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/16]⎯
+
+ FAIL  |unit| apps/migration-example/src/__tests__/store.test.ts [ apps/migration-example/src/__tests__/store.test.ts ]
+Error: Failed to resolve import "../store" from "apps/migration-example/src/__tests__/store.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: F:/CodeSpace/FitUI/.worktrees/r05/apps/migration-example/src/__tests__/store.test.ts:5:65
+  2  |  import { describe, expect, it, vi } from "vitest";
+  3  |  import { SEED_MEMBERS, SEED_PROFILE, cloneMember } from "../data/seed";
+  4  |  import { createMigrationStore } from "../store";
+     |                                        ^
+  5  |  function deferred() {
+  6  |  	let resolve;
+ ❯ TransformPluginContext._formatLog node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9372:39
+ ❯ TransformPluginContext.error node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9369:14
+ ❯ resolveId node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28604:18
+ ❯ node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28703:23
+ ❯ TransformPluginContext.transform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28676:4
+ ❯ EnvironmentPluginContainer.transform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9138:14
+ ❯ loadAndTransform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:19892:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/16]⎯
+
+ FAIL  |unit| apps/migration-example/src/__tests__/theme.test.ts [ apps/migration-example/src/__tests__/theme.test.ts ]
+Error: Failed to resolve import "../utils/theme" from "apps/migration-example/src/__tests__/theme.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: F:/CodeSpace/FitUI/.worktrees/r05/apps/migration-example/src/__tests__/theme.test.ts:8:7
+  1  |  // R05 迁移参考应用：主题初始化与持久化单测（?theme 优先、localStorage 回落、存储异常兜底）。
+  2  |  import { describe, expect, it } from "vitest";
+  3  |  import { persistTheme, resolveInitialTheme, THEME_STORAGE_KEY } from "../utils/theme";
+     |                                                                        ^
+  4  |  function memoryStorage(initial = {}) {
+  5  |  	const data = { ...initial };
+ ❯ TransformPluginContext._formatLog node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9372:39
+ ❯ TransformPluginContext.error node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9369:14
+ ❯ resolveId node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28604:18
+ ❯ node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28703:23
+ ❯ TransformPluginContext.transform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28676:4
+ ❯ EnvironmentPluginContainer.transform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9138:14
+ ❯ loadAndTransform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:19892:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/16]⎯
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/unit/ci/ci-flows.test.ts > ci.mjs 五类流程定义 > 集成流程覆盖完整包检查/Tree Shaking/文档构建/浏览器回归
+AssertionError: migration-example:build: expected [ 'lint', 'format:check', …(17) ] to include 'migration-example:build'
+ ❯ tests/unit/ci/ci-flows.test.ts:54:29
+     52|       'test:e2e:chromium',
+     53|     ]) {
+     54|       expect(labels, label).toContain(label)
+       |                             ^
+     55|     }
+     56|     expect(labels).toHaveLength(20)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/16]⎯
+
+ FAIL  |unit| tests/unit/ci/ci-workflows.test.ts > Playwright 冻结版本、Changesets 与根命令 > 根命令保留 verify / verify:release 并新增 CI 脚本
+AssertionError: expected undefined to be 'pnpm --filter @fit-apps/migration-exa…' // Object.is equality
+
+- Expected:
+"pnpm --filter @fit-apps/migration-example dev"
+
++ Received:
+undefined
+
+ ❯ tests/unit/ci/ci-workflows.test.ts:264:50
+    262|       'pnpm --filter @fit-apps/ai-workspace-example build',
+    263|     )
+    264|     expect(pkg.scripts['migration-example:dev']).toBe(
+       |                                                  ^
+    265|       'pnpm --filter @fit-apps/migration-example dev',
+    266|     )
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/16]⎯
+
+ FAIL  |unit| apps/migration-example/src/__tests__/app-source.test.ts > migration-example 包与构建配置 > workspace 包名、脚本与依赖仅使用现有 catalog 与 fit-ui workspace
+Error: ENOENT: no such file or directory, open 'F:\CodeSpace\FitUI\.worktrees\r05\apps\migration-example\package.json'
+ ❯ readAppFile apps/migration-example/src/__tests__/app-source.test.ts:67:10
+     65|
+     66| function readAppFile(name: string): string {
+     67|   return readFileSync(resolve(APP_DIR, name), 'utf-8')
+       |          ^
+     68| }
+     69|
+ ❯ apps/migration-example/src/__tests__/app-source.test.ts:126:28
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/16]⎯
+
+ FAIL  |unit| apps/migration-example/src/__tests__/app-source.test.ts > migration-example 包与构建配置 > 独立 tsconfig 严格模式（strict + noUncheckedIndexedAccess + skipLibCheck:false + 无 paths/extends）
+Error: ENOENT: no such file or directory, open 'F:\CodeSpace\FitUI\.worktrees\r05\apps\migration-example\tsconfig.json'
+ ❯ readAppFile apps/migration-example/src/__tests__/app-source.test.ts:67:10
+     65|
+     66| function readAppFile(name: string): string {
+     67|   return readFileSync(resolve(APP_DIR, name), 'utf-8')
+       |          ^
+     68| }
+     69|
+ ❯ apps/migration-example/src/__tests__/app-source.test.ts:157:33
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/16]⎯
+
+ FAIL  |unit| apps/migration-example/src/__tests__/app-source.test.ts > migration-example 包与构建配置 > Vite 配置启用 Vapor 自动导入插件、strictPort 与 5153 默认端口
+Error: ENOENT: no such file or directory, open 'F:\CodeSpace\FitUI\.worktrees\r05\apps\migration-example\vite.config.ts'
+ ❯ readAppFile apps/migration-example/src/__tests__/app-source.test.ts:67:10
+     65|
+     66| function readAppFile(name: string): string {
+     67|   return readFileSync(resolve(APP_DIR, name), 'utf-8')
+       |          ^
+     68| }
+     69|
+ ❯ apps/migration-example/src/__tests__/app-source.test.ts:172:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/16]⎯
+
+ FAIL  |unit| apps/migration-example/src/__tests__/app-source.test.ts > migration-example 包与构建配置 > index.html 与 Vapor 入口：createVaporApp + /theme 令牌 + /style 全量样式 + 主题防闪烁脚本
+Error: ENOENT: no such file or directory, open 'F:\CodeSpace\FitUI\.worktrees\r05\apps\migration-example\index.html'
+ ❯ readAppFile apps/migration-example/src/__tests__/app-source.test.ts:67:10
+     65|
+     66| function readAppFile(name: string): string {
+     67|   return readFileSync(resolve(APP_DIR, name), 'utf-8')
+       |          ^
+     68| }
+     69|
+ ❯ apps/migration-example/src/__tests__/app-source.test.ts:183:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/16]⎯
+
+ FAIL  |unit| apps/migration-example/src/__tests__/app-source.test.ts > migration-example 源码约束 > 全部 .vue 使用 <script setup lang="ts" vapor> 且无 VDOM/实例逃逸写法
+AssertionError: expected 0 to be greater than or equal to 6
+ ❯ apps/migration-example/src/__tests__/app-source.test.ts:200:26
+    198|   it('全部 .vue 使用 <script setup lang="ts" vapor> 且无 VDOM/实例逃逸写法', () =>…
+    199|     const files = srcFiles().filter((file) => file.path.endsWith('.vue…
+    200|     expect(files.length).toBeGreaterThanOrEqual(6)
+       |                          ^
+    201|     for (const file of files) {
+    202|       expect(file.content, file.path).toMatch(/<script setup lang="ts"…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/16]⎯
+
+ FAIL  |unit| apps/migration-example/src/__tests__/app-source.test.ts > migration-example 源码约束 > 只导入公开包 API，禁止 @fit-internal / packages 源码 / 未公开子路径 / fit-ai / 第三方库
+AssertionError: expected 0 to be greater than or equal to 14
+ ❯ apps/migration-example/src/__tests__/app-source.test.ts:215:26
+    213|   it('只导入公开包 API，禁止 @fit-internal / packages 源码 / 未公开子路径 / fit-ai / 第三…
+    214|     const files = srcFiles()
+    215|     expect(files.length).toBeGreaterThanOrEqual(14)
+       |                          ^
+    216|     for (const file of files) {
+    217|       expect(file.content, file.path).not.toContain('@fit-internal')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/16]⎯
+
+ FAIL  |unit| apps/migration-example/src/__tests__/app-source.test.ts > migration-example 源码约束 > 样式契约：根入口仅 app.vue 值导入并配合 /style；自动导入文件不手写 Fit* 值导入；显式子路径导入齐全
+AssertionError: expected [] to deeply equal [ 'src/app.vue' ]
+
+- Expected
++ Received
+
+- [
+-   "src/app.vue",
+- ]
++ []
+
+ ❯ apps/migration-example/src/__tests__/app-source.test.ts:239:34
+    237|       .filter((file) => file.content.match(/^import\s+(?!type\b)[^\n]*…
+    238|       .map((file) => file.path)
+    239|     expect(rootValueImportFiles).toEqual(['src/app.vue'])
+       |                                  ^
+    240|     const app = readAppFile('src/app.vue')
+    241|     expect(app).toMatch(/import\s+\{[^}]*\bFitConfigProvider\b[^}]*\}\…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/16]⎯
+
+ FAIL  |unit| apps/migration-example/src/__tests__/app-source.test.ts > migration-example 源码约束 > 组件覆盖：迁移涉及的核心 1.x 组件在 2.0 均有对应使用
+AssertionError: 缺少组件使用：FitConfigProvider: expected '' to contain 'FitConfigProvider'
+
+- Expected
++ Received
+
+- FitConfigProvider
+
+ ❯ apps/migration-example/src/__tests__/app-source.test.ts:288:42
+    286|       .join('\n')
+    287|     for (const name of REQUIRED_COMPONENTS) {
+    288|       expect(contents, `缺少组件使用：${name}`).toContain(name)
+       |                                          ^
+    289|     }
+    290|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/16]⎯
+
+ FAIL  |unit| apps/migration-example/src/__tests__/app-source.test.ts > migration-example 源码约束 > 应用结构完整：入口、store、模拟 API、数据、工具、组件与 README 齐全
+AssertionError: README.md: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ apps/migration-example/src/__tests__/app-source.test.ts:330:56
+    328|       'src/components/migration-compare.vue',
+    329|     ]) {
+    330|       expect(existsSync(resolve(APP_DIR, file)), file).toBe(true)
+       |                                                        ^
+    331|     }
+    332|     const app = readAppFile('src/app.vue')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/16]⎯
+
+
+ Test Files  8 failed (8)
+      Tests  11 failed | 16 passed (27)
+   Start at  09:12:47
+   Duration  13.64s (transform 424ms, setup 0ms, import 836ms, tests 1.12s, environment 18.86s)
+
+EXIT:1
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/r05
+
+(node:26668) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ❯ tests/consumer/fixture.test.ts (6 tests | 1 failed) 1030ms
+     ✓ 缓存键包含 tarball、消费清单与工具版本：任一变化都会改变摘要 29ms
+     ✓ 工具版本读取真实安装版本（node/pnpm/typescript/vue-tsc/vite/plugin-vue/vue）  898ms
+     ✓ 命中缓存不重复安装；清单变化触发重装 54ms
+     ✓ 消费侧子进程环境剥离 NODE_PATH 与 VITEST_*（防止回退解析 monorepo 内部包） 3ms
+     × 根命令与 verify:release 接线完整（串行消费验证 + 原有 verify + 覆盖率 + 文档检查 + 性能） 18ms
+     ✓ 安装失败时清理本轮不完整缓存（node_modules / 锁文件 / marker） 22ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/consumer/fixture.test.ts > 消费夹具缓存键与安装失败清理 > 根命令与 verify:release 接线完整（串行消费验证 + 原有 verify + 覆盖率 + 文档检查 + 性能）
+AssertionError: expected 'vitest run --config tests/consumer/vi…' to contain 'tests/consumer/migration-example.test…'
+
+Expected: "tests/consumer/migration-example.test.ts"
+Received: "vitest run --config tests/consumer/vitest.config.ts tests/consumer/types.test.ts tests/consumer/fixture.test.ts tests/consumer/admin-example.test.ts tests/consumer/ai-workspace-example.test.ts"
+
+ ❯ tests/consumer/fixture.test.ts:120:48
+    118|       'tests/consumer/ai-workspace-example.test.ts',
+    119|     )
+    120|     expect(pkg.scripts['test:consumer:types']).toContain('tests/consum…
+       |                                                ^
+    121|     expect(pkg.scripts['test:consumer:styles']).toContain('style-consu…
+    122|     expect(pkg.scripts['test:consumer:styles']).toContain('style-brows…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  09:13:03
+   Duration  1.86s (transform 141ms, setup 0ms, import 267ms, tests 1.03s, environment 0ms)
+
+EXIT2:1

@@ -1,0 +1,36 @@
+[WebServer] (node:62688) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:62716) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:48196) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:58492) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:32952) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:52400) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:18244) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:28652) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:51884) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] The `runner` config loader is deprecated and will be removed in Vite 9. Use `bundle` or `native` instead.
+[WebServer] (node:57144) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] 未选中 e2e 项目，跳过 docs 构建
+
+Running 3 tests using 1 worker
+
+(node:60372) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+A snapshot doesn't exist at F:\CodeSpace\FitUI\.worktrees\r05\tests\visual\__snapshots__\visual-chromium\migration-example-light.png, writing actual.
+  ok 1 [visual-chromium] › ..\..\tests\visual\migration-example\migration-example.spec.ts:26:1 › migration-example 亮色基准 (1.9s)
+A snapshot doesn't exist at F:\CodeSpace\FitUI\.worktrees\r05\tests\visual\__snapshots__\visual-chromium\migration-example-dark.png, writing actual.
+  ok 2 [visual-chromium] › ..\..\tests\visual\migration-example\migration-example.spec.ts:32:1 › migration-example 暗色基准 (559ms)
+migration-example 明暗基准差异像素数: 1296000
+  ok 3 [visual-chromium] › ..\..\tests\visual\migration-example\migration-example.spec.ts:38:1 › migration-example 明暗基准确为不同渲染结果（差异像素数 > 0） (83ms)
+
+  3 passed (11.4s)
+EXIT:0
