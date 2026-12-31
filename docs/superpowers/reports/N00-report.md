@@ -92,7 +92,18 @@
 
 ## 八、提交记录
 
-（按提交顺序补充；Conventional Commits 中文，仅暂存本任务文件，提交前 `git diff --check`。）
+按提交顺序（Conventional Commits 中文，仅暂存本任务文件；每次提交前 `git diff --check`，pre-commit 钩子 lint/format:check 均绿）：
+
+| # | SHA | 说明 |
+| --- | --- | --- |
+| 1 | `2023a90` | docs(plans): 归档下一阶段方案全文（与 Lead 源文件逐字节一致） |
+| 2 | `e2388c2` | docs(adr): 新增 ADR-013～018 下一阶段契约与新增 API 审批清单 |
+| 3 | `d45bdc1` | test(ports): 文档预览与 AI 模拟服务端口环境变量接线 |
+| 4 | `ddb3deb` | docs(tasks): 登记任务清单与里程碑，新增任务卡 N01–N05 |
+| 5 | `01c2529` | docs(report): 新增 N00 工程准备报告与门禁证据，登记 HANDOFF/PROGRESS |
+| 6 | 本提交 | docs(report): 回填提交记录与附录 A |
+
+门禁证据：`gate-logs/n00-{lint,check-api-freeze,format-check,test-unit,test-unit-rerun,typecheck}.log`（六份，`git add -f` 按 Lead 制度归档）。
 
 ## 九、风险与移交
 
@@ -104,3 +115,24 @@
 ## 十、状态
 
 **READY_FOR_REVIEW**（N00 验收条件逐项满足：基准差异已解释=无漂移；工作区依赖完整；任务卡含 allowed_paths/依赖/端口/验收口径；门禁全绿）。
+
+## 附录 A：RC.1 人工评审十张页面级基准截图（视觉参考）
+
+RC.1 人工评审使用的整页视觉基准（`tests/visual/__snapshots__/visual-chromium/`，1440×900，明/暗各五页）：
+
+1. `playground-light.png`（Playground 首页索引，亮色）
+2. `playground-dark.png`（Playground 首页索引，暗色）
+3. `gallery-light.png`（组件画廊宿主，亮色）
+4. `gallery-dark.png`（暗色）
+5. `admin-example-light.png`（订单管理参考应用，亮色）
+6. `admin-example-dark.png`（暗色）
+7. `ai-workspace-example-light.png`（AI 工作台，亮色）
+8. `ai-workspace-example-dark.png`（暗色）
+9. `migration-example-light.png`（迁移参考应用，亮色）
+10. `migration-example-dark.png`（暗色）
+
+其余 160 张为组件/示例分片级基准（机器像素比对）。正式视觉基准可重复生成制度：
+
+- 生成命令与项目定义见 `internal/testing/src/playwright/config.ts`（`snapshotPathTemplate = {testDir}/visual/__snapshots__/{projectName}/{arg}{ext}`，基准无平台后缀，跨平台可复现）。
+- 重生成纪律（沿用既有 Lead 制度）：仅允许针对缺失基准显式重生成；更新既有基准必须逐张提交前后截图、像素 diff 证据（差异原因/区域/比率）与人工评审结论，并附 before/after sha 清单证明其余基准零改动；禁止任何形式的批量刷新；整页截图不得替代组件分片基准。
+- 人工评审记录随任务报告归档（`docs/superpowers/reports/<任务号>-report.md`）；从 V07 起，任何视觉变化须先过 ADR-014 §2.6 评审再允许基准更新。
