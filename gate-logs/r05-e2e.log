@@ -1,0 +1,62 @@
+[WebServer] (node:60352) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:58796) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:42644) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:60384) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:5032) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:47604) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:51888) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:63076) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:53356) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] The `runner` config loader is deprecated and will be removed in Vite 9. Use `bundle` or `native` instead.
+[WebServer] (node:47952) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] docs 构建完成，用时 5.1s
+(node:28584) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+Running 24 tests using 1 worker
+
+(node:27208) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium-desktop-1440] › ..\..\tests\e2e\migration-example\migration-example.spec.ts:48:1 › 完整迁移流程：校验失败 → 修正保存 → 浅层更新表格 → 抽屉 → 确认移除 → 迁移对照 (4.2s)
+  ok  2 [chromium-desktop-1440] › ..\..\tests\e2e\migration-example\migration-example.spec.ts:185:1 › 模拟保存失败与重试：错误提示、一次性开关复位、成功覆盖错误态 (1.2s)
+  ok  3 [chromium-desktop-1440] › ..\..\tests\e2e\migration-example\migration-example.spec.ts:216:1 › 模拟移除失败与重试：弹窗内错误提示、成员保留、重试后移除 (2.1s)
+  ok  4 [chromium-desktop-1440] › ..\..\tests\e2e\migration-example\migration-example.spec.ts:255:1 › 亮暗主题切换与持久化，?theme 覆盖存储值 (1.0s)
+  ok  5 [chromium-desktop-1440] › ..\..\tests\e2e\migration-example\migration-example.spec.ts:286:1 › 当前视口无横向溢出，代码块/表格内部滚动，抽屉与弹窗适配视口 (584ms)
+  ok  6 [chromium-desktop-1440] › ..\..\tests\e2e\migration-example\migration-example.spec.ts:336:1 › 模拟延迟可切换并展示保存加载态 (1.4s)
+(node:40020) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  7 [chromium-laptop-1280] › ..\..\tests\e2e\migration-example\migration-example.spec.ts:48:1 › 完整迁移流程：校验失败 → 修正保存 → 浅层更新表格 → 抽屉 → 确认移除 → 迁移对照 (3.1s)
+  ok  8 [chromium-laptop-1280] › ..\..\tests\e2e\migration-example\migration-example.spec.ts:185:1 › 模拟保存失败与重试：错误提示、一次性开关复位、成功覆盖错误态 (1.2s)
+  ok  9 [chromium-laptop-1280] › ..\..\tests\e2e\migration-example\migration-example.spec.ts:216:1 › 模拟移除失败与重试：弹窗内错误提示、成员保留、重试后移除 (2.0s)
+  ok 10 [chromium-laptop-1280] › ..\..\tests\e2e\migration-example\migration-example.spec.ts:255:1 › 亮暗主题切换与持久化，?theme 覆盖存储值 (1.1s)
+  ok 11 [chromium-laptop-1280] › ..\..\tests\e2e\migration-example\migration-example.spec.ts:286:1 › 当前视口无横向溢出，代码块/表格内部滚动，抽屉与弹窗适配视口 (603ms)
+  ok 12 [chromium-laptop-1280] › ..\..\tests\e2e\migration-example\migration-example.spec.ts:336:1 › 模拟延迟可切换并展示保存加载态 (1.4s)
+(node:60060) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 13 [chromium-tablet-768] › ..\..\tests\e2e\migration-example\migration-example.spec.ts:48:1 › 完整迁移流程：校验失败 → 修正保存 → 浅层更新表格 → 抽屉 → 确认移除 → 迁移对照 (3.2s)
+  ok 14 [chromium-tablet-768] › ..\..\tests\e2e\migration-example\migration-example.spec.ts:185:1 › 模拟保存失败与重试：错误提示、一次性开关复位、成功覆盖错误态 (1.1s)
+  ok 15 [chromium-tablet-768] › ..\..\tests\e2e\migration-example\migration-example.spec.ts:216:1 › 模拟移除失败与重试：弹窗内错误提示、成员保留、重试后移除 (1.9s)
+  ok 16 [chromium-tablet-768] › ..\..\tests\e2e\migration-example\migration-example.spec.ts:255:1 › 亮暗主题切换与持久化，?theme 覆盖存储值 (912ms)
+  ok 17 [chromium-tablet-768] › ..\..\tests\e2e\migration-example\migration-example.spec.ts:286:1 › 当前视口无横向溢出，代码块/表格内部滚动，抽屉与弹窗适配视口 (578ms)
+  ok 18 [chromium-tablet-768] › ..\..\tests\e2e\migration-example\migration-example.spec.ts:336:1 › 模拟延迟可切换并展示保存加载态 (1.4s)
+(node:21112) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 19 [chromium-mobile-390] › ..\..\tests\e2e\migration-example\migration-example.spec.ts:48:1 › 完整迁移流程：校验失败 → 修正保存 → 浅层更新表格 → 抽屉 → 确认移除 → 迁移对照 (3.2s)
+  ok 20 [chromium-mobile-390] › ..\..\tests\e2e\migration-example\migration-example.spec.ts:185:1 › 模拟保存失败与重试：错误提示、一次性开关复位、成功覆盖错误态 (1.1s)
+  ok 21 [chromium-mobile-390] › ..\..\tests\e2e\migration-example\migration-example.spec.ts:216:1 › 模拟移除失败与重试：弹窗内错误提示、成员保留、重试后移除 (1.8s)
+  ok 22 [chromium-mobile-390] › ..\..\tests\e2e\migration-example\migration-example.spec.ts:255:1 › 亮暗主题切换与持久化，?theme 覆盖存储值 (875ms)
+  ok 23 [chromium-mobile-390] › ..\..\tests\e2e\migration-example\migration-example.spec.ts:286:1 › 当前视口无横向溢出，代码块/表格内部滚动，抽屉与弹窗适配视口 (595ms)
+  ok 24 [chromium-mobile-390] › ..\..\tests\e2e\migration-example\migration-example.spec.ts:336:1 › 模拟延迟可切换并展示保存加载态 (1.3s)
+
+  24 passed (55.5s)
+EXIT:0
