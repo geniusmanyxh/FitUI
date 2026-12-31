@@ -10,7 +10,7 @@ import type { Frame, Page } from '@playwright/test'
 // 预览端口 5359 为 D05 分配（任务卡 ports.docs_preview）。
 
 const repoRoot = fileURLToPath(new URL('../../..', import.meta.url))
-const DOCS_PORT = 5359
+const DOCS_PORT = Number(process.env.FIT_DOCS_PREVIEW_PORT ?? 5359)
 const DOCS_URL = `http://localhost:${DOCS_PORT}`
 // 与 internal/testing config 同源：playground webServer 端口
 const PLAYGROUND_URL = `http://localhost:${Number(process.env.FIT_TEST_PORT ?? 5303)}`

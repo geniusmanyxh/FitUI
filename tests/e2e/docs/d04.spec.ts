@@ -11,7 +11,7 @@ import { expect, test } from '../../../internal/testing/src/playwright/index'
 // Windows http.sys 保留（D03 实测 EACCES），不使用。
 
 const repoRoot = fileURLToPath(new URL('../../..', import.meta.url))
-const DOCS_PORT = 5358
+const DOCS_PORT = Number(process.env.FIT_DOCS_PREVIEW_PORT ?? 5358)
 const DOCS_URL = `http://localhost:${DOCS_PORT}`
 
 // 期望清单直接消费生成产物 docs-nav.json（禁手写重复清单）。
