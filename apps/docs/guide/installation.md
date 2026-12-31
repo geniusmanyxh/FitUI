@@ -22,7 +22,7 @@ npm install @geniusmanyxh/fit-ui
 
 :::
 
-AI 组件单独安装：
+AI 组件独立安装：
 
 ```sh
 pnpm add @geniusmanyxh/fit-ai
@@ -66,3 +66,5 @@ import '@geniusmanyxh/fit-ui/style'
 `@geniusmanyxh/fit-ui/theme` 仅包含公共主题令牌，用于主题定制，不包含任何组件样式。
 
 分包安装说明见 [基础组件安装](/components/installation) 与 [AI 组件安装](/ai/installation)。
+样式不生效、按需与全量混用、peer 依赖等常见问题见[常见问题](/guide/faq)；从 1.x 升级见
+[从 1.x 迁移](/guide/migration)。

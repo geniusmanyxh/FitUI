@@ -21,7 +21,9 @@ const categories = Object.entries(categoryLabels)
 
 `@geniusmanyxh/fit-ai` — 面向 AI 场景的独立组件库，与 [基础组件](/components/) 导航完全隔离，可单独安装使用。
 
-安装方式见 [安装（AI 组件）](/ai/installation)。
+安装方式见 [安装（AI 组件）](/ai/installation)；与基础组件库的关系、版本状态见
+[常见问题](/guide/faq)，已知边界见[已知限制](/guide/known-limitations)，1.x 升级见
+[从 1.x 迁移](/guide/migration)。
 
 <div v-for="category in categories" :key="category.key">
   <h2>{{ category.label }}</h2>

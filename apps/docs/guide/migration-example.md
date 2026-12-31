@@ -141,5 +141,7 @@ e2e 断言区块标题、计数与各条目代码内容可见；内容与 [从 1
 ## 相关文档
 
 - [从 1.x 迁移](/guide/migration)：43 个公开导出的迁移映射、已知破坏性变更与代码对照。
+- [常见问题](/guide/faq)：样式契约、Vapor 约束、Table 浅层响应式、Form / Select 增强与版本状态。
+- [已知限制](/guide/known-limitations)：兼容范围、Vite 配置加载器弃用警告与参考应用边界。
 - [订单管理参考应用](/guide/reference-app)：2.0 原生订单管理参考应用（C15）。
 - [Vapor 渲染](/guide/vapor)：Vapor 约束与既有 VDOM 应用的互操作方案。
