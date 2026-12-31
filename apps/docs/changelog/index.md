@@ -29,6 +29,102 @@ AI 与 Core 的隔离不变）。裁决依据见
 `docs/superpowers/reports/R01-report.md` §5.2（仓库内报告）。
 :::
 
+## 2.0.0-rc.1 / 1.0.0-rc.1（本地候选，未发布 npm，2026-12-31）
+
+RC.1 本地发布候选版本：整合 Beta.1（基础组件能力补齐 B01–B06）、Beta.2（企业级核心组件增强
+C12–C16）与 Beta.3（AI 组件体系升级 A04–A09），并完成 API 冻结、公开包审计、1.x 迁移核对、
+迁移参考应用、工具链与浏览器兼容矩阵、Firefox TimePicker 修复与升级文档。包版本号由 changesets
+落盘为 `@geniusmanyxh/fit-ui@2.0.0-rc.1` 与 `@geniusmanyxh/fit-ai@1.0.0-rc.1`。
+
+### 基础组件（@geniusmanyxh/fit-ui，2.0.0-rc.1）
+
+- **新增组件（Beta.1 B01–B06）**：`FitDatePicker`、`FitDateRangePicker`、`FitTimePicker`、
+  `FitUpload`、`FitSpace`、`FitGrid` / `FitGridItem`（6 个组件目录 / 7 个新导出）。日期 / 时间组件
+  采用本地日历值（`YYYY-MM-DD` / `HH:mm:ss`，禁止 UTC 转换、不绑定第三方日期库），支持禁用日期 /
+  时间、快捷预设、步长与时间限制；`FitUpload` 支持拖拽、多选、进度、取消、重试与 `AbortSignal`
+  迟到响应丢弃；`FitSpace` 支持水平 / 垂直间距、换行与对齐；`FitGrid` 支持响应式断点
+  （sm 640 / md 768 / lg 1024 / xl 1280px）、跨列与间距。基础组件 35 → 41（manifest 41 组件 /
+  89 导出子路径）。
+- **FitTable 企业级能力（Beta.2 C12）**：`remoteSort` + `sort-change`（`FitTableSortState | null`）、
+  受控 `selectedRowKeys` 跨页选择、列 `fixed: 'left' | 'right'`、列宽调整 `resizable` +
+  `column-resize`、树形数据 `tree`（懒加载）、虚拟滚动 `virtual` / `rowHeight`、行展开
+  `type: 'expand'` + `#expand`、列配置 `hidden` / `setColumnVisible` / `setColumnOrder`、
+  泛型类型（`FitTableColumn<Row>` / `FitTableProps<Row>` 等）；新增能力默认关闭或增量，
+  不改变既有默认行为。
+- **FitForm 表单能力（Beta.2 C13）**：嵌套字段路径与数组字段（`user.address.city`、
+  `items.0.name`，原型路径保护）、动态规则函数、`dependencies` 关联校验、异步 validator 竞态保护、
+  `validateField` / `clearValidate` / `resetFields` / `scrollToField`、提交失败定位首个错误字段
+  （滚动 / 聚焦延迟到可取消的 `setTimeout(0)`）、Dialog / Drawer 联动与 Form / FormItem `readonly`
+  上下文。
+- **FitSelect 增强（Beta.2 C14）**：`remote` + `search`（IME 组合保护，重置发 `search('')`）、
+  `loading` / `error` / `errorText` / `retry`、`readonly`（继承 Form 只读上下文）、`virtual` /
+  `optionHeight`、`#option` / `#selected` / `#empty` / `#error` 插槽、已选值标签缓存（未知值回退
+  `String(value)`，1.x 为空串）、`maxTagCount` + `+M`。
+- **性能回归修复（Beta.2 C16）**：恢复 C12 / C13 / C14 默认路径性能（FitTable 按需列宽测量与列级
+  元数据、FitSelect 双分支与 entry 复用、FitForm 可取消延迟滚动与线性首错查找等）；不修改性能基线。
+- **Firefox TimePicker 修复（R07F）**：三列 `.fit-time-picker__list` 容器增加 `tabindex="-1"`，
+  修正 Firefox 下 Tab 焦点顺序多出可滚动容器停靠点的问题（保留 `role="listbox"`、可编程聚焦与
+  roving tabindex，不改公开 API 与文档契约）；`b03` e2e 12 项目 84 通过 / 0 失败、visual b03 4/4、
+  a11y b03 11/11。
+- **订单管理参考应用（Beta.2 C15）**：新增 `apps/admin-example/`（`@fit-apps/admin-example`），
+  覆盖订单列表、远程客户搜索、服务端排序、跨页勾选、批量操作、Drawer 编辑、附件上传、模拟控制与
+  异常态；不引入路由或状态库，不发起真实网络请求。
+- **兼容性说明**：Beta.1 / Beta.2 新增能力均为默认关闭或增量，未新增 1.x → 2.0 破坏性编号；
+  公开示例 148 → 174（含 Beta.3 AI 示例），参考应用共 6 个（playground、component-gallery、docs、
+  admin-example、ai-workspace-example、migration-example）。
+
+### AI 组件（@geniusmanyxh/fit-ai，1.0.0-rc.1）
+
+- **新增 8 个 AI 组件（Beta.3 A04–A06）**：`FitAiActions`（复制 / 重试 / 反馈 / 自定义操作）、
+  `FitAiSources`（来源引用与安全 URL 校验）、`FitAiAttachments`（附件展示 / 状态 / 移除，
+  `removable` 默认 `false`）、`FitAiConversations`（历史会话 / 分组 / 重命名）、`FitAiWelcome`
+  （空会话欢迎区）、`FitAiSuggestion`（后续问题与推荐操作）、`FitAiThinking`（思考进度与摘要）、
+  `FitAiToolCall`（工具调用状态与结果）。AI 组件 6 → 14（含 `FitAiConfigProvider` 共 15 个组件
+  导出；manifest 14 组件 / 35 导出子路径）；既有 7 个 AI 组件公开 API 变更 0 项。
+- **FitAiMarkdown 性能优化（Beta.3 A07，方案 §7.3）**：同帧合并（rAF + `setTimeout(16)` 回退）、
+  稳定块缓存（LRU 128 条 / 128KiB）、尾部增量 + 回退完整解析、未变代码块不重复高亮 + 同批去重、
+  Shiki 动态加载（纯文本页 0 请求）；`stream-plain` 47→8.3ms（-82.3%）、`stream-mixed`
+  70.3→42.6ms（-39.4%）、`update-*` -75%～-87.5%，增量与完整解析逐步等价；首屏 JS gzip
+  67,077→68,828B（+1751B，+2.6%）。
+- **FitAiBubbleList 长会话优化（Beta.3 A08，方案 §7.4）**：`hasMore` / `loadingHistory` /
+  `historyError` / `historyThreshold=48` / `load-history` 向上加载历史（防重复、失败重试）、
+  prepend 阅读位置保持（锚定偏差 8080px → 0）、上滚暂停跟随与回底恢复、opt-in `renderBatchSize`
+  分批渲染、可变高度测量；本轮不引入虚拟列表。
+- **AI 工作台参考应用（Beta.3 A09，方案 §7.5）**：新增 `apps/ai-workspace-example/`，使用全部
+  14 个 AI 组件与本地模拟流式服务，覆盖会话管理、欢迎区、附件、流式回答 / 停止 / 失败重试、
+  Markdown 与来源引用、历史消息分页与阅读位置保持、会话隔离与乱序丢弃、输入区状态、明暗主题与
+  四档视口。
+
+### 破坏性变更与迁移指引
+
+本次为 **major 破坏性升级**：环境与分发、全局 API 约定与组件级 API 共 **61 项**有效破坏性变更
+（编号 BC-01 ~ BC-62，BC-34 经订正撤销、编号保留不重排）；Beta.1 / Beta.2 新增能力未新增 BC 编号。
+
+- 迁移步骤、43 个公开导出逐一映射与逐项代码对照：[从 1.x 迁移](/guide/migration)。
+- 已知破坏性变更速览：[迁移指南 · 已知破坏性变更](/guide/migration#已知破坏性变更)。
+- RC.1 核对结论与 R01 勘误（43 导出：等价 4 / 改名 0 / 破坏替代 39 / 移除 0；332 旧测试：241 等价 /
+  50 改名 / 41 破坏替代；Select `remote`/`loading` 由 C14 重新提供、`expose sort` 旧行为、
+  Breadcrumb 可选 `router` prop、CheckboxGroup / RadioGroup `label`/`validateEvent` 移除、
+  Select 未知值回退 `String(value)` 等）：[迁移指南 · RC.1 核对结论与 R01 勘误](/guide/migration#rc-1-核对结论与-r01-勘误)。
+- 可运行迁移示例：[迁移参考应用](/guide/migration-example)；订单管理与 AI 工作台参考应用见
+  [订单管理参考应用](/guide/reference-app)与 [AI 工作台参考应用](/ai/workspace-example)。
+- 完整清单与审计（仓库内报告）：`docs/superpowers/reports/R01-breaking-changes.md`、
+  `docs/superpowers/reports/Q01-migration-matrix.md`、`docs/superpowers/reports/RC-migration-audit.md`。
+
+### 已知限制与 RC.1 验证
+
+- 已知限制（未交付组件 B07–B10、浏览器兼容矩阵、四档视口、Table 浅层响应式、性能基线环境依赖、
+  Beta.3 已知限制、Vite 配置加载器弃用警告、包审计非运行时残留、参考应用本地模拟边界）：
+  [已知限制](/guide/known-limitations)；常见问题见[常见问题](/guide/faq)。
+- RC.1 文档与验证：升级指南、常见问题、已知限制与更新日志；迁移参考应用
+  `apps/migration-example/` 与 `guide/migration-example.md`；公开 API 冻结基线
+  `pnpm check:api-freeze`（ui 55 组件 / 179 类型 / 89 子路径 / 80 公开值；ai 15 组件 / 37 类型 /
+  35 子路径 / 19 公开值）；公开包审计（R03：ui 41 组件 / 89 子路径 / 134 目标，ai 14 / 35 / 53，
+  无修复项）；迁移核对（R04：43/43 导出、332/332 旧测试闭环）；工具链与浏览器兼容矩阵（R07：
+  Chromium 全量 e2e 1492 通过 / 36 跳过 / 0 失败、visual 169、a11y 514 通过 / 2 既有外部 URL
+  环境问题；Firefox / WebKit 12 项目首跑 4458 通过 / 18 失败 / 108 跳过，14 项测试基础设施修复
+  已于 R07 完成，4 项 Firefox TimePicker 缺陷由 R07F 修复，修复后未重跑 12 项目全量）。
+
 ## 2.0.0-alpha.2（本地候选，未发布 npm）
 
 发布质量修复版本：集中解决真实消费项目中的声明、样式、示例与 Table 状态问题。
