@@ -97,11 +97,11 @@
 | # | SHA | 说明 |
 | --- | --- | --- |
 | 1 | `2023a90` | docs(plans): 归档下一阶段方案全文（与 Lead 源文件逐字节一致） |
-| 2 | `e2388c2` | docs(adr): 新增 ADR-013～018 下一阶段契约与新增 API 审批清单 |
+| 2 | `2388c2d` | docs(adr): 新增 ADR-013～018 下一阶段契约与新增 API 审批清单 |
 | 3 | `d45bdc1` | test(ports): 文档预览与 AI 模拟服务端口环境变量接线 |
 | 4 | `ddb3deb` | docs(tasks): 登记任务清单与里程碑，新增任务卡 N01–N05 |
 | 5 | `01c2529` | docs(report): 新增 N00 工程准备报告与门禁证据，登记 HANDOFF/PROGRESS |
-| 6 | 本提交 | docs(report): 回填提交记录与附录 A |
+| 6 | `693624d` | docs(report): 补记提交记录与附录 A（人工评审截图清单与视觉基准重生成制度） |
 
 门禁证据：`gate-logs/n00-{lint,check-api-freeze,format-check,test-unit,test-unit-rerun,typecheck}.log`（六份，`git add -f` 按 Lead 制度归档）。
 
