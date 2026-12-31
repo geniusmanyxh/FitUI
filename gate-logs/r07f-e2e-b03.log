@@ -1,0 +1,139 @@
+$ FIT_TEST_PORT=5450 FIT_GALLERY_TEST_PORT=5460 pnpm --filter @fit-internal/testing exec playwright test --config=../../playwright.config.ts --project=chromium-* --project=firefox-* --project=webkit-* tests/e2e/components/b03.spec.ts
+[WebServer] (node:27620) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:62752) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:38764) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:9476) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:71564) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:54728) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:66020) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:64896) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:39176) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] The `runner` config loader is deprecated and will be removed in Vite 9. Use `bundle` or `native` instead.
+[WebServer] (node:66800) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] docs 构建完成，用时 5.7s
+(node:59908) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+Running 84 tests using 1 worker
+
+(node:63752) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:14:1 › TimePicker：点击打开三列、选择时分秒、保持展开并回显 (2.2s)
+  ok  2 [chromium-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:64:1 › TimePicker：键盘导航（方向键/Home/End/左右列/Enter/Tab/Escape）与焦点还原 (601ms)
+  ok  3 [chromium-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:130:1 › TimePicker：清空、步长、时间限制与 v-model:open 受控 (645ms)
+  ok  4 [chromium-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:178:1 › TimePicker：状态类与表单校验联动 (759ms)
+  ok  5 [chromium-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:218:1 › TimePicker：暗色主题浮层继承 data-fit-theme 与真实配色切换 (488ms)
+  ok  6 [chromium-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:233:1 › TimePicker：浮层不超出视口、三列布局与触控尺寸 (322ms)
+  ok  7 [chromium-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:255:1 › TimePicker：外部点击关闭与 Tab 焦点圈定 (367ms)
+(node:43328) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  8 [chromium-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:14:1 › TimePicker：点击打开三列、选择时分秒、保持展开并回显 (1.1s)
+  ok  9 [chromium-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:64:1 › TimePicker：键盘导航（方向键/Home/End/左右列/Enter/Tab/Escape）与焦点还原 (496ms)
+  ok 10 [chromium-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:130:1 › TimePicker：清空、步长、时间限制与 v-model:open 受控 (655ms)
+  ok 11 [chromium-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:178:1 › TimePicker：状态类与表单校验联动 (717ms)
+  ok 12 [chromium-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:218:1 › TimePicker：暗色主题浮层继承 data-fit-theme 与真实配色切换 (491ms)
+  ok 13 [chromium-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:233:1 › TimePicker：浮层不超出视口、三列布局与触控尺寸 (319ms)
+  ok 14 [chromium-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:255:1 › TimePicker：外部点击关闭与 Tab 焦点圈定 (361ms)
+(node:69552) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 15 [chromium-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:14:1 › TimePicker：点击打开三列、选择时分秒、保持展开并回显 (1.1s)
+  ok 16 [chromium-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:64:1 › TimePicker：键盘导航（方向键/Home/End/左右列/Enter/Tab/Escape）与焦点还原 (492ms)
+  ok 17 [chromium-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:130:1 › TimePicker：清空、步长、时间限制与 v-model:open 受控 (625ms)
+  ok 18 [chromium-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:178:1 › TimePicker：状态类与表单校验联动 (717ms)
+  ok 19 [chromium-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:218:1 › TimePicker：暗色主题浮层继承 data-fit-theme 与真实配色切换 (496ms)
+  ok 20 [chromium-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:233:1 › TimePicker：浮层不超出视口、三列布局与触控尺寸 (316ms)
+  ok 21 [chromium-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:255:1 › TimePicker：外部点击关闭与 Tab 焦点圈定 (368ms)
+(node:58376) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 22 [chromium-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:14:1 › TimePicker：点击打开三列、选择时分秒、保持展开并回显 (1.0s)
+  ok 23 [chromium-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:64:1 › TimePicker：键盘导航（方向键/Home/End/左右列/Enter/Tab/Escape）与焦点还原 (485ms)
+  ok 24 [chromium-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:130:1 › TimePicker：清空、步长、时间限制与 v-model:open 受控 (630ms)
+  ok 25 [chromium-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:178:1 › TimePicker：状态类与表单校验联动 (727ms)
+  ok 26 [chromium-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:218:1 › TimePicker：暗色主题浮层继承 data-fit-theme 与真实配色切换 (489ms)
+  ok 27 [chromium-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:233:1 › TimePicker：浮层不超出视口、三列布局与触控尺寸 (307ms)
+  ok 28 [chromium-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:255:1 › TimePicker：外部点击关闭与 Tab 焦点圈定 (387ms)
+(node:41792) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 29 [firefox-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:14:1 › TimePicker：点击打开三列、选择时分秒、保持展开并回显 (3.7s)
+  ok 30 [firefox-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:64:1 › TimePicker：键盘导航（方向键/Home/End/左右列/Enter/Tab/Escape）与焦点还原 (3.1s)
+  ok 31 [firefox-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:130:1 › TimePicker：清空、步长、时间限制与 v-model:open 受控 (3.1s)
+  ok 32 [firefox-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:178:1 › TimePicker：状态类与表单校验联动 (3.3s)
+  ok 33 [firefox-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:218:1 › TimePicker：暗色主题浮层继承 data-fit-theme 与真实配色切换 (3.2s)
+  ok 34 [firefox-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:233:1 › TimePicker：浮层不超出视口、三列布局与触控尺寸 (2.8s)
+  ok 35 [firefox-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:255:1 › TimePicker：外部点击关闭与 Tab 焦点圈定 (2.9s)
+(node:40240) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 36 [firefox-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:14:1 › TimePicker：点击打开三列、选择时分秒、保持展开并回显 (3.8s)
+  ok 37 [firefox-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:64:1 › TimePicker：键盘导航（方向键/Home/End/左右列/Enter/Tab/Escape）与焦点还原 (3.1s)
+  ok 38 [firefox-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:130:1 › TimePicker：清空、步长、时间限制与 v-model:open 受控 (3.1s)
+  ok 39 [firefox-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:178:1 › TimePicker：状态类与表单校验联动 (3.2s)
+  ok 40 [firefox-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:218:1 › TimePicker：暗色主题浮层继承 data-fit-theme 与真实配色切换 (3.2s)
+  ok 41 [firefox-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:233:1 › TimePicker：浮层不超出视口、三列布局与触控尺寸 (2.8s)
+  ok 42 [firefox-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:255:1 › TimePicker：外部点击关闭与 Tab 焦点圈定 (3.0s)
+(node:65328) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 43 [firefox-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:14:1 › TimePicker：点击打开三列、选择时分秒、保持展开并回显 (3.7s)
+  ok 44 [firefox-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:64:1 › TimePicker：键盘导航（方向键/Home/End/左右列/Enter/Tab/Escape）与焦点还原 (3.0s)
+  ok 45 [firefox-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:130:1 › TimePicker：清空、步长、时间限制与 v-model:open 受控 (3.1s)
+  ok 46 [firefox-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:178:1 › TimePicker：状态类与表单校验联动 (3.2s)
+  ok 47 [firefox-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:218:1 › TimePicker：暗色主题浮层继承 data-fit-theme 与真实配色切换 (3.2s)
+  ok 48 [firefox-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:233:1 › TimePicker：浮层不超出视口、三列布局与触控尺寸 (2.9s)
+  ok 49 [firefox-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:255:1 › TimePicker：外部点击关闭与 Tab 焦点圈定 (2.8s)
+(node:23864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 50 [firefox-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:14:1 › TimePicker：点击打开三列、选择时分秒、保持展开并回显 (3.7s)
+  ok 51 [firefox-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:64:1 › TimePicker：键盘导航（方向键/Home/End/左右列/Enter/Tab/Escape）与焦点还原 (3.0s)
+  ok 52 [firefox-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:130:1 › TimePicker：清空、步长、时间限制与 v-model:open 受控 (3.1s)
+  ok 53 [firefox-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:178:1 › TimePicker：状态类与表单校验联动 (3.2s)
+  ok 54 [firefox-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:218:1 › TimePicker：暗色主题浮层继承 data-fit-theme 与真实配色切换 (3.2s)
+  ok 55 [firefox-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:233:1 › TimePicker：浮层不超出视口、三列布局与触控尺寸 (2.8s)
+  ok 56 [firefox-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:255:1 › TimePicker：外部点击关闭与 Tab 焦点圈定 (2.8s)
+(node:67364) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 57 [webkit-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:14:1 › TimePicker：点击打开三列、选择时分秒、保持展开并回显 (1.4s)
+  ok 58 [webkit-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:64:1 › TimePicker：键盘导航（方向键/Home/End/左右列/Enter/Tab/Escape）与焦点还原 (1.1s)
+  ok 59 [webkit-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:130:1 › TimePicker：清空、步长、时间限制与 v-model:open 受控 (1.3s)
+  ok 60 [webkit-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:178:1 › TimePicker：状态类与表单校验联动 (1.5s)
+  ok 61 [webkit-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:218:1 › TimePicker：暗色主题浮层继承 data-fit-theme 与真实配色切换 (998ms)
+  ok 62 [webkit-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:233:1 › TimePicker：浮层不超出视口、三列布局与触控尺寸 (689ms)
+  ok 63 [webkit-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:255:1 › TimePicker：外部点击关闭与 Tab 焦点圈定 (790ms)
+(node:58872) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 64 [webkit-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:14:1 › TimePicker：点击打开三列、选择时分秒、保持展开并回显 (1.4s)
+  ok 65 [webkit-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:64:1 › TimePicker：键盘导航（方向键/Home/End/左右列/Enter/Tab/Escape）与焦点还原 (1.0s)
+  ok 66 [webkit-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:130:1 › TimePicker：清空、步长、时间限制与 v-model:open 受控 (1.2s)
+  ok 67 [webkit-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:178:1 › TimePicker：状态类与表单校验联动 (1.5s)
+  ok 68 [webkit-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:218:1 › TimePicker：暗色主题浮层继承 data-fit-theme 与真实配色切换 (1.1s)
+  ok 69 [webkit-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:233:1 › TimePicker：浮层不超出视口、三列布局与触控尺寸 (707ms)
+  ok 70 [webkit-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:255:1 › TimePicker：外部点击关闭与 Tab 焦点圈定 (855ms)
+(node:62916) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 71 [webkit-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:14:1 › TimePicker：点击打开三列、选择时分秒、保持展开并回显 (1.4s)
+  ok 72 [webkit-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:64:1 › TimePicker：键盘导航（方向键/Home/End/左右列/Enter/Tab/Escape）与焦点还原 (1.0s)
+  ok 73 [webkit-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:130:1 › TimePicker：清空、步长、时间限制与 v-model:open 受控 (1.2s)
+  ok 74 [webkit-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:178:1 › TimePicker：状态类与表单校验联动 (1.4s)
+  ok 75 [webkit-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:218:1 › TimePicker：暗色主题浮层继承 data-fit-theme 与真实配色切换 (950ms)
+  ok 76 [webkit-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:233:1 › TimePicker：浮层不超出视口、三列布局与触控尺寸 (691ms)
+  ok 77 [webkit-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:255:1 › TimePicker：外部点击关闭与 Tab 焦点圈定 (777ms)
+(node:68612) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 78 [webkit-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:14:1 › TimePicker：点击打开三列、选择时分秒、保持展开并回显 (1.3s)
+  ok 79 [webkit-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:64:1 › TimePicker：键盘导航（方向键/Home/End/左右列/Enter/Tab/Escape）与焦点还原 (955ms)
+  ok 80 [webkit-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:130:1 › TimePicker：清空、步长、时间限制与 v-model:open 受控 (1.1s)
+  ok 81 [webkit-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:178:1 › TimePicker：状态类与表单校验联动 (1.3s)
+  ok 82 [webkit-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:218:1 › TimePicker：暗色主题浮层继承 data-fit-theme 与真实配色切换 (937ms)
+  ok 83 [webkit-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:233:1 › TimePicker：浮层不超出视口、三列布局与触控尺寸 (645ms)
+  ok 84 [webkit-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:255:1 › TimePicker：外部点击关闭与 Tab 焦点圈定 (646ms)
+
+  84 passed (2.7m)
+EXIT=0

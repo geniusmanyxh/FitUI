@@ -1,0 +1,12 @@
+$ pnpm exec vitest run packages/ui/src/time-picker/__tests__/time-picker.test.ts
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/r07f
+
+ ✓ |unit| packages/ui/src/time-picker/__tests__/time-picker.test.ts (58 tests) 1008ms
+
+ Test Files  1 passed (1)
+      Tests  58 passed (58)
+   Start at  19:13:17
+   Duration  2.91s (transform 660ms, setup 0ms, import 1.25s, tests 1.01s, environment 519ms)
+
+EXIT=0

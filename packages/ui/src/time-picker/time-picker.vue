@@ -704,6 +704,7 @@ defineExpose({
         @focusout="handlePanelFocusout"
         @mousedown.prevent
       >
+        <!-- 列容器可滚动：Firefox 默认纳入 Tab 序列，tabindex="-1" 保留可编程聚焦但移出顺序导航 -->
         <div class="fit-time-picker__columns">
           <div class="fit-time-picker__column">
             <span class="fit-time-picker__column-label" aria-hidden="true">
@@ -713,6 +714,7 @@ defineExpose({
               class="fit-time-picker__list"
               data-unit="hour"
               role="listbox"
+              tabindex="-1"
               :aria-label="timeMessages.hourLabel"
               @keydown="onColumnKeydown($event, 'hour')"
             >
@@ -743,6 +745,7 @@ defineExpose({
               class="fit-time-picker__list"
               data-unit="minute"
               role="listbox"
+              tabindex="-1"
               :aria-label="timeMessages.minuteLabel"
               @keydown="onColumnKeydown($event, 'minute')"
             >
@@ -773,6 +776,7 @@ defineExpose({
               class="fit-time-picker__list"
               data-unit="second"
               role="listbox"
+              tabindex="-1"
               :aria-label="timeMessages.secondLabel"
               @keydown="onColumnKeydown($event, 'second')"
             >
