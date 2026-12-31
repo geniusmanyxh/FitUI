@@ -23,6 +23,10 @@ pnpm --filter @fit-apps/migration-example preview
 现有 catalog 中的 `vue`、`vite`、`@vitejs/plugin-vue`，不引入路由、状态库或 UI 框架；所有数据来自
 本地种子与模拟异步，不发起真实网络请求。
 
+工作区内 `@geniusmanyxh/fit-ui/vite` 指向源码 TS 入口，`dev` / `build` 脚本使用
+`--configLoader runner` 加载 Vite 配置；发布 tarball 的 `dist/vite.js` 可直接使用默认配置加载器
+（消费夹具按默认 `vite build` 验证）。
+
 ## 迁移前后对照
 
 | 维度       | 1.x 写法                                                | 2.0 写法                                                                                     |
