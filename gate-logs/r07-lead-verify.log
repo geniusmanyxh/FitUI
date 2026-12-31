@@ -1,0 +1,1060 @@
+HEAD=8f45245540a428da91c01ffe1db493a85af795f9 chore: 合并 fit2/r07-compat-matrix 至 fit2/rc-integration（R07 评审通过）
+=== [18:40:53] START lint ===
+
+> fitui@ lint F:\CodeSpace\FitUI\.worktrees\integration
+> oxlint .
+
+Found 0 warnings and 0 errors.
+Finished in 60ms on 1138 files with 96 rules using 32 threads.
+=== [18:40:54] PASS lint ===
+=== [18:40:54] START format-check ===
+
+> fitui@ format:check F:\CodeSpace\FitUI\.worktrees\integration
+> oxfmt --check .
+
+Checking formatting...
+
+All matched files use the correct format.
+Finished in 28ms on 1367 files using 32 threads.
+=== [18:40:55] PASS format-check ===
+=== [18:40:55] START typecheck ===
+
+> fitui@ typecheck F:\CodeSpace\FitUI\.worktrees\integration
+> vue-tsc --noEmit -p tsconfig.json
+
+=== [18:41:03] PASS typecheck ===
+=== [18:41:03] START check-api-freeze ===
+
+> fitui@ check:api-freeze F:\CodeSpace\FitUI\.worktrees\integration
+> node scripts/check-api-freeze.mjs
+
+[api-freeze] 公开 API 冻结基线一致（差异 0 条）：@geniusmanyxh/fit-ai（15 组件 / 37 类型 / 35 导出子路径 / 19 公开值）；@geniusmanyxh/fit-ui（55 组件 / 179 类型 / 89 导出子路径 / 80 公开值）
+=== [18:41:03] PASS check-api-freeze ===
+=== [18:41:04] START test-unit ===
+
+> fitui@ test:unit F:\CodeSpace\FitUI\.worktrees\integration
+> vitest run
+
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/integration
+
+ ✓ |docs-bridge| .vitepress/theme/__tests__/demo-bridge.test.ts (17 tests) 8ms
+ ✓ |unit| packages/ui/src/date-range-picker/__tests__/date-range-picker.test.ts (66 tests) 1096ms
+ ✓ |unit| tests/unit/scripts/api-freeze.test.ts (16 tests) 4117ms
+     ✓ 临时副本修改默认值：快照检出 prop-default 且 CLI 非零退出  2913ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-nested-array.test.ts (9 tests) 1225ms
+     ✓ 数组整体规则（type array / min / max / len）与子项规则并存  309ms
+ ✓ |unit| packages/ui/src/time-picker/__tests__/time-picker.test.ts (57 tests) 1119ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-dependencies.test.ts (7 tests) 1011ms
+     ✓ 多个依赖字段任一变化均触发；嵌套依赖路径同样生效  312ms
+ ✓ |unit| packages/ui/src/form/__tests__/form.test.ts (14 tests) 871ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-virtual.test.ts (14 tests) 868ms
+ ✓ |unit| tests/unit/admin-example/mock-api.test.ts (15 tests) 890ms
+ ✓ |unit| packages/ui/src/date-picker/__tests__/date-picker.test.ts (56 tests) 778ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-async.test.ts (12 tests) 789ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-dynamic-rules.test.ts (5 tests) 763ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/markdown.test.ts (14 tests) 756ms
+(node:67852) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ |unit| tests/unit/ci/ci-changes.test.ts (9 tests) 616ms
+     ✓ 在真实 git 仓库中按 --base/--head 计算变更；零 SHA 回退 full  526ms
+ ✓ |unit| packages/ui/src/code-block/__tests__/code-block.test.ts (30 tests) 619ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/markdown-async.test.ts (5 tests) 602ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-field-ops.test.ts (7 tests) 635ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-async-race.test.ts (5 tests) 545ms
+ ✓ |unit| packages/ui/src/upload/__tests__/upload.test.ts (52 tests) 443ms
+ ✓ |unit| packages/ui/src/locale/__tests__/components.test.ts (24 tests) 462ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-overlay.test.ts (3 tests) 381ms
+ ✓ |unit| tests/unit/scripts/coverage-tools.test.ts (11 tests) 450ms
+ ✓ |unit| packages/ui/src/table/__tests__/table-virtual-config.test.ts (17 tests) 436ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/markdown-perf.test.ts (8 tests) 283ms
+ ✓ |unit| packages/ui/src/select/__tests__/select.test.ts (48 tests) 316ms
+ ✓ |unit| packages/ai/src/bubble-list/__tests__/bubble-list-batch.test.ts (20 tests) 215ms
+stderr | packages/ui/src/table/__tests__/table-state.test.ts > FitTable 数据响应式与排序契约（4.3 / 4.4） > defaultSort 置空清除排序；spanMethod 返回 undefined 默认 1×1
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+ ✓ |unit| packages/ui/src/table/__tests__/table-state.test.ts (32 tests) 297ms
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T01 mount default：fit-table 根节点与默认 md 尺寸
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T02 render data：按数据渲染行
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T03 render columns：表头单元格数量与文案
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T04 size classes：sm/lg 尺寸类（旧 small/large 改名）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T05 stripe mode：is-striped 根类（条纹由 CSS nth-child 驱动，视觉基准覆盖）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T06 border mode：is-bordered 根类
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T07 fit mode：is-fit 根类（table-layout: fixed 由 CSS 驱动）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T08 highlight current row：点击行加 is-current，未开启时不加
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T08 highlight current row：点击行加 is-current，未开启时不加
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T09 sortable column：点击 th 整格 asc → desc → 取消循环，取消不 emit sort（旧契约）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T09 sortable column：点击 th 整格 asc → desc → 取消循环，取消不 emit sort（旧契约）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 排序触发：th 整格与内部按钮均可触发，单次点击 header-click/sort 各一次（不双发）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T10 cell align：left/center/right 对齐类
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T13 hide header：showHeader=false 不渲染表头
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T14 maxHeight/height：归一 px 落到根样式
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T16 row dblclick：row-dblclick(row, index)
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T17 cell click：cell-click(row, column, value, event)
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T18 header click：header-click(column, event)
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T19 cell slot → default 插槽（破坏性改名）：作用域 { row, column, index }
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T20 header slot：作用域 { column, index }
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > spanMethod：rowspan/colspan 合并，0 跨单元格隐藏，每单元格只求值一次（按行缓存）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > summary：tfoot 合计行，首列 sumText，其余按 summaryMethod 列索引取值
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > summary 插槽与自定义 sumText
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > index 序号列：默认 1 起、数字偏移、函数自定义
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > index 列可经 default 插槽覆盖（恢复旧 cell 插槽契约），fallback 仍为序号
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > defaultSort：初始排序生效，prop 变化同步应用
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 排序比较：数字数值比较，非数字按字符串比较
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 排序比较：数字数值比较，非数字按字符串比较
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > loading：FitLoading 覆盖容器形态与 aria-busy，loadingText 透传
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > rowClassName / rowStyle：字符串与函数、对象与函数
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > row-contextmenu：右键单元格发出 (row, column, event)
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 浅响应式纪律：行对象不被深层 reactive 转换，事件载荷为原始引用
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 列宽：width/minWidth 归一 px 落到 colgroup，auto 布局 th min-width 兜底
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 暗色主题容器下正常渲染
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+ ✓ |unit| packages/ui/src/table/__tests__/table.test.ts (44 tests) 289ms
+stderr | packages/ui/src/dropdown/__tests__/dropdown.test.ts > FitDropdown > Menu/Item 脱离 FitDropdown 使用时抛错
+[Vue warn]: Unhandled error during execution of setup function 
+  at <DropdownMenu > 
+  at <App >
+[Vue warn]: Unhandled error during execution of setup function 
+  at <DropdownItem disabled=false divided=false command=undefined > 
+  at <App >
+
+ ✓ |unit| packages/ui/src/dropdown/__tests__/dropdown.test.ts (20 tests) 169ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-item.test.ts (15 tests) 244ms
+ ✓ |unit| packages/ui/src/tabs/__tests__/tabs.test.ts (25 tests) 211ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/incremental-fuzz.test.ts (3 tests) 208ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/shiki-fallback.test.ts (2 tests) 243ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts (18 tests) 186ms
+ ✓ |unit| packages/ui/src/menu/__tests__/menu.test.ts (33 tests) 229ms
+ ✓ |unit| packages/ui/src/table/__tests__/table-tree-expand.test.ts (17 tests) 214ms
+ ✓ |unit| packages/ui/src/dialog/__tests__/dialog.test.ts (22 tests) 180ms
+ ✓ |unit| tests/unit/ci/ci-workflows.test.ts (10 tests) 191ms
+ ✓ |unit| tests/unit/ci/ci-playwright.test.ts (5 tests) 159ms
+ ✓ |unit| packages/ui/src/drawer/__tests__/drawer.test.ts (21 tests) 151ms
+ ✓ |unit| packages/ui/src/input/__tests__/input.test.ts (30 tests) 127ms
+ ✓ |unit| packages/ui/src/table/__tests__/table-fixed-resize.test.ts (16 tests) 174ms
+ ✓ |unit| packages/ui/src/table/__tests__/table-sort-selection.test.ts (14 tests) 152ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-remote.test.ts (16 tests) 187ms
+ ✓ |unit| packages/ai/src/chat/__tests__/full-chat.test.ts (6 tests) 123ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-readonly.test.ts (3 tests) 185ms
+ ✓ |unit| packages/ui/src/popover/__tests__/popover.test.ts (18 tests) 122ms
+ ✓ |unit| packages/ui/src/overlay/__tests__/overlay-nesting.test.ts (5 tests) 113ms
+ ✓ |unit| packages/ui/src/tooltip/__tests__/tooltip.test.ts (16 tests) 113ms
+ ✓ |unit| packages/ui/src/input-number/__tests__/input-number.test.ts (33 tests) 107ms
+ ✓ |unit| packages/ai/src/thinking/__tests__/thinking.test.ts (10 tests) 80ms
+ ✓ |unit| packages/ai/src/bubble-list/__tests__/bubble-list-history.test.ts (12 tests) 102ms
+ ✓ |unit| packages/ai/src/sender/__tests__/sender.test.ts (22 tests) 93ms
+ ✓ |unit| packages/ui/src/pagination/__tests__/pagination.test.ts (28 tests) 94ms
+ ✓ |unit| packages/ai/src/conversations/__tests__/conversations.test.ts (11 tests) 97ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-perf-regression.test.ts (6 tests) 138ms
+ ✓ |unit| packages/ai/src/locale/__tests__/components.test.ts (8 tests) 107ms
+ ✓ |unit| tests/unit/ci/ci-flows.test.ts (7 tests) 93ms
+ ✓ |unit| packages/ai/src/chat/__tests__/chat.test.ts (8 tests) 112ms
+ ✓ |unit| packages/ui/src/textarea/__tests__/textarea.test.ts (22 tests) 102ms
+ ✓ |unit| packages/ui/src/notification/__tests__/notification.test.ts (13 tests) 106ms
+ ✓ |unit| packages/ui/src/skeleton/__tests__/skeleton-item.test.ts (6 tests) 78ms
+stderr | packages/ui/src/grid/__tests__/grid.test.ts > FitGrid 基础渲染与属性 > cols 数值：类切换、取整与钳制、非法值回退
+[Vue warn]: Invalid prop: type check failed for prop "cols". Expected Number | Object, got String with value "4". 
+  at <Grid cols="4" gap="md" rowGap=undefined  ... > 
+  at <App >
+
+stderr | packages/ui/src/grid/__tests__/grid.test.ts > FitGridItem 基础渲染与属性 > span 数值：类切换、取整与钳制、非法值回退
+[Vue warn]: Invalid prop: type check failed for prop "span". Expected Number | Object, got String with value "6". 
+  at <GridItem span="6" offset=0 > 
+  at <App >
+
+stderr | packages/ui/src/grid/__tests__/grid.test.ts > FitGridItem 基础渲染与属性 > offset 数值：类切换、钳制与非法值回退
+[Vue warn]: Invalid prop: type check failed for prop "offset". Expected Number | Object, got String with value "2". 
+  at <GridItem span=1 offset="2" > 
+  at <App >
+
+ ✓ |unit| packages/ui/src/grid/__tests__/grid.test.ts (23 tests) 96ms
+ ✓ |unit| packages/ui/src/checkbox/__tests__/checkbox.test.ts (26 tests) 87ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-readonly.test.ts (7 tests) 82ms
+ ✓ |unit| packages/ui/src/space/__tests__/space.test.ts (23 tests) 83ms
+ ✓ |unit| packages/ai/src/tool-call/__tests__/tool-call.test.ts (10 tests) 74ms
+ ✓ |unit| packages/ui/src/popover/__tests__/use-outside-close.test.ts (6 tests) 84ms
+ ✓ |unit| tests/unit/i18n/ai-core-interop.test.ts (4 tests) 56ms
+ ✓ |unit| packages/ui/src/overlay/__tests__/overlay.test.ts (7 tests) 80ms
+ ✓ |unit| packages/ai/src/bubble-list/__tests__/bubble-list.test.ts (11 tests) 66ms
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+ ✓ |unit| packages/ui/src/breadcrumb/__tests__/breadcrumb.test.ts (24 tests) 81ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-perf-regression.test.ts (3 tests) 69ms
+ ✓ |unit| packages/ai/src/actions/__tests__/actions.test.ts (17 tests) 81ms
+ ✓ |unit| packages/ui/src/message/__tests__/message.test.ts (14 tests) 71ms
+ ✓ |unit| packages/ui/src/radio/__tests__/radio.test.ts (19 tests) 75ms
+ ✓ |unit| packages/ai/src/attachments/__tests__/attachments.test.ts (12 tests) 65ms
+ ✓ |unit| packages/ai/src/bubble/__tests__/bubble.test.ts (11 tests) 52ms
+ ✓ |unit| packages/ai/src/sources/__tests__/sources.test.ts (11 tests) 62ms
+ ✓ |unit| packages/ui/src/button/__tests__/button.test.ts (14 tests) 59ms
+ ✓ |unit| packages/ui/src/icon/__tests__/icon.test.ts (16 tests) 43ms
+ ✓ |unit| packages/ui/src/switch/__tests__/switch.test.ts (16 tests) 86ms
+ ✓ |unit| apps/ai-workspace-example/src/__tests__/workspace-store.test.ts (32 tests) 34ms
+ ✓ |unit| tests/unit/config-provider/config-provider.test.ts (22 tests) 72ms
+ ✓ |unit| packages/ai/src/prompts/__tests__/prompts.test.ts (9 tests) 72ms
+ ✓ |unit| packages/ui/src/result/__tests__/result.test.ts (13 tests) 56ms
+ ✓ |unit| packages/ui/src/tag/__tests__/tag.test.ts (18 tests) 56ms
+ ✓ |unit| packages/ui/src/progress/__tests__/progress.test.ts (17 tests) 68ms
+ ✓ |unit| packages/ui/src/table/__tests__/table-perf-regression.test.ts (4 tests) 60ms
+ ✓ |unit| packages/ui/src/skeleton/__tests__/skeleton.test.ts (14 tests) 56ms
+ ✓ |unit| tests/unit/ci/ci-job-status.test.ts (3 tests) 55ms
+ ✓ |unit| packages/ui/src/loading/__tests__/directive.test.ts (6 tests) 53ms
+ ✓ |unit| tests/unit/admin-example/store.test.ts (16 tests) 31ms
+ ✓ |unit| packages/ui/src/loading/__tests__/loading.test.ts (8 tests) 50ms
+ ✓ |unit| packages/ui/src/alert/__tests__/alert.test.ts (10 tests) 41ms
+ ✓ |unit| packages/ui/src/avatar/__tests__/avatar.test.ts (15 tests) 48ms
+ ✓ |unit| packages/ai/src/suggestion/__tests__/suggestion.test.ts (6 tests) 39ms
+ ✓ |unit| packages/ui/src/card/__tests__/card.test.ts (12 tests) 39ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/incremental.test.ts (24 tests) 32ms
+ ✓ |unit| packages/ui/src/dialog/__tests__/use-overlay.test.ts (8 tests) 37ms
+ ✓ |unit| packages/ui/src/empty/__tests__/empty.test.ts (10 tests) 39ms
+ ✓ |unit| packages/ui/src/locale/__tests__/provider.test.ts (5 tests) 29ms
+ ✓ |unit| packages/ai/src/welcome/__tests__/welcome.test.ts (4 tests) 29ms
+ ✓ |unit| tests/unit/testing-host/mount.test.ts (8 tests) 30ms
+ ✓ |unit| packages/ai/src/locale/__tests__/provider.test.ts (5 tests) 30ms
+ ✓ |unit| packages/ui/src/badge/__tests__/badge.test.ts (11 tests) 31ms
+ ✓ |unit| packages/ui/src/divider/__tests__/divider.test.ts (5 tests) 20ms
+ ✓ |unit| packages/ui/src/locale/__tests__/messages.test.ts (6 tests) 13ms
+ ✓ |unit| tests/unit/vapor-probe.test.ts (4 tests) 21ms
+ ✓ |unit| tests/unit/ci/ci-runner.test.ts (6 tests) 13ms
+ ✓ |unit| tests/unit/testing-host/events.test.ts (7 tests) 24ms
+ ✓ |unit| tests/unit/docs-api-check/migration-audit.test.ts (7 tests) 19ms
+ ✓ |unit| tests/unit/vite-plugin/vapor-plugin.test.ts (52 tests) 21ms
+ ✓ |unit| tests/unit/theme/component-states.test.ts (17 tests) 20ms
+ ✓ |unit| apps/migration-example/src/__tests__/app-source.test.ts (10 tests) 18ms
+ ✓ |unit| apps/ai-workspace-example/src/__tests__/app-source.test.ts (10 tests) 19ms
+ ✓ |unit| tests/unit/admin-example/app-source.test.ts (8 tests) 13ms
+ ✓ |unit| tests/unit/theme/use-theme.test.ts (14 tests) 15ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/link-target.test.ts (3 tests) 7ms
+ ✓ |unit| tests/unit/theme/state-matrix.test.ts (9 tests) 10ms
+ ✓ |unit| apps/migration-example/src/__tests__/migration-comparison.test.ts (11 tests) 6ms
+ ✓ |unit| apps/migration-example/src/__tests__/store.test.ts (13 tests) 13ms
+ ✓ |unit| apps/migration-example/src/__tests__/mock-api.test.ts (9 tests) 10ms
+ ✓ |unit| apps/ai-workspace-example/src/__tests__/mock-stream.test.ts (9 tests) 10ms
+ ✓ |unit| tests/unit/theme/semantic-tokens.test.ts (10 tests) 8ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/parse.test.ts (14 tests) 11ms
+ ✓ |unit| packages/ai/src/locale/__tests__/messages.test.ts (6 tests) 10ms
+ ✓ |unit| packages/icons/src/__tests__/icons.test.ts (4 tests) 5ms
+ ✓ |unit| packages/ui/src/notification/__tests__/queue.test.ts (7 tests) 6ms
+ ✓ |unit| tests/unit/docs-api-check/check-api.test.ts (40 tests) 8ms
+ ✓ |unit| tests/unit/ai-mock/ai-mock.test.ts (8 tests) 13ms
+stderr | packages/ui/src/form/__tests__/form-path.test.ts > parseFormPath：嵌套与数组路径归一化 > canonicalFormPath 输出点分规范形式
+[FitForm] 非法字段路径 "__proto__.x"：禁止访问原型相关路径段（__proto__/constructor/prototype），已忽略。
+
+ ✓ |unit| packages/ui/src/form/__tests__/form-path.test.ts (12 tests) 8ms
+ ✓ |unit| packages/shared/src/__tests__/demo-protocol.test.ts (20 tests) 5ms
+ ✓ |unit| tests/unit/theme-editor.test.ts (19 tests) 6ms
+ ✓ |unit| packages/ui/src/date/__tests__/date.test.ts (20 tests) 7ms
+ ✓ |unit| tests/unit/theme/tokens.test.ts (12 tests) 8ms
+ ✓ |unit| packages/ui/src/form/__tests__/validate.test.ts (19 tests) 7ms
+ ✓ |unit| packages/ui/src/message/__tests__/queue.test.ts (9 tests) 6ms
+ ✓ |unit| packages/ui/src/time/__tests__/time.test.ts (16 tests) 7ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/scheduler.test.ts (9 tests) 8ms
+ ✓ |unit| tests/unit/theme/color.test.ts (10 tests) 6ms
+ ✓ |unit| apps/ai-workspace-example/src/__tests__/builders.test.ts (12 tests) 8ms
+ ✓ |unit| apps/migration-example/src/__tests__/profile.test.ts (13 tests) 6ms
+ ✓ |unit| tests/unit/testing-host/contrast.test.ts (4 tests) 4ms
+ ✓ |unit| tests/unit/theme/init-script.test.ts (7 tests) 7ms
+ ✓ |unit| tests/unit/theme-editor-states.test.ts (4 tests) 4ms
+ ✓ |unit| packages/ui/src/overlay/__tests__/position.test.ts (7 tests) 4ms
+ ✓ |unit| packages/ai/src/attachments/__tests__/utils.test.ts (7 tests) 3ms
+ ✓ |unit| packages/ai/src/sources/__tests__/safe-url.test.ts (2 tests) 3ms
+ ✓ |unit| tests/unit/docs-api-check/check-coverage.test.ts (5 tests) 3ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/cache.test.ts (5 tests) 2ms
+ ✓ |unit| packages/ui/src/result/__tests__/icons.test.ts (4 tests) 3ms
+ ✓ |unit| apps/migration-example/src/__tests__/theme.test.ts (6 tests) 3ms
+ ✓ |unit| tests/unit/table-types.test.ts (1 test) 3ms
+ ✓ |unit| tests/unit/theme/types.test.ts (4 tests) 2ms
+
+ Test Files  155 passed (155)
+      Tests  2188 passed (2188)
+   Start at  18:41:04
+   Duration  82.94s (transform 4.11s, setup 0ms, import 22.51s, tests 28.87s, environment 92.63s)
+
+=== [18:42:27] PASS test-unit ===
+=== [18:42:27] START e2e-fixed-specs-12-projects ===
+[WebServer] (node:59740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:9396) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:52208) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:67464) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:62404) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:41952) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:24368) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:66644) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:61156) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] The `runner` config loader is deprecated and will be removed in Vite 9. Use `bundle` or `native` instead.
+[WebServer] (node:61628) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] docs 构建完成，用时 5.3s
+(node:28568) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+Running 432 tests using 1 worker
+
+(node:70032) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok   1 [chromium-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:9:1 › BubbleList：列表语义与初始自动落底 (619ms)
+  ok   2 [chromium-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:23:1 › BubbleList：新消息与流式增量自动跟随到底 (3.0s)
+  ok   3 [chromium-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:41:1 › BubbleList：上滚暂停跟随 → 新消息提示 → 点击回底恢复 (430ms)
+  ok   4 [chromium-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:74:1 › BubbleList：向上加载历史 → loading → prepend 锚定原首条可见消息 (1.3s)
+  ok   5 [chromium-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:123:1 › BubbleList：历史加载失败提示与键盘重试恢复，加载按钮键盘可达 (3.0s)
+  ok   6 [chromium-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:167:1 › BubbleList：上滚暂停后新消息按钮出现，键盘 Enter 回底恢复跟随 (432ms)
+  ok   7 [chromium-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:201:1 › BubbleList：大规模列表分批渲染按帧补全至全部且保持跟随 (663ms)
+  ok   8 [chromium-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:250:1 › BubbleList：历史加载示例暗色主题与窄视口不整体溢出 (340ms)
+  ok   9 [chromium-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:270:1 › Chat：默认组合与发送回显 (411ms)
+  ok  10 [chromium-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:283:1 › full-chat：发送 → pending → streaming → completed (1.2s)
+  ok  11 [chromium-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:313:1 › full-chat：streaming 期停止 → cancelled 且内容保留 (405ms)
+  ok  12 [chromium-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:335:1 › full-chat：pending 期取消 → cancelled (361ms)
+  ok  13 [chromium-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:346:1 › full-chat：错误路径 → error 且已产出内容保留 (1.2s)
+  ok  14 [chromium-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:360:1 › full-chat：提示词选择填入输入框 (324ms)
+  ok  15 [chromium-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:367:1 › Chat：移动端视口容器内滚动，页面不整体溢出 (361ms)
+  ok  16 [chromium-desktop-1440] › ..\..\tests\e2e\components\a05.spec.ts:17:1 › Conversations 基础：切换、键盘、长标题省略与禁用 (407ms)
+  ok  17 [chromium-desktop-1440] › ..\..\tests\e2e\components\a05.spec.ts:80:1 › Conversations 分组：置顶排序、折叠展开与 group-toggle 状态 (407ms)
+  ok  18 [chromium-desktop-1440] › ..\..\tests\e2e\components\a05.spec.ts:117:1 › Conversations 重命名：Enter 提交、Esc/失焦取消、空标题不提交与底部新建 (582ms)
+  ok  19 [chromium-desktop-1440] › ..\..\tests\e2e\components\a05.spec.ts:165:1 › Welcome 基础：默认/覆盖文案、图标、居中布局与明暗语义色 (500ms)
+  ok  20 [chromium-desktop-1440] › ..\..\tests\e2e\components\a05.spec.ts:209:1 › Welcome 插槽：icon/title/description/default 与推荐入口交互 (370ms)
+  ok  21 [chromium-desktop-1440] › ..\..\tests\e2e\components\a05.spec.ts:229:1 › Suggestion 基础：点击/键盘、禁用阻断、尺寸、换行布局与暗色语义色 (534ms)
+  ok  22 [chromium-desktop-1440] › ..\..\tests\e2e\components\a05.spec.ts:274:1 › Suggestion 自定义插槽与空态 (393ms)
+  ok  23 [chromium-desktop-1440] › ..\..\tests\e2e\components\a05.spec.ts:298:1 › 明暗主题：会话列表暗色语义色生效且移动端不横向溢出 (293ms)
+  ok  24 [chromium-desktop-1440] › ..\..\tests\e2e\components\b05.spec.ts:6:1 › Space：基础水平/垂直间距与尺寸类 (318ms)
+  ok  25 [chromium-desktop-1440] › ..\..\tests\e2e\components\b05.spec.ts:44:1 › Space：尺寸映射、换行、对齐、主轴对齐与分隔符 (465ms)
+  ok  26 [chromium-desktop-1440] › ..\..\tests\e2e\components\b05.spec.ts:136:1 › Space：嵌套、响应式、条件渲染与边界场景 (444ms)
+  ok  27 [chromium-desktop-1440] › ..\..\tests\e2e\components\b05.spec.ts:217:1 › Space：暗色主题真实配色切换 (628ms)
+  ok  28 [chromium-desktop-1440] › ..\..\tests\e2e\components\b05.spec.ts:241:1 › Space：视口内布局与移动端无横向溢出 (445ms)
+  ok  29 [chromium-desktop-1440] › ..\..\tests\e2e\components\c12.spec.ts:6:1 › Table：remoteSort 仅通知业务、sort-change 取消传 null 且 sort 保持旧契约 (400ms)
+  ok  30 [chromium-desktop-1440] › ..\..\tests\e2e\components\c12.spec.ts:46:1 › Table：受控 selectedRowKeys 跨页保持与外部更新 (534ms)
+  ok  31 [chromium-desktop-1440] › ..\..\tests\e2e\components\c12.spec.ts:85:1 › Table：固定列 sticky 偏移、边缘阴影与横向滚动对齐 (345ms)
+  ok  32 [chromium-desktop-1440] › ..\..\tests\e2e\components\c12.spec.ts:137:1 › Table：列宽调整拖动、键盘、minWidth 钳制与 column-resize 事件 (370ms)
+  ok  33 [chromium-desktop-1440] › ..\..\tests\e2e\components\c12.spec.ts:175:1 › Table：树形展开/收起、缩进、懒加载加载态与可见行选择 (699ms)
+  ok  34 [chromium-desktop-1440] › ..\..\tests\e2e\components\c12.spec.ts:216:1 › Table：虚拟滚动仅渲染可视区、键盘滚动、选择/排序/固定列正确 (563ms)
+  ok  35 [chromium-desktop-1440] › ..\..\tests\e2e\components\c12.spec.ts:274:1 › Table：行展开 #expand 插槽、rowExpandable 禁用与受控展开键 (368ms)
+  ok  36 [chromium-desktop-1440] › ..\..\tests\e2e\components\c12.spec.ts:307:1 › Table：列配置显示隐藏、顺序调整与 localStorage 持久化 (686ms)
+(node:41240) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  37 [chromium-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:9:1 › BubbleList：列表语义与初始自动落底 (490ms)
+  ok  38 [chromium-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:23:1 › BubbleList：新消息与流式增量自动跟随到底 (2.2s)
+  ok  39 [chromium-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:41:1 › BubbleList：上滚暂停跟随 → 新消息提示 → 点击回底恢复 (412ms)
+  ok  40 [chromium-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:74:1 › BubbleList：向上加载历史 → loading → prepend 锚定原首条可见消息 (1.2s)
+  ok  41 [chromium-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:123:1 › BubbleList：历史加载失败提示与键盘重试恢复，加载按钮键盘可达 (2.9s)
+  ok  42 [chromium-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:167:1 › BubbleList：上滚暂停后新消息按钮出现，键盘 Enter 回底恢复跟随 (360ms)
+  ok  43 [chromium-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:201:1 › BubbleList：大规模列表分批渲染按帧补全至全部且保持跟随 (727ms)
+  ok  44 [chromium-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:250:1 › BubbleList：历史加载示例暗色主题与窄视口不整体溢出 (277ms)
+  ok  45 [chromium-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:270:1 › Chat：默认组合与发送回显 (311ms)
+  ok  46 [chromium-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:283:1 › full-chat：发送 → pending → streaming → completed (1.1s)
+  ok  47 [chromium-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:313:1 › full-chat：streaming 期停止 → cancelled 且内容保留 (346ms)
+  ok  48 [chromium-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:335:1 › full-chat：pending 期取消 → cancelled (372ms)
+  ok  49 [chromium-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:346:1 › full-chat：错误路径 → error 且已产出内容保留 (1.2s)
+  ok  50 [chromium-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:360:1 › full-chat：提示词选择填入输入框 (283ms)
+  ok  51 [chromium-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:367:1 › Chat：移动端视口容器内滚动，页面不整体溢出 (315ms)
+  ok  52 [chromium-laptop-1280] › ..\..\tests\e2e\components\a05.spec.ts:17:1 › Conversations 基础：切换、键盘、长标题省略与禁用 (364ms)
+  ok  53 [chromium-laptop-1280] › ..\..\tests\e2e\components\a05.spec.ts:80:1 › Conversations 分组：置顶排序、折叠展开与 group-toggle 状态 (395ms)
+  ok  54 [chromium-laptop-1280] › ..\..\tests\e2e\components\a05.spec.ts:117:1 › Conversations 重命名：Enter 提交、Esc/失焦取消、空标题不提交与底部新建 (539ms)
+  ok  55 [chromium-laptop-1280] › ..\..\tests\e2e\components\a05.spec.ts:165:1 › Welcome 基础：默认/覆盖文案、图标、居中布局与明暗语义色 (430ms)
+  ok  56 [chromium-laptop-1280] › ..\..\tests\e2e\components\a05.spec.ts:209:1 › Welcome 插槽：icon/title/description/default 与推荐入口交互 (310ms)
+  ok  57 [chromium-laptop-1280] › ..\..\tests\e2e\components\a05.spec.ts:229:1 › Suggestion 基础：点击/键盘、禁用阻断、尺寸、换行布局与暗色语义色 (487ms)
+  ok  58 [chromium-laptop-1280] › ..\..\tests\e2e\components\a05.spec.ts:274:1 › Suggestion 自定义插槽与空态 (334ms)
+  ok  59 [chromium-laptop-1280] › ..\..\tests\e2e\components\a05.spec.ts:298:1 › 明暗主题：会话列表暗色语义色生效且移动端不横向溢出 (235ms)
+  ok  60 [chromium-laptop-1280] › ..\..\tests\e2e\components\b05.spec.ts:6:1 › Space：基础水平/垂直间距与尺寸类 (284ms)
+  ok  61 [chromium-laptop-1280] › ..\..\tests\e2e\components\b05.spec.ts:44:1 › Space：尺寸映射、换行、对齐、主轴对齐与分隔符 (387ms)
+  ok  62 [chromium-laptop-1280] › ..\..\tests\e2e\components\b05.spec.ts:136:1 › Space：嵌套、响应式、条件渲染与边界场景 (418ms)
+  ok  63 [chromium-laptop-1280] › ..\..\tests\e2e\components\b05.spec.ts:217:1 › Space：暗色主题真实配色切换 (650ms)
+  ok  64 [chromium-laptop-1280] › ..\..\tests\e2e\components\b05.spec.ts:241:1 › Space：视口内布局与移动端无横向溢出 (411ms)
+  ok  65 [chromium-laptop-1280] › ..\..\tests\e2e\components\c12.spec.ts:6:1 › Table：remoteSort 仅通知业务、sort-change 取消传 null 且 sort 保持旧契约 (403ms)
+  ok  66 [chromium-laptop-1280] › ..\..\tests\e2e\components\c12.spec.ts:46:1 › Table：受控 selectedRowKeys 跨页保持与外部更新 (560ms)
+  ok  67 [chromium-laptop-1280] › ..\..\tests\e2e\components\c12.spec.ts:85:1 › Table：固定列 sticky 偏移、边缘阴影与横向滚动对齐 (334ms)
+  ok  68 [chromium-laptop-1280] › ..\..\tests\e2e\components\c12.spec.ts:137:1 › Table：列宽调整拖动、键盘、minWidth 钳制与 column-resize 事件 (379ms)
+  ok  69 [chromium-laptop-1280] › ..\..\tests\e2e\components\c12.spec.ts:175:1 › Table：树形展开/收起、缩进、懒加载加载态与可见行选择 (741ms)
+  ok  70 [chromium-laptop-1280] › ..\..\tests\e2e\components\c12.spec.ts:216:1 › Table：虚拟滚动仅渲染可视区、键盘滚动、选择/排序/固定列正确 (491ms)
+  ok  71 [chromium-laptop-1280] › ..\..\tests\e2e\components\c12.spec.ts:274:1 › Table：行展开 #expand 插槽、rowExpandable 禁用与受控展开键 (329ms)
+  ok  72 [chromium-laptop-1280] › ..\..\tests\e2e\components\c12.spec.ts:307:1 › Table：列配置显示隐藏、顺序调整与 localStorage 持久化 (601ms)
+(node:62812) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  73 [chromium-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:9:1 › BubbleList：列表语义与初始自动落底 (501ms)
+  ok  74 [chromium-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:23:1 › BubbleList：新消息与流式增量自动跟随到底 (2.2s)
+  ok  75 [chromium-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:41:1 › BubbleList：上滚暂停跟随 → 新消息提示 → 点击回底恢复 (443ms)
+  ok  76 [chromium-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:74:1 › BubbleList：向上加载历史 → loading → prepend 锚定原首条可见消息 (1.2s)
+  ok  77 [chromium-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:123:1 › BubbleList：历史加载失败提示与键盘重试恢复，加载按钮键盘可达 (2.9s)
+  ok  78 [chromium-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:167:1 › BubbleList：上滚暂停后新消息按钮出现，键盘 Enter 回底恢复跟随 (351ms)
+  ok  79 [chromium-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:201:1 › BubbleList：大规模列表分批渲染按帧补全至全部且保持跟随 (699ms)
+  ok  80 [chromium-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:250:1 › BubbleList：历史加载示例暗色主题与窄视口不整体溢出 (291ms)
+  ok  81 [chromium-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:270:1 › Chat：默认组合与发送回显 (317ms)
+  ok  82 [chromium-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:283:1 › full-chat：发送 → pending → streaming → completed (1.1s)
+  ok  83 [chromium-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:313:1 › full-chat：streaming 期停止 → cancelled 且内容保留 (401ms)
+  ok  84 [chromium-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:335:1 › full-chat：pending 期取消 → cancelled (360ms)
+  ok  85 [chromium-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:346:1 › full-chat：错误路径 → error 且已产出内容保留 (1.2s)
+  ok  86 [chromium-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:360:1 › full-chat：提示词选择填入输入框 (271ms)
+  ok  87 [chromium-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:367:1 › Chat：移动端视口容器内滚动，页面不整体溢出 (351ms)
+  ok  88 [chromium-tablet-768] › ..\..\tests\e2e\components\a05.spec.ts:17:1 › Conversations 基础：切换、键盘、长标题省略与禁用 (356ms)
+  ok  89 [chromium-tablet-768] › ..\..\tests\e2e\components\a05.spec.ts:80:1 › Conversations 分组：置顶排序、折叠展开与 group-toggle 状态 (421ms)
+  ok  90 [chromium-tablet-768] › ..\..\tests\e2e\components\a05.spec.ts:117:1 › Conversations 重命名：Enter 提交、Esc/失焦取消、空标题不提交与底部新建 (519ms)
+  ok  91 [chromium-tablet-768] › ..\..\tests\e2e\components\a05.spec.ts:165:1 › Welcome 基础：默认/覆盖文案、图标、居中布局与明暗语义色 (431ms)
+  ok  92 [chromium-tablet-768] › ..\..\tests\e2e\components\a05.spec.ts:209:1 › Welcome 插槽：icon/title/description/default 与推荐入口交互 (319ms)
+  ok  93 [chromium-tablet-768] › ..\..\tests\e2e\components\a05.spec.ts:229:1 › Suggestion 基础：点击/键盘、禁用阻断、尺寸、换行布局与暗色语义色 (481ms)
+  ok  94 [chromium-tablet-768] › ..\..\tests\e2e\components\a05.spec.ts:274:1 › Suggestion 自定义插槽与空态 (345ms)
+  ok  95 [chromium-tablet-768] › ..\..\tests\e2e\components\a05.spec.ts:298:1 › 明暗主题：会话列表暗色语义色生效且移动端不横向溢出 (299ms)
+  ok  96 [chromium-tablet-768] › ..\..\tests\e2e\components\b05.spec.ts:6:1 › Space：基础水平/垂直间距与尺寸类 (332ms)
+  ok  97 [chromium-tablet-768] › ..\..\tests\e2e\components\b05.spec.ts:44:1 › Space：尺寸映射、换行、对齐、主轴对齐与分隔符 (403ms)
+  ok  98 [chromium-tablet-768] › ..\..\tests\e2e\components\b05.spec.ts:136:1 › Space：嵌套、响应式、条件渲染与边界场景 (411ms)
+  ok  99 [chromium-tablet-768] › ..\..\tests\e2e\components\b05.spec.ts:217:1 › Space：暗色主题真实配色切换 (615ms)
+  ok 100 [chromium-tablet-768] › ..\..\tests\e2e\components\b05.spec.ts:241:1 › Space：视口内布局与移动端无横向溢出 (471ms)
+  ok 101 [chromium-tablet-768] › ..\..\tests\e2e\components\c12.spec.ts:6:1 › Table：remoteSort 仅通知业务、sort-change 取消传 null 且 sort 保持旧契约 (424ms)
+  ok 102 [chromium-tablet-768] › ..\..\tests\e2e\components\c12.spec.ts:46:1 › Table：受控 selectedRowKeys 跨页保持与外部更新 (579ms)
+  ok 103 [chromium-tablet-768] › ..\..\tests\e2e\components\c12.spec.ts:85:1 › Table：固定列 sticky 偏移、边缘阴影与横向滚动对齐 (346ms)
+  ok 104 [chromium-tablet-768] › ..\..\tests\e2e\components\c12.spec.ts:137:1 › Table：列宽调整拖动、键盘、minWidth 钳制与 column-resize 事件 (383ms)
+  ok 105 [chromium-tablet-768] › ..\..\tests\e2e\components\c12.spec.ts:175:1 › Table：树形展开/收起、缩进、懒加载加载态与可见行选择 (742ms)
+  ok 106 [chromium-tablet-768] › ..\..\tests\e2e\components\c12.spec.ts:216:1 › Table：虚拟滚动仅渲染可视区、键盘滚动、选择/排序/固定列正确 (475ms)
+  ok 107 [chromium-tablet-768] › ..\..\tests\e2e\components\c12.spec.ts:274:1 › Table：行展开 #expand 插槽、rowExpandable 禁用与受控展开键 (340ms)
+  ok 108 [chromium-tablet-768] › ..\..\tests\e2e\components\c12.spec.ts:307:1 › Table：列配置显示隐藏、顺序调整与 localStorage 持久化 (588ms)
+(node:57552) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 109 [chromium-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:9:1 › BubbleList：列表语义与初始自动落底 (557ms)
+  ok 110 [chromium-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:23:1 › BubbleList：新消息与流式增量自动跟随到底 (2.2s)
+  ok 111 [chromium-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:41:1 › BubbleList：上滚暂停跟随 → 新消息提示 → 点击回底恢复 (479ms)
+  ok 112 [chromium-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:74:1 › BubbleList：向上加载历史 → loading → prepend 锚定原首条可见消息 (1.3s)
+  ok 113 [chromium-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:123:1 › BubbleList：历史加载失败提示与键盘重试恢复，加载按钮键盘可达 (2.9s)
+  ok 114 [chromium-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:167:1 › BubbleList：上滚暂停后新消息按钮出现，键盘 Enter 回底恢复跟随 (412ms)
+  ok 115 [chromium-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:201:1 › BubbleList：大规模列表分批渲染按帧补全至全部且保持跟随 (746ms)
+  ok 116 [chromium-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:250:1 › BubbleList：历史加载示例暗色主题与窄视口不整体溢出 (335ms)
+  ok 117 [chromium-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:270:1 › Chat：默认组合与发送回显 (334ms)
+  ok 118 [chromium-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:283:1 › full-chat：发送 → pending → streaming → completed (1.2s)
+  ok 119 [chromium-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:313:1 › full-chat：streaming 期停止 → cancelled 且内容保留 (423ms)
+  ok 120 [chromium-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:335:1 › full-chat：pending 期取消 → cancelled (360ms)
+  ok 121 [chromium-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:346:1 › full-chat：错误路径 → error 且已产出内容保留 (1.2s)
+  ok 122 [chromium-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:360:1 › full-chat：提示词选择填入输入框 (314ms)
+  ok 123 [chromium-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:367:1 › Chat：移动端视口容器内滚动，页面不整体溢出 (334ms)
+  ok 124 [chromium-mobile-390] › ..\..\tests\e2e\components\a05.spec.ts:17:1 › Conversations 基础：切换、键盘、长标题省略与禁用 (409ms)
+  ok 125 [chromium-mobile-390] › ..\..\tests\e2e\components\a05.spec.ts:80:1 › Conversations 分组：置顶排序、折叠展开与 group-toggle 状态 (413ms)
+  ok 126 [chromium-mobile-390] › ..\..\tests\e2e\components\a05.spec.ts:117:1 › Conversations 重命名：Enter 提交、Esc/失焦取消、空标题不提交与底部新建 (591ms)
+  ok 127 [chromium-mobile-390] › ..\..\tests\e2e\components\a05.spec.ts:165:1 › Welcome 基础：默认/覆盖文案、图标、居中布局与明暗语义色 (590ms)
+  ok 128 [chromium-mobile-390] › ..\..\tests\e2e\components\a05.spec.ts:209:1 › Welcome 插槽：icon/title/description/default 与推荐入口交互 (375ms)
+  ok 129 [chromium-mobile-390] › ..\..\tests\e2e\components\a05.spec.ts:229:1 › Suggestion 基础：点击/键盘、禁用阻断、尺寸、换行布局与暗色语义色 (554ms)
+  ok 130 [chromium-mobile-390] › ..\..\tests\e2e\components\a05.spec.ts:274:1 › Suggestion 自定义插槽与空态 (297ms)
+  ok 131 [chromium-mobile-390] › ..\..\tests\e2e\components\a05.spec.ts:298:1 › 明暗主题：会话列表暗色语义色生效且移动端不横向溢出 (268ms)
+  ok 132 [chromium-mobile-390] › ..\..\tests\e2e\components\b05.spec.ts:6:1 › Space：基础水平/垂直间距与尺寸类 (352ms)
+  ok 133 [chromium-mobile-390] › ..\..\tests\e2e\components\b05.spec.ts:44:1 › Space：尺寸映射、换行、对齐、主轴对齐与分隔符 (396ms)
+  ok 134 [chromium-mobile-390] › ..\..\tests\e2e\components\b05.spec.ts:136:1 › Space：嵌套、响应式、条件渲染与边界场景 (404ms)
+  ok 135 [chromium-mobile-390] › ..\..\tests\e2e\components\b05.spec.ts:217:1 › Space：暗色主题真实配色切换 (610ms)
+  ok 136 [chromium-mobile-390] › ..\..\tests\e2e\components\b05.spec.ts:241:1 › Space：视口内布局与移动端无横向溢出 (410ms)
+  ok 137 [chromium-mobile-390] › ..\..\tests\e2e\components\c12.spec.ts:6:1 › Table：remoteSort 仅通知业务、sort-change 取消传 null 且 sort 保持旧契约 (414ms)
+  ok 138 [chromium-mobile-390] › ..\..\tests\e2e\components\c12.spec.ts:46:1 › Table：受控 selectedRowKeys 跨页保持与外部更新 (489ms)
+  ok 139 [chromium-mobile-390] › ..\..\tests\e2e\components\c12.spec.ts:85:1 › Table：固定列 sticky 偏移、边缘阴影与横向滚动对齐 (350ms)
+  ok 140 [chromium-mobile-390] › ..\..\tests\e2e\components\c12.spec.ts:137:1 › Table：列宽调整拖动、键盘、minWidth 钳制与 column-resize 事件 (337ms)
+  ok 141 [chromium-mobile-390] › ..\..\tests\e2e\components\c12.spec.ts:175:1 › Table：树形展开/收起、缩进、懒加载加载态与可见行选择 (725ms)
+  ok 142 [chromium-mobile-390] › ..\..\tests\e2e\components\c12.spec.ts:216:1 › Table：虚拟滚动仅渲染可视区、键盘滚动、选择/排序/固定列正确 (551ms)
+  ok 143 [chromium-mobile-390] › ..\..\tests\e2e\components\c12.spec.ts:274:1 › Table：行展开 #expand 插槽、rowExpandable 禁用与受控展开键 (392ms)
+  ok 144 [chromium-mobile-390] › ..\..\tests\e2e\components\c12.spec.ts:307:1 › Table：列配置显示隐藏、顺序调整与 localStorage 持久化 (658ms)
+(node:64760) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 145 [firefox-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:9:1 › BubbleList：列表语义与初始自动落底 (3.3s)
+  ok 146 [firefox-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:23:1 › BubbleList：新消息与流式增量自动跟随到底 (4.8s)
+  ok 147 [firefox-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:41:1 › BubbleList：上滚暂停跟随 → 新消息提示 → 点击回底恢复 (2.9s)
+  ok 148 [firefox-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:74:1 › BubbleList：向上加载历史 → loading → prepend 锚定原首条可见消息 (3.7s)
+  ok 149 [firefox-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:123:1 › BubbleList：历史加载失败提示与键盘重试恢复，加载按钮键盘可达 (5.5s)
+  ok 150 [firefox-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:167:1 › BubbleList：上滚暂停后新消息按钮出现，键盘 Enter 回底恢复跟随 (4.0s)
+  ok 151 [firefox-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:201:1 › BubbleList：大规模列表分批渲染按帧补全至全部且保持跟随 (4.1s)
+  ok 152 [firefox-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:250:1 › BubbleList：历史加载示例暗色主题与窄视口不整体溢出 (2.9s)
+  ok 153 [firefox-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:270:1 › Chat：默认组合与发送回显 (2.8s)
+  ok 154 [firefox-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:283:1 › full-chat：发送 → pending → streaming → completed (5.3s)
+  ok 155 [firefox-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:313:1 › full-chat：streaming 期停止 → cancelled 且内容保留 (5.4s)
+  ok 156 [firefox-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:335:1 › full-chat：pending 期取消 → cancelled (3.5s)
+  ok 157 [firefox-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:346:1 › full-chat：错误路径 → error 且已产出内容保留 (3.8s)
+  ok 158 [firefox-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:360:1 › full-chat：提示词选择填入输入框 (2.8s)
+  ok 159 [firefox-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:367:1 › Chat：移动端视口容器内滚动，页面不整体溢出 (2.9s)
+  ok 160 [firefox-desktop-1440] › ..\..\tests\e2e\components\a05.spec.ts:17:1 › Conversations 基础：切换、键盘、长标题省略与禁用 (3.4s)
+  ok 161 [firefox-desktop-1440] › ..\..\tests\e2e\components\a05.spec.ts:80:1 › Conversations 分组：置顶排序、折叠展开与 group-toggle 状态 (3.2s)
+  ok 162 [firefox-desktop-1440] › ..\..\tests\e2e\components\a05.spec.ts:117:1 › Conversations 重命名：Enter 提交、Esc/失焦取消、空标题不提交与底部新建 (3.2s)
+  ok 163 [firefox-desktop-1440] › ..\..\tests\e2e\components\a05.spec.ts:165:1 › Welcome 基础：默认/覆盖文案、图标、居中布局与明暗语义色 (3.2s)
+  ok 164 [firefox-desktop-1440] › ..\..\tests\e2e\components\a05.spec.ts:209:1 › Welcome 插槽：icon/title/description/default 与推荐入口交互 (3.2s)
+  ok 165 [firefox-desktop-1440] › ..\..\tests\e2e\components\a05.spec.ts:229:1 › Suggestion 基础：点击/键盘、禁用阻断、尺寸、换行布局与暗色语义色 (3.7s)
+  ok 166 [firefox-desktop-1440] › ..\..\tests\e2e\components\a05.spec.ts:274:1 › Suggestion 自定义插槽与空态 (3.1s)
+  ok 167 [firefox-desktop-1440] › ..\..\tests\e2e\components\a05.spec.ts:298:1 › 明暗主题：会话列表暗色语义色生效且移动端不横向溢出 (2.9s)
+  ok 168 [firefox-desktop-1440] › ..\..\tests\e2e\components\b05.spec.ts:6:1 › Space：基础水平/垂直间距与尺寸类 (2.9s)
+  ok 169 [firefox-desktop-1440] › ..\..\tests\e2e\components\b05.spec.ts:44:1 › Space：尺寸映射、换行、对齐、主轴对齐与分隔符 (3.0s)
+  ok 170 [firefox-desktop-1440] › ..\..\tests\e2e\components\b05.spec.ts:136:1 › Space：嵌套、响应式、条件渲染与边界场景 (3.3s)
+  ok 171 [firefox-desktop-1440] › ..\..\tests\e2e\components\b05.spec.ts:217:1 › Space：暗色主题真实配色切换 (4.0s)
+  ok 172 [firefox-desktop-1440] › ..\..\tests\e2e\components\b05.spec.ts:241:1 › Space：视口内布局与移动端无横向溢出 (3.2s)
+  ok 173 [firefox-desktop-1440] › ..\..\tests\e2e\components\c12.spec.ts:6:1 › Table：remoteSort 仅通知业务、sort-change 取消传 null 且 sort 保持旧契约 (2.9s)
+  ok 174 [firefox-desktop-1440] › ..\..\tests\e2e\components\c12.spec.ts:46:1 › Table：受控 selectedRowKeys 跨页保持与外部更新 (3.3s)
+  ok 175 [firefox-desktop-1440] › ..\..\tests\e2e\components\c12.spec.ts:85:1 › Table：固定列 sticky 偏移、边缘阴影与横向滚动对齐 (2.9s)
+  ok 176 [firefox-desktop-1440] › ..\..\tests\e2e\components\c12.spec.ts:137:1 › Table：列宽调整拖动、键盘、minWidth 钳制与 column-resize 事件 (3.0s)
+  ok 177 [firefox-desktop-1440] › ..\..\tests\e2e\components\c12.spec.ts:175:1 › Table：树形展开/收起、缩进、懒加载加载态与可见行选择 (3.2s)
+  ok 178 [firefox-desktop-1440] › ..\..\tests\e2e\components\c12.spec.ts:216:1 › Table：虚拟滚动仅渲染可视区、键盘滚动、选择/排序/固定列正确 (3.1s)
+  ok 179 [firefox-desktop-1440] › ..\..\tests\e2e\components\c12.spec.ts:274:1 › Table：行展开 #expand 插槽、rowExpandable 禁用与受控展开键 (2.9s)
+  ok 180 [firefox-desktop-1440] › ..\..\tests\e2e\components\c12.spec.ts:307:1 › Table：列配置显示隐藏、顺序调整与 localStorage 持久化 (3.5s)
+(node:50024) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 181 [firefox-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:9:1 › BubbleList：列表语义与初始自动落底 (3.5s)
+  ok 182 [firefox-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:23:1 › BubbleList：新消息与流式增量自动跟随到底 (4.8s)
+  ok 183 [firefox-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:41:1 › BubbleList：上滚暂停跟随 → 新消息提示 → 点击回底恢复 (3.0s)
+  ok 184 [firefox-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:74:1 › BubbleList：向上加载历史 → loading → prepend 锚定原首条可见消息 (3.9s)
+  ok 185 [firefox-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:123:1 › BubbleList：历史加载失败提示与键盘重试恢复，加载按钮键盘可达 (5.5s)
+  ok 186 [firefox-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:167:1 › BubbleList：上滚暂停后新消息按钮出现，键盘 Enter 回底恢复跟随 (2.9s)
+  ok 187 [firefox-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:201:1 › BubbleList：大规模列表分批渲染按帧补全至全部且保持跟随 (3.1s)
+  ok 188 [firefox-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:250:1 › BubbleList：历史加载示例暗色主题与窄视口不整体溢出 (2.8s)
+  ok 189 [firefox-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:270:1 › Chat：默认组合与发送回显 (2.9s)
+  ok 190 [firefox-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:283:1 › full-chat：发送 → pending → streaming → completed (4.0s)
+  ok 191 [firefox-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:313:1 › full-chat：streaming 期停止 → cancelled 且内容保留 (2.9s)
+  ok 192 [firefox-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:335:1 › full-chat：pending 期取消 → cancelled (2.9s)
+  ok 193 [firefox-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:346:1 › full-chat：错误路径 → error 且已产出内容保留 (3.8s)
+  ok 194 [firefox-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:360:1 › full-chat：提示词选择填入输入框 (3.0s)
+  ok 195 [firefox-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:367:1 › Chat：移动端视口容器内滚动，页面不整体溢出 (3.0s)
+  ok 196 [firefox-laptop-1280] › ..\..\tests\e2e\components\a05.spec.ts:17:1 › Conversations 基础：切换、键盘、长标题省略与禁用 (3.1s)
+  ok 197 [firefox-laptop-1280] › ..\..\tests\e2e\components\a05.spec.ts:80:1 › Conversations 分组：置顶排序、折叠展开与 group-toggle 状态 (3.0s)
+  ok 198 [firefox-laptop-1280] › ..\..\tests\e2e\components\a05.spec.ts:117:1 › Conversations 重命名：Enter 提交、Esc/失焦取消、空标题不提交与底部新建 (3.2s)
+  ok 199 [firefox-laptop-1280] › ..\..\tests\e2e\components\a05.spec.ts:165:1 › Welcome 基础：默认/覆盖文案、图标、居中布局与明暗语义色 (3.4s)
+  ok 200 [firefox-laptop-1280] › ..\..\tests\e2e\components\a05.spec.ts:209:1 › Welcome 插槽：icon/title/description/default 与推荐入口交互 (3.1s)
+  ok 201 [firefox-laptop-1280] › ..\..\tests\e2e\components\a05.spec.ts:229:1 › Suggestion 基础：点击/键盘、禁用阻断、尺寸、换行布局与暗色语义色 (3.4s)
+  ok 202 [firefox-laptop-1280] › ..\..\tests\e2e\components\a05.spec.ts:274:1 › Suggestion 自定义插槽与空态 (2.8s)
+  ok 203 [firefox-laptop-1280] › ..\..\tests\e2e\components\a05.spec.ts:298:1 › 明暗主题：会话列表暗色语义色生效且移动端不横向溢出 (2.8s)
+  ok 204 [firefox-laptop-1280] › ..\..\tests\e2e\components\b05.spec.ts:6:1 › Space：基础水平/垂直间距与尺寸类 (2.9s)
+  ok 205 [firefox-laptop-1280] › ..\..\tests\e2e\components\b05.spec.ts:44:1 › Space：尺寸映射、换行、对齐、主轴对齐与分隔符 (3.0s)
+  ok 206 [firefox-laptop-1280] › ..\..\tests\e2e\components\b05.spec.ts:136:1 › Space：嵌套、响应式、条件渲染与边界场景 (3.0s)
+  ok 207 [firefox-laptop-1280] › ..\..\tests\e2e\components\b05.spec.ts:217:1 › Space：暗色主题真实配色切换 (3.9s)
+  ok 208 [firefox-laptop-1280] › ..\..\tests\e2e\components\b05.spec.ts:241:1 › Space：视口内布局与移动端无横向溢出 (3.1s)
+  ok 209 [firefox-laptop-1280] › ..\..\tests\e2e\components\c12.spec.ts:6:1 › Table：remoteSort 仅通知业务、sort-change 取消传 null 且 sort 保持旧契约 (2.9s)
+  ok 210 [firefox-laptop-1280] › ..\..\tests\e2e\components\c12.spec.ts:46:1 › Table：受控 selectedRowKeys 跨页保持与外部更新 (3.3s)
+  ok 211 [firefox-laptop-1280] › ..\..\tests\e2e\components\c12.spec.ts:85:1 › Table：固定列 sticky 偏移、边缘阴影与横向滚动对齐 (2.8s)
+  ok 212 [firefox-laptop-1280] › ..\..\tests\e2e\components\c12.spec.ts:137:1 › Table：列宽调整拖动、键盘、minWidth 钳制与 column-resize 事件 (2.9s)
+  ok 213 [firefox-laptop-1280] › ..\..\tests\e2e\components\c12.spec.ts:175:1 › Table：树形展开/收起、缩进、懒加载加载态与可见行选择 (3.2s)
+  ok 214 [firefox-laptop-1280] › ..\..\tests\e2e\components\c12.spec.ts:216:1 › Table：虚拟滚动仅渲染可视区、键盘滚动、选择/排序/固定列正确 (3.1s)
+  ok 215 [firefox-laptop-1280] › ..\..\tests\e2e\components\c12.spec.ts:274:1 › Table：行展开 #expand 插槽、rowExpandable 禁用与受控展开键 (2.8s)
+  ok 216 [firefox-laptop-1280] › ..\..\tests\e2e\components\c12.spec.ts:307:1 › Table：列配置显示隐藏、顺序调整与 localStorage 持久化 (3.6s)
+(node:59196) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 217 [firefox-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:9:1 › BubbleList：列表语义与初始自动落底 (3.6s)
+  ok 218 [firefox-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:23:1 › BubbleList：新消息与流式增量自动跟随到底 (4.9s)
+  ok 219 [firefox-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:41:1 › BubbleList：上滚暂停跟随 → 新消息提示 → 点击回底恢复 (3.1s)
+  ok 220 [firefox-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:74:1 › BubbleList：向上加载历史 → loading → prepend 锚定原首条可见消息 (3.9s)
+  ok 221 [firefox-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:123:1 › BubbleList：历史加载失败提示与键盘重试恢复，加载按钮键盘可达 (5.7s)
+  ok 222 [firefox-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:167:1 › BubbleList：上滚暂停后新消息按钮出现，键盘 Enter 回底恢复跟随 (3.0s)
+  ok 223 [firefox-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:201:1 › BubbleList：大规模列表分批渲染按帧补全至全部且保持跟随 (3.2s)
+  ok 224 [firefox-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:250:1 › BubbleList：历史加载示例暗色主题与窄视口不整体溢出 (2.9s)
+  ok 225 [firefox-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:270:1 › Chat：默认组合与发送回显 (3.1s)
+  ok 226 [firefox-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:283:1 › full-chat：发送 → pending → streaming → completed (4.5s)
+  ok 227 [firefox-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:313:1 › full-chat：streaming 期停止 → cancelled 且内容保留 (3.3s)
+  ok 228 [firefox-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:335:1 › full-chat：pending 期取消 → cancelled (3.3s)
+  ok 229 [firefox-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:346:1 › full-chat：错误路径 → error 且已产出内容保留 (4.1s)
+  ok 230 [firefox-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:360:1 › full-chat：提示词选择填入输入框 (3.2s)
+  ok 231 [firefox-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:367:1 › Chat：移动端视口容器内滚动，页面不整体溢出 (3.2s)
+  ok 232 [firefox-tablet-768] › ..\..\tests\e2e\components\a05.spec.ts:17:1 › Conversations 基础：切换、键盘、长标题省略与禁用 (3.4s)
+  ok 233 [firefox-tablet-768] › ..\..\tests\e2e\components\a05.spec.ts:80:1 › Conversations 分组：置顶排序、折叠展开与 group-toggle 状态 (3.3s)
+  ok 234 [firefox-tablet-768] › ..\..\tests\e2e\components\a05.spec.ts:117:1 › Conversations 重命名：Enter 提交、Esc/失焦取消、空标题不提交与底部新建 (3.2s)
+  ok 235 [firefox-tablet-768] › ..\..\tests\e2e\components\a05.spec.ts:165:1 › Welcome 基础：默认/覆盖文案、图标、居中布局与明暗语义色 (3.5s)
+  ok 236 [firefox-tablet-768] › ..\..\tests\e2e\components\a05.spec.ts:209:1 › Welcome 插槽：icon/title/description/default 与推荐入口交互 (3.6s)
+  ok 237 [firefox-tablet-768] › ..\..\tests\e2e\components\a05.spec.ts:229:1 › Suggestion 基础：点击/键盘、禁用阻断、尺寸、换行布局与暗色语义色 (3.9s)
+  ok 238 [firefox-tablet-768] › ..\..\tests\e2e\components\a05.spec.ts:274:1 › Suggestion 自定义插槽与空态 (3.2s)
+  ok 239 [firefox-tablet-768] › ..\..\tests\e2e\components\a05.spec.ts:298:1 › 明暗主题：会话列表暗色语义色生效且移动端不横向溢出 (3.1s)
+  ok 240 [firefox-tablet-768] › ..\..\tests\e2e\components\b05.spec.ts:6:1 › Space：基础水平/垂直间距与尺寸类 (3.3s)
+  ok 241 [firefox-tablet-768] › ..\..\tests\e2e\components\b05.spec.ts:44:1 › Space：尺寸映射、换行、对齐、主轴对齐与分隔符 (3.4s)
+  ok 242 [firefox-tablet-768] › ..\..\tests\e2e\components\b05.spec.ts:136:1 › Space：嵌套、响应式、条件渲染与边界场景 (3.5s)
+  ok 243 [firefox-tablet-768] › ..\..\tests\e2e\components\b05.spec.ts:217:1 › Space：暗色主题真实配色切换 (4.4s)
+  ok 244 [firefox-tablet-768] › ..\..\tests\e2e\components\b05.spec.ts:241:1 › Space：视口内布局与移动端无横向溢出 (3.6s)
+  ok 245 [firefox-tablet-768] › ..\..\tests\e2e\components\c12.spec.ts:6:1 › Table：remoteSort 仅通知业务、sort-change 取消传 null 且 sort 保持旧契约 (3.3s)
+  ok 246 [firefox-tablet-768] › ..\..\tests\e2e\components\c12.spec.ts:46:1 › Table：受控 selectedRowKeys 跨页保持与外部更新 (3.9s)
+  ok 247 [firefox-tablet-768] › ..\..\tests\e2e\components\c12.spec.ts:85:1 › Table：固定列 sticky 偏移、边缘阴影与横向滚动对齐 (3.2s)
+  ok 248 [firefox-tablet-768] › ..\..\tests\e2e\components\c12.spec.ts:137:1 › Table：列宽调整拖动、键盘、minWidth 钳制与 column-resize 事件 (3.2s)
+  ok 249 [firefox-tablet-768] › ..\..\tests\e2e\components\c12.spec.ts:175:1 › Table：树形展开/收起、缩进、懒加载加载态与可见行选择 (3.5s)
+  ok 250 [firefox-tablet-768] › ..\..\tests\e2e\components\c12.spec.ts:216:1 › Table：虚拟滚动仅渲染可视区、键盘滚动、选择/排序/固定列正确 (3.5s)
+  ok 251 [firefox-tablet-768] › ..\..\tests\e2e\components\c12.spec.ts:274:1 › Table：行展开 #expand 插槽、rowExpandable 禁用与受控展开键 (3.2s)
+  ok 252 [firefox-tablet-768] › ..\..\tests\e2e\components\c12.spec.ts:307:1 › Table：列配置显示隐藏、顺序调整与 localStorage 持久化 (4.2s)
+(node:68580) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 253 [firefox-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:9:1 › BubbleList：列表语义与初始自动落底 (3.7s)
+  ok 254 [firefox-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:23:1 › BubbleList：新消息与流式增量自动跟随到底 (5.0s)
+  ok 255 [firefox-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:41:1 › BubbleList：上滚暂停跟随 → 新消息提示 → 点击回底恢复 (3.1s)
+  ok 256 [firefox-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:74:1 › BubbleList：向上加载历史 → loading → prepend 锚定原首条可见消息 (4.0s)
+  ok 257 [firefox-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:123:1 › BubbleList：历史加载失败提示与键盘重试恢复，加载按钮键盘可达 (5.8s)
+  ok 258 [firefox-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:167:1 › BubbleList：上滚暂停后新消息按钮出现，键盘 Enter 回底恢复跟随 (3.3s)
+  ok 259 [firefox-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:201:1 › BubbleList：大规模列表分批渲染按帧补全至全部且保持跟随 (3.4s)
+  ok 260 [firefox-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:250:1 › BubbleList：历史加载示例暗色主题与窄视口不整体溢出 (2.9s)
+  ok 261 [firefox-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:270:1 › Chat：默认组合与发送回显 (2.8s)
+  ok 262 [firefox-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:283:1 › full-chat：发送 → pending → streaming → completed (4.1s)
+  ok 263 [firefox-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:313:1 › full-chat：streaming 期停止 → cancelled 且内容保留 (2.9s)
+  ok 264 [firefox-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:335:1 › full-chat：pending 期取消 → cancelled (2.8s)
+  ok 265 [firefox-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:346:1 › full-chat：错误路径 → error 且已产出内容保留 (3.8s)
+  ok 266 [firefox-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:360:1 › full-chat：提示词选择填入输入框 (2.9s)
+  ok 267 [firefox-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:367:1 › Chat：移动端视口容器内滚动，页面不整体溢出 (2.9s)
+  ok 268 [firefox-mobile-390] › ..\..\tests\e2e\components\a05.spec.ts:17:1 › Conversations 基础：切换、键盘、长标题省略与禁用 (2.9s)
+  ok 269 [firefox-mobile-390] › ..\..\tests\e2e\components\a05.spec.ts:80:1 › Conversations 分组：置顶排序、折叠展开与 group-toggle 状态 (3.0s)
+  ok 270 [firefox-mobile-390] › ..\..\tests\e2e\components\a05.spec.ts:117:1 › Conversations 重命名：Enter 提交、Esc/失焦取消、空标题不提交与底部新建 (3.1s)
+  ok 271 [firefox-mobile-390] › ..\..\tests\e2e\components\a05.spec.ts:165:1 › Welcome 基础：默认/覆盖文案、图标、居中布局与明暗语义色 (3.3s)
+  ok 272 [firefox-mobile-390] › ..\..\tests\e2e\components\a05.spec.ts:209:1 › Welcome 插槽：icon/title/description/default 与推荐入口交互 (3.3s)
+  ok 273 [firefox-mobile-390] › ..\..\tests\e2e\components\a05.spec.ts:229:1 › Suggestion 基础：点击/键盘、禁用阻断、尺寸、换行布局与暗色语义色 (3.5s)
+  ok 274 [firefox-mobile-390] › ..\..\tests\e2e\components\a05.spec.ts:274:1 › Suggestion 自定义插槽与空态 (2.9s)
+  ok 275 [firefox-mobile-390] › ..\..\tests\e2e\components\a05.spec.ts:298:1 › 明暗主题：会话列表暗色语义色生效且移动端不横向溢出 (2.8s)
+  ok 276 [firefox-mobile-390] › ..\..\tests\e2e\components\b05.spec.ts:6:1 › Space：基础水平/垂直间距与尺寸类 (3.0s)
+  ok 277 [firefox-mobile-390] › ..\..\tests\e2e\components\b05.spec.ts:44:1 › Space：尺寸映射、换行、对齐、主轴对齐与分隔符 (3.0s)
+  ok 278 [firefox-mobile-390] › ..\..\tests\e2e\components\b05.spec.ts:136:1 › Space：嵌套、响应式、条件渲染与边界场景 (3.1s)
+  ok 279 [firefox-mobile-390] › ..\..\tests\e2e\components\b05.spec.ts:217:1 › Space：暗色主题真实配色切换 (3.9s)
+  ok 280 [firefox-mobile-390] › ..\..\tests\e2e\components\b05.spec.ts:241:1 › Space：视口内布局与移动端无横向溢出 (3.1s)
+  ok 281 [firefox-mobile-390] › ..\..\tests\e2e\components\c12.spec.ts:6:1 › Table：remoteSort 仅通知业务、sort-change 取消传 null 且 sort 保持旧契约 (2.8s)
+  ok 282 [firefox-mobile-390] › ..\..\tests\e2e\components\c12.spec.ts:46:1 › Table：受控 selectedRowKeys 跨页保持与外部更新 (3.5s)
+  ok 283 [firefox-mobile-390] › ..\..\tests\e2e\components\c12.spec.ts:85:1 › Table：固定列 sticky 偏移、边缘阴影与横向滚动对齐 (3.0s)
+  ok 284 [firefox-mobile-390] › ..\..\tests\e2e\components\c12.spec.ts:137:1 › Table：列宽调整拖动、键盘、minWidth 钳制与 column-resize 事件 (2.8s)
+  ok 285 [firefox-mobile-390] › ..\..\tests\e2e\components\c12.spec.ts:175:1 › Table：树形展开/收起、缩进、懒加载加载态与可见行选择 (3.3s)
+  ok 286 [firefox-mobile-390] › ..\..\tests\e2e\components\c12.spec.ts:216:1 › Table：虚拟滚动仅渲染可视区、键盘滚动、选择/排序/固定列正确 (3.0s)
+  ok 287 [firefox-mobile-390] › ..\..\tests\e2e\components\c12.spec.ts:274:1 › Table：行展开 #expand 插槽、rowExpandable 禁用与受控展开键 (2.9s)
+  ok 288 [firefox-mobile-390] › ..\..\tests\e2e\components\c12.spec.ts:307:1 › Table：列配置显示隐藏、顺序调整与 localStorage 持久化 (3.6s)
+(node:57368) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 289 [webkit-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:9:1 › BubbleList：列表语义与初始自动落底 (1.1s)
+  ok 290 [webkit-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:23:1 › BubbleList：新消息与流式增量自动跟随到底 (2.8s)
+  ok 291 [webkit-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:41:1 › BubbleList：上滚暂停跟随 → 新消息提示 → 点击回底恢复 (995ms)
+  ok 292 [webkit-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:74:1 › BubbleList：向上加载历史 → loading → prepend 锚定原首条可见消息 (1.7s)
+  ok 293 [webkit-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:123:1 › BubbleList：历史加载失败提示与键盘重试恢复，加载按钮键盘可达 (3.7s)
+  ok 294 [webkit-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:167:1 › BubbleList：上滚暂停后新消息按钮出现，键盘 Enter 回底恢复跟随 (1.0s)
+  ok 295 [webkit-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:201:1 › BubbleList：大规模列表分批渲染按帧补全至全部且保持跟随 (1.4s)
+  ok 296 [webkit-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:250:1 › BubbleList：历史加载示例暗色主题与窄视口不整体溢出 (797ms)
+  ok 297 [webkit-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:270:1 › Chat：默认组合与发送回显 (862ms)
+  ok 298 [webkit-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:283:1 › full-chat：发送 → pending → streaming → completed (1.7s)
+  ok 299 [webkit-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:313:1 › full-chat：streaming 期停止 → cancelled 且内容保留 (1.0s)
+  ok 300 [webkit-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:335:1 › full-chat：pending 期取消 → cancelled (1.0s)
+  ok 301 [webkit-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:346:1 › full-chat：错误路径 → error 且已产出内容保留 (1.8s)
+  ok 302 [webkit-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:360:1 › full-chat：提示词选择填入输入框 (759ms)
+  ok 303 [webkit-desktop-1440] › ..\..\tests\e2e\components\a03.spec.ts:367:1 › Chat：移动端视口容器内滚动，页面不整体溢出 (847ms)
+  ok 304 [webkit-desktop-1440] › ..\..\tests\e2e\components\a05.spec.ts:17:1 › Conversations 基础：切换、键盘、长标题省略与禁用 (959ms)
+  ok 305 [webkit-desktop-1440] › ..\..\tests\e2e\components\a05.spec.ts:80:1 › Conversations 分组：置顶排序、折叠展开与 group-toggle 状态 (976ms)
+  ok 306 [webkit-desktop-1440] › ..\..\tests\e2e\components\a05.spec.ts:117:1 › Conversations 重命名：Enter 提交、Esc/失焦取消、空标题不提交与底部新建 (1.2s)
+  ok 307 [webkit-desktop-1440] › ..\..\tests\e2e\components\a05.spec.ts:165:1 › Welcome 基础：默认/覆盖文案、图标、居中布局与明暗语义色 (1.1s)
+  ok 308 [webkit-desktop-1440] › ..\..\tests\e2e\components\a05.spec.ts:209:1 › Welcome 插槽：icon/title/description/default 与推荐入口交互 (747ms)
+  ok 309 [webkit-desktop-1440] › ..\..\tests\e2e\components\a05.spec.ts:229:1 › Suggestion 基础：点击/键盘、禁用阻断、尺寸、换行布局与暗色语义色 (1.2s)
+  ok 310 [webkit-desktop-1440] › ..\..\tests\e2e\components\a05.spec.ts:274:1 › Suggestion 自定义插槽与空态 (733ms)
+  ok 311 [webkit-desktop-1440] › ..\..\tests\e2e\components\a05.spec.ts:298:1 › 明暗主题：会话列表暗色语义色生效且移动端不横向溢出 (631ms)
+  ok 312 [webkit-desktop-1440] › ..\..\tests\e2e\components\b05.spec.ts:6:1 › Space：基础水平/垂直间距与尺寸类 (738ms)
+  ok 313 [webkit-desktop-1440] › ..\..\tests\e2e\components\b05.spec.ts:44:1 › Space：尺寸映射、换行、对齐、主轴对齐与分隔符 (923ms)
+  ok 314 [webkit-desktop-1440] › ..\..\tests\e2e\components\b05.spec.ts:136:1 › Space：嵌套、响应式、条件渲染与边界场景 (1.0s)
+  ok 315 [webkit-desktop-1440] › ..\..\tests\e2e\components\b05.spec.ts:217:1 › Space：暗色主题真实配色切换 (1.4s)
+  ok 316 [webkit-desktop-1440] › ..\..\tests\e2e\components\b05.spec.ts:241:1 › Space：视口内布局与移动端无横向溢出 (868ms)
+  ok 317 [webkit-desktop-1440] › ..\..\tests\e2e\components\c12.spec.ts:6:1 › Table：remoteSort 仅通知业务、sort-change 取消传 null 且 sort 保持旧契约 (973ms)
+  ok 318 [webkit-desktop-1440] › ..\..\tests\e2e\components\c12.spec.ts:46:1 › Table：受控 selectedRowKeys 跨页保持与外部更新 (1.1s)
+  ok 319 [webkit-desktop-1440] › ..\..\tests\e2e\components\c12.spec.ts:85:1 › Table：固定列 sticky 偏移、边缘阴影与横向滚动对齐 (825ms)
+  ok 320 [webkit-desktop-1440] › ..\..\tests\e2e\components\c12.spec.ts:137:1 › Table：列宽调整拖动、键盘、minWidth 钳制与 column-resize 事件 (933ms)
+  ok 321 [webkit-desktop-1440] › ..\..\tests\e2e\components\c12.spec.ts:175:1 › Table：树形展开/收起、缩进、懒加载加载态与可见行选择 (1.2s)
+  ok 322 [webkit-desktop-1440] › ..\..\tests\e2e\components\c12.spec.ts:216:1 › Table：虚拟滚动仅渲染可视区、键盘滚动、选择/排序/固定列正确 (1.1s)
+  ok 323 [webkit-desktop-1440] › ..\..\tests\e2e\components\c12.spec.ts:274:1 › Table：行展开 #expand 插槽、rowExpandable 禁用与受控展开键 (916ms)
+  ok 324 [webkit-desktop-1440] › ..\..\tests\e2e\components\c12.spec.ts:307:1 › Table：列配置显示隐藏、顺序调整与 localStorage 持久化 (1.3s)
+(node:60148) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 325 [webkit-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:9:1 › BubbleList：列表语义与初始自动落底 (800ms)
+  ok 326 [webkit-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:23:1 › BubbleList：新消息与流式增量自动跟随到底 (2.7s)
+  ok 327 [webkit-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:41:1 › BubbleList：上滚暂停跟随 → 新消息提示 → 点击回底恢复 (1.0s)
+  ok 328 [webkit-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:74:1 › BubbleList：向上加载历史 → loading → prepend 锚定原首条可见消息 (1.8s)
+  ok 329 [webkit-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:123:1 › BubbleList：历史加载失败提示与键盘重试恢复，加载按钮键盘可达 (3.7s)
+  ok 330 [webkit-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:167:1 › BubbleList：上滚暂停后新消息按钮出现，键盘 Enter 回底恢复跟随 (932ms)
+  ok 331 [webkit-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:201:1 › BubbleList：大规模列表分批渲染按帧补全至全部且保持跟随 (1.3s)
+  ok 332 [webkit-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:250:1 › BubbleList：历史加载示例暗色主题与窄视口不整体溢出 (680ms)
+  ok 333 [webkit-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:270:1 › Chat：默认组合与发送回显 (806ms)
+  ok 334 [webkit-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:283:1 › full-chat：发送 → pending → streaming → completed (1.7s)
+  ok 335 [webkit-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:313:1 › full-chat：streaming 期停止 → cancelled 且内容保留 (1.0s)
+  ok 336 [webkit-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:335:1 › full-chat：pending 期取消 → cancelled (871ms)
+  ok 337 [webkit-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:346:1 › full-chat：错误路径 → error 且已产出内容保留 (1.8s)
+  ok 338 [webkit-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:360:1 › full-chat：提示词选择填入输入框 (813ms)
+  ok 339 [webkit-laptop-1280] › ..\..\tests\e2e\components\a03.spec.ts:367:1 › Chat：移动端视口容器内滚动，页面不整体溢出 (883ms)
+  ok 340 [webkit-laptop-1280] › ..\..\tests\e2e\components\a05.spec.ts:17:1 › Conversations 基础：切换、键盘、长标题省略与禁用 (846ms)
+  ok 341 [webkit-laptop-1280] › ..\..\tests\e2e\components\a05.spec.ts:80:1 › Conversations 分组：置顶排序、折叠展开与 group-toggle 状态 (875ms)
+  ok 342 [webkit-laptop-1280] › ..\..\tests\e2e\components\a05.spec.ts:117:1 › Conversations 重命名：Enter 提交、Esc/失焦取消、空标题不提交与底部新建 (1.1s)
+  ok 343 [webkit-laptop-1280] › ..\..\tests\e2e\components\a05.spec.ts:165:1 › Welcome 基础：默认/覆盖文案、图标、居中布局与明暗语义色 (973ms)
+  ok 344 [webkit-laptop-1280] › ..\..\tests\e2e\components\a05.spec.ts:209:1 › Welcome 插槽：icon/title/description/default 与推荐入口交互 (817ms)
+  ok 345 [webkit-laptop-1280] › ..\..\tests\e2e\components\a05.spec.ts:229:1 › Suggestion 基础：点击/键盘、禁用阻断、尺寸、换行布局与暗色语义色 (1.3s)
+  ok 346 [webkit-laptop-1280] › ..\..\tests\e2e\components\a05.spec.ts:274:1 › Suggestion 自定义插槽与空态 (833ms)
+  ok 347 [webkit-laptop-1280] › ..\..\tests\e2e\components\a05.spec.ts:298:1 › 明暗主题：会话列表暗色语义色生效且移动端不横向溢出 (632ms)
+  ok 348 [webkit-laptop-1280] › ..\..\tests\e2e\components\b05.spec.ts:6:1 › Space：基础水平/垂直间距与尺寸类 (824ms)
+  ok 349 [webkit-laptop-1280] › ..\..\tests\e2e\components\b05.spec.ts:44:1 › Space：尺寸映射、换行、对齐、主轴对齐与分隔符 (965ms)
+  ok 350 [webkit-laptop-1280] › ..\..\tests\e2e\components\b05.spec.ts:136:1 › Space：嵌套、响应式、条件渲染与边界场景 (1.1s)
+  ok 351 [webkit-laptop-1280] › ..\..\tests\e2e\components\b05.spec.ts:217:1 › Space：暗色主题真实配色切换 (1.3s)
+  ok 352 [webkit-laptop-1280] › ..\..\tests\e2e\components\b05.spec.ts:241:1 › Space：视口内布局与移动端无横向溢出 (829ms)
+  ok 353 [webkit-laptop-1280] › ..\..\tests\e2e\components\c12.spec.ts:6:1 › Table：remoteSort 仅通知业务、sort-change 取消传 null 且 sort 保持旧契约 (1.1s)
+  ok 354 [webkit-laptop-1280] › ..\..\tests\e2e\components\c12.spec.ts:46:1 › Table：受控 selectedRowKeys 跨页保持与外部更新 (962ms)
+  ok 355 [webkit-laptop-1280] › ..\..\tests\e2e\components\c12.spec.ts:85:1 › Table：固定列 sticky 偏移、边缘阴影与横向滚动对齐 (759ms)
+  ok 356 [webkit-laptop-1280] › ..\..\tests\e2e\components\c12.spec.ts:137:1 › Table：列宽调整拖动、键盘、minWidth 钳制与 column-resize 事件 (933ms)
+  ok 357 [webkit-laptop-1280] › ..\..\tests\e2e\components\c12.spec.ts:175:1 › Table：树形展开/收起、缩进、懒加载加载态与可见行选择 (1.1s)
+  ok 358 [webkit-laptop-1280] › ..\..\tests\e2e\components\c12.spec.ts:216:1 › Table：虚拟滚动仅渲染可视区、键盘滚动、选择/排序/固定列正确 (1.1s)
+  ok 359 [webkit-laptop-1280] › ..\..\tests\e2e\components\c12.spec.ts:274:1 › Table：行展开 #expand 插槽、rowExpandable 禁用与受控展开键 (822ms)
+  ok 360 [webkit-laptop-1280] › ..\..\tests\e2e\components\c12.spec.ts:307:1 › Table：列配置显示隐藏、顺序调整与 localStorage 持久化 (1.2s)
+(node:72048) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 361 [webkit-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:9:1 › BubbleList：列表语义与初始自动落底 (741ms)
+  ok 362 [webkit-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:23:1 › BubbleList：新消息与流式增量自动跟随到底 (2.8s)
+  ok 363 [webkit-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:41:1 › BubbleList：上滚暂停跟随 → 新消息提示 → 点击回底恢复 (930ms)
+  ok 364 [webkit-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:74:1 › BubbleList：向上加载历史 → loading → prepend 锚定原首条可见消息 (1.7s)
+  ok 365 [webkit-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:123:1 › BubbleList：历史加载失败提示与键盘重试恢复，加载按钮键盘可达 (3.6s)
+  ok 366 [webkit-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:167:1 › BubbleList：上滚暂停后新消息按钮出现，键盘 Enter 回底恢复跟随 (901ms)
+  ok 367 [webkit-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:201:1 › BubbleList：大规模列表分批渲染按帧补全至全部且保持跟随 (1.2s)
+  ok 368 [webkit-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:250:1 › BubbleList：历史加载示例暗色主题与窄视口不整体溢出 (762ms)
+  ok 369 [webkit-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:270:1 › Chat：默认组合与发送回显 (753ms)
+  ok 370 [webkit-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:283:1 › full-chat：发送 → pending → streaming → completed (1.6s)
+  ok 371 [webkit-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:313:1 › full-chat：streaming 期停止 → cancelled 且内容保留 (953ms)
+  ok 372 [webkit-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:335:1 › full-chat：pending 期取消 → cancelled (842ms)
+  ok 373 [webkit-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:346:1 › full-chat：错误路径 → error 且已产出内容保留 (1.7s)
+  ok 374 [webkit-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:360:1 › full-chat：提示词选择填入输入框 (722ms)
+  ok 375 [webkit-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:367:1 › Chat：移动端视口容器内滚动，页面不整体溢出 (774ms)
+  ok 376 [webkit-tablet-768] › ..\..\tests\e2e\components\a05.spec.ts:17:1 › Conversations 基础：切换、键盘、长标题省略与禁用 (841ms)
+  ok 377 [webkit-tablet-768] › ..\..\tests\e2e\components\a05.spec.ts:80:1 › Conversations 分组：置顶排序、折叠展开与 group-toggle 状态 (900ms)
+  ok 378 [webkit-tablet-768] › ..\..\tests\e2e\components\a05.spec.ts:117:1 › Conversations 重命名：Enter 提交、Esc/失焦取消、空标题不提交与底部新建 (1.1s)
+  ok 379 [webkit-tablet-768] › ..\..\tests\e2e\components\a05.spec.ts:165:1 › Welcome 基础：默认/覆盖文案、图标、居中布局与明暗语义色 (899ms)
+  ok 380 [webkit-tablet-768] › ..\..\tests\e2e\components\a05.spec.ts:209:1 › Welcome 插槽：icon/title/description/default 与推荐入口交互 (647ms)
+  ok 381 [webkit-tablet-768] › ..\..\tests\e2e\components\a05.spec.ts:229:1 › Suggestion 基础：点击/键盘、禁用阻断、尺寸、换行布局与暗色语义色 (991ms)
+  ok 382 [webkit-tablet-768] › ..\..\tests\e2e\components\a05.spec.ts:274:1 › Suggestion 自定义插槽与空态 (742ms)
+  ok 383 [webkit-tablet-768] › ..\..\tests\e2e\components\a05.spec.ts:298:1 › 明暗主题：会话列表暗色语义色生效且移动端不横向溢出 (544ms)
+  ok 384 [webkit-tablet-768] › ..\..\tests\e2e\components\b05.spec.ts:6:1 › Space：基础水平/垂直间距与尺寸类 (659ms)
+  ok 385 [webkit-tablet-768] › ..\..\tests\e2e\components\b05.spec.ts:44:1 › Space：尺寸映射、换行、对齐、主轴对齐与分隔符 (843ms)
+  ok 386 [webkit-tablet-768] › ..\..\tests\e2e\components\b05.spec.ts:136:1 › Space：嵌套、响应式、条件渲染与边界场景 (906ms)
+  ok 387 [webkit-tablet-768] › ..\..\tests\e2e\components\b05.spec.ts:217:1 › Space：暗色主题真实配色切换 (1.2s)
+  ok 388 [webkit-tablet-768] › ..\..\tests\e2e\components\b05.spec.ts:241:1 › Space：视口内布局与移动端无横向溢出 (970ms)
+  ok 389 [webkit-tablet-768] › ..\..\tests\e2e\components\c12.spec.ts:6:1 › Table：remoteSort 仅通知业务、sort-change 取消传 null 且 sort 保持旧契约 (1.1s)
+  ok 390 [webkit-tablet-768] › ..\..\tests\e2e\components\c12.spec.ts:46:1 › Table：受控 selectedRowKeys 跨页保持与外部更新 (1.0s)
+  ok 391 [webkit-tablet-768] › ..\..\tests\e2e\components\c12.spec.ts:85:1 › Table：固定列 sticky 偏移、边缘阴影与横向滚动对齐 (804ms)
+  ok 392 [webkit-tablet-768] › ..\..\tests\e2e\components\c12.spec.ts:137:1 › Table：列宽调整拖动、键盘、minWidth 钳制与 column-resize 事件 (938ms)
+  ok 393 [webkit-tablet-768] › ..\..\tests\e2e\components\c12.spec.ts:175:1 › Table：树形展开/收起、缩进、懒加载加载态与可见行选择 (1.1s)
+  ok 394 [webkit-tablet-768] › ..\..\tests\e2e\components\c12.spec.ts:216:1 › Table：虚拟滚动仅渲染可视区、键盘滚动、选择/排序/固定列正确 (891ms)
+  ok 395 [webkit-tablet-768] › ..\..\tests\e2e\components\c12.spec.ts:274:1 › Table：行展开 #expand 插槽、rowExpandable 禁用与受控展开键 (708ms)
+  ok 396 [webkit-tablet-768] › ..\..\tests\e2e\components\c12.spec.ts:307:1 › Table：列配置显示隐藏、顺序调整与 localStorage 持久化 (1.2s)
+(node:66292) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 397 [webkit-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:9:1 › BubbleList：列表语义与初始自动落底 (780ms)
+  ok 398 [webkit-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:23:1 › BubbleList：新消息与流式增量自动跟随到底 (2.7s)
+  ok 399 [webkit-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:41:1 › BubbleList：上滚暂停跟随 → 新消息提示 → 点击回底恢复 (906ms)
+  ok 400 [webkit-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:74:1 › BubbleList：向上加载历史 → loading → prepend 锚定原首条可见消息 (1.7s)
+  ok 401 [webkit-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:123:1 › BubbleList：历史加载失败提示与键盘重试恢复，加载按钮键盘可达 (3.5s)
+  ok 402 [webkit-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:167:1 › BubbleList：上滚暂停后新消息按钮出现，键盘 Enter 回底恢复跟随 (971ms)
+  ok 403 [webkit-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:201:1 › BubbleList：大规模列表分批渲染按帧补全至全部且保持跟随 (1.2s)
+  ok 404 [webkit-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:250:1 › BubbleList：历史加载示例暗色主题与窄视口不整体溢出 (807ms)
+  ok 405 [webkit-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:270:1 › Chat：默认组合与发送回显 (766ms)
+  ok 406 [webkit-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:283:1 › full-chat：发送 → pending → streaming → completed (1.7s)
+  ok 407 [webkit-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:313:1 › full-chat：streaming 期停止 → cancelled 且内容保留 (914ms)
+  ok 408 [webkit-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:335:1 › full-chat：pending 期取消 → cancelled (819ms)
+  ok 409 [webkit-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:346:1 › full-chat：错误路径 → error 且已产出内容保留 (1.6s)
+  ok 410 [webkit-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:360:1 › full-chat：提示词选择填入输入框 (708ms)
+  ok 411 [webkit-mobile-390] › ..\..\tests\e2e\components\a03.spec.ts:367:1 › Chat：移动端视口容器内滚动，页面不整体溢出 (708ms)
+  ok 412 [webkit-mobile-390] › ..\..\tests\e2e\components\a05.spec.ts:17:1 › Conversations 基础：切换、键盘、长标题省略与禁用 (801ms)
+  ok 413 [webkit-mobile-390] › ..\..\tests\e2e\components\a05.spec.ts:80:1 › Conversations 分组：置顶排序、折叠展开与 group-toggle 状态 (778ms)
+  ok 414 [webkit-mobile-390] › ..\..\tests\e2e\components\a05.spec.ts:117:1 › Conversations 重命名：Enter 提交、Esc/失焦取消、空标题不提交与底部新建 (1.0s)
+  ok 415 [webkit-mobile-390] › ..\..\tests\e2e\components\a05.spec.ts:165:1 › Welcome 基础：默认/覆盖文案、图标、居中布局与明暗语义色 (960ms)
+  ok 416 [webkit-mobile-390] › ..\..\tests\e2e\components\a05.spec.ts:209:1 › Welcome 插槽：icon/title/description/default 与推荐入口交互 (598ms)
+  ok 417 [webkit-mobile-390] › ..\..\tests\e2e\components\a05.spec.ts:229:1 › Suggestion 基础：点击/键盘、禁用阻断、尺寸、换行布局与暗色语义色 (1.1s)
+  ok 418 [webkit-mobile-390] › ..\..\tests\e2e\components\a05.spec.ts:274:1 › Suggestion 自定义插槽与空态 (651ms)
+  ok 419 [webkit-mobile-390] › ..\..\tests\e2e\components\a05.spec.ts:298:1 › 明暗主题：会话列表暗色语义色生效且移动端不横向溢出 (593ms)
+  ok 420 [webkit-mobile-390] › ..\..\tests\e2e\components\b05.spec.ts:6:1 › Space：基础水平/垂直间距与尺寸类 (626ms)
+  ok 421 [webkit-mobile-390] › ..\..\tests\e2e\components\b05.spec.ts:44:1 › Space：尺寸映射、换行、对齐、主轴对齐与分隔符 (784ms)
+  ok 422 [webkit-mobile-390] › ..\..\tests\e2e\components\b05.spec.ts:136:1 › Space：嵌套、响应式、条件渲染与边界场景 (834ms)
+  ok 423 [webkit-mobile-390] › ..\..\tests\e2e\components\b05.spec.ts:217:1 › Space：暗色主题真实配色切换 (1.3s)
+  ok 424 [webkit-mobile-390] › ..\..\tests\e2e\components\b05.spec.ts:241:1 › Space：视口内布局与移动端无横向溢出 (837ms)
+  ok 425 [webkit-mobile-390] › ..\..\tests\e2e\components\c12.spec.ts:6:1 › Table：remoteSort 仅通知业务、sort-change 取消传 null 且 sort 保持旧契约 (962ms)
+  ok 426 [webkit-mobile-390] › ..\..\tests\e2e\components\c12.spec.ts:46:1 › Table：受控 selectedRowKeys 跨页保持与外部更新 (892ms)
+  ok 427 [webkit-mobile-390] › ..\..\tests\e2e\components\c12.spec.ts:85:1 › Table：固定列 sticky 偏移、边缘阴影与横向滚动对齐 (669ms)
+  ok 428 [webkit-mobile-390] › ..\..\tests\e2e\components\c12.spec.ts:137:1 › Table：列宽调整拖动、键盘、minWidth 钳制与 column-resize 事件 (661ms)
+  ok 429 [webkit-mobile-390] › ..\..\tests\e2e\components\c12.spec.ts:175:1 › Table：树形展开/收起、缩进、懒加载加载态与可见行选择 (1.1s)
+  ok 430 [webkit-mobile-390] › ..\..\tests\e2e\components\c12.spec.ts:216:1 › Table：虚拟滚动仅渲染可视区、键盘滚动、选择/排序/固定列正确 (847ms)
+  ok 431 [webkit-mobile-390] › ..\..\tests\e2e\components\c12.spec.ts:274:1 › Table：行展开 #expand 插槽、rowExpandable 禁用与受控展开键 (723ms)
+  ok 432 [webkit-mobile-390] › ..\..\tests\e2e\components\c12.spec.ts:307:1 › Table：列配置显示隐藏、顺序调整与 localStorage 持久化 (1.2s)
+
+  432 passed (12.9m)
+=== [18:55:20] PASS e2e-fixed-specs-12-projects ===
+=== [18:55:20] START e2e-b03-firefox-repro (expected fail: Firefox TimePicker defect) ===
+[WebServer] (node:63888) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:41344) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:64936) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:71156) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:40684) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:43300) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:71164) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:37444) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:41040) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] The `runner` config loader is deprecated and will be removed in Vite 9. Use `bundle` or `native` instead.
+[WebServer] (node:71320) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] docs 构建完成，用时 5.3s
+(node:69812) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+Running 28 tests using 1 worker
+
+(node:66332) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [firefox-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:14:1 › TimePicker：点击打开三列、选择时分秒、保持展开并回显 (3.8s)
+  x   2 [firefox-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:64:1 › TimePicker：键盘导航（方向键/Home/End/左右列/Enter/Tab/Escape）与焦点还原 (8.2s)
+(node:62592) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  3 [firefox-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:130:1 › TimePicker：清空、步长、时间限制与 v-model:open 受控 (3.8s)
+  ok  4 [firefox-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:178:1 › TimePicker：状态类与表单校验联动 (3.4s)
+  ok  5 [firefox-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:218:1 › TimePicker：暗色主题浮层继承 data-fit-theme 与真实配色切换 (3.3s)
+  ok  6 [firefox-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:233:1 › TimePicker：浮层不超出视口、三列布局与触控尺寸 (2.9s)
+  ok  7 [firefox-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:255:1 › TimePicker：外部点击关闭与 Tab 焦点圈定 (2.9s)
+(node:47708) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  8 [firefox-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:14:1 › TimePicker：点击打开三列、选择时分秒、保持展开并回显 (3.9s)
+  x   9 [firefox-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:64:1 › TimePicker：键盘导航（方向键/Home/End/左右列/Enter/Tab/Escape）与焦点还原 (8.3s)
+(node:41148) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 10 [firefox-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:130:1 › TimePicker：清空、步长、时间限制与 v-model:open 受控 (3.8s)
+  ok 11 [firefox-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:178:1 › TimePicker：状态类与表单校验联动 (3.4s)
+  ok 12 [firefox-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:218:1 › TimePicker：暗色主题浮层继承 data-fit-theme 与真实配色切换 (3.3s)
+  ok 13 [firefox-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:233:1 › TimePicker：浮层不超出视口、三列布局与触控尺寸 (3.0s)
+  ok 14 [firefox-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:255:1 › TimePicker：外部点击关闭与 Tab 焦点圈定 (3.0s)
+(node:62368) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 15 [firefox-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:14:1 › TimePicker：点击打开三列、选择时分秒、保持展开并回显 (3.9s)
+  x  16 [firefox-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:64:1 › TimePicker：键盘导航（方向键/Home/End/左右列/Enter/Tab/Escape）与焦点还原 (8.3s)
+(node:64228) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 17 [firefox-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:130:1 › TimePicker：清空、步长、时间限制与 v-model:open 受控 (3.8s)
+  ok 18 [firefox-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:178:1 › TimePicker：状态类与表单校验联动 (3.4s)
+  ok 19 [firefox-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:218:1 › TimePicker：暗色主题浮层继承 data-fit-theme 与真实配色切换 (3.3s)
+  ok 20 [firefox-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:233:1 › TimePicker：浮层不超出视口、三列布局与触控尺寸 (2.9s)
+  ok 21 [firefox-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:255:1 › TimePicker：外部点击关闭与 Tab 焦点圈定 (3.0s)
+(node:63568) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 22 [firefox-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:14:1 › TimePicker：点击打开三列、选择时分秒、保持展开并回显 (3.8s)
+  x  23 [firefox-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:64:1 › TimePicker：键盘导航（方向键/Home/End/左右列/Enter/Tab/Escape）与焦点还原 (8.2s)
+(node:67912) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 24 [firefox-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:130:1 › TimePicker：清空、步长、时间限制与 v-model:open 受控 (3.7s)
+  ok 25 [firefox-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:178:1 › TimePicker：状态类与表单校验联动 (3.3s)
+  ok 26 [firefox-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:218:1 › TimePicker：暗色主题浮层继承 data-fit-theme 与真实配色切换 (3.3s)
+  ok 27 [firefox-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:233:1 › TimePicker：浮层不超出视口、三列布局与触控尺寸 (3.0s)
+  ok 28 [firefox-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:255:1 › TimePicker：外部点击关闭与 Tab 焦点圈定 (3.0s)
+
+
+  1) [firefox-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:64:1 › TimePicker：键盘导航（方向键/Home/End/左右列/Enter/Tab/Escape）与焦点还原 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  locator('.fit-time-picker__panel:visible').locator('.fit-time-picker__option[data-unit="minute"][tabindex="0"]')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" locator('.fit-time-picker__panel:visible').locator('.fit-time-picker__option[data-unit="minute"][tabindex="0"]') with timeout 5000ms
+      - waiting for locator('.fit-time-picker__panel:visible').locator('.fit-time-picker__option[data-unit="minute"][tabindex="0"]')
+        14 × locator resolved to <button tabindex="0" type="button" role="option" data-value="31" data-unit="minute" aria-selected="true" class="fit-time-picker__option is-selected">31</button>
+           - unexpected value "inactive"
+
+
+      117 |   await expect(activeHour).toBeFocused()
+      118 |   await page.keyboard.press('Tab')
+    > 119 |   await expect(activeMinute).toBeFocused()
+          |                              ^
+      120 |   await page.keyboard.press('Tab')
+      121 |   await expect(activeSecond).toBeFocused()
+      122 |   await page.keyboard.press('Tab')
+        at F:\CodeSpace\FitUI\.worktrees\integration\tests\e2e\components\b03.spec.ts:119:30
+
+    Error Context: ..\..\test-results\e2e-components-b03-TimePic-d27bf--左右列-Enter-Tab-Escape）与焦点还原-firefox-desktop-1440\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-components-b03-TimePic-d27bf--左右列-Enter-Tab-Escape）与焦点还原-firefox-desktop-1440\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-components-b03-TimePic-d27bf--左右列-Enter-Tab-Escape）与焦点还原-firefox-desktop-1440\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [firefox-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:64:1 › TimePicker：键盘导航（方向键/Home/End/左右列/Enter/Tab/Escape）与焦点还原 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  locator('.fit-time-picker__panel:visible').locator('.fit-time-picker__option[data-unit="minute"][tabindex="0"]')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" locator('.fit-time-picker__panel:visible').locator('.fit-time-picker__option[data-unit="minute"][tabindex="0"]') with timeout 5000ms
+      - waiting for locator('.fit-time-picker__panel:visible').locator('.fit-time-picker__option[data-unit="minute"][tabindex="0"]')
+        14 × locator resolved to <button tabindex="0" type="button" role="option" data-value="31" data-unit="minute" aria-selected="true" class="fit-time-picker__option is-selected">31</button>
+           - unexpected value "inactive"
+
+
+      117 |   await expect(activeHour).toBeFocused()
+      118 |   await page.keyboard.press('Tab')
+    > 119 |   await expect(activeMinute).toBeFocused()
+          |                              ^
+      120 |   await page.keyboard.press('Tab')
+      121 |   await expect(activeSecond).toBeFocused()
+      122 |   await page.keyboard.press('Tab')
+        at F:\CodeSpace\FitUI\.worktrees\integration\tests\e2e\components\b03.spec.ts:119:30
+
+    Error Context: ..\..\test-results\e2e-components-b03-TimePic-d27bf--左右列-Enter-Tab-Escape）与焦点还原-firefox-laptop-1280\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-components-b03-TimePic-d27bf--左右列-Enter-Tab-Escape）与焦点还原-firefox-laptop-1280\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-components-b03-TimePic-d27bf--左右列-Enter-Tab-Escape）与焦点还原-firefox-laptop-1280\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [firefox-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:64:1 › TimePicker：键盘导航（方向键/Home/End/左右列/Enter/Tab/Escape）与焦点还原 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  locator('.fit-time-picker__panel:visible').locator('.fit-time-picker__option[data-unit="minute"][tabindex="0"]')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" locator('.fit-time-picker__panel:visible').locator('.fit-time-picker__option[data-unit="minute"][tabindex="0"]') with timeout 5000ms
+      - waiting for locator('.fit-time-picker__panel:visible').locator('.fit-time-picker__option[data-unit="minute"][tabindex="0"]')
+        14 × locator resolved to <button tabindex="0" type="button" role="option" data-value="31" data-unit="minute" aria-selected="true" class="fit-time-picker__option is-selected">31</button>
+           - unexpected value "inactive"
+
+
+      117 |   await expect(activeHour).toBeFocused()
+      118 |   await page.keyboard.press('Tab')
+    > 119 |   await expect(activeMinute).toBeFocused()
+          |                              ^
+      120 |   await page.keyboard.press('Tab')
+      121 |   await expect(activeSecond).toBeFocused()
+      122 |   await page.keyboard.press('Tab')
+        at F:\CodeSpace\FitUI\.worktrees\integration\tests\e2e\components\b03.spec.ts:119:30
+
+    Error Context: ..\..\test-results\e2e-components-b03-TimePic-d27bf--左右列-Enter-Tab-Escape）与焦点还原-firefox-tablet-768\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-components-b03-TimePic-d27bf--左右列-Enter-Tab-Escape）与焦点还原-firefox-tablet-768\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-components-b03-TimePic-d27bf--左右列-Enter-Tab-Escape）与焦点还原-firefox-tablet-768\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [firefox-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:64:1 › TimePicker：键盘导航（方向键/Home/End/左右列/Enter/Tab/Escape）与焦点还原 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  locator('.fit-time-picker__panel:visible').locator('.fit-time-picker__option[data-unit="minute"][tabindex="0"]')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" locator('.fit-time-picker__panel:visible').locator('.fit-time-picker__option[data-unit="minute"][tabindex="0"]') with timeout 5000ms
+      - waiting for locator('.fit-time-picker__panel:visible').locator('.fit-time-picker__option[data-unit="minute"][tabindex="0"]')
+        14 × locator resolved to <button tabindex="0" type="button" role="option" data-value="31" data-unit="minute" aria-selected="true" class="fit-time-picker__option is-selected">31</button>
+           - unexpected value "inactive"
+
+
+      117 |   await expect(activeHour).toBeFocused()
+      118 |   await page.keyboard.press('Tab')
+    > 119 |   await expect(activeMinute).toBeFocused()
+          |                              ^
+      120 |   await page.keyboard.press('Tab')
+      121 |   await expect(activeSecond).toBeFocused()
+      122 |   await page.keyboard.press('Tab')
+        at F:\CodeSpace\FitUI\.worktrees\integration\tests\e2e\components\b03.spec.ts:119:30
+
+    Error Context: ..\..\test-results\e2e-components-b03-TimePic-d27bf--左右列-Enter-Tab-Escape）与焦点还原-firefox-mobile-390\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-components-b03-TimePic-d27bf--左右列-Enter-Tab-Escape）与焦点还原-firefox-mobile-390\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-components-b03-TimePic-d27bf--左右列-Enter-Tab-Escape）与焦点还原-firefox-mobile-390\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4 failed
+    [firefox-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:64:1 › TimePicker：键盘导航（方向键/Home/End/左右列/Enter/Tab/Escape）与焦点还原 
+    [firefox-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:64:1 › TimePicker：键盘导航（方向键/Home/End/左右列/Enter/Tab/Escape）与焦点还原 
+    [firefox-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:64:1 › TimePicker：键盘导航（方向键/Home/End/左右列/Enter/Tab/Escape）与焦点还原 
+    [firefox-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:64:1 › TimePicker：键盘导航（方向键/Home/End/左右列/Enter/Tab/Escape）与焦点还原 
+  24 passed (2.3m)
+undefined
+F:\CodeSpace\FitUI\.worktrees\integration\internal\testing:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command "playwright" not found
+=== [18:57:37] EXPECTED-FAIL e2e-b03-firefox-repro ===
+=== [18:57:37] DONE FAIL=0 ===
