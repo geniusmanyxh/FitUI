@@ -9,7 +9,7 @@
 | worktree | `F:/CodeSpace/FitUI/.worktrees/r04`                                                                                                                                                                  |
 | 基准 SHA | `817bd90`（`fit2/rc-integration` tip，含 Beta.3 `07cafd0`、R03 `06263fd`、R02 冻结基线刷新 `d73bbc1`）                                                                                               |
 | 代码提交 | `5a32056`（`test(migration): 新增 RC.1 迁移核对数据与一致性单测`）；`c38c6db`（`docs(migration): 新增 RC.1 迁移审计并修订迁移指南事实与 Q01 核对说明`）                                              |
-| 日志提交 | `069faf9`（`chore(gate-logs): 归档 R04 门禁与 TDD 证据日志`）                                                                                                                                        |
+| 日志提交 | `069faf9`（`chore(gate-logs): 归档 R04 门禁与 TDD 证据日志`）；`44a6733` 在最终树复跑文档门禁并更新日志                                                                                                                                        |
 | 报告提交 | 本文件所在提交（分支 tip，最终 SHA 见 `git log` 与 Captain 完成总结）                                                                                                                                |
 | 依据     | `AGENTS.md`、`CREW.md`、`docs/superpowers/tasks/R04.md`、`specs/migration-inventory.md`、`reports/Q01-migration-matrix.md`、`reports/R01-breaking-changes.md`、`reports/R03-report.md`、ADR-001/011 |
 | 状态     | `READY_FOR_REVIEW`                                                                                                                                                                                   |
@@ -72,14 +72,14 @@ R04 要求按当前 HEAD 重新核对 1.x 的 43 个公开导出与 332 条旧�
 | `pnpm check:api-freeze` | 基线一致（差异 0 条）：ai 15/37/35/19；ui 55/179/89/80 | 0 | `gate-logs/r04-api-freeze.log` |
 | `pnpm test:unit` | 149 文件 / 2126 测试通过（含新增 1 文件 / 7 测试） | 0 | `gate-logs/r04-unit.log` |
 | `pnpm test:coverage` | 通过；All files 98.37% stmts / 94.25% branch / 98.98% funcs / 99.57% lines；公共工具 13/13（100%）PASS | 0 | `gate-logs/r04-coverage.log` |
-| `pnpm docs:build` | VitePress 构建通过（4.68s） | 0 | `gate-logs/r04-docs-build.log` |
+| `pnpm docs:build` | VitePress 构建通过（4.63s） | 0 | `gate-logs/r04-docs-build.log` |
 | `pnpm --filter @fit-apps/docs check:api` | 合计 41 组件，缺页 0，差异 0 条 | 0 | `gate-logs/r04-docs-api.log` |
 | `pnpm --filter @fit-apps/docs check:coverage` | 35 目录：covered 35 / pending 0 / missing 0 | 0 | `gate-logs/r04-docs-coverage.log` |
-| `pnpm --filter @fit-internal/testing exec playwright test --config=../../playwright.config.ts --project=chromium-desktop-1440 tests/e2e/docs/d03.spec.ts tests/e2e/docs/d04.spec.ts` | 8 passed（35.9s；d03 4 + d04 4，含搜索分区「单独」/基础独有词互斥、分类隔离、导航一致性） | 0 | `gate-logs/r04-docs-e2e.log` |
+| `pnpm --filter @fit-internal/testing exec playwright test --config=../../playwright.config.ts --project=chromium-desktop-1440 tests/e2e/docs/d03.spec.ts tests/e2e/docs/d04.spec.ts` | 8 passed（33.9s；d03 4 + d04 4，含搜索分区「单独」/基础独有词互斥、分类隔离、导航一致性） | 0 | `gate-logs/r04-docs-e2e.log` |
 | `pnpm exec vitest run tests/unit/docs-api-check/migration-audit.test.ts` | 7 passed (7) | 0 | `gate-logs/r04-migration-audit.log` |
 | TDD 红证据（缺数据文件 / 变异负向） | ENOENT 0 test；变异 3 failed / 4 passed | 1 | `gate-logs/r04-red-migration-audit.log` |
 
-说明：新增单测已纳入 `pnpm test:unit` 与 `test:coverage`；`test:unit` 文件数 148→149、测试数 2119→2126（+7）；覆盖率与 R03 门禁基线一致（98.37/94.25/98.98/99.57）。未运行：`build:ui`、`test:package`、`test:treeshake`、`test:consumer`、视觉/无障碍/性能全量套件（任务卡仅在修改 `packages/ui/src` 测试时要求消费类门禁；本任务未改组件源码/测试/依赖/基线）。
+说明：最终树（含 `R04-report.md` 与日志提交）已复跑 `docs:build`（4.63s）、`check:api`（41 组件/缺页 0/差异 0）、`check:coverage`（35/35）与 docs d03/d04 e2e（8 passed，33.9s），日志为最终提交版本。说明：新增单测已纳入 `pnpm test:unit` 与 `test:coverage`；`test:unit` 文件数 148→149、测试数 2119→2126（+7）；覆盖率与 R03 门禁基线一致（98.37/94.25/98.98/99.57）。未运行：`build:ui`、`test:package`、`test:treeshake`、`test:consumer`、视觉/无障碍/性能全量套件（任务卡仅在修改 `packages/ui/src` 测试时要求消费类门禁；本任务未改组件源码/测试/依赖/基线）。
 
 ## 七、浏览器验证与截图
 
@@ -126,7 +126,9 @@ R04 要求按当前 HEAD 重新核对 1.x 的 43 个公开导出与 332 条旧�
 | `5a32056` | `test(migration)` | 新增 `tests/unit/docs-api-check/migration-audit-data.json` 与 `migration-audit.test.ts`（43 导出 + 332 测试一致性单测，7 项） |
 | `c38c6db` | `docs(migration)` | 新增 `docs/superpowers/reports/RC-migration-audit.md`，修正 `apps/docs/guide/migration.md` 事实，`Q01-migration-matrix.md` 顶部追加 RC.1 核对说明 |
 | `069faf9` | `chore(gate-logs)` | 归档 `gate-logs/r04-*.log`（13 个文件，`git add -f`） |
-| 本报告所在提交 | `docs(report)` | 新增 `docs/superpowers/reports/R04-report.md`（12 节交付报告，分支 tip = 最终 SHA） |
+| `85886bd` | `docs(report)` | 新增 `docs/superpowers/reports/R04-report.md`（12 节交付报告） |
+| `44a6733` | `chore(gate-logs)` | 在最终树复跑 docs 门禁（build/check:api/check:coverage/e2e）并同步 `gate-logs/r04-docs-*.log` |
+| 最终提交 | `docs(report)` | 同步报告耗时与提交记录（分支 tip = 最终 SHA） |
 
 ## 十二、状态
 
