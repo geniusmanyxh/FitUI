@@ -1,0 +1,40 @@
+total ok: 4458 total failed: 18 total skipped lines: 108
+chromium-desktop-1440 | passed=370 failed=0 skipped=12 total=382
+chromium-laptop-1280 | passed=370 failed=0 skipped=12 total=382
+chromium-tablet-768 | passed=370 failed=0 skipped=12 total=382
+chromium-mobile-390 | passed=382 failed=0 skipped=0 total=382
+firefox-desktop-1440 | passed=367 failed=3 skipped=12 total=382
+  fail apps: components:3
+firefox-laptop-1280 | passed=367 failed=3 skipped=12 total=382
+  fail apps: components:3
+firefox-tablet-768 | passed=367 failed=3 skipped=12 total=382
+  fail apps: components:3
+firefox-mobile-390 | passed=379 failed=3 skipped=0 total=382
+  fail apps: components:3
+webkit-desktop-1440 | passed=369 failed=1 skipped=12 total=382
+  fail apps: components:1
+webkit-laptop-1280 | passed=369 failed=1 skipped=12 total=382
+  fail apps: components:1
+webkit-tablet-768 | passed=367 failed=3 skipped=12 total=382
+  fail apps: components:3
+webkit-mobile-390 | passed=381 failed=1 skipped=0 total=382
+  fail apps: components:1
+--- failures ---
+firefox-desktop-1440 | ../../tests/e2e/components/a05.spec.ts:Suggestion 基础：点击/键盘、禁用阻断、尺寸、换行布局与暗色语义色
+firefox-desktop-1440 | ../../tests/e2e/components/b03.spec.ts:TimePicker：键盘导航（方向键/Home/End/左右列/Enter/Tab/Escape）与焦点还原
+firefox-desktop-1440 | ../../tests/e2e/components/b05.spec.ts:Space：尺寸映射、换行、对齐、主轴对齐与分隔符
+firefox-laptop-1280 | ../../tests/e2e/components/a05.spec.ts:Suggestion 基础：点击/键盘、禁用阻断、尺寸、换行布局与暗色语义色
+firefox-laptop-1280 | ../../tests/e2e/components/b03.spec.ts:TimePicker：键盘导航（方向键/Home/End/左右列/Enter/Tab/Escape）与焦点还原
+firefox-laptop-1280 | ../../tests/e2e/components/b05.spec.ts:Space：尺寸映射、换行、对齐、主轴对齐与分隔符
+firefox-tablet-768 | ../../tests/e2e/components/a05.spec.ts:Suggestion 基础：点击/键盘、禁用阻断、尺寸、换行布局与暗色语义色
+firefox-tablet-768 | ../../tests/e2e/components/b03.spec.ts:TimePicker：键盘导航（方向键/Home/End/左右列/Enter/Tab/Escape）与焦点还原
+firefox-tablet-768 | ../../tests/e2e/components/b05.spec.ts:Space：尺寸映射、换行、对齐、主轴对齐与分隔符
+firefox-mobile-390 | ../../tests/e2e/components/a05.spec.ts:Suggestion 基础：点击/键盘、禁用阻断、尺寸、换行布局与暗色语义色
+firefox-mobile-390 | ../../tests/e2e/components/b03.spec.ts:TimePicker：键盘导航（方向键/Home/End/左右列/Enter/Tab/Escape）与焦点还原
+firefox-mobile-390 | ../../tests/e2e/components/b05.spec.ts:Space：尺寸映射、换行、对齐、主轴对齐与分隔符
+webkit-desktop-1440 | ../../tests/e2e/components/b05.spec.ts:Space：尺寸映射、换行、对齐、主轴对齐与分隔符
+webkit-laptop-1280 | ../../tests/e2e/components/b05.spec.ts:Space：尺寸映射、换行、对齐、主轴对齐与分隔符
+webkit-tablet-768 | ../../tests/e2e/components/a03.spec.ts:full-chat：streaming 期停止 → cancelled 且内容保留
+webkit-tablet-768 | ../../tests/e2e/components/b05.spec.ts:Space：尺寸映射、换行、对齐、主轴对齐与分隔符
+webkit-tablet-768 | ../../tests/e2e/components/c12.spec.ts:Table：remoteSort 仅通知业务、sort-change 取消传 null 且 sort 保持旧契约
+webkit-mobile-390 | ../../tests/e2e/components/b05.spec.ts:Space：尺寸映射、换行、对齐、主轴对齐与分隔符
