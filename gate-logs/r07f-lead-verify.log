@@ -1,0 +1,1839 @@
+HEAD=85c6b95261ba945cb9794b3635befab7ee426e8d chore: 合并 fit2/r07f-timepicker-tab 至 fit2/rc-integration（R07F 评审通过）
+=== [20:05:03] START lint ===
+
+> fitui@ lint F:\CodeSpace\FitUI\.worktrees\integration
+> oxlint .
+
+Found 0 warnings and 0 errors.
+Finished in 1.4s on 1138 files with 96 rules using 32 threads.
+=== [20:05:07] PASS lint ===
+=== [20:05:07] START format-check ===
+
+> fitui@ format:check F:\CodeSpace\FitUI\.worktrees\integration
+> oxfmt --check .
+
+Checking formatting...
+
+All matched files use the correct format.
+Finished in 1540ms on 1367 files using 32 threads.
+=== [20:05:10] PASS format-check ===
+=== [20:05:10] START typecheck ===
+
+> fitui@ typecheck F:\CodeSpace\FitUI\.worktrees\integration
+> vue-tsc --noEmit -p tsconfig.json
+
+=== [20:05:34] PASS typecheck ===
+=== [20:05:34] START check-api-freeze ===
+
+> fitui@ check:api-freeze F:\CodeSpace\FitUI\.worktrees\integration
+> node scripts/check-api-freeze.mjs
+
+[api-freeze] 公开 API 冻结基线一致（差异 0 条）：@geniusmanyxh/fit-ai（15 组件 / 37 类型 / 35 导出子路径 / 19 公开值）；@geniusmanyxh/fit-ui（55 组件 / 179 类型 / 89 导出子路径 / 80 公开值）
+=== [20:05:34] PASS check-api-freeze ===
+=== [20:05:34] START test-unit ===
+
+> fitui@ test:unit F:\CodeSpace\FitUI\.worktrees\integration
+> vitest run
+
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/integration
+
+ ✓ |docs-bridge| .vitepress/theme/__tests__/demo-bridge.test.ts (17 tests) 7ms
+ ✓ |unit| tests/unit/scripts/api-freeze.test.ts (16 tests) 3150ms
+     ✓ 临时副本修改默认值：快照检出 prop-default 且 CLI 非零退出  2056ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-nested-array.test.ts (9 tests) 1308ms
+     ✓ 数组整体规则（type array / min / max / len）与子项规则并存  310ms
+ ✓ |unit| packages/ui/src/time-picker/__tests__/time-picker.test.ts (58 tests) 1138ms
+ ✓ |unit| packages/ui/src/date-range-picker/__tests__/date-range-picker.test.ts (66 tests) 1145ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-dependencies.test.ts (7 tests) 996ms
+     ✓ 多个依赖字段任一变化均触发；嵌套依赖路径同样生效  312ms
+ ✓ |unit| tests/unit/admin-example/mock-api.test.ts (15 tests) 866ms
+ ✓ |unit| packages/ui/src/form/__tests__/form.test.ts (14 tests) 869ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-virtual.test.ts (14 tests) 826ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-async.test.ts (12 tests) 772ms
+ ✓ |unit| packages/ui/src/date-picker/__tests__/date-picker.test.ts (56 tests) 691ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-dynamic-rules.test.ts (5 tests) 778ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-field-ops.test.ts (7 tests) 640ms
+ ✓ |unit| packages/ui/src/code-block/__tests__/code-block.test.ts (30 tests) 637ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/markdown.test.ts (14 tests) 3156ms
+     ✓ 代码块：受支持语言异步高亮（js 别名），token 语义类出现且空行占位  2542ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/markdown-async.test.ts (5 tests) 611ms
+(node:64540) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ |unit| tests/unit/ci/ci-changes.test.ts (9 tests) 870ms
+     ✓ 在真实 git 仓库中按 --base/--head 计算变更；零 SHA 回退 full  779ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-async-race.test.ts (5 tests) 551ms
+ ✓ |unit| tests/unit/scripts/coverage-tools.test.ts (11 tests) 389ms
+ ✓ |unit| packages/ui/src/locale/__tests__/components.test.ts (24 tests) 458ms
+ ✓ |unit| packages/ui/src/upload/__tests__/upload.test.ts (52 tests) 390ms
+ ✓ |unit| packages/ui/src/table/__tests__/table-virtual-config.test.ts (17 tests) 317ms
+ ✓ |unit| packages/ui/src/select/__tests__/select.test.ts (48 tests) 246ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-overlay.test.ts (3 tests) 364ms
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T01 mount default：fit-table 根节点与默认 md 尺寸
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T02 render data：按数据渲染行
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table-state.test.ts > FitTable 数据响应式与排序契约（4.3 / 4.4） > defaultSort 置空清除排序；spanMethod 返回 undefined 默认 1×1
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T03 render columns：表头单元格数量与文案
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+ ✓ |unit| packages/ui/src/table/__tests__/table-state.test.ts (32 tests) 276ms
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T04 size classes：sm/lg 尺寸类（旧 small/large 改名）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T05 stripe mode：is-striped 根类（条纹由 CSS nth-child 驱动，视觉基准覆盖）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T06 border mode：is-bordered 根类
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T07 fit mode：is-fit 根类（table-layout: fixed 由 CSS 驱动）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T08 highlight current row：点击行加 is-current，未开启时不加
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T08 highlight current row：点击行加 is-current，未开启时不加
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T09 sortable column：点击 th 整格 asc → desc → 取消循环，取消不 emit sort（旧契约）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T09 sortable column：点击 th 整格 asc → desc → 取消循环，取消不 emit sort（旧契约）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 排序触发：th 整格与内部按钮均可触发，单次点击 header-click/sort 各一次（不双发）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T10 cell align：left/center/right 对齐类
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T13 hide header：showHeader=false 不渲染表头
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T14 maxHeight/height：归一 px 落到根样式
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T16 row dblclick：row-dblclick(row, index)
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T17 cell click：cell-click(row, column, value, event)
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T18 header click：header-click(column, event)
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T19 cell slot → default 插槽（破坏性改名）：作用域 { row, column, index }
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T20 header slot：作用域 { column, index }
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > spanMethod：rowspan/colspan 合并，0 跨单元格隐藏，每单元格只求值一次（按行缓存）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > summary：tfoot 合计行，首列 sumText，其余按 summaryMethod 列索引取值
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > summary 插槽与自定义 sumText
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > index 序号列：默认 1 起、数字偏移、函数自定义
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > index 列可经 default 插槽覆盖（恢复旧 cell 插槽契约），fallback 仍为序号
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > defaultSort：初始排序生效，prop 变化同步应用
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 排序比较：数字数值比较，非数字按字符串比较
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 排序比较：数字数值比较，非数字按字符串比较
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > loading：FitLoading 覆盖容器形态与 aria-busy，loadingText 透传
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > rowClassName / rowStyle：字符串与函数、对象与函数
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > row-contextmenu：右键单元格发出 (row, column, event)
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 浅响应式纪律：行对象不被深层 reactive 转换，事件载荷为原始引用
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 列宽：width/minWidth 归一 px 落到 colgroup，auto 布局 th min-width 兜底
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 暗色主题容器下正常渲染
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+ ✓ |unit| packages/ui/src/table/__tests__/table.test.ts (44 tests) 266ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/markdown-perf.test.ts (8 tests) 273ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-item.test.ts (15 tests) 236ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/shiki-fallback.test.ts (2 tests) 231ms
+ ✓ |unit| packages/ui/src/menu/__tests__/menu.test.ts (33 tests) 180ms
+ ✓ |unit| packages/ai/src/bubble-list/__tests__/bubble-list-batch.test.ts (20 tests) 199ms
+ ✓ |unit| packages/ui/src/table/__tests__/table-tree-expand.test.ts (17 tests) 213ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/incremental-fuzz.test.ts (3 tests) 185ms
+ ✓ |unit| packages/ui/src/tabs/__tests__/tabs.test.ts (25 tests) 193ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-remote.test.ts (16 tests) 133ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts (18 tests) 136ms
+ ✓ |unit| tests/unit/ci/ci-workflows.test.ts (10 tests) 215ms
+ ✓ |unit| packages/ui/src/dialog/__tests__/dialog.test.ts (22 tests) 154ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-readonly.test.ts (3 tests) 139ms
+ ✓ |unit| packages/ui/src/table/__tests__/table-fixed-resize.test.ts (16 tests) 129ms
+stderr | packages/ui/src/dropdown/__tests__/dropdown.test.ts > FitDropdown > Menu/Item 脱离 FitDropdown 使用时抛错
+[Vue warn]: Unhandled error during execution of setup function 
+  at <DropdownMenu > 
+  at <App >
+[Vue warn]: Unhandled error during execution of setup function 
+  at <DropdownItem disabled=false divided=false command=undefined > 
+  at <App >
+
+ ✓ |unit| packages/ui/src/dropdown/__tests__/dropdown.test.ts (20 tests) 125ms
+ ✓ |unit| tests/unit/ci/ci-playwright.test.ts (5 tests) 138ms
+ ✓ |unit| packages/ui/src/table/__tests__/table-sort-selection.test.ts (14 tests) 145ms
+ ✓ |unit| packages/ui/src/drawer/__tests__/drawer.test.ts (21 tests) 139ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-perf-regression.test.ts (6 tests) 117ms
+ ✓ |unit| packages/ui/src/input/__tests__/input.test.ts (30 tests) 111ms
+ ✓ |unit| packages/ai/src/chat/__tests__/full-chat.test.ts (6 tests) 113ms
+ ✓ |unit| packages/ui/src/popover/__tests__/popover.test.ts (18 tests) 112ms
+ ✓ |unit| packages/ui/src/overlay/__tests__/overlay-nesting.test.ts (5 tests) 105ms
+ ✓ |unit| packages/ui/src/tooltip/__tests__/tooltip.test.ts (16 tests) 97ms
+ ✓ |unit| packages/ai/src/chat/__tests__/chat.test.ts (8 tests) 84ms
+ ✓ |unit| packages/ai/src/locale/__tests__/components.test.ts (8 tests) 103ms
+ ✓ |unit| packages/ui/src/input-number/__tests__/input-number.test.ts (33 tests) 98ms
+ ✓ |unit| packages/ui/src/notification/__tests__/notification.test.ts (13 tests) 83ms
+ ✓ |unit| packages/ai/src/bubble-list/__tests__/bubble-list-history.test.ts (12 tests) 111ms
+ ✓ |unit| packages/ui/src/textarea/__tests__/textarea.test.ts (22 tests) 79ms
+ ✓ |unit| packages/ai/src/conversations/__tests__/conversations.test.ts (11 tests) 90ms
+stderr | packages/ui/src/grid/__tests__/grid.test.ts > FitGrid 基础渲染与属性 > cols 数值：类切换、取整与钳制、非法值回退
+[Vue warn]: Invalid prop: type check failed for prop "cols". Expected Number | Object, got String with value "4". 
+  at <Grid cols="4" gap="md" rowGap=undefined  ... > 
+  at <App >
+
+stderr | packages/ui/src/grid/__tests__/grid.test.ts > FitGridItem 基础渲染与属性 > span 数值：类切换、取整与钳制、非法值回退
+[Vue warn]: Invalid prop: type check failed for prop "span". Expected Number | Object, got String with value "6". 
+  at <GridItem span="6" offset=0 > 
+  at <App >
+
+stderr | packages/ui/src/grid/__tests__/grid.test.ts > FitGridItem 基础渲染与属性 > offset 数值：类切换、钳制与非法值回退
+[Vue warn]: Invalid prop: type check failed for prop "offset". Expected Number | Object, got String with value "2". 
+  at <GridItem span=1 offset="2" > 
+  at <App >
+
+ ✓ |unit| packages/ui/src/grid/__tests__/grid.test.ts (23 tests) 93ms
+ ✓ |unit| packages/ui/src/pagination/__tests__/pagination.test.ts (28 tests) 99ms
+ ✓ |unit| packages/ai/src/sender/__tests__/sender.test.ts (22 tests) 90ms
+ ✓ |unit| tests/unit/ci/ci-flows.test.ts (7 tests) 94ms
+ ✓ |unit| packages/ui/src/checkbox/__tests__/checkbox.test.ts (26 tests) 87ms
+ ✓ |unit| packages/ui/src/switch/__tests__/switch.test.ts (16 tests) 68ms
+ ✓ |unit| packages/ui/src/popover/__tests__/use-outside-close.test.ts (6 tests) 76ms
+ ✓ |unit| packages/ui/src/space/__tests__/space.test.ts (23 tests) 74ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-readonly.test.ts (7 tests) 81ms
+ ✓ |unit| packages/ai/src/actions/__tests__/actions.test.ts (17 tests) 75ms
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+ ✓ |unit| packages/ui/src/breadcrumb/__tests__/breadcrumb.test.ts (24 tests) 80ms
+ ✓ |unit| packages/ai/src/thinking/__tests__/thinking.test.ts (10 tests) 77ms
+ ✓ |unit| packages/ui/src/overlay/__tests__/overlay.test.ts (7 tests) 78ms
+ ✓ |unit| packages/ui/src/skeleton/__tests__/skeleton-item.test.ts (6 tests) 84ms
+ ✓ |unit| packages/ui/src/radio/__tests__/radio.test.ts (19 tests) 75ms
+ ✓ |unit| packages/ai/src/tool-call/__tests__/tool-call.test.ts (10 tests) 74ms
+ ✓ |unit| tests/unit/config-provider/config-provider.test.ts (22 tests) 63ms
+ ✓ |unit| packages/ai/src/prompts/__tests__/prompts.test.ts (9 tests) 61ms
+ ✓ |unit| packages/ui/src/message/__tests__/message.test.ts (14 tests) 66ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-perf-regression.test.ts (3 tests) 65ms
+ ✓ |unit| packages/ui/src/progress/__tests__/progress.test.ts (17 tests) 55ms
+ ✓ |unit| packages/ai/src/bubble-list/__tests__/bubble-list.test.ts (11 tests) 65ms
+ ✓ |unit| packages/ai/src/attachments/__tests__/attachments.test.ts (12 tests) 63ms
+ ✓ |unit| packages/ai/src/sources/__tests__/sources.test.ts (11 tests) 61ms
+ ✓ |unit| packages/ui/src/table/__tests__/table-perf-regression.test.ts (4 tests) 50ms
+ ✓ |unit| packages/ui/src/button/__tests__/button.test.ts (14 tests) 53ms
+ ✓ |unit| packages/ui/src/result/__tests__/result.test.ts (13 tests) 49ms
+ ✓ |unit| packages/ui/src/tag/__tests__/tag.test.ts (18 tests) 55ms
+ ✓ |unit| tests/unit/i18n/ai-core-interop.test.ts (4 tests) 54ms
+ ✓ |unit| packages/ui/src/skeleton/__tests__/skeleton.test.ts (14 tests) 48ms
+ ✓ |unit| tests/unit/ci/ci-job-status.test.ts (3 tests) 47ms
+ ✓ |unit| packages/ui/src/loading/__tests__/directive.test.ts (6 tests) 45ms
+ ✓ |unit| packages/ai/src/bubble/__tests__/bubble.test.ts (11 tests) 56ms
+ ✓ |unit| packages/ui/src/loading/__tests__/loading.test.ts (8 tests) 51ms
+ ✓ |unit| packages/ui/src/avatar/__tests__/avatar.test.ts (15 tests) 43ms
+ ✓ |unit| packages/ui/src/icon/__tests__/icon.test.ts (16 tests) 33ms
+ ✓ |unit| packages/ui/src/alert/__tests__/alert.test.ts (10 tests) 38ms
+ ✓ |unit| packages/ai/src/suggestion/__tests__/suggestion.test.ts (6 tests) 37ms
+ ✓ |unit| packages/ui/src/empty/__tests__/empty.test.ts (10 tests) 34ms
+ ✓ |unit| packages/ui/src/card/__tests__/card.test.ts (12 tests) 34ms
+ ✓ |unit| packages/ui/src/dialog/__tests__/use-overlay.test.ts (8 tests) 40ms
+ ✓ |unit| apps/ai-workspace-example/src/__tests__/workspace-store.test.ts (32 tests) 37ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/incremental.test.ts (24 tests) 31ms
+ ✓ |unit| tests/unit/admin-example/store.test.ts (16 tests) 30ms
+ ✓ |unit| packages/ui/src/badge/__tests__/badge.test.ts (11 tests) 28ms
+ ✓ |unit| tests/unit/testing-host/mount.test.ts (8 tests) 31ms
+ ✓ |unit| packages/ai/src/locale/__tests__/provider.test.ts (5 tests) 27ms
+ ✓ |unit| packages/ai/src/welcome/__tests__/welcome.test.ts (4 tests) 32ms
+ ✓ |unit| packages/ui/src/locale/__tests__/provider.test.ts (5 tests) 31ms
+ ✓ |unit| tests/unit/testing-host/events.test.ts (7 tests) 24ms
+ ✓ |unit| tests/unit/vapor-probe.test.ts (4 tests) 21ms
+ ✓ |unit| packages/ui/src/divider/__tests__/divider.test.ts (5 tests) 26ms
+ ✓ |unit| tests/unit/vite-plugin/vapor-plugin.test.ts (52 tests) 25ms
+ ✓ |unit| tests/unit/theme/component-states.test.ts (17 tests) 19ms
+ ✓ |unit| apps/ai-workspace-example/src/__tests__/app-source.test.ts (10 tests) 31ms
+ ✓ |unit| tests/unit/docs-api-check/migration-audit.test.ts (7 tests) 23ms
+ ✓ |unit| apps/migration-example/src/__tests__/app-source.test.ts (10 tests) 16ms
+ ✓ |unit| tests/unit/theme/use-theme.test.ts (14 tests) 49ms
+ ✓ |unit| tests/unit/ai-mock/ai-mock.test.ts (8 tests) 39ms
+ ✓ |unit| tests/unit/admin-example/app-source.test.ts (8 tests) 52ms
+ ✓ |unit| tests/unit/ci/ci-runner.test.ts (6 tests) 60ms
+ ✓ |unit| packages/ui/src/locale/__tests__/messages.test.ts (6 tests) 56ms
+ ✓ |unit| apps/migration-example/src/__tests__/store.test.ts (13 tests) 52ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/parse.test.ts (14 tests) 41ms
+ ✓ |unit| apps/ai-workspace-example/src/__tests__/mock-stream.test.ts (9 tests) 42ms
+ ✓ |unit| tests/unit/theme/state-matrix.test.ts (9 tests) 48ms
+ ✓ |unit| apps/migration-example/src/__tests__/mock-api.test.ts (9 tests) 38ms
+ ✓ |unit| packages/ai/src/locale/__tests__/messages.test.ts (6 tests) 38ms
+ ✓ |unit| tests/unit/theme/semantic-tokens.test.ts (10 tests) 28ms
+stderr | packages/ui/src/form/__tests__/form-path.test.ts > parseFormPath：嵌套与数组路径归一化 > canonicalFormPath 输出点分规范形式
+[FitForm] 非法字段路径 "__proto__.x"：禁止访问原型相关路径段（__proto__/constructor/prototype），已忽略。
+
+ ✓ |unit| packages/ui/src/form/__tests__/form-path.test.ts (12 tests) 30ms
+ ✓ |unit| tests/unit/docs-api-check/check-api.test.ts (40 tests) 40ms
+ ✓ |unit| tests/unit/theme/tokens.test.ts (12 tests) 35ms
+ ✓ |unit| apps/ai-workspace-example/src/__tests__/builders.test.ts (12 tests) 30ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/scheduler.test.ts (9 tests) 37ms
+ ✓ |unit| packages/ui/src/date/__tests__/date.test.ts (20 tests) 33ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/link-target.test.ts (3 tests) 25ms
+ ✓ |unit| packages/ui/src/time/__tests__/time.test.ts (16 tests) 40ms
+ ✓ |unit| packages/ui/src/form/__tests__/validate.test.ts (19 tests) 30ms
+ ✓ |unit| tests/unit/theme/init-script.test.ts (7 tests) 25ms
+ ✓ |unit| apps/migration-example/src/__tests__/profile.test.ts (13 tests) 30ms
+ ✓ |unit| tests/unit/theme-editor.test.ts (19 tests) 29ms
+ ✓ |unit| tests/unit/theme/color.test.ts (10 tests) 24ms
+ ✓ |unit| packages/ui/src/message/__tests__/queue.test.ts (9 tests) 25ms
+ ✓ |unit| apps/migration-example/src/__tests__/migration-comparison.test.ts (11 tests) 31ms
+ ✓ |unit| packages/ui/src/notification/__tests__/queue.test.ts (7 tests) 24ms
+ ✓ |unit| packages/shared/src/__tests__/demo-protocol.test.ts (20 tests) 20ms
+ ✓ |unit| packages/icons/src/__tests__/icons.test.ts (4 tests) 26ms
+ ✓ |unit| tests/unit/testing-host/contrast.test.ts (4 tests) 15ms
+ ✓ |unit| tests/unit/theme-editor-states.test.ts (4 tests) 15ms
+ ✓ |unit| packages/ui/src/overlay/__tests__/position.test.ts (7 tests) 17ms
+ ✓ |unit| packages/ai/src/attachments/__tests__/utils.test.ts (7 tests) 16ms
+ ✓ |unit| tests/unit/docs-api-check/check-coverage.test.ts (5 tests) 15ms
+ ✓ |unit| packages/ai/src/sources/__tests__/safe-url.test.ts (2 tests) 12ms
+ ✓ |unit| packages/ui/src/result/__tests__/icons.test.ts (4 tests) 10ms
+ ✓ |unit| apps/migration-example/src/__tests__/theme.test.ts (6 tests) 12ms
+ ✓ |unit| tests/unit/table-types.test.ts (1 test) 11ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/cache.test.ts (5 tests) 13ms
+ ✓ |unit| tests/unit/theme/types.test.ts (4 tests) 9ms
+
+ Test Files  155 passed (155)
+      Tests  2189 passed (2189)
+   Start at  20:05:42
+   Duration  157.92s (transform 5.49s, setup 0ms, import 26.24s, tests 30.40s, environment 220.85s)
+
+=== [20:08:20] PASS test-unit ===
+=== [20:08:20] START test-coverage ===
+
+> fitui@ test:coverage F:\CodeSpace\FitUI\.worktrees\integration
+> vitest run --coverage && node scripts/coverage-tools.mjs
+
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/integration
+      Coverage enabled with v8
+
+ ✓ |docs-bridge| .vitepress/theme/__tests__/demo-bridge.test.ts (17 tests) 30ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/markdown.test.ts (14 tests) 1311ms
+     ✓ 代码块：受支持语言异步高亮（js 别名），token 语义类出现且空行占位  533ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-nested-array.test.ts (9 tests) 1631ms
+     ✓ 嵌套路径读写与校验：validateField 与 validate 均按路径解析  388ms
+     ✓ 数组整体规则（type array / min / max / len）与子项规则并存  342ms
+ ❯ |unit| tests/unit/scripts/api-freeze.test.ts (16 tests | 1 failed) 11594ms
+     ✓ 当前源码生成的快照与已提交基线完全一致（无变化通过）  665ms
+     ✓ 覆盖 manifest 全部组件目录与公开组件名，包级导出与 package.json 一致 109ms
+     ✓ 组件成员与源码一致（props 类型/必填/默认值、events 载荷、slots、exposes） 7ms
+     ✓ 冻结清单稳定排序、无时间戳、无本机绝对路径、UTF-8/LF 147ms
+     ✓ 仅版本号变化不触发失败（R09 升版本兼容） 12ms
+     ✓ 新增 prop 被检出 12ms
+     ✓ 删除 prop / 删除 event 被检出 13ms
+     ✓ prop 类型 / 必填 / 默认值变化被检出 12ms
+     ✓ event 载荷变化 / slot 变化 / expose 变化被检出 15ms
+     ✓ 组件新增 / 删除 / 改名被检出（同子路径改名显式标注） 33ms
+     ✓ 包级导出 / 公开类型 / 类型定义 / 公开值导出变化被检出 11ms
+     ✓ 仓库当前源码通过 CLI 退出 0；--help 正常  731ms
+     × 临时副本修改默认值：快照检出 prop-default 且 CLI 非零退出 5499ms
+     ✓ 临时副本修改 prop 类型 / 新增 prop / 删除 event 均被检出  1178ms
+     ✓ 临时副本 --write 重建基线后对比通过，且不修改仓库基线  1378ms
+     ✓ 基线缺失时 CLI 非零退出并提示使用 --write 170ms
+ ✓ |unit| packages/ui/src/date-range-picker/__tests__/date-range-picker.test.ts (66 tests) 7073ms
+     ✓ 非法 modelValue 一律按空值展示（结束早于开始/非法日期/结构错误）  458ms
+     ✓ 网格键盘：方向键跨日/跨周/跨面板移动焦点，Home/End 周首尾，Enter/Space 选择  301ms
+     ✓ Form 集成：必填校验、自定义校验、清空重校验、重置与禁用传导  410ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-dependencies.test.ts (7 tests) 1226ms
+     ✓ 多个依赖字段任一变化均触发；嵌套依赖路径同样生效  324ms
+ ✓ |unit| packages/ui/src/time-picker/__tests__/time-picker.test.ts (58 tests) 6563ms
+     ✓ 默认渲染：根节点 + md 尺寸 + 占位 + dialog/三列 listbox 语义 + 浮层默认隐藏  305ms
+     ✓ 全部时间禁用：活动项回退基准时间，Enter/点击不生效  998ms
+     ✓ 空值基准时间：当前时间被禁用时向后/向前搜索可用时间  496ms
+     ✓ Form 集成：必填校验、自定义校验、清空重校验、重置与禁用传导  371ms
+ ✓ |unit| packages/ui/src/form/__tests__/form.test.ts (14 tests) 1226ms
+(node:68992) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ |unit| tests/unit/ci/ci-changes.test.ts (9 tests) 2111ms
+     ✓ 在真实 git 仓库中按 --base/--head 计算变更；零 SHA 回退 full  1731ms
+ ✓ |unit| tests/unit/admin-example/mock-api.test.ts (15 tests) 803ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-dynamic-rules.test.ts (5 tests) 1057ms
+     ✓ rules 函数按当前 model 求值：条件规则生效与 required 推导同步  486ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-virtual.test.ts (14 tests) 7606ms
+     ✓ 仅渲染可视区 + overscan，滚动更新窗口与上下占位高度  785ms
+     ✓ 默认 optionHeight=32；自定义 optionHeight 生效  1061ms
+     ✓ 非法 optionHeight 开发期告警并回退默认 32px  931ms
+     ✓ 键盘导航跨全量选项并滚动活动项可见  697ms
+     ✓ 打开时定位到已选项并滚动可见  541ms
+     ✓ 与 filterable 组合：过滤后仅渲染命中项并重置滚动  972ms
+     ✓ 与 multiple 组合：选择/取消选中正常  577ms
+     ✓ 与 remote 组合：远程结果替换后重新计算窗口  454ms
+     ✓ remote + virtual：输入变化重置 active 并滚动回顶部  507ms
+     ✓ ARIA：虚拟模式标注 aria-setsize / aria-posinset  464ms
+     ✓ 鼠标悬停更新 active 并点击选中  475ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-async.test.ts (12 tests) 1134ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-field-ops.test.ts (7 tests) 1040ms
+     ✓ validateField 支持单字段、数组与归一化路径；失败不自动滚动聚焦  361ms
+ ✓ |unit| packages/ui/src/date-picker/__tests__/date-picker.test.ts (56 tests) 4042ms
+     ✓ Form 集成：必填校验、自定义校验、清空重校验、重置与禁用传导  356ms
+ ✓ |unit| packages/ui/src/code-block/__tests__/code-block.test.ts (30 tests) 835ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/markdown-async.test.ts (5 tests) 723ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-async-race.test.ts (5 tests) 753ms
+ ✓ |unit| packages/ui/src/locale/__tests__/components.test.ts (24 tests) 1448ms
+ ✓ |unit| packages/ui/src/upload/__tests__/upload.test.ts (52 tests) 1257ms
+ ✓ |unit| tests/unit/scripts/coverage-tools.test.ts (11 tests) 1413ms
+     ✓ 达到阈值退出 0 并输出报告；低于阈值退出 1  309ms
+     ✓ 自定义阈值与 include 前缀生效；无匹配记录退出 1  306ms
+     ✓ lcov 缺失、非法阈值、未知参数与 --help 的退出码  751ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-overlay.test.ts (3 tests) 791ms
+     ✓ Dialog：校验失败滚动聚焦首个错误字段，成功后关闭并重置，重新打开恢复初始值  494ms
+stderr | packages/ui/src/table/__tests__/table-state.test.ts > FitTable 数据响应式与排序契约（4.3 / 4.4） > defaultSort 置空清除排序；spanMethod 返回 undefined 默认 1×1
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+ ✓ |unit| packages/ui/src/table/__tests__/table-state.test.ts (32 tests) 1470ms
+ ✓ |unit| packages/ui/src/table/__tests__/table-virtual-config.test.ts (17 tests) 2513ms
+     ✓ 仅渲染可视区 + overscan，滚动更新渲染窗口与上下占位高度  311ms
+     ✓ height 为 NaN 或 0px 时视为缺少滚动容器并回退普通渲染  313ms
+     ✓ spanMethod 与不定高展开行回退普通渲染并告警；无展开行时虚拟滚动仍生效  668ms
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T01 mount default：fit-table 根节点与默认 md 尺寸
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T02 render data：按数据渲染行
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T03 render columns：表头单元格数量与文案
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T04 size classes：sm/lg 尺寸类（旧 small/large 改名）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T05 stripe mode：is-striped 根类（条纹由 CSS nth-child 驱动，视觉基准覆盖）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T06 border mode：is-bordered 根类
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T07 fit mode：is-fit 根类（table-layout: fixed 由 CSS 驱动）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T08 highlight current row：点击行加 is-current，未开启时不加
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T08 highlight current row：点击行加 is-current，未开启时不加
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T09 sortable column：点击 th 整格 asc → desc → 取消循环，取消不 emit sort（旧契约）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+ ✓ |unit| packages/ai/src/markdown/__tests__/markdown-perf.test.ts (8 tests) 521ms
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T09 sortable column：点击 th 整格 asc → desc → 取消循环，取消不 emit sort（旧契约）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 排序触发：th 整格与内部按钮均可触发，单次点击 header-click/sort 各一次（不双发）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T10 cell align：left/center/right 对齐类
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T13 hide header：showHeader=false 不渲染表头
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T14 maxHeight/height：归一 px 落到根样式
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T16 row dblclick：row-dblclick(row, index)
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T17 cell click：cell-click(row, column, value, event)
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T18 header click：header-click(column, event)
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T19 cell slot → default 插槽（破坏性改名）：作用域 { row, column, index }
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T20 header slot：作用域 { column, index }
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > spanMethod：rowspan/colspan 合并，0 跨单元格隐藏，每单元格只求值一次（按行缓存）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > summary：tfoot 合计行，首列 sumText，其余按 summaryMethod 列索引取值
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > summary 插槽与自定义 sumText
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > index 序号列：默认 1 起、数字偏移、函数自定义
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > index 列可经 default 插槽覆盖（恢复旧 cell 插槽契约），fallback 仍为序号
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > defaultSort：初始排序生效，prop 变化同步应用
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 排序比较：数字数值比较，非数字按字符串比较
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 排序比较：数字数值比较，非数字按字符串比较
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > loading：FitLoading 覆盖容器形态与 aria-busy，loadingText 透传
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > rowClassName / rowStyle：字符串与函数、对象与函数
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > row-contextmenu：右键单元格发出 (row, column, event)
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 浅响应式纪律：行对象不被深层 reactive 转换，事件载荷为原始引用
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 列宽：width/minWidth 归一 px 落到 colgroup，auto 布局 th min-width 兜底
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 暗色主题容器下正常渲染
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+ ✓ |unit| packages/ui/src/table/__tests__/table.test.ts (44 tests) 1601ms
+ ✓ |unit| packages/ui/src/select/__tests__/select.test.ts (48 tests) 1459ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-item.test.ts (15 tests) 497ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/shiki-fallback.test.ts (2 tests) 332ms
+ ✓ |unit| tests/unit/ci/ci-workflows.test.ts (10 tests) 656ms
+     ✓ verify / verify-release / ci 流程保留 --steps 校验（未知步骤非零退出）  438ms
+ ✓ |unit| packages/ui/src/table/__tests__/table-tree-expand.test.ts (17 tests) 1163ms
+     ✓ 展开/收起、子节点缩进与 expand-change；默认仅显示顶层行  361ms
+ ✓ |unit| packages/ai/src/bubble-list/__tests__/bubble-list-batch.test.ts (20 tests) 1084ms
+ ✓ |unit| packages/ui/src/tabs/__tests__/tabs.test.ts (25 tests) 699ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/incremental-fuzz.test.ts (3 tests) 1852ms
+     ✓ 随机片段组合与随机编辑序列逐步等价（多随机种子）  1525ms
+ ✓ |unit| packages/ui/src/menu/__tests__/menu.test.ts (33 tests) 992ms
+ ✓ |unit| packages/ui/src/dialog/__tests__/dialog.test.ts (22 tests) 799ms
+ ✓ |unit| packages/ui/src/table/__tests__/table-sort-selection.test.ts (14 tests) 777ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-readonly.test.ts (3 tests) 810ms
+     ✓ 默认非只读：Form 无 is-readonly，FormItem 上下文 readonly=false  548ms
+ ✓ |unit| packages/ui/src/drawer/__tests__/drawer.test.ts (21 tests) 672ms
+ ✓ |unit| tests/unit/ci/ci-playwright.test.ts (5 tests) 464ms
+     ✓ CLI --check 与 --dry-run 可本地执行且不下载浏览器  426ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts (18 tests) 921ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-remote.test.ts (16 tests) 772ms
+     ✓ remote 开启时渲染搜索输入框且不做本地过滤，输入发出 search 事件  331ms
+ ✓ |unit| packages/ui/src/table/__tests__/table-fixed-resize.test.ts (16 tests) 838ms
+stderr | packages/ui/src/dropdown/__tests__/dropdown.test.ts > FitDropdown > Menu/Item 脱离 FitDropdown 使用时抛错
+[Vue warn]: Unhandled error during execution of setup function 
+  at <DropdownMenu > 
+  at <App >
+[Vue warn]: Unhandled error during execution of setup function 
+  at <DropdownItem disabled=false divided=false command=undefined > 
+  at <App >
+
+ ✓ |unit| packages/ui/src/dropdown/__tests__/dropdown.test.ts (20 tests) 661ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-perf-regression.test.ts (6 tests) 461ms
+ ✓ |unit| packages/ai/src/chat/__tests__/full-chat.test.ts (6 tests) 675ms
+     ✓ 发送 → pending → streaming 增量 → completed，输入清空  396ms
+ ✓ |unit| packages/ui/src/popover/__tests__/popover.test.ts (18 tests) 559ms
+ ✓ |unit| packages/ai/src/bubble-list/__tests__/bubble-list-history.test.ts (12 tests) 576ms
+ ✓ |unit| packages/ui/src/input/__tests__/input.test.ts (30 tests) 601ms
+ ✓ |unit| packages/ui/src/overlay/__tests__/overlay-nesting.test.ts (5 tests) 578ms
+     ✓ 六类浮层同时打开：ESC 按打开顺序逆序逐层关闭  427ms
+ ✓ |unit| packages/ai/src/locale/__tests__/components.test.ts (8 tests) 492ms
+ ✓ |unit| packages/ui/src/pagination/__tests__/pagination.test.ts (28 tests) 550ms
+ ✓ |unit| packages/ui/src/input-number/__tests__/input-number.test.ts (33 tests) 545ms
+ ✓ |unit| packages/ui/src/tooltip/__tests__/tooltip.test.ts (16 tests) 518ms
+ ✓ |unit| tests/unit/ci/ci-flows.test.ts (7 tests) 317ms
+stderr | packages/ui/src/grid/__tests__/grid.test.ts > FitGrid 基础渲染与属性 > cols 数值：类切换、取整与钳制、非法值回退
+[Vue warn]: Invalid prop: type check failed for prop "cols". Expected Number | Object, got String with value "4". 
+  at <Grid cols="4" gap="md" rowGap=undefined  ... > 
+  at <App >
+
+stderr | packages/ui/src/grid/__tests__/grid.test.ts > FitGridItem 基础渲染与属性 > span 数值：类切换、取整与钳制、非法值回退
+[Vue warn]: Invalid prop: type check failed for prop "span". Expected Number | Object, got String with value "6". 
+  at <GridItem span="6" offset=0 > 
+  at <App >
+
+stderr | packages/ui/src/grid/__tests__/grid.test.ts > FitGridItem 基础渲染与属性 > offset 数值：类切换、钳制与非法值回退
+[Vue warn]: Invalid prop: type check failed for prop "offset". Expected Number | Object, got String with value "2". 
+  at <GridItem span=1 offset="2" > 
+  at <App >
+
+ ✓ |unit| packages/ui/src/grid/__tests__/grid.test.ts (23 tests) 452ms
+ ✓ |unit| packages/ai/src/sender/__tests__/sender.test.ts (22 tests) 461ms
+ ✓ |unit| packages/ai/src/conversations/__tests__/conversations.test.ts (11 tests) 488ms
+ ✓ |unit| packages/ui/src/checkbox/__tests__/checkbox.test.ts (26 tests) 397ms
+ ✓ |unit| packages/ui/src/skeleton/__tests__/skeleton-item.test.ts (6 tests) 392ms
+ ✓ |unit| packages/ai/src/chat/__tests__/chat.test.ts (8 tests) 432ms
+ ✓ |unit| packages/ui/src/notification/__tests__/notification.test.ts (13 tests) 413ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-readonly.test.ts (7 tests) 432ms
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+ ✓ |unit| packages/ui/src/breadcrumb/__tests__/breadcrumb.test.ts (24 tests) 383ms
+ ✓ |unit| packages/ui/src/textarea/__tests__/textarea.test.ts (22 tests) 438ms
+ ✓ |unit| packages/ui/src/overlay/__tests__/overlay.test.ts (7 tests) 352ms
+ ✓ |unit| packages/ai/src/thinking/__tests__/thinking.test.ts (10 tests) 2054ms
+     ✓ i18n：en-US 默认标题/状态/用时，运行时切换 zh-CN，显式 title 覆盖优先  1126ms
+ ✓ |unit| packages/ui/src/popover/__tests__/use-outside-close.test.ts (6 tests) 329ms
+ ✓ |unit| packages/ui/src/radio/__tests__/radio.test.ts (19 tests) 382ms
+ ✓ |unit| packages/ai/src/actions/__tests__/actions.test.ts (17 tests) 361ms
+ ✓ |unit| packages/ui/src/space/__tests__/space.test.ts (23 tests) 367ms
+ ✓ |unit| packages/ai/src/tool-call/__tests__/tool-call.test.ts (10 tests) 341ms
+ ✓ |unit| packages/ui/src/switch/__tests__/switch.test.ts (16 tests) 305ms
+ ✓ |unit| packages/ui/src/message/__tests__/message.test.ts (14 tests) 365ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-perf-regression.test.ts (3 tests) 338ms
+ ✓ |unit| packages/ai/src/bubble-list/__tests__/bubble-list.test.ts (11 tests) 338ms
+ ✓ |unit| packages/ai/src/attachments/__tests__/attachments.test.ts (12 tests) 333ms
+ ✓ |unit| tests/unit/config-provider/config-provider.test.ts (22 tests) 310ms
+ ✓ |unit| packages/ai/src/sources/__tests__/sources.test.ts (11 tests) 327ms
+ ✓ |unit| packages/ai/src/prompts/__tests__/prompts.test.ts (9 tests) 293ms
+ ✓ |unit| tests/unit/ci/ci-runner.test.ts (6 tests) 65ms
+ ✓ |unit| packages/ui/src/locale/__tests__/messages.test.ts (6 tests) 65ms
+ ✓ |unit| packages/ai/src/bubble/__tests__/bubble.test.ts (11 tests) 236ms
+ ✓ |unit| packages/ui/src/tag/__tests__/tag.test.ts (18 tests) 245ms
+ ✓ |unit| packages/ui/src/progress/__tests__/progress.test.ts (17 tests) 295ms
+ ✓ |unit| tests/unit/i18n/ai-core-interop.test.ts (4 tests) 308ms
+ ✓ |unit| packages/ui/src/button/__tests__/button.test.ts (14 tests) 273ms
+ ✓ |unit| apps/migration-example/src/__tests__/store.test.ts (13 tests) 62ms
+ ✓ |unit| tests/unit/admin-example/app-source.test.ts (8 tests) 56ms
+ ✓ |unit| packages/ui/src/loading/__tests__/loading.test.ts (8 tests) 221ms
+ ✓ |unit| packages/ui/src/table/__tests__/table-perf-regression.test.ts (4 tests) 238ms
+ ✓ |unit| tests/unit/theme/use-theme.test.ts (14 tests) 38ms
+ ✓ |unit| tests/unit/theme/state-matrix.test.ts (9 tests) 42ms
+ ✓ |unit| packages/ui/src/result/__tests__/result.test.ts (13 tests) 193ms
+ ✓ |unit| packages/ui/src/skeleton/__tests__/skeleton.test.ts (14 tests) 223ms
+ ✓ |unit| tests/unit/ci/ci-job-status.test.ts (3 tests) 1857ms
+     ✓ CLI 写入状态日志文件  1845ms
+ ✓ |unit| packages/ui/src/loading/__tests__/directive.test.ts (6 tests) 221ms
+ ✓ |unit| packages/ui/src/avatar/__tests__/avatar.test.ts (15 tests) 231ms
+ ✓ |unit| apps/ai-workspace-example/src/__tests__/mock-stream.test.ts (9 tests) 64ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/parse.test.ts (14 tests) 51ms
+ ✓ |unit| tests/unit/docs-api-check/check-api.test.ts (40 tests) 74ms
+ ✓ |unit| packages/ui/src/dialog/__tests__/use-overlay.test.ts (8 tests) 290ms
+ ✓ |unit| packages/ui/src/time/__tests__/time.test.ts (16 tests) 37ms
+ ✓ |unit| tests/unit/ai-mock/ai-mock.test.ts (8 tests) 51ms
+ ✓ |unit| packages/ai/src/locale/__tests__/messages.test.ts (6 tests) 51ms
+ ✓ |unit| apps/migration-example/src/__tests__/mock-api.test.ts (9 tests) 49ms
+ ✓ |unit| packages/ui/src/alert/__tests__/alert.test.ts (10 tests) 216ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/scheduler.test.ts (9 tests) 48ms
+ ✓ |unit| packages/ai/src/suggestion/__tests__/suggestion.test.ts (6 tests) 212ms
+ ✓ |unit| apps/ai-workspace-example/src/__tests__/workspace-store.test.ts (32 tests) 196ms
+ ✓ |unit| tests/unit/theme/tokens.test.ts (12 tests) 81ms
+ ✓ |unit| packages/ui/src/empty/__tests__/empty.test.ts (10 tests) 198ms
+ ✓ |unit| packages/ui/src/card/__tests__/card.test.ts (12 tests) 201ms
+ ✓ |unit| packages/ui/src/icon/__tests__/icon.test.ts (16 tests) 195ms
+ ✓ |unit| packages/ui/src/date/__tests__/date.test.ts (20 tests) 36ms
+ ✓ |unit| packages/ai/src/welcome/__tests__/welcome.test.ts (4 tests) 155ms
+ ✓ |unit| packages/ui/src/locale/__tests__/provider.test.ts (5 tests) 158ms
+ ✓ |unit| apps/migration-example/src/__tests__/migration-comparison.test.ts (11 tests) 34ms
+ ✓ |unit| apps/ai-workspace-example/src/__tests__/app-source.test.ts (10 tests) 454ms
+ ✓ |unit| tests/unit/testing-host/mount.test.ts (8 tests) 155ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/incremental.test.ts (24 tests) 182ms
+ ✓ |unit| packages/ui/src/form/__tests__/validate.test.ts (19 tests) 35ms
+stderr | packages/ui/src/form/__tests__/form-path.test.ts > parseFormPath：嵌套与数组路径归一化 > canonicalFormPath 输出点分规范形式
+[FitForm] 非法字段路径 "__proto__.x"：禁止访问原型相关路径段（__proto__/constructor/prototype），已忽略。
+
+ ✓ |unit| packages/ui/src/form/__tests__/form-path.test.ts (12 tests) 33ms
+ ✓ |unit| apps/ai-workspace-example/src/__tests__/builders.test.ts (12 tests) 33ms
+ ✓ |unit| apps/migration-example/src/__tests__/profile.test.ts (13 tests) 37ms
+ ✓ |unit| tests/unit/admin-example/store.test.ts (16 tests) 136ms
+ ✓ |unit| tests/unit/theme-editor.test.ts (19 tests) 30ms
+ ✓ |unit| tests/unit/theme/semantic-tokens.test.ts (10 tests) 56ms
+ ✓ |unit| packages/ui/src/badge/__tests__/badge.test.ts (11 tests) 156ms
+ ✓ |unit| packages/ai/src/locale/__tests__/provider.test.ts (5 tests) 141ms
+ ✓ |unit| packages/icons/src/__tests__/icons.test.ts (4 tests) 26ms
+ ✓ |unit| packages/ui/src/divider/__tests__/divider.test.ts (5 tests) 111ms
+ ✓ |unit| tests/unit/theme/init-script.test.ts (7 tests) 30ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/link-target.test.ts (3 tests) 30ms
+ ✓ |unit| packages/ui/src/message/__tests__/queue.test.ts (9 tests) 31ms
+ ✓ |unit| tests/unit/vite-plugin/vapor-plugin.test.ts (52 tests) 133ms
+ ✓ |unit| packages/ui/src/notification/__tests__/queue.test.ts (7 tests) 28ms
+ ✓ |unit| tests/unit/theme/color.test.ts (10 tests) 28ms
+ ✓ |unit| tests/unit/testing-host/events.test.ts (7 tests) 121ms
+ ✓ |unit| tests/unit/docs-api-check/migration-audit.test.ts (7 tests) 525ms
+     ✓ 329 条有替代定位的旧测试均指向当前真实存在的测试文件与用例名  502ms
+ ✓ |unit| tests/unit/vapor-probe.test.ts (4 tests) 60ms
+ ✓ |unit| packages/shared/src/__tests__/demo-protocol.test.ts (20 tests) 6ms
+ ✓ |unit| tests/unit/theme/component-states.test.ts (17 tests) 25ms
+ ✓ |unit| packages/ui/src/overlay/__tests__/position.test.ts (7 tests) 5ms
+ ✓ |unit| packages/ai/src/attachments/__tests__/utils.test.ts (7 tests) 4ms
+ ✓ |unit| apps/migration-example/src/__tests__/app-source.test.ts (10 tests) 174ms
+ ✓ |unit| tests/unit/testing-host/contrast.test.ts (4 tests) 5ms
+ ✓ |unit| tests/unit/docs-api-check/check-coverage.test.ts (5 tests) 4ms
+ ✓ |unit| tests/unit/theme-editor-states.test.ts (4 tests) 19ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/cache.test.ts (5 tests) 14ms
+ ✓ |unit| packages/ai/src/sources/__tests__/safe-url.test.ts (2 tests) 15ms
+ ✓ |unit| apps/migration-example/src/__tests__/theme.test.ts (6 tests) 15ms
+ ✓ |unit| tests/unit/table-types.test.ts (1 test) 14ms
+ ✓ |unit| packages/ui/src/result/__tests__/icons.test.ts (4 tests) 16ms
+ ✓ |unit| tests/unit/theme/types.test.ts (4 tests) 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/unit/scripts/api-freeze.test.ts > CLI 与临时源码副本真实差异 > 临时副本修改默认值：快照检出 prop-default 且 CLI 非零退出
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/unit/scripts/api-freeze.test.ts:455:3
+    453|   })
+    454|
+    455|   it('临时副本修改默认值：快照检出 prop-default 且 CLI 非零退出', () => {
+       |   ^
+    456|     withTempMutation(
+    457|       'packages/ui/src/button/button.vue',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 154 passed (155)
+      Tests  1 failed | 2188 passed (2189)
+   Start at  20:08:25
+   Duration  361.85s (transform 19.71s, setup 0ms, import 73.66s, tests 104.34s, environment 419.49s)
+
+ ELIFECYCLE  Command failed with exit code 1.
+=== [20:14:27] FAIL test-coverage ===
+=== [20:14:27] START build-ui ===
+
+> fitui@ build:ui F:\CodeSpace\FitUI\.worktrees\integration
+> node internal/build/bin/build.mjs ui
+
+[build] @geniusmanyxh/fit-ui: 生成 41 个组件入口
+[build] @geniusmanyxh/fit-ui: 构建完成（41 个组件）
+=== [20:14:54] PASS build-ui ===
+=== [20:14:54] START test-package ===
+
+> fitui@ test:package F:\CodeSpace\FitUI\.worktrees\integration
+> vitest run --config tests/package/vitest.config.ts tests/package
+
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/integration
+
+stdout | tests/package/examples.test.ts > 公开示例消费（真实 tarball，独立项目生产构建 + 严格类型检查） > 生成产物覆盖全部示例文件（自动发现，不写死数量）且无内部引用
+[U05] 公开示例数量：174
+
+(node:36992) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/package/examples.test.ts (4 tests) 34903ms
+     ✓ 独立消费项目脱离仓库：不继承根 tsconfig/路径别名/隐式依赖，仅安装 tarball 包  3109ms
+     ✓ 全部公开示例在独立消费项目生产构建通过（逐示例入口）  6986ms
+     ✓ 全部公开示例通过严格类型检查（strict + skipLibCheck:false）  12209ms
+(node:55976) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/package/public-surface.test.ts (4 tests) 7676ms
+(node:57140) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/package/package-audit.test.ts (14 tests) 7927ms
+     ✓ package.json 声明字段完整，dependencies 仅公开包，运行时无 workspace:/@fit-internal 残留  7641ms
+(node:65836) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/package/declarations.test.ts (3 tests) 23906ms
+     ✓ Core 单独安装：公开类型导出、正负类型断言与全部入口 vue-tsc 通过  14405ms
+     ✓ AI 单独安装：不依赖 Core，公开类型与全部入口 vue-tsc 通过  4396ms
+     ✓ 两包共同安装：Core + AI 公开类型与全部入口 vue-tsc 通过  5104ms
+(node:62772) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/package/tarball.test.ts (4 tests) 5919ms
+     ✓ 全部 exports 子路径在消费侧可解析；JS 入口可被 Node 直接导入；Resolver 返回子路径  341ms
+     ✓ 消费侧 vite build 成功：JS/CSS 产物含组件与主题，主题标记仅 1 次  630ms
+     ✓ 消费侧 vue-tsc 通过：d.ts 沿 exports types 条件解析  1740ms
+(node:57168) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/package/declaration-ast.test.ts (6 tests) 7817ms
+     ✓ 真实包发布声明通过 AST 依赖校验：无私有模块、相对引用可解析、公共类型模块自包含  7783ms
+ ✓ tests/package/build.test.ts (10 tests) 1823ms
+(node:54768) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/package/auto-import.test.ts (3 tests) 3145ms
+ ✓ tests/package/generator.test.ts (13 tests) 595ms
+ ✓ tests/package/style-deps.test.ts (6 tests) 1998ms
+     ✓ 构建产物 dist/style-deps.json 与源码分析一致  1673ms
+ ✓ tests/package/example-source.test.ts (22 tests) 1795ms
+     ✓ check:api 零差异、零缺页  1324ms
+ ✓ tests/package/vapor-plugin.test.ts (18 tests) 9ms
+
+ Test Files  12 passed (12)
+      Tests  107 passed (107)
+   Start at  20:14:57
+   Duration  101.19s (transform 524ms, setup 0ms, import 2.06s, tests 97.51s, environment 1ms)
+
+=== [20:16:38] PASS test-package ===
+=== [20:16:38] START test-treeshake ===
+
+> fitui@ test:treeshake F:\CodeSpace\FitUI\.worktrees\integration
+> vitest run --config tests/package/vitest.config.ts tests/treeshake
+
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/integration
+
+(node:62632) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/treeshake/style-consumption.test.ts (6 tests) 37509ms
+     ✓ 55 个组件组子路径 JS 入口按依赖图导入 CSS（依赖在前、自身在后、去重、主题仅一次）  9703ms
+     ✓ 55 个组件组真实 Vite 构建：仅加载自身与依赖样式，主题仅 1 次，无全量样式预引入  24540ms
+     ✓ Vapor 自动导入插件：FitTable 与 FitAiChat 自动加载依赖样式，主题仅 1 次  1588ms
+     ✓ 单独导入 Button：不引入 Table/Dialog/AI/Shiki，主题仅 1 次  474ms
+     ✓ 异步导入 Table：首屏不含 Table 及依赖样式，异步 chunk 含 Checkbox/Empty/Loading/Table 样式  331ms
+     ✓ 根入口 + /style 全量样式；/theme 仅公共主题令牌；根入口保持纯 JS  870ms
+(node:27440) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/treeshake/real-matrix.test.ts (10 tests) 15611ms
+     ✓ 行 1：自动导入仅 FitButton，其余组件零残留，主题仅 1 次  8474ms
+     ✓ 行 2：Button+Input 子路径按需，公共主题去重仅 1 次  463ms
+     ✓ 行 3：未使用组件库时零残留（无 JS/CSS/主题泄漏）  307ms
+     ✓ 行 4：Resolver 返回路径可静态导入，JS+CSS 自动关联，类型检查通过  1928ms
+     ✓ 行 5：异步 import Table 独立 chunk，首屏 JS/CSS 不含 Table  335ms
+     ✓ 行 8：单图标 check 在、close 零残留（内联数据，真实包无 ./icons 子路径）  414ms
+     ✓ 行 9：full 全量注册入口包含全部组件与样式，主题仍仅 1 次  787ms
+     ✓ 行 10：多组件类型化应用 tarball 独立构建 + vue-tsc 类型检查通过  2071ms
+     ✓ C11a：FitSelect 子路径按需，Button/Table/CodeBlock 零残留  391ms
+     ✓ C11b：FitCodeBlock 自研 tokenizer 异步分离，首屏不含 highlight，零 shiki  439ms
+(node:18052) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/treeshake/size-audit.test.ts (8 tests) 16571ms
+     ✓ 场景 plain：未使用组件库的 vue 应用底噪  11881ms
+     ✓ 场景 button-only：仅 FitButton 子路径  1513ms
+     ✓ 场景 button+input：Button+Input 子路径  377ms
+     ✓ 场景 ui-full：Core 全量入口 app.use  595ms
+     ✓ 场景 ai-bubble：仅 FitAiBubble（markdown-it 同步、shiki 异步）  1072ms
+     ✓ 场景 ai-full：AI 全量入口 app.use  1099ms
+(node:62300) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/treeshake/style-browser.test.ts (2 tests) 16737ms
+     ✓ UI 子路径：Button 36px、Table 选择框/空态/加载态，明暗主题计算样式与截图  14852ms
+     ✓ AI Chat 单独导入：消息区/输入区/提示词/Markdown，明暗主题计算样式与截图  1882ms
+(node:53092) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/treeshake/ai-isolation.test.ts (3 tests) 9519ms
+     ✓ tarball 清单：AI 依赖锁定具体版本，Core 零运行时依赖，exports 全部指向 dist  8009ms
+     ✓ 场景 A：仅 Core 单组件（FitButton）→ 零 AI/Markdown/Shiki 残留  568ms
+     ✓ 场景 B：仅 AI Bubble → 含 Markdown 不含其余 AI 组件与 Core，shiki 仅异步 chunk  942ms
+(node:37940) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/treeshake/matrix.test.ts (8 tests) 5059ms
+     ✓ 场景 1：自动导入单组件 A，B/C 零残留，主题标记仅 1 次  405ms
+     ✓ 场景 2：子路径按需 A+B，C 零残留，主题去重仅 1 次  361ms
+     ✓ 场景 3：未使用组件库时零残留（无 JS/CSS/主题泄漏）  387ms
+     ✓ 场景 4：异步 import probe-c 独立 chunk，首屏 JS/CSS 不含 C  347ms
+     ✓ 场景 5：单图标 check 在、close 零残留  325ms
+     ✓ 场景 6：Resolver 返回路径可静态导入，JS 与 CSS 自动关联  348ms
+     ✓ 场景 7：full 全量注册入口包含全部组件与样式，主题仍仅 1 次  360ms
+     ✓ 场景 8：根入口纯 JS 再导出可静态摇树（按需样式走子路径/自动导入）  360ms
+
+ Test Files  6 passed (6)
+      Tests  37 passed (37)
+   Start at  20:16:39
+   Duration  104.72s (transform 127ms, setup 0ms, import 2.93s, tests 101.01s, environment 0ms)
+
+=== [20:18:23] PASS test-treeshake ===
+=== [20:18:23] START test-consumer ===
+
+> fitui@ test:consumer F:\CodeSpace\FitUI\.worktrees\integration
+> pnpm test:consumer:types && pnpm test:consumer:styles && pnpm test:consumer:examples && vitest run --config tests/consumer/vitest.config.ts tests/treeshake/size-audit.test.ts
+
+
+> fitui@ test:consumer:types F:\CodeSpace\FitUI\.worktrees\integration
+> vitest run --config tests/consumer/vitest.config.ts tests/consumer/types.test.ts tests/consumer/fixture.test.ts tests/consumer/admin-example.test.ts tests/consumer/ai-workspace-example.test.ts tests/consumer/migration-example.test.ts
+
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/integration
+
+(node:62668) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/consumer/types.test.ts (3 tests) 20142ms
+     ✓ Core 单独安装：隔离消费、私有模块不可解析、全部入口与正负类型通过  12564ms
+     ✓ AI 单独安装：不依赖 Core、隔离消费、全部入口与正负类型通过  2325ms
+     ✓ 两包共同安装：隔离消费、全部入口与正负类型通过  5251ms
+(node:65888) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/consumer/ai-workspace-example.test.ts (1 test) 13000ms
+     ✓ 复制到仓库外消费夹具、安装真实 tarball、严格类型检查与生产构建通过  12999ms
+(node:66684) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/consumer/admin-example.test.ts (1 test) 12421ms
+     ✓ 复制到仓库外消费夹具、安装真实 tarball、严格类型检查与生产构建通过  12419ms
+(node:64024) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/consumer/migration-example.test.ts (1 test) 13102ms
+     ✓ 复制到仓库外消费夹具、安装真实 tarball、严格类型检查与生产构建通过  13101ms
+(node:36860) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/consumer/fixture.test.ts (6 tests) 232ms
+
+ Test Files  5 passed (5)
+      Tests  12 passed (12)
+   Start at  20:18:24
+   Duration  59.85s (transform 80ms, setup 0ms, import 305ms, tests 58.90s, environment 0ms)
+
+
+> fitui@ test:consumer:styles F:\CodeSpace\FitUI\.worktrees\integration
+> vitest run --config tests/consumer/vitest.config.ts tests/treeshake/style-consumption.test.ts tests/treeshake/style-browser.test.ts tests/consumer/styles.test.ts tests/consumer/browser.test.ts
+
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/integration
+
+(node:49164) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/treeshake/style-consumption.test.ts (6 tests) 38066ms
+     ✓ 55 个组件组子路径 JS 入口按依赖图导入 CSS（依赖在前、自身在后、去重、主题仅一次）  11218ms
+     ✓ 55 个组件组真实 Vite 构建：仅加载自身与依赖样式，主题仅 1 次，无全量样式预引入  24022ms
+     ✓ Vapor 自动导入插件：FitTable 与 FitAiChat 自动加载依赖样式，主题仅 1 次  1382ms
+     ✓ 单独导入 Button：不引入 Table/Dialog/AI/Shiki，主题仅 1 次  361ms
+     ✓ 异步导入 Table：首屏不含 Table 及依赖样式，异步 chunk 含 Checkbox/Empty/Loading/Table 样式  360ms
+     ✓ 根入口 + /style 全量样式；/theme 仅公共主题令牌；根入口保持纯 JS  722ms
+(node:60644) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/consumer/browser.test.ts (2 tests) 14703ms
+     ✓ UI 子路径消费：点击/输入/勾选/弹窗/排序/选择/当前行与明暗主题  12094ms
+     ✓ AI Chat 子路径消费：发送消息/提示词选择/明暗主题与无页面错误  2608ms
+(node:28464) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/consumer/styles.test.ts (4 tests) 11679ms
+     ✓ 消费项目脱离仓库、仅安装 tarball 包且版本与打包清单一致  11532ms
+(node:72672) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/treeshake/style-browser.test.ts (2 tests) 15618ms
+     ✓ UI 子路径：Button 36px、Table 选择框/空态/加载态，明暗主题计算样式与截图  13597ms
+     ✓ AI Chat 单独导入：消息区/输入区/提示词/Markdown，明暗主题计算样式与截图  2019ms
+
+ Test Files  4 passed (4)
+      Tests  14 passed (14)
+   Start at  20:19:25
+   Duration  81.34s (transform 89ms, setup 0ms, import 758ms, tests 80.07s, environment 0ms)
+
+
+> fitui@ test:consumer:examples F:\CodeSpace\FitUI\.worktrees\integration
+> vitest run --config tests/consumer/vitest.config.ts tests/package/examples.test.ts
+
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/integration
+
+stdout | tests/package/examples.test.ts > 公开示例消费（真实 tarball，独立项目生产构建 + 严格类型检查） > 生成产物覆盖全部示例文件（自动发现，不写死数量）且无内部引用
+[U05] 公开示例数量：174
+
+(node:59944) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/package/examples.test.ts (4 tests) 14347ms
+     ✓ 独立消费项目脱离仓库：不继承根 tsconfig/路径别名/隐式依赖，仅安装 tarball 包  341ms
+     ✓ 全部公开示例在独立消费项目生产构建通过（逐示例入口）  1834ms
+     ✓ 全部公开示例通过严格类型检查（strict + skipLibCheck:false）  3767ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  20:20:47
+   Duration  14.64s (transform 50ms, setup 0ms, import 168ms, tests 14.35s, environment 0ms)
+
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/integration
+
+(node:68932) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/treeshake/size-audit.test.ts (8 tests) 12073ms
+     ✓ 场景 plain：未使用组件库的 vue 应用底噪  8677ms
+     ✓ 场景 button-only：仅 FitButton 子路径  376ms
+     ✓ 场景 button+input：Button+Input 子路径  319ms
+     ✓ 场景 ui-full：Core 全量入口 app.use  583ms
+     ✓ 场景 ai-bubble：仅 FitAiBubble（markdown-it 同步、shiki 异步）  1042ms
+     ✓ 场景 ai-full：AI 全量入口 app.use  1046ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  20:21:02
+   Duration  12.39s (transform 52ms, setup 0ms, import 179ms, tests 12.07s, environment 0ms)
+
+=== [20:21:14] PASS test-consumer ===
+=== [20:21:14] START docs-build ===
+
+> fitui@ docs:build F:\CodeSpace\FitUI\.worktrees\integration
+> pnpm --filter @fit-apps/docs build
+
+
+> @fit-apps/docs@0.0.0 build F:\CodeSpace\FitUI\.worktrees\integration\apps\docs
+> vitepress build
+
+
+  vitepress 2.0.0-alpha.21  (using vite 8.4.5)
+
+- building client + server bundles...
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[32m✓[0m building client + server bundles...
+- rendering pages...
+[32m✓[0m rendering pages...
+build complete in 9.06s.
+=== [20:21:28] PASS docs-build ===
+=== [20:21:28] START docs-check-api ===
+
+> @fit-apps/docs@0.0.0 check:api F:\CodeSpace\FitUI\.worktrees\integration\apps\docs
+> node scripts/check-api.mjs
+
+
+合计：41 组件，缺页 0，差异 0 条。
+=== [20:21:28] PASS docs-check-api ===
+=== [20:21:28] START docs-check-coverage ===
+
+> @fit-apps/docs@0.0.0 check:coverage F:\CodeSpace\FitUI\.worktrees\integration\apps\docs
+> node scripts/check-coverage.mjs
+
+covered  icon
+covered  button
+covered  divider
+covered  tag
+covered  badge
+covered  avatar
+covered  progress
+covered  card
+covered  empty
+covered  skeleton
+covered  result
+covered  checkbox
+covered  radio
+covered  switch
+covered  form
+covered  input
+covered  input-number
+covered  textarea
+covered  dialog
+covered  drawer
+covered  loading
+covered  tooltip
+covered  popover
+covered  dropdown
+covered  alert
+covered  message
+covered  notification
+covered  table
+covered  pagination
+covered  menu
+covered  tabs
+covered  breadcrumb
+covered  select
+covered  code-block
+covered  config-provider
+
+合计 35 目录：covered 35 / pending 0 / missing 0
+=== [20:21:29] PASS docs-check-coverage ===
+=== [20:21:29] START e2e-b03-12-projects ===
+[WebServer] (node:64880) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:60136) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:59704) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:66444) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:42004) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:58100) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:23172) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:63832) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:28492) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] The `runner` config loader is deprecated and will be removed in Vite 9. Use `bundle` or `native` instead.
+[WebServer] (node:16188) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] docs 构建完成，用时 17.4s
+(node:17272) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+Running 84 tests using 1 worker
+
+(node:35064) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:14:1 › TimePicker：点击打开三列、选择时分秒、保持展开并回显 (3.2s)
+  ok  2 [chromium-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:64:1 › TimePicker：键盘导航（方向键/Home/End/左右列/Enter/Tab/Escape）与焦点还原 (2.0s)
+  ok  3 [chromium-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:130:1 › TimePicker：清空、步长、时间限制与 v-model:open 受控 (2.2s)
+  ok  4 [chromium-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:178:1 › TimePicker：状态类与表单校验联动 (2.6s)
+  ok  5 [chromium-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:218:1 › TimePicker：暗色主题浮层继承 data-fit-theme 与真实配色切换 (1.8s)
+  ok  6 [chromium-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:233:1 › TimePicker：浮层不超出视口、三列布局与触控尺寸 (1.2s)
+  ok  7 [chromium-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:255:1 › TimePicker：外部点击关闭与 Tab 焦点圈定 (1.3s)
+(node:13520) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  8 [chromium-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:14:1 › TimePicker：点击打开三列、选择时分秒、保持展开并回显 (2.4s)
+  ok  9 [chromium-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:64:1 › TimePicker：键盘导航（方向键/Home/End/左右列/Enter/Tab/Escape）与焦点还原 (2.1s)
+  ok 10 [chromium-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:130:1 › TimePicker：清空、步长、时间限制与 v-model:open 受控 (2.2s)
+  ok 11 [chromium-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:178:1 › TimePicker：状态类与表单校验联动 (2.7s)
+  ok 12 [chromium-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:218:1 › TimePicker：暗色主题浮层继承 data-fit-theme 与真实配色切换 (1.7s)
+  ok 13 [chromium-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:233:1 › TimePicker：浮层不超出视口、三列布局与触控尺寸 (1.2s)
+  ok 14 [chromium-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:255:1 › TimePicker：外部点击关闭与 Tab 焦点圈定 (1.3s)
+(node:71284) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 15 [chromium-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:14:1 › TimePicker：点击打开三列、选择时分秒、保持展开并回显 (2.4s)
+  ok 16 [chromium-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:64:1 › TimePicker：键盘导航（方向键/Home/End/左右列/Enter/Tab/Escape）与焦点还原 (1.9s)
+  ok 17 [chromium-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:130:1 › TimePicker：清空、步长、时间限制与 v-model:open 受控 (2.1s)
+  ok 18 [chromium-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:178:1 › TimePicker：状态类与表单校验联动 (2.4s)
+  ok 19 [chromium-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:218:1 › TimePicker：暗色主题浮层继承 data-fit-theme 与真实配色切换 (1.8s)
+  ok 20 [chromium-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:233:1 › TimePicker：浮层不超出视口、三列布局与触控尺寸 (1.2s)
+  ok 21 [chromium-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:255:1 › TimePicker：外部点击关闭与 Tab 焦点圈定 (1.3s)
+(node:53364) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 22 [chromium-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:14:1 › TimePicker：点击打开三列、选择时分秒、保持展开并回显 (2.4s)
+  ok 23 [chromium-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:64:1 › TimePicker：键盘导航（方向键/Home/End/左右列/Enter/Tab/Escape）与焦点还原 (2.0s)
+  ok 24 [chromium-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:130:1 › TimePicker：清空、步长、时间限制与 v-model:open 受控 (2.1s)
+  ok 25 [chromium-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:178:1 › TimePicker：状态类与表单校验联动 (2.5s)
+  ok 26 [chromium-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:218:1 › TimePicker：暗色主题浮层继承 data-fit-theme 与真实配色切换 (1.7s)
+  ok 27 [chromium-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:233:1 › TimePicker：浮层不超出视口、三列布局与触控尺寸 (1.1s)
+  ok 28 [chromium-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:255:1 › TimePicker：外部点击关闭与 Tab 焦点圈定 (1.2s)
+(node:57768) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 29 [firefox-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:14:1 › TimePicker：点击打开三列、选择时分秒、保持展开并回显 (8.9s)
+  ok 30 [firefox-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:64:1 › TimePicker：键盘导航（方向键/Home/End/左右列/Enter/Tab/Escape）与焦点还原 (6.4s)
+  ok 31 [firefox-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:130:1 › TimePicker：清空、步长、时间限制与 v-model:open 受控 (6.3s)
+  ok 32 [firefox-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:178:1 › TimePicker：状态类与表单校验联动 (7.3s)
+  ok 33 [firefox-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:218:1 › TimePicker：暗色主题浮层继承 data-fit-theme 与真实配色切换 (7.4s)
+  ok 34 [firefox-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:233:1 › TimePicker：浮层不超出视口、三列布局与触控尺寸 (5.5s)
+  ok 35 [firefox-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:255:1 › TimePicker：外部点击关闭与 Tab 焦点圈定 (5.5s)
+(node:67220) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 36 [firefox-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:14:1 › TimePicker：点击打开三列、选择时分秒、保持展开并回显 (4.1s)
+  ok 37 [firefox-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:64:1 › TimePicker：键盘导航（方向键/Home/End/左右列/Enter/Tab/Escape）与焦点还原 (3.0s)
+  ok 38 [firefox-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:130:1 › TimePicker：清空、步长、时间限制与 v-model:open 受控 (3.6s)
+  ok 39 [firefox-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:178:1 › TimePicker：状态类与表单校验联动 (3.5s)
+  ok 40 [firefox-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:218:1 › TimePicker：暗色主题浮层继承 data-fit-theme 与真实配色切换 (3.8s)
+  ok 41 [firefox-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:233:1 › TimePicker：浮层不超出视口、三列布局与触控尺寸 (3.0s)
+  ok 42 [firefox-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:255:1 › TimePicker：外部点击关闭与 Tab 焦点圈定 (2.9s)
+(node:61156) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 43 [firefox-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:14:1 › TimePicker：点击打开三列、选择时分秒、保持展开并回显 (3.7s)
+  ok 44 [firefox-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:64:1 › TimePicker：键盘导航（方向键/Home/End/左右列/Enter/Tab/Escape）与焦点还原 (3.0s)
+  ok 45 [firefox-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:130:1 › TimePicker：清空、步长、时间限制与 v-model:open 受控 (3.1s)
+  ok 46 [firefox-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:178:1 › TimePicker：状态类与表单校验联动 (3.3s)
+  ok 47 [firefox-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:218:1 › TimePicker：暗色主题浮层继承 data-fit-theme 与真实配色切换 (3.3s)
+  ok 48 [firefox-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:233:1 › TimePicker：浮层不超出视口、三列布局与触控尺寸 (2.8s)
+  ok 49 [firefox-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:255:1 › TimePicker：外部点击关闭与 Tab 焦点圈定 (2.8s)
+(node:62680) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 50 [firefox-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:14:1 › TimePicker：点击打开三列、选择时分秒、保持展开并回显 (3.8s)
+  ok 51 [firefox-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:64:1 › TimePicker：键盘导航（方向键/Home/End/左右列/Enter/Tab/Escape）与焦点还原 (3.5s)
+  ok 52 [firefox-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:130:1 › TimePicker：清空、步长、时间限制与 v-model:open 受控 (3.4s)
+  ok 53 [firefox-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:178:1 › TimePicker：状态类与表单校验联动 (3.5s)
+  ok 54 [firefox-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:218:1 › TimePicker：暗色主题浮层继承 data-fit-theme 与真实配色切换 (3.4s)
+  ok 55 [firefox-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:233:1 › TimePicker：浮层不超出视口、三列布局与触控尺寸 (3.0s)
+  ok 56 [firefox-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:255:1 › TimePicker：外部点击关闭与 Tab 焦点圈定 (3.2s)
+(node:67696) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 57 [webkit-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:14:1 › TimePicker：点击打开三列、选择时分秒、保持展开并回显 (2.0s)
+  ok 58 [webkit-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:64:1 › TimePicker：键盘导航（方向键/Home/End/左右列/Enter/Tab/Escape）与焦点还原 (1.5s)
+  ok 59 [webkit-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:130:1 › TimePicker：清空、步长、时间限制与 v-model:open 受控 (1.3s)
+  ok 60 [webkit-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:178:1 › TimePicker：状态类与表单校验联动 (1.7s)
+  ok 61 [webkit-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:218:1 › TimePicker：暗色主题浮层继承 data-fit-theme 与真实配色切换 (1.2s)
+  ok 62 [webkit-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:233:1 › TimePicker：浮层不超出视口、三列布局与触控尺寸 (947ms)
+  ok 63 [webkit-desktop-1440] › ..\..\tests\e2e\components\b03.spec.ts:255:1 › TimePicker：外部点击关闭与 Tab 焦点圈定 (869ms)
+(node:49692) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 64 [webkit-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:14:1 › TimePicker：点击打开三列、选择时分秒、保持展开并回显 (1.6s)
+  ok 65 [webkit-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:64:1 › TimePicker：键盘导航（方向键/Home/End/左右列/Enter/Tab/Escape）与焦点还原 (1.1s)
+  ok 66 [webkit-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:130:1 › TimePicker：清空、步长、时间限制与 v-model:open 受控 (1.3s)
+  ok 67 [webkit-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:178:1 › TimePicker：状态类与表单校验联动 (1.4s)
+  ok 68 [webkit-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:218:1 › TimePicker：暗色主题浮层继承 data-fit-theme 与真实配色切换 (1.1s)
+  ok 69 [webkit-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:233:1 › TimePicker：浮层不超出视口、三列布局与触控尺寸 (660ms)
+  ok 70 [webkit-laptop-1280] › ..\..\tests\e2e\components\b03.spec.ts:255:1 › TimePicker：外部点击关闭与 Tab 焦点圈定 (843ms)
+(node:35656) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 71 [webkit-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:14:1 › TimePicker：点击打开三列、选择时分秒、保持展开并回显 (1.4s)
+  ok 72 [webkit-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:64:1 › TimePicker：键盘导航（方向键/Home/End/左右列/Enter/Tab/Escape）与焦点还原 (1.1s)
+  ok 73 [webkit-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:130:1 › TimePicker：清空、步长、时间限制与 v-model:open 受控 (1.4s)
+  ok 74 [webkit-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:178:1 › TimePicker：状态类与表单校验联动 (1.4s)
+  ok 75 [webkit-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:218:1 › TimePicker：暗色主题浮层继承 data-fit-theme 与真实配色切换 (1.1s)
+  ok 76 [webkit-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:233:1 › TimePicker：浮层不超出视口、三列布局与触控尺寸 (867ms)
+  ok 77 [webkit-tablet-768] › ..\..\tests\e2e\components\b03.spec.ts:255:1 › TimePicker：外部点击关闭与 Tab 焦点圈定 (908ms)
+(node:57772) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 78 [webkit-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:14:1 › TimePicker：点击打开三列、选择时分秒、保持展开并回显 (1.5s)
+  ok 79 [webkit-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:64:1 › TimePicker：键盘导航（方向键/Home/End/左右列/Enter/Tab/Escape）与焦点还原 (1.4s)
+  ok 80 [webkit-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:130:1 › TimePicker：清空、步长、时间限制与 v-model:open 受控 (1.4s)
+  ok 81 [webkit-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:178:1 › TimePicker：状态类与表单校验联动 (1.8s)
+  ok 82 [webkit-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:218:1 › TimePicker：暗色主题浮层继承 data-fit-theme 与真实配色切换 (2.0s)
+  ok 83 [webkit-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:233:1 › TimePicker：浮层不超出视口、三列布局与触控尺寸 (2.6s)
+  ok 84 [webkit-mobile-390] › ..\..\tests\e2e\components\b03.spec.ts:255:1 › TimePicker：外部点击关闭与 Tab 焦点圈定 (2.9s)
+
+  84 passed (4.5m)
+=== [20:26:05] PASS e2e-b03-12-projects ===
+=== [20:26:05] START visual-b03 ===
+[WebServer] (node:67684) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:63404) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:71832) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:62488) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:39176) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:34904) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:65964) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:67220) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:57776) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] The `runner` config loader is deprecated and will be removed in Vite 9. Use `bundle` or `native` instead.
+[WebServer] (node:64028) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] 未选中 e2e 项目，跳过 docs 构建
+
+Running 4 tests using 1 worker
+
+(node:64840) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [visual-chromium] › ..\..\tests\visual\components\b03.spec.ts:11:1 › B03 状态示例亮色基准 (1.8s)
+  ok 2 [visual-chromium] › ..\..\tests\visual\components\b03.spec.ts:21:1 › B03 状态示例暗色基准 (549ms)
+  ok 3 [visual-chromium] › ..\..\tests\visual\components\b03.spec.ts:31:1 › B03 三列浮层亮色基准 (585ms)
+  ok 4 [visual-chromium] › ..\..\tests\visual\components\b03.spec.ts:42:1 › B03 三列浮层暗色基准 (524ms)
+
+  4 passed (14.7s)
+=== [20:26:22] PASS visual-b03 ===
+=== [20:26:22] START a11y-b03 ===
+[WebServer] (node:64444) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:65492) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:41520) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:62136) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:41620) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:63468) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:23880) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:42100) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:64848) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] The `runner` config loader is deprecated and will be removed in Vite 9. Use `bundle` or `native` instead.
+[WebServer] (node:56696) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] 未选中 e2e 项目，跳过 docs 构建
+
+Running 11 tests using 1 worker
+
+(node:51720) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [a11y-chromium] › ..\..\tests\accessibility\components\b03.spec.ts:17:5 › time-picker/basic light 无 serious/critical 无障碍违规 (777ms)
+  ok  2 [a11y-chromium] › ..\..\tests\accessibility\components\b03.spec.ts:17:5 › time-picker/features light 无 serious/critical 无障碍违规 (565ms)
+  ok  3 [a11y-chromium] › ..\..\tests\accessibility\components\b03.spec.ts:17:5 › time-picker/states light 无 serious/critical 无障碍违规 (732ms)
+  ok  4 [a11y-chromium] › ..\..\tests\accessibility\components\b03.spec.ts:17:5 › time-picker/basic dark 无 serious/critical 无障碍违规 (481ms)
+  ok  5 [a11y-chromium] › ..\..\tests\accessibility\components\b03.spec.ts:17:5 › time-picker/features dark 无 serious/critical 无障碍违规 (494ms)
+  ok  6 [a11y-chromium] › ..\..\tests\accessibility\components\b03.spec.ts:17:5 › time-picker/states dark 无 serious/critical 无障碍违规 (647ms)
+  ok  7 [a11y-chromium] › ..\..\tests\accessibility\components\b03.spec.ts:27:5 › 动态交互态 › TimePicker 三列浮层展开态 light 无障碍违规为零 (847ms)
+  ok  8 [a11y-chromium] › ..\..\tests\accessibility\components\b03.spec.ts:35:5 › 动态交互态 › TimePicker 步长浮层展开态 light 无障碍违规为零 (1.2s)
+  ok  9 [a11y-chromium] › ..\..\tests\accessibility\components\b03.spec.ts:27:5 › 动态交互态 › TimePicker 三列浮层展开态 dark 无障碍违规为零 (1.7s)
+  ok 10 [a11y-chromium] › ..\..\tests\accessibility\components\b03.spec.ts:35:5 › 动态交互态 › TimePicker 步长浮层展开态 dark 无障碍违规为零 (2.0s)
+  ok 11 [a11y-chromium] › ..\..\tests\accessibility\components\b03.spec.ts:44:3 › 动态交互态 › TimePicker 表单错误态无障碍违规为零 (2.5s)
+
+  11 passed (22.0s)
+=== [20:26:45] PASS a11y-b03 ===
+=== [20:26:45] DONE FAIL=1 ===
+=== [20:32:21] RERUN test-coverage after timeout flake (api-freeze CLI temp-copy test 5.5s > 5s default) HEAD=85c6b95261ba945cb9794b3635befab7ee426e8d ===
+
+> fitui@ test:coverage F:\CodeSpace\FitUI\.worktrees\integration
+> vitest run --coverage && node scripts/coverage-tools.mjs
+
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/integration
+      Coverage enabled with v8
+
+ ✓ |docs-bridge| .vitepress/theme/__tests__/demo-bridge.test.ts (17 tests) 43ms
+ ❯ |unit| tests/unit/scripts/api-freeze.test.ts (16 tests | 1 failed) 13286ms
+     ✓ 当前源码生成的快照与已提交基线完全一致（无变化通过）  672ms
+     ✓ 覆盖 manifest 全部组件目录与公开组件名，包级导出与 package.json 一致 115ms
+     ✓ 组件成员与源码一致（props 类型/必填/默认值、events 载荷、slots、exposes） 7ms
+     ✓ 冻结清单稳定排序、无时间戳、无本机绝对路径、UTF-8/LF 132ms
+     ✓ 仅版本号变化不触发失败（R09 升版本兼容） 12ms
+     ✓ 新增 prop 被检出 13ms
+     ✓ 删除 prop / 删除 event 被检出 11ms
+     ✓ prop 类型 / 必填 / 默认值变化被检出 11ms
+     ✓ event 载荷变化 / slot 变化 / expose 变化被检出 13ms
+     ✓ 组件新增 / 删除 / 改名被检出（同子路径改名显式标注） 30ms
+     ✓ 包级导出 / 公开类型 / 类型定义 / 公开值导出变化被检出 11ms
+     ✓ 仓库当前源码通过 CLI 退出 0；--help 正常  771ms
+     × 临时副本修改默认值：快照检出 prop-default 且 CLI 非零退出 7071ms
+     ✓ 临时副本修改 prop 类型 / 新增 prop / 删除 event 均被检出  1346ms
+     ✓ 临时副本 --write 重建基线后对比通过，且不修改仓库基线  1307ms
+     ✓ 基线缺失时 CLI 非零退出并提示使用 --write 168ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-virtual.test.ts (14 tests) 7771ms
+     ✓ 仅渲染可视区 + overscan，滚动更新窗口与上下占位高度  789ms
+     ✓ 默认 optionHeight=32；自定义 optionHeight 生效  1037ms
+     ✓ 非法 optionHeight 开发期告警并回退默认 32px  899ms
+     ✓ 键盘导航跨全量选项并滚动活动项可见  739ms
+     ✓ 打开时定位到已选项并滚动可见  578ms
+     ✓ 与 filterable 组合：过滤后仅渲染命中项并重置滚动  1030ms
+     ✓ 与 multiple 组合：选择/取消选中正常  616ms
+     ✓ 与 remote 组合：远程结果替换后重新计算窗口  449ms
+     ✓ remote + virtual：输入变化重置 active 并滚动回顶部  537ms
+     ✓ ARIA：虚拟模式标注 aria-setsize / aria-posinset  482ms
+     ✓ 鼠标悬停更新 active 并点击选中  474ms
+ ✓ |unit| packages/ui/src/time-picker/__tests__/time-picker.test.ts (58 tests) 7081ms
+     ✓ 默认渲染：根节点 + md 尺寸 + 占位 + dialog/三列 listbox 语义 + 浮层默认隐藏  339ms
+     ✓ 全部时间禁用：活动项回退基准时间，Enter/点击不生效  1053ms
+     ✓ 空值基准时间：当前时间被禁用时向后/向前搜索可用时间  498ms
+     ✓ Form 集成：必填校验、自定义校验、清空重校验、重置与禁用传导  380ms
+ ✓ |unit| packages/ui/src/date-range-picker/__tests__/date-range-picker.test.ts (66 tests) 7518ms
+     ✓ 默认渲染：根节点 + md 尺寸 + 占位 + dialog/双 grid 语义 + 浮层默认隐藏  327ms
+     ✓ 非法 modelValue 一律按空值展示（结束早于开始/非法日期/结构错误）  502ms
+     ✓ Form 集成：必填校验、自定义校验、清空重校验、重置与禁用传导  419ms
+ ✓ |unit| packages/ui/src/table/__tests__/table-virtual-config.test.ts (17 tests) 2897ms
+     ✓ 仅渲染可视区 + overscan，滚动更新渲染窗口与上下占位高度  391ms
+     ✓ height 为 NaN 或 0px 时视为缺少滚动容器并回退普通渲染  378ms
+     ✓ spanMethod 与不定高展开行回退普通渲染并告警；无展开行时虚拟滚动仍生效  745ms
+ ✓ |unit| packages/ui/src/date-picker/__tests__/date-picker.test.ts (56 tests) 4352ms
+     ✓ Form 集成：必填校验、自定义校验、清空重校验、重置与禁用传导  388ms
+ ✓ |unit| packages/ai/src/thinking/__tests__/thinking.test.ts (10 tests) 446ms
+(node:31308) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ |unit| tests/unit/ci/ci-changes.test.ts (9 tests) 2422ms
+     ✓ 在真实 git 仓库中按 --base/--head 计算变更；零 SHA 回退 full  2055ms
+ ✓ |unit| tests/unit/ci/ci-job-status.test.ts (3 tests) 174ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/incremental-fuzz.test.ts (3 tests) 1864ms
+     ✓ 随机片段组合与随机编辑序列逐步等价（多随机种子）  1515ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-nested-array.test.ts (9 tests) 1762ms
+     ✓ 嵌套路径读写与校验：validateField 与 validate 均按路径解析  444ms
+     ✓ 数组整体规则（type array / min / max / len）与子项规则并存  357ms
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T01 mount default：fit-table 根节点与默认 md 尺寸
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T02 render data：按数据渲染行
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T03 render columns：表头单元格数量与文案
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T04 size classes：sm/lg 尺寸类（旧 small/large 改名）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T05 stripe mode：is-striped 根类（条纹由 CSS nth-child 驱动，视觉基准覆盖）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T06 border mode：is-bordered 根类
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T07 fit mode：is-fit 根类（table-layout: fixed 由 CSS 驱动）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T08 highlight current row：点击行加 is-current，未开启时不加
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T08 highlight current row：点击行加 is-current，未开启时不加
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T09 sortable column：点击 th 整格 asc → desc → 取消循环，取消不 emit sort（旧契约）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T09 sortable column：点击 th 整格 asc → desc → 取消循环，取消不 emit sort（旧契约）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 排序触发：th 整格与内部按钮均可触发，单次点击 header-click/sort 各一次（不双发）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T10 cell align：left/center/right 对齐类
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T13 hide header：showHeader=false 不渲染表头
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T14 maxHeight/height：归一 px 落到根样式
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T16 row dblclick：row-dblclick(row, index)
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T17 cell click：cell-click(row, column, value, event)
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T18 header click：header-click(column, event)
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T19 cell slot → default 插槽（破坏性改名）：作用域 { row, column, index }
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T20 header slot：作用域 { column, index }
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > spanMethod：rowspan/colspan 合并，0 跨单元格隐藏，每单元格只求值一次（按行缓存）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > summary：tfoot 合计行，首列 sumText，其余按 summaryMethod 列索引取值
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > summary 插槽与自定义 sumText
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > index 序号列：默认 1 起、数字偏移、函数自定义
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > index 列可经 default 插槽覆盖（恢复旧 cell 插槽契约），fallback 仍为序号
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > defaultSort：初始排序生效，prop 变化同步应用
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 排序比较：数字数值比较，非数字按字符串比较
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 排序比较：数字数值比较，非数字按字符串比较
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > loading：FitLoading 覆盖容器形态与 aria-busy，loadingText 透传
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > rowClassName / rowStyle：字符串与函数、对象与函数
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > row-contextmenu：右键单元格发出 (row, column, event)
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 浅响应式纪律：行对象不被深层 reactive 转换，事件载荷为原始引用
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 列宽：width/minWidth 归一 px 落到 colgroup，auto 布局 th min-width 兜底
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 暗色主题容器下正常渲染
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+ ✓ |unit| packages/ui/src/table/__tests__/table.test.ts (44 tests) 1595ms
+stderr | packages/ui/src/table/__tests__/table-state.test.ts > FitTable 数据响应式与排序契约（4.3 / 4.4） > defaultSort 置空清除排序；spanMethod 返回 undefined 默认 1×1
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+ ✓ |unit| packages/ui/src/table/__tests__/table-state.test.ts (32 tests) 1632ms
+ ✓ |unit| packages/ui/src/select/__tests__/select.test.ts (48 tests) 1475ms
+ ✓ |unit| tests/unit/scripts/coverage-tools.test.ts (11 tests) 1407ms
+     ✓ 达到阈值退出 0 并输出报告；低于阈值退出 1  311ms
+     ✓ 自定义阈值与 include 前缀生效；无匹配记录退出 1  301ms
+     ✓ lcov 缺失、非法阈值、未知参数与 --help 的退出码  749ms
+ ✓ |unit| packages/ui/src/locale/__tests__/components.test.ts (24 tests) 1486ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/markdown.test.ts (14 tests) 1376ms
+     ✓ 代码块：受支持语言异步高亮（js 别名），token 语义类出现且空行占位  578ms
+ ✓ |unit| packages/ui/src/upload/__tests__/upload.test.ts (52 tests) 1298ms
+ ✓ |unit| packages/ui/src/form/__tests__/form.test.ts (14 tests) 1229ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-dependencies.test.ts (7 tests) 1225ms
+     ✓ 多个依赖字段任一变化均触发；嵌套依赖路径同样生效  327ms
+ ✓ |unit| packages/ui/src/table/__tests__/table-tree-expand.test.ts (17 tests) 1128ms
+     ✓ 展开/收起、子节点缩进与 expand-change；默认仅显示顶层行  329ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-async.test.ts (12 tests) 1163ms
+ ✓ |unit| packages/ai/src/bubble-list/__tests__/bubble-list-batch.test.ts (20 tests) 1032ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-dynamic-rules.test.ts (5 tests) 1034ms
+     ✓ rules 函数按当前 model 求值：条件规则生效与 required 推导同步  479ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-field-ops.test.ts (7 tests) 1017ms
+     ✓ validateField 支持单字段、数组与归一化路径；失败不自动滚动聚焦  366ms
+ ✓ |unit| packages/ui/src/menu/__tests__/menu.test.ts (33 tests) 1077ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts (18 tests) 878ms
+ ✓ |unit| packages/ui/src/table/__tests__/table-fixed-resize.test.ts (16 tests) 821ms
+ ✓ |unit| packages/ui/src/code-block/__tests__/code-block.test.ts (30 tests) 853ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-readonly.test.ts (3 tests) 790ms
+     ✓ 默认非只读：Form 无 is-readonly，FormItem 上下文 readonly=false  525ms
+ ✓ |unit| tests/unit/admin-example/mock-api.test.ts (15 tests) 833ms
+ ✓ |unit| packages/ui/src/dialog/__tests__/dialog.test.ts (22 tests) 795ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-overlay.test.ts (3 tests) 808ms
+     ✓ Dialog：校验失败滚动聚焦首个错误字段，成功后关闭并重置，重新打开恢复初始值  498ms
+ ✓ |unit| packages/ui/src/table/__tests__/table-sort-selection.test.ts (14 tests) 849ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-remote.test.ts (16 tests) 725ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-async-race.test.ts (5 tests) 732ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/markdown-async.test.ts (5 tests) 721ms
+ ✓ |unit| packages/ui/src/tabs/__tests__/tabs.test.ts (25 tests) 637ms
+ ✓ |unit| packages/ai/src/chat/__tests__/full-chat.test.ts (6 tests) 624ms
+     ✓ 发送 → pending → streaming 增量 → completed，输入清空  378ms
+ ✓ |unit| packages/ui/src/drawer/__tests__/drawer.test.ts (21 tests) 670ms
+stderr | packages/ui/src/dropdown/__tests__/dropdown.test.ts > FitDropdown > Menu/Item 脱离 FitDropdown 使用时抛错
+[Vue warn]: Unhandled error during execution of setup function 
+  at <DropdownMenu > 
+  at <App >
+[Vue warn]: Unhandled error during execution of setup function 
+  at <DropdownItem disabled=false divided=false command=undefined > 
+  at <App >
+
+ ✓ |unit| packages/ui/src/dropdown/__tests__/dropdown.test.ts (20 tests) 651ms
+ ✓ |unit| tests/unit/ci/ci-workflows.test.ts (10 tests) 874ms
+     ✓ verify / verify-release / ci 流程保留 --steps 校验（未知步骤非零退出）  507ms
+ ✓ |unit| packages/ui/src/input/__tests__/input.test.ts (30 tests) 560ms
+ ✓ |unit| packages/ui/src/overlay/__tests__/overlay-nesting.test.ts (5 tests) 558ms
+     ✓ 六类浮层同时打开：ESC 按打开顺序逆序逐层关闭  387ms
+ ✓ |unit| packages/ai/src/bubble-list/__tests__/bubble-list-history.test.ts (12 tests) 542ms
+ ✓ |unit| packages/ui/src/popover/__tests__/popover.test.ts (18 tests) 535ms
+ ✓ |unit| packages/ui/src/pagination/__tests__/pagination.test.ts (28 tests) 531ms
+ ✓ |unit| tests/unit/docs-api-check/migration-audit.test.ts (7 tests) 101ms
+ ✓ |unit| packages/ui/src/input-number/__tests__/input-number.test.ts (33 tests) 524ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/markdown-perf.test.ts (8 tests) 471ms
+ ✓ |unit| packages/ui/src/tooltip/__tests__/tooltip.test.ts (16 tests) 482ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-item.test.ts (15 tests) 483ms
+ ✓ |unit| packages/ai/src/locale/__tests__/components.test.ts (8 tests) 509ms
+ ✓ |unit| tests/unit/ci/ci-playwright.test.ts (5 tests) 501ms
+     ✓ CLI --check 与 --dry-run 可本地执行且不下载浏览器  463ms
+ ✓ |unit| packages/ai/src/conversations/__tests__/conversations.test.ts (11 tests) 484ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-perf-regression.test.ts (6 tests) 476ms
+     ✓ validate 失败后不立即滚动，下一个宏任务滚动到首个错误字段并聚焦  304ms
+ ✓ |unit| packages/ai/src/sender/__tests__/sender.test.ts (22 tests) 487ms
+ ✓ |unit| apps/ai-workspace-example/src/__tests__/app-source.test.ts (10 tests) 84ms
+stderr | packages/ui/src/grid/__tests__/grid.test.ts > FitGrid 基础渲染与属性 > cols 数值：类切换、取整与钳制、非法值回退
+[Vue warn]: Invalid prop: type check failed for prop "cols". Expected Number | Object, got String with value "4". 
+  at <Grid cols="4" gap="md" rowGap=undefined  ... > 
+  at <App >
+
+stderr | packages/ui/src/grid/__tests__/grid.test.ts > FitGridItem 基础渲染与属性 > span 数值：类切换、取整与钳制、非法值回退
+[Vue warn]: Invalid prop: type check failed for prop "span". Expected Number | Object, got String with value "6". 
+  at <GridItem span="6" offset=0 > 
+  at <App >
+
+stderr | packages/ui/src/grid/__tests__/grid.test.ts > FitGridItem 基础渲染与属性 > offset 数值：类切换、钳制与非法值回退
+[Vue warn]: Invalid prop: type check failed for prop "offset". Expected Number | Object, got String with value "2". 
+  at <GridItem span=1 offset="2" > 
+  at <App >
+
+ ✓ |unit| packages/ui/src/grid/__tests__/grid.test.ts (23 tests) 502ms
+ ✓ |unit| packages/ui/src/textarea/__tests__/textarea.test.ts (22 tests) 412ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-readonly.test.ts (7 tests) 414ms
+ ✓ |unit| packages/ai/src/chat/__tests__/chat.test.ts (8 tests) 421ms
+ ✓ |unit| packages/ui/src/notification/__tests__/notification.test.ts ✓ |docs-bridge| ✓ |unit| packages/ui/src/checkbox/__tests__/checkbox.test.ts  ✓ |unit| tests/unit/scripts/api-freeze.test.ts (16 tests) 9460ms
+     ✓ 当前源码生成的快照与已提交基线完全一致（无变化通过）  713ms
+     ✓ 仓库当前源码通过 CLI 退出 0；--help 正常  758ms
+     ✓ 临时副本修改默认值：快照检出 prop-default 且 CLI 非零退出  3378ms
+     ✓ 临时副本修改 prop 类型 / 新增 prop / 删除 event 均被检出  1259ms
+     ✓ 临时副本 --write 重建� ✓ |unit| packages/ui/src/space/__tests__/space.test.t ✓ |unit| packages/ui/src/select/__tests__/select-virtual.test.ts (14 tests) 7475ms
+     ✓ 仅 ✓ |unit| packages/ai/src/actions/__tests__/actions.test.ts (17 tests) 389ms
+ ✓ |unit| packages/ui/src/overlay/__tests__/overlay.test.ts (7 tests) 436ms
+ ✓ |unit| packages/ai/src/tool-call/__tests__/tool-call.test.ts (10 tests) 384ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-perf-regression.test.ts (3 tests) 348ms
+ ✓ |unit| packages/ai/src/bubble-list/__tests__/bubble-list.test.ts (11 tests) 346ms
+ ✓ |unit| packages/ai/src/attachments/__tests__/attachments.test.ts (12 tests) 348ms
+ ✓ |unit| packages/ui/src/popover/__tests__/use-outside-close.test.ts (6 tests) 326ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/shiki-fallback.test.ts (2 tests) 326ms
+ ✓ |unit| tests/unit/ci/ci-flows.test.ts (7 tests) 323ms
+ ✓ |unit| packages/ai/src/sources/__tests__/sources.test.ts (11 tests) 321ms
+ ✓ |unit| tests/unit/config-provider/config-provider.test.ts (22 tests) 307ms
+ ✓ |unit| tests/unit/i18n/ai-core-interop.test.ts (4 tests) 289ms
+ ✓ |unit| packages/ui/src/progress/__tests__/progress.test.ts (17 tests) 297ms
+ ✓ |unit| packages/ui/src/switch/__tests__/switch.test.ts (16 tests) 320ms
+ ✓ |unit| packages/ui/src/dialog/__tests__/use-overlay.test.ts (8 tests) 184ms
+ ✓ |unit| packages/ai/src/prompts/__tests__/prompts.test.ts (9 tests) 291ms
+ ✓ |unit| packages/ui/src/tag/__tests__/tag.test.ts (18 tests) 250ms
+ ✓ |unit| packages/ui/src/button/__tests__/button.test.ts (14 tests) 286ms
+ ✓ |unit| packages/ui/src/table/__tests__/table-perf-regression.test.ts (4 tests) 264ms
+ ✓ |unit| packages/ai/src/bubble/__tests__/bubble.test.ts (11 tests) 235ms
+ ✓ |unit| packages/ui/src/skeleton/__tests__/skeleton.test.ts (14 tests) 228ms
+ ✓ |unit| packages/ui/src/avatar/__tests__/avatar.test.ts (15 tests) 224ms
+ ✓ |unit| packages/ui/src/loading/__tests__/directive.test.ts (6 tests) 215ms
+ ✓ |unit| packages/ui/src/loading/__tests__/loading.test.ts (8 tests) 221ms
+ ✓ |unit| packages/ai/src/suggestion/__tests__/suggestion.test.ts (6 tests) 188ms
+ ✓ |unit| packages/ui/src/alert/__tests__/alert.test.ts (10 tests) 183ms
+ ✓ |unit| packages/ui/src/card/__tests__/card.test.ts (12 tests) 171ms
+ ✓ |unit| packages/ui/src/empty/__tests__/empty.test.ts (10 tests) 179ms
+ ✓ |unit| packages/ui/src/icon/__tests__/icon.test.ts (16 tests) 171ms
+ ✓ |unit| apps/ai-workspace-example/src/__tests__/workspace-store.test.ts (32 tests) 171ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/incremental.test.ts (24 tests) 175ms
+ ✓ |unit| packages/ui/src/result/__tests__/result.test.ts (13 tests) 239ms
+ ✓ |unit| apps/migration-example/src/__tests__/app-source.test.ts (10 tests) 91ms
+ ✓ |unit| packages/ui/src/locale/__tests__/provider.test.ts (5 tests) 156ms
+ ✓ |unit| packages/ui/src/badge/__tests__/badge.test.ts (11 tests) 156ms
+ ✓ |unit| tests/unit/testing-host/mount.test.ts (8 tests) 153ms
+ ✓ |unit| packages/ai/src/welcome/__tests__/welcome.test.ts (4 tests) 153ms
+ ✓ |unit| packages/ai/src/locale/__tests__/provider.test.ts (5 tests) 133ms
+ ✓ |unit| tests/unit/admin-example/store.test.ts (16 tests) 130ms
+ ✓ |unit| tests/unit/testing-host/events.test.ts (7 tests) 139ms
+ ✓ |unit| tests/unit/vite-plugin/vapor-plugin.test.ts (52 tests) 124ms
+ ✓ |unit| tests/unit/theme/tokens.test.ts (12 tests) 39ms
+ ✓ |unit| packages/ui/src/divider/__tests__/divider.test.ts (5 tests) 127ms
+ ✓ |unit| tests/unit/docs-api-check/check-api.test.ts (40 tests) 42ms
+ ✓ |unit| packages/ui/src/locale/__tests__/messages.test.ts (6 tests) 59ms
+ ✓ |unit| tests/unit/ci/ci-runner.test.ts (6 tests) 71ms
+ ✓ |unit| apps/ai-workspace-example/src/__tests__/mock-stream.test.ts (9 tests) 54ms
+ ✓ |unit| apps/migration-example/src/__tests__/store.test.ts (13 tests) 61ms
+ ✓ |unit| tests/unit/vapor-probe.test.ts (4 tests) 112ms
+ ✓ |unit| tests/unit/admin-example/app-source.test.ts (8 tests) 61ms
+ ✓ |unit| tests/unit/theme/semantic-tokens.test.ts (10 tests) 45ms
+ ✓ |unit| tests/unit/ai-mock/ai-mock.test.ts (8 tests) 42ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/parse.test.ts (14 tests) 49ms
+ ✓ |unit| packages/ai/src/locale/__tests__/messages.test.ts (6 tests) 50ms
+ ✓ |unit| apps/migration-example/src/__tests__/mock-api.test.ts (9 tests) 48ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/scheduler.test.ts (9 tests) 34ms
+ ✓ |unit| tests/unit/theme/state-matrix.test.ts (9 tests) 68ms
+ ✓ |unit| apps/migration-example/src/__tests__/profile.test.ts (13 tests) 32ms
+ ✓ |unit| tests/unit/theme/use-theme.test.ts (14 tests) 58ms
+ ✓ |unit| packages/ui/src/time/__tests__/time.test.ts (16 tests) 35ms
+ ✓ |unit| packages/ui/src/date/__tests__/date.test.ts (20 tests) 34ms
+ ✓ |unit| packages/ui/src/form/__tests__/validate.test.ts (19 tests) 37ms
+ ✓ |unit| apps/migration-example/src/__tests__/migration-comparison.test.ts (11 tests) 30ms
+ ✓ |unit| apps/ai-workspace-example/src/__tests__/builders.test.ts (12 tests) 40ms
+stderr | packages/ui/src/form/__tests__/form-path.test.ts > parseFormPath：嵌套与数组路径归一化 > canonicalFormPath 输出点分规范形式
+[FitForm] 非法字段路径 "__proto__.x"：禁止访问原型相关路径段（__proto__/constructor/prototype），已忽略。
+
+ ✓ |unit| packages/ui/src/form/__tests__/form-path.test.ts (12 tests) 31ms
+ ✓ |unit| tests/unit/theme-editor.test.ts (19 tests) 29ms
+ ✓ |unit| packages/ui/src/message/__tests__/queue.test.ts (9 tests) 28ms
+ ✓ |unit| tests/unit/theme/init-script.test.ts (7 tests) 23ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/link-target.test.ts (3 tests) 35ms
+ ✓ |unit| tests/unit/theme/color.test.ts (10 tests) 25ms
+ ✓ |unit| packages/ui/src/notification/__tests__/queue.test.ts (7 tests) 29ms
+ ✓ |unit| tests/unit/theme/component-states.test.ts (17 tests) 91ms
+ ✓ |unit| packages/icons/src/__tests__/icons.test.ts (4 tests) 25ms
+ ✓ |unit| tests/unit/theme-editor-states.test.ts (4 tests) 20ms
+ ✓ |unit| packages/ui/src/result/__tests__/icons.test.ts (4 tests) 15ms
+ ✓ |unit| packages/ai/src/sources/__tests__/safe-url.test.ts (2 tests) 14ms
+ ✓ |unit| apps/migration-example/src/__tests__/theme.test.ts (6 tests) 13ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/cache.test.ts (5 tests) 15ms
+ ✓ |unit| tests/unit/table-types.test.ts (1 test) 13ms
+ ✓ |unit| tests/unit/theme/types.test.ts (4 tests) 11ms
+ ✓ |unit| packages/shared/src/__tests__/demo-protocol.test.ts (20 tests) 21ms
+ ✓ |unit| packages/ui/src/overlay/__tests__/position.test.ts (7 tests) 20ms
+ ✓ |unit| tests/unit/testing-host/contrast.test.ts (4 tests) 17ms
+ ✓ |unit| tests/unit/docs-api-check/check-coverage.test.ts (5 tests) 16ms
+ ✓ |unit| packages/ai/src/attachments/__tests__/utils.test.ts (7 tests) 17ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/unit/scripts/api-freeze.test.ts > CLI 与临时源码副本真实差异 > 临时副本修改默认值：快照检出 prop-default 且 CLI 非零退出
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/unit/scripts/api-freeze.test.ts:455:3
+    453|   })
+    454|
+    455|   it('临时副本修改默认值：快照检出 prop-default 且 CLI 非零退出', () => {
+       |   ^
+    456|     withTempMutation(
+    457|       'packages/ui/src/button/button.vue',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 154 passed (155)
+      Tests  1 failed | 2188 passed (2189)
+   Start at  20:32:26
+   Duration  338.82s (transform 18.96s, setup 0ms, import 70.06s, tests 104.54s, environment 385.33s)
+
+ ELIFECYCLE  Command failed with exit code 1.
+ble/__tests__/table.test.ts > FitTable > 迁移 T16 row dblclick：row-dblclick(row, index)
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T17 cell click：cell-click(row, column, value, event)
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T18 header click：header-click(column, event)
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T19 cell slot → default 插槽（破坏性改名）：作用域 { row, column, index }
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T20 header slot：作用域 { column, index }
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > spanMethod：rowspan/colspan 合并，0 跨单元格隐藏，每单元格只求值一次（按行缓存）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > summary：tfoot 合计行，首列 sumText，其余按 summaryMethod 列索引取值
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > summary 插槽与自定义 sumText
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > index 序号列：默认 1 起、数字偏移、函数自定义
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > index 列可经 default 插槽覆盖（恢复旧 cell 插槽契约），fallback 仍为序号
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > defaultSort：初始排序生效，prop 变化同步应用
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 排序比较：数字数值比较，非数字按字符串比较
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 排序比较：数字数值比较，非数字按字符串比较
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > loading：FitLoading 覆盖容器形态与 aria-busy，loadingText 透传
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > rowClassName / rowStyle：字符串与函数、对象与函数
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > row-contextmenu：右键单元格发出 (row, column, event)
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 浅响应式纪律：行对象不被深层 reactive 转换，事件载荷为原始引用
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 列宽：width/minWidth 归一 px 落到 colgroup，auto 布局 th min-width 兜底
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 暗色主题容器下正常渲染
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+ ✓ |unit| packages/ui/src/table/__tests__/table.test.ts (44 tests) 1425ms
+stderr | packages/ui/src/table/__tests__/table-state.test.ts > FitTable 数据响应式与排序契约（4.3 / 4.4） > defaultSort 置空清除排序；spanMethod 返回 undefined 默认 1×1
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+ ✓ |unit| packages/ui/src/table/__tests__/table-state.test.ts (32 tests) 1515ms
+ ✓ |unit| packages/ui/src/select/__tests__/select.test.ts (48 tests) 1371ms
+ ✓ |unit| packages/ui/src/locale/__tests__/components.test.ts (24 tests) 1359ms
+ ✓ |unit| tests/unit/scripts/coverage-tools.test.ts (11 tests) 1355ms
+     ✓ 达到阈值退出 0 并输出报告；低于阈值退出 1  303ms
+     ✓ lcov 缺失、非法阈值、未知参数与 --help 的退出码  726ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/markdown.test.ts (14 tests) 1383ms
+     ✓ 代码块：受支持语言异步高亮（js 别名），token 语义类出现且空行占位  586ms
+ ✓ |unit| packages/ui/src/upload/__tests__/upload.test.ts (52 tests) 1271ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-dependencies.test.ts (7 tests) 1219ms
+     ✓ 多个依赖字段任一变化均触发；嵌套依赖路径同样生效  326ms
+ ✓ |unit| packages/ui/src/form/__tests__/form.test.ts (14 tests) 1239ms
+ ✓ |unit| packages/ui/src/table/__tests__/table-tree-expand.test.ts (17 tests) 1073ms
+     ✓ 展开/收起、子节点缩进与 expand-change；默认仅显示顶层行  331ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-async.test.ts (12 tests) 1129ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-dynamic-rules.test.ts (5 tests) 1044ms
+     ✓ rules 函数按当前 model 求值：条件规则生效与 required 推导同步  473ms
+ ✓ |unit| packages/ai/src/bubble-list/__tests__/bubble-list-batch.test.ts (20 tests) 1005ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-field-ops.test.ts (7 tests) 988ms
+     ✓ validateField 支持单字段、数组与归一化路径；失败不自动滚动聚焦  364ms
+ ✓ |unit| packages/ui/src/menu/__tests__/menu.test.ts (33 tests) 992ms
+ ✓ |unit| packages/ui/src/table/__tests__/table-fixed-resize.test.ts (16 tests) 765ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts (18 tests) 852ms
+ ✓ |unit| packages/ui/src/code-block/__tests__/code-block.test.ts (30 tests) 849ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-readonly.test.ts (3 tests) 829ms
+     ✓ 默认非只读：Form 无 is-readonly，FormItem 上下文 readonly=false  541ms
+ ✓ |unit| tests/unit/admin-example/mock-api.test.ts (15 tests) 833ms
+ ✓ |unit| packages/ui/src/dialog/__tests__/dialog.test.ts (22 tests) 847ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-overlay.test.ts (3 tests) 776ms
+     ✓ Dialog：校验失败滚动聚焦首个错误字段，成功后关闭并重置，重新打开恢复初始值  483ms
+ ✓ |unit| packages/ui/src/table/__tests__/table-sort-selection.test.ts (14 tests) 844ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-remote.test.ts (16 tests) 696ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-async-race.test.ts (5 tests) 712ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/markdown-async.test.ts (5 tests) 729ms
+ ✓ |unit| packages/ui/src/tabs/__tests__/tabs.test.ts (25 tests) 646ms
+ ✓ |unit| packages/ai/src/chat/__tests__/full-chat.test.ts (6 tests) 599ms
+     ✓ 发送 → pending → streaming 增量 → completed，输入清空  350ms
+ ✓ |unit| packages/ui/src/drawer/__tests__/drawer.test.ts (21 tests) 680ms
+stderr | packages/ui/src/dropdown/__tests__/dropdown.test.ts > FitDropdown > Menu/Item 脱离 FitDropdown 使用时抛错
+[Vue warn]: Unhandled error during execution of setup function 
+  at <DropdownMenu > 
+  at <App >
+[Vue warn]: Unhandled error during execution of setup function 
+  at <DropdownItem disabled=false divided=false command=undefined > 
+  at <App >
+
+ ✓ |unit| packages/ui/src/dropdown/__tests__/dropdown.test.ts (20 tests) 637ms
+ ✓ |unit| tests/unit/ci/ci-workflows.test.ts (10 tests) 661ms
+     ✓ verify / verify-release / ci 流程保留 --steps 校验（未知步骤非零退出）  432ms
+ ✓ |unit| packages/ui/src/input/__tests__/input.test.ts (30 tests) 582ms
+ ✓ |unit| packages/ui/src/overlay/__tests__/overlay-nesting.test.ts (5 tests) 555ms
+     ✓ 六类浮层同时打开：ESC 按打开顺序逆序逐层关闭  392ms
+ ✓ |unit| packages/ai/src/bubble-list/__tests__/bubble-list-history.test.ts (12 tests) 552ms
+ ✓ |unit| packages/ui/src/popover/__tests__/popover.test.ts (18 tests) 534ms
+ ✓ |unit| packages/ui/src/pagination/__tests__/pagination.test.ts (28 tests) 476ms
+ ✓ |unit| packages/ui/src/input-number/__tests__/input-number.test.ts (33 tests) 499ms
+ ✓ |unit| tests/unit/docs-api-check/migration-audit.test.ts (7 tests) 102ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/markdown-perf.test.ts (8 tests) 474ms
+ ✓ |unit| packages/ui/src/tooltip/__tests__/tooltip.test.ts (16 tests) 483ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-item.test.ts (15 tests) 452ms
+ ✓ |unit| packages/ai/src/locale/__tests__/components.test.ts (8 tests) 495ms
+ ✓ |unit| packages/ai/src/conversations/__tests__/conversations.test.ts (11 tests) 481ms
+ ✓ |unit| tests/unit/ci/ci-playwright.test.ts (5 tests) 488ms
+     ✓ CLI --check 与 --dry-run 可本地执行且不下载浏览器  452ms
+ ✓ |unit| packages/ai/src/sender/__tests__/sender.test.ts (22 tests) 452ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-perf-regression.test.ts (6 tests) 452ms
+ ✓ |unit| apps/ai-workspace-example/src/__tests__/app-source.test.ts (10 tests) 86ms
+stderr | packages/ui/src/grid/__tests__/grid.test.ts > FitGrid 基础渲染与属性 > cols 数值：类切换、取整与钳制、非法值回退
+[Vue warn]: Invalid prop: type check failed for prop "cols". Expected Number | Object, got String with value "4". 
+  at <Grid cols="4" gap="md" rowGap=undefined  ... > 
+  at <App >
+
+stderr | packages/ui/src/grid/__tests__/grid.test.ts > FitGridItem 基础渲染与属性 > span 数值：类切换、取整与钳制、非法值回退
+[Vue warn]: Invalid prop: type check failed for prop "span". Expected Number | Object, got String with value "6". 
+  at <GridItem span="6" offset=0 > 
+  at <App >
+
+stderr | packages/ui/src/grid/__tests__/grid.test.ts > FitGridItem 基础渲染与属性 > offset 数值：类切换、钳制与非法值回退
+[Vue warn]: Invalid prop: type check failed for prop "offset". Expected Number | Object, got String with value "2". 
+  at <GridItem span=1 offset="2" > 
+  at <App >
+
+ ✓ |unit| packages/ui/src/textarea/__tests__/textarea.test.ts (22 tests) 430ms
+ ✓ |unit| packages/ui/src/grid/__tests__/grid.test.ts (23 tests) 463ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-readonly.test.ts (7 tests) 438ms
+ ✓ |unit| packages/ai/src/chat/__tests__/chat.test.ts (8 tests) 399ms
+ ✓ |unit| packages/ui/src/notification/__tests__/notification.test.ts (13 tests) 443ms
+ ✓ |unit| packages/ui/src/checkbox/__tests__/checkbox.test.ts (26 tests) 419ms
+ ✓ |unit| packages/ui/src/skeleton/__tests__/skeleton-item.test.ts (6 tests) 384ms
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+ ✓ |unit| packages/ui/src/breadcrumb/__tests__/breadcrumb.test.ts (24 tests) 393ms
+ ✓ |unit| packages/ui/src/radio/__tests__/radio.test.ts (19 tests) 360ms
+ ✓ |unit| packages/ui/src/space/__tests__/space.test.ts (23 tests) 346ms
+ ✓ |unit| packages/ui/src/message/__tests__/message.test.ts (14 tests) 383ms
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: Something removed the coverage directory "F:/CodeSpace/FitUI/.worktrees/integration/coverage/.tmp" Vitest created earlier. Make sure you are not running multiple Vitests with the same "coverage.reportsDirectory" at the same time.
+ ❯ V8CoverageProvider.normalizeCoverageFileError node_modules/.pnpm/vitest@4.1.12_@types+node@2_f8ad5f3553a7a366a6620fc02ba5f365/node_modules/vitest/dist/chunks/coverage.DM_a_rWm.js:729:128
+ ❯ node_modules/.pnpm/vitest@4.1.12_@types+node@2_f8ad5f3553a7a366a6620fc02ba5f365/node_modules/vitest/dist/chunks/coverage.DM_a_rWm.js:745:15
+
+Caused by: Error: ENOENT: no such file or directory, open 'F:\CodeSpace\FitUI\.worktrees\integration\coverage\.tmp\coverage-69.json'
+ ❯ open node:internal/fs/promises:642:25
+ ❯ Object.writeFile node:internal/fs/promises:1249:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { errno: -4058, code: 'ENOENT', syscall: 'open', path: 'F:\CodeSpace\FitUI\.worktrees\integration\coverage\.tmp\coverage-69.json' }
+
+
+
+ ELIFECYCLE  Command failed with exit code 1.
+=== [20:38:08] FAIL test-coverage-rerun2 ===
