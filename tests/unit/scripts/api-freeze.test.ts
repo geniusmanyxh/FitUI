@@ -30,6 +30,9 @@ import { runCli, v2Root } from '../../package/helpers'
 
 const silentLogger = { log: () => {}, error: () => {} }
 const baselinePath = resolve(v2Root, FREEZE_RELATIVE_PATH)
+// 全量源码快照与 spawn CLI 子进程用例在机器负载高或 coverage 插桩时可能超过
+// vitest 默认 5,000ms；显式放宽到 30,000ms，断言、输入与期望保持不变。
+const SNAPSHOT_CLI_TIMEOUT = 30_000
 
 function readBaseline(): FreezeSnapshot {
   return JSON.parse(readFileSync(baselinePath, 'utf-8')) as FreezeSnapshot
@@ -74,14 +77,18 @@ afterAll(() => {
 })
 
 describe('冻结基线结构与一致性', () => {
-  it('当前源码生成的快照与已提交基线完全一致（无变化通过）', () => {
-    const baseline = readBaseline()
-    const current = buildFreezeSnapshot(v2Root)
-    expect(current).toEqual(baseline)
-    expect(compareFreeze(baseline, current)).toEqual({ ok: true, diffs: [] })
-    expect(current.schemaVersion).toBe(SCHEMA_VERSION)
-    expect(serializeFreeze(baseline)).toBe(readFileSync(baselinePath, 'utf-8'))
-  })
+  it(
+    '当前源码生成的快照与已提交基线完全一致（无变化通过）',
+    { timeout: SNAPSHOT_CLI_TIMEOUT },
+    () => {
+      const baseline = readBaseline()
+      const current = buildFreezeSnapshot(v2Root)
+      expect(current).toEqual(baseline)
+      expect(compareFreeze(baseline, current)).toEqual({ ok: true, diffs: [] })
+      expect(current.schemaVersion).toBe(SCHEMA_VERSION)
+      expect(serializeFreeze(baseline)).toBe(readFileSync(baselinePath, 'utf-8'))
+    },
+  )
 
   it('覆盖 manifest 全部组件目录与公开组件名，包级导出与 package.json 一致', () => {
     const baseline = readBaseline()
@@ -442,7 +449,7 @@ describe('CLI 与临时源码副本真实差异', () => {
     }
   }
 
-  it('仓库当前源码通过 CLI 退出 0；--help 正常', () => {
+  it('仓库当前源码通过 CLI 退出 0；--help 正常', { timeout: SNAPSHOT_CLI_TIMEOUT }, () => {
     const pass = runCli('scripts/check-api-freeze.mjs', [])
     expect(pass.status).toBe(0)
     expect(pass.stdout).toContain('基线一致')
@@ -452,84 +459,96 @@ describe('CLI 与临时源码副本真实差异', () => {
     expect(help.stdout).toContain('--write')
   })
 
-  it('临时副本修改默认值：快照检出 prop-default 且 CLI 非零退出', () => {
-    withTempMutation(
-      'packages/ui/src/button/button.vue',
-      (source) => source.replace("type = 'button'", "type = 'submit'"),
-      () => {
-        const current = buildFreezeSnapshot(tempRoot)
-        const result = compareFreeze(readBaseline(), current)
-        expect(result.ok).toBe(false)
-        expect(formatDiffs(result.diffs)).toContain(
-          "FitButton.type 默认值变化: 'button' → 'submit'",
-        )
-        const cli = runCli('scripts/check-api-freeze.mjs', [`--root=${tempRoot}`])
-        expect(cli.status).toBe(1)
-        expect(cli.stderr).toContain('FitButton.type 默认值变化')
-        const direct = main([`--root=${tempRoot}`], { root: tempRoot, logger: silentLogger })
-        expect(direct).toBe(1)
-      },
-    )
-  })
-
-  it('临时副本修改 prop 类型 / 新增 prop / 删除 event 均被检出', () => {
-    withTempMutation(
-      'packages/ui/src/button/types.ts',
-      (source) =>
-        source
-          .replace('  size?: FitSize\n', "  size?: 'sm' | 'md' | 'lg'\n")
-          .replace(
-            '  dashed?: boolean\n',
-            '  dashed?: boolean\n  /** 新增音色。 */\n  tone?: string\n',
-          ),
-      () => {
-        const current = buildFreezeSnapshot(tempRoot)
-        const result = compareFreeze(readBaseline(), current)
-        expect(result.ok).toBe(false)
-        const text = formatDiffs(result.diffs)
-        expect(text).toContain("FitButton.size 类型变化: FitSize → 'sm' | 'md' | 'lg'")
-        expect(text).toContain('FitButton 新增 prop tone: string')
-      },
-    )
-    withTempMutation(
-      'packages/ui/src/button/button.vue',
-      (source) =>
-        source.replace('defineEmits<{ click: [event: MouseEvent] }>()', 'defineEmits<{}>()'),
-      () => {
-        const current = buildFreezeSnapshot(tempRoot)
-        const text = formatDiffs(compareFreeze(readBaseline(), current).diffs)
-        expect(text).toContain('FitButton 删除事件 click')
-      },
-    )
-  })
-
-  it('临时副本 --write 重建基线后对比通过，且不修改仓库基线', () => {
-    const tempBaseline = resolve(tempRoot, FREEZE_RELATIVE_PATH)
-    const originalBaseline = readFileSync(tempBaseline, 'utf-8')
-    try {
+  it(
+    '临时副本修改默认值：快照检出 prop-default 且 CLI 非零退出',
+    { timeout: SNAPSHOT_CLI_TIMEOUT },
+    () => {
       withTempMutation(
         'packages/ui/src/button/button.vue',
         (source) => source.replace("type = 'button'", "type = 'submit'"),
         () => {
-          const written = main(['--write', `--root=${tempRoot}`], {
-            root: tempRoot,
-            logger: silentLogger,
-          })
-          expect(written).toBe(0)
-          expect(readFileSync(tempBaseline, 'utf-8')).toContain('"default": "\'submit\'"')
           const current = buildFreezeSnapshot(tempRoot)
-          expect(compareFreeze(readBaseline(), current).ok).toBe(false)
-          const updated = JSON.parse(readFileSync(tempBaseline, 'utf-8')) as FreezeSnapshot
-          expect(compareFreeze(updated, current)).toEqual({ ok: true, diffs: [] })
+          const result = compareFreeze(readBaseline(), current)
+          expect(result.ok).toBe(false)
+          expect(formatDiffs(result.diffs)).toContain(
+            "FitButton.type 默认值变化: 'button' → 'submit'",
+          )
+          const cli = runCli('scripts/check-api-freeze.mjs', [`--root=${tempRoot}`])
+          expect(cli.status).toBe(1)
+          expect(cli.stderr).toContain('FitButton.type 默认值变化')
+          const direct = main([`--root=${tempRoot}`], { root: tempRoot, logger: silentLogger })
+          expect(direct).toBe(1)
         },
       )
-    } finally {
-      writeFileSync(tempBaseline, originalBaseline, 'utf-8')
-      expect(readFileSync(baselinePath, 'utf-8')).toBe(originalBaseline)
-    }
-  })
+    },
+  )
 
-  it('基线缺失时 CLI 非零退出并提示使用 --write', () => {
+  it(
+    '临时副本修改 prop 类型 / 新增 prop / 删除 event 均被检出',
+    { timeout: SNAPSHOT_CLI_TIMEOUT },
+    () => {
+      withTempMutation(
+        'packages/ui/src/button/types.ts',
+        (source) =>
+          source
+            .replace('  size?: FitSize\n', "  size?: 'sm' | 'md' | 'lg'\n")
+            .replace(
+              '  dashed?: boolean\n',
+              '  dashed?: boolean\n  /** 新增音色。 */\n  tone?: string\n',
+            ),
+        () => {
+          const current = buildFreezeSnapshot(tempRoot)
+          const result = compareFreeze(readBaseline(), current)
+          expect(result.ok).toBe(false)
+          const text = formatDiffs(result.diffs)
+          expect(text).toContain("FitButton.size 类型变化: FitSize → 'sm' | 'md' | 'lg'")
+          expect(text).toContain('FitButton 新增 prop tone: string')
+        },
+      )
+      withTempMutation(
+        'packages/ui/src/button/button.vue',
+        (source) =>
+          source.replace('defineEmits<{ click: [event: MouseEvent] }>()', 'defineEmits<{}>()'),
+        () => {
+          const current = buildFreezeSnapshot(tempRoot)
+          const text = formatDiffs(compareFreeze(readBaseline(), current).diffs)
+          expect(text).toContain('FitButton 删除事件 click')
+        },
+      )
+    },
+  )
+
+  it(
+    '临时副本 --write 重建基线后对比通过，且不修改仓库基线',
+    { timeout: SNAPSHOT_CLI_TIMEOUT },
+    () => {
+      const tempBaseline = resolve(tempRoot, FREEZE_RELATIVE_PATH)
+      const originalBaseline = readFileSync(tempBaseline, 'utf-8')
+      try {
+        withTempMutation(
+          'packages/ui/src/button/button.vue',
+          (source) => source.replace("type = 'button'", "type = 'submit'"),
+          () => {
+            const written = main(['--write', `--root=${tempRoot}`], {
+              root: tempRoot,
+              logger: silentLogger,
+            })
+            expect(written).toBe(0)
+            expect(readFileSync(tempBaseline, 'utf-8')).toContain('"default": "\'submit\'"')
+            const current = buildFreezeSnapshot(tempRoot)
+            expect(compareFreeze(readBaseline(), current).ok).toBe(false)
+            const updated = JSON.parse(readFileSync(tempBaseline, 'utf-8')) as FreezeSnapshot
+            expect(compareFreeze(updated, current)).toEqual({ ok: true, diffs: [] })
+          },
+        )
+      } finally {
+        writeFileSync(tempBaseline, originalBaseline, 'utf-8')
+        expect(readFileSync(baselinePath, 'utf-8')).toBe(originalBaseline)
+      }
+    },
+  )
+
+  it('基线缺失时 CLI 非零退出并提示使用 --write', { timeout: SNAPSHOT_CLI_TIMEOUT }, () => {
     const emptyRoot = mkdtempSync(resolve(tmpdir(), 'fitui-r02-empty-'))
     tempRoots.push(emptyRoot)
     expect(existsSync(resolve(emptyRoot, FREEZE_RELATIVE_PATH))).toBe(false)
