@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "packages": {
     "@geniusmanyxh/fit-ai": {
-      "version": "1.0.0-alpha.2",
+      "version": "1.0.0-rc.1",
       "exports": [
         ".",
         "./actions",
@@ -951,7 +951,7 @@
       }
     },
     "@geniusmanyxh/fit-ui": {
-      "version": "2.0.0-alpha.2",
+      "version": "2.0.0-rc.1",
       "exports": [
         ".",
         "./alert",
