@@ -121,14 +121,14 @@ B07–B10（Beta.1 P2，BACKLOG）在 C15 订单管理参考应用需求验证�
 | --- | --- | --- | --- | --- | --- | --- |
 | R02 | 公开 API 冻结清单与变更对比检查 | fit2/r02-api-freeze | .worktrees/r02（已回收） | — | RC.1 | ACCEPTED（合并 `9d9010a`，`reports/R02-review.md`；基线已按 Beta.3 刷新 `d73bbc1`） |
 | R03 | 公开包声明与 exports 审计 | fit2/r03-package-audit | .worktrees/r03（已回收） | R02 | RC.1 | ACCEPTED（合并 `06263fd`，`reports/R03-review.md`） |
-| R04 | 旧公开导出（43）与旧测试（332）迁移核对 | fit2/r04-migration-audit | .worktrees/r04 | R03 | RC.1 | READY（FITU-35） |
-| R05 | 1.x → 2.0 迁移参考项目 `apps/migration-example/` | fit2/r05-migration-example | .worktrees/r05 | R04 | RC.1 | PENDING（待 R04） |
+| R04 | 旧公开导出（43）与旧测试（332）迁移核对 | fit2/r04-migration-audit | .worktrees/r04（已回收） | R03 | RC.1 | ACCEPTED（合并 `5d12c3d` + 复核修复 `2c3f6eb`，`reports/R04-review.md`） |
+| R05 | 1.x → 2.0 迁移参考项目 `apps/migration-example/` | fit2/r05-migration-example | .worktrees/r05 | R04 | RC.1 | READY（FITU-36） |
 | R06 | AI 工作台参考应用 `apps/ai-workspace-example/` | —（移交 Beta.3 A09） | .worktrees/a09（已回收） | A04–A08 | RC.1→Beta.3 | DONE（A09 ACCEPTED，合并 `64243f8`；R09 复验） |
 | R07 | 工具链与浏览器兼容矩阵 | fit2/r07-compat-matrix | .worktrees/r07 | R05 | RC.1 | PENDING（待 R05） |
 | R08 | 升级指南、FAQ、版本变更说明与已知限制 | fit2/r08-release-docs | .worktrees/r08 | R07 | RC.1 | PENDING（待 R07） |
 | R09 | 本地候选版本 2.0.0-rc.1 / 1.0.0-rc.1 与 RC.1 验收 | fit2/rc-integration（Lead） | .worktrees/integration | R03–R08 | RC.1 | PENDING（待 R08） |
 
-RC.1 按负责人方案 §8.1 八项清单执行。Beta.3 先行（A04–A09，`fit2/beta3-integration`）已验收并合并入 `fit2/rc-integration`；RC.1 剩余串行顺序：R04 → R05 → R07 → R08 → R09（设备 worker 单线程）。R03 已 ACCEPTED（合并 `06263fd`）；以 Beta.3 后的实际状态为准（AI 组件 14 个、公开示例 174 个、新增参考应用 `apps/ai-workspace-example/`；R03 审计锁定 ui 41 组件/89 子路径、ai 14 组件/35 子路径）。
+RC.1 按负责人方案 §8.1 八项清单执行。Beta.3 先行（A04–A09，`fit2/beta3-integration`）已验收并合并入 `fit2/rc-integration`；RC.1 剩余串行顺序：R05 → R07 → R08 → R09（设备 worker 单线程）。R03（合并 `06263fd`）与 R04（合并 `5d12c3d` + 复核修复 `2c3f6eb`）已 ACCEPTED；以 Beta.3 后的实际状态为准（AI 组件 14 个、公开示例 174 个、新增参考应用 `apps/ai-workspace-example/`；R03 审计锁定 ui 41 组件/89 子路径、ai 14 组件/35 子路径；R04 迁移核对 43/43 导出、332/332 旧测试闭环，R01 勘误见 `reports/RC-migration-audit.md` §五，交 R08 写入升级文档）。
 端口分配：R02 5150/5430/5440（docs 5391）、R03 5151/5431/5441（docs 5392）、R04 5152/5432/5442（docs 5393）、R05 5153/5433/5443（docs 5394）、R06 5154/5434/5444（docs 5395）、R07 5155/5435/5445（docs 5396）、R08 5156/5436/5446（docs 5397）、R09 5157/5437/5447（docs 5398）。
 交付停留本地 `fit2/rc-integration`；合并 `dev-vite8`、推送、发布、tag、部署待负责人指示。
 
