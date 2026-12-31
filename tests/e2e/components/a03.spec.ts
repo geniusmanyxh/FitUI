@@ -311,15 +311,20 @@ test('full-chat：发送 → pending → streaming → completed', async ({ page
 })
 
 test('full-chat：streaming 期停止 → cancelled 且内容保留', async ({ page }) => {
+  // 模拟流按固定计时推进（pending 400ms + 每 60ms 一段）：WebKit 慢渲染下真实时间轮询
+  // 加点击可能晚于最后一段。用 Playwright Clock 冻结时间后推进到 streaming 瞬态再停止，
+  // 断言保持不变。
+  await page.clock.install({ time: new Date('2026-01-01T00:00:00Z') })
   await page.goto('/demo/ai/chat/full-chat?theme=light')
   const status = page.getByTestId('full-chat-status')
   const chat = page.getByTestId('full-chat')
+  await expect(chat.locator('textarea')).toBeVisible()
+  await page.clock.pauseAt(new Date('2026-01-01T01:00:00Z'))
   await chat.locator('textarea').fill('停止测试')
   await chat.locator('textarea').press('Enter')
-  // 50ms 密集轮询捕捉 ~370ms 的 streaming 瞬态（默认退避间隔会跳过），随即停止
-  await expect
-    .poll(() => status.textContent(), { timeout: 5_000, intervals: [50] })
-    .toBe('streaming')
+  await expect(status).toHaveText('pending')
+  await page.clock.runFor(450)
+  await expect(status).toHaveText('streaming')
   await chat.getByRole('button', { name: '停止生成' }).click()
   await expect(status).toHaveText('cancelled')
   const content = chat.locator('.fit-ai-bubble-list__item .fit-ai-bubble__content').last()
