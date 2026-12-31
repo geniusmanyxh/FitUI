@@ -1,0 +1,8 @@
+$ pnpm --filter @fit-apps/docs check:api
+
+> @fit-apps/docs@0.0.0 check:api F:\CodeSpace\FitUI\.worktrees\r07f\apps\docs
+> node scripts/check-api.mjs
+
+
+合计：41 组件，缺页 0，差异 0 条。
+EXIT=0

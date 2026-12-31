@@ -1,0 +1,10 @@
+$ pnpm format:check
+
+> fitui@ format:check F:\CodeSpace\FitUI\.worktrees\r07f
+> oxfmt --check .
+
+Checking formatting...
+
+All matched files use the correct format.
+Finished in 55ms on 1367 files using 32 threads.
+EXIT=0
