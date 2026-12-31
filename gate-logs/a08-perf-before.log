@@ -1,0 +1,15 @@
+[bubble-list-perf] mount-sync-100: median=10ms min=9.4ms p95=12.6ms detail={"items":100,"domNodes":1895,"scrollHeight":16520}
+[bubble-list-perf] mount-sync-500: median=47.1ms min=43.9ms p95=62.4ms detail={"items":500,"domNodes":9483,"scrollHeight":82788}
+[bubble-list-perf] mount-sync-1000: median=100.3ms min=84.9ms p95=120.4ms detail={"items":1000,"domNodes":18995,"scrollHeight":165920}
+[bubble-list-perf] mount-sync-3000: median=284ms min=269.5ms p95=344.3ms detail={"items":3000,"domNodes":56985,"scrollHeight":497810}
+[bubble-list-perf] mount-sync-5000: median=476ms min=452.4ms p95=563ms detail={"items":5000,"domNodes":94983,"scrollHeight":829788}
+[bubble-list-perf] stream-update-1000: median=89.9ms min=87.7ms p95=143.8ms detail={"updates":100,"msPerUpdate":0.8860000002384186,"nodeIdentity":true}
+[bubble-list-perf] append-1000: median=2.5ms min=2.2ms p95=3ms detail={"items":1001,"nodeIdentity":true}
+[bubble-list-perf] prepend-anchor-1000: median=3.1ms min=2.7ms p95=3.8ms detail={"prepended":50,"scrollTopBefore":82760,"scrollTopAfter":82760,"anchorDeltaPx":8080,"anchorPreserved":false,"hasNewButton":true}
+[bubble-list-perf] scroll-step-1000: median=0ms min=0ms p95=0ms detail={"steps":120,"msPerStep":0.0016666665673255921,"maxScroll":165520,"items":1000}
+[bubble-list-perf] scroll-step-3000: median=0ms min=0ms p95=0ms detail={"steps":120,"msPerStep":0.0008333332836627961,"maxScroll":497410,"items":3000}
+[bubble-list-perf] scroll-frames-1000: median=16.67ms min=16.67ms p95=16.67ms detail={"frames":60,"avgFrameMs":16.67,"p95FrameMs":16.8,"maxFrameMs":16.8,"items":1000,"domNodes":18995}
+[bubble-list-perf] scroll-frames-3000: median=16.67ms min=16.67ms p95=16.67ms detail={"frames":60,"avgFrameMs":16.67,"p95FrameMs":16.8,"maxFrameMs":16.8,"items":3000,"domNodes":56985}
+[bubble-list-perf] scroll-stream-1000: median=18.89ms min=18.33ms p95=18.89ms detail={"frames":30,"avgFrameMs":18.89,"p95FrameMs":16.8,"maxFrameMs":83.2,"items":1000,"domNodes":18998}
+[bubble-list-perf] scroll-stream-3000: median=26.11ms min=25.55ms p95=27.22ms detail={"frames":30,"avgFrameMs":26.11,"p95FrameMs":16.8,"maxFrameMs":300.1,"items":3000,"domNodes":56988}
+结果已写入 F:\CodeSpace\FitUI\.worktrees\a08\apps\benchmark\results（bubble-list-perf-before.json）

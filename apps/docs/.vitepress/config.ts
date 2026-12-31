@@ -120,11 +120,20 @@ export default defineConfig({
             { text: 'Vapor 渲染', link: '/guide/vapor' },
             { text: '国际化', link: '/guide/i18n' },
             { text: '从 1.x 迁移', link: '/guide/migration' },
+            { text: '迁移参考应用', link: '/guide/migration-example' },
+            { text: '常见问题', link: '/guide/faq' },
+            { text: '已知限制', link: '/guide/known-limitations' },
           ],
         },
       ],
       '/components/': buildComponentSidebar(uiNav, 'components'),
-      '/ai/': buildComponentSidebar(aiNav, 'ai'),
+      '/ai/': [
+        ...buildComponentSidebar(aiNav, 'ai'),
+        {
+          text: '参考应用',
+          items: [{ text: 'AI 工作台参考应用', link: '/ai/workspace-example' }],
+        },
+      ],
       '/theme/': [
         {
           text: '主题设计',

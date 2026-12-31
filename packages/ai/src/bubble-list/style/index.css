@@ -1,6 +1,6 @@
 /**
  * FitAiBubbleList 样式：容器内滚动（高度受控于父级），语义 tokens 明暗自适应；
- * 「新消息」回底按钮绝对定位悬浮于滚动区底部。
+ * 历史加载区位于列表顶部，「新消息」回底按钮绝对定位悬浮于滚动区底部。
  */
 .fit-ai-bubble-list {
   position: relative;
@@ -25,6 +25,59 @@
 .fit-ai-bubble-list__scroll:focus-visible {
   outline: var(--fit-focus-ring-width) solid var(--fit-color-primary);
   outline-offset: calc(-1 * var(--fit-focus-ring-width));
+}
+
+/* ---------- 历史消息加载区 ---------- */
+.fit-ai-bubble-list__history {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--fit-space-8);
+  padding-bottom: var(--fit-space-12);
+  color: var(--fit-color-text-secondary);
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
+  text-align: center;
+}
+.fit-ai-bubble-list__history-loading {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: var(--fit-control-height-sm);
+}
+.fit-ai-bubble-list__history-error {
+  color: var(--fit-color-danger);
+}
+.fit-ai-bubble-list__history-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: var(--fit-control-height-sm);
+  padding: 0 var(--fit-space-12);
+  border: var(--fit-border-width) solid var(--fit-color-border-control);
+  border-radius: var(--fit-radius-md);
+  background: var(--fit-color-bg-surface);
+  color: var(--fit-color-text-primary);
+  font-family: inherit;
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
+  cursor: pointer;
+  transition:
+    border-color var(--fit-motion-duration-fast) var(--fit-motion-ease-standard),
+    background-color var(--fit-motion-duration-fast) var(--fit-motion-ease-standard);
+}
+.fit-ai-bubble-list__history-button:hover {
+  border-color: var(--fit-color-primary-hover);
+  background: var(--fit-color-bg-page);
+}
+.fit-ai-bubble-list__history-button:active {
+  border-color: var(--fit-color-primary-active);
+  background: var(--fit-color-bg-page);
+}
+.fit-ai-bubble-list__history-button:focus-visible {
+  outline: var(--fit-focus-ring-width) solid var(--fit-color-primary);
+  outline-offset: var(--fit-focus-ring-offset);
 }
 
 /* ---------- 列表 ---------- */
@@ -78,7 +131,8 @@
   height: var(--fit-icon-size-14);
 }
 @media (prefers-reduced-motion: reduce) {
-  .fit-ai-bubble-list__new {
+  .fit-ai-bubble-list__new,
+  .fit-ai-bubble-list__history-button {
     transition: none;
   }
 }

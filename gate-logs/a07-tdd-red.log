@@ -1,0 +1,92 @@
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/a07
+
+ ❯ |unit| packages/ai/src/markdown/__tests__/incremental.test.ts (0 test)
+ ❯ |unit| packages/ai/src/markdown/__tests__/markdown-perf.test.ts (0 test)
+ ❯ |unit| packages/ai/src/markdown/__tests__/scheduler.test.ts (0 test)
+ ❯ |unit| packages/ai/src/markdown/__tests__/cache.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| packages/ai/src/markdown/__tests__/cache.test.ts [ packages/ai/src/markdown/__tests__/cache.test.ts ]
+Error: Failed to resolve import "../cache" from "packages/ai/src/markdown/__tests__/cache.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: F:/CodeSpace/FitUI/.worktrees/a07/packages/ai/src/markdown/__tests__/cache.test.ts:2:30
+  1  |  import { describe, expect, it } from "vitest";
+  2  |  import { LruBlockCache } from "../cache";
+     |                                 ^
+  3  |  function html(text) {
+  4  |  	return {
+ ❯ TransformPluginContext._formatLog node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9372:39
+ ❯ TransformPluginContext.error node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9369:14
+ ❯ resolveId node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28604:18
+ ❯ node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28703:23
+ ❯ TransformPluginContext.transform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28676:4
+ ❯ EnvironmentPluginContainer.transform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9138:14
+ ❯ loadAndTransform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:19892:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |unit| packages/ai/src/markdown/__tests__/incremental.test.ts [ packages/ai/src/markdown/__tests__/incremental.test.ts ]
+Error: Failed to resolve import "../cache" from "packages/ai/src/markdown/__tests__/incremental.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: F:/CodeSpace/FitUI/.worktrees/a07/packages/ai/src/markdown/__tests__/incremental.test.ts:2:30
+  1  |  import { afterEach, describe, expect, it, vi } from "vitest";
+  2  |  import { LruBlockCache } from "../cache";
+     |                                 ^
+  3  |  import { IncrementalMarkdownParser } from "../incremental";
+  4  |  import { markdownEngine, parseMarkdownBlocks } from "../parse";
+ ❯ TransformPluginContext._formatLog node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9372:39
+ ❯ TransformPluginContext.error node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9369:14
+ ❯ resolveId node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28604:18
+ ❯ node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28703:23
+ ❯ TransformPluginContext.transform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28676:4
+ ❯ EnvironmentPluginContainer.transform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9138:14
+ ❯ loadAndTransform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:19892:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |unit| packages/ai/src/markdown/__tests__/markdown-perf.test.ts [ packages/ai/src/markdown/__tests__/markdown-perf.test.ts ]
+Error: Failed to resolve import "../incremental" from "packages/ai/src/markdown/__tests__/markdown-perf.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: F:/CodeSpace/FitUI/.worktrees/a07/packages/ai/src/markdown/__tests__/markdown-perf.test.ts:5:0
+  1  |  const __vi_import_0__ = await import("../../../../../internal/testing/src/mount");
+  2  |  const __vi_import_1__ = await import("../incremental");
+     |                                       ^
+  3  |  const __vi_import_2__ = await import("../markdown.vue");
+  4  |  // A07 Markdown 性能优化行为测试：帧批处理（合并/同步语义/清理）、块复用与增量解析、
+ ❯ TransformPluginContext._formatLog node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9372:39
+ ❯ TransformPluginContext.error node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9369:14
+ ❯ resolveId node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28604:18
+ ❯ node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28703:23
+ ❯ TransformPluginContext.transform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28676:4
+ ❯ EnvironmentPluginContainer.transform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9138:14
+ ❯ loadAndTransform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:19892:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |unit| packages/ai/src/markdown/__tests__/scheduler.test.ts [ packages/ai/src/markdown/__tests__/scheduler.test.ts ]
+Error: Failed to resolve import "../scheduler" from "packages/ai/src/markdown/__tests__/scheduler.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: F:/CodeSpace/FitUI/.worktrees/a07/packages/ai/src/markdown/__tests__/scheduler.test.ts:2:59
+  1  |  import { afterEach, describe, expect, it, vi } from "vitest";
+  2  |  import { createDefaultScheduler, createFrameBatcher } from "../scheduler";
+     |                                                              ^
+  3  |  function createManualScheduler(options = {}) {
+  4  |  	const frames = [];
+ ❯ TransformPluginContext._formatLog node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9372:39
+ ❯ TransformPluginContext.error node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9369:14
+ ❯ resolveId node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28604:18
+ ❯ node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28703:23
+ ❯ TransformPluginContext.transform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:28676:4
+ ❯ EnvironmentPluginContainer.transform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:9138:14
+ ❯ loadAndTransform node_modules/.pnpm/vite@8.4.5_@types+node@24.19.5_jiti@2.6.1_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:19892:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  4 failed (4)
+      Tests  no tests
+   Start at  11:51:32
+   Duration  1.56s (transform 0ms, setup 0ms, import 0ms, tests 0ms, environment 2.23s)
+

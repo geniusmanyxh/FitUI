@@ -1,0 +1,90 @@
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/r03
+
+(node:31540) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ❯ tests/package/package-audit.test.ts (14 tests | 3 failed) 8495ms
+     × package.json 声明字段完整，dependencies 仅公开包，运行时无 workspace:/@fit-internal 残留 8211ms
+     × ./package.json 元数据导出正确且 tarball 内 package.json 可解析 1ms
+     × 源码 exports 每个子路径目标真实存在，且组件子路径与 manifest 一一对应 6ms
+     ✓ publishConfig.exports 每个子路径（types/import/css）在 pnpm pack tarball 中真实存在 3ms
+     ✓ tarball 洁净：仅 package.json/LICENSE + dist，无源码/测试/示例/node_modules/绝对路径 sourcemap 17ms
+     ✓ dist 无实际 @fit-internal/ 引用与 workspace: 字符串；style.css 与 theme.css 齐全非空 35ms
+     ✓ tarball 清单应用 publishConfig.exports，依赖与 peer 解析为具体版本且无 workspace:/catalog: 残留 1ms
+     ✓ 两个包公共入口（.、full、resolver、vite、style、theme）形状一致 0ms
+     ✓ 审计统计：ui 41 组件 / 89 子路径 / 134 目标；ai 14 组件 / 35 子路径 / 53 目标 0ms
+     ✓ stripComments 仅移除注释并保留字符串字面量 0ms
+     ✓ 缺少组件子路径 / 多余子路径 / 组件清单不一致均被检出 4ms
+     ✓ sideEffects、依赖协议、./package.json 元数据与公共入口形状错误均被检出 9ms
+     ✓ tarball 缺失导出目标 / 源码泄漏 / 绝对路径 sourcemap / node_modules / theme.css 缺失均被检出 90ms
+     ✓ dist 实际 @fit-internal/ 引用、workspace: 字符串与 tarball 清单残留均被检出 116ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/package/package-audit.test.ts > 公开包声明与 exports 机器审计（R03） > package.json 声明字段完整，dependencies 仅公开包，运行时无 workspace:/@fit-internal 残留
+AssertionError: ui 源码声明审计: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "[ui] publishConfig.exports['./package.json'] 应指向 dist: ./package.json",
++ ]
+
+ ❯ tests/package/package-audit.test.ts:151:46
+    149|     for (const kind of KINDS) {
+    150|       const { pkg, manifest, sourceErrors } = fixtures[kind]
+    151|       expect(sourceErrors, `${kind} 源码声明审计`).toEqual([])
+       |                                              ^
+    152|       expect(pkg.name, `${kind} name`).toBe(PACKAGE_NAMES[kind])
+    153|       expect(pkg.version, `${kind} version`).toMatch(/^\d+\.\d+\.\d+(?…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/package/package-audit.test.ts > 公开包声明与 exports 机器审计（R03） > ./package.json 元数据导出正确且 tarball 内 package.json 可解析
+AssertionError: ui 源码审计: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "[ui] publishConfig.exports['./package.json'] 应指向 dist: ./package.json",
++ ]
+
+ ❯ tests/package/package-audit.test.ts:195:44
+    193|     for (const kind of KINDS) {
+    194|       const { pkg, files, packedManifest, sourceErrors, packedErrors }…
+    195|       expect(sourceErrors, `${kind} 源码审计`).toEqual([])
+       |                                            ^
+    196|       expect(packedErrors, `${kind} tarball 审计`).toEqual([])
+    197|       expect(pkg.exports?.['./package.json'], `${kind} exports ./packa…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/package/package-audit.test.ts > 公开包声明与 exports 机器审计（R03） > 源码 exports 每个子路径目标真实存在，且组件子路径与 manifest 一一对应
+AssertionError: ui ./package.json css 目标: expected './package.json' to match /^\.\/dist\/.*\.css$/dist\
+
+- Expected:
+/^\.\/dist\/.*\.css$/
+
++ Received:
+"./package.json"
+
+ ❯ tests/package/package-audit.test.ts:234:55
+    232|         expect(subpath in dev, `${kind} ${subpath} publish 对应 dev`).to…
+    233|         if (typeof target === 'string') {
+    234|           expect(target, `${kind} ${subpath} css 目标`).toMatch(/^\.\/di…
+       |                                                       ^
+    235|         } else {
+    236|           expect(target, `${kind} ${subpath} 条件导出`).toEqual({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 11 passed (14)
+   Start at  03:03:32
+   Duration  8.85s (transform 66ms, setup 0ms, import 203ms, tests 8.49s, environment 0ms)
+

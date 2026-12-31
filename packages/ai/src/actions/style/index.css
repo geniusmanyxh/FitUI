@@ -1,0 +1,114 @@
+/**
+ * FitAiActions 样式（design-system.md + C01 冻结样板）。
+ * 颜色一律走语义 tokens（明暗由 data-fit-theme 自动切换，禁硬编码色值）；
+ * 组件内部变量以 --_fit-ai-actions- 前缀，须在本选择器作用域内解析。
+ */
+.fit-ai-actions {
+  --_fit-ai-actions-size: var(--fit-control-height-md);
+  --_fit-ai-actions-icon: var(--fit-icon-size-16);
+  --_fit-ai-actions-radius: var(--fit-radius-md);
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--fit-space-4);
+  font-family: var(--fit-font-family);
+  font-size: var(--fit-text-body-size);
+  line-height: var(--fit-text-body-line-height);
+  color: var(--fit-color-text-primary);
+}
+
+.fit-ai-actions__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--fit-space-4);
+  box-sizing: border-box;
+  min-width: var(--_fit-ai-actions-size);
+  height: var(--_fit-ai-actions-size);
+  padding: 0 var(--fit-space-8);
+  border: var(--fit-border-width) solid transparent;
+  border-radius: var(--_fit-ai-actions-radius);
+  background: transparent;
+  color: var(--fit-color-text-secondary);
+  font-family: inherit;
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
+  cursor: pointer;
+  transition:
+    background-color var(--fit-motion-duration-fast) var(--fit-motion-ease-standard),
+    color var(--fit-motion-duration-fast) var(--fit-motion-ease-standard);
+}
+.fit-ai-actions__button svg {
+  flex: none;
+  width: var(--_fit-ai-actions-icon);
+  height: var(--_fit-ai-actions-icon);
+}
+.fit-ai-actions__button:hover:not(:disabled) {
+  background: var(--fit-state-hover-bg);
+  color: var(--fit-color-text-primary);
+}
+.fit-ai-actions__button:active:not(:disabled) {
+  background: var(--fit-state-active-bg);
+}
+.fit-ai-actions__button:focus-visible {
+  outline: var(--fit-focus-ring-width) solid var(--fit-color-primary);
+  outline-offset: var(--fit-focus-ring-offset);
+}
+.fit-ai-actions__button:disabled {
+  opacity: var(--fit-opacity-disabled);
+  cursor: not-allowed;
+}
+
+.fit-ai-actions__button--custom {
+  padding: 0 var(--fit-space-12);
+  color: var(--fit-color-text-primary);
+}
+.fit-ai-actions__button--custom.is-danger {
+  color: var(--fit-color-danger);
+}
+.fit-ai-actions__button--custom.is-danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--fit-color-danger) 10%, var(--fit-color-bg-surface));
+  color: var(--fit-color-danger);
+}
+
+.fit-ai-actions__button--like.is-active,
+.fit-ai-actions__button--dislike.is-active {
+  background: color-mix(in srgb, var(--fit-color-primary) 10%, var(--fit-color-bg-surface));
+  color: var(--fit-color-primary);
+}
+.fit-ai-actions__button--copy.is-copied {
+  color: var(--fit-color-success);
+}
+.fit-ai-actions__button--copy.is-copy-failed {
+  color: var(--fit-color-danger);
+}
+
+/* 视觉隐藏但 AT 可读：复制结果 live region 播报 */
+.fit-ai-actions__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- 尺寸（md 即基样式） ---------- */
+.fit-ai-actions--sm {
+  --_fit-ai-actions-size: var(--fit-control-height-sm);
+  --_fit-ai-actions-icon: var(--fit-icon-size-14);
+  --_fit-ai-actions-radius: var(--fit-radius-sm);
+}
+.fit-ai-actions--lg {
+  --_fit-ai-actions-size: var(--fit-control-height-lg);
+  --_fit-ai-actions-icon: var(--fit-icon-size-20);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fit-ai-actions__button {
+    transition: none;
+  }
+}

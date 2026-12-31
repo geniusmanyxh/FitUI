@@ -1,0 +1,32 @@
+
+> fitui@ test:perf F:\CodeSpace\FitUI\.worktrees\a08
+> node apps/benchmark/run.mjs && vitest run --config tests/perf/vitest.config.ts
+
+[v2] button-mount: median=8.5ms p95=11ms
+[v2] button-update: median=6.1ms p95=10.1ms
+[v2] input-update: median=2.7ms p95=3ms
+[v2] table-render: median=35.5ms p95=43.7ms
+[v2] table-sort: median=60.9ms p95=502.1ms
+[v2] bubble-list: median=30ms p95=36.7ms
+[v2] streaming: median=29.7ms p95=34.8ms
+[v2] dialog-cycle: median=2.1ms p95=2.6ms
+结果已写入 F:\CodeSpace\FitUI\.worktrees\a08\apps\benchmark\results（2026-12-30T08-29-04-120Z.json / latest.json）
+(node:41980) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/a08
+
+ ✓ tests/perf/methodology.test.ts (9 tests) 6ms
+ ✓ tests/perf/regression.test.ts (3 tests) 5ms
+ ✓ tests/perf/baseline-integrity.test.ts (3 tests) 5ms
+ ✓ tests/perf/scenario-assertions.test.ts (4 tests) 6ms
+ ✓ tests/perf/guard.test.ts (17 tests) 17ms
+(node:44372) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/perf/consumer-fixture.test.ts (4 tests) 292ms
+
+ Test Files  6 passed (6)
+      Tests  40 passed (40)
+   Start at  16:29:05
+   Duration  589ms (transform 234ms, setup 0ms, import 569ms, tests 331ms, environment 1ms)
+

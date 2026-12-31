@@ -1,0 +1,25 @@
+=== verify:release 汇总 ===
+PASS  lint exit=0 duration=1461ms
+PASS  format:check exit=0 duration=1494ms
+PASS  typecheck exit=0 duration=42290ms
+PASS  check:api-freeze exit=0 duration=1691ms
+PASS  test:unit exit=0 duration=310192ms
+PASS  test:coverage exit=0 duration=294437ms
+PASS  build:ui exit=0 duration=23856ms
+PASS  build:ai exit=0 duration=13567ms
+PASS  test:package exit=0 duration=350885ms
+PASS  test:treeshake exit=0 duration=290464ms
+PASS  test:consumer exit=0 duration=617428ms
+PASS  probe:build exit=0 duration=7672ms
+PASS  playground:build exit=0 duration=8025ms
+PASS  admin-example:build exit=0 duration=5072ms
+PASS  ai-workspace-example:build exit=0 duration=6010ms
+PASS  migration-example:build exit=0 duration=6104ms
+PASS  docs:build exit=0 duration=19250ms
+PASS  docs:check:api exit=0 duration=1363ms
+PASS  docs:check:coverage exit=0 duration=1225ms
+FAIL  test:perf exit=1 duration=46290ms
+SKIP  test:e2e（未选中）
+SKIP  test:visual（未选中）
+SKIP  test:a11y（未选中）
+overall exit=1

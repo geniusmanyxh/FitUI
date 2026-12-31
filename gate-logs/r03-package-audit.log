@@ -1,0 +1,13 @@
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/r03
+
+(node:33824) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/package/package-audit.test.ts (14 tests) 10032ms
+     ✓ package.json 声明字段完整，dependencies 仅公开包，运行时无 workspace:/@fit-internal 残留  9692ms
+
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+   Start at  04:58:31
+   Duration  10.41s (transform 70ms, setup 0ms, import 245ms, tests 10.03s, environment 0ms)
+

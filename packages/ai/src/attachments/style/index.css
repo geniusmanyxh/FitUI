@@ -1,0 +1,233 @@
+/**
+ * FitAiAttachments 样式（design-system.md + C01 冻结样板）。
+ * 颜色一律走语义 tokens（明暗由 data-fit-theme 自动切换，禁硬编码色值）；
+ * 组件内部变量以 --_fit-ai-attachments- 前缀，须在本选择器作用域内解析。
+ */
+.fit-ai-attachments {
+  --_fit-ai-attachments-preview: var(--fit-control-height-md);
+  --_fit-ai-attachments-icon: var(--fit-icon-size-20);
+  --_fit-ai-attachments-remove: var(--fit-control-height-sm);
+  --_fit-ai-attachments-spinner: var(--fit-icon-size-16);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--fit-space-8);
+  font-family: var(--fit-font-family);
+  font-size: var(--fit-text-body-size);
+  line-height: var(--fit-text-body-line-height);
+  color: var(--fit-color-text-primary);
+}
+
+.fit-ai-attachments__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fit-space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fit-ai-attachments__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fit-space-4);
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: var(--fit-space-4);
+  border: var(--fit-border-width) solid var(--fit-color-border);
+  border-radius: var(--fit-radius-md);
+  background: var(--fit-color-bg-surface);
+  transition: border-color var(--fit-motion-duration-fast) var(--fit-motion-ease-standard);
+}
+.fit-ai-attachments__item.is-uploading {
+  border-color: var(--fit-color-primary);
+}
+.fit-ai-attachments__item.is-error {
+  border-color: var(--fit-color-danger);
+}
+
+.fit-ai-attachments__main {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fit-space-8);
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  padding: var(--fit-space-4);
+  border: none;
+  border-radius: var(--fit-radius-sm);
+  background: transparent;
+  color: var(--fit-color-text-primary);
+  font-family: inherit;
+  font-size: var(--fit-text-body-size);
+  line-height: var(--fit-text-body-line-height);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--fit-motion-duration-fast) var(--fit-motion-ease-standard);
+}
+.fit-ai-attachments__main:hover:not(:disabled) {
+  background: var(--fit-state-hover-bg);
+}
+.fit-ai-attachments__main:active:not(:disabled) {
+  background: var(--fit-state-active-bg);
+}
+.fit-ai-attachments__main:focus-visible {
+  outline: var(--fit-focus-ring-width) solid var(--fit-color-primary);
+  outline-offset: var(--fit-focus-ring-offset);
+}
+.fit-ai-attachments__main:disabled {
+  opacity: var(--fit-opacity-disabled);
+  cursor: not-allowed;
+}
+
+.fit-ai-attachments__preview {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--_fit-ai-attachments-preview);
+  height: var(--_fit-ai-attachments-preview);
+  overflow: hidden;
+  border-radius: var(--fit-radius-sm);
+  background: var(--fit-color-bg-page);
+  color: var(--fit-color-text-secondary);
+}
+.fit-ai-attachments__thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.fit-ai-attachments__icon {
+  flex: none;
+  width: var(--_fit-ai-attachments-icon);
+  height: var(--_fit-ai-attachments-icon);
+}
+
+.fit-ai-attachments__spinner {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  width: var(--_fit-ai-attachments-spinner);
+  height: var(--_fit-ai-attachments-spinner);
+  margin: auto;
+  border: 2px solid var(--fit-color-border);
+  border-top-color: var(--fit-color-primary);
+  border-radius: var(--fit-radius-circle);
+  animation: fit-ai-attachments-spin var(--fit-motion-duration-spin) var(--fit-motion-ease-linear)
+    infinite;
+}
+@keyframes fit-ai-attachments-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.fit-ai-attachments__info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--fit-space-4);
+  min-width: 0;
+}
+.fit-ai-attachments__name {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--fit-color-text-primary);
+  font-size: var(--fit-text-body-size);
+  line-height: var(--fit-text-body-line-height);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fit-ai-attachments__size {
+  color: var(--fit-color-text-secondary);
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
+}
+.fit-ai-attachments__status {
+  color: var(--fit-color-text-secondary);
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
+}
+.fit-ai-attachments__status--error {
+  color: var(--fit-color-danger);
+}
+
+.fit-ai-attachments__remove {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--_fit-ai-attachments-remove);
+  height: var(--_fit-ai-attachments-remove);
+  padding: 0;
+  border: none;
+  border-radius: var(--fit-radius-sm);
+  background: transparent;
+  color: var(--fit-color-text-secondary);
+  cursor: pointer;
+  transition:
+    background-color var(--fit-motion-duration-fast) var(--fit-motion-ease-standard),
+    color var(--fit-motion-duration-fast) var(--fit-motion-ease-standard);
+}
+.fit-ai-attachments__remove svg {
+  width: var(--fit-icon-size-14);
+  height: var(--fit-icon-size-14);
+}
+.fit-ai-attachments__remove:hover:not(:disabled) {
+  background: var(--fit-state-hover-bg);
+  color: var(--fit-color-danger);
+}
+.fit-ai-attachments__remove:active:not(:disabled) {
+  background: var(--fit-state-active-bg);
+}
+.fit-ai-attachments__remove:focus-visible {
+  outline: var(--fit-focus-ring-width) solid var(--fit-color-primary);
+  outline-offset: var(--fit-focus-ring-offset);
+}
+.fit-ai-attachments__remove:disabled {
+  opacity: var(--fit-opacity-disabled);
+  cursor: not-allowed;
+}
+
+.fit-ai-attachments__empty {
+  color: var(--fit-color-text-secondary);
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
+}
+
+/* ---------- 尺寸（md 即基样式） ---------- */
+.fit-ai-attachments--sm {
+  --_fit-ai-attachments-preview: var(--fit-control-height-sm);
+  --_fit-ai-attachments-icon: var(--fit-icon-size-16);
+  --_fit-ai-attachments-remove: var(--fit-space-24);
+  --_fit-ai-attachments-spinner: var(--fit-icon-size-14);
+}
+.fit-ai-attachments--sm .fit-ai-attachments__main {
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
+}
+.fit-ai-attachments--sm .fit-ai-attachments__name {
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
+}
+.fit-ai-attachments--lg {
+  --_fit-ai-attachments-preview: var(--fit-control-height-lg);
+  --_fit-ai-attachments-icon: var(--fit-icon-size-24);
+  --_fit-ai-attachments-remove: var(--fit-control-height-md);
+  --_fit-ai-attachments-spinner: var(--fit-icon-size-20);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fit-ai-attachments__item,
+  .fit-ai-attachments__main,
+  .fit-ai-attachments__remove {
+    transition: none;
+  }
+  .fit-ai-attachments__spinner {
+    animation: none;
+  }
+}

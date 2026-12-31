@@ -1,0 +1,81 @@
+
+> fitui@ test:e2e:chromium F:\CodeSpace\FitUI\.worktrees\a04
+> pnpm --filter @fit-internal/testing exec playwright test --config=../../playwright.config.ts --project=chromium-* "tests/e2e/components/a04.spec.ts"
+
+[WebServer] (node:49272) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:48544) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:11600) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:55580) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:54440) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:32220) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] docs 构建完成，用时 5.0s
+(node:44232) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+Running 48 tests using 1 worker
+
+(node:44236) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium-desktop-1440] › ..\..\tests\e2e\components\a04.spec.ts:42:1 › Actions：复制成功/状态恢复、重试、反馈切换与取消、尺寸/禁用/仅反馈 (3.8s)
+  ok  2 [chromium-desktop-1440] › ..\..\tests\e2e\components\a04.spec.ts:105:1 › Actions：剪贴板失败与不可用时 emit ok=false 且不抛错 (452ms)
+  ok  3 [chromium-desktop-1440] › ..\..\tests\e2e\components\a04.spec.ts:128:1 › Actions：反馈示例 v-model:feedback 与预设选中态 (400ms)
+  ok  4 [chromium-desktop-1440] › ..\..\tests\e2e\components\a04.spec.ts:152:1 › Actions：自定义操作（danger/disabled）与默认插槽禁用联动 (440ms)
+  ok  5 [chromium-desktop-1440] › ..\..\tests\e2e\components\a04.spec.ts:175:1 › Sources：列表语义、安全链接属性与 source-click 事件 (310ms)
+  ok  6 [chromium-desktop-1440] › ..\..\tests\e2e\components\a04.spec.ts:200:1 › Sources：rich 示例站点/摘要与 max 折叠展开（键盘可达） (365ms)
+  ok  7 [chromium-desktop-1440] › ..\..\tests\e2e\components\a04.spec.ts:227:1 › Sources：危险 URL 降级为按钮，不渲染危险 href 且仅触发事件 (347ms)
+  ok  8 [chromium-desktop-1440] › ..\..\tests\e2e\components\a04.spec.ts:248:1 › Attachments：缩略图/大小格式化/选择/尺寸/禁用 (385ms)
+  ok  9 [chromium-desktop-1440] › ..\..\tests\e2e\components\a04.spec.ts:275:1 › Attachments：图片加载失败回退文件图标且不破版 (329ms)
+  ok 10 [chromium-desktop-1440] › ..\..\tests\e2e\components\a04.spec.ts:287:1 › Attachments：状态呈现（pending/uploading/done/error）与危险 URL (337ms)
+  ok 11 [chromium-desktop-1440] › ..\..\tests\e2e\components\a04.spec.ts:317:1 › Attachments：removable 移除、aria-label 含文件名、disabled 阻断 (357ms)
+  ok 12 [chromium-desktop-1440] › ..\..\tests\e2e\components\a04.spec.ts:341:1 › 明暗主题：三组件暗色语义色生效且移动端不横向溢出 (536ms)
+(node:46424) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 13 [chromium-laptop-1280] › ..\..\tests\e2e\components\a04.spec.ts:42:1 › Actions：复制成功/状态恢复、重试、反馈切换与取消、尺寸/禁用/仅反馈 (2.7s)
+  ok 14 [chromium-laptop-1280] › ..\..\tests\e2e\components\a04.spec.ts:105:1 › Actions：剪贴板失败与不可用时 emit ok=false 且不抛错 (450ms)
+  ok 15 [chromium-laptop-1280] › ..\..\tests\e2e\components\a04.spec.ts:128:1 › Actions：反馈示例 v-model:feedback 与预设选中态 (437ms)
+  ok 16 [chromium-laptop-1280] › ..\..\tests\e2e\components\a04.spec.ts:152:1 › Actions：自定义操作（danger/disabled）与默认插槽禁用联动 (418ms)
+  ok 17 [chromium-laptop-1280] › ..\..\tests\e2e\components\a04.spec.ts:175:1 › Sources：列表语义、安全链接属性与 source-click 事件 (350ms)
+  ok 18 [chromium-laptop-1280] › ..\..\tests\e2e\components\a04.spec.ts:200:1 › Sources：rich 示例站点/摘要与 max 折叠展开（键盘可达） (378ms)
+  ok 19 [chromium-laptop-1280] › ..\..\tests\e2e\components\a04.spec.ts:227:1 › Sources：危险 URL 降级为按钮，不渲染危险 href 且仅触发事件 (296ms)
+  ok 20 [chromium-laptop-1280] › ..\..\tests\e2e\components\a04.spec.ts:248:1 › Attachments：缩略图/大小格式化/选择/尺寸/禁用 (347ms)
+  ok 21 [chromium-laptop-1280] › ..\..\tests\e2e\components\a04.spec.ts:275:1 › Attachments：图片加载失败回退文件图标且不破版 (311ms)
+  ok 22 [chromium-laptop-1280] › ..\..\tests\e2e\components\a04.spec.ts:287:1 › Attachments：状态呈现（pending/uploading/done/error）与危险 URL (340ms)
+  ok 23 [chromium-laptop-1280] › ..\..\tests\e2e\components\a04.spec.ts:317:1 › Attachments：removable 移除、aria-label 含文件名、disabled 阻断 (381ms)
+  ok 24 [chromium-laptop-1280] › ..\..\tests\e2e\components\a04.spec.ts:341:1 › 明暗主题：三组件暗色语义色生效且移动端不横向溢出 (556ms)
+(node:32172) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 25 [chromium-tablet-768] › ..\..\tests\e2e\components\a04.spec.ts:42:1 › Actions：复制成功/状态恢复、重试、反馈切换与取消、尺寸/禁用/仅反馈 (2.7s)
+  ok 26 [chromium-tablet-768] › ..\..\tests\e2e\components\a04.spec.ts:105:1 › Actions：剪贴板失败与不可用时 emit ok=false 且不抛错 (450ms)
+  ok 27 [chromium-tablet-768] › ..\..\tests\e2e\components\a04.spec.ts:128:1 › Actions：反馈示例 v-model:feedback 与预设选中态 (437ms)
+  ok 28 [chromium-tablet-768] › ..\..\tests\e2e\components\a04.spec.ts:152:1 › Actions：自定义操作（danger/disabled）与默认插槽禁用联动 (452ms)
+  ok 29 [chromium-tablet-768] › ..\..\tests\e2e\components\a04.spec.ts:175:1 › Sources：列表语义、安全链接属性与 source-click 事件 (364ms)
+  ok 30 [chromium-tablet-768] › ..\..\tests\e2e\components\a04.spec.ts:200:1 › Sources：rich 示例站点/摘要与 max 折叠展开（键盘可达） (379ms)
+  ok 31 [chromium-tablet-768] › ..\..\tests\e2e\components\a04.spec.ts:227:1 › Sources：危险 URL 降级为按钮，不渲染危险 href 且仅触发事件 (348ms)
+  ok 32 [chromium-tablet-768] › ..\..\tests\e2e\components\a04.spec.ts:248:1 › Attachments：缩略图/大小格式化/选择/尺寸/禁用 (332ms)
+  ok 33 [chromium-tablet-768] › ..\..\tests\e2e\components\a04.spec.ts:275:1 › Attachments：图片加载失败回退文件图标且不破版 (352ms)
+  ok 34 [chromium-tablet-768] › ..\..\tests\e2e\components\a04.spec.ts:287:1 › Attachments：状态呈现（pending/uploading/done/error）与危险 URL (361ms)
+  ok 35 [chromium-tablet-768] › ..\..\tests\e2e\components\a04.spec.ts:317:1 › Attachments：removable 移除、aria-label 含文件名、disabled 阻断 (366ms)
+  ok 36 [chromium-tablet-768] › ..\..\tests\e2e\components\a04.spec.ts:341:1 › 明暗主题：三组件暗色语义色生效且移动端不横向溢出 (537ms)
+(node:25316) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 37 [chromium-mobile-390] › ..\..\tests\e2e\components\a04.spec.ts:42:1 › Actions：复制成功/状态恢复、重试、反馈切换与取消、尺寸/禁用/仅反馈 (2.7s)
+  ok 38 [chromium-mobile-390] › ..\..\tests\e2e\components\a04.spec.ts:105:1 › Actions：剪贴板失败与不可用时 emit ok=false 且不抛错 (477ms)
+  ok 39 [chromium-mobile-390] › ..\..\tests\e2e\components\a04.spec.ts:128:1 › Actions：反馈示例 v-model:feedback 与预设选中态 (403ms)
+  ok 40 [chromium-mobile-390] › ..\..\tests\e2e\components\a04.spec.ts:152:1 › Actions：自定义操作（danger/disabled）与默认插槽禁用联动 (431ms)
+  ok 41 [chromium-mobile-390] › ..\..\tests\e2e\components\a04.spec.ts:175:1 › Sources：列表语义、安全链接属性与 source-click 事件 (347ms)
+  ok 42 [chromium-mobile-390] › ..\..\tests\e2e\components\a04.spec.ts:200:1 › Sources：rich 示例站点/摘要与 max 折叠展开（键盘可达） (363ms)
+  ok 43 [chromium-mobile-390] › ..\..\tests\e2e\components\a04.spec.ts:227:1 › Sources：危险 URL 降级为按钮，不渲染危险 href 且仅触发事件 (331ms)
+  ok 44 [chromium-mobile-390] › ..\..\tests\e2e\components\a04.spec.ts:248:1 › Attachments：缩略图/大小格式化/选择/尺寸/禁用 (387ms)
+  ok 45 [chromium-mobile-390] › ..\..\tests\e2e\components\a04.spec.ts:275:1 › Attachments：图片加载失败回退文件图标且不破版 (320ms)
+  ok 46 [chromium-mobile-390] › ..\..\tests\e2e\components\a04.spec.ts:287:1 › Attachments：状态呈现（pending/uploading/done/error）与危险 URL (350ms)
+  ok 47 [chromium-mobile-390] › ..\..\tests\e2e\components\a04.spec.ts:317:1 › Attachments：removable 移除、aria-label 含文件名、disabled 阻断 (367ms)
+  ok 48 [chromium-mobile-390] › ..\..\tests\e2e\components\a04.spec.ts:341:1 › 明暗主题：三组件暗色语义色生效且移动端不横向溢出 (533ms)
+
+  48 passed (43.3s)
+E2E_EXIT=0

@@ -16,6 +16,12 @@ const galleryURL = `http://localhost:${galleryPort}`
 // 订单管理参考应用（C15）；admin-example 侧 spec 用 test.use({ baseURL: adminURL }) 覆盖。
 const adminPort = Number(process.env.FIT_ADMIN_TEST_PORT ?? 5148)
 const adminURL = `http://localhost:${adminPort}`
+// AI 工作台参考应用（A09）；ai-workspace-example 侧 spec 用 test.use({ baseURL: aiWorkspaceURL }) 覆盖。
+const aiWorkspacePort = Number(process.env.FIT_AI_WORKSPACE_TEST_PORT ?? 5163)
+const aiWorkspaceURL = `http://localhost:${aiWorkspacePort}`
+// 1.x → 2.0 迁移参考应用（R05）；migration-example 侧 spec 用 test.use({ baseURL: migrationURL }) 覆盖。
+const migrationPort = Number(process.env.FIT_MIGRATION_TEST_PORT ?? 5153)
+const migrationURL = `http://localhost:${migrationPort}`
 
 /** 任务卡约定的四档视口。 */
 const viewports = [
@@ -94,6 +100,24 @@ export default defineConfig({
       command: 'pnpm --filter @fit-apps/admin-example dev',
       env: { FIT_ADMIN_PORT: String(adminPort) },
       url: adminURL,
+      reuseExistingServer: !process.env.CI,
+      timeout: 60_000,
+      stdout: 'ignore',
+      stderr: 'pipe',
+    },
+    {
+      command: 'pnpm --filter @fit-apps/ai-workspace-example dev',
+      env: { FIT_AI_WORKSPACE_PORT: String(aiWorkspacePort) },
+      url: aiWorkspaceURL,
+      reuseExistingServer: !process.env.CI,
+      timeout: 60_000,
+      stdout: 'ignore',
+      stderr: 'pipe',
+    },
+    {
+      command: 'pnpm --filter @fit-apps/migration-example dev',
+      env: { FIT_MIGRATION_PORT: String(migrationPort) },
+      url: migrationURL,
       reuseExistingServer: !process.env.CI,
       timeout: 60_000,
       stdout: 'ignore',

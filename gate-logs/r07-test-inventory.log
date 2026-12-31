@@ -1,0 +1,50 @@
+PROJECT COUNTS
+chromium-desktop-1440 382
+chromium-laptop-1280 382
+chromium-tablet-768 382
+chromium-mobile-390 382
+firefox-desktop-1440 382
+firefox-laptop-1280 382
+firefox-tablet-768 382
+firefox-mobile-390 382
+webkit-desktop-1440 382
+webkit-laptop-1280 382
+webkit-tablet-768 382
+webkit-mobile-390 382
+visual-chromium 169
+a11y-chromium 516
+
+E2E chromium-desktop-1440 by app:
+{
+ "admin-example": 13,
+ "ai": 13,
+ "ai-workspace-example": 11,
+ "components": 257,
+ "docs": 31,
+ "root:fixture-host.spec.ts": 2,
+ "integration": 16,
+ "migration-example": 6,
+ "mobile": 12,
+ "playground": 20,
+ "root:smoke.spec.ts": 1
+}
+
+visual:
+{
+ "visual:admin-example": 3,
+ "visual:ai-workspace-example": 3,
+ "visual:components": 157,
+ "visual:migration-example": 3,
+ "visual:theme-baseline.spec.ts": 3
+}
+
+a11y:
+{
+ "a11y:admin-example": 8,
+ "a11y:ai": 5,
+ "a11y:ai-workspace-example": 7,
+ "a11y:components": 471,
+ "a11y:docs": 14,
+ "a11y:migration-example": 7,
+ "a11y:playground.spec.ts": 4
+}

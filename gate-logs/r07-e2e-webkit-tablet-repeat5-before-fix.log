@@ -1,0 +1,285 @@
+[WebServer] (node:44488) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:46880) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:27384) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:63252) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:72640) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:72596) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:25300) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:72524) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:62788) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] The `runner` config loader is deprecated and will be removed in Vite 9. Use `bundle` or `native` instead.
+[WebServer] (node:2032) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] docs 构建完成，用时 16.8s
+(node:54944) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+Running 10 tests using 1 worker
+
+(node:32952) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   1 [webkit-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:313:1 › full-chat：streaming 期停止 → cancelled 且内容保留 (9.0s)
+(node:68728) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   2 [webkit-tablet-768] › ..\..\tests\e2e\components\c12.spec.ts:6:1 › Table：remoteSort 仅通知业务、sort-change 取消传 null 且 sort 保持旧契约 (8.0s)
+(node:72416) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   3 [webkit-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:313:1 › full-chat：streaming 期停止 → cancelled 且内容保留 (8.7s)
+(node:30016) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  4 [webkit-tablet-768] › ..\..\tests\e2e\components\c12.spec.ts:6:1 › Table：remoteSort 仅通知业务、sort-change 取消传 null 且 sort 保持旧契约 (3.7s)
+(node:23744) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   5 [webkit-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:313:1 › full-chat：streaming 期停止 → cancelled 且内容保留 (8.5s)
+(node:24876) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   6 [webkit-tablet-768] › ..\..\tests\e2e\components\c12.spec.ts:6:1 › Table：remoteSort 仅通知业务、sort-change 取消传 null 且 sort 保持旧契约 (7.9s)
+(node:15596) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   7 [webkit-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:313:1 › full-chat：streaming 期停止 → cancelled 且内容保留 (8.9s)
+(node:35808) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  8 [webkit-tablet-768] › ..\..\tests\e2e\components\c12.spec.ts:6:1 › Table：remoteSort 仅通知业务、sort-change 取消传 null 且 sort 保持旧契约 (3.2s)
+(node:71848) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  9 [webkit-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:313:1 › full-chat：streaming 期停止 → cancelled 且内容保留 (3.0s)
+  ok 10 [webkit-tablet-768] › ..\..\tests\e2e\components\c12.spec.ts:6:1 › Table：remoteSort 仅通知业务、sort-change 取消传 null 且 sort 保持旧契约 (3.2s)
+
+
+  1) [webkit-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:313:1 › full-chat：streaming 期停止 → cancelled 且内容保留 
+
+    Error: expect(locator).not.toContainText(expected) failed
+
+    Locator: getByTestId('full-chat').locator('.fit-ai-bubble-list__item .fit-ai-bubble__content').last()
+    Expected substring: not "你好，我是 Fit 助手。很高兴为你服务！"
+    Received string: "你好，我是 Fit 助手。很高兴为你服务！
+    "
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "not toContainText" getByTestId('full-chat').locator('.fit-ai-bubble-list__item .fit-ai-bubble__content').last() with timeout 5000ms
+      - waiting for getByTestId('full-chat').locator('.fit-ai-bubble-list__item .fit-ai-bubble__content').last()
+        13 × locator resolved to <div class="fit-ai-bubble__content">…</div>
+           - unexpected value "你好，我是 Fit 助手。很高兴为你服务！
+    "
+
+
+      325 |   const content = chat.locator('.fit-ai-bubble-list__item .fit-ai-bubble__content').last()
+      326 |   await expect(content).not.toBeEmpty()
+    > 327 |   await expect(content).not.toContainText(FULL_REPLY)
+          |                             ^
+      328 | })
+      329 |
+      330 | test('full-chat：pending 期取消 → cancelled', async ({ page }) => {
+        at F:\CodeSpace\FitUI\.worktrees\r07\tests\e2e\components\a03.spec.ts:327:29
+
+    Error Context: ..\..\test-results\e2e-components-a03-full-chat：streaming-期停止-→-cancelled-且内容保留-webkit-tablet-768\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-components-a03-full-chat：streaming-期停止-→-cancelled-且内容保留-webkit-tablet-768\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-components-a03-full-chat：streaming-期停止-→-cancelled-且内容保留-webkit-tablet-768\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [webkit-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:313:1 › full-chat：streaming 期停止 → cancelled 且内容保留 
+
+    Error: expect(locator).not.toContainText(expected) failed
+
+    Locator: getByTestId('full-chat').locator('.fit-ai-bubble-list__item .fit-ai-bubble__content').last()
+    Expected substring: not "你好，我是 Fit 助手。很高兴为你服务！"
+    Received string: "你好，我是 Fit 助手。很高兴为你服务！
+    "
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "not toContainText" getByTestId('full-chat').locator('.fit-ai-bubble-list__item .fit-ai-bubble__content').last() with timeout 5000ms
+      - waiting for getByTestId('full-chat').locator('.fit-ai-bubble-list__item .fit-ai-bubble__content').last()
+        13 × locator resolved to <div class="fit-ai-bubble__content">…</div>
+           - unexpected value "你好，我是 Fit 助手。很高兴为你服务！
+    "
+
+
+      325 |   const content = chat.locator('.fit-ai-bubble-list__item .fit-ai-bubble__content').last()
+      326 |   await expect(content).not.toBeEmpty()
+    > 327 |   await expect(content).not.toContainText(FULL_REPLY)
+          |                             ^
+      328 | })
+      329 |
+      330 | test('full-chat：pending 期取消 → cancelled', async ({ page }) => {
+        at F:\CodeSpace\FitUI\.worktrees\r07\tests\e2e\components\a03.spec.ts:327:29
+
+    Error Context: ..\..\test-results\e2e-components-a03-full-chat：streaming-期停止-→-cancelled-且内容保留-webkit-tablet-768-repeat1\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-components-a03-full-chat：streaming-期停止-→-cancelled-且内容保留-webkit-tablet-768-repeat1\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-components-a03-full-chat：streaming-期停止-→-cancelled-且内容保留-webkit-tablet-768-repeat1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [webkit-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:313:1 › full-chat：streaming 期停止 → cancelled 且内容保留 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByTestId('full-chat-status')
+    Expected: "cancelled"
+    Received: "completed"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" getByTestId('full-chat-status') with timeout 5000ms
+      - waiting for getByTestId('full-chat-status')
+        13 × locator resolved to <code data-testid="full-chat-status">completed</code>
+           - unexpected value "completed"
+
+
+      322 |     .toBe('streaming')
+      323 |   await chat.getByRole('button', { name: '停止生成' }).click()
+    > 324 |   await expect(status).toHaveText('cancelled')
+          |                        ^
+      325 |   const content = chat.locator('.fit-ai-bubble-list__item .fit-ai-bubble__content').last()
+      326 |   await expect(content).not.toBeEmpty()
+      327 |   await expect(content).not.toContainText(FULL_REPLY)
+        at F:\CodeSpace\FitUI\.worktrees\r07\tests\e2e\components\a03.spec.ts:324:24
+
+    Error Context: ..\..\test-results\e2e-components-a03-full-chat：streaming-期停止-→-cancelled-且内容保留-webkit-tablet-768-repeat2\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-components-a03-full-chat：streaming-期停止-→-cancelled-且内容保留-webkit-tablet-768-repeat2\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-components-a03-full-chat：streaming-期停止-→-cancelled-且内容保留-webkit-tablet-768-repeat2\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [webkit-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:313:1 › full-chat：streaming 期停止 → cancelled 且内容保留 
+
+    Error: expect(locator).not.toContainText(expected) failed
+
+    Locator: getByTestId('full-chat').locator('.fit-ai-bubble-list__item .fit-ai-bubble__content').last()
+    Expected substring: not "你好，我是 Fit 助手。很高兴为你服务！"
+    Received string: "你好，我是 Fit 助手。很高兴为你服务！
+    "
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "not toContainText" getByTestId('full-chat').locator('.fit-ai-bubble-list__item .fit-ai-bubble__content').last() with timeout 5000ms
+      - waiting for getByTestId('full-chat').locator('.fit-ai-bubble-list__item .fit-ai-bubble__content').last()
+        13 × locator resolved to <div class="fit-ai-bubble__content">…</div>
+           - unexpected value "你好，我是 Fit 助手。很高兴为你服务！
+    "
+
+
+      325 |   const content = chat.locator('.fit-ai-bubble-list__item .fit-ai-bubble__content').last()
+      326 |   await expect(content).not.toBeEmpty()
+    > 327 |   await expect(content).not.toContainText(FULL_REPLY)
+          |                             ^
+      328 | })
+      329 |
+      330 | test('full-chat：pending 期取消 → cancelled', async ({ page }) => {
+        at F:\CodeSpace\FitUI\.worktrees\r07\tests\e2e\components\a03.spec.ts:327:29
+
+    Error Context: ..\..\test-results\e2e-components-a03-full-chat：streaming-期停止-→-cancelled-且内容保留-webkit-tablet-768-repeat3\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-components-a03-full-chat：streaming-期停止-→-cancelled-且内容保留-webkit-tablet-768-repeat3\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-components-a03-full-chat：streaming-期停止-→-cancelled-且内容保留-webkit-tablet-768-repeat3\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [webkit-tablet-768] › ..\..\tests\e2e\components\c12.spec.ts:6:1 › Table：remoteSort 仅通知业务、sort-change 取消传 null 且 sort 保持旧契约 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('table-remote-sort').locator('tbody tr.fit-table__row').first()
+    Expected substring: "星河科技"
+    Received string:    "4青禾贸易900已完成"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" getByTestId('table-remote-sort').locator('tbody tr.fit-table__row').first() with timeout 5000ms
+      - waiting for getByTestId('table-remote-sort').locator('tbody tr.fit-table__row').first()
+        13 × locator resolved to <tr class="fit-table__row">…</tr>
+           - unexpected value "4青禾贸易900已完成"
+
+
+      21 |   await expect(th).toHaveAttribute('aria-sort', 'ascending')
+      22 |   await expect(table.locator('.fit-loading--cover')).toBeVisible()
+    > 23 |   await expect(firstRow).toContainText('星河科技')
+         |                          ^
+      24 |   await expect(state).toHaveText('排序：amount ascending · sort ×1 · 请求 ×1')
+      25 |   await expect(firstRow).toContainText('青禾贸易')
+      26 |
+        at F:\CodeSpace\FitUI\.worktrees\r07\tests\e2e\components\c12.spec.ts:23:26
+
+    Error Context: ..\..\test-results\e2e-components-c12-Table：r-92a3a-hange-取消传-null-且-sort-保持旧契约-webkit-tablet-768\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-components-c12-Table：r-92a3a-hange-取消传-null-且-sort-保持旧契约-webkit-tablet-768\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-components-c12-Table：r-92a3a-hange-取消传-null-且-sort-保持旧契约-webkit-tablet-768\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [webkit-tablet-768] › ..\..\tests\e2e\components\c12.spec.ts:6:1 › Table：remoteSort 仅通知业务、sort-change 取消传 null 且 sort 保持旧契约 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('table-remote-sort').locator('tbody tr.fit-table__row').first()
+    Expected substring: "星河科技"
+    Received string:    "4青禾贸易900已完成"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" getByTestId('table-remote-sort').locator('tbody tr.fit-table__row').first() with timeout 5000ms
+      - waiting for getByTestId('table-remote-sort').locator('tbody tr.fit-table__row').first()
+        13 × locator resolved to <tr class="fit-table__row">…</tr>
+           - unexpected value "4青禾贸易900已完成"
+
+
+      21 |   await expect(th).toHaveAttribute('aria-sort', 'ascending')
+      22 |   await expect(table.locator('.fit-loading--cover')).toBeVisible()
+    > 23 |   await expect(firstRow).toContainText('星河科技')
+         |                          ^
+      24 |   await expect(state).toHaveText('排序：amount ascending · sort ×1 · 请求 ×1')
+      25 |   await expect(firstRow).toContainText('青禾贸易')
+      26 |
+        at F:\CodeSpace\FitUI\.worktrees\r07\tests\e2e\components\c12.spec.ts:23:26
+
+    Error Context: ..\..\test-results\e2e-components-c12-Table：r-92a3a-hange-取消传-null-且-sort-保持旧契约-webkit-tablet-768-repeat2\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-components-c12-Table：r-92a3a-hange-取消传-null-且-sort-保持旧契约-webkit-tablet-768-repeat2\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-components-c12-Table：r-92a3a-hange-取消传-null-且-sort-保持旧契约-webkit-tablet-768-repeat2\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6 failed
+    [webkit-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:313:1 › full-chat：streaming 期停止 → cancelled 且内容保留 
+    [webkit-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:313:1 › full-chat：streaming 期停止 → cancelled 且内容保留 
+    [webkit-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:313:1 › full-chat：streaming 期停止 → cancelled 且内容保留 
+    [webkit-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:313:1 › full-chat：streaming 期停止 → cancelled 且内容保留 
+    [webkit-tablet-768] › ..\..\tests\e2e\components\c12.spec.ts:6:1 › Table：remoteSort 仅通知业务、sort-change 取消传 null 且 sort 保持旧契约 
+    [webkit-tablet-768] › ..\..\tests\e2e\components\c12.spec.ts:6:1 › Table：remoteSort 仅通知业务、sort-change 取消传 null 且 sort 保持旧契约 
+  4 passed (2.0m)
+undefined
+F:\CodeSpace\FitUI\.worktrees\r07\internal\testing:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command "playwright" not found
+EXIT:1

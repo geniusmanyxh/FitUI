@@ -1,0 +1,82 @@
+Scope: all 19 workspace projects
+Lockfile is up to date, resolution step is skipped
+Already up to date
+
+. preinstall$ node ./scripts/preinstall.js
+. preinstall: Done
+. prepare$ husky
+. prepare: Done
+Done in 737ms using pnpm v10.27.0
+install EXIT:0
+app-typecheck EXIT:0
+
+> fitui@ docs:build F:\CodeSpace\FitUI\.worktrees\r05
+> pnpm --filter @fit-apps/docs build
+
+
+> @fit-apps/docs@0.0.0 build F:\CodeSpace\FitUI\.worktrees\r05\apps\docs
+> vitepress build
+
+
+  vitepress 2.0.0-alpha.21  (using vite 8.4.5)
+
+- building client + server bundles...
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[32m✓[0m building client + server bundles...
+- rendering pages...
+[32m✓[0m rendering pages...
+build complete in 4.72s.
+docs:build EXIT:0
+
+> @fit-apps/docs@0.0.0 check:api F:\CodeSpace\FitUI\.worktrees\r05\apps\docs
+> node scripts/check-api.mjs
+
+
+合计：41 组件，缺页 0，差异 0 条。
+check:api EXIT:0
+
+> @fit-apps/docs@0.0.0 check:coverage F:\CodeSpace\FitUI\.worktrees\r05\apps\docs
+> node scripts/check-coverage.mjs
+
+covered  icon
+covered  button
+covered  divider
+covered  tag
+covered  badge
+covered  avatar
+covered  progress
+covered  card
+covered  empty
+covered  skeleton
+covered  result
+covered  checkbox
+covered  radio
+covered  switch
+covered  form
+covered  input
+covered  input-number
+covered  textarea
+covered  dialog
+covered  drawer
+covered  loading
+covered  tooltip
+covered  popover
+covered  dropdown
+covered  alert
+covered  message
+covered  notification
+covered  table
+covered  pagination
+covered  menu
+covered  tabs
+covered  breadcrumb
+covered  select
+covered  code-block
+covered  config-provider
+
+合计 35 目录：covered 35 / pending 0 / missing 0
+check:coverage EXIT:0

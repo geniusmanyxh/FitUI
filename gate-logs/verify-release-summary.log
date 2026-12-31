@@ -1,0 +1,25 @@
+=== verify:release 汇总 ===
+SKIP  lint（未选中）
+SKIP  format:check（未选中）
+SKIP  typecheck（未选中）
+SKIP  check:api-freeze（未选中）
+SKIP  test:unit（未选中）
+SKIP  test:coverage（未选中）
+SKIP  build:ui（未选中）
+SKIP  build:ai（未选中）
+SKIP  test:package（未选中）
+SKIP  test:treeshake（未选中）
+SKIP  test:consumer（未选中）
+SKIP  probe:build（未选中）
+SKIP  playground:build（未选中）
+SKIP  admin-example:build（未选中）
+SKIP  ai-workspace-example:build（未选中）
+SKIP  migration-example:build（未选中）
+SKIP  docs:build（未选中）
+SKIP  docs:check:api（未选中）
+SKIP  docs:check:coverage（未选中）
+PASS  test:perf exit=0 duration=8829ms
+SKIP  test:e2e（未选中）
+SKIP  test:visual（未选中）
+SKIP  test:a11y（未选中）
+overall exit=0

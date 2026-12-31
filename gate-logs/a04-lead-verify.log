@@ -1,0 +1,1401 @@
+=== lint ===
+
+> fitui@ lint F:\CodeSpace\FitUI\.worktrees\beta3-integration
+> oxlint .
+
+Found 0 warnings and 0 errors.
+Finished in 210ms on 1009 files with 96 rules using 32 threads.
+EXIT:lint:0
+=== format:check ===
+
+> fitui@ format:check F:\CodeSpace\FitUI\.worktrees\beta3-integration
+> oxfmt --check .
+
+Checking formatting...
+
+All matched files use the correct format.
+Finished in 499ms on 1211 files using 32 threads.
+EXIT:format:check:0
+=== typecheck ===
+
+> fitui@ typecheck F:\CodeSpace\FitUI\.worktrees\beta3-integration
+> vue-tsc --noEmit -p tsconfig.json
+
+EXIT:typecheck:0
+=== test:unit ===
+
+> fitui@ test:unit F:\CodeSpace\FitUI\.worktrees\beta3-integration
+> vitest run
+
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/beta3-integration
+
+ ✓ |docs-bridge| .vitepress/theme/__tests__/demo-bridge.test.ts (17 tests) 35ms
+ ✓ |unit| packages/ui/src/date-range-picker/__tests__/date-range-picker.test.ts (66 tests) 4784ms
+     ✓ 非法 modelValue 一律按空值展示（结束早于开始/非法日期/结构错误）  344ms
+     ✓ Form 集成：必填校验、自定义校验、清空重校验、重置与禁用传导  352ms
+ ✓ |unit| packages/ui/src/time-picker/__tests__/time-picker.test.ts (57 tests) 4377ms
+     ✓ 全部时间禁用：活动项回退基准时间，Enter/点击不生效  640ms
+     ✓ 空值基准时间：当前时间被禁用时向后/向前搜索可用时间  336ms
+     ✓ Form 集成：必填校验、自定义校验、清空重校验、重置与禁用传导  352ms
+ ✓ |unit| packages/ui/src/upload/__tests__/upload.test.ts (52 tests) 1108ms
+ ✓ |unit| packages/ui/src/date-picker/__tests__/date-picker.test.ts (56 tests) 2946ms
+     ✓ Form 集成：必填校验、自定义校验、清空重校验、重置与禁用传导  344ms
+ ✓ |unit| packages/ui/src/select/__tests__/select.test.ts (48 tests) 1149ms
+stderr | packages/ui/src/table/__tests__/table-state.test.ts > FitTable 数据响应式与排序契约（4.3 / 4.4） > defaultSort 置空清除排序；spanMethod 返回 undefined 默认 1×1
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+ ✓ |unit| packages/ui/src/table/__tests__/table-state.test.ts (32 tests) 1193ms
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T01 mount default：fit-table 根节点与默认 md 尺寸
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T02 render data：按数据渲染行
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T03 render columns：表头单元格数量与文案
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T04 size classes：sm/lg 尺寸类（旧 small/large 改名）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T05 stripe mode：is-striped 根类（条纹由 CSS nth-child 驱动，视觉基准覆盖）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T06 border mode：is-bordered 根类
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T07 fit mode：is-fit 根类（table-layout: fixed 由 CSS 驱动）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T08 highlight current row：点击行加 is-current，未开启时不加
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T08 highlight current row：点击行加 is-current，未开启时不加
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T09 sortable column：点击 th 整格 asc → desc → 取消循环，取消不 emit sort（旧契约）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T09 sortable column：点击 th 整格 asc → desc → 取消循环，取消不 emit sort（旧契约）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 排序触发：th 整格与内部按钮均可触发，单次点击 header-click/sort 各一次（不双发）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T10 cell align：left/center/right 对齐类
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T13 hide header：showHeader=false 不渲染表头
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T14 maxHeight/height：归一 px 落到根样式
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T16 row dblclick：row-dblclick(row, index)
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T17 cell click：cell-click(row, column, value, event)
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T18 header click：header-click(column, event)
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T19 cell slot → default 插槽（破坏性改名）：作用域 { row, column, index }
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T20 header slot：作用域 { column, index }
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > spanMethod：rowspan/colspan 合并，0 跨单元格隐藏，每单元格只求值一次（按行缓存）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > summary：tfoot 合计行，首列 sumText，其余按 summaryMethod 列索引取值
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > summary 插槽与自定义 sumText
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > index 序号列：默认 1 起、数字偏移、函数自定义
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > index 列可经 default 插槽覆盖（恢复旧 cell 插槽契约），fallback 仍为序号
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > defaultSort：初始排序生效，prop 变化同步应用
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 排序比较：数字数值比较，非数字按字符串比较
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 排序比较：数字数值比较，非数字按字符串比较
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > loading：FitLoading 覆盖容器形态与 aria-busy，loadingText 透传
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > rowClassName / rowStyle：字符串与函数、对象与函数
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > row-contextmenu：右键单元格发出 (row, column, event)
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 浅响应式纪律：行对象不被深层 reactive 转换，事件载荷为原始引用
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 列宽：width/minWidth 归一 px 落到 colgroup，auto 布局 th min-width 兜底
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 暗色主题容器下正常渲染
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+ ✓ |unit| packages/ui/src/table/__tests__/table.test.ts (44 tests) 1150ms
+ ✓ |unit| packages/ui/src/locale/__tests__/components.test.ts (24 tests) 1217ms
+ ✓ |unit| packages/ui/src/table/__tests__/table-tree-expand.test.ts (17 tests) 915ms
+ ✓ |unit| tests/unit/docs-api-check/check-api.test.ts (40 tests) 40ms
+ ✓ |unit| packages/ui/src/menu/__tests__/menu.test.ts (33 tests) 844ms
+stderr | packages/ui/src/grid/__tests__/grid.test.ts > FitGrid 基础渲染与属性 > cols 数值：类切换、取整与钳制、非法值回退
+[Vue warn]: Invalid prop: type check failed for prop "cols". Expected Number | Object, got String with value "4". 
+  at <Grid cols="4" gap="md" rowGap=undefined  ... > 
+  at <App >
+
+stderr | packages/ui/src/grid/__tests__/grid.test.ts > FitGridItem 基础渲染与属性 > span 数值：类切换、取整与钳制、非法值回退
+[Vue warn]: Invalid prop: type check failed for prop "span". Expected Number | Object, got String with value "6". 
+  at <GridItem span="6" offset=0 > 
+  at <App >
+
+stderr | packages/ui/src/grid/__tests__/grid.test.ts > FitGridItem 基础渲染与属性 > offset 数值：类切换、钳制与非法值回退
+[Vue warn]: Invalid prop: type check failed for prop "offset". Expected Number | Object, got String with value "2". 
+  at <GridItem span=1 offset="2" > 
+  at <App >
+
+ ✓ |unit| packages/ui/src/grid/__tests__/grid.test.ts (23 tests) 397ms
+ ✓ |unit| packages/ui/src/table/__tests__/table-virtual-config.test.ts (17 tests) 1946ms
+     ✓ spanMethod 与不定高展开行回退普通渲染并告警；无展开行时虚拟滚动仍生效  484ms
+ ✓ |unit| packages/ai/src/attachments/__tests__/attachments.test.ts (12 tests) 331ms
+ ✓ |unit| packages/ui/src/table/__tests__/table-sort-selection.test.ts (14 tests) 729ms
+ ✓ |unit| tests/unit/vite-plugin/vapor-plugin.test.ts (52 tests) 97ms
+ ✓ |unit| packages/ui/src/input-number/__tests__/input-number.test.ts (33 tests) 464ms
+ ✓ |unit| packages/ui/src/code-block/__tests__/code-block.test.ts (30 tests) 847ms
+ ✓ |unit| packages/ai/src/actions/__tests__/actions.test.ts (17 tests) 311ms
+ ✓ |unit| packages/ui/src/input/__tests__/input.test.ts (30 tests) 513ms
+stderr | packages/ui/src/dropdown/__tests__/dropdown.test.ts > FitDropdown > Menu/Item 脱离 FitDropdown 使用时抛错
+[Vue warn]: Unhandled error during execution of setup function 
+  at <DropdownMenu > 
+  at <App >
+[Vue warn]: Unhandled error during execution of setup function 
+  at <DropdownItem disabled=false divided=false command=undefined > 
+  at <App >
+
+ ✓ |unit| packages/ui/src/dropdown/__tests__/dropdown.test.ts (20 tests) 569ms
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+ ✓ |unit| packages/ui/src/breadcrumb/__tests__/breadcrumb.test.ts (24 tests) 348ms
+ ✓ |unit| packages/ui/src/table/__tests__/table-fixed-resize.test.ts (16 tests) 694ms
+ ✓ |unit| packages/ui/src/dialog/__tests__/dialog.test.ts (22 tests) 647ms
+ ✓ |unit| tests/unit/admin-example/store.test.ts (16 tests) 124ms
+ ✓ |unit| packages/ui/src/tabs/__tests__/tabs.test.ts (25 tests) 594ms
+ ✓ |unit| tests/unit/ci/ci-workflows.test.ts (10 tests) 673ms
+     ✓ verify / verify-release / ci 流程保留 --steps 校验（未知步骤非零退出）  427ms
+ ✓ |unit| packages/ui/src/space/__tests__/space.test.ts (23 tests) 319ms
+ ✓ |unit| packages/ui/src/checkbox/__tests__/checkbox.test.ts (26 tests) 372ms
+ ✓ |unit| packages/ui/src/pagination/__tests__/pagination.test.ts (28 tests) 467ms
+ ✓ |unit| tests/unit/admin-example/mock-api.test.ts (15 tests) 811ms
+ ✓ |unit| packages/ui/src/drawer/__tests__/drawer.test.ts (21 tests) 568ms
+ ✓ |unit| packages/ai/src/sender/__tests__/sender.test.ts (22 tests) 441ms
+ ✓ |unit| packages/ui/src/tooltip/__tests__/tooltip.test.ts (16 tests) 459ms
+ ✓ |unit| tests/unit/config-provider/config-provider.test.ts (22 tests) 291ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts (18 tests) 797ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-virtual.test.ts (14 tests) 4948ms
+     ✓ 仅渲染可视区 + overscan，滚动更新窗口与上下占位高度  551ms
+     ✓ 默认 optionHeight=32；自定义 optionHeight 生效  644ms
+     ✓ 非法 optionHeight 开发期告警并回退默认 32px  568ms
+     ✓ 键盘导航跨全量选项并滚动活动项可见  436ms
+     ✓ 打开时定位到已选项并滚动可见  354ms
+     ✓ 与 filterable 组合：过滤后仅渲染命中项并重置滚动  660ms
+     ✓ 与 multiple 组合：选择/取消选中正常  383ms
+     ✓ remote + virtual：输入变化重置 active 并滚动回顶部  350ms
+     ✓ ARIA：虚拟模式标注 aria-setsize / aria-posinset  302ms
+ ✓ |unit| packages/ui/src/popover/__tests__/popover.test.ts (18 tests) 465ms
+ ✓ |unit| tests/unit/theme/component-states.test.ts (17 tests) 91ms
+ ✓ |unit| packages/ui/src/locale/__tests__/messages.test.ts (6 tests) 75ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-item.test.ts (15 tests) 465ms
+ ✓ |unit| packages/ui/src/time/__tests__/time.test.ts (16 tests) 35ms
+ ✓ |unit| packages/ai/src/sources/__tests__/sources.test.ts (11 tests) 268ms
+ ✓ |unit| packages/ui/src/textarea/__tests__/textarea.test.ts (22 tests) 381ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-remote.test.ts (16 tests) 661ms
+ ✓ |unit| packages/ui/src/radio/__tests__/radio.test.ts (19 tests) 309ms
+ ✓ |unit| packages/ui/src/form/__tests__/form.test.ts (14 tests) 1197ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-async.test.ts (12 tests) 1075ms
+ ✓ |unit| packages/ui/src/date/__tests__/date.test.ts (20 tests) 35ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-nested-array.test.ts (9 tests) 1603ms
+     ✓ 嵌套路径读写与校验：validateField 与 validate 均按路径解析  377ms
+     ✓ 数组整体规则（type array / min / max / len）与子项规则并存  342ms
+ ✓ |unit| packages/ai/src/locale/__tests__/components.test.ts (7 tests) 399ms
+ ✓ |unit| tests/unit/theme/semantic-tokens.test.ts (10 tests) 41ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-dependencies.test.ts (7 tests) 1223ms
+     ✓ 多个依赖字段任一变化均触发；嵌套依赖路径同样生效  327ms
+ ✓ |unit| packages/ui/src/switch/__tests__/switch.test.ts (16 tests) 293ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/markdown.test.ts (14 tests) 1330ms
+     ✓ 代码块：受支持语言异步高亮（js 别名），token 语义类出现且空行占位  514ms
+ ✓ |unit| tests/unit/scripts/coverage-tools.test.ts (11 tests) 1357ms
+     ✓ 达到阈值退出 0 并输出报告；低于阈值退出 1  301ms
+     ✓ 自定义阈值与 include 前缀生效；无匹配记录退出 1  315ms
+     ✓ lcov 缺失、非法阈值、未知参数与 --help 的退出码  703ms
+ ✓ |unit| packages/ui/src/notification/__tests__/notification.test.ts (13 tests) 388ms
+ ✓ |unit| packages/ai/src/bubble-list/__tests__/bubble-list.test.ts (11 tests) 282ms
+ ✓ |unit| packages/ui/src/progress/__tests__/progress.test.ts (17 tests) 253ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-field-ops.test.ts (7 tests) 938ms
+     ✓ validateField 支持单字段、数组与归一化路径；失败不自动滚动聚焦  334ms
+ ✓ |unit| packages/ui/src/tag/__tests__/tag.test.ts (18 tests) 216ms
+ ✓ |unit| packages/ui/src/overlay/__tests__/overlay-nesting.test.ts (5 tests) 507ms
+     ✓ 六类浮层同时打开：ESC 按打开顺序逆序逐层关闭  363ms
+ ✓ |unit| packages/ui/src/message/__tests__/message.test.ts (14 tests) 336ms
+ ✓ |unit| packages/ui/src/form/__tests__/validate.test.ts (19 tests) 33ms
+ ✓ |unit| packages/ui/src/button/__tests__/button.test.ts (14 tests) 267ms
+(node:45660) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ |unit| tests/unit/ci/ci-changes.test.ts (9 tests) 1968ms
+     ✓ 在真实 git 仓库中按 --base/--head 计算变更；零 SHA 回退 full  1636ms
+ ✓ |unit| tests/unit/theme/tokens.test.ts (12 tests) 40ms
+ ✓ |unit| tests/unit/theme-editor.test.ts (19 tests) 26ms
+ ✓ |unit| tests/unit/admin-example/app-source.test.ts (8 tests) 53ms
+ ✓ |unit| packages/ai/src/bubble/__tests__/bubble.test.ts (11 tests) 259ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-async-race.test.ts (5 tests) 733ms
+ ✓ |unit| tests/unit/theme/use-theme.test.ts (14 tests) 59ms
+ ✓ |unit| packages/ui/src/dialog/__tests__/use-overlay.test.ts (8 tests) 156ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/parse.test.ts (14 tests) 45ms
+ ✓ |unit| packages/ui/src/overlay/__tests__/position.test.ts (7 tests) 18ms
+ ✓ |unit| packages/ui/src/avatar/__tests__/avatar.test.ts (15 tests) 201ms
+ ✓ |unit| packages/ui/src/icon/__tests__/icon.test.ts (16 tests) 155ms
+ ✓ |unit| tests/unit/table-types.test.ts (1 test) 11ms
+ ✓ |unit| tests/unit/theme/state-matrix.test.ts (9 tests) 46ms
+stderr | packages/ui/src/form/__tests__/form-path.test.ts > parseFormPath：嵌套与数组路径归一化 > canonicalFormPath 输出点分规范形式
+[FitForm] 非法字段路径 "__proto__.x"：禁止访问原型相关路径段（__proto__/constructor/prototype），已忽略。
+
+ ✓ |unit| packages/ui/src/form/__tests__/form-path.test.ts (12 tests) 31ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-dynamic-rules.test.ts (5 tests) 1001ms
+     ✓ rules 函数按当前 model 求值：条件规则生效与 required 推导同步  429ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-perf-regression.test.ts (6 tests) 411ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-readonly.test.ts (3 tests) 686ms
+     ✓ 默认非只读：Form 无 is-readonly，FormItem 上下文 readonly=false  468ms
+ ✓ |unit| packages/ai/src/locale/__tests__/provider.test.ts (5 tests) 125ms
+ ✓ |unit| packages/ui/src/loading/__tests__/loading.test.ts (8 tests) 221ms
+ ✓ |unit| packages/shared/src/__tests__/demo-protocol.test.ts (20 tests) 21ms
+ ✓ |unit| packages/ui/src/result/__tests__/result.test.ts (13 tests) 235ms
+ ✓ |unit| packages/ai/src/prompts/__tests__/prompts.test.ts (9 tests) 234ms
+ ✓ |unit| packages/ui/src/skeleton/__tests__/skeleton.test.ts (14 tests) 237ms
+ ✓ |unit| packages/ai/src/chat/__tests__/full-chat.test.ts (6 tests) 581ms
+     ✓ 发送 → pending → streaming 增量 → completed，输入清空  337ms
+ ✓ |unit| tests/unit/ci/ci-runner.test.ts (6 tests) 56ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-readonly.test.ts (7 tests) 376ms
+ ✓ |unit| packages/ai/src/chat/__tests__/chat.test.ts (8 tests) 372ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-overlay.test.ts (3 tests) 709ms
+     ✓ Dialog：校验失败滚动聚焦首个错误字段，成功后关闭并重置，重新打开恢复初始值  432ms
+ ✓ |unit| packages/ui/src/popover/__tests__/use-outside-close.test.ts (6 tests) 312ms
+ ✓ |unit| packages/ui/src/alert/__tests__/alert.test.ts (10 tests) 165ms
+ ✓ |unit| tests/unit/ci/ci-flows.test.ts (7 tests) 326ms
+     ✓ CLI --help 列出五类流程，未知流程非零退出  304ms
+ ✓ |unit| tests/unit/i18n/ai-core-interop.test.ts (4 tests) 242ms
+ ✓ |unit| tests/unit/testing-host/mount.test.ts (8 tests) 148ms
+ ✓ |unit| packages/ai/src/locale/__tests__/messages.test.ts (6 tests) 48ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/markdown-async.test.ts (5 tests) 697ms
+ ✓ |unit| packages/ui/src/loading/__tests__/directive.test.ts (6 tests) 203ms
+ ✓ |unit| packages/ui/src/skeleton/__tests__/skeleton-item.test.ts (6 tests) 329ms
+ ✓ |unit| packages/ui/src/card/__tests__/card.test.ts (12 tests) 159ms
+ ✓ |unit| packages/ui/src/locale/__tests__/provider.test.ts (5 tests) 162ms
+ ✓ |unit| packages/ui/src/table/__tests__/table-perf-regression.test.ts (4 tests) 244ms
+ ✓ |unit| tests/unit/ai-mock/ai-mock.test.ts (8 tests) 38ms
+ ✓ |unit| packages/ui/src/badge/__tests__/badge.test.ts (11 tests) 128ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-perf-regression.test.ts (3 tests) 312ms
+ ✓ |unit| packages/ui/src/message/__tests__/queue.test.ts (9 tests) 28ms
+ ✓ |unit| packages/ui/src/empty/__tests__/empty.test.ts (10 tests) 162ms
+ ✓ |unit| tests/unit/theme/color.test.ts (10 tests) 22ms
+ ✓ |unit| tests/unit/docs-api-check/check-coverage.test.ts (5 tests) 15ms
+ ✓ |unit| tests/unit/testing-host/events.test.ts (7 tests) 109ms
+ ✓ |unit| tests/unit/ci/ci-playwright.test.ts (5 tests) 490ms
+     ✓ CLI --check 与 --dry-run 可本地执行且不下载浏览器  457ms
+ ✓ |unit| packages/ai/src/attachments/__tests__/utils.test.ts (7 tests) 17ms
+ ✓ |unit| packages/ui/src/notification/__tests__/queue.test.ts (7 tests) 24ms
+ ✓ |unit| packages/ui/src/overlay/__tests__/overlay.test.ts (7 tests) 320ms
+ ✓ |unit| packages/ui/src/divider/__tests__/divider.test.ts (5 tests) 88ms
+ ✓ |unit| tests/unit/theme-editor-states.test.ts (4 tests) 16ms
+ ✓ |unit| tests/unit/ci/ci-job-status.test.ts (3 tests) 174ms
+ ✓ |unit| tests/unit/theme/init-script.test.ts (7 tests) 26ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/link-target.test.ts (3 tests) 27ms
+ ✓ |unit| tests/unit/vapor-probe.test.ts (4 tests) 100ms
+ ✓ |unit| packages/icons/src/__tests__/icons.test.ts (4 tests) 25ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/shiki-fallback.test.ts (2 tests) 324ms
+ ✓ |unit| packages/ai/src/sources/__tests__/safe-url.test.ts (2 tests) 15ms
+ ✓ |unit| packages/ui/src/result/__tests__/icons.test.ts (4 tests) 12ms
+ ✓ |unit| tests/unit/testing-host/contrast.test.ts (4 tests) 18ms
+ ✓ |unit| tests/unit/theme/types.test.ts (4 tests) 9ms
+
+ Test Files  131 passed (131)
+      Tests  1917 passed (1917)
+   Start at  07:56:00
+   Duration  254.76s (transform 14.11s, setup 0ms, import 53.79s, tests 67.64s, environment 317.24s)
+
+EXIT:test:unit:0
+=== test:coverage ===
+
+> fitui@ test:coverage F:\CodeSpace\FitUI\.worktrees\beta3-integration
+> vitest run --coverage && node scripts/coverage-tools.mjs
+
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/beta3-integration
+      Coverage enabled with v8
+
+ ✓ |docs-bridge| .vitepress/theme/__tests__/demo-bridge.test.ts (17 tests) 44ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-virtual.test.ts (14 tests) 7542ms
+     ✓ 仅渲染可视区 + overscan，滚动更新窗口与上下占位高度  754ms
+     ✓ 默认 optionHeight=32；自定义 optionHeight 生效  1050ms
+     ✓ 非法 optionHeight 开发期告警并回退默认 32px  853ms
+     ✓ 键盘导航跨全量选项并滚动活动项可见  702ms
+     ✓ 打开时定位到已选项并滚动可见  544ms
+     ✓ 与 filterable 组合：过滤后仅渲染命中项并重置滚动  973ms
+     ✓ 与 multiple 组合：选择/取消选中正常  571ms
+     ✓ 与 remote 组合：远程结果替换后重新计算窗口  450ms
+     ✓ remote + virtual：输入变化重置 active 并滚动回顶部  531ms
+     ✓ ARIA：虚拟模式标注 aria-setsize / aria-posinset  478ms
+     ✓ 鼠标悬停更新 active 并点击选中  491ms
+ ✓ |unit| packages/ui/src/date-range-picker/__tests__/date-range-picker.test.ts (66 tests) 6711ms
+     ✓ 非法 modelValue 一律按空值展示（结束早于开始/非法日期/结构错误）  451ms
+     ✓ Form 集成：必填校验、自定义校验、清空重校验、重置与禁用传导  405ms
+ ✓ |unit| packages/ui/src/date-picker/__tests__/date-picker.test.ts (56 tests) 3855ms
+     ✓ Form 集成：必填校验、自定义校验、清空重校验、重置与禁用传导  376ms
+ ✓ |unit| packages/ui/src/time-picker/__tests__/time-picker.test.ts (57 tests) 6317ms
+     ✓ 全部时间禁用：活动项回退基准时间，Enter/点击不生效  944ms
+     ✓ 空值基准时间：当前时间被禁用时向后/向前搜索可用时间  496ms
+     ✓ Form 集成：必填校验、自定义校验、清空重校验、重置与禁用传导  364ms
+(node:28648) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ |unit| tests/unit/ci/ci-changes.test.ts (9 tests) 1875ms
+     ✓ 在真实 git 仓库中按 --base/--head 计算变更；零 SHA 回退 full  1530ms
+ ✓ |unit| packages/ui/src/table/__tests__/table-virtual-config.test.ts (17 tests) 2437ms
+     ✓ 仅渲染可视区 + overscan，滚动更新渲染窗口与上下占位高度  311ms
+     ✓ height 为 NaN 或 0px 时视为缺少滚动容器并回退普通渲染  302ms
+     ✓ spanMethod 与不定高展开行回退普通渲染并告警；无展开行时虚拟滚动仍生效  639ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-nested-array.test.ts (9 tests) 1631ms
+     ✓ 嵌套路径读写与校验：validateField 与 validate 均按路径解析  392ms
+     ✓ 数组整体规则（type array / min / max / len）与子项规则并存  327ms
+ ✓ |unit| tests/unit/scripts/coverage-tools.test.ts (11 tests) 1379ms
+     ✓ 达到阈值退出 0 并输出报告；低于阈值退出 1  317ms
+     ✓ lcov 缺失、非法阈值、未知参数与 --help 的退出码  731ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/markdown.test.ts (14 tests) 1355ms
+     ✓ 代码块：受支持语言异步高亮（js 别名），token 语义类出现且空行占位  550ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-dependencies.test.ts (7 tests) 1265ms
+     ✓ validator 第 4 参数接收 { model, prop }，与当前字段值  318ms
+     ✓ 多个依赖字段任一变化均触发；嵌套依赖路径同样生效  342ms
+ ✓ |unit| packages/ui/src/locale/__tests__/components.test.ts (24 tests) 1460ms
+ ✓ |unit| packages/ui/src/form/__tests__/form.test.ts (14 tests) 1243ms
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T01 mount default：fit-table 根节点与默认 md 尺寸
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T02 render data：按数据渲染行
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T03 render columns：表头单元格数量与文案
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T04 size classes：sm/lg 尺寸类（旧 small/large 改名）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T05 stripe mode：is-striped 根类（条纹由 CSS nth-child 驱动，视觉基准覆盖）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T06 border mode：is-bordered 根类
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T07 fit mode：is-fit 根类（table-layout: fixed 由 CSS 驱动）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T08 highlight current row：点击行加 is-current，未开启时不加
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T08 highlight current row：点击行加 is-current，未开启时不加
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T09 sortable column：点击 th 整格 asc → desc → 取消循环，取消不 emit sort（旧契约）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T09 sortable column：点击 th 整格 asc → desc → 取消循环，取消不 emit sort（旧契约）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 排序触发：th 整格与内部按钮均可触发，单次点击 header-click/sort 各一次（不双发）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T10 cell align：left/center/right 对齐类
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table-state.test.ts > FitTable 数据响应式与排序契约（4.3 / 4.4） > defaultSort 置空清除排序；spanMethod 返回 undefined 默认 1×1
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T13 hide header：showHeader=false 不渲染表头
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T14 maxHeight/height：归一 px 落到根样式
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T16 row dblclick：row-dblclick(row, index)
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T17 cell click：cell-click(row, column, value, event)
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T18 header click：header-click(column, event)
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T19 cell slot → default 插槽（破坏性改名）：作用域 { row, column, index }
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+ ✓ |unit| packages/ui/src/table/__tests__/table-state.test.ts (32 tests) 1449ms
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T20 header slot：作用域 { column, index }
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > spanMethod：rowspan/colspan 合并，0 跨单元格隐藏，每单元格只求值一次（按行缓存）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > summary：tfoot 合计行，首列 sumText，其余按 summaryMethod 列索引取值
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > summary 插槽与自定义 sumText
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > index 序号列：默认 1 起、数字偏移、函数自定义
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > index 列可经 default 插槽覆盖（恢复旧 cell 插槽契约），fallback 仍为序号
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > defaultSort：初始排序生效，prop 变化同步应用
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 排序比较：数字数值比较，非数字按字符串比较
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 排序比较：数字数值比较，非数字按字符串比较
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > loading：FitLoading 覆盖容器形态与 aria-busy，loadingText 透传
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > rowClassName / rowStyle：字符串与函数、对象与函数
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > row-contextmenu：右键单元格发出 (row, column, event)
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 浅响应式纪律：行对象不被深层 reactive 转换，事件载荷为原始引用
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 列宽：width/minWidth 归一 px 落到 colgroup，auto 布局 th min-width 兜底
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 暗色主题容器下正常渲染
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+ ✓ |unit| packages/ui/src/table/__tests__/table.test.ts (44 tests) 1424ms
+ ✓ |unit| packages/ui/src/select/__tests__/select.test.ts (48 tests) 1466ms
+ ✓ |unit| packages/ui/src/upload/__tests__/upload.test.ts (52 tests) 1383ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-async.test.ts (12 tests) 1133ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-dynamic-rules.test.ts (5 tests) 1055ms
+     ✓ rules 函数按当前 model 求值：条件规则生效与 required 推导同步  483ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-field-ops.test.ts (7 tests) 1003ms
+     ✓ validateField 支持单字段、数组与归一化路径；失败不自动滚动聚焦  356ms
+ ✓ |unit| packages/ui/src/table/__tests__/table-tree-expand.test.ts (17 tests) 1135ms
+     ✓ 展开/收起、子节点缩进与 expand-change；默认仅显示顶层行  324ms
+ ✓ |unit| packages/ui/src/code-block/__tests__/code-block.test.ts (30 tests) 1173ms
+ ✓ |unit| packages/ui/src/menu/__tests__/menu.test.ts (33 tests) 1820ms
+ ✓ |unit| tests/unit/admin-example/mock-api.test.ts (15 tests) 850ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts (18 tests) 2498ms
+     ✓ 接收 { option, selected, active } 并随状态更新  729ms
+     ✓ 单选触发器展示自定义内容并接收 { option, value, label }  489ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-async-race.test.ts (5 tests) 1350ms
+     ✓ 同字段并发异步校验只采纳最后一次结果：最新失败后旧通过不覆盖  331ms
+     ✓ 异步 validator reject 与 callback+Promise 竞争均不产生未处理 Promise 拒绝  304ms
+ ✓ |unit| packages/ui/src/table/__tests__/table-sort-selection.test.ts (14 tests) 1560ms
+     ✓ remoteSort：点击表头仅通知业务，不对当前页数据本地重排；asc → desc → 取消循环  427ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-overlay.test.ts (3 tests) 1356ms
+     ✓ Dialog：校验失败滚动聚焦首个错误字段，成功后关闭并重置，重新打开恢复初始值  679ms
+     ✓ Dialog：取消关闭同样重置表单与校验状态  352ms
+     ✓ Drawer：校验失败滚动聚焦首个错误字段，成功后关闭并重置，重新打开恢复初始值  317ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/markdown-async.test.ts (5 tests) 1094ms
+     ✓ 卸载时在途 codeToTokensBase 完成后不写回状态、不抛错  427ms
+ ✓ |unit| packages/ui/src/table/__tests__/table-fixed-resize.test.ts (16 tests) 2295ms
+     ✓ 左/右固定列：sticky 类名、偏移计算、表头与表体对齐、分隔阴影边缘类  694ms
+     ✓ 无表头且无数据 / 首行单元格少于列数时测量安全返回  361ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-readonly.test.ts (3 tests) 1224ms
+     ✓ 默认非只读：Form 无 is-readonly，FormItem 上下文 readonly=false  833ms
+ ✓ |unit| tests/unit/ci/ci-workflows.test.ts (10 tests) 961ms
+     ✓ verify / verify-release / ci 流程保留 --steps 校验（未知步骤非零退出）  558ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-remote.test.ts (16 tests) 714ms
+ ✓ |unit| packages/ui/src/dialog/__tests__/dialog.test.ts (22 tests) 779ms
+ ✓ |unit| packages/ui/src/tabs/__tests__/tabs.test.ts (25 tests) 644ms
+ ✓ |unit| packages/ai/src/chat/__tests__/full-chat.test.ts (6 tests) 605ms
+     ✓ 发送 → pending → streaming 增量 → completed，输入清空  355ms
+stderr | packages/ui/src/dropdown/__tests__/dropdown.test.ts > FitDropdown > Menu/Item 脱离 FitDropdown 使用时抛错
+[Vue warn]: Unhandled error during execution of setup function 
+  at <DropdownMenu > 
+  at <App >
+[Vue warn]: Unhandled error during execution of setup function 
+  at <DropdownItem disabled=false divided=false command=undefined > 
+  at <App >
+
+ ✓ |unit| packages/ui/src/dropdown/__tests__/dropdown.test.ts (20 tests) 628ms
+ ✓ |unit| packages/ui/src/drawer/__tests__/drawer.test.ts (21 tests) 684ms
+ ✓ |unit| packages/ui/src/input/__tests__/input.test.ts (30 tests) 587ms
+ ✓ |unit| packages/ui/src/overlay/__tests__/overlay-nesting.test.ts (5 tests) 563ms
+     ✓ 六类浮层同时打开：ESC 按打开顺序逆序逐层关闭  388ms
+ ✓ |unit| tests/unit/ci/ci-playwright.test.ts (5 tests) 473ms
+     ✓ CLI --check 与 --dry-run 可本地执行且不下载浏览器  437ms
+ ✓ |unit| packages/ui/src/pagination/__tests__/pagination.test.ts (28 tests) 490ms
+ ✓ |unit| packages/ui/src/popover/__tests__/popover.test.ts (18 tests) 522ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-item.test.ts (15 tests) 467ms
+ ✓ |unit| packages/ui/src/input-number/__tests__/input-number.test.ts (33 tests) 504ms
+ ✓ |unit| packages/ui/src/tooltip/__tests__/tooltip.test.ts (16 tests) 120ms
+ ✓ |unit| packages/ai/src/sender/__tests__/sender.test.ts (22 tests) 128ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-perf-regression.test.ts (6 tests) 131ms
+ ✓ |unit| packages/ai/src/locale/__tests__/components.test.ts (7 tests) 110ms
+stderr | packages/ui/src/grid/__tests__/grid.test.ts > FitGrid 基础渲染与属性 > cols 数值：类切换、取整与钳制、非法值回退
+[Vue warn]: Invalid prop: type check failed for prop "cols". Expected Number | Object, got String with value "4". 
+  at <Grid cols="4" gap="md" rowGap=undefined  ... > 
+  at <App >
+
+stderr | packages/ui/src/grid/__tests__/grid.test.ts > FitGridItem 基础渲染与属性 > span 数值：类切换、取整与钳制、非法值回退
+[Vue warn]: Invalid prop: type check failed for prop "span". Expected Number | Object, got String with value "6". 
+  at <GridItem span="6" offset=0 > 
+  at <App >
+
+stderr | packages/ui/src/grid/__tests__/grid.test.ts > FitGridItem 基础渲染与属性 > offset 数值：类切换、钳制与非法值回退
+[Vue warn]: Invalid prop: type check failed for prop "offset". Expected Number | Object, got String with value "2". 
+  at <GridItem span=1 offset="2" > 
+  at <App >
+
+ ✓ |unit| packages/ui/src/grid/__tests__/grid.test.ts (23 tests) 125ms
+ ✓ |unit| packages/ui/src/notification/__tests__/notification.test.ts (13 tests) 110ms
+ ✓ |unit| packages/ui/src/textarea/__tests__/textarea.test.ts (22 tests) 101ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-readonly.test.ts (7 tests) 104ms
+ ✓ |unit| packages/ui/src/checkbox/__tests__/checkbox.test.ts (26 tests) 106ms
+ ✓ |unit| packages/ai/src/chat/__tests__/chat.test.ts (8 tests) 105ms
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+ ✓ |unit| packages/ui/src/breadcrumb/__tests__/breadcrumb.test.ts (24 tests) 112ms
+ ✓ |unit| packages/ui/src/message/__tests__/message.test.ts (14 tests) 108ms
+ ✓ |unit| packages/ai/src/attachments/__tests__/attachments.test.ts (12 tests) 76ms
+ ✓ |unit| packages/ui/src/skeleton/__tests__/skeleton-item.test.ts (6 tests) 103ms
+ ✓ |unit| tests/unit/ci/ci-flows.test.ts (7 tests) 89ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/shiki-fallback.test.ts (2 tests) 245ms
+ ✓ |unit| packages/ui/src/overlay/__tests__/overlay.test.ts (7 tests) 104ms
+ ✓ |unit| packages/ui/src/space/__tests__/space.test.ts (23 tests) 87ms
+ ✓ |unit| packages/ui/src/popover/__tests__/use-outside-close.test.ts (6 tests) 93ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-perf-regression.test.ts (3 tests) 92ms
+ ✓ |unit| packages/ai/src/actions/__tests__/actions.test.ts (17 tests) 86ms
+ ✓ |unit| packages/ui/src/radio/__tests__/radio.test.ts (19 tests) 91ms
+ ✓ |unit| packages/ui/src/switch/__tests__/switch.test.ts (16 tests) 84ms
+ ✓ |unit| tests/unit/config-provider/config-provider.test.ts (22 tests) 71ms
+ ✓ |unit| packages/ai/src/bubble-list/__tests__/bubble-list.test.ts (11 tests) 75ms
+ ✓ |unit| packages/ai/src/sources/__tests__/sources.test.ts (11 tests) 75ms
+ ✓ |unit| packages/ui/src/button/__tests__/button.test.ts (14 tests) 76ms
+ ✓ |unit| packages/ai/src/bubble/__tests__/bubble.test.ts (11 tests) 76ms
+ ✓ |unit| packages/ui/src/progress/__tests__/progress.test.ts (17 tests) 87ms
+ ✓ |unit| packages/ui/src/table/__tests__/table-perf-regression.test.ts (4 tests) 65ms
+ ✓ |unit| tests/unit/i18n/ai-core-interop.test.ts (4 tests) 72ms
+ ✓ |unit| packages/ui/src/skeleton/__tests__/skeleton.test.ts (14 tests) 74ms
+ ✓ |unit| packages/ui/src/result/__tests__/result.test.ts (13 tests) 60ms
+ ✓ |unit| packages/ai/src/prompts/__tests__/prompts.test.ts (9 tests) 75ms
+ ✓ |unit| packages/ui/src/loading/__tests__/loading.test.ts (8 tests) 64ms
+ ✓ |unit| packages/ui/src/tag/__tests__/tag.test.ts (18 tests) 64ms
+ ✓ |unit| packages/ui/src/loading/__tests__/directive.test.ts (6 tests) 57ms
+ ✓ |unit| tests/unit/ci/ci-job-status.test.ts (3 tests) 59ms
+ ✓ |unit| packages/ui/src/avatar/__tests__/avatar.test.ts (15 tests) 70ms
+ ✓ |unit| packages/ui/src/alert/__tests__/alert.test.ts (10 tests) 49ms
+ ✓ |unit| packages/ui/src/locale/__tests__/provider.test.ts (5 tests) 39ms
+ ✓ |unit| packages/ui/src/empty/__tests__/empty.test.ts (10 tests) 49ms
+ ✓ |unit| packages/ui/src/card/__tests__/card.test.ts (12 tests) 44ms
+ ✓ |unit| packages/ui/src/dialog/__tests__/use-overlay.test.ts (8 tests) 50ms
+ ✓ |unit| packages/ui/src/icon/__tests__/icon.test.ts (16 tests) 45ms
+ ✓ |unit| packages/ui/src/badge/__tests__/badge.test.ts (11 tests) 34ms
+ ✓ |unit| tests/unit/testing-host/mount.test.ts (8 tests) 38ms
+ ✓ |unit| packages/ai/src/locale/__tests__/provider.test.ts (5 tests) 38ms
+ ✓ |unit| tests/unit/admin-example/store.test.ts (16 tests) 37ms
+ ✓ |unit| tests/unit/testing-host/events.test.ts (7 tests) 30ms
+ ✓ |unit| tests/unit/vapor-probe.test.ts (4 tests) 28ms
+ ✓ |unit| tests/unit/theme/component-states.test.ts (17 tests) 20ms
+ ✓ |unit| tests/unit/vite-plugin/vapor-plugin.test.ts (52 tests) 26ms
+ ✓ |unit| packages/ui/src/divider/__tests__/divider.test.ts (5 tests) 32ms
+ ✓ |unit| packages/ui/src/locale/__tests__/messages.test.ts (6 tests) 15ms
+ ✓ |unit| tests/unit/theme/use-theme.test.ts (14 tests) 18ms
+ ✓ |unit| tests/unit/ci/ci-runner.test.ts (6 tests) 11ms
+ ✓ |unit| tests/unit/admin-example/app-source.test.ts (8 tests) 14ms
+ ✓ |unit| packages/ai/src/locale/__tests__/messages.test.ts (6 tests) 11ms
+ ✓ |unit| tests/unit/theme/state-matrix.test.ts (9 tests) 12ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/parse.test.ts (14 tests) 12ms
+ ✓ |unit| tests/unit/theme/semantic-tokens.test.ts (10 tests) 12ms
+ ✓ |unit| tests/unit/theme/tokens.test.ts (12 tests) 8ms
+ ✓ |unit| tests/unit/docs-api-check/check-api.test.ts (40 tests) 10ms
+ ✓ |unit| tests/unit/ai-mock/ai-mock.test.ts (8 tests) 10ms
+ ✓ |unit| packages/ui/src/date/__tests__/date.test.ts (20 tests) 8ms
+ ✓ |unit| packages/ui/src/time/__tests__/time.test.ts (16 tests) 12ms
+ ✓ |unit| packages/ui/src/form/__tests__/validate.test.ts (19 tests) 11ms
+stderr | packages/ui/src/form/__tests__/form-path.test.ts > parseFormPath：嵌套与数组路径归一化 > canonicalFormPath 输出点分规范形式
+[FitForm] 非法字段路径 "__proto__.x"：禁止访问原型相关路径段（__proto__/constructor/prototype），已忽略。
+
+ ✓ |unit| packages/ui/src/form/__tests__/form-path.test.ts (12 tests) 10ms
+ ✓ |unit| packages/ui/src/message/__tests__/queue.test.ts (9 tests) 7ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/link-target.test.ts (3 tests) 8ms
+ ✓ |unit| tests/unit/theme/init-script.test.ts (7 tests) 6ms
+ ✓ |unit| tests/unit/theme-editor.test.ts (19 tests) 9ms
+ ✓ |unit| packages/icons/src/__tests__/icons.test.ts (4 tests) 8ms
+ ✓ |unit| packages/ui/src/notification/__tests__/queue.test.ts (7 tests) 12ms
+ ✓ |unit| tests/unit/theme/color.test.ts (10 tests) 7ms
+ ✓ |unit| packages/shared/src/__tests__/demo-protocol.test.ts (20 tests) 5ms
+ ✓ |unit| tests/unit/testing-host/contrast.test.ts (4 tests) 6ms
+ ✓ |unit| packages/ui/src/overlay/__tests__/position.test.ts (7 tests) 4ms
+ ✓ |unit| packages/ai/src/attachments/__tests__/utils.test.ts (7 tests) 4ms
+ ✓ |unit| tests/unit/theme-editor-states.test.ts (4 tests) 5ms
+ ✓ |unit| tests/unit/docs-api-check/check-coverage.test.ts (5 tests) 6ms
+ ✓ |unit| packages/ai/src/sources/__tests__/safe-url.test.ts (2 tests) 4ms
+ ✓ |unit| packages/ui/src/result/__tests__/icons.test.ts (4 tests) 3ms
+ ✓ |unit| tests/unit/table-types.test.ts (1 test) 3ms
+ ✓ |unit| tests/unit/theme/types.test.ts (4 tests) 3ms
+
+ Test Files  131 passed (131)
+      Tests  1917 passed (1917)
+   Start at  08:00:18
+   Duration  183.70s (transform 14.10s, setup 0ms, import 42.83s, tests 75.46s, environment 188.06s)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   98.39 |    94.21 |   98.98 |   99.53 |                   
+ ...al/testing/src |   99.21 |    94.44 |     100 |   99.05 |                   
+  contrast.ts      |     100 |    93.33 |     100 |     100 | 20                
+  events.ts        |   96.77 |    94.73 |     100 |   96.15 | 53                
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  mount.ts         |     100 |    94.44 |     100 |     100 | 66,73             
+  theme.ts         |     100 |      100 |     100 |     100 |                   
+ packages/ai/src   |     100 |      100 |     100 |     100 |                   
+  full.ts          |     100 |      100 |     100 |     100 |                   
+  style.ts         |       0 |        0 |       0 |       0 |                   
+  theme.ts         |       0 |        0 |       0 |       0 |                   
+ ...ai/src/actions |   99.13 |    94.11 |     100 |     100 |                   
+  actions.vue      |   99.13 |    94.11 |     100 |     100 | 59-62,73-76       
+  index.ts         |       0 |        0 |       0 |       0 |                   
+ .../actions/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...rc/attachments |   98.52 |     93.9 |     100 |     100 |                   
+  attachments.vue  |   98.87 |    93.54 |     100 |     100 | 46,57             
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  utils.ts         |   97.87 |    94.11 |     100 |     100 | 25,35,59          
+ ...achments/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ .../ai/src/bubble |     100 |      100 |     100 |     100 |                   
+  bubble.vue       |     100 |      100 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+ ...rc/bubble-list |    93.1 |       80 |     100 |     100 |                   
+  bubble-list.vue  |    93.1 |       80 |     100 |     100 | 30-52,64          
+  index.ts         |       0 |        0 |       0 |       0 |                   
+ ...ble-list/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...c/bubble/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...es/ai/src/chat |     100 |      100 |     100 |     100 |                   
+  chat.vue         |     100 |      100 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+ ...src/chat/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ .../src/generated |     100 |      100 |     100 |     100 |                   
+  docs-nav.json    |       0 |        0 |       0 |       0 |                   
+  examples.json    |       0 |        0 |       0 |       0 |                   
+  manifest.json    |       0 |        0 |       0 |       0 |                   
+  whitelist.ts     |     100 |      100 |     100 |     100 |                   
+ .../ai/src/locale |     100 |    84.61 |     100 |     100 |                   
+  ...-provider.vue |     100 |    81.81 |     100 |     100 | 9-10              
+  index.ts         |     100 |      100 |     100 |     100 |                   
+  messages.ts      |     100 |      100 |     100 |     100 |                   
+ ...i/src/markdown |     100 |    96.77 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  markdown.vue     |     100 |      100 |     100 |     100 |                   
+  parse.ts         |     100 |    95.31 |     100 |     100 | 75-83             
+ ...markdown/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...ai/src/prompts |     100 |      100 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  prompts.vue      |     100 |      100 |     100 |     100 |                   
+ .../prompts/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...i/src/resolver |     100 |      100 |     100 |     100 |                   
+  index.ts         |     100 |      100 |     100 |     100 |                   
+ .../ai/src/sender |   98.36 |    96.82 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  sender.vue       |   98.36 |    96.82 |     100 |     100 | 76,132            
+ ...c/sender/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...ai/src/sources |   99.09 |    97.14 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  safe-url.ts      |   96.77 |    94.11 |     100 |     100 | 23,33             
+  sources.vue      |     100 |      100 |     100 |     100 |                   
+ .../sources/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...s/ai/src/style |       0 |        0 |       0 |       0 |                   
+  theme.css        |       0 |        0 |       0 |       0 |                   
+ ...es/ai/src/vite |   97.72 |    93.24 |     100 |     100 |                   
+  index.ts         |     100 |      100 |     100 |     100 |                   
+  plugin.ts        |   97.61 |    93.24 |     100 |     100 | 38,47,62,76,139   
+ ...omposables/src |     100 |    97.61 |     100 |     100 |                   
+  ...ig-context.ts |     100 |       75 |     100 |     100 | 34                
+  keys.ts          |     100 |      100 |     100 |     100 |                   
+  theme-context.ts |     100 |      100 |     100 |     100 |                   
+ ...cons/src/icons |     100 |      100 |     100 |     100 |                   
+  arrow-left.ts    |     100 |      100 |     100 |     100 |                   
+  arrow-right.ts   |     100 |      100 |     100 |     100 |                   
+  check.ts         |     100 |      100 |     100 |     100 |                   
+  chevron-down.ts  |     100 |      100 |     100 |     100 |                   
+  chevron-left.ts  |     100 |      100 |     100 |     100 |                   
+  chevron-right.ts |     100 |      100 |     100 |     100 |                   
+  chevron-up.ts    |     100 |      100 |     100 |     100 |                   
+  close.ts         |     100 |      100 |     100 |     100 |                   
+  danger.ts        |     100 |      100 |     100 |     100 |                   
+  download.ts      |     100 |      100 |     100 |     100 |                   
+  edit.ts          |     100 |      100 |     100 |     100 |                   
+  eye-off.ts       |     100 |      100 |     100 |     100 |                   
+  eye.ts           |     100 |      100 |     100 |     100 |                   
+  info.ts          |     100 |      100 |     100 |     100 |                   
+  loading.ts       |     100 |      100 |     100 |     100 |                   
+  minus.ts         |     100 |      100 |     100 |     100 |                   
+  plus.ts          |     100 |      100 |     100 |     100 |                   
+  search.ts        |     100 |      100 |     100 |     100 |                   
+  settings.ts      |     100 |      100 |     100 |     100 |                   
+  trash.ts         |     100 |      100 |     100 |     100 |                   
+  user.ts          |     100 |      100 |     100 |     100 |                   
+  warning.ts       |     100 |      100 |     100 |     100 |                   
+ ...ges/shared/src |     100 |      100 |     100 |     100 |                   
+  demo-protocol.ts |     100 |      100 |     100 |     100 |                   
+ ...ages/theme/src |     100 |    97.95 |     100 |     100 |                   
+  color.ts         |     100 |    97.72 |     100 |     100 | 159               
+  constants.ts     |     100 |      100 |     100 |     100 |                   
+  init-script.ts   |     100 |      100 |     100 |     100 |                   
+  state-matrix.ts  |     100 |      100 |     100 |     100 |                   
+ ...eme/src/styles |       0 |        0 |       0 |       0 |                   
+  base.css         |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+  primitive.css    |       0 |        0 |       0 |       0 |                   
+  ...ic-tokens.css |       0 |        0 |       0 |       0 |                   
+  semantic.css     |       0 |        0 |       0 |       0 |                   
+ packages/ui/src   |     100 |      100 |     100 |     100 |                   
+  full.ts          |     100 |      100 |     100 |     100 |                   
+  style.ts         |       0 |        0 |       0 |       0 |                   
+  theme.ts         |       0 |        0 |       0 |       0 |                   
+ ...s/ui/src/alert |     100 |      100 |     100 |     100 |                   
+  alert.vue        |     100 |      100 |     100 |     100 |                   
+  icons.ts         |     100 |      100 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+ ...rc/alert/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ .../ui/src/avatar |     100 |     90.9 |     100 |     100 |                   
+  avatar.vue       |     100 |     90.9 |     100 |     100 | 29                
+  index.ts         |       0 |        0 |       0 |       0 |                   
+ ...c/avatar/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...s/ui/src/badge |     100 |      100 |     100 |     100 |                   
+  badge.vue        |     100 |      100 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+ ...rc/badge/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...src/breadcrumb |     100 |    95.91 |     100 |     100 |                   
+  ...rumb-item.vue |     100 |    91.11 |     100 |     100 | 11,20,65,73       
+  breadcrumb.vue   |     100 |      100 |     100 |     100 |                   
+  context.ts       |     100 |      100 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+ ...eadcrumb/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ .../ui/src/button |     100 |    92.59 |     100 |     100 |                   
+  button-group.vue |     100 |      100 |     100 |     100 |                   
+  button.vue       |     100 |       92 |     100 |     100 | 22-23             
+  context.ts       |     100 |      100 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+ ...c/button/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...es/ui/src/card |     100 |      100 |     100 |     100 |                   
+  card.vue         |     100 |      100 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+ ...src/card/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...i/src/checkbox |     100 |    90.47 |     100 |     100 |                   
+  ...box-group.vue |     100 |    91.66 |     100 |     100 | 12                
+  checkbox.vue     |     100 |    90.19 |     100 |     100 | 38-40,52,101      
+  context.ts       |     100 |      100 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+ ...checkbox/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...src/code-block |   98.85 |    95.09 |     100 |   98.77 |                   
+  code-block.vue   |     100 |    95.83 |     100 |     100 | 37                
+  highlight.ts     |   98.43 |    94.87 |     100 |   98.36 | 284-286           
+  index.ts         |       0 |        0 |       0 |       0 |                   
+ ...de-block/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...onfig-provider |     100 |    91.42 |     100 |     100 |                   
+  ...-provider.vue |     100 |    91.42 |     100 |     100 | 18-20             
+  index.ts         |       0 |        0 |       0 |       0 |                   
+ ...provider/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+  tokens.css       |       0 |        0 |       0 |       0 |                   
+ ...es/ui/src/date |     100 |      100 |     100 |     100 |                   
+  index.ts         |     100 |      100 |     100 |     100 |                   
+ ...rc/date-picker |   97.51 |    91.25 |   98.07 |   99.05 |                   
+  date-picker.vue  |   97.51 |    91.25 |   98.07 |   99.05 | 437-439           
+  index.ts         |       0 |        0 |       0 |       0 |                   
+ ...e-picker/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...e-range-picker |   97.18 |    90.36 |    96.5 |   99.29 |                   
+  ...ge-picker.vue |   97.18 |    90.36 |    96.5 |   99.29 | 583-585           
+  index.ts         |       0 |        0 |       0 |       0 |                   
+ ...e-picker/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ .../ui/src/dialog |   98.36 |    94.04 |     100 |     100 |                   
+  dialog.vue       |   97.65 |    94.11 |     100 |     100 | 90,150-160        
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  use-overlay.ts   |     100 |    93.93 |     100 |     100 | 42,64             
+ ...c/dialog/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...ui/src/divider |     100 |      100 |     100 |     100 |                   
+  divider.vue      |     100 |      100 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+ .../divider/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ .../ui/src/drawer |   98.97 |    97.43 |     100 |     100 |                   
+  drawer.vue       |   98.97 |    97.43 |     100 |     100 | 64                
+  index.ts         |       0 |        0 |       0 |       0 |                   
+ ...c/drawer/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...i/src/dropdown |   98.36 |    96.51 |   97.91 |   99.35 |                   
+  context.ts       |     100 |      100 |     100 |     100 |                   
+  ...down-item.vue |      95 |    83.33 |     100 |     100 | 20                
+  ...down-menu.vue |     100 |      100 |     100 |     100 |                   
+  dropdown.vue     |   98.57 |    97.36 |   97.22 |   99.15 | 237               
+  index.ts         |       0 |        0 |       0 |       0 |                   
+ ...dropdown/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...s/ui/src/empty |     100 |      100 |     100 |     100 |                   
+  empty.vue        |     100 |      100 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+ ...rc/empty/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...es/ui/src/form |   94.96 |    91.93 |     100 |   96.77 |                   
+  context.ts       |     100 |      100 |     100 |     100 |                   
+  form-item.vue    |   95.11 |    89.74 |     100 |   97.47 | ...18,342-343,375 
+  form.vue         |   94.59 |       84 |     100 |   96.59 | 79-80,125         
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  path.ts          |   92.07 |    92.85 |     100 |   93.33 | 51-52,55-56,65-66 
+  validate.ts      |   97.87 |    97.22 |     100 |   98.82 | 184               
+ ...src/form/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ .../src/generated |     100 |      100 |     100 |     100 |                   
+  docs-nav.json    |       0 |        0 |       0 |       0 |                   
+  examples.json    |       0 |        0 |       0 |       0 |                   
+  manifest.json    |       0 |        0 |       0 |       0 |                   
+  whitelist.ts     |     100 |      100 |     100 |     100 |                   
+ ...es/ui/src/grid |     100 |      100 |     100 |     100 |                   
+  grid-item.vue    |     100 |      100 |     100 |     100 |                   
+  grid.vue         |     100 |      100 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+ ...src/grid/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...es/ui/src/icon |     100 |      100 |     100 |     100 |                   
+  icon.vue         |     100 |      100 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  registry.ts      |     100 |      100 |     100 |     100 |                   
+  sanitize.ts      |     100 |      100 |     100 |     100 |                   
+ ...src/icon/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...s/ui/src/input |     100 |    94.28 |   96.77 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  input.vue        |     100 |    94.28 |   96.77 |     100 | 50-51,135-142     
+ ...c/input-number |    99.3 |    96.82 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  input-number.vue |    99.3 |    96.82 |     100 |     100 | 38-39,111,123     
+ ...t-number/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...rc/input/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...ui/src/loading |     100 |    96.77 |     100 |     100 |                   
+  directive.ts     |     100 |      100 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  loading.vue      |     100 |     92.3 |     100 |     100 | 28                
+  spinner.vue      |     100 |      100 |     100 |     100 |                   
+ .../loading/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ .../ui/src/locale |     100 |      100 |     100 |     100 |                   
+  index.ts         |     100 |      100 |     100 |     100 |                   
+  messages.ts      |     100 |      100 |     100 |     100 |                   
+ ...es/ui/src/menu |     100 |     95.3 |     100 |     100 |                   
+  context.ts       |     100 |      100 |     100 |     100 |                   
+  icons.ts         |     100 |      100 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  menu-item.vue    |     100 |    91.66 |     100 |     100 | 10-11             
+  menu-items.vue   |     100 |      100 |     100 |     100 |                   
+  menu.vue         |     100 |    95.71 |     100 |     100 | 38,97,117         
+  sub-menu.vue     |     100 |    96.22 |     100 |     100 | 28-29             
+ ...src/menu/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...ui/src/message |   99.02 |    96.42 |   97.67 |     100 |                   
+  icons.ts         |     100 |      100 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  message-host.vue |     100 |      100 |     100 |     100 |                   
+  message.vue      |     100 |      100 |     100 |     100 |                   
+  queue.ts         |   96.15 |      100 |    87.5 |     100 |                   
+  use-message.ts   |     100 |       50 |     100 |     100 | 6                 
+ .../message/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...c/notification |   99.15 |    96.87 |   98.11 |     100 |                   
+  icons.ts         |     100 |      100 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  ...tion-host.vue |     100 |      100 |     100 |     100 |                   
+  notification.vue |     100 |      100 |     100 |     100 |                   
+  queue.ts         |   96.29 |      100 |    87.5 |     100 |                   
+  ...tification.ts |     100 |       50 |     100 |     100 | 6                 
+ ...fication/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...ui/src/overlay |     100 |      100 |     100 |     100 |                   
+  index.ts         |     100 |      100 |     100 |     100 |                   
+  position.ts      |     100 |      100 |     100 |     100 |                   
+ ...src/pagination |   98.29 |    91.17 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  pagination.vue   |   98.29 |    91.17 |     100 |     100 | 51-58,75          
+ ...gination/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...ui/src/popover |   97.57 |    93.67 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  popover.vue      |   98.44 |    96.61 |     100 |     100 | 67,136            
+  ...side-close.ts |   94.44 |       85 |     100 |     100 | 23-25,61          
+ .../popover/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...i/src/progress |     100 |     92.5 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  progress.vue     |     100 |     92.5 |     100 |     100 | 48,93,135         
+ ...progress/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...s/ui/src/radio |   98.66 |    88.88 |     100 |     100 |                   
+  context.ts       |     100 |      100 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  radio-group.vue  |   93.75 |       75 |     100 |     100 | 17                
+  radio.vue        |     100 |    90.24 |     100 |     100 | 34-36,88          
+ ...rc/radio/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...i/src/resolver |     100 |      100 |     100 |     100 |                   
+  index.ts         |     100 |      100 |     100 |     100 |                   
+ .../ui/src/result |     100 |      100 |     100 |     100 |                   
+  icons.ts         |     100 |      100 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  result.vue       |     100 |      100 |     100 |     100 |                   
+ ...c/result/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ .../ui/src/select |   97.95 |    95.97 |   94.79 |   99.59 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  select.vue       |   97.95 |    95.97 |   94.79 |   99.59 | 949,971           
+ ...c/select/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...i/src/skeleton |     100 |      100 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  ...eton-item.vue |     100 |      100 |     100 |     100 |                   
+  skeleton.vue     |     100 |      100 |     100 |     100 |                   
+ ...skeleton/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...s/ui/src/space |     100 |      100 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  space.vue        |     100 |      100 |     100 |     100 |                   
+ ...rc/space/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...s/ui/src/style |       0 |        0 |       0 |       0 |                   
+  theme.css        |       0 |        0 |       0 |       0 |                   
+ .../ui/src/switch |     100 |    94.91 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  switch.vue       |     100 |    94.91 |     100 |     100 | 27-28,75          
+ ...c/switch/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...s/ui/src/table |   99.19 |    94.41 |     100 |   99.87 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  row-key.ts       |     100 |      100 |     100 |     100 |                   
+  table.vue        |   99.18 |    94.34 |     100 |   99.86 | 78                
+ ...rc/table/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...es/ui/src/tabs |   99.39 |    93.82 |     100 |     100 |                   
+  context.ts       |     100 |      100 |     100 |     100 |                   
+  icons.ts         |     100 |      100 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  tab-pane.vue     |     100 |    93.75 |     100 |     100 | 15                
+  tabs.vue         |   99.23 |    93.84 |     100 |     100 | 38,70,77,137      
+ ...src/tabs/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...ges/ui/src/tag |     100 |    95.23 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  tag.vue          |     100 |    95.23 |     100 |     100 | 23                
+ .../src/tag/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...i/src/textarea |   98.09 |    93.54 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  textarea.vue     |   98.09 |    93.54 |     100 |     100 | 47-48,100-102     
+ ...textarea/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...es/ui/src/time |     100 |      100 |     100 |     100 |                   
+  index.ts         |     100 |      100 |     100 |     100 |                   
+ ...rc/time-picker |   96.24 |    90.64 |   98.21 |    99.2 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  time-picker.vue  |   96.24 |    90.64 |   98.21 |    99.2 | 556-558           
+ ...e-picker/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...ui/src/tooltip |   97.52 |    94.23 |   96.87 |   98.98 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  tooltip.vue      |   98.88 |    97.36 |     100 |     100 | 103               
+  use-floating.ts  |   93.54 |    85.71 |   83.33 |   96.29 | 76                
+ .../tooltip/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ .../ui/src/upload |   97.08 |    92.26 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  upload.vue       |   97.08 |    92.26 |     100 |     100 | ...10,370-384,399 
+ ...c/upload/style |       0 |        0 |       0 |       0 |                   
+  index.css        |       0 |        0 |       0 |       0 |                   
+ ...es/ui/src/vite |   97.72 |    93.24 |     100 |     100 |                   
+  index.ts         |     100 |      100 |     100 |     100 |                   
+  plugin.ts        |   97.61 |    93.24 |     100 |     100 | 38,47,62,76,139   
+-------------------|---------|----------|---------|---------|-------------------
+[coverage:tools] 公共工具行覆盖率（1 个文件）
+  packages/shared/src/demo-protocol.ts: 13/13 (100.00%)
+  合计: 13/13 (100.00%)
+  阈值: 95%（后续目标 98%）
+  结果: PASS
+EXIT:test:coverage:0
+=== build:ui ===
+
+> fitui@ build:ui F:\CodeSpace\FitUI\.worktrees\beta3-integration
+> node internal/build/bin/build.mjs ui
+
+[build] @geniusmanyxh/fit-ui: 生成 41 个组件入口
+[build] @geniusmanyxh/fit-ui: 构建完成（41 个组件）
+EXIT:build:ui:0
+=== build:ai ===
+
+> fitui@ build:ai F:\CodeSpace\FitUI\.worktrees\beta3-integration
+> node internal/build/bin/build.mjs ai
+
+[build] @geniusmanyxh/fit-ai: 生成 9 个组件入口
+[build] @geniusmanyxh/fit-ai: 构建完成（9 个组件）
+EXIT:build:ai:0
+=== test:package ===
+
+> fitui@ test:package F:\CodeSpace\FitUI\.worktrees\beta3-integration
+> vitest run --config tests/package/vitest.config.ts tests/package
+
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/beta3-integration
+
+ ✓ tests/package/example-source.test.ts (22 tests) 678ms
+     ✓ generatePackage 写入 examples.json；夹具示例含未支持内部引用时构建失败  485ms
+ ✓ tests/package/style-deps.test.ts (6 tests) 2142ms
+     ✓ 构建产物 dist/style-deps.json 与源码分析一致  1824ms
+ ✓ tests/package/generator.test.ts (13 tests) 599ms
+(node:34672) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/package/public-surface.test.ts (4 tests) 8124ms
+ ✓ tests/package/vapor-plugin.test.ts (18 tests) 14ms
+ ✓ tests/package/build.test.ts (10 tests) 1996ms
+stdout | tests/package/examples.test.ts > 公开示例消费（真实 tarball，独立项目生产构建 + 严格类型检查） > 生成产物覆盖全部示例文件（自动发现，不写死数量）且无内部引用
+[U05] 公开示例数量：157
+
+(node:12360) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/package/examples.test.ts (4 tests) 17281ms
+     ✓ 独立消费项目脱离仓库：不继承根 tsconfig/路径别名/隐式依赖，仅安装 tarball 包  2626ms
+     ✓ 全部公开示例在独立消费项目生产构建通过（逐示例入口）  1990ms
+     ✓ 全部公开示例通过严格类型检查（strict + skipLibCheck:false）  4296ms
+(node:36928) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/package/declaration-ast.test.ts (6 tests) 9686ms
+     ✓ 真实包发布声明通过 AST 依赖校验：无私有模块、相对引用可解析、公共类型模块自包含  9644ms
+(node:19580) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/package/tarball.test.ts (4 tests) 6013ms
+     ✓ 消费侧 vite build 成功：JS/CSS 产物含组件与主题，主题标记仅 1 次  535ms
+     ✓ 消费侧 vue-tsc 通过：d.ts 沿 exports types 条件解析  1792ms
+(node:51952) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/package/auto-import.test.ts (3 tests) 1235ms
+(node:52704) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/package/declarations.test.ts (3 tests) 21499ms
+     ✓ Core 单独安装：公开类型导出、正负类型断言与全部入口 vue-tsc 通过  12102ms
+     ✓ AI 单独安装：不依赖 Core，公开类型与全部入口 vue-tsc 通过  4676ms
+     ✓ 两包共同安装：Core + AI 公开类型与全部入口 vue-tsc 通过  4719ms
+
+ Test Files  11 passed (11)
+      Tests  93 passed (93)
+   Start at  08:03:32
+   Duration  73.08s (transform 342ms, setup 0ms, import 2.25s, tests 69.27s, environment 1ms)
+
+EXIT:test:package:0
+=== test:treeshake ===
+
+> fitui@ test:treeshake F:\CodeSpace\FitUI\.worktrees\beta3-integration
+> vitest run --config tests/package/vitest.config.ts tests/treeshake
+
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/beta3-integration
+
+(node:15416) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/treeshake/style-consumption.test.ts (6 tests) 37238ms
+     ✓ 50 个组件组子路径 JS 入口按依赖图导入 CSS（依赖在前、自身在后、去重、主题仅一次）  10536ms
+     ✓ 50 个组件组真实 Vite 构建：仅加载自身与依赖样式，主题仅 1 次，无全量样式预引入  23682ms
+     ✓ Vapor 自动导入插件：FitTable 与 FitAiChat 自动加载依赖样式，主题仅 1 次  1388ms
+     ✓ 单独导入 Button：不引入 Table/Dialog/AI/Shiki，主题仅 1 次  438ms
+     ✓ 异步导入 Table：首屏不含 Table 及依赖样式，异步 chunk 含 Checkbox/Empty/Loading/Table 样式  409ms
+     ✓ 根入口 + /style 全量样式；/theme 仅公共主题令牌；根入口保持纯 JS  782ms
+(node:21064) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/treeshake/style-browser.test.ts (2 tests) 14108ms
+     ✓ UI 子路径：Button 36px、Table 选择框/空态/加载态，明暗主题计算样式与截图  12025ms
+     ✓ AI Chat 单独导入：消息区/输入区/提示词/Markdown，明暗主题计算样式与截图  2082ms
+(node:40848) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/treeshake/real-matrix.test.ts (10 tests) 18227ms
+     ✓ 行 1：自动导入仅 FitButton，其余组件零残留，主题仅 1 次  9588ms
+     ✓ 行 2：Button+Input 子路径按需，公共主题去重仅 1 次  443ms
+     ✓ 行 3：未使用组件库时零残留（无 JS/CSS/主题泄漏）  382ms
+     ✓ 行 4：Resolver 返回路径可静态导入，JS+CSS 自动关联，类型检查通过  2309ms
+     ✓ 行 5：异步 import Table 独立 chunk，首屏 JS/CSS 不含 Table  444ms
+     ✓ 行 8：单图标 check 在、close 零残留（内联数据，真实包无 ./icons 子路径）  385ms
+     ✓ 行 9：full 全量注册入口包含全部组件与样式，主题仍仅 1 次  884ms
+     ✓ 行 10：多组件类型化应用 tarball 独立构建 + vue-tsc 类型检查通过  2778ms
+     ✓ C11a：FitSelect 子路径按需，Button/Table/CodeBlock 零残留  522ms
+     ✓ C11b：FitCodeBlock 自研 tokenizer 异步分离，首屏不含 highlight，零 shiki  488ms
+(node:31268) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/treeshake/size-audit.test.ts (8 tests) 13407ms
+     ✓ 场景 plain：未使用组件库的 vue 应用底噪  9664ms
+     ✓ 场景 button-only：仅 FitButton 子路径  375ms
+     ✓ 场景 button+input：Button+Input 子路径  478ms
+     ✓ 场景 ui-full：Core 全量入口 app.use  749ms
+     ✓ 场景 ai-bubble：仅 FitAiBubble（markdown-it 同步、shiki 异步）  1084ms
+     ✓ 场景 ai-full：AI 全量入口 app.use  1031ms
+(node:28656) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/treeshake/matrix.test.ts (8 tests) 6142ms
+     ✓ 场景 1：自动导入单组件 A，B/C 零残留，主题标记仅 1 次  455ms
+     ✓ 场景 2：子路径按需 A+B，C 零残留，主题去重仅 1 次  423ms
+     ✓ 场景 3：未使用组件库时零残留（无 JS/CSS/主题泄漏）  421ms
+     ✓ 场景 4：异步 import probe-c 独立 chunk，首屏 JS/CSS 不含 C  496ms
+     ✓ 场景 5：单图标 check 在、close 零残留  410ms
+     ✓ 场景 6：Resolver 返回路径可静态导入，JS 与 CSS 自动关联  463ms
+     ✓ 场景 7：full 全量注册入口包含全部组件与样式，主题仍仅 1 次  455ms
+     ✓ 场景 8：根入口纯 JS 再导出可静态摇树（按需样式走子路径/自动导入）  426ms
+(node:7276) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/treeshake/ai-isolation.test.ts (3 tests) 15110ms
+     ✓ tarball 清单：AI 依赖锁定具体版本，Core 零运行时依赖，exports 全部指向 dist  9630ms
+     ✓ 场景 A：仅 Core 单组件（FitButton）→ 零 AI/Markdown/Shiki 残留  4455ms
+     ✓ 场景 B：仅 AI Bubble → 含 Markdown 不含其余 AI 组件与 Core，shiki 仅异步 chunk  1022ms
+
+ Test Files  6 passed (6)
+      Tests  37 passed (37)
+   Start at  08:04:46
+   Duration  105.70s (transform 112ms, setup 0ms, import 642ms, tests 104.23s, environment 0ms)
+
+EXIT:test:treeshake:0
+=== test:consumer ===
+
+> fitui@ test:consumer F:\CodeSpace\FitUI\.worktrees\beta3-integration
+> pnpm test:consumer:types && pnpm test:consumer:styles && pnpm test:consumer:examples && vitest run --config tests/consumer/vitest.config.ts tests/treeshake/size-audit.test.ts
+
+
+> fitui@ test:consumer:types F:\CodeSpace\FitUI\.worktrees\beta3-integration
+> vitest run --config tests/consumer/vitest.config.ts tests/consumer/types.test.ts tests/consumer/fixture.test.ts tests/consumer/admin-example.test.ts
+
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/beta3-integration
+
+(node:34400) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/consumer/fixture.test.ts (6 tests) 319ms
+(node:19500) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/consumer/types.test.ts (3 tests) 30355ms
+     ✓ Core 单独安装：隔离消费、私有模块不可解析、全部入口与正负类型通过  15600ms
+     ✓ AI 单独安装：不依赖 Core、隔离消费、全部入口与正负类型通过  7344ms
+     ✓ 两包共同安装：隔离消费、全部入口与正负类型通过  7410ms
+(node:50548) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/consumer/admin-example.test.ts (1 test) 14314ms
+     ✓ 复制到仓库外消费夹具、安装真实 tarball、严格类型检查与生产构建通过  14313ms
+
+ Test Files  3 passed (3)
+      Tests  10 passed (10)
+   Start at  08:06:33
+   Duration  45.72s (transform 73ms, setup 0ms, import 264ms, tests 44.99s, environment 0ms)
+
+
+> fitui@ test:consumer:styles F:\CodeSpace\FitUI\.worktrees\beta3-integration
+> vitest run --config tests/consumer/vitest.config.ts tests/treeshake/style-consumption.test.ts tests/treeshake/style-browser.test.ts tests/consumer/styles.test.ts tests/consumer/browser.test.ts
+
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/beta3-integration
+
+(node:42088) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/consumer/browser.test.ts (2 tests) 21830ms
+     ✓ UI 子路径消费：点击/输入/勾选/弹窗/排序/选择/当前行与明暗主题  19382ms
+     ✓ AI Chat 子路径消费：发送消息/提示词选择/明暗主题与无页面错误  2447ms
+(node:28304) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/treeshake/style-consumption.test.ts (6 tests) 33852ms
+     ✓ 50 个组件组子路径 JS 入口按依赖图导入 CSS（依赖在前、自身在后、去重、主题仅一次）  8368ms
+     ✓ 50 个组件组真实 Vite 构建：仅加载自身与依赖样式，主题仅 1 次，无全量样式预引入  22557ms
+     ✓ Vapor 自动导入插件：FitTable 与 FitAiChat 自动加载依赖样式，主题仅 1 次  1460ms
+     ✓ 单独导入 Button：不引入 Table/Dialog/AI/Shiki，主题仅 1 次  346ms
+     ✓ 异步导入 Table：首屏不含 Table 及依赖样式，异步 chunk 含 Checkbox/Empty/Loading/Table 样式  348ms
+     ✓ 根入口 + /style 全量样式；/theme 仅公共主题令牌；根入口保持纯 JS  770ms
+(node:43412) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/treeshake/style-browser.test.ts (2 tests) 15872ms
+     ✓ UI 子路径：Button 36px、Table 选择框/空态/加载态，明暗主题计算样式与截图  13815ms
+     ✓ AI Chat 单独导入：消息区/输入区/提示词/Markdown，明暗主题计算样式与截图  2055ms
+(node:55756) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/consumer/styles.test.ts (4 tests) 11385ms
+     ✓ 消费项目脱离仓库、仅安装 tarball 包且版本与打包清单一致  11290ms
+
+ Test Files  4 passed (4)
+      Tests  14 passed (14)
+   Start at  08:07:19
+   Duration  84.44s (transform 121ms, setup 0ms, import 964ms, tests 82.94s, environment 0ms)
+
+
+> fitui@ test:consumer:examples F:\CodeSpace\FitUI\.worktrees\beta3-integration
+> vitest run --config tests/consumer/vitest.config.ts tests/package/examples.test.ts
+
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/beta3-integration
+
+stdout | tests/package/examples.test.ts > 公开示例消费（真实 tarball，独立项目生产构建 + 严格类型检查） > 生成产物覆盖全部示例文件（自动发现，不写死数量）且无内部引用
+[U05] 公开示例数量：157
+
+(node:34448) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/package/examples.test.ts (4 tests) 19038ms
+     ✓ 独立消费项目脱离仓库：不继承根 tsconfig/路径别名/隐式依赖，仅安装 tarball 包  2010ms
+     ✓ 全部公开示例在独立消费项目生产构建通过（逐示例入口）  2489ms
+     ✓ 全部公开示例通过严格类型检查（strict + skipLibCheck:false）  3616ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  08:08:44
+   Duration  19.37s (transform 58ms, setup 0ms, import 206ms, tests 19.04s, environment 0ms)
+
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/beta3-integration
+
+(node:36920) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/treeshake/size-audit.test.ts (8 tests) 13056ms
+     ✓ 场景 plain：未使用组件库的 vue 应用底噪  8979ms
+     ✓ 场景 button-only：仅 FitButton 子路径  426ms
+     ✓ 场景 button+input：Button+Input 子路径  562ms
+     ✓ 场景 ui-full：Core 全量入口 app.use  647ms
+     ✓ 场景 ai-bubble：仅 FitAiBubble（markdown-it 同步、shiki 异步）  1249ms
+     ✓ 场景 ai-full：AI 全量入口 app.use  1164ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  08:09:04
+   Duration  13.35s (transform 45ms, setup 0ms, import 169ms, tests 13.06s, environment 0ms)
+
+EXIT:test:consumer:0
+=== docs:build ===
+
+> fitui@ docs:build F:\CodeSpace\FitUI\.worktrees\beta3-integration
+> pnpm --filter @fit-apps/docs build
+
+
+> @fit-apps/docs@0.0.0 build F:\CodeSpace\FitUI\.worktrees\beta3-integration\apps\docs
+> vitepress build
+
+
+  vitepress 2.0.0-alpha.21  (using vite 8.4.5)
+
+- building client + server bundles...
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[32m✓[0m building client + server bundles...
+- rendering pages...
+[32m✓[0m rendering pages...
+build complete in 4.53s.
+EXIT:docs:build:0
+=== docs:check:api ===
+
+> @fit-apps/docs@0.0.0 check:api F:\CodeSpace\FitUI\.worktrees\beta3-integration\apps\docs
+> node scripts/check-api.mjs
+
+
+合计：41 组件，缺页 0，差异 0 条。
+EXIT:docs:check:api:0
+=== docs:check:coverage ===
+
+> @fit-apps/docs@0.0.0 check:coverage F:\CodeSpace\FitUI\.worktrees\beta3-integration\apps\docs
+> node scripts/check-coverage.mjs
+
+covered  icon
+covered  button
+covered  divider
+covered  tag
+covered  badge
+covered  avatar
+covered  progress
+covered  card
+covered  empty
+covered  skeleton
+covered  result
+covered  checkbox
+covered  radio
+covered  switch
+covered  form
+covered  input
+covered  input-number
+covered  textarea
+covered  dialog
+covered  drawer
+covered  loading
+covered  tooltip
+covered  popover
+covered  dropdown
+covered  alert
+covered  message
+covered  notification
+covered  table
+covered  pagination
+covered  menu
+covered  tabs
+covered  breadcrumb
+covered  select
+covered  code-block
+covered  config-provider
+
+合计 35 目录：covered 35 / pending 0 / missing 0
+EXIT:docs:check:coverage:0
+ALL_PASS

@@ -5,6 +5,36 @@
 新单测定位 `v2/packages/ui/src/<comp>/__tests__/<file>:L<行号>`（行号为当前 HEAD 实测，
 用例名取首段，完整名见各 C 报告对照表）；e2e 定位 `v2/tests/e2e/…:L<行号>`。
 
+> **RC.1 核对说明与勘误（R04，2026-12-31）**
+>
+> 核对基线：`fit2/rc-integration` tip `817bd90`（含 Beta.3 `07cafd0`、R03 `06263fd`、R02 冻结基线 `d73bbc1`）。
+> 本说明只追加勘误，**不重写下方 §一/§二历史逐条表原文**；当前 HEAD 实测定位与逐项差异见
+> `docs/superpowers/reports/RC-migration-audit.md`（配套数据/一致性单测：`tests/unit/docs-api-check/migration-audit-data.json`、
+> `migration-audit.test.ts`，7 项）。
+>
+> - **43 导出**：映射关系与 2 个特例（`FModal→FitDialog`、`FToolTip→FitTooltip`）无变化，43/43 仍在
+>   `packages/ui/src/index.ts`，与 R02 冻结基线、R03 包审计无矛盾。§一「新入口」行号均为 Q01 时点：
+>   Beta.1 新组件（`config-provider`/`date-picker`/`date-range-picker`/`time-picker`/`upload`/`space`/`grid`）
+>   插入后 **11 个导出（8 行）行号不变、32 个导出行号下移**（如 `FitDialog` L20→L24、`FitSelect` L56→L62、
+>   `FitTooltip` L70→L80；完整当前行号见 `RC-migration-audit.md` §二）。§一「新增导出」清单过时：当前
+>   `index.ts` 共 60 个值导出 = 43 旧映射 + 17 新增（新增 `FitDatePicker`/`FitDateRangePicker`/`FitTimePicker`/
+>   `FitUpload`/`FitSpace`/`FitGrid`/`FitGridItem` 7 项）；AI 侧为 14 个 `FitAi*` 组件 + `FitAiConfigProvider`
+>   （共 15 个组件导出），非 6 个。
+> - **332 条旧测试**：332/332 仍闭环；结论计数由 Q01 的 等价 237 / 改名 50 / 破坏替代 45 更正为
+>   **等价 241 / 改名 50 / 破坏替代 41**。4 条改判（破坏替代→等价）：§二.7#10（旧用例测自定义
+>   `backgroundColor` 透传，非默认色变更）、§二.28#21（1.x `expose sort` 本就不 emit `sort`，C12 起新增
+>   `sort-change`）、§二.31#8（无 key tabs 数据渲染保留）、§二.32#5（item 作用域插槽保留，`separatorIcon`
+>   移除未被旧用例覆盖）。§二.18#8 `minlength` 补全定位为 `textarea.test.ts:L102` + `L116`；§二全部 382 处
+>   定位引用中 **253 处行号不变、128 处行号移动、1 处补全**（§二.34#2 两处同行引用合并）；映射测试体与
+>   Q01 时点相比 0 修改。逐条当前定位见 `RC-migration-audit.md` §3.3。
+> - **R01 勘误（交 Lead，未改 R01 原文）**：BC-58 Select `remote`/`loading` 已由 C14 以新语义重新提供
+>   （移除 11→9 项，另新增 `readonly`/`error`/`errorText`/`virtual`/`optionHeight`/`maxTagCount` 与
+>   `search`/`retry`）；BC-48「旧 `table.sort` 触发 `sort` 事件」不准确（1.x expose sort 本就不 emit）；
+>   BC-23/54/55/56 的来源行随上述改判需改引；另漏列 Breadcrumb 全局 Router→`router` prop、组组件
+>   `label`/`validateEvent` 移除、Select 未知值回退 `String(value)`，详见 `RC-migration-audit.md` §五。
+> - **C12–C16 与 Beta.1–Beta.3**：未修改旧 332 条映射测试体或断言，仅新增能力与测试；Beta.3 对
+>   `packages/ui` 零改动；R03 无声明修复项。`apps/docs/guide/migration.md` 事实修正见 `R04-report.md`。
+
 结论标记：
 
 - **等价**：行为保留（含 `f-*`→`fit-*`、状态类归 `is-*` 的纯类名改名）。

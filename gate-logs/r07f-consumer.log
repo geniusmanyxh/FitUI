@@ -1,0 +1,116 @@
+$ FIT_CONSUMER_CACHE_DIR=C:/Users/16245/AppData/Local/Temp/fitui-r07f-cache pnpm test:consumer
+
+> fitui@ test:consumer F:\CodeSpace\FitUI\.worktrees\r07f
+> pnpm test:consumer:types && pnpm test:consumer:styles && pnpm test:consumer:examples && vitest run --config tests/consumer/vitest.config.ts tests/treeshake/size-audit.test.ts
+
+
+> fitui@ test:consumer:types F:\CodeSpace\FitUI\.worktrees\r07f
+> vitest run --config tests/consumer/vitest.config.ts tests/consumer/types.test.ts tests/consumer/fixture.test.ts tests/consumer/admin-example.test.ts tests/consumer/ai-workspace-example.test.ts tests/consumer/migration-example.test.ts
+
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/r07f
+
+(node:52144) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/consumer/fixture.test.ts (6 tests) 240ms
+(node:72500) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/consumer/types.test.ts (3 tests) 18015ms
+     ✓ Core 单独安装：隔离消费、私有模块不可解析、全部入口与正负类型通过  10938ms
+     ✓ AI 单独安装：不依赖 Core、隔离消费、全部入口与正负类型通过  2220ms
+     ✓ 两包共同安装：隔离消费、全部入口与正负类型通过  4856ms
+(node:38968) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/consumer/ai-workspace-example.test.ts (1 test) 12574ms
+     ✓ 复制到仓库外消费夹具、安装真实 tarball、严格类型检查与生产构建通过  12573ms
+(node:41060) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/consumer/migration-example.test.ts (1 test) 11272ms
+     ✓ 复制到仓库外消费夹具、安装真实 tarball、严格类型检查与生产构建通过  11271ms
+(node:45032) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/consumer/admin-example.test.ts (1 test) 11164ms
+     ✓ 复制到仓库外消费夹具、安装真实 tarball、严格类型检查与生产构建通过  11163ms
+
+ Test Files  5 passed (5)
+      Tests  12 passed (12)
+   Start at  19:45:53
+   Duration  54.23s (transform 94ms, setup 0ms, import 369ms, tests 53.26s, environment 0ms)
+
+
+> fitui@ test:consumer:styles F:\CodeSpace\FitUI\.worktrees\r07f
+> vitest run --config tests/consumer/vitest.config.ts tests/treeshake/style-consumption.test.ts tests/treeshake/style-browser.test.ts tests/consumer/styles.test.ts tests/consumer/browser.test.ts
+
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/r07f
+
+(node:70492) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/consumer/browser.test.ts (2 tests) 14127ms
+     ✓ UI 子路径消费：点击/输入/勾选/弹窗/排序/选择/当前行与明暗主题  11493ms
+     ✓ AI Chat 子路径消费：发送消息/提示词选择/明暗主题与无页面错误  2632ms
+(node:60508) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/treeshake/style-consumption.test.ts (6 tests) 35651ms
+     ✓ 55 个组件组子路径 JS 入口按依赖图导入 CSS（依赖在前、自身在后、去重、主题仅一次）  7918ms
+     ✓ 55 个组件组真实 Vite 构建：仅加载自身与依赖样式，主题仅 1 次，无全量样式预引入  24730ms
+     ✓ Vapor 自动导入插件：FitTable 与 FitAiChat 自动加载依赖样式，主题仅 1 次  1400ms
+     ✓ 单独导入 Button：不引入 Table/Dialog/AI/Shiki，主题仅 1 次  477ms
+     ✓ 异步导入 Table：首屏不含 Table 及依赖样式，异步 chunk 含 Checkbox/Empty/Loading/Table 样式  430ms
+     ✓ 根入口 + /style 全量样式；/theme 仅公共主题令牌；根入口保持纯 JS  693ms
+(node:52348) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/treeshake/style-browser.test.ts (2 tests) 12220ms
+     ✓ UI 子路径：Button 36px、Table 选择框/空态/加载态，明暗主题计算样式与截图  10509ms
+     ✓ AI Chat 单独导入：消息区/输入区/提示词/Markdown，明暗主题计算样式与截图  1710ms
+(node:68848) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/consumer/styles.test.ts (4 tests) 7962ms
+     ✓ 消费项目脱离仓库、仅安装 tarball 包且版本与打包清单一致  7883ms
+
+ Test Files  4 passed (4)
+      Tests  14 passed (14)
+   Start at  19:46:48
+   Duration  71.20s (transform 86ms, setup 0ms, import 754ms, tests 69.96s, environment 0ms)
+
+
+> fitui@ test:consumer:examples F:\CodeSpace\FitUI\.worktrees\r07f
+> vitest run --config tests/consumer/vitest.config.ts tests/package/examples.test.ts
+
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/r07f
+
+stdout | tests/package/examples.test.ts > 公开示例消费（真实 tarball，独立项目生产构建 + 严格类型检查） > 生成产物覆盖全部示例文件（自动发现，不写死数量）且无内部引用
+[U05] 公开示例数量：174
+
+(node:36048) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/package/examples.test.ts (4 tests) 13438ms
+     ✓ 独立消费项目脱离仓库：不继承根 tsconfig/路径别名/隐式依赖，仅安装 tarball 包  323ms
+     ✓ 全部公开示例在独立消费项目生产构建通过（逐示例入口）  1757ms
+     ✓ 全部公开示例通过严格类型检查（strict + skipLibCheck:false）  3512ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  19:48:00
+   Duration  13.75s (transform 51ms, setup 0ms, import 186ms, tests 13.44s, environment 0ms)
+
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/r07f
+
+(node:72396) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/treeshake/size-audit.test.ts (8 tests) 13884ms
+     ✓ 场景 plain：未使用组件库的 vue 应用底噪  10543ms
+     ✓ 场景 button-only：仅 FitButton 子路径  394ms
+     ✓ 场景 button+input：Button+Input 子路径  332ms
+     ✓ 场景 ui-full：Core 全量入口 app.use  581ms
+     ✓ 场景 ai-bubble：仅 FitAiBubble（markdown-it 同步、shiki 异步）  991ms
+     ✓ 场景 ai-full：AI 全量入口 app.use  1013ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  19:48:14
+   Duration  14.18s (transform 49ms, setup 0ms, import 172ms, tests 13.88s, environment 0ms)
+
+EXIT=0

@@ -1,0 +1,61 @@
+{
+  "kind": "v2-bubble-list-perf",
+  "label": "exp-contain",
+  "suite": "base",
+  "date": "2026-12-30T06:30:24.635Z",
+  "port": 5162,
+  "environment": {
+    "node": "v24.11.1",
+    "platform": "win32 10.0.26300",
+    "cpu": "Intel(R) Core(TM) i9-14900HX",
+    "cores": 32,
+    "totalMemGB": 63.74,
+    "browser": "chromium 161.0.8219.4",
+    "vue": "3.6.0-rc.20"
+  },
+  "methodology": {
+    "warmup": 3,
+    "runs": 10,
+    "median": "upper-median：样本升序排序后取 sorted[floor(n/2)]（n=10 时第 6 个样本）",
+    "p95": "nearest-rank：样本升序排序后取 sorted[ceil(n*0.95)-1]（n=10 时样本最大值）",
+    "min": "best-of-n：样本升序排序后取 sorted[0]（专项场景守卫稳健统计量，抗共享负载尖峰）",
+    "streamUpdates": 100,
+    "scrollSteps": 120,
+    "scrollFrames": 60,
+    "batchSize": 50,
+    "animationsDisabled": true,
+    "fontsAwaited": true,
+    "deterministicData": true
+  },
+  "results": [
+    {
+      "scenario": "scroll-stream-3000",
+      "warmup": 3,
+      "runs": 10,
+      "minMs": 25.55,
+      "best3Ms": 25.55,
+      "medianMs": 26.11,
+      "p95Ms": 28.33,
+      "samplesMs": [
+        26.11,
+        26.11,
+        26.66,
+        28.33,
+        27.22,
+        26.11,
+        25.55,
+        25.56,
+        25.55,
+        25.55
+      ],
+      "detail": {
+        "frames": 30,
+        "avgFrameMs": 25.55,
+        "p95FrameMs": 16.8,
+        "maxFrameMs": 283.4,
+        "items": 3000,
+        "domNodes": 56988
+      }
+    }
+  ]
+}

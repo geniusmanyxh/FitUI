@@ -6,6 +6,9 @@ import { expect, test } from '../../../internal/testing/src/playwright/index'
 test('Table：remoteSort 仅通知业务、sort-change 取消传 null 且 sort 保持旧契约', async ({
   page,
 }) => {
+  // 模拟服务端延迟 300ms：WebKit 慢渲染下真实时间断言可能在响应返回后才执行。
+  // 用 Playwright Clock 冻结时间：点击后先验证 loading 与旧顺序，再推进 300ms 验证响应结果。
+  await page.clock.install({ time: new Date('2026-01-01T00:00:00Z') })
   await page.goto('/demo/core/table/remote-sort?theme=light')
   const table = page.getByTestId('table-remote-sort')
   const state = page.getByTestId('table-remote-sort-state')
@@ -15,6 +18,7 @@ test('Table：remoteSort 仅通知业务、sort-change 取消传 null 且 sort �
 
   await expect(state).toHaveText('排序：未排序 · sort ×0 · 请求 ×0')
   await expect(firstRow).toContainText('星河科技')
+  await page.clock.pauseAt(new Date('2026-01-01T01:00:00Z'))
 
   // 升序：进入 loading，组件不本地重排（等待服务端返回前仍为原顺序）
   await trigger.click()
@@ -22,12 +26,14 @@ test('Table：remoteSort 仅通知业务、sort-change 取消传 null 且 sort �
   await expect(table.locator('.fit-loading--cover')).toBeVisible()
   await expect(firstRow).toContainText('星河科技')
   await expect(state).toHaveText('排序：amount ascending · sort ×1 · 请求 ×1')
+  await page.clock.runFor(300)
   await expect(firstRow).toContainText('青禾贸易')
 
   // 降序
   await trigger.click()
   await expect(th).toHaveAttribute('aria-sort', 'descending')
   await expect(state).toHaveText('排序：amount descending · sort ×2 · 请求 ×2')
+  await page.clock.runFor(300)
   await expect(firstRow).toContainText('远山制造')
 
   // 取消：sort-change(null) 恢复初始数据，sort 事件不发出

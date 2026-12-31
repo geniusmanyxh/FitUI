@@ -1,30 +1,47 @@
 <script setup lang="ts" vapor>
-import { computed, onScopeDispose, shallowRef, watch } from 'vue'
+import { onScopeDispose, shallowRef, watch } from 'vue'
 import type { BundledLanguage } from 'shiki'
 import { useFitAiLocale } from '../locale'
-import {
-  isHighlightableLang,
-  parseMarkdownBlocks,
-  toPlainLines,
-  tokenTypeFromScopes,
-} from './parse'
-import type { FitAiCodeLine } from './parse'
+import { IncrementalMarkdownParser } from './incremental'
+import { isHighlightableLang, toPlainLines, tokenTypeFromScopes } from './parse'
+import type { FitAiCodeLine, FitAiMarkdownBlock } from './parse'
+import { createFrameBatcher } from './scheduler'
 import type { FitAiMarkdownProps } from './types'
 
 const { content = '' } = defineProps<FitAiMarkdownProps>()
 const { messages } = useFitAiLocale()
 
-const blocks = computed(() => parseMarkdownBlocks(content))
+// ---------- 增量解析 + 帧批处理（稳定块缓存 / 尾部增量 / 同帧合并） ----------
+
+const parser = new IncrementalMarkdownParser()
+const blocks = shallowRef<FitAiMarkdownBlock[]>(parser.parse(content))
+let appliedContent = content
+let disposed = false
+
+const batcher = createFrameBatcher((next) => {
+  if (disposed || next === appliedContent) return
+  appliedContent = next
+  const nextBlocks = parser.parse(next)
+  if (nextBlocks !== blocks.value) blocks.value = nextBlocks
+})
+
+watch(
+  () => content,
+  (next) => batcher.push(next),
+  { flush: 'pre' },
+)
 
 // ---------- shiki 按需异步高亮（无受支持语言代码块不加载；加载前等宽纯文本降级） ----------
 
 const highlighted = shallowRef<Record<string, FitAiCodeLine[]>>({})
-// 竞态保护：仅最后一次 content 变更的异步结果生效；卸载后禁 setState
+// 竞态保护：仅最后一次 blocks 变更的异步结果生效；卸载后禁 setState
 let highlightSeq = 0
-let disposed = false
+
 onScopeDispose(() => {
   disposed = true
   highlightSeq += 1
+  batcher.dispose()
+  parser.clear()
 })
 
 function codeKey(lang: string, code: string): string {
@@ -35,16 +52,20 @@ watch(
   blocks,
   (list) => {
     const seq = ++highlightSeq
+    const current = highlighted.value
     const wanted = new Set<string>()
     const pending: { key: string; lang: string; code: string }[] = []
+    const queued = new Set<string>()
     for (const block of list) {
       if (block.type !== 'code' || !block.code || !isHighlightableLang(block.lang)) continue
       const key = codeKey(block.lang, block.code)
       wanted.add(key)
-      if (!(key in highlighted.value)) pending.push({ key, lang: block.lang, code: block.code })
+      if (!(key in current) && !queued.has(key)) {
+        queued.add(key)
+        pending.push({ key, lang: block.lang, code: block.code })
+      }
     }
-    // 流式增量：仅保留当前块的高亮结果，避免中间态缓存膨胀
-    const current = highlighted.value
+    // 流式增量：仅保留当前块的高亮结果，避免中间态缓存膨胀；未变化块保留缓存不重复高亮
     const staleKeys = Object.keys(current).filter((key) => !wanted.has(key))
     if (staleKeys.length > 0) {
       const next = { ...current }
@@ -57,6 +78,7 @@ watch(
         if (disposed || seq !== highlightSeq) return
         const additions: Record<string, FitAiCodeLine[]> = {}
         for (const item of pending) {
+          if (disposed || seq !== highlightSeq) return
           if (!(item.lang in shiki.bundledLanguages)) {
             additions[item.key] = toPlainLines(item.code)
             continue
@@ -66,6 +88,7 @@ watch(
             theme: 'github-light',
             includeExplanation: true,
           })
+          if (disposed || seq !== highlightSeq) return
           additions[item.key] = lines.map((line) =>
             line.map((token) => ({ text: token.content, type: tokenTypeFromScopes(token) })),
           )

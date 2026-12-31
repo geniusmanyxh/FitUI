@@ -1,0 +1,35 @@
+[WebServer] (node:48272) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:56560) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:26540) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:63184) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:57804) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:51468) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:12364) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:62588) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] docs 构建完成，用时 5.6s
+(node:13120) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+Running 8 tests using 1 worker
+
+(node:49476) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:49476) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+  ok 1 [chromium-desktop-1440] › ..\..\tests\e2e\docs\d03.spec.ts:91:1 › 总览：组件链接与生成清单一致且逐个可达，子组件锚点真实存在 (2.6s)
+  ok 2 [chromium-desktop-1440] › ..\..\tests\e2e\docs\d03.spec.ts:131:1 › 搜索限定：基础分区结果全部位于 /components/，AI 独有词无结果 (931ms)
+  ok 3 [chromium-desktop-1440] › ..\..\tests\e2e\docs\d03.spec.ts:148:1 › 搜索限定：AI 分区结果全部位于 /ai/ (631ms)
+  ok 4 [chromium-desktop-1440] › ..\..\tests\e2e\docs\d03.spec.ts:161:1 › 分类隔离回归：基础侧栏与总览无 AI 项，AI 侧栏无基础项 (427ms)
+  ok 5 [chromium-desktop-1440] › ..\..\tests\e2e\docs\d04.spec.ts:108:1 › AI 总览与安装页可达，组件链接与生成 nav 一致 (1.2s)
+  ok 6 [chromium-desktop-1440] › ..\..\tests\e2e\docs\d04.spec.ts:141:1 › 搜索限定双侧互斥：AI 结果全在 /ai/，基础独有词 AI 无结果，反之亦然 (1.6s)
+  ok 7 [chromium-desktop-1440] › ..\..\tests\e2e\docs\d04.spec.ts:173:1 › 分类隔离回归：AI 侧栏无基础项，基础侧栏与总览无 AI 项 (392ms)
+  ok 8 [chromium-desktop-1440] › ..\..\tests\e2e\docs\d04.spec.ts:196:1 › 安装页代码块复制：按钮进入 copied 态且剪贴板文本正确 (2.6s)
+
+  8 passed (35.6s)

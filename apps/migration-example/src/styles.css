@@ -1,0 +1,192 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--fit-color-bg-page);
+  color: var(--fit-color-text-primary);
+  font-family: var(--fit-font-family);
+  font-size: var(--fit-text-body-size);
+  line-height: var(--fit-text-body-line-height);
+}
+
+#app {
+  min-height: 100vh;
+}
+
+.mig-app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--fit-color-bg-page);
+  color: var(--fit-color-text-primary);
+}
+
+.mig-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fit-space-16);
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: var(--fit-space-16) var(--fit-space-24) var(--fit-space-32);
+}
+
+.mig-main > * {
+  flex: none;
+}
+
+.mig-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--fit-space-12);
+  padding: var(--fit-space-12) var(--fit-space-16);
+  border: var(--fit-border-width) solid var(--fit-color-border);
+  border-radius: var(--fit-radius-card);
+  background: var(--fit-color-bg-surface);
+}
+
+.mig-hero__text {
+  min-width: 0;
+}
+
+.mig-hero__title {
+  margin: 0;
+  font-size: var(--fit-text-title-size);
+  line-height: var(--fit-text-title-line-height);
+  font-weight: var(--fit-font-weight-semibold);
+}
+
+.mig-hero__desc {
+  margin: var(--fit-space-4) 0 0;
+  max-width: 820px;
+  color: var(--fit-color-text-secondary);
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
+}
+
+.mig-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fit-space-8);
+}
+
+.mig-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: var(--fit-space-16);
+  align-items: start;
+}
+
+.mig-layout__primary,
+.mig-layout__secondary {
+  min-width: 0;
+}
+
+.mig-card .fit-card__body {
+  padding: var(--fit-space-16);
+}
+
+.mig-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--fit-space-8);
+  margin-bottom: var(--fit-space-12);
+}
+
+.mig-section-title {
+  margin: 0;
+  font-size: var(--fit-text-title-size);
+  line-height: var(--fit-text-title-line-height);
+  font-weight: var(--fit-font-weight-semibold);
+}
+
+.mig-section-desc {
+  margin: var(--fit-space-4) 0 0;
+  max-width: 760px;
+  color: var(--fit-color-text-secondary);
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
+}
+
+.mig-subtitle {
+  margin: 0 0 var(--fit-space-8);
+  font-size: var(--fit-text-body-size);
+  line-height: var(--fit-text-body-line-height);
+  font-weight: var(--fit-font-weight-semibold);
+}
+
+.mig-chip {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  padding: 2px var(--fit-space-8);
+  border: var(--fit-border-width) solid var(--fit-color-border);
+  border-radius: var(--fit-radius-pill);
+  background: var(--fit-color-bg-elevated);
+  color: var(--fit-color-text-secondary);
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
+  white-space: nowrap;
+}
+
+.mig-code {
+  margin: 0;
+  padding: var(--fit-space-8) var(--fit-space-12);
+  max-width: 100%;
+  overflow-x: auto;
+  border: var(--fit-border-width) solid var(--fit-color-border);
+  border-radius: var(--fit-radius-md);
+  background: var(--fit-color-bg-elevated);
+  color: var(--fit-color-text-primary);
+  font-family: var(--fit-font-family-code);
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: pre;
+  tab-size: 2;
+}
+
+.mig-code code {
+  font-family: inherit;
+}
+
+@media (min-width: 1024px) {
+  .mig-app {
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .mig-main {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 1023px) {
+  .mig-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .mig-main {
+    padding: var(--fit-space-12) var(--fit-space-12) var(--fit-space-32);
+  }
+
+  .mig-card .fit-card__body {
+    padding: var(--fit-space-12);
+  }
+}

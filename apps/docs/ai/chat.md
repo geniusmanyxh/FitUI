@@ -76,6 +76,11 @@ import type { FitAiLocale, FitAiLocaleMessages } from '@geniusmanyxh/fit-ai'
 提示词区仅在提供 `prompts` 插槽或 `prompts` 非空时渲染；
 `messages` 插槽替换时 `items` 被忽略。
 
+默认组合使用 `FitAiBubbleList` 的默认行为（自动跟随 / 上滚暂停 / 「新消息」回底）；
+需要向上加载历史（`hasMore` / `loadingHistory` / `historyError` / `load-history`）
+或大规模列表分批渲染（`renderBatchSize`）时，可在 `messages` 插槽内自行放置
+`FitAiBubbleList` 并传入对应 props/事件，见 [FitAiBubbleList](/ai/bubble-list)。
+
 ## Props
 
 | 属性       | 说明                                                      | 类型             | 默认值                                                          |

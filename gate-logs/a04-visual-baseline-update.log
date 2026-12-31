@@ -1,0 +1,34 @@
+
+> fitui@ test:visual F:\CodeSpace\FitUI\.worktrees\a04
+> pnpm --filter @fit-internal/testing exec playwright test --config=../../playwright.config.ts --project=visual-chromium "tests/visual/components/gallery.spec.ts" "tests/visual/theme-baseline.spec.ts" "--update-snapshots"
+
+[WebServer] (node:24620) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:41368) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:50804) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:44380) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:49972) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:28028) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] 未选中 e2e 项目，跳过 docs 构建
+
+Running 5 tests using 1 worker
+
+(node:56244) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+F:\CodeSpace\FitUI\.worktrees\a04\tests\visual\__snapshots__\visual-chromium\gallery-light.png is re-generated, writing actual.
+  ok 1 [visual-chromium] › ..\..\tests\visual\components\gallery.spec.ts:12:1 › 画廊亮色基准 (8.2s)
+F:\CodeSpace\FitUI\.worktrees\a04\tests\visual\__snapshots__\visual-chromium\gallery-dark.png is re-generated, writing actual.
+  ok 2 [visual-chromium] › ..\..\tests\visual\components\gallery.spec.ts:19:1 › 画廊暗色基准 (6.8s)
+F:\CodeSpace\FitUI\.worktrees\a04\tests\visual\__snapshots__\visual-chromium\playground-light.png is re-generated, writing actual.
+  ok 3 [visual-chromium] › ..\..\tests\visual\theme-baseline.spec.ts:14:1 › playground 亮色基准 (1.3s)
+F:\CodeSpace\FitUI\.worktrees\a04\tests\visual\__snapshots__\visual-chromium\playground-dark.png is re-generated, writing actual.
+  ok 4 [visual-chromium] › ..\..\tests\visual\theme-baseline.spec.ts:21:1 › playground 暗色基准 (1.3s)
+明暗基准差异像素数: 7604640
+  ok 5 [visual-chromium] › ..\..\tests\visual\theme-baseline.spec.ts:28:1 › 明暗基准确为不同渲染结果（差异像素数 > 0） (173ms)
+
+  5 passed (24.2s)

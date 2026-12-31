@@ -1,0 +1,19 @@
+=== R07 Firefox cross-browser probes (2026-12-31) ===
+--- probe A: default TimePicker Tab sequence + Suggestion hover (playground dev 5435, firefox) ---
+suggestion before: {"bg":"color(srgb 0.102742 0.160438 0.16656)","color":"rgb(232, 239, 238)","hover":true}
+suggestion after move+600ms: {"bg":"rgb(25, 30, 33)","color":"rgb(232, 239, 238)","hover":false}
+tp start: BUTTON class="fit-time-picker__option is-selected" unit=hour value=9 tabindex=0 role=option
+tp Tab#1: DIV class="fit-time-picker__list" unit=minute value=null tabindex=null role=listbox
+tp Tab#2: BUTTON class="fit-time-picker__option is-selected" unit=minute value=30 tabindex=0 role=option
+tp Tab#3: DIV class="fit-time-picker__list" unit=second value=null tabindex=null role=listbox
+tp Tab#4: BUTTON class="fit-time-picker__option is-selected" unit=second value=0 tabindex=0 role=option
+tp Tab#5: BUTTON class="fit-time-picker__option is-selected" unit=hour value=9 tabindex=0 role=option
+tp Tab#6: DIV class="fit-time-picker__list" unit=minute value=null tabindex=null role=listbox
+tp Shift+Tab: BUTTON class="fit-time-picker__option is-selected" unit=second value=0 tabindex=0 role=option
+--- probe B: TimePicker with in-page tabindex=-1 on .fit-time-picker__list (playground dev 5155, firefox) ---
+after tabindex=-1 start: BUTTON unit=hour value=9 role=option tabindex=0
+after tabindex=-1 Tab#1: BUTTON unit=minute value=30 role=option tabindex=0
+after tabindex=-1 Tab#2: BUTTON unit=second value=0 role=option tabindex=0
+after tabindex=-1 Tab#3: BUTTON unit=hour value=9 role=option tabindex=0
+after tabindex=-1 Tab#4: BUTTON unit=minute value=30 role=option tabindex=0
+after tabindex=-1 Shift+Tab: BUTTON unit=hour value=9 role=option tabindex=0

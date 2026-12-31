@@ -1,0 +1,25 @@
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/r03
+
+ ❯ tests/package/package-audit.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/package/package-audit.test.ts [ tests/package/package-audit.test.ts ]
+Error: Cannot find module './package-audit' imported from F:/CodeSpace/FitUI/.worktrees/r03/tests/package/package-audit.test.ts
+ ❯ tests/package/package-audit.test.ts:8:1
+      6| import { ensurePacked } from '../treeshake/real-consumer'
+      7| import { readUtf8, v2Root } from './helpers'
+      8| import {
+       | ^
+      9|   EXPECTED_COMPONENT_COUNTS,
+     10|   PACKAGE_NAMES,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  03:02:11
+   Duration  1.05s (transform 251ms, setup 0ms, import 0ms, tests 0ms, environment 0ms)
+

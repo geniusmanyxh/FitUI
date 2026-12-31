@@ -1,0 +1,56 @@
+$ FIT_CONSUMER_CACHE_DIR=C:/Users/16245/AppData/Local/Temp/fitui-r07f-cache pnpm test:package
+
+> fitui@ test:package F:\CodeSpace\FitUI\.worktrees\r07f
+> vitest run --config tests/package/vitest.config.ts tests/package
+
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/r07f
+
+(node:66568) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/package/package-audit.test.ts (14 tests) 7945ms
+     ✓ package.json 声明字段完整，dependencies 仅公开包，运行时无 workspace:/@fit-internal 残留  7662ms
+ ✓ tests/package/example-source.test.ts (22 tests) 726ms
+     ✓ generatePackage 写入 examples.json；夹具示例含未支持内部引用时构建失败  543ms
+ ✓ tests/package/style-deps.test.ts (6 tests) 1988ms
+     ✓ 构建产物 dist/style-deps.json 与源码分析一致  1682ms
+ ✓ tests/package/generator.test.ts (13 tests) 602ms
+(node:65016) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/package/public-surface.test.ts (4 tests) 7687ms
+ ✓ tests/package/vapor-plugin.test.ts (18 tests) 9ms
+ ✓ tests/package/build.test.ts (10 tests) 1750ms
+stdout | tests/package/examples.test.ts > 公开示例消费（真实 tarball，独立项目生产构建 + 严格类型检查） > 生成产物覆盖全部示例文件（自动发现，不写死数量）且无内部引用
+[U05] 公开示例数量：174
+
+(node:55272) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/package/examples.test.ts (4 tests) 15143ms
+     ✓ 独立消费项目脱离仓库：不继承根 tsconfig/路径别名/隐式依赖，仅安装 tarball 包  2133ms
+     ✓ 全部公开示例在独立消费项目生产构建通过（逐示例入口）  1955ms
+     ✓ 全部公开示例通过严格类型检查（strict + skipLibCheck:false）  3555ms
+(node:33164) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/package/declaration-ast.test.ts (6 tests) 7706ms
+     ✓ 真实包发布声明通过 AST 依赖校验：无私有模块、相对引用可解析、公共类型模块自包含  7666ms
+(node:14420) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/package/tarball.test.ts (4 tests) 5199ms
+     ✓ 消费侧 vite build 成功：JS/CSS 产物含组件与主题，主题标记仅 1 次  538ms
+     ✓ 消费侧 vue-tsc 通过：d.ts 沿 exports types 条件解析  1549ms
+(node:50236) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/package/auto-import.test.ts (3 tests) 987ms
+(node:27260) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/package/declarations.test.ts (3 tests) 19185ms
+     ✓ Core 单独安装：公开类型导出、正负类型断言与全部入口 vue-tsc 通过  11087ms
+     ✓ AI 单独安装：不依赖 Core，公开类型与全部入口 vue-tsc 通过  3946ms
+     ✓ 两包共同安装：Core + AI 公开类型与全部入口 vue-tsc 通过  4151ms
+
+ Test Files  12 passed (12)
+      Tests  107 passed (107)
+   Start at  19:34:40
+   Duration  72.49s (transform 372ms, setup 0ms, import 2.14s, tests 68.93s, environment 1ms)
+
+EXIT=0

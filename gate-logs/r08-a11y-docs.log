@@ -1,0 +1,66 @@
+[WebServer] (node:8312) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:31720) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:70116) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:64876) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:46616) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:46768) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:37924) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:66596) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:61420) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] The `runner` config loader is deprecated and will be removed in Vite 9. Use `bundle` or `native` instead.
+[WebServer] (node:29968) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] 未选中 e2e 项目，跳过 docs 构建
+
+Running 18 tests using 1 worker
+
+(node:51664) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:51664) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+[q04-audit] docs / light serious/critical=0 minor/moderate=[{"id":"landmark-one-main","impact":"moderate","nodes":1},{"id":"region","impact":"moderate","nodes":1}]
+  ok  1 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:91:5 › 文档站 首页 light 无 serious/critical 无障碍违规 (1.8s)
+[q04-audit] docs /guide/quick-start.html light serious/critical=0 minor/moderate=[]
+  ok  2 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:91:5 › 文档站 快速开始 light 无 serious/critical 无障碍违规 (540ms)
+[q04-audit] docs /components/ light serious/critical=0 minor/moderate=[]
+  ok  3 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:91:5 › 文档站 基础组件总览 light 无 serious/critical 无障碍违规 (1.2s)
+[q04-audit] docs /components/button.html light serious/critical=0 minor/moderate=[]
+  ok  4 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:91:5 › 文档站 Button 文档页 light 无 serious/critical 无障碍违规 (1.9s)
+[q04-audit] docs /ai/ light serious/critical=0 minor/moderate=[]
+  ok  5 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:91:5 › 文档站 AI 组件总览 light 无 serious/critical 无障碍违规 (643ms)
+[q04-audit] docs /theme/editor.html light serious/critical=0 minor/moderate=[]
+  ok  6 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:91:5 › 文档站 主题编辑器 light 无 serious/critical 无障碍违规 (1.8s)
+[q04-audit] docs /theme/states.html light serious/critical=0 minor/moderate=[]
+  ok  7 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:91:5 › 文档站 组件状态矩阵 light 无 serious/critical 无障碍违规 (1.5s)
+[q04-audit] docs /guide/faq.html light serious/critical=0 minor/moderate=[]
+  ok  8 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:91:5 › 文档站 常见问题 light 无 serious/critical 无障碍违规 (564ms)
+[q04-audit] docs /guide/known-limitations.html light serious/critical=0 minor/moderate=[]
+  ok  9 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:91:5 › 文档站 已知限制 light 无 serious/critical 无障碍违规 (531ms)
+[q04-audit] docs / dark serious/critical=0 minor/moderate=[{"id":"landmark-one-main","impact":"moderate","nodes":1},{"id":"region","impact":"moderate","nodes":1}]
+  ok 10 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:91:5 › 文档站 首页 dark 无 serious/critical 无障碍违规 (301ms)
+[q04-audit] docs /guide/quick-start.html dark serious/critical=0 minor/moderate=[]
+  ok 11 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:91:5 › 文档站 快速开始 dark 无 serious/critical 无障碍违规 (424ms)
+[q04-audit] docs /components/ dark serious/critical=0 minor/moderate=[]
+  ok 12 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:91:5 › 文档站 基础组件总览 dark 无 serious/critical 无障碍违规 (1.1s)
+[q04-audit] docs /components/button.html dark serious/critical=0 minor/moderate=[]
+  ok 13 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:91:5 › 文档站 Button 文档页 dark 无 serious/critical 无障碍违规 (1.9s)
+[q04-audit] docs /ai/ dark serious/critical=0 minor/moderate=[]
+  ok 14 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:91:5 › 文档站 AI 组件总览 dark 无 serious/critical 无障碍违规 (613ms)
+[q04-audit] docs /theme/editor.html dark serious/critical=0 minor/moderate=[]
+  ok 15 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:91:5 › 文档站 主题编辑器 dark 无 serious/critical 无障碍违规 (1.8s)
+[q04-audit] docs /theme/states.html dark serious/critical=0 minor/moderate=[]
+  ok 16 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:91:5 › 文档站 组件状态矩阵 dark 无 serious/critical 无障碍违规 (1.9s)
+[q04-audit] docs /guide/faq.html dark serious/critical=0 minor/moderate=[]
+  ok 17 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:91:5 › 文档站 常见问题 dark 无 serious/critical 无障碍违规 (534ms)
+[q04-audit] docs /guide/known-limitations.html dark serious/critical=0 minor/moderate=[]
+  ok 18 [a11y-chromium] › ..\..\tests\accessibility\docs\q04-docs.spec.ts:91:5 › 文档站 已知限制 dark 无 serious/critical 无障碍违规 (494ms)
+
+  18 passed (47.8s)

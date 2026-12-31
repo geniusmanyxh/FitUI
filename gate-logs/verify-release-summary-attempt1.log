@@ -1,0 +1,25 @@
+=== verify:release 汇总 ===
+PASS  lint exit=0 duration=1439ms
+PASS  format:check exit=0 duration=1506ms
+PASS  typecheck exit=0 duration=44525ms
+PASS  check:api-freeze exit=0 duration=1698ms
+FAIL  test:unit exit=1 duration=318490ms
+SKIP  test:coverage（未执行）
+SKIP  build:ui（未执行）
+SKIP  build:ai（未执行）
+SKIP  test:package（未执行）
+SKIP  test:treeshake（未执行）
+SKIP  test:consumer（未执行）
+SKIP  probe:build（未执行）
+SKIP  playground:build（未执行）
+SKIP  admin-example:build（未执行）
+SKIP  ai-workspace-example:build（未执行）
+SKIP  migration-example:build（未执行）
+SKIP  docs:build（未执行）
+SKIP  docs:check:api（未执行）
+SKIP  docs:check:coverage（未执行）
+SKIP  test:perf（未执行）
+SKIP  test:e2e（未选中）
+SKIP  test:visual（未选中）
+SKIP  test:a11y（未选中）
+overall exit=1

@@ -393,6 +393,42 @@ describe('vite 入口（生成产物）', () => {
       '/proj/src/app.vue',
     )
     expect(aiResult!.code).toContain("import { FitAiChat } from '@geniusmanyxh/fit-ai/chat'")
+    const aiSuiteResult = aiTransform(
+      '<script setup lang="ts" vapor>\n</script>\n<template><FitAiActions /><FitAiSources /><FitAiAttachments /></template>',
+      '/proj/src/app.vue',
+    )
+    expect(aiSuiteResult!.code).toContain(
+      "import { FitAiActions } from '@geniusmanyxh/fit-ai/actions'",
+    )
+    expect(aiSuiteResult!.code).toContain(
+      "import { FitAiSources } from '@geniusmanyxh/fit-ai/sources'",
+    )
+    expect(aiSuiteResult!.code).toContain(
+      "import { FitAiAttachments } from '@geniusmanyxh/fit-ai/attachments'",
+    )
+    const aiSuite2Result = aiTransform(
+      '<script setup lang="ts" vapor>\n</script>\n<template><FitAiConversations /><FitAiWelcome /><FitAiSuggestion /></template>',
+      '/proj/src/app.vue',
+    )
+    expect(aiSuite2Result!.code).toContain(
+      "import { FitAiConversations } from '@geniusmanyxh/fit-ai/conversations'",
+    )
+    expect(aiSuite2Result!.code).toContain(
+      "import { FitAiWelcome } from '@geniusmanyxh/fit-ai/welcome'",
+    )
+    expect(aiSuite2Result!.code).toContain(
+      "import { FitAiSuggestion } from '@geniusmanyxh/fit-ai/suggestion'",
+    )
+    const aiSuite3Result = aiTransform(
+      '<script setup lang="ts" vapor>\n</script>\n<template><FitAiThinking /><FitAiToolCall /></template>',
+      '/proj/src/app.vue',
+    )
+    expect(aiSuite3Result!.code).toContain(
+      "import { FitAiThinking } from '@geniusmanyxh/fit-ai/thinking'",
+    )
+    expect(aiSuite3Result!.code).toContain(
+      "import { FitAiToolCall } from '@geniusmanyxh/fit-ai/tool-call'",
+    )
   })
 
   it('vite 入口重新导出 createVaporAutoImport', () => {
@@ -416,6 +452,38 @@ describe('resolver 入口（生成产物）', () => {
     expect(resolve('FitAiSender')).toEqual({
       name: 'FitAiSender',
       from: '@geniusmanyxh/fit-ai/sender',
+    })
+    expect(resolve('FitAiActions')).toEqual({
+      name: 'FitAiActions',
+      from: '@geniusmanyxh/fit-ai/actions',
+    })
+    expect(resolve('FitAiSources')).toEqual({
+      name: 'FitAiSources',
+      from: '@geniusmanyxh/fit-ai/sources',
+    })
+    expect(resolve('FitAiAttachments')).toEqual({
+      name: 'FitAiAttachments',
+      from: '@geniusmanyxh/fit-ai/attachments',
+    })
+    expect(resolve('FitAiConversations')).toEqual({
+      name: 'FitAiConversations',
+      from: '@geniusmanyxh/fit-ai/conversations',
+    })
+    expect(resolve('FitAiWelcome')).toEqual({
+      name: 'FitAiWelcome',
+      from: '@geniusmanyxh/fit-ai/welcome',
+    })
+    expect(resolve('FitAiSuggestion')).toEqual({
+      name: 'FitAiSuggestion',
+      from: '@geniusmanyxh/fit-ai/suggestion',
+    })
+    expect(resolve('FitAiThinking')).toEqual({
+      name: 'FitAiThinking',
+      from: '@geniusmanyxh/fit-ai/thinking',
+    })
+    expect(resolve('FitAiToolCall')).toEqual({
+      name: 'FitAiToolCall',
+      from: '@geniusmanyxh/fit-ai/tool-call',
     })
     expect(resolve('FitAiConfigProvider')).toEqual({
       name: 'FitAiConfigProvider',
@@ -508,19 +576,35 @@ describe('full 入口（生成产物）', () => {
     aiFull.install(app)
     const names = vi.mocked(app.component).mock.calls.map(([name]) => name)
     expect(names).toEqual([
+      'FitAiActions',
+      'FitAiAttachments',
       'FitAiBubble',
       'FitAiBubbleList',
       'FitAiChat',
       'FitAiConfigProvider',
+      'FitAiConversations',
       'FitAiMarkdown',
       'FitAiPrompts',
       'FitAiSender',
+      'FitAiSources',
+      'FitAiSuggestion',
+      'FitAiThinking',
+      'FitAiToolCall',
+      'FitAiWelcome',
     ])
     expect(aiFull.FitAiChat).toBeDefined()
+    expect(aiFull.FitAiActions).toBeDefined()
+    expect(aiFull.FitAiSources).toBeDefined()
+    expect(aiFull.FitAiAttachments).toBeDefined()
+    expect(aiFull.FitAiConversations).toBeDefined()
+    expect(aiFull.FitAiWelcome).toBeDefined()
+    expect(aiFull.FitAiSuggestion).toBeDefined()
+    expect(aiFull.FitAiThinking).toBeDefined()
+    expect(aiFull.FitAiToolCall).toBeDefined()
     expect(aiFull.FitAiConfigProvider).toBeDefined()
     expect(aiFull.default.install).toBe(aiFull.install)
     const app2 = { component: vi.fn() } as unknown as App
     aiFull.default.install(app2)
-    expect(vi.mocked(app2.component)).toHaveBeenCalledTimes(7)
+    expect(vi.mocked(app2.component)).toHaveBeenCalledTimes(15)
   })
 })

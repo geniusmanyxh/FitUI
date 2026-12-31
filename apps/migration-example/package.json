@@ -1,0 +1,20 @@
+{
+  "name": "@fit-apps/migration-example",
+  "version": "0.0.0",
+  "private": true,
+  "description": "FitUI 2.0 1.x → 2.0 迁移参考应用（Vue Vapor + Vite，用户资料与权限设置）",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --configLoader runner",
+    "build": "vite build --configLoader runner",
+    "preview": "vite preview --configLoader runner"
+  },
+  "dependencies": {
+    "@geniusmanyxh/fit-ui": "workspace:*"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "catalog:",
+    "vite": "catalog:",
+    "vue": "catalog:"
+  }
+}

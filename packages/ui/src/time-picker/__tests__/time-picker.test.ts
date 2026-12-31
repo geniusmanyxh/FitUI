@@ -154,6 +154,24 @@ describe('FitTimePicker 基础渲染与受控值', () => {
     h.unmount()
   })
 
+  it('三列列表容器 tabindex="-1"：保留 listbox 语义与可编程聚焦，不进入 Tab 序列（Firefox 兼容）', async () => {
+    const h = mountVapor(FitTimePicker, { props: { modelValue: '09:05:07' } })
+    click(trigger(h))
+    await nextTick()
+    const lists = Array.from(panelOf(h).querySelectorAll<HTMLElement>('.fit-time-picker__list'))
+    expect(lists).toHaveLength(3)
+    expect(lists.map((el) => el.getAttribute('tabindex'))).toEqual(['-1', '-1', '-1'])
+    expect(lists.map((el) => el.getAttribute('role'))).toEqual(['listbox', 'listbox', 'listbox'])
+    // 可编程聚焦保留；显式 -1 仅把可滚动容器移出 Firefox 的原生顺序导航
+    lists[1]!.focus()
+    expect(document.activeElement).toBe(lists[1])
+    // 列内 roving tabindex 不变：每列仅活动项 tabindex=0
+    expect(activeOption(h, 'hour')).toBe(optionEl(h, 'hour', 9))
+    expect(activeOption(h, 'minute')).toBe(optionEl(h, 'minute', 5))
+    expect(activeOption(h, 'second')).toBe(optionEl(h, 'second', 7))
+    h.unmount()
+  })
+
   it('按绑定值高亮选中项并聚焦活动项（时/分/秒三列）', async () => {
     const h = mountVapor(FitTimePicker, { props: { modelValue: '09:05:07' } })
     expect(trigger(h).textContent).toContain('09:05:07')

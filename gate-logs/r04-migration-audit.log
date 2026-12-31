@@ -1,0 +1,12 @@
+$ pnpm exec vitest run tests/unit/docs-api-check/migration-audit.test.ts
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/r04
+
+ ✓ |unit| tests/unit/docs-api-check/migration-audit.test.ts (7 tests) 21ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  07:38:04
+   Duration  747ms (transform 26ms, setup 0ms, import 94ms, tests 21ms, environment 502ms)
+
+EXIT:0

@@ -1,0 +1,316 @@
+$ pnpm test:unit
+
+> fitui@ test:unit F:\CodeSpace\FitUI\.worktrees\r07f
+> vitest run
+
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/r07f
+
+ ✓ |docs-bridge| .vitepress/theme/__tests__/demo-bridge.test.ts (17 tests) 9ms
+ ✓ |unit| packages/ui/src/time-picker/__tests__/time-picker.test.ts (58 tests) 1183ms
+ ✓ |unit| packages/ui/src/date-range-picker/__tests__/date-range-picker.test.ts (66 tests) 1209ms
+ ✓ |unit| packages/ui/src/upload/__tests__/upload.test.ts (52 tests) 383ms
+ ✓ |unit| packages/ui/src/date-picker/__tests__/date-picker.test.ts (56 tests) 781ms
+ ✓ |unit| packages/ui/src/select/__tests__/select.test.ts (48 tests) 252ms
+ ✓ |unit| apps/ai-workspace-example/src/__tests__/workspace-store.test.ts (32 tests) 34ms
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T01 mount default：fit-table 根节点与默认 md 尺寸
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T02 render data：按数据渲染行
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T03 render columns：表头单元格数量与文案
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T04 size classes：sm/lg 尺寸类（旧 small/large 改名）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T05 stripe mode：is-striped 根类（条纹由 CSS nth-child 驱动，视觉基准覆盖）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T06 border mode：is-bordered 根类
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T07 fit mode：is-fit 根类（table-layout: fixed 由 CSS 驱动）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T08 highlight current row：点击行加 is-current，未开启时不加
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T08 highlight current row：点击行加 is-current，未开启时不加
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T09 sortable column：点击 th 整格 asc → desc → 取消循环，取消不 emit sort（旧契约）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T09 sortable column：点击 th 整格 asc → desc → 取消循环，取消不 emit sort（旧契约）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 排序触发：th 整格与内部按钮均可触发，单次点击 header-click/sort 各一次（不双发）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T10 cell align：left/center/right 对齐类
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T13 hide header：showHeader=false 不渲染表头
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T14 maxHeight/height：归一 px 落到根样式
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T16 row dblclick：row-dblclick(row, index)
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T17 cell click：cell-click(row, column, value, event)
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T18 header click：header-click(column, event)
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T19 cell slot → default 插槽（破坏性改名）：作用域 { row, column, index }
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 迁移 T20 header slot：作用域 { column, index }
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > spanMethod：rowspan/colspan 合并，0 跨单元格隐藏，每单元格只求值一次（按行缓存）
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > summary：tfoot 合计行，首列 sumText，其余按 summaryMethod 列索引取值
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > summary 插槽与自定义 sumText
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > index 序号列：默认 1 起、数字偏移、函数自定义
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > index 列可经 default 插槽覆盖（恢复旧 cell 插槽契约），fallback 仍为序号
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > defaultSort：初始排序生效，prop 变化同步应用
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 排序比较：数字数值比较，非数字按字符串比较
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 排序比较：数字数值比较，非数字按字符串比较
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > loading：FitLoading 覆盖容器形态与 aria-busy，loadingText 透传
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > rowClassName / rowStyle：字符串与函数、对象与函数
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > row-contextmenu：右键单元格发出 (row, column, event)
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 浅响应式纪律：行对象不被深层 reactive 转换，事件载荷为原始引用
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 列宽：width/minWidth 归一 px 落到 colgroup，auto 布局 th min-width 兜底
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+stderr | packages/ui/src/table/__tests__/table.test.ts > FitTable > 暗色主题容器下正常渲染
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+ ✓ |unit| packages/ui/src/table/__tests__/table.test.ts (44 tests) 238ms
+stderr | packages/ui/src/table/__tests__/table-state.test.ts > FitTable 数据响应式与排序契约（4.3 / 4.4） > defaultSort 置空清除排序；spanMethod 返回 undefined 默认 1×1
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+ ✓ |unit| packages/ui/src/table/__tests__/table-state.test.ts (32 tests) 251ms
+ ✓ |unit| packages/ui/src/table/__tests__/table-tree-expand.test.ts (17 tests) 193ms
+ ✓ |unit| packages/ui/src/locale/__tests__/components.test.ts (24 tests) 452ms
+ ✓ |unit| tests/unit/vite-plugin/vapor-plugin.test.ts (52 tests) 20ms
+ ✓ |unit| tests/unit/docs-api-check/check-api.test.ts (40 tests) 8ms
+ ✓ |unit| packages/ui/src/menu/__tests__/menu.test.ts (33 tests) 177ms
+ ✓ |unit| packages/ui/src/table/__tests__/table-virtual-config.test.ts (17 tests) 358ms
+ ✓ |unit| tests/unit/scripts/api-freeze.test.ts (16 tests) 4738ms
+     ✓ 临时副本修改默认值：快照检出 prop-default 且 CLI 非零退出  3567ms
+stderr | packages/ui/src/grid/__tests__/grid.test.ts > FitGrid 基础渲染与属性 > cols 数值：类切换、取整与钳制、非法值回退
+[Vue warn]: Invalid prop: type check failed for prop "cols". Expected Number | Object, got String with value "4". 
+  at <Grid cols="4" gap="md" rowGap=undefined  ... > 
+  at <App >
+
+stderr | packages/ui/src/grid/__tests__/grid.test.ts > FitGridItem 基础渲染与属性 > span 数值：类切换、取整与钳制、非法值回退
+[Vue warn]: Invalid prop: type check failed for prop "span". Expected Number | Object, got String with value "6". 
+  at <GridItem span="6" offset=0 > 
+  at <App >
+
+stderr | packages/ui/src/grid/__tests__/grid.test.ts > FitGridItem 基础渲染与属性 > offset 数值：类切换、钳制与非法值回退
+[Vue warn]: Invalid prop: type check failed for prop "offset". Expected Number | Object, got String with value "2". 
+  at <GridItem span=1 offset="2" > 
+  at <App >
+
+ ✓ |unit| packages/ui/src/grid/__tests__/grid.test.ts (23 tests) 106ms
+ ✓ |unit| packages/ai/src/attachments/__tests__/attachments.test.ts (12 tests) 93ms
+ ✓ |unit| packages/ai/src/conversations/__tests__/conversations.test.ts (11 tests) 105ms
+ ✓ |unit| packages/ui/src/table/__tests__/table-sort-selection.test.ts (14 tests) 148ms
+ ✓ |unit| packages/ui/src/input-number/__tests__/input-number.test.ts (33 tests) 100ms
+ ✓ |unit| packages/ai/src/bubble-list/__tests__/bubble-list-batch.test.ts (20 tests) 188ms
+ ✓ |unit| packages/ai/src/thinking/__tests__/thinking.test.ts (10 tests) 72ms
+ ✓ |unit| packages/ai/src/tool-call/__tests__/tool-call.test.ts (10 tests) 79ms
+ ✓ |unit| packages/ai/src/actions/__tests__/actions.test.ts (17 tests) 60ms
+ ✓ |unit| packages/ui/src/code-block/__tests__/code-block.test.ts (30 tests) 634ms
+ ✓ |unit| packages/ui/src/input/__tests__/input.test.ts (30 tests) 119ms
+stderr | packages/ui/src/dropdown/__tests__/dropdown.test.ts > FitDropdown > Menu/Item 脱离 FitDropdown 使用时抛错
+[Vue warn]: Unhandled error during execution of setup function 
+  at <DropdownMenu > 
+  at <App >
+[Vue warn]: Unhandled error during execution of setup function 
+  at <DropdownItem disabled=false divided=false command=undefined > 
+  at <App >
+
+ ✓ |unit| packages/ui/src/dropdown/__tests__/dropdown.test.ts (20 tests) 134ms
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+ ✓ |unit| packages/ui/src/breadcrumb/__tests__/breadcrumb.test.ts (24 tests) 91ms
+ ✓ |unit| packages/ui/src/table/__tests__/table-fixed-resize.test.ts (16 tests) 146ms
+ ✓ |unit| tests/unit/ci/ci-workflows.test.ts (10 tests) 204ms
+ ✓ |unit| packages/ai/src/bubble-list/__tests__/bubble-list-history.test.ts (12 tests) 118ms
+ ✓ |unit| packages/ui/src/dialog/__tests__/dialog.test.ts (22 tests) 147ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/incremental.test.ts (24 tests) 33ms
+ ✓ |unit| tests/unit/admin-example/store.test.ts (16 tests) 27ms
+ ✓ |unit| packages/ui/src/tabs/__tests__/tabs.test.ts (25 tests) 168ms
+ ✓ |unit| apps/migration-example/src/__tests__/store.test.ts (13 tests) 12ms
+ ✓ |unit| packages/ui/src/space/__tests__/space.test.ts (23 tests) 77ms
+ ✓ |unit| packages/ui/src/checkbox/__tests__/checkbox.test.ts (26 tests) 86ms
+ ✓ |unit| packages/ui/src/pagination/__tests__/pagination.test.ts (28 tests) 93ms
+ ✓ |unit| packages/ui/src/drawer/__tests__/drawer.test.ts (21 tests) 115ms
+ ✓ |unit| tests/unit/admin-example/mock-api.test.ts (15 tests) 791ms
+ ✓ |unit| apps/migration-example/src/__tests__/app-source.test.ts (10 tests) 18ms
+ ✓ |unit| packages/ai/src/sender/__tests__/sender.test.ts (22 tests) 93ms
+ ✓ |unit| packages/ui/src/tooltip/__tests__/tooltip.test.ts (16 tests) 103ms
+ ✓ |unit| tests/unit/config-provider/config-provider.test.ts (22 tests) 57ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts (18 tests) 163ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-virtual.test.ts (14 tests) 908ms
+ ✓ |unit| packages/ui/src/popover/__tests__/popover.test.ts (18 tests) 114ms
+ ✓ |unit| tests/unit/theme/component-states.test.ts (17 tests) 24ms
+ ✓ |unit| packages/ui/src/locale/__tests__/messages.test.ts (6 tests) 14ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-item.test.ts (15 tests) 232ms
+ ✓ |unit| packages/ui/src/time/__tests__/time.test.ts (16 tests) 7ms
+ ✓ |unit| packages/ai/src/sources/__tests__/sources.test.ts (11 tests) 59ms
+ ✓ |unit| packages/ui/src/textarea/__tests__/textarea.test.ts (22 tests) 87ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-remote.test.ts (16 tests) 175ms
+ ✓ |unit| packages/ui/src/radio/__tests__/radio.test.ts (19 tests) 92ms
+ ✓ |unit| apps/ai-workspace-example/src/__tests__/app-source.test.ts (10 tests) 29ms
+ ✓ |unit| packages/ui/src/form/__tests__/form.test.ts (14 tests) 878ms
+ ✓ |unit| packages/ai/src/locale/__tests__/components.test.ts (8 tests) 105ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-async.test.ts (12 tests) 780ms
+ ✓ |unit| apps/ai-workspace-example/src/__tests__/mock-stream.test.ts (9 tests) 13ms
+ ✓ |unit| packages/ui/src/date/__tests__/date.test.ts (20 tests) 8ms
+ ✓ |unit| apps/ai-workspace-example/src/__tests__/builders.test.ts (12 tests) 9ms
+ ✓ |unit| apps/migration-example/src/__tests__/profile.test.ts (13 tests) 6ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-nested-array.test.ts (9 tests) 1223ms
+     ✓ 数组整体规则（type array / min / max / len）与子项规则并存  312ms
+ ✓ |unit| tests/unit/theme/semantic-tokens.test.ts (10 tests) 9ms
+ ✓ |unit| packages/ui/src/switch/__tests__/switch.test.ts (16 tests) 60ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-dependencies.test.ts (7 tests) 990ms
+     ✓ 多个依赖字段任一变化均触发；嵌套依赖路径同样生效  311ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/markdown.test.ts (14 tests) 741ms
+ ✓ |unit| tests/unit/scripts/coverage-tools.test.ts (11 tests) 402ms
+ ✓ |unit| packages/ui/src/notification/__tests__/notification.test.ts (13 tests) 99ms
+ ✓ |unit| packages/ai/src/bubble-list/__tests__/bubble-list.test.ts (11 tests) 68ms
+ ✓ |unit| packages/ui/src/progress/__tests__/progress.test.ts (17 tests) 58ms
+ ✓ |unit| tests/unit/docs-api-check/migration-audit.test.ts (7 tests) 26ms
+ ✓ |unit| packages/ui/src/tag/__tests__/tag.test.ts (18 tests) 42ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-field-ops.test.ts (7 tests) 590ms
+ ✓ |unit| packages/ui/src/overlay/__tests__/overlay-nesting.test.ts (5 tests) 118ms
+ ✓ |unit| packages/ui/src/message/__tests__/message.test.ts (14 tests) 76ms
+ ✓ |unit| apps/migration-example/src/__tests__/migration-comparison.test.ts (11 tests) 12ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/markdown-perf.test.ts (8 tests) 264ms
+ ✓ |unit| packages/ui/src/form/__tests__/validate.test.ts (19 tests) 7ms
+ ✓ |unit| packages/ui/src/button/__tests__/button.test.ts (14 tests) 60ms
+ ✓ |unit| tests/unit/theme/tokens.test.ts (12 tests) 8ms
+(node:67712) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ |unit| tests/unit/ci/ci-changes.test.ts (9 tests) 696ms
+     ✓ 在真实 git 仓库中按 --base/--head 计算变更；零 SHA 回退 full  596ms
+ ✓ |unit| tests/unit/theme-editor.test.ts (19 tests) 6ms
+ ✓ |unit| tests/unit/admin-example/app-source.test.ts (8 tests) 11ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/scheduler.test.ts (9 tests) 8ms
+ ✓ |unit| packages/ai/src/suggestion/__tests__/suggestion.test.ts (6 tests) 41ms
+ ✓ |unit| packages/ai/src/bubble/__tests__/bubble.test.ts (11 tests) 60ms
+ ✓ |unit| tests/unit/theme/use-theme.test.ts (14 tests) 10ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-async-race.test.ts (5 tests) 545ms
+ ✓ |unit| packages/ui/src/dialog/__tests__/use-overlay.test.ts (8 tests) 43ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/parse.test.ts (14 tests) 9ms
+ ✓ |unit| packages/ui/src/overlay/__tests__/position.test.ts (7 tests) 4ms
+ ✓ |unit| packages/ui/src/avatar/__tests__/avatar.test.ts (15 tests) 45ms
+ ✓ |unit| packages/ui/src/icon/__tests__/icon.test.ts (16 tests) 35ms
+ ✓ |unit| tests/unit/table-types.test.ts (1 test) 2ms
+ ✓ |unit| tests/unit/theme/state-matrix.test.ts (9 tests) 9ms
+stderr | packages/ui/src/form/__tests__/form-path.test.ts > parseFormPath：嵌套与数组路径归一化 > canonicalFormPath 输出点分规范形式
+[FitForm] 非法字段路径 "__proto__.x"：禁止访问原型相关路径段（__proto__/constructor/prototype），已忽略。
+
+ ✓ |unit| packages/ui/src/form/__tests__/form-path.test.ts (12 tests) 7ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-perf-regression.test.ts (6 tests) 123ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-dynamic-rules.test.ts (5 tests) 769ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-readonly.test.ts (3 tests) 161ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/incremental-fuzz.test.ts (3 tests) 205ms
+ ✓ |unit| packages/ai/src/locale/__tests__/provider.test.ts (5 tests) 28ms
+ ✓ |unit| packages/ui/src/loading/__tests__/loading.test.ts (8 tests) 48ms
+ ✓ |unit| packages/shared/src/__tests__/demo-protocol.test.ts (20 tests) 4ms
+ ✓ |unit| packages/ui/src/result/__tests__/result.test.ts (13 tests) 52ms
+ ✓ |unit| apps/migration-example/src/__tests__/mock-api.test.ts (9 tests) 8ms
+ ✓ |unit| tests/unit/ci/ci-flows.test.ts (7 tests) 93ms
+ ✓ |unit| packages/ai/src/prompts/__tests__/prompts.test.ts (9 tests) 61ms
+ ✓ |unit| packages/ui/src/skeleton/__tests__/skeleton.test.ts (14 tests) 54ms
+ ✓ |unit| packages/ai/src/chat/__tests__/full-chat.test.ts (6 tests) 128ms
+ ✓ |unit| packages/ai/src/locale/__tests__/messages.test.ts (6 tests) 11ms
+ ✓ |unit| tests/unit/ci/ci-runner.test.ts (6 tests) 16ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-readonly.test.ts (7 tests) 86ms
+ ✓ |unit| packages/ai/src/chat/__tests__/chat.test.ts (8 tests) 88ms
+ ✓ |unit| packages/ai/src/welcome/__tests__/welcome.test.ts (4 tests) 31ms
+ ✓ |unit| packages/ui/src/form/__tests__/form-overlay.test.ts (3 tests) 392ms
+ ✓ |unit| packages/ui/src/popover/__tests__/use-outside-close.test.ts (6 tests) 86ms
+ ✓ |unit| packages/ui/src/alert/__tests__/alert.test.ts (10 tests) 54ms
+ ✓ |unit| tests/unit/i18n/ai-core-interop.test.ts (4 tests) 64ms
+ ✓ |unit| tests/unit/testing-host/mount.test.ts (8 tests) 27ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/markdown-async.test.ts (5 tests) 616ms
+ ✓ |unit| packages/ui/src/loading/__tests__/directive.test.ts (6 tests) 44ms
+ ✓ |unit| packages/ui/src/skeleton/__tests__/skeleton-item.test.ts (6 tests) 77ms
+ ✓ |unit| packages/ui/src/card/__tests__/card.test.ts (12 tests) 45ms
+ ✓ |unit| packages/ui/src/locale/__tests__/provider.test.ts (5 tests) 30ms
+ ✓ |unit| packages/ui/src/table/__tests__/table-perf-regression.test.ts (4 tests) 51ms
+ ✓ |unit| tests/unit/ai-mock/ai-mock.test.ts (8 tests) 8ms
+ ✓ |unit| packages/ui/src/badge/__tests__/badge.test.ts (11 tests) 30ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-perf-regression.test.ts (3 tests) 66ms
+ ✓ |unit| packages/ui/src/message/__tests__/queue.test.ts (9 tests) 6ms
+ ✓ |unit| tests/unit/theme/color.test.ts (10 tests) 5ms
+ ✓ |unit| packages/ui/src/empty/__tests__/empty.test.ts (10 tests) 41ms
+ ✓ |unit| tests/unit/docs-api-check/check-coverage.test.ts (5 tests) 3ms
+ ✓ |unit| tests/unit/testing-host/events.test.ts (7 tests) 26ms
+ ✓ |unit| packages/ai/src/attachments/__tests__/utils.test.ts (7 tests) 4ms
+ ✓ |unit| tests/unit/ci/ci-playwright.test.ts (5 tests) 145ms
+ ✓ |unit| packages/ui/src/notification/__tests__/queue.test.ts (7 tests) 5ms
+ ✓ |unit| packages/ui/src/overlay/__tests__/overlay.test.ts (7 tests) 87ms
+ ✓ |unit| packages/ui/src/divider/__tests__/divider.test.ts (5 tests) 26ms
+ ✓ |unit| tests/unit/theme-editor-states.test.ts (4 tests) 4ms
+ ✓ |unit| apps/migration-example/src/__tests__/theme.test.ts (6 tests) 3ms
+ ✓ |unit| tests/unit/ci/ci-job-status.test.ts (3 tests) 52ms
+ ✓ |unit| tests/unit/theme/init-script.test.ts (7 tests) 5ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/link-target.test.ts (3 tests) 6ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/cache.test.ts (5 tests) 3ms
+ ✓ |unit| tests/unit/vapor-probe.test.ts (4 tests) 22ms
+ ✓ |unit| packages/icons/src/__tests__/icons.test.ts (4 tests) 11ms
+ ✓ |unit| packages/ai/src/markdown/__tests__/shiki-fallback.test.ts (2 tests) 230ms
+ ✓ |unit| packages/ai/src/sources/__tests__/safe-url.test.ts (2 tests) 3ms
+ ✓ |unit| packages/ui/src/result/__tests__/icons.test.ts (4 tests) 3ms
+ ✓ |unit| tests/unit/testing-host/contrast.test.ts (4 tests) 4ms
+ ✓ |unit| tests/unit/theme/types.test.ts (4 tests) 4ms
+
+ Test Files  155 passed (155)
+      Tests  2189 passed (2189)
+   Start at  19:22:25
+   Duration  79.26s (transform 4.16s, setup 0ms, import 22.07s, tests 28.85s, environment 86.51s)
+
+EXIT=0

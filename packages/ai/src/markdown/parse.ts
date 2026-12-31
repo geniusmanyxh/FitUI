@@ -85,10 +85,12 @@ md.renderer.rules.image = (tokens, idx, options, env, self) => {
   return self.renderToken(tokens, idx, options)
 }
 
-/** 按顶层块分组解析：流式追加时未变化块的 HTML 字符串保持相等，避免整树重建。 */
-export function parseMarkdownBlocks(content: string): FitAiMarkdownBlock[] {
-  const tokens = md.parse(content, {})
-  const blocks: FitAiMarkdownBlock[] = []
+/** 内部：markdown-it 实例（增量解析模块复用同一渲染规则，不从组件公开入口导出）。 */
+export const markdownEngine = md
+
+/** 内部：按顶层块切分 token 序列（全量解析与增量解析共用）。 */
+export function groupTopLevelTokens(tokens: Token[]): Token[][] {
+  const groups: Token[][] = []
   let i = 0
   while (i < tokens.length) {
     const start = i
@@ -101,19 +103,28 @@ export function parseMarkdownBlocks(content: string): FitAiMarkdownBlock[] {
     } else {
       i += 1
     }
-    const slice = tokens.slice(start, i)
-    const head = slice[0] as Token
-    if (slice.length === 1 && (head.type === 'fence' || head.type === 'code_block')) {
-      blocks.push({
-        type: 'code',
-        lang: normalizeLang(head.info),
-        code: head.content.replace(/\n$/, ''),
-      })
-    } else {
-      blocks.push({ type: 'html', html: md.renderer.render(slice, md.options, {}) })
+    groups.push(tokens.slice(start, i))
+  }
+  return groups
+}
+
+/** 内部：由顶层 token 组构建块（代码块提取语言与代码，其余渲染为受控 HTML）。 */
+export function renderTopLevelBlock(slice: Token[]): FitAiMarkdownBlock {
+  const head = slice[0] as Token
+  if (slice.length === 1 && (head.type === 'fence' || head.type === 'code_block')) {
+    return {
+      type: 'code',
+      lang: normalizeLang(head.info),
+      code: head.content.replace(/\n$/, ''),
     }
   }
-  return blocks
+  return { type: 'html', html: md.renderer.render(slice, md.options, {}) }
+}
+
+/** 按顶层块分组解析：流式追加时未变化块的 HTML 字符串保持相等，避免整树重建。 */
+export function parseMarkdownBlocks(content: string): FitAiMarkdownBlock[] {
+  const tokens = md.parse(content, {})
+  return groupTopLevelTokens(tokens).map(renderTopLevelBlock)
 }
 
 // ---------- 语言归一化与可高亮判定 ----------

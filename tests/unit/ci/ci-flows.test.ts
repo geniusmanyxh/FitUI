@@ -43,13 +43,27 @@ describe('ci.mjs 五类流程定义', () => {
       'test:consumer',
       'playground:build',
       'admin-example:build',
+      'ai-workspace-example:build',
+      'migration-example:build',
       'docs:build',
       'docs:check:api',
       'docs:check:coverage',
+      'check:api-freeze',
       'test:e2e:chromium',
     ]) {
       expect(labels, label).toContain(label)
     }
+    expect(labels).toHaveLength(20)
+    expect(FLOWS.integration.find((step) => step.label === 'check:api-freeze')?.args).toEqual([
+      'check:api-freeze',
+    ])
+    expect(labels.indexOf('admin-example:build')).toBeLessThan(
+      labels.indexOf('ai-workspace-example:build'),
+    )
+    expect(labels.indexOf('ai-workspace-example:build')).toBeLessThan(
+      labels.indexOf('migration-example:build'),
+    )
+    expect(labels.indexOf('migration-example:build')).toBeLessThan(labels.indexOf('docs:build'))
   })
 
   it('夜间流程覆盖三浏览器四视口/视觉/无障碍/全部示例', () => {

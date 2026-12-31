@@ -1,0 +1,154 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--fit-color-bg-page);
+  color: var(--fit-color-text-primary);
+  font-family: var(--fit-font-family);
+  font-size: var(--fit-text-body-size);
+  line-height: var(--fit-text-body-line-height);
+}
+
+#app {
+  min-height: 100vh;
+}
+
+.aiw-app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  min-height: 100vh;
+  background: var(--fit-color-bg-page);
+  color: var(--fit-color-text-primary);
+}
+
+.aiw-layout {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 264px minmax(0, 1fr) 348px;
+  gap: var(--fit-space-12);
+  padding: var(--fit-space-12);
+}
+
+.aiw-layout__sidebar,
+.aiw-layout__main,
+.aiw-layout__inspector {
+  min-width: 0;
+  min-height: 0;
+}
+
+.aiw-layout__sidebar {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.aiw-layout__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fit-space-8);
+  min-height: 0;
+}
+
+.aiw-layout__inspector {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fit-space-8);
+  overflow-y: auto;
+  padding-right: var(--fit-space-4);
+}
+
+/* 会话列表：填满侧栏并在内部滚动（仅应用层布局覆盖，不修改组件源码） */
+.aiw-sidebar .fit-ai-conversations {
+  height: 100%;
+  min-height: 0;
+}
+
+.aiw-sidebar .fit-ai-conversations__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* 消息列表：高度受控于聊天区，滚动发生在列表内部 */
+.aiw-chat__list .fit-ai-bubble-list {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+}
+
+/* 欢迎区：提示词与系统提示气泡居中不溢出 */
+.aiw-chat__welcome .fit-ai-welcome {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* 检查器卡片内边距收紧 */
+.aiw-layout__inspector .fit-card__body {
+  padding: var(--fit-space-12);
+}
+
+@media (max-width: 1199px) {
+  .aiw-layout {
+    grid-template-columns: 232px minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) minmax(0, 42%);
+  }
+
+  .aiw-layout__sidebar {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .aiw-layout__main {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .aiw-layout__inspector {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+
+@media (max-width: 767px) {
+  .aiw-app {
+    height: auto;
+  }
+
+  .aiw-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    gap: var(--fit-space-8);
+    padding: var(--fit-space-8);
+  }
+
+  .aiw-layout__sidebar {
+    grid-column: 1;
+    grid-row: auto;
+    max-height: 240px;
+  }
+
+  .aiw-layout__main {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .aiw-layout__inspector {
+    grid-column: 1;
+    grid-row: auto;
+    overflow-y: visible;
+    padding-right: 0;
+  }
+}

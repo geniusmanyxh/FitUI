@@ -1,0 +1,92 @@
+
+> fitui@ test:e2e:chromium F:\CodeSpace\FitUI\.worktrees\a04
+> pnpm --filter @fit-internal/testing exec playwright test --config=../../playwright.config.ts --project=chromium-* "tests/e2e/docs/docs.spec.ts" "tests/e2e/docs/d04.spec.ts"
+
+[WebServer] (node:49316) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:37020) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:16016) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:39412) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:6892) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:24096) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] docs 构建完成，用时 4.8s
+(node:47940) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+Running 56 tests using 1 worker
+
+(node:48708) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:48708) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+  ok  1 [chromium-desktop-1440] › ..\..\tests\e2e\docs\d04.spec.ts:108:1 › AI 总览与安装页可达，组件链接与生成 nav 一致 (1.1s)
+  ok  2 [chromium-desktop-1440] › ..\..\tests\e2e\docs\d04.spec.ts:141:1 › 搜索限定双侧互斥：AI 结果全在 /ai/，基础独有词 AI 无结果，反之亦然 (2.0s)
+  ok  3 [chromium-desktop-1440] › ..\..\tests\e2e\docs\d04.spec.ts:173:1 › 分类隔离回归：AI 侧栏无基础项，基础侧栏与总览无 AI 项 (445ms)
+  ok  4 [chromium-desktop-1440] › ..\..\tests\e2e\docs\d04.spec.ts:196:1 › 安装页代码块复制：按钮进入 copied 态且剪贴板文本正确 (2.7s)
+  ok  5 [chromium-desktop-1440] › ..\..\tests\e2e\docs\docs.spec.ts:113:1 › 布局尺寸：顶栏 64 / 侧栏 248 / 大纲 200 / 正文 ≤960 (260ms)
+  ok  6 [chromium-desktop-1440] › ..\..\tests\e2e\docs\docs.spec.ts:132:1 › 响应式：<1280 隐藏大纲，<960 侧栏变抽屉，390 无横向溢出 (615ms)
+  ok  7 [chromium-desktop-1440] › ..\..\tests\e2e\docs\docs.spec.ts:154:1 › 导航隔离：基础侧栏无 AI 项，AI 侧栏无基础项 (436ms)
+  ok  8 [chromium-desktop-1440] › ..\..\tests\e2e\docs\docs.spec.ts:175:1 › 分区搜索：基础分区搜不到 AI 独有内容，AI 分区可以 (1.1s)
+  ok  9 [chromium-desktop-1440] › ..\..\tests\e2e\docs\docs.spec.ts:191:1 › DemoFrame：ready 定高、resize 跟随、源码与独立打开 (543ms)
+  ok 10 [chromium-desktop-1440] › ..\..\tests\e2e\docs\docs.spec.ts:222:1 › DemoPanel：属性命令与重置命令按协议下发 (305ms)
+  ok 11 [chromium-desktop-1440] › ..\..\tests\e2e\docs\docs.spec.ts:239:1 › 主题联动：站点切换暗色同步 data-fit-theme 与 iframe 命令 (296ms)
+  ok 12 [chromium-desktop-1440] › ..\..\tests\e2e\docs\docs.spec.ts:264:1 › DemoFrame：demo:error 进入错误态并可重试恢复 (276ms)
+  ok 13 [chromium-desktop-1440] › ..\..\tests\e2e\docs\docs.spec.ts:282:1 › DemoFrame：clipboard 拒绝时复制按钮短暂显示「复制失败」 (2.3s)
+  ok 14 [chromium-desktop-1440] › ..\..\tests\e2e\docs\docs.spec.ts:302:1 › DemoFrame：无 ready 超时进入错误态（__FIT_DEMO_BASE__ 注入） (10.6s)
+(node:30820) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:30820) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+  ok 15 [chromium-laptop-1280] › ..\..\tests\e2e\docs\d04.spec.ts:108:1 › AI 总览与安装页可达，组件链接与生成 nav 一致 (567ms)
+  ok 16 [chromium-laptop-1280] › ..\..\tests\e2e\docs\d04.spec.ts:141:1 › 搜索限定双侧互斥：AI 结果全在 /ai/，基础独有词 AI 无结果，反之亦然 (1.6s)
+  ok 17 [chromium-laptop-1280] › ..\..\tests\e2e\docs\d04.spec.ts:173:1 › 分类隔离回归：AI 侧栏无基础项，基础侧栏与总览无 AI 项 (474ms)
+  ok 18 [chromium-laptop-1280] › ..\..\tests\e2e\docs\d04.spec.ts:196:1 › 安装页代码块复制：按钮进入 copied 态且剪贴板文本正确 (2.7s)
+  ok 19 [chromium-laptop-1280] › ..\..\tests\e2e\docs\docs.spec.ts:113:1 › 布局尺寸：顶栏 64 / 侧栏 248 / 大纲 200 / 正文 ≤960 (211ms)
+  ok 20 [chromium-laptop-1280] › ..\..\tests\e2e\docs\docs.spec.ts:132:1 › 响应式：<1280 隐藏大纲，<960 侧栏变抽屉，390 无横向溢出 (487ms)
+  ok 21 [chromium-laptop-1280] › ..\..\tests\e2e\docs\docs.spec.ts:154:1 › 导航隔离：基础侧栏无 AI 项，AI 侧栏无基础项 (421ms)
+  ok 22 [chromium-laptop-1280] › ..\..\tests\e2e\docs\docs.spec.ts:175:1 › 分区搜索：基础分区搜不到 AI 独有内容，AI 分区可以 (1.0s)
+  ok 23 [chromium-laptop-1280] › ..\..\tests\e2e\docs\docs.spec.ts:191:1 › DemoFrame：ready 定高、resize 跟随、源码与独立打开 (406ms)
+  ok 24 [chromium-laptop-1280] › ..\..\tests\e2e\docs\docs.spec.ts:222:1 › DemoPanel：属性命令与重置命令按协议下发 (327ms)
+  ok 25 [chromium-laptop-1280] › ..\..\tests\e2e\docs\docs.spec.ts:239:1 › 主题联动：站点切换暗色同步 data-fit-theme 与 iframe 命令 (305ms)
+  ok 26 [chromium-laptop-1280] › ..\..\tests\e2e\docs\docs.spec.ts:264:1 › DemoFrame：demo:error 进入错误态并可重试恢复 (332ms)
+  ok 27 [chromium-laptop-1280] › ..\..\tests\e2e\docs\docs.spec.ts:282:1 › DemoFrame：clipboard 拒绝时复制按钮短暂显示「复制失败」 (2.3s)
+  ok 28 [chromium-laptop-1280] › ..\..\tests\e2e\docs\docs.spec.ts:302:1 › DemoFrame：无 ready 超时进入错误态（__FIT_DEMO_BASE__ 注入） (10.7s)
+(node:29176) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:29176) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+  ok 29 [chromium-tablet-768] › ..\..\tests\e2e\docs\d04.spec.ts:108:1 › AI 总览与安装页可达，组件链接与生成 nav 一致 (534ms)
+  ok 30 [chromium-tablet-768] › ..\..\tests\e2e\docs\d04.spec.ts:141:1 › 搜索限定双侧互斥：AI 结果全在 /ai/，基础独有词 AI 无结果，反之亦然 (1.7s)
+  ok 31 [chromium-tablet-768] › ..\..\tests\e2e\docs\d04.spec.ts:173:1 › 分类隔离回归：AI 侧栏无基础项，基础侧栏与总览无 AI 项 (370ms)
+  ok 32 [chromium-tablet-768] › ..\..\tests\e2e\docs\d04.spec.ts:196:1 › 安装页代码块复制：按钮进入 copied 态且剪贴板文本正确 (2.6s)
+  ok 33 [chromium-tablet-768] › ..\..\tests\e2e\docs\docs.spec.ts:113:1 › 布局尺寸：顶栏 64 / 侧栏 248 / 大纲 200 / 正文 ≤960 (280ms)
+  ok 34 [chromium-tablet-768] › ..\..\tests\e2e\docs\docs.spec.ts:132:1 › 响应式：<1280 隐藏大纲，<960 侧栏变抽屉，390 无横向溢出 (474ms)
+  ok 35 [chromium-tablet-768] › ..\..\tests\e2e\docs\docs.spec.ts:154:1 › 导航隔离：基础侧栏无 AI 项，AI 侧栏无基础项 (482ms)
+  ok 36 [chromium-tablet-768] › ..\..\tests\e2e\docs\docs.spec.ts:175:1 › 分区搜索：基础分区搜不到 AI 独有内容，AI 分区可以 (1.1s)
+  ok 37 [chromium-tablet-768] › ..\..\tests\e2e\docs\docs.spec.ts:191:1 › DemoFrame：ready 定高、resize 跟随、源码与独立打开 (416ms)
+  ok 38 [chromium-tablet-768] › ..\..\tests\e2e\docs\docs.spec.ts:222:1 › DemoPanel：属性命令与重置命令按协议下发 (344ms)
+  ok 39 [chromium-tablet-768] › ..\..\tests\e2e\docs\docs.spec.ts:239:1 › 主题联动：站点切换暗色同步 data-fit-theme 与 iframe 命令 (453ms)
+  ok 40 [chromium-tablet-768] › ..\..\tests\e2e\docs\docs.spec.ts:264:1 › DemoFrame：demo:error 进入错误态并可重试恢复 (343ms)
+  ok 41 [chromium-tablet-768] › ..\..\tests\e2e\docs\docs.spec.ts:282:1 › DemoFrame：clipboard 拒绝时复制按钮短暂显示「复制失败」 (2.3s)
+  ok 42 [chromium-tablet-768] › ..\..\tests\e2e\docs\docs.spec.ts:302:1 › DemoFrame：无 ready 超时进入错误态（__FIT_DEMO_BASE__ 注入） (10.6s)
+(node:46220) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:46220) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+  ok 43 [chromium-mobile-390] › ..\..\tests\e2e\docs\d04.spec.ts:108:1 › AI 总览与安装页可达，组件链接与生成 nav 一致 (557ms)
+  ok 44 [chromium-mobile-390] › ..\..\tests\e2e\docs\d04.spec.ts:141:1 › 搜索限定双侧互斥：AI 结果全在 /ai/，基础独有词 AI 无结果，反之亦然 (1.6s)
+  ok 45 [chromium-mobile-390] › ..\..\tests\e2e\docs\d04.spec.ts:173:1 › 分类隔离回归：AI 侧栏无基础项，基础侧栏与总览无 AI 项 (516ms)
+  ok 46 [chromium-mobile-390] › ..\..\tests\e2e\docs\d04.spec.ts:196:1 › 安装页代码块复制：按钮进入 copied 态且剪贴板文本正确 (2.6s)
+  ok 47 [chromium-mobile-390] › ..\..\tests\e2e\docs\docs.spec.ts:113:1 › 布局尺寸：顶栏 64 / 侧栏 248 / 大纲 200 / 正文 ≤960 (245ms)
+  ok 48 [chromium-mobile-390] › ..\..\tests\e2e\docs\docs.spec.ts:132:1 › 响应式：<1280 隐藏大纲，<960 侧栏变抽屉，390 无横向溢出 (401ms)
+  ok 49 [chromium-mobile-390] › ..\..\tests\e2e\docs\docs.spec.ts:154:1 › 导航隔离：基础侧栏无 AI 项，AI 侧栏无基础项 (435ms)
+  ok 50 [chromium-mobile-390] › ..\..\tests\e2e\docs\docs.spec.ts:175:1 › 分区搜索：基础分区搜不到 AI 独有内容，AI 分区可以 (1.1s)
+  ok 51 [chromium-mobile-390] › ..\..\tests\e2e\docs\docs.spec.ts:191:1 › DemoFrame：ready 定高、resize 跟随、源码与独立打开 (462ms)
+  ok 52 [chromium-mobile-390] › ..\..\tests\e2e\docs\docs.spec.ts:222:1 › DemoPanel：属性命令与重置命令按协议下发 (325ms)
+  ok 53 [chromium-mobile-390] › ..\..\tests\e2e\docs\docs.spec.ts:239:1 › 主题联动：站点切换暗色同步 data-fit-theme 与 iframe 命令 (352ms)
+  ok 54 [chromium-mobile-390] › ..\..\tests\e2e\docs\docs.spec.ts:264:1 › DemoFrame：demo:error 进入错误态并可重试恢复 (276ms)
+  ok 55 [chromium-mobile-390] › ..\..\tests\e2e\docs\docs.spec.ts:282:1 › DemoFrame：clipboard 拒绝时复制按钮短暂显示「复制失败」 (2.3s)
+  ok 56 [chromium-mobile-390] › ..\..\tests\e2e\docs\docs.spec.ts:302:1 › DemoFrame：无 ready 超时进入错误态（__FIT_DEMO_BASE__ 注入） (10.5s)
+
+  56 passed (2.0m)
