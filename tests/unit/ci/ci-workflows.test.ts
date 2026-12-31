@@ -261,6 +261,12 @@ describe('Playwright 冻结版本、Changesets 与根命令', () => {
     expect(pkg.scripts['ai-workspace-example:build']).toBe(
       'pnpm --filter @fit-apps/ai-workspace-example build',
     )
+    expect(pkg.scripts['migration-example:dev']).toBe(
+      'pnpm --filter @fit-apps/migration-example dev',
+    )
+    expect(pkg.scripts['migration-example:build']).toBe(
+      'pnpm --filter @fit-apps/migration-example build',
+    )
     const verify = readFileSync(resolve(v2Root, 'scripts/verify.mjs'), 'utf-8')
     for (const step of [
       'lint',
@@ -276,6 +282,7 @@ describe('Playwright 冻结版本、Changesets 与根命令', () => {
       'playground:build',
       'admin-example:build',
       'ai-workspace-example:build',
+      'migration-example:build',
       'docs:build',
       'test:e2e',
       'test:visual',
@@ -285,14 +292,18 @@ describe('Playwright 冻结版本、Changesets 与根命令', () => {
     }
     const verifyStepBlock = verify.match(/const steps = \[([\s\S]*?)\]\.map/)?.[1] ?? ''
     const verifyLabels = [...verifyStepBlock.matchAll(/'([^']+)'/g)].map((match) => match[1])
-    expect(verifyLabels).toHaveLength(17)
+    expect(verifyLabels).toHaveLength(18)
     expect(verifyLabels).toContain('check:api-freeze')
     expect(verifyLabels).toContain('ai-workspace-example:build')
+    expect(verifyLabels).toContain('migration-example:build')
     expect(verifyLabels.indexOf('check:api-freeze')).toBeLessThan(verifyLabels.indexOf('test:unit'))
     expect(verifyLabels.indexOf('admin-example:build')).toBeLessThan(
       verifyLabels.indexOf('ai-workspace-example:build'),
     )
     expect(verifyLabels.indexOf('ai-workspace-example:build')).toBeLessThan(
+      verifyLabels.indexOf('migration-example:build'),
+    )
+    expect(verifyLabels.indexOf('migration-example:build')).toBeLessThan(
       verifyLabels.indexOf('docs:build'),
     )
   })

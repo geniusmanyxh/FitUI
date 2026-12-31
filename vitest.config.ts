@@ -71,6 +71,7 @@ export default defineConfig({
           include: [
             'packages/*/src/**/__tests__/**/*.test.ts',
             'apps/ai-workspace-example/src/**/__tests__/**/*.test.ts',
+            'apps/migration-example/src/**/__tests__/**/*.test.ts',
             'tests/unit/**/*.test.ts',
           ],
           server: vueInlineDeps,

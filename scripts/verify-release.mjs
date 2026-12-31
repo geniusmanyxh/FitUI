@@ -1,8 +1,9 @@
 // FitUI 2.0 Alpha.2 发布候选串行验收入口（U05）：
 // 原有 verify 全部门禁 + 覆盖率 + 真实发布包消费验证 + 文档检查 + 性能验收。
 // 全部步骤串行执行（共享消费夹具禁止并发覆盖构建目录）；任一步失败立即以非零退出码结束。
-// R02：接入 check:api-freeze（公开 API 冻结基线对比）；A09：接入 ai-workspace-example:build；合并后 20→22 步。
-// E01：改用共享串行执行器，保留全部 22 步与 --steps= 分步能力，汇总日志写入
+// R02：接入 check:api-freeze（公开 API 冻结基线对比）；A09：接入 ai-workspace-example:build；
+// R05：接入 migration-example:build；合并后 22→23 步。
+// E01：改用共享串行执行器，保留全部 23 步与 --steps= 分步能力，汇总日志写入
 // gate-logs/verify-release-summary.log（含每步实际退出码），失败以失败步骤实际退出码退出。
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -26,6 +27,7 @@ const steps = [
   ['playground:build', ['playground:build']],
   ['admin-example:build', ['admin-example:build']],
   ['ai-workspace-example:build', ['ai-workspace-example:build']],
+  ['migration-example:build', ['migration-example:build']],
   ['docs:build', ['docs:build']],
   ['docs:check:api', ['--filter', '@fit-apps/docs', 'check:api']],
   ['docs:check:coverage', ['--filter', '@fit-apps/docs', 'check:coverage']],
