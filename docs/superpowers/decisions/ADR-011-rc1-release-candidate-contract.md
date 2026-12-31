@@ -22,6 +22,7 @@ RC.1 按方案 §8.1 八项清单执行，映射为 R02–R09（§2）：
 | 本地候选版本与 RC.1 验收 | R09（Lead） |
 
 - **修订（2026-12-30，负责人指示）**：负责人指出 AI 工作台参考应用验收依赖 Beta.3（方案第七章），指示先执行 Beta.3。Beta.3 改按 `ADR-012-beta3-ai-suite-contract.md` 执行（任务 A04–A09，集成分支 `fit2/beta3-integration`）；RC.1 暂停推进：R02（已派发）照常完成并合并入 `fit2/rc-integration`，其冻结基线待 Beta.3 合并后由 Lead 刷新纳入新增 AI 组件；R03–R05、R07–R09 待 Beta.3 验收后继续；原 R06 AI 工作台参考应用移交 Beta.3 A09（`tasks/A09.md`）执行，RC.1 在 R09 验收时复验。以下原「Beta.3 未执行」假设已失效，保留作追溯。
+- **修订（2027-01-01，R09 执行记录）**：冻结的 `@changesets/cli@3.2.0` 在 `pre exit` → `pre enter rc` 后不重置预发布计数（`getPreVersion` 取当前版本 prerelease 第二段 + 1，上游 changesets#2324 行为），直接从 `2.0.0-alpha.2` / `1.0.0-alpha.2` 运行 `changeset version` 会产出 `2.0.0-rc.3` / `1.0.0-rc.3`。为落盘方案与本 ADR 目标 `2.0.0-rc.1` / `1.0.0-rc.1`，Lead 在 `changeset version` 前将两个 `package.json` 版本临时置为 `2.0.0-rc.0` / `1.0.0-rc.0`（不提交），再由 `changeset version` 产出 `2.0.0-rc.1` / `1.0.0-rc.1`（变更集移入 `.changeset/pre/rc-1-release.md`，`pre.json` 为 `{ mode: "pre", tag: "rc" }`，后续变更集将产出 `rc.2`）。版本变更后 Lead 执行 `pnpm check:api-freeze --write` 刷新冻结基线（仅两包 `version` 记录字段变化，公开 API 差异 0 条）。
 - 43 个公开导出与 332 条旧测试对应关系来自 Q01/R01（`reports/Q01-migration-matrix.md`、`reports/R01-breaking-changes.md`、`apps/docs/guide/migration.md`）；R04 重新核对并补齐 Beta.1/Beta.2 新增组件与变化。
 - 交付停留本地 `fit2/rc-integration`；不合并 `dev-vite8`、不推送、不发布 npm、不打正式 tag、不部署（除非负责人另行指示）。
 - 版本目标（R09 本地候选）：`@geniusmanyxh/fit-ui@2.0.0-rc.1`、`@geniusmanyxh/fit-ai@1.0.0-rc.1`；正式版目标 `2.0.0` / `1.0.0` 待 Stable 阶段。
