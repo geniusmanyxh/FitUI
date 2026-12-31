@@ -53,3 +53,4 @@ pnpm admin-example:build
 
 - 1.x → 2.0 迁移参考应用见 [迁移参考应用](/guide/migration-example)，以「用户资料与权限设置」页面演示组件改名、样式契约、Vapor 约束、Table 浅层响应式与宿主化消息。
 - AI 工作台参考应用见 [AI 工作台参考应用](/ai/workspace-example)，使用 `@geniusmanyxh/fit-ai` 全部组件与本地模拟流式服务演示会话、流式回答、停止与失败重试、历史消息分页等流程。
+- 参考应用的本地模拟边界与未覆盖范围见[已知限制](/guide/known-limitations)；迁移与使用问题见[常见问题](/guide/faq)与[从 1.x 迁移](/guide/migration)。

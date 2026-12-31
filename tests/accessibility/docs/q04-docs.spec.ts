@@ -28,6 +28,8 @@ const pages = [
   ['AI 组件总览', '/ai/'],
   ['主题编辑器', '/theme/editor.html'],
   ['组件状态矩阵', '/theme/states.html'],
+  ['常见问题', '/guide/faq.html'],
+  ['已知限制', '/guide/known-limitations.html'],
 ] as const
 
 test.use({ baseURL: DOCS_URL })

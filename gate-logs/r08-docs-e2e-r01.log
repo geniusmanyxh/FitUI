@@ -1,0 +1,57 @@
+[WebServer] (node:62400) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:42348) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:24016) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:56276) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:56028) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:13772) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:67488) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:61952) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:16980) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] The `runner` config loader is deprecated and will be removed in Vite 9. Use `bundle` or `native` instead.
+[WebServer] (node:66428) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] docs 构建完成，用时 6.6s
+(node:58508) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+Running 16 tests using 1 worker
+
+(node:48404) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:48404) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+  ok  1 [chromium-desktop-1440] › ..\..\tests\e2e\docs\r01.spec.ts:96:1 › 迁移页可达：侧边栏入口存在，环境升级/映射/43 导出/icons/常见错误章节完整 (982ms)
+  ok  2 [chromium-desktop-1440] › ..\..\tests\e2e\docs\r01.spec.ts:137:1 › 更新日志页可达：导航入口存在、占位移除、2.0 摘要分基础/AI 两节并链接迁移指南 (442ms)
+  ok  3 [chromium-desktop-1440] › ..\..\tests\e2e\docs\r01.spec.ts:159:1 › 代码块复制：迁移页安装命令复制成功并进入 copied 态 (2.9s)
+  ok  4 [chromium-desktop-1440] › ..\..\tests\e2e\docs\r01.spec.ts:181:1 › 分类隔离回归：基础侧栏无 AI 项，AI 侧栏链接全部指向 /ai/ (612ms)
+(node:10600) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:10600) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+  ok  5 [chromium-laptop-1280] › ..\..\tests\e2e\docs\r01.spec.ts:96:1 › 迁移页可达：侧边栏入口存在，环境升级/映射/43 导出/icons/常见错误章节完整 (1.0s)
+  ok  6 [chromium-laptop-1280] › ..\..\tests\e2e\docs\r01.spec.ts:137:1 › 更新日志页可达：导航入口存在、占位移除、2.0 摘要分基础/AI 两节并链接迁移指南 (489ms)
+  ok  7 [chromium-laptop-1280] › ..\..\tests\e2e\docs\r01.spec.ts:159:1 › 代码块复制：迁移页安装命令复制成功并进入 copied 态 (3.1s)
+  ok  8 [chromium-laptop-1280] › ..\..\tests\e2e\docs\r01.spec.ts:181:1 › 分类隔离回归：基础侧栏无 AI 项，AI 侧栏链接全部指向 /ai/ (531ms)
+(node:59132) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:59132) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+  ok  9 [chromium-tablet-768] › ..\..\tests\e2e\docs\r01.spec.ts:96:1 › 迁移页可达：侧边栏入口存在，环境升级/映射/43 导出/icons/常见错误章节完整 (1.3s)
+  ok 10 [chromium-tablet-768] › ..\..\tests\e2e\docs\r01.spec.ts:137:1 › 更新日志页可达：导航入口存在、占位移除、2.0 摘要分基础/AI 两节并链接迁移指南 (388ms)
+  ok 11 [chromium-tablet-768] › ..\..\tests\e2e\docs\r01.spec.ts:159:1 › 代码块复制：迁移页安装命令复制成功并进入 copied 态 (2.9s)
+  ok 12 [chromium-tablet-768] › ..\..\tests\e2e\docs\r01.spec.ts:181:1 › 分类隔离回归：基础侧栏无 AI 项，AI 侧栏链接全部指向 /ai/ (566ms)
+(node:33104) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:33104) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+  ok 13 [chromium-mobile-390] › ..\..\tests\e2e\docs\r01.spec.ts:96:1 › 迁移页可达：侧边栏入口存在，环境升级/映射/43 导出/icons/常见错误章节完整 (1.4s)
+  ok 14 [chromium-mobile-390] › ..\..\tests\e2e\docs\r01.spec.ts:137:1 › 更新日志页可达：导航入口存在、占位移除、2.0 摘要分基础/AI 两节并链接迁移指南 (417ms)
+  ok 15 [chromium-mobile-390] › ..\..\tests\e2e\docs\r01.spec.ts:159:1 › 代码块复制：迁移页安装命令复制成功并进入 copied 态 (2.9s)
+  ok 16 [chromium-mobile-390] › ..\..\tests\e2e\docs\r01.spec.ts:181:1 › 分类隔离回归：基础侧栏无 AI 项，AI 侧栏链接全部指向 /ai/ (444ms)
+
+  16 passed (49.6s)

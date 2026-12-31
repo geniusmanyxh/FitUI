@@ -73,3 +73,4 @@ pnpm ai-workspace-example:build
 - 所有数据仅在浏览器内存中生成，不持久化，刷新页面后恢复种子数据。
 - 模拟流与附件上传为本地计时器实现，不代表真实模型或上传服务的性能与协议。
 - 示例来源外链指向 `fitui.example.com` 样例域名，仅用于演示安全 URL 校验与点击记录。
+- 完整已知边界（含 Beta.3 性能与环境依赖）见[已知限制](/guide/known-limitations)；常见问题见[常见问题](/guide/faq)。
