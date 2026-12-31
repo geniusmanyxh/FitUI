@@ -120,6 +120,7 @@ export default defineConfig({
             { text: 'Vapor 渲染', link: '/guide/vapor' },
             { text: '国际化', link: '/guide/i18n' },
             { text: '从 1.x 迁移', link: '/guide/migration' },
+            { text: '迁移参考应用', link: '/guide/migration-example' },
           ],
         },
       ],
