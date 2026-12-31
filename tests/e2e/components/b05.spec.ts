@@ -63,11 +63,14 @@ test('Space：尺寸映射、换行、对齐、主轴对齐与分隔符', async 
   expect(wrapLast).not.toBeNull()
   expect(wrapLast!.y).toBeGreaterThan(wrapFirst!.y)
 
-  // 交叉轴对齐
+  // 交叉轴对齐（flex-start/flex-end 的计算值：Chromium 序列化为 flow-start/flow-end，
+  // Firefox/WebKit 返回 flex-start/flex-end；两者是等价 CSS Box Alignment 值，按引擎接受）
+  const flexStart = /^(flow-start|flex-start)$/
+  const flexEnd = /^(flow-end|flex-end)$/
   const alignExpectations = [
-    ['start', 'flow-start'],
+    ['start', flexStart],
     ['center', 'center'],
-    ['end', 'flow-end'],
+    ['end', flexEnd],
     ['baseline', 'baseline'],
     ['stretch', 'stretch'],
   ] as const
@@ -85,9 +88,9 @@ test('Space：尺寸映射、换行、对齐、主轴对齐与分隔符', async 
 
   // 主轴对齐 + block
   const justifyExpectations = [
-    ['start', 'flow-start'],
+    ['start', flexStart],
     ['center', 'center'],
-    ['end', 'flow-end'],
+    ['end', flexEnd],
     ['between', 'space-between'],
     ['around', 'space-around'],
     ['evenly', 'space-evenly'],

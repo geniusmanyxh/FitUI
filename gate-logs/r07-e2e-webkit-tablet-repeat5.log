@@ -1,0 +1,50 @@
+[WebServer] (node:63036) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:62432) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:63992) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:69716) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:9856) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:67928) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:48308) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:29572) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:64088) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `pnpm --trace-warnings ...` to show where the warning was created)
+[WebServer] The `runner` config loader is deprecated and will be removed in Vite 9. Use `bundle` or `native` instead.
+[WebServer] (node:49732) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] docs 构建完成，用时 16.8s
+(node:70624) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+Running 10 tests using 1 worker
+
+(node:68160) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [webkit-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:313:1 › full-chat：streaming 期停止 → cancelled 且内容保留 (4.0s)
+  ok  2 [webkit-tablet-768] › ..\..\tests\e2e\components\c12.spec.ts:6:1 › Table：remoteSort 仅通知业务、sort-change 取消传 null 且 sort 保持旧契约 (3.6s)
+(node:46748) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  3 [webkit-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:313:1 › full-chat：streaming 期停止 → cancelled 且内容保留 (3.1s)
+  ok  4 [webkit-tablet-768] › ..\..\tests\e2e\components\c12.spec.ts:6:1 › Table：remoteSort 仅通知业务、sort-change 取消传 null 且 sort 保持旧契约 (3.5s)
+(node:25544) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  5 [webkit-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:313:1 › full-chat：streaming 期停止 → cancelled 且内容保留 (3.2s)
+  ok  6 [webkit-tablet-768] › ..\..\tests\e2e\components\c12.spec.ts:6:1 › Table：remoteSort 仅通知业务、sort-change 取消传 null 且 sort 保持旧契约 (3.5s)
+(node:32524) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  7 [webkit-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:313:1 › full-chat：streaming 期停止 → cancelled 且内容保留 (3.1s)
+  ok  8 [webkit-tablet-768] › ..\..\tests\e2e\components\c12.spec.ts:6:1 › Table：remoteSort 仅通知业务、sort-change 取消传 null 且 sort 保持旧契约 (3.6s)
+(node:64312) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  9 [webkit-tablet-768] › ..\..\tests\e2e\components\a03.spec.ts:313:1 › full-chat：streaming 期停止 → cancelled 且内容保留 (3.0s)
+  ok 10 [webkit-tablet-768] › ..\..\tests\e2e\components\c12.spec.ts:6:1 › Table：remoteSort 仅通知业务、sort-change 取消传 null 且 sort 保持旧契约 (3.4s)
+
+  10 passed (1.3m)
+EXIT:0

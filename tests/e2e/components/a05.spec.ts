@@ -260,18 +260,14 @@ test('Suggestion 基础：点击/键盘、禁用阻断、尺寸、换行布局�
   await page.goto('/demo/ai/suggestion/basic?theme=dark')
   const dark = page.getByTestId('suggestion-basic')
   await expect(dark).toBeVisible()
-  expect(
-    await dark
-      .locator('.fit-ai-suggestion__item')
-      .first()
-      .evaluate((el) => getComputedStyle(el).backgroundColor),
-  ).toBe('rgb(25, 30, 33)')
-  expect(
-    await dark
-      .locator('.fit-ai-suggestion__item')
-      .first()
-      .evaluate((el) => getComputedStyle(el).color),
-  ).toBe('rgb(232, 239, 238)')
+  // Firefox 导航后保留指针位置：上一步点击的推荐项在暗色页同坐标仍处于 :hover，
+  // 移开指针并等待背景过渡结束，再断言非悬停态的暗色语义令牌。
+  await page.mouse.move(0, 0)
+  const firstItem = dark.locator('.fit-ai-suggestion__item').first()
+  await expect
+    .poll(() => firstItem.evaluate((el) => getComputedStyle(el).backgroundColor))
+    .toBe('rgb(25, 30, 33)')
+  expect(await firstItem.evaluate((el) => getComputedStyle(el).color)).toBe('rgb(232, 239, 238)')
   await expectNoHorizontalOverflow(page)
 })
 

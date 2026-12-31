@@ -1,0 +1,60 @@
+=== R07 toolchain evidence (UTC 2026-12-31T04:10:25Z) ===
+branch: fit2/r07-compat-matrix
+head: 739c3eebc6b8d5e983ba8d0dd001cc44437c4b80
+node: v24.11.1
+pnpm: 10.27.0
+os: Microsoft Windows 11 家庭版 中文版 10.0.26300 (64-bit)
+cpu: Intel(R) Core(TM) i9-14900HX
+memoryGB: 63.7
+
+=== resolved dependency versions (node_modules) ===
+vue=3.6.0-rc.20
+@vue/compiler-sfc=3.6.0-rc.20
+vite=8.4.5
+@vitejs/plugin-vue=6.1.2
+vitest=4.1.12
+@vitest/coverage-v8=4.1.12
+typescript=5.9.3
+vue-tsc=3.4.4
+vitepress=2.0.0-alpha.21
+jsdom=31.3.0
+oxlint=1.99.0
+oxfmt=0.84.0
+@playwright/test=1.66.1
+axe-core=4.14.1
+@changesets/cli=3.2.0
+unplugin-vue-components=32.1.0
+@types/node=24.19.5
+markdown-it=15.2.1
+shiki=4.8.2
+
+=== Playwright CLI ===
+playwright --version: Version 1.66.1
+
+=== browsers.json expected (playwright-core 1.66.1) ===
+chromium revision=1260 version=161.0.8219.4
+chromium-headless-shell revision=1260 version=161.0.8219.4
+firefox revision=1589 version=162.0.1
+webkit revision=2413 version=27.2
+ffmpeg revision=1013
+winldd revision=1007
+android revision=1001
+
+=== %LOCALAPPDATA%/ms-playwright installed dirs ===
+LOCALAPPDATA=C:\Users\16245\AppData\Local
+chromium-1228 :: DEPENDENCIES_VALIDATED INSTALLATION_COMPLETE 
+chromium-1260 :: INSTALLATION_COMPLETE 
+chromium_headless_shell-1228 :: DEPENDENCIES_VALIDATED INSTALLATION_COMPLETE 
+chromium_headless_shell-1260 :: INSTALLATION_COMPLETE 
+ffmpeg-1011 :: DEPENDENCIES_VALIDATED INSTALLATION_COMPLETE 
+ffmpeg-1013 :: INSTALLATION_COMPLETE 
+firefox-1586 :: DEPENDENCIES_VALIDATED INSTALLATION_COMPLETE 
+firefox-1589 :: DEPENDENCIES_VALIDATED INSTALLATION_COMPLETE 
+webkit-2413 :: DEPENDENCIES_VALIDATED INSTALLATION_COMPLETE 
+winldd-1007 :: DEPENDENCIES_VALIDATED INSTALLATION_COMPLETE 
+
+=== installed binary file versions ===
+C:\Users\16245\AppData\Local\ms-playwright\chromium-1260\chrome-win64\chrome.exe ProductVersion=161.0.8219.4 FileVersion=161.0.8219.4
+C:\Users\16245\AppData\Local\ms-playwright\chromium_headless_shell-1260\chrome-headless-shell-win64\chrome-headless-shell.exe ProductVersion= FileVersion=
+C:\Users\16245\AppData\Local\ms-playwright\firefox-1589\firefox\firefox.exe ProductVersion=162.0.1 FileVersion=162.0.1
+C:\Users\16245\AppData\Local\ms-playwright\webkit-2413\Playwright.exe ProductVersion= FileVersion=
