@@ -1,5 +1,11 @@
 # PROGRESS — FitUI 2.0 开发进度（Lead 维护）
 
+## 当前阶段（下一阶段 M0 工程准备，2027-01-01 起）
+
+- 方案归档 `docs/superpowers/plans/fitui-2.0-next-stage-upgrade-plan.md`；集成分支 `fit2/n00-integration`（worktree `.worktrees/integration`；基准 `dev-vite8` @ `53fe7db`）。
+- 契约 ADR-013～018 冻结（`docs/superpowers/decisions/`）；端口环境变量接线完成（`FIT_DOCS_PREVIEW_PORT` 统一覆盖、`FIT_AI_MOCK_PORT` 新增默认 5508）；新增 API 审批清单 `docs/superpowers/api/new-api-review.md`；N00/N01–N06/M2–M8 登记见 `docs/superpowers/tasks/TASKS.md`。
+- N00 门禁复跑全绿（lint/format:check/typecheck/check:api-freeze/unit 155 文件 2189 用例）；基线核对 41 基础组件组 / 14 AI 组件组 / 174 公开示例一致。详见 `docs/superpowers/reports/N00-report.md`。
+
 ## 当前阶段（RC.1 发布候选，2026-12-30 起；2027-01-01 验收通过，本地候选 2.0.0-rc.1 / 1.0.0-rc.1）
 
 **RC.1 启动**：Beta.2 验收通过后，负责人指示合并 `fit2/c00-integration` 至 `dev-vite8` 并推送（不合并 master）、清理不需要的 worktree 与本地分支，然后启动 RC 阶段或本地候选版本。

@@ -1,5 +1,15 @@
 # HANDOFF — FitUI 2.0 会话交接
 
+## 下一阶段启动（2027-01-01，N00 工程准备）
+
+- 方案《FitUI 2.0 下一阶段全面优化升级与多智能体协同开发方案》全文已归档 `docs/superpowers/plans/fitui-2.0-next-stage-upgrade-plan.md`（与 Lead 源文件逐字节一致，N00）。
+- 基准：`dev-vite8` @ `53fe7db`（工作区干净，仅 `.capy/` 为未跟踪 Lead 工件目录）；阶段集成分支 `fit2/n00-integration`（worktree `.worktrees/integration`，独立 pnpm install）。
+- 契约：ADR-013（版本/任务/权限/工作区/端口组表 5500–5539）、ADR-014（视觉/密度）、ADR-015（企业基础组件）、ADR-016（高级数据）、ADR-017（AI 工作台与真实流式）、ADR-018（门禁执行与验收）；见 `docs/superpowers/decisions/`。
+- 端口接线：`FIT_DOCS_PREVIEW_PORT` 扩展覆盖 5 个文档预览 spec（各自保留历史默认 5356/5358/5359/5379，docs.spec 既有 5335 不变）；`FIT_AI_MOCK_PORT`（默认 5508）变量与配置入口落地 `internal/testing`；其余八变量为既有接线，默认值维持仓库现行值（ADR-013 §2.5）。
+- 基线核对：基础组件组 41、AI 组件组 14、公开示例 174、API 冻结基线一致（`pnpm check:api-freeze` 差异 0）；N00 门禁复跑全绿（lint/format:check/typecheck/test:unit 155 文件 2189 用例），证据 `gate-logs/n00-*`。
+- 人工评审参考：RC.1 十张页面级基准截图（`tests/visual/__snapshots__/`：playground/gallery/admin-example/ai-workspace-example/migration-example × 明暗）。
+- 详情：`docs/superpowers/reports/N00-report.md`（本分支）。
+
 ## RC.1 发布候选（2026-12-30 起；2027-01-01 验收通过，本地候选 2.0.0-rc.1 / 1.0.0-rc.1）
 
 - 负责人指示（2026-12-30）：合并 `fit2/c00-integration` 至 `dev-vite8` 并推送（不合并 master）、清理 worktree/分支，然后启动 RC 阶段；随后指出 AI 工作台参考应用验收依赖 Beta.3（方案第七章），指示先执行 Beta.3。
