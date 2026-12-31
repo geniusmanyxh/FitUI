@@ -65,13 +65,16 @@ pnpm add @geniusmanyxh/fit-ai
 ```ts
 // 1.x：单包 + CJS 仍可用
 const { FButton, FModal } = require('@geniusmanyxh/fit-ui')
-import { FButton, FModal } from '@geniusmanyxh/fit-ui'
 
 // 2.0：仅 ESM，按包名与组件子路径导入
 import { FitButton } from '@geniusmanyxh/fit-ui/button'
 import { FitDialog } from '@geniusmanyxh/fit-ui/dialog'
 import { FitAiChat } from '@geniusmanyxh/fit-ai/chat'
 ```
+
+1.x 也支持包根 ESM 写法：`import { FButton, FModal } from '@geniusmanyxh/fit-ui'`（配合
+1.x 样式 `@geniusmanyxh/fit-ui/style.css`）；2.0 根入口命名导入须配合
+`import '@geniusmanyxh/fit-ui/style'`，或改用组件子路径按需导入。
 
 消费方式（详见[安装](/guide/installation)与[基础组件安装](/components/installation)）：
 
