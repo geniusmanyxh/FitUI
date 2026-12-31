@@ -1,0 +1,25 @@
+
+ RUN  v4.1.12 F:/CodeSpace/FitUI/.worktrees/r08t
+
+ ✓ |unit| tests/unit/scripts/api-freeze.test.ts > 冻结基线结构与一致性 > 当前源码生成的快照与已提交基线完全一致（无变化通过） 484ms
+ ✓ |unit| tests/unit/scripts/api-freeze.test.ts > 冻结基线结构与一致性 > 覆盖 manifest 全部组件目录与公开组件名，包级导出与 package.json 一致 126ms
+ ✓ |unit| tests/unit/scripts/api-freeze.test.ts > 冻结基线结构与一致性 > 组件成员与源码一致（props 类型/必填/默认值、events 载荷、slots、exposes） 7ms
+ ✓ |unit| tests/unit/scripts/api-freeze.test.ts > 冻结基线结构与一致性 > 冻结清单稳定排序、无时间戳、无本机绝对路径、UTF-8/LF 135ms
+ ✓ |unit| tests/unit/scripts/api-freeze.test.ts > 差异检测正反例 > 仅版本号变化不触发失败（R09 升版本兼容） 16ms
+ ✓ |unit| tests/unit/scripts/api-freeze.test.ts > 差异检测正反例 > 新增 prop 被检出 18ms
+ ✓ |unit| tests/unit/scripts/api-freeze.test.ts > 差异检测正反例 > 删除 prop / 删除 event 被检出 12ms
+ ✓ |unit| tests/unit/scripts/api-freeze.test.ts > 差异检测正反例 > prop 类型 / 必填 / 默认值变化被检出 12ms
+ ✓ |unit| tests/unit/scripts/api-freeze.test.ts > 差异检测正反例 > event 载荷变化 / slot 变化 / expose 变化被检出 12ms
+ ✓ |unit| tests/unit/scripts/api-freeze.test.ts > 差异检测正反例 > 组件新增 / 删除 / 改名被检出（同子路径改名显式标注） 33ms
+ ✓ |unit| tests/unit/scripts/api-freeze.test.ts > 差异检测正反例 > 包级导出 / 公开类型 / 类型定义 / 公开值导出变化被检出 11ms
+ ✓ |unit| tests/unit/scripts/api-freeze.test.ts > CLI 与临时源码副本真实差异 > 仓库当前源码通过 CLI 退出 0；--help 正常 760ms
+ ✓ |unit| tests/unit/scripts/api-freeze.test.ts > CLI 与临时源码副本真实差异 > 临时副本修改默认值：快照检出 prop-default 且 CLI 非零退出 2754ms
+ ✓ |unit| tests/unit/scripts/api-freeze.test.ts > CLI 与临时源码副本真实差异 > 临时副本修改 prop 类型 / 新增 prop / 删除 event 均被检出 876ms
+ ✓ |unit| tests/unit/scripts/api-freeze.test.ts > CLI 与临时源码副本真实差异 > 临时副本 --write 重建基线后对比通过，且不修改仓库基线 874ms
+ ✓ |unit| tests/unit/scripts/api-freeze.test.ts > CLI 与临时源码副本真实差异 > 基线缺失时 CLI 非零退出并提示使用 --write 159ms
+
+ Test Files  1 passed (1)
+      Tests  16 passed (16)
+   Start at  20:52:02
+   Duration  11.39s (transform 257ms, setup 0ms, import 413ms, tests 7.89s, environment 2.52s)
+
