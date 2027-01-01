@@ -1,0 +1,10 @@
+
+ RUN  v4.1.12 H:/MyCodeSpace/FitUI/.worktrees/n04
+
+ ✓ |unit| packages/ui/src/input/__tests__/input.test.ts (31 tests) 145ms
+
+ Test Files  1 passed (1)
+      Tests  31 passed (31)
+   Start at  10:12:38
+   Duration  1.98s (transform 742ms, setup 0ms, import 1.01s, tests 145ms, environment 629ms)
+

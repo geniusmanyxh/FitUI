@@ -10,10 +10,14 @@ const target = ref<{
   clear: () => void
 } | null>(null)
 const text = ref('abc')
+const { disabled = undefined, readonly = undefined } = defineProps<{
+  disabled?: boolean
+  readonly?: boolean
+}>()
 </script>
 
 <template>
-  <FitInput ref="target" v-model="text" label="目标" />
+  <FitInput ref="target" v-model="text" label="目标" :disabled="disabled" :readonly="readonly" />
   <button class="focus-trigger" @click="target?.focus()">focus</button>
   <button class="blur-trigger" @click="target?.blur()">blur</button>
   <button class="select-trigger" @click="target?.select()">select</button>

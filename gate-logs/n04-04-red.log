@@ -1,0 +1,62 @@
+
+ RUN  v4.1.12 H:/MyCodeSpace/FitUI/.worktrees/n04
+
+ ❯ |unit| packages/ui/src/input/__tests__/input.test.ts (31 tests | 1 failed) 272ms
+     ✓ 默认渲染：fit-input 根 + md 尺寸 + 原生 text 输入 37ms
+     ✓ v-model：输入发出 update:modelValue 与 input，回流后展示同步 8ms
+     ✓ type：password/number 透传原生类型 6ms
+     ✓ size：sm/lg 修饰类 7ms
+     ✓ disabled：is-disabled + 原生 disabled 3ms
+     ✓ readonly：is-readonly + 原生 readonly，保持可聚焦 3ms
+     ✓ status：error/success/warning 状态类与 aria-invalid 5ms
+     ✓ clearable：有值且悬停时显示清空按钮，点击清空并发出事件 55ms
+     ✓ clearable：聚焦时显示；禁用/只读/空值不显示 9ms
+     ✓ showPassword：切换明文/密文并更新 aria-label 9ms
+     ✓ showPassword：空值或禁用时不显示切换按钮 5ms
+     ✓ showWordLimit：字数统计（旧格式 "5 / 10"） 6ms
+     ✓ showWordLimit：无 maxlength / 非 text / 禁用时不显示 6ms
+     ✓ prefix/suffix/prepend/append 插槽与修饰类 7ms
+     ✓ prefixIcon/suffixIcon：图标数据回退渲染 FitIcon，插槽优先 19ms
+     ✓ focus/blur 事件透传 FocusEvent 3ms
+     ✓ change 事件：原生 change 发出值 2ms
+     ✓ keydown 事件透传 3ms
+     ✓ aria-required 与稳定 id：缺省 fit-input-N 唯一，显式 id 优先 6ms
+     ✓ id prop 响应式更新（O-2）：显式 id 变更同步原生 input，撤回落回生成 id 5ms
+     ✓ label 属性落到原生 aria-label 3ms
+     ✓ describedBy 属性输出 aria-describedby 2ms
+     ✓ maxlength/minlength/name/placeholder/tabindex/autofocus/inputStyle 落原生 input 9ms
+     ✓ formatter/parser：展示格式化 + 输入解析 + 回流重写 4ms
+     ✓ IME：composition 期间不更新 model，compositionend 一次性提交 3ms
+     ✓ wrapper 点击聚焦输入框；禁用时不聚焦 7ms
+     ✓ FormItem 上下文：size/status/disabled 继承 + describedBy 合并 + 校验回报 9ms
+     ✓ validateEvent=false：不回报 FormItem 校验 3ms
+     ✓ ConfigProvider 上下文：size 回退 sm 3ms
+     ✓ expose：focus/blur/select/clear 10ms
+     × expose clear：禁用/只读时忽略（与 DatePicker/TimePicker locked 防护一致） 11ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| packages/ui/src/input/__tests__/input.test.ts > FitInput > expose clear：禁用/只读时忽略（与 DatePicker/TimePicker locked 防护一致）
+AssertionError: expected '' to be 'abc' // Object.is equality
+
+- Expected
++ Received
+
+- abc
+
+ ❯ packages/ui/src/input/__tests__/input.test.ts:441:74
+    439|     ;(disabled.container.querySelector('.clear-trigger') as HTMLButton…
+    440|     await disabled.rerender()
+    441|     expect(disabled.container.querySelector('.host-value')?.textConten…
+       |                                                                          ^
+    442|     expect(disabled.emitted().clear).toBeUndefined()
+    443|     disabled.unmount()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 30 passed (31)
+   Start at  10:10:53
+   Duration  3.28s (transform 1.11s, setup 0ms, import 1.50s, tests 272ms, environment 1.19s)
+
