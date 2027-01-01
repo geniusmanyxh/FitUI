@@ -1,0 +1,16 @@
+
+ RUN  v4.1.12 H:/MyCodeSpace/FitUI/.worktrees/n04
+
+ ✓ |unit| packages/ui/src/select/__tests__/select.test.ts (50 tests) 365ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-virtual.test.ts (14 tests) 1506ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts (18 tests) 237ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-readonly.test.ts (7 tests) 129ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-remote.test.ts (16 tests) 208ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-perf-regression.test.ts (3 tests) 81ms
+ ✓ |unit| packages/ui/src/input/__tests__/input.test.ts (31 tests) 136ms
+
+ Test Files  7 passed (7)
+      Tests  139 passed (139)
+   Start at  10:18:38
+   Duration  5.99s (transform 1.67s, setup 0ms, import 2.91s, tests 2.66s, environment 4.89s)
+

@@ -99,6 +99,15 @@ describe('FitTextarea', () => {
     h.unmount()
   })
 
+  it('id 属性响应式更新（与 Input 显式 id 优先 O-2 行为一致）', async () => {
+    const h = mountVapor(FitTextarea, { props: { id: 'ta-a' } })
+    expect(inner(h.container).id).toBe('ta-a')
+    await h.setProps({ id: 'ta-b' })
+    await nextTick()
+    expect(inner(h.container).id).toBe('ta-b')
+    h.unmount()
+  })
+
   it('maxlength/minlength 绑定原生 textarea（与旧版硬限制语义一致）', () => {
     const h = mountVapor(FitTextarea, { props: { modelValue: '', maxlength: 10, minlength: 2 } })
     const el = inner(h.container)

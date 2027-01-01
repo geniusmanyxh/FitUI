@@ -1,0 +1,78 @@
+
+ RUN  v4.1.12 H:/MyCodeSpace/FitUI/.worktrees/n04
+
+ ❯ |unit| packages/ui/src/select/__tests__/select.test.ts (49 tests | 1 failed) 349ms
+     ✓ 默认渲染：根节点 + md 尺寸档（旧用例1 对照，medium→md） 39ms
+     ✓ 单选 v-model：点击选项发出 update:modelValue 与 change 并关闭（旧用例2 对照） 33ms
+     ✓ 多选 v-model：逐次追加且浮层保持打开（旧用例3 对照） 12ms
+     ✓ 多选：再次点击已选选项取消选中 5ms
+     ✓ 尺寸类：sm/lg（旧用例4 对照，small/large→sm/lg） 6ms
+     ✓ 禁用：is-disabled 类且点击不展开（旧用例5 对照） 7ms
+     ✓ 可清空：悬停显示清空按钮，点击发出 clear 并置空（旧用例6 对照） 7ms
+     ✓ 多选清空：置为空数组 4ms
+     ✓ 可搜索：内嵌输入框存在，输入按 label 过滤（旧用例7 对照） 14ms
+     ✓ 无数据提示：options 为空展示 noDataText 4ms
+     ✓ 自定义 filterMethod 优先于默认过滤 4ms
+     ✓ IME：composition 期间不过滤，compositionend 一次性提交 5ms
+     ✓ IME：组合期 Enter 不选中不关闭浮层，组合结束后 Enter 恢复选中 6ms
+     ✓ IME：event.isComposing=true 的 Enter 不选中（无 compositionstart 的 229 场景） 4ms
+     ✓ IME：组合期 Esc 不关闭浮层（Esc 经全局栈路径），组合结束后 Esc 恢复关闭 5ms
+     ✓ 移除标签：点击标签关闭按钮发出 update 与 remove-tag（旧用例8 对照） 4ms
+     ✓ multipleLimit：超限不截断已选值，且阻止继续新增（旧用例9 对照） 6ms
+     ✓ 禁用选项：点击不更新值且 aria-disabled 标注（旧用例10 对照） 8ms
+     ✓ 分组选项：分组标题不可选，子选项正常选中（旧用例11 对照） 6ms
+     ✓ 分组过滤：仅保留命中子选项的分组 5ms
+     ✓ 键盘：ArrowDown 展开并移动 active、Enter 选中、Esc 关闭（旧用例12 对照） 6ms
+     ✓ 键盘：ArrowUp/Home/End 循环并跳过禁用项 13ms
+     ✓ 键盘：展开时 active 初始定位到已选项 4ms
+     ✓ focus/blur 事件（旧用例13 对照） 3ms
+     ✓ ARIA：combobox/listbox/option 语义与 aria-expanded/controls/selected 3ms
+     ✓ ARIA：多选 listbox 标注 aria-multiselectable 3ms
+     × id 属性响应式更新（与 Input 显式 id 优先 O-2 行为一致） 8ms
+     ✓ 外部点击关闭；Tab 关闭 8ms
+     ✓ 关闭后焦点还原：焦点回落 body 时还原到组合框；焦点在他处时不抢占 6ms
+     ✓ 单选重复选择同值：不重复发出 change，仅关闭 3ms
+     ✓ Teleport 浮层继承局部主题（teleportProps + 定位样式合并） 6ms
+     ✓ teleport=false 内联渲染：absolute 定位且不绑主题属性 3ms
+     ✓ 表单上下文：size/status/disabled 继承与 aria-invalid/describedby 合并 4ms
+     ✓ 表单校验：选择回报 change、失焦回报 blur；validateEvent=false 关闭 7ms
+     ✓ name 渲染 hidden input 承载表单值 4ms
+     ✓ 禁用中途置真：浮层随之关闭 4ms
+     ✓ 键盘：关闭态 ArrowUp/Enter 展开；Space 非搜索态切换开合；搜索态 Space 不拦截 8ms
+     ✓ 键盘：禁用态忽略按键；全禁用选项时方向键/Home/End/Enter 安全无操作 8ms
+     ✓ 键盘：active 落在禁用项时方向键回到可用项（pos<0 双向） 4ms
+     ✓ 搜索：输入即展开并过滤；再次点击已展开的搜索框保持展开并聚焦输入 4ms
+     ✓ 搜索：大小写不敏感、自定义 noMatchText、分组内禁用子项 aria 标注与选中态 4ms
+     ✓ 多选：非数组 modelValue 回退空集合；未知值标签回退 String(value)；隐藏域 join 5ms
+     ✓ 异步状态：打开后 options/modelValue 异步更新同步到浮层与展示 5ms
+     ✓ 异步状态：搜索中 options 异步更新后过滤结果重算 3ms
+     ✓ 浮层宽度：打开后按触发器宽度设置 minWidth 3ms
+     ✓ 关闭态 Esc/外部点击/禁用切换不产生副作用；disabled 置真再置假 4ms
+     ✓ aria-required/label/id 与 status 状态类；size 回退 md 4ms
+     ✓ defineExpose：focus/blur/clear 在搜索与非搜索模式均生效 12ms
+     ✓ 焦点还原：焦点在浮层内时关闭还原到打开前元素；activeElement 非 HTMLElement 不报错 11ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| packages/ui/src/select/__tests__/select.test.ts > FitSelect > id 属性响应式更新（与 Input 显式 id 优先 O-2 行为一致）
+AssertionError: expected 'sel-a' to be 'sel-b' // Object.is equality
+
+Expected: "sel-b"
+Received: "sel-a"
+
+ ❯ packages/ui/src/select/__tests__/select.test.ts:521:28
+    519|     await h.setProps({ id: 'sel-b' })
+    520|     await nextTick()
+    521|     expect(combobox(h).id).toBe('sel-b')
+       |                            ^
+    522|     h.unmount()
+    523|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 48 passed (49)
+   Start at  09:59:23
+   Duration  2.37s (transform 809ms, setup 0ms, import 1.18s, tests 349ms, environment 658ms)
+
