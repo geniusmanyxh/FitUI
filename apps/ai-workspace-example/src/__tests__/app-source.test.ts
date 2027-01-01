@@ -14,6 +14,7 @@ const ALLOWED_FIT_UI_SUBPATHS = new Set([
   '@geniusmanyxh/fit-ui/card',
   '@geniusmanyxh/fit-ui/config-provider',
   '@geniusmanyxh/fit-ui/dialog',
+  '@geniusmanyxh/fit-ui/dropdown',
   '@geniusmanyxh/fit-ui/message',
   '@geniusmanyxh/fit-ui/select',
   '@geniusmanyxh/fit-ui/switch',

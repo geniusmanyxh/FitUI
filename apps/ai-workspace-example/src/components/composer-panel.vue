@@ -64,7 +64,9 @@ const store = workspaceStore
   flex-direction: column;
   gap: var(--fit-space-8);
   min-width: 0;
+  /* 底部安全区（刘海屏/手势条）：env 小于常规内边距时不额外撑高 */
   padding: var(--fit-space-12);
+  padding-bottom: max(var(--fit-space-12), env(safe-area-inset-bottom));
   border: var(--fit-border-width) solid var(--fit-color-border);
   border-radius: var(--fit-radius-card);
   background: var(--fit-color-bg-surface);

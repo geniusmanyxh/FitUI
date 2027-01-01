@@ -75,15 +75,36 @@ test('ai-workspace-example 清空确认弹窗无 serious/critical 无障碍违�
 test.describe('mobile-390', () => {
   test.use({ viewport: { width: 390, height: 844 } })
 
-  test('ai-workspace-example 移动端主视图与欢迎区无 serious/critical 无障碍违规', async ({
+  test('ai-workspace-example 移动端主视图/会话抽屉/欢迎区无 serious/critical 无障碍违规', async ({
     page,
   }) => {
     await openApp(page)
     await disableAnimations(page)
     await expectAccessible(page)
+
+    // 会话抽屉打开形态：面板为带名称的 dialog，焦点在触发元素
+    await page.locator('[data-testid="aiw-open-sessions"]').click()
+    await expect(page.locator('[data-testid="aiw-sidebar"]')).toBeVisible()
+    await disableAnimations(page)
+    await expectAccessible(page)
+
+    // 选择会话后抽屉自动关闭，焦点恢复到触发元素，进入欢迎区
     await page.locator('[data-conversation-id="conv-notes"]').click()
+    await expect(page.locator('[data-testid="aiw-sidebar"]')).toBeHidden()
+    await expect(page.locator('[data-testid="aiw-open-sessions"]')).toBeFocused()
     await expect(page.locator('[data-testid="aiw-welcome"]')).toBeVisible()
     await disableAnimations(page)
     await expectAccessible(page)
+  })
+
+  test('ai-workspace-example 移动端检查器抽屉无 serious/critical 无障碍违规', async ({ page }) => {
+    await openApp(page)
+    await page.locator('[data-testid="aiw-open-inspector"]').click()
+    await expect(page.locator('[data-testid="aiw-simulation"]')).toBeVisible()
+    await disableAnimations(page)
+    await expectAccessible(page)
+    await page.keyboard.press('Escape')
+    await expect(page.locator('[data-testid="aiw-inspector"]')).toBeHidden()
+    await expect(page.locator('[data-testid="aiw-open-inspector"]')).toBeFocused()
   })
 })

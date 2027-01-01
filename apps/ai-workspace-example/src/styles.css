@@ -8,6 +8,9 @@ html,
 body {
   margin: 0;
   padding: 0;
+  /* 应用为视口高度布局（100dvh），滚动全部发生在内部容器；禁整页滚动/横向溢出 */
+  height: 100%;
+  overflow: hidden;
 }
 
 body {
@@ -20,18 +23,27 @@ body {
 
 #app {
   min-height: 100vh;
+  min-height: 100dvh;
 }
 
+/* 视口高度策略：vh 兜底 → svh 小视口兜底 → dvh 动态视口（软键盘/URL 栏变化自适应）。
+   聊天区高度由可用视口控制，消息列表独立滚动，输入区常驻聊天区底部。 */
 .aiw-app {
   display: flex;
   flex-direction: column;
   height: 100vh;
-  min-height: 100vh;
+  height: 100svh;
+  height: 100dvh;
   background: var(--fit-color-bg-page);
   color: var(--fit-color-text-primary);
 }
 
+/* 应用层抽屉层级（≤1199px 抽屉形态）：低于 packages/ui 浮层分配器基数 2000，
+   确认弹窗/消息提示始终盖在抽屉之上 */
 .aiw-layout {
+  --aiw-drawer-z-index: 30;
+  --aiw-mask-z-index: 20;
+
   flex: 1;
   min-height: 0;
   width: 100%;
@@ -69,6 +81,49 @@ body {
   padding-right: var(--fit-space-4);
 }
 
+/* 编程聚焦（抽屉开合）的面板不显示焦点环 */
+.aiw-layout__sidebar:focus,
+.aiw-layout__inspector:focus {
+  outline: none;
+}
+
+/* 抽屉遮罩：仅抽屉形态（≤1199px）且抽屉打开时显示 */
+.aiw-layout__mask {
+  position: fixed;
+  inset: 0;
+  z-index: var(--aiw-mask-z-index, 20);
+  display: none;
+  background: var(--fit-color-overlay-mask);
+}
+
+/* 抽屉形态共用定位与外观 */
+.aiw-layout.is-sidebar-open .aiw-layout__sidebar,
+.aiw-layout.is-inspector-open .aiw-layout__inspector {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  z-index: var(--aiw-drawer-z-index, 30);
+  background: var(--fit-color-bg-elevated);
+  box-shadow: var(--fit-shadow-lg);
+}
+
+.aiw-layout.is-sidebar-open .aiw-layout__sidebar {
+  left: 0;
+  width: min(78vw, 320px);
+  overflow-y: auto;
+  padding: var(--fit-space-16) var(--fit-space-12);
+  padding-bottom: max(var(--fit-space-16), env(safe-area-inset-bottom));
+  border-right: var(--fit-border-width) solid var(--fit-color-border);
+}
+
+.aiw-layout.is-inspector-open .aiw-layout__inspector {
+  right: 0;
+  width: min(82vw, 360px);
+  padding: var(--fit-space-16) var(--fit-space-12);
+  padding-bottom: max(var(--fit-space-16), env(safe-area-inset-bottom));
+  border-left: var(--fit-border-width) solid var(--fit-color-border);
+}
+
 /* 会话列表：填满侧栏并在内部滚动（仅应用层布局覆盖，不修改组件源码） */
 .aiw-sidebar .fit-ai-conversations {
   height: 100%;
@@ -100,55 +155,44 @@ body {
   padding: var(--fit-space-12);
 }
 
+/* 断点 768–1199：会话 + 聊天两栏，检查器收起为右侧抽屉 */
 @media (max-width: 1199px) {
   .aiw-layout {
     grid-template-columns: 232px minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr) minmax(0, 42%);
-  }
-
-  .aiw-layout__sidebar {
-    grid-column: 1;
-    grid-row: 1 / span 2;
-  }
-
-  .aiw-layout__main {
-    grid-column: 2;
-    grid-row: 1;
   }
 
   .aiw-layout__inspector {
-    grid-column: 2;
-    grid-row: 2;
+    display: none;
+  }
+
+  .aiw-layout.is-inspector-open .aiw-layout__inspector {
+    display: flex;
+    padding-right: 0;
+  }
+
+  .aiw-layout.is-sidebar-open .aiw-layout__mask,
+  .aiw-layout.is-inspector-open .aiw-layout__mask {
+    display: block;
   }
 }
 
+/* 断点 <768：单栏聊天，会话与检查器抽屉化（首屏不被会话列表占满） */
 @media (max-width: 767px) {
-  .aiw-app {
-    height: auto;
-  }
-
   .aiw-layout {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: none;
     gap: var(--fit-space-8);
     padding: var(--fit-space-8);
   }
 
   .aiw-layout__sidebar {
-    grid-column: 1;
-    grid-row: auto;
-    max-height: 240px;
+    display: none;
   }
 
-  .aiw-layout__main {
-    grid-column: 1;
-    grid-row: auto;
+  .aiw-layout.is-sidebar-open .aiw-layout__sidebar {
+    display: flex;
   }
 
   .aiw-layout__inspector {
-    grid-column: 1;
-    grid-row: auto;
-    overflow-y: visible;
     padding-right: 0;
   }
 }
