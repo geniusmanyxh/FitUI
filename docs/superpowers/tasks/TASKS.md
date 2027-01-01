@@ -170,7 +170,7 @@ Beta.3 阶段验收通过：`reports/beta3-acceptance.md`（2026-12-31，验收 
 | --- | --- | --- | --- | --- | --- | --- |
 | N01 | 表格加载状态契约修复 | fit2/n01-table-loading | .worktrees/n01 | N00 | M1 | ACCEPTED（合并 d089da5） |
 | N02 | 订单管理应用体验与移动端修复 | fit2/n02-admin-ux | .worktrees/n02 | N00 | M1 | READY |
-| N03 | AI 工作台首屏与移动交互修复 | fit2/n03-ai-mobile | .worktrees/n03 | N00 | M1 | READY |
+| N03 | AI 工作台首屏与移动交互修复 | fit2/n03-ai-mobile | .worktrees/n03 | N00 | M1 | ACCEPTED（合并 8e7541e） |
 | N04 | 表单与弹层一致性专项 | fit2/n04-form-overlay | .worktrees/n04 | N00（建议 N01 合并后重排） | M1 | READY |
 | N05 | 测试稳定性与发布文档修复 | fit2/n05-stability-docs | .worktrees/n05 | N00 | M1 | READY |
 | N06 | RC.2 集成验收（Lead） | fit2/n00-integration | .worktrees/integration | N01–N05 | M1 | READY |
