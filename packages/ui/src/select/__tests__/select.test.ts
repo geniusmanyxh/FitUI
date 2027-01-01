@@ -513,6 +513,15 @@ describe('FitSelect', () => {
     h.unmount()
   })
 
+  it('id 属性响应式更新（与 Input 显式 id 优先 O-2 行为一致）', async () => {
+    const h = mountVapor(FitSelect, { props: { id: 'sel-a', options } })
+    expect(combobox(h).id).toBe('sel-a')
+    await h.setProps({ id: 'sel-b' })
+    await nextTick()
+    expect(combobox(h).id).toBe('sel-b')
+    h.unmount()
+  })
+
   it('外部点击关闭；Tab 关闭', async () => {
     const h = mountVapor(FitSelect, { props: { modelValue: '', options } })
     const cb = combobox(h)

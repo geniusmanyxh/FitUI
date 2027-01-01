@@ -91,9 +91,10 @@ const status = computed(() => statusProp ?? formItem?.status.value)
 const searchable = computed(() => filterable || remote)
 const localFilter = computed(() => filterable && !remote)
 
-// 模块级计数器生成稳定 id（禁实例 UID）
+// 模块级计数器生成稳定 id（禁实例 UID）；显式 id 响应式优先（与 Input O-2 一致）
 const listboxId = nextOverlayId('fit-select-listbox')
-const comboboxId = id ?? nextOverlayId('fit-select')
+const comboboxFallbackId = nextOverlayId('fit-select')
+const comboboxId = computed(() => id ?? comboboxFallbackId)
 
 const wrapperRef = useTemplateRef<HTMLElement>('wrapper')
 const controlRef = useTemplateRef<HTMLElement>('control')
@@ -688,7 +689,7 @@ const describedByValue = computed(
 )
 
 const comboboxAttrs = computed(() => ({
-  id: comboboxId,
+  id: comboboxId.value,
   role: 'combobox' as const,
   'aria-haspopup': 'listbox' as const,
   'aria-expanded': open.value ? ('true' as const) : ('false' as const),
