@@ -1,0 +1,8 @@
+
+> fitui@ format:check H:\MyCodeSpace\FitUI\.worktrees\n02
+> oxfmt --check .
+
+Checking formatting...
+
+All matched files use the correct format.
+Finished in 59ms on 1373 files using 20 threads.

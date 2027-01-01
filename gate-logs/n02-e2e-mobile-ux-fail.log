@@ -1,0 +1,429 @@
+[WebServer] (node:35316) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:12444) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:42112) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:42304) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:38400) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:3032) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:36100) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] The `runner` config loader is deprecated and will be removed in Vite 9. Use `bundle` or `native` instead.
+[WebServer] (node:10788) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] docs 构建完成，用时 7.0s
+(node:33836) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+Running 10 tests using 1 worker
+
+(node:36060) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   1 [chromium-mobile-390] › ..\..\tests\e2e\admin-example\admin-ux.spec.ts:34:1 › 列表视口内无横向滚动，首条记录金额与状态直接可见 (5.5s)
+(node:5728) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   2 [chromium-mobile-390] › ..\..\tests\e2e\admin-example\admin-ux.spec.ts:121:1 › 移动端订单卡片：摘要字段、可展开详情、选择与批量入口保留 (5.5s)
+(node:27884) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   3 [chromium-mobile-390] › ..\..\tests\e2e\admin-example\admin-ux.spec.ts:154:1 › 移动端筛选默认只展示关键词，其余可折叠展开 (5.5s)
+(node:15752) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   4 [chromium-mobile-390] › ..\..\tests\e2e\admin-example\admin-ux.spec.ts:186:1 › 移动端保留排序：排序控件与桌面表头排序业务等价 (5.5s)
+(node:37948) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   5 [chromium-mobile-390] › ..\..\tests\e2e\admin-example\admin-ux.spec.ts:220:1 › 优先级仅突出高优先级与异常值 (5.5s)
+(node:39000) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   6 [chromium-mobile-390] › ..\..\tests\e2e\admin-example\admin-ux.spec.ts:247:1 › 抽屉表单控件占满分配宽度，双列行对齐 (5.4s)
+(node:29788) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   7 [chromium-mobile-390] › ..\..\tests\e2e\admin-example\admin-ux.spec.ts:310:1 › 输入非法电话保存后焦点回到电话字段 (5.4s)
+(node:41400) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   8 [chromium-mobile-390] › ..\..\tests\e2e\admin-example\admin-ux.spec.ts:320:1 › Esc 关闭抽屉后焦点回到原编辑按钮 (5.5s)
+(node:38372) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   9 [chromium-mobile-390] › ..\..\tests\e2e\admin-example\admin-ux.spec.ts:328:1 › 移动端编辑抽屉单列布局 (5.4s)
+(node:20144) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  10 [chromium-mobile-390] › ..\..\tests\e2e\admin-example\admin-ux.spec.ts:348:1 › 保存期间禁止重复提交：保存中按钮禁用且只提交一次 (5.4s)
+
+
+  1) [chromium-mobile-390] › ..\..\tests\e2e\admin-example\admin-ux.spec.ts:34:1 › 列表视口内无横向滚动，首条记录金额与状态直接可见 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('[data-testid="admin-order-card"]')
+    Expected: 5
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('[data-testid="admin-order-card"]') with timeout 5000ms
+      - waiting for locator('[data-testid="admin-order-card"]')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      23 | async function openApp(page: Page): Promise<void> {
+      24 |   await page.goto('/?theme=light')
+    > 25 |   await expect(recordItems(page)).toHaveCount(5)
+         |                                   ^
+      26 |   await expect(page.locator('.fit-loading--cover')).toHaveCount(0)
+      27 | }
+      28 |
+        at openApp (H:\MyCodeSpace\FitUI\.worktrees\n02\tests\e2e\admin-example\admin-ux.spec.ts:25:35)
+        at H:\MyCodeSpace\FitUI\.worktrees\n02\tests\e2e\admin-example\admin-ux.spec.ts:35:3
+
+    Error Context: ..\..\test-results\e2e-admin-example-admin-ux-列表视口内无横向滚动，首条记录金额与状态直接可见-chromium-mobile-390\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-admin-example-admin-ux-列表视口内无横向滚动，首条记录金额与状态直接可见-chromium-mobile-390\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-admin-example-admin-ux-列表视口内无横向滚动，首条记录金额与状态直接可见-chromium-mobile-390\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium-mobile-390] › ..\..\tests\e2e\admin-example\admin-ux.spec.ts:121:1 › 移动端订单卡片：摘要字段、可展开详情、选择与批量入口保留 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('[data-testid="admin-order-card"]')
+    Expected: 5
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('[data-testid="admin-order-card"]') with timeout 5000ms
+      - waiting for locator('[data-testid="admin-order-card"]')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      23 | async function openApp(page: Page): Promise<void> {
+      24 |   await page.goto('/?theme=light')
+    > 25 |   await expect(recordItems(page)).toHaveCount(5)
+         |                                   ^
+      26 |   await expect(page.locator('.fit-loading--cover')).toHaveCount(0)
+      27 | }
+      28 |
+        at openApp (H:\MyCodeSpace\FitUI\.worktrees\n02\tests\e2e\admin-example\admin-ux.spec.ts:25:35)
+        at H:\MyCodeSpace\FitUI\.worktrees\n02\tests\e2e\admin-example\admin-ux.spec.ts:122:3
+
+    Error Context: ..\..\test-results\e2e-admin-example-admin-ux-移动端订单卡片：摘要字段、可展开详情、选择与批量入口保留-chromium-mobile-390\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-admin-example-admin-ux-移动端订单卡片：摘要字段、可展开详情、选择与批量入口保留-chromium-mobile-390\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-admin-example-admin-ux-移动端订单卡片：摘要字段、可展开详情、选择与批量入口保留-chromium-mobile-390\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium-mobile-390] › ..\..\tests\e2e\admin-example\admin-ux.spec.ts:154:1 › 移动端筛选默认只展示关键词，其余可折叠展开 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('[data-testid="admin-order-card"]')
+    Expected: 5
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('[data-testid="admin-order-card"]') with timeout 5000ms
+      - waiting for locator('[data-testid="admin-order-card"]')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      23 | async function openApp(page: Page): Promise<void> {
+      24 |   await page.goto('/?theme=light')
+    > 25 |   await expect(recordItems(page)).toHaveCount(5)
+         |                                   ^
+      26 |   await expect(page.locator('.fit-loading--cover')).toHaveCount(0)
+      27 | }
+      28 |
+        at openApp (H:\MyCodeSpace\FitUI\.worktrees\n02\tests\e2e\admin-example\admin-ux.spec.ts:25:35)
+        at H:\MyCodeSpace\FitUI\.worktrees\n02\tests\e2e\admin-example\admin-ux.spec.ts:155:3
+
+    Error Context: ..\..\test-results\e2e-admin-example-admin-ux-移动端筛选默认只展示关键词，其余可折叠展开-chromium-mobile-390\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-admin-example-admin-ux-移动端筛选默认只展示关键词，其余可折叠展开-chromium-mobile-390\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-admin-example-admin-ux-移动端筛选默认只展示关键词，其余可折叠展开-chromium-mobile-390\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [chromium-mobile-390] › ..\..\tests\e2e\admin-example\admin-ux.spec.ts:186:1 › 移动端保留排序：排序控件与桌面表头排序业务等价 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('[data-testid="admin-order-card"]')
+    Expected: 5
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('[data-testid="admin-order-card"]') with timeout 5000ms
+      - waiting for locator('[data-testid="admin-order-card"]')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      23 | async function openApp(page: Page): Promise<void> {
+      24 |   await page.goto('/?theme=light')
+    > 25 |   await expect(recordItems(page)).toHaveCount(5)
+         |                                   ^
+      26 |   await expect(page.locator('.fit-loading--cover')).toHaveCount(0)
+      27 | }
+      28 |
+        at openApp (H:\MyCodeSpace\FitUI\.worktrees\n02\tests\e2e\admin-example\admin-ux.spec.ts:25:35)
+        at H:\MyCodeSpace\FitUI\.worktrees\n02\tests\e2e\admin-example\admin-ux.spec.ts:187:3
+
+    Error Context: ..\..\test-results\e2e-admin-example-admin-ux-移动端保留排序：排序控件与桌面表头排序业务等价-chromium-mobile-390\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-admin-example-admin-ux-移动端保留排序：排序控件与桌面表头排序业务等价-chromium-mobile-390\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-admin-example-admin-ux-移动端保留排序：排序控件与桌面表头排序业务等价-chromium-mobile-390\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [chromium-mobile-390] › ..\..\tests\e2e\admin-example\admin-ux.spec.ts:220:1 › 优先级仅突出高优先级与异常值 ─
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('[data-testid="admin-order-card"]')
+    Expected: 5
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('[data-testid="admin-order-card"]') with timeout 5000ms
+      - waiting for locator('[data-testid="admin-order-card"]')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      23 | async function openApp(page: Page): Promise<void> {
+      24 |   await page.goto('/?theme=light')
+    > 25 |   await expect(recordItems(page)).toHaveCount(5)
+         |                                   ^
+      26 |   await expect(page.locator('.fit-loading--cover')).toHaveCount(0)
+      27 | }
+      28 |
+        at openApp (H:\MyCodeSpace\FitUI\.worktrees\n02\tests\e2e\admin-example\admin-ux.spec.ts:25:35)
+        at H:\MyCodeSpace\FitUI\.worktrees\n02\tests\e2e\admin-example\admin-ux.spec.ts:221:3
+
+    Error Context: ..\..\test-results\e2e-admin-example-admin-ux-优先级仅突出高优先级与异常值-chromium-mobile-390\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-admin-example-admin-ux-优先级仅突出高优先级与异常值-chromium-mobile-390\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-admin-example-admin-ux-优先级仅突出高优先级与异常值-chromium-mobile-390\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [chromium-mobile-390] › ..\..\tests\e2e\admin-example\admin-ux.spec.ts:247:1 › 抽屉表单控件占满分配宽度，双列行对齐 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('[data-testid="admin-order-card"]')
+    Expected: 5
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('[data-testid="admin-order-card"]') with timeout 5000ms
+      - waiting for locator('[data-testid="admin-order-card"]')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      23 | async function openApp(page: Page): Promise<void> {
+      24 |   await page.goto('/?theme=light')
+    > 25 |   await expect(recordItems(page)).toHaveCount(5)
+         |                                   ^
+      26 |   await expect(page.locator('.fit-loading--cover')).toHaveCount(0)
+      27 | }
+      28 |
+        at openApp (H:\MyCodeSpace\FitUI\.worktrees\n02\tests\e2e\admin-example\admin-ux.spec.ts:25:35)
+        at H:\MyCodeSpace\FitUI\.worktrees\n02\tests\e2e\admin-example\admin-ux.spec.ts:248:3
+
+    Error Context: ..\..\test-results\e2e-admin-example-admin-ux-抽屉表单控件占满分配宽度，双列行对齐-chromium-mobile-390\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-admin-example-admin-ux-抽屉表单控件占满分配宽度，双列行对齐-chromium-mobile-390\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-admin-example-admin-ux-抽屉表单控件占满分配宽度，双列行对齐-chromium-mobile-390\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [chromium-mobile-390] › ..\..\tests\e2e\admin-example\admin-ux.spec.ts:310:1 › 输入非法电话保存后焦点回到电话字段 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('[data-testid="admin-order-card"]')
+    Expected: 5
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('[data-testid="admin-order-card"]') with timeout 5000ms
+      - waiting for locator('[data-testid="admin-order-card"]')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      23 | async function openApp(page: Page): Promise<void> {
+      24 |   await page.goto('/?theme=light')
+    > 25 |   await expect(recordItems(page)).toHaveCount(5)
+         |                                   ^
+      26 |   await expect(page.locator('.fit-loading--cover')).toHaveCount(0)
+      27 | }
+      28 |
+        at openApp (H:\MyCodeSpace\FitUI\.worktrees\n02\tests\e2e\admin-example\admin-ux.spec.ts:25:35)
+        at H:\MyCodeSpace\FitUI\.worktrees\n02\tests\e2e\admin-example\admin-ux.spec.ts:311:3
+
+    Error Context: ..\..\test-results\e2e-admin-example-admin-ux-输入非法电话保存后焦点回到电话字段-chromium-mobile-390\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-admin-example-admin-ux-输入非法电话保存后焦点回到电话字段-chromium-mobile-390\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-admin-example-admin-ux-输入非法电话保存后焦点回到电话字段-chromium-mobile-390\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [chromium-mobile-390] › ..\..\tests\e2e\admin-example\admin-ux.spec.ts:320:1 › Esc 关闭抽屉后焦点回到原编辑按钮 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('[data-testid="admin-order-card"]')
+    Expected: 5
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('[data-testid="admin-order-card"]') with timeout 5000ms
+      - waiting for locator('[data-testid="admin-order-card"]')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      23 | async function openApp(page: Page): Promise<void> {
+      24 |   await page.goto('/?theme=light')
+    > 25 |   await expect(recordItems(page)).toHaveCount(5)
+         |                                   ^
+      26 |   await expect(page.locator('.fit-loading--cover')).toHaveCount(0)
+      27 | }
+      28 |
+        at openApp (H:\MyCodeSpace\FitUI\.worktrees\n02\tests\e2e\admin-example\admin-ux.spec.ts:25:35)
+        at H:\MyCodeSpace\FitUI\.worktrees\n02\tests\e2e\admin-example\admin-ux.spec.ts:321:3
+
+    Error Context: ..\..\test-results\e2e-admin-example-admin-ux-Esc-关闭抽屉后焦点回到原编辑按钮-chromium-mobile-390\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-admin-example-admin-ux-Esc-关闭抽屉后焦点回到原编辑按钮-chromium-mobile-390\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-admin-example-admin-ux-Esc-关闭抽屉后焦点回到原编辑按钮-chromium-mobile-390\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [chromium-mobile-390] › ..\..\tests\e2e\admin-example\admin-ux.spec.ts:328:1 › 移动端编辑抽屉单列布局 ────
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('[data-testid="admin-order-card"]')
+    Expected: 5
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('[data-testid="admin-order-card"]') with timeout 5000ms
+      - waiting for locator('[data-testid="admin-order-card"]')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      23 | async function openApp(page: Page): Promise<void> {
+      24 |   await page.goto('/?theme=light')
+    > 25 |   await expect(recordItems(page)).toHaveCount(5)
+         |                                   ^
+      26 |   await expect(page.locator('.fit-loading--cover')).toHaveCount(0)
+      27 | }
+      28 |
+        at openApp (H:\MyCodeSpace\FitUI\.worktrees\n02\tests\e2e\admin-example\admin-ux.spec.ts:25:35)
+        at H:\MyCodeSpace\FitUI\.worktrees\n02\tests\e2e\admin-example\admin-ux.spec.ts:329:3
+
+    Error Context: ..\..\test-results\e2e-admin-example-admin-ux-移动端编辑抽屉单列布局-chromium-mobile-390\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-admin-example-admin-ux-移动端编辑抽屉单列布局-chromium-mobile-390\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-admin-example-admin-ux-移动端编辑抽屉单列布局-chromium-mobile-390\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [chromium-mobile-390] › ..\..\tests\e2e\admin-example\admin-ux.spec.ts:348:1 › 保存期间禁止重复提交：保存中按钮禁用且只提交一次 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('[data-testid="admin-order-card"]')
+    Expected: 5
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('[data-testid="admin-order-card"]') with timeout 5000ms
+      - waiting for locator('[data-testid="admin-order-card"]')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      23 | async function openApp(page: Page): Promise<void> {
+      24 |   await page.goto('/?theme=light')
+    > 25 |   await expect(recordItems(page)).toHaveCount(5)
+         |                                   ^
+      26 |   await expect(page.locator('.fit-loading--cover')).toHaveCount(0)
+      27 | }
+      28 |
+        at openApp (H:\MyCodeSpace\FitUI\.worktrees\n02\tests\e2e\admin-example\admin-ux.spec.ts:25:35)
+        at H:\MyCodeSpace\FitUI\.worktrees\n02\tests\e2e\admin-example\admin-ux.spec.ts:349:3
+
+    Error Context: ..\..\test-results\e2e-admin-example-admin-ux-保存期间禁止重复提交：保存中按钮禁用且只提交一次-chromium-mobile-390\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-admin-example-admin-ux-保存期间禁止重复提交：保存中按钮禁用且只提交一次-chromium-mobile-390\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-admin-example-admin-ux-保存期间禁止重复提交：保存中按钮禁用且只提交一次-chromium-mobile-390\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10 failed
+    [chromium-mobile-390] › ..\..\tests\e2e\admin-example\admin-ux.spec.ts:34:1 › 列表视口内无横向滚动，首条记录金额与状态直接可见 
+    [chromium-mobile-390] › ..\..\tests\e2e\admin-example\admin-ux.spec.ts:121:1 › 移动端订单卡片：摘要字段、可展开详情、选择与批量入口保留 
+    [chromium-mobile-390] › ..\..\tests\e2e\admin-example\admin-ux.spec.ts:154:1 › 移动端筛选默认只展示关键词，其余可折叠展开 
+    [chromium-mobile-390] › ..\..\tests\e2e\admin-example\admin-ux.spec.ts:186:1 › 移动端保留排序：排序控件与桌面表头排序业务等价 
+    [chromium-mobile-390] › ..\..\tests\e2e\admin-example\admin-ux.spec.ts:220:1 › 优先级仅突出高优先级与异常值 ──
+    [chromium-mobile-390] › ..\..\tests\e2e\admin-example\admin-ux.spec.ts:247:1 › 抽屉表单控件占满分配宽度，双列行对齐 
+    [chromium-mobile-390] › ..\..\tests\e2e\admin-example\admin-ux.spec.ts:310:1 › 输入非法电话保存后焦点回到电话字段 
+    [chromium-mobile-390] › ..\..\tests\e2e\admin-example\admin-ux.spec.ts:320:1 › Esc 关闭抽屉后焦点回到原编辑按钮 
+    [chromium-mobile-390] › ..\..\tests\e2e\admin-example\admin-ux.spec.ts:328:1 › 移动端编辑抽屉单列布局 ─────
+    [chromium-mobile-390] › ..\..\tests\e2e\admin-example\admin-ux.spec.ts:348:1 › 保存期间禁止重复提交：保存中按钮禁用且只提交一次 
+undefined
+H:\MyCodeSpace\FitUI\.worktrees\n02\internal\testing:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command "playwright" not found

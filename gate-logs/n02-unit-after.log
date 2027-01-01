@@ -1,0 +1,74 @@
+
+ RUN  v4.1.12 H:/MyCodeSpace/FitUI/.worktrees/n02
+
+ ❯ |unit| tests/unit/admin-example/app-source.test.ts (10 tests | 1 failed) 17ms
+     ✓ workspace 包名、脚本与依赖仅使用现有 catalog 与 workspace fit-ui 2ms
+     ✓ 独立 tsconfig 严格模式（strict + noUncheckedIndexedAccess + skipLibCheck:false + 无 paths/extends） 1ms
+     ✓ Vite 配置使用 @vitejs/plugin-vue、strictPort 与 5148 默认端口 0ms
+     ✓ index.html 与 Vapor 入口：createVaporApp + 主题防闪烁脚本 0ms
+     ✓ 全部 .vue 使用 <script setup lang="ts" vapor> 且无 VDOM/实例逃逸写法 2ms
+     × 只导入公开包 API，禁止 @fit-internal / packages 源码 / 未公开子路径 6ms
+     ✓ 不发起真实网络请求（无 fetch / XHR / WebSocket / axios / sendBeacon） 3ms
+     ✓ 应用结构完整：入口、store、模拟 API、视图与抽屉组件 1ms
+     ✓ N02 移动摘要布局：订单卡片、可展开详情、排序控件与筛选折叠 0ms
+     ✓ N02 编辑抽屉：内容占满、错误聚焦、保存防重复与失败重试入口 0ms
+ ❯ |unit| tests/unit/admin-example/ux.test.ts (7 tests | 1 failed) 49ms
+     ✓ 高优先级突出为 danger 标签 1ms
+     ✓ 普通与低优先级以普通文本呈现，不突出 0ms
+     × 未知值为异常值，需突出并保留原始文本 5ms
+     ✓ 聚焦首个错误表单项内的 Input 内部输入框 33ms
+     ✓ 支持 Textarea 与 Select 内部输入框 3ms
+     ✓ 支持 Select 触发输入、InputNumber 与 DatePicker 触发按钮 4ms
+     ✓ 无错误表单项时返回 null 且不改变焦点 1ms
+ ✓ |unit| tests/unit/admin-example/store.test.ts (16 tests) 34ms
+ ✓ |unit| tests/unit/admin-example/mock-api.test.ts (15 tests) 810ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/unit/admin-example/app-source.test.ts > admin-example 源码约束 > 只导入公开包 API，禁止 @fit-internal / packages 源码 / 未公开子路径
+AssertionError: src/components/orders-view.vue: @geniusmanyxh/fit-ui/checkbox: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/unit/admin-example/app-source.test.ts:149:86
+    147|       for (const specifier of specifiers) {
+    148|         if (!specifier.startsWith('@geniusmanyxh/fit-ui')) continue
+    149|         expect(ALLOWED_FIT_UI_SUBPATHS.has(specifier), `${file.path}: …
+       |                                                                                      ^
+    150|       }
+    151|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |unit| tests/unit/admin-example/ux.test.ts > priorityDisplay：优先级展示模式 > 未知值为异常值，需突出并保留原始文本
+AssertionError: expected { mode: 'anomaly', label: '未知' } to deeply equal { mode: 'anomaly', label: '42' }
+
+- Expected
++ Received
+
+  {
+-   "label": "42",
++   "label": "未知",
+    "mode": "anomaly",
+  }
+
+ ❯ tests/unit/admin-example/ux.test.ts:20:33
+     18|   it('未知值为异常值，需突出并保留原始文本', () => {
+     19|     expect(priorityDisplay('urgent')).toEqual({ mode: 'anomaly', label…
+     20|     expect(priorityDisplay(42)).toEqual({ mode: 'anomaly', label: '42'…
+       |                                 ^
+     21|     expect(priorityDisplay(undefined)).toEqual({ mode: 'anomaly', labe…
+     22|     expect(priorityDisplay('')).toEqual({ mode: 'anomaly', label: '未知'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 2 passed (4)
+      Tests  2 failed | 46 passed (48)
+   Start at  08:15:33
+   Duration  2.50s (transform 441ms, setup 0ms, import 811ms, tests 910ms, environment 2.32s)
+
