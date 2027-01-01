@@ -3,12 +3,12 @@
 ## M1 RC.2 完成与 M2 启动（2027-01-01）
 
 - **M1 验收通过**：N01–N06 全部 ACCEPTED（合并序列 N01 `d089da5` → N03 `8e7541e` → N02 `d680d07` → N04 `1074590` → N05 `eb0398b` → 集成修复 `670c8c0`/`5dfd615` → release）；阶段验收 `docs/superpowers/reports/m1-rc2-acceptance.md`，门禁细节 `reports/N06-review.md`。
-- **本地候选**：`@geniusmanyxh/fit-ui` 2.0.0-rc.2（tarball 240 KB，sha256 `46a421eb…`，`gate-logs/n06-rc2-dist/` 未入库）；`@geniusmanyxh/fit-ai` 1.0.0-rc.1（无源码变更未推进，证据见 N06-review）。pre 模式（tag=rc）保持。
+- **本地候选**：`@geniusmanyxh/fit-ui` 2.0.0-rc.2（tarball 240 KB，sha256 `46a421eb…`，产物已移存 `.capy/artifacts/captain-fitui/rc2/`，仓库内留哈希清单 `gate-logs/n06-rc2-sha256.txt`）；`@geniusmanyxh/fit-ai` 1.0.0-rc.1（无源码变更未推进，证据见 N06-review）。pre 模式（tag=rc）保持。
 - **关键状态**：无障碍 521/0（2 项环境失败已由 N05 归零）；E2E 三引擎×四视口 4788/0；公开 API 冻结全程零差异；集成 worktree 干净。
 - **遗留（移交后续）**：①应用测试文件类型债 6 处（ai-workspace `__tests__`，根 typecheck 已排除该目录）；②真机软键盘验证（N02/N03）；③N04 观察项归 V05；④N02 `:deep()` 类名依赖归 V 阶段；⑤`fit-ai` rc.2 对齐推迟至 M8。
 - **下一步（M2）**：V01 设计样板先行（六个代表场景 × 明暗，Lead 评审冻结视觉规范）；冻结后才派 V02（密度体系）/V03–V05（全库精修，同目录禁止多智能体并行）/V06（图标）/V07（视觉验收）。A10（AI 消息操作）可与 M2 并行（独立文件范围）。
 - 端口：M1 批次沿用 ADR-013 端口组（Lead 5500–5508 / A 5510–5519 / B 5520–5529 / C 5530–5539）。
-- 任务分支与 worktree 保留（`.worktrees/n01–n05`），合并完成后待 Lead 统一清理（与 RC.1 先例一致，待负责人指示后执行）。
+- 清理（2027-01-01，负责人指示）：`--no-ff` 合并 `fit2/n00-integration` 入 `dev-vite8` → `2086b17`（树与验收 tip 一致，install + check:api-freeze 复跑通过）；删除 33 个已合并 `fit2/*` 本地分支（a01–a03、c01–c11、d01–d05、integration、p01–p03、q01–q04、r01、n00–n05）与 6 个 worktree（`.worktrees/integration`、`.worktrees/n01–n05`，`.worktrees/` 目录已移除）；保留 `dev-vite8`、`master`、`dev-fit-ui`；`.capy/` 加入 `.gitignore`（`3a16d8e`）。未推送远程、未打 tag、未发布。
 
 ## 下一阶段启动（2027-01-01，N00 工程准备）
 
