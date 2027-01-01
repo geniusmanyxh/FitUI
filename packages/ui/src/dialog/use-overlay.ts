@@ -76,7 +76,13 @@ export function useFocusTrap(getContainer: () => HTMLElement | null): {
     if (!container) return
     const focusable = Array.from(
       container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
-    ).filter((el) => !el.hasAttribute('disabled') && el.getAttribute('aria-hidden') !== 'true')
+    ).filter(
+      (el) =>
+        !el.hasAttribute('disabled') &&
+        el.getAttribute('aria-hidden') !== 'true' &&
+        // 隐藏域（如 FitSelect name 渲染的 input[type=hidden]）不可聚焦，不得进入圈定序列
+        !(el instanceof HTMLInputElement && el.type === 'hidden'),
+    )
     if (focusable.length === 0) {
       event.preventDefault()
       container.focus()
