@@ -1,0 +1,50 @@
+[WebServer] (node:16352) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:3060) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:24204) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:33920) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:26292) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:22816) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:16636) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:5348) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:40488) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] The `runner` config loader is deprecated and will be removed in Vite 9. Use `bundle` or `native` instead.
+[WebServer] (node:30044) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] docs 构建完成，用时 5.5s
+(node:29968) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+Running 19 tests using 1 worker
+
+(node:28340) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium-desktop-1440] › ..\..\tests\e2e\admin-example\admin-example.spec.ts:41:1 › 完整流程：筛选 → 编辑 → 校验 → 上传 → 保存 → 刷新 (6.3s)
+  ok  2 [chromium-desktop-1440] › ..\..\tests\e2e\admin-example\admin-example.spec.ts:117:1 › 服务端排序及取消排序 (1.8s)
+  ok  3 [chromium-desktop-1440] › ..\..\tests\e2e\admin-example\admin-example.spec.ts:136:1 › 分页、跨页勾选与批量操作 (4.6s)
+  ok  4 [chromium-desktop-1440] › ..\..\tests\e2e\admin-example\admin-example.spec.ts:184:1 › 空数据态与重置筛选恢复 (1.6s)
+  ok  5 [chromium-desktop-1440] › ..\..\tests\e2e\admin-example\admin-example.spec.ts:195:1 › 加载中状态与延迟模拟 (2.2s)
+  ok  6 [chromium-desktop-1440] › ..\..\tests\e2e\admin-example\admin-example.spec.ts:212:1 › 列表失败与重试 (999ms)
+  ok  7 [chromium-desktop-1440] › ..\..\tests\e2e\admin-example\admin-example.spec.ts:225:1 › 保存失败与重试 (1.5s)
+  ok  8 [chromium-desktop-1440] › ..\..\tests\e2e\admin-example\admin-example.spec.ts:243:1 › 请求乱序：迟到响应被丢弃 (1.7s)
+  ok  9 [chromium-desktop-1440] › ..\..\tests\e2e\admin-example\admin-example.spec.ts:259:1 › 亮暗主题切换与持久化 (958ms)
+  ok 10 [chromium-desktop-1440] › ..\..\tests\e2e\admin-example\admin-example.spec.ts:274:1 › 远程客户选择失败与重试 (2.2s)
+  ok 11 [chromium-desktop-1440] › ..\..\tests\e2e\admin-example\admin-example.spec.ts:288:1 › 远程客户搜索输入后立即选择，防抖结果不覆盖已选客户 (1.3s)
+  ok 12 [chromium-desktop-1440] › ..\..\tests\e2e\admin-example\admin-example.spec.ts:300:1 › 附件上传失败与表单校验 (1.5s)
+  ok 13 [chromium-desktop-1440] › ..\..\tests\e2e\admin-example\admin-example.spec.ts:321:1 › 当前视口无横向溢出且抽屉适配视口 (1.0s)
+  ok 14 [chromium-desktop-1440] › ..\..\tests\e2e\migration-example\migration-example.spec.ts:48:1 › 完整迁移流程：校验失败 → 修正保存 → 浅层更新表格 → 抽屉 → 确认移除 → 迁移对照 (3.0s)
+  ok 15 [chromium-desktop-1440] › ..\..\tests\e2e\migration-example\migration-example.spec.ts:185:1 › 模拟保存失败与重试：错误提示、一次性开关复位、成功覆盖错误态 (1.2s)
+  ok 16 [chromium-desktop-1440] › ..\..\tests\e2e\migration-example\migration-example.spec.ts:216:1 › 模拟移除失败与重试：弹窗内错误提示、成员保留、重试后移除 (2.1s)
+  ok 17 [chromium-desktop-1440] › ..\..\tests\e2e\migration-example\migration-example.spec.ts:255:1 › 亮暗主题切换与持久化，?theme 覆盖存储值 (1.0s)
+  ok 18 [chromium-desktop-1440] › ..\..\tests\e2e\migration-example\migration-example.spec.ts:286:1 › 当前视口无横向溢出，代码块/表格内部滚动，抽屉与弹窗适配视口 (622ms)
+  ok 19 [chromium-desktop-1440] › ..\..\tests\e2e\migration-example\migration-example.spec.ts:336:1 › 模拟延迟可切换并展示保存加载态 (1.4s)
+
+  19 passed (51.5s)
