@@ -148,3 +148,5 @@ playwright-report/
 blob-report/
 *.local
 .DS_Store
+# Capy 智能体工件目录（Captain 笔记与方案源文件等，不入库）
+.capy/
