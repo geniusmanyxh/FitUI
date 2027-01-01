@@ -1,0 +1,189 @@
+[WebServer] (node:40352) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:22572) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:36424) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:10472) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:41308) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:25484) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:41736) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:32352) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:12748) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] The `runner` config loader is deprecated and will be removed in Vite 9. Use `bundle` or `native` instead.
+[WebServer] (node:34996) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] docs 构建完成，用时 6.4s
+(node:24636) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+Running 10 tests using 1 worker
+
+(node:9900) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium-desktop-1440] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:874:3 › 移动端冷启动（390×844，不主动滚动） › 冷启动首屏：输入区与发送按钮完整可见、会话列表不占首屏、历史可滚动、无横向溢出 (811ms)
+  x   2 [chromium-desktop-1440] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:941:3 › 移动端抽屉交互（390×844） › 会话抽屉：切换与新建会话、选择后自动关闭、关闭后焦点恢复触发元素 (30.1s)
+(node:25852) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  3 [chromium-desktop-1440] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:979:3 › 移动端抽屉交互（390×844） › 低频操作收入「更多」菜单：清空与删除会话仍可经确认弹窗完成 (1.4s)
+  x   4 [chromium-desktop-1440] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:1002:3 › 移动端抽屉交互（390×844） › 检查器抽屉：开合交互与焦点恢复，聊天区高度不被压缩 (664ms)
+(node:30348) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  5 [chromium-desktop-1440] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:1026:3 › 检查器可收起（768–1199 两栏） › 900px：会话列常驻两栏、检查器抽屉可开合 (643ms)
+(node:13940) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  6 [chromium-mobile-390] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:874:3 › 移动端冷启动（390×844，不主动滚动） › 冷启动首屏：输入区与发送按钮完整可见、会话列表不占首屏、历史可滚动、无横向溢出 (534ms)
+  x   7 [chromium-mobile-390] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:941:3 › 移动端抽屉交互（390×844） › 会话抽屉：切换与新建会话、选择后自动关闭、关闭后焦点恢复触发元素 (30.2s)
+(node:26264) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  8 [chromium-mobile-390] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:979:3 › 移动端抽屉交互（390×844） › 低频操作收入「更多」菜单：清空与删除会话仍可经确认弹窗完成 (1.4s)
+  x   9 [chromium-mobile-390] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:1002:3 › 移动端抽屉交互（390×844） › 检查器抽屉：开合交互与焦点恢复，聊天区高度不被压缩 (734ms)
+(node:31524) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 10 [chromium-mobile-390] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:1026:3 › 检查器可收起（768–1199 两栏） › 900px：会话列常驻两栏、检查器抽屉可开合 (784ms)
+
+
+  1) [chromium-desktop-1440] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:941:3 › 移动端抽屉交互（390×844） › 会话抽屉：切换与新建会话、选择后自动关闭、关闭后焦点恢复触发元素 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Browser logs:
+
+    <launching> C:\Users\16245\AppData\Local\ms-playwright\chromium_headless_shell-1260\chrome-headless-shell-win64\chrome-headless-shell.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,SuppressFullscreenFromUnfocusedView,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --optimization-guide-performance-class=8 --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=C:\Users\16245\AppData\Local\Temp\playwright_chromiumdev_profile-IhUhb6 --remote-debugging-pipe --no-startup-window
+    <launched> pid=6644
+    [pid=6644][err] [0101/080741.942:INFO:CONSOLE:934] "[vite] connecting...", source: http://localhost:5535/@vite/client (934)
+    [pid=6644][err] [0101/080741.969:INFO:CONSOLE:1047] "[vite] connected.", source: http://localhost:5535/@vite/client (1047)
+    [pid=6644][err] [0101/080742.673:INFO:CONSOLE:934] "[vite] connecting...", source: http://localhost:5535/@vite/client (934)
+    [pid=6644][err] [0101/080742.711:INFO:CONSOLE:1047] "[vite] connected.", source: http://localhost:5535/@vite/client (1047)
+    [pid=6644] <gracefully close start>
+    Call log:
+      - waiting for locator('[data-testid="aiw-layout-mask"]')
+        - locator resolved to <div class="aiw-layout__mask" data-testid="aiw-layout-mask"></div>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div class="fit-ai-conversations__body">…</div> from <div tabindex="-1" role="dialog" aria-modal="true" aria-label="会话列表" data-testid="aiw-sidebar" class="aiw-layout__sidebar">…</div> subtree intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div class="fit-ai-conversations__body">…</div> from <div tabindex="-1" role="dialog" aria-modal="true" aria-label="会话列表" data-testid="aiw-sidebar" class="aiw-layout__sidebar">…</div> subtree intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        55 × waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <div class="fit-ai-conversations__body">…</div> from <div tabindex="-1" role="dialog" aria-modal="true" aria-label="会话列表" data-testid="aiw-sidebar" class="aiw-layout__sidebar">…</div> subtree intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+
+
+      965 |     await sessionsTrigger.click()
+      966 |     await expect(sidebar).toBeVisible()
+    > 967 |     await page.locator('[data-testid="aiw-layout-mask"]').click()
+          |                                                           ^
+      968 |     await expect(sidebar).toBeHidden()
+      969 |     await expect(sessionsTrigger).toBeFocused()
+      970 |
+        at H:\MyCodeSpace\FitUI\.worktrees\n03\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:967:59
+
+    Error Context: ..\..\test-results\e2e-ai-workspace-example-a-b045b-切换与新建会话、选择后自动关闭、关闭后焦点恢复触发元素-chromium-desktop-1440\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-ai-workspace-example-a-b045b-切换与新建会话、选择后自动关闭、关闭后焦点恢复触发元素-chromium-desktop-1440\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-ai-workspace-example-a-b045b-切换与新建会话、选择后自动关闭、关闭后焦点恢复触发元素-chromium-desktop-1440\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium-desktop-1440] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:1002:3 › 移动端抽屉交互（390×844） › 检查器抽屉：开合交互与焦点恢复，聊天区高度不被压缩 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Matcher error: received value must be a number or bigint
+
+    Received has value: undefined
+
+      1013 |     const composerBox = await page.locator('[data-testid="aiw-composer"]').boundingBox()
+      1014 |     expect(composerBox).not.toBeNull()
+    > 1015 |     expect(composerBox!.bottom).toBeLessThanOrEqual(844.5)
+           |                                 ^
+      1016 |
+      1017 |     await page.keyboard.press('Escape')
+      1018 |     await expect(inspector).toBeHidden()
+        at H:\MyCodeSpace\FitUI\.worktrees\n03\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:1015:33
+
+    Error Context: ..\..\test-results\e2e-ai-workspace-example-a-36ac2-）-检查器抽屉：开合交互与焦点恢复，聊天区高度不被压缩-chromium-desktop-1440\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-ai-workspace-example-a-36ac2-）-检查器抽屉：开合交互与焦点恢复，聊天区高度不被压缩-chromium-desktop-1440\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-ai-workspace-example-a-36ac2-）-检查器抽屉：开合交互与焦点恢复，聊天区高度不被压缩-chromium-desktop-1440\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium-mobile-390] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:941:3 › 移动端抽屉交互（390×844） › 会话抽屉：切换与新建会话、选择后自动关闭、关闭后焦点恢复触发元素 
+
+    Test timeout of 30000ms exceeded.
+
+    Error Context: ..\..\test-results\e2e-ai-workspace-example-a-b045b-切换与新建会话、选择后自动关闭、关闭后焦点恢复触发元素-chromium-mobile-390\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-ai-workspace-example-a-b045b-切换与新建会话、选择后自动关闭、关闭后焦点恢复触发元素-chromium-mobile-390\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-ai-workspace-example-a-b045b-切换与新建会话、选择后自动关闭、关闭后焦点恢复触发元素-chromium-mobile-390\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [chromium-mobile-390] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:1002:3 › 移动端抽屉交互（390×844） › 检查器抽屉：开合交互与焦点恢复，聊天区高度不被压缩 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Matcher error: received value must be a number or bigint
+
+    Received has value: undefined
+
+      1013 |     // 检查器开启时聊天主列仍保持视口内高度，输入区仍完整可见
+      1014 |     const composerBox = await page.locator('[data-testid="aiw-composer"]').boundingBox()
+    > 1015 |     expect(composerBox).not.toBeNull()
+           |                                 ^
+      1016 |     expect(composerBox!.bottom).toBeLessThanOrEqual(844.5)
+      1017 |
+      1018 |     await page.keyboard.press('Escape')
+        at H:\MyCodeSpace\FitUI\.worktrees\n03\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:1015:33
+
+    Error Context: ..\..\test-results\e2e-ai-workspace-example-a-36ac2-）-检查器抽屉：开合交互与焦点恢复，聊天区高度不被压缩-chromium-mobile-390\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-ai-workspace-example-a-36ac2-）-检查器抽屉：开合交互与焦点恢复，聊天区高度不被压缩-chromium-mobile-390\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-ai-workspace-example-a-36ac2-）-检查器抽屉：开合交互与焦点恢复，聊天区高度不被压缩-chromium-mobile-390\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4 failed
+    [chromium-desktop-1440] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:941:3 › 移动端抽屉交互（390×844） › 会话抽屉：切换与新建会话、选择后自动关闭、关闭后焦点恢复触发元素 
+    [chromium-desktop-1440] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:1002:3 › 移动端抽屉交互（390×844） › 检查器抽屉：开合交互与焦点恢复，聊天区高度不被压缩 
+    [chromium-mobile-390] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:941:3 › 移动端抽屉交互（390×844） › 会话抽屉：切换与新建会话、选择后自动关闭、关闭后焦点恢复触发元素 
+    [chromium-mobile-390] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:1002:3 › 移动端抽屉交互（390×844） › 检查器抽屉：开合交互与焦点恢复，聊天区高度不被压缩 
+  6 passed (1.5m)
+undefined
+H:\MyCodeSpace\FitUI\.worktrees\n03\internal\testing:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command "playwright" not found

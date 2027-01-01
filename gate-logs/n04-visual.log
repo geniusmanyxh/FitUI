@@ -1,0 +1,73 @@
+[WebServer] (node:30260) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:21100) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:2712) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:38712) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:44716) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:38092) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:31400) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:34300) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:42128) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] The `runner` config loader is deprecated and will be removed in Vite 9. Use `bundle` or `native` instead.
+[WebServer] (node:46288) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] 未选中 e2e 项目，跳过 docs 构建
+
+Running 44 tests using 1 worker
+
+(node:29784) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [visual-chromium] › ..\..\tests\visual\components\b01.spec.ts:11:1 › B01 状态示例亮色基准 (586ms)
+  ok  2 [visual-chromium] › ..\..\tests\visual\components\b01.spec.ts:21:1 › B01 状态示例暗色基准 (484ms)
+  ok  3 [visual-chromium] › ..\..\tests\visual\components\b01.spec.ts:31:1 › B01 日历浮层亮色基准 (494ms)
+  ok  4 [visual-chromium] › ..\..\tests\visual\components\b01.spec.ts:42:1 › B01 日历浮层暗色基准 (468ms)
+  ok  5 [visual-chromium] › ..\..\tests\visual\components\b03.spec.ts:11:1 › B03 状态示例亮色基准 (529ms)
+  ok  6 [visual-chromium] › ..\..\tests\visual\components\b03.spec.ts:21:1 › B03 状态示例暗色基准 (532ms)
+  ok  7 [visual-chromium] › ..\..\tests\visual\components\b03.spec.ts:31:1 › B03 三列浮层亮色基准 (499ms)
+  ok  8 [visual-chromium] › ..\..\tests\visual\components\b03.spec.ts:42:1 › B03 三列浮层暗色基准 (489ms)
+  ok  9 [visual-chromium] › ..\..\tests\visual\components\c05.spec.ts:12:1 › C05 画廊亮色基准 (1.3s)
+  ok 10 [visual-chromium] › ..\..\tests\visual\components\c05.spec.ts:22:1 › C05 画廊暗色基准 (1.3s)
+  ok 11 [visual-chromium] › ..\..\tests\visual\components\c06.spec.ts:12:1 › C06 画廊亮色基准 (1.1s)
+  ok 12 [visual-chromium] › ..\..\tests\visual\components\c06.spec.ts:22:1 › C06 画廊暗色基准 (1.2s)
+  ok 13 [visual-chromium] › ..\..\tests\visual\components\c07.spec.ts:12:1 › C07 画廊亮色基准 (1.2s)
+  ok 14 [visual-chromium] › ..\..\tests\visual\components\c07.spec.ts:22:1 › C07 画廊暗色基准 (1.1s)
+  ok 15 [visual-chromium] › ..\..\tests\visual\components\c11.spec.ts:13:1 › C11 画廊亮色基准 (1.1s)
+  ok 16 [visual-chromium] › ..\..\tests\visual\components\c11.spec.ts:28:1 › C11 画廊暗色基准 (1.1s)
+  ok 17 [visual-chromium] › ..\..\tests\visual\components\c13.spec.ts:23:5 › C13 nested light 基准 (441ms)
+  ok 18 [visual-chromium] › ..\..\tests\visual\components\c13.spec.ts:23:5 › C13 array light 基准 (408ms)
+  ok 19 [visual-chromium] › ..\..\tests\visual\components\c13.spec.ts:23:5 › C13 dynamic-rules light 基准 (430ms)
+  ok 20 [visual-chromium] › ..\..\tests\visual\components\c13.spec.ts:23:5 › C13 dependencies light 基准 (434ms)
+  ok 21 [visual-chromium] › ..\..\tests\visual\components\c13.spec.ts:23:5 › C13 async-race light 基准 (428ms)
+  ok 22 [visual-chromium] › ..\..\tests\visual\components\c13.spec.ts:23:5 › C13 dialog-form light 基准 (440ms)
+  ok 23 [visual-chromium] › ..\..\tests\visual\components\c13.spec.ts:23:5 › C13 drawer-form light 基准 (420ms)
+  ok 24 [visual-chromium] › ..\..\tests\visual\components\c13.spec.ts:23:5 › C13 readonly light 基准 (457ms)
+  ok 25 [visual-chromium] › ..\..\tests\visual\components\c13.spec.ts:23:5 › C13 nested dark 基准 (425ms)
+  ok 26 [visual-chromium] › ..\..\tests\visual\components\c13.spec.ts:23:5 › C13 array dark 基准 (414ms)
+  ok 27 [visual-chromium] › ..\..\tests\visual\components\c13.spec.ts:23:5 › C13 dynamic-rules dark 基准 (415ms)
+  ok 28 [visual-chromium] › ..\..\tests\visual\components\c13.spec.ts:23:5 › C13 dependencies dark 基准 (411ms)
+  ok 29 [visual-chromium] › ..\..\tests\visual\components\c13.spec.ts:23:5 › C13 async-race dark 基准 (413ms)
+  ok 30 [visual-chromium] › ..\..\tests\visual\components\c13.spec.ts:23:5 › C13 dialog-form dark 基准 (414ms)
+  ok 31 [visual-chromium] › ..\..\tests\visual\components\c13.spec.ts:23:5 › C13 drawer-form dark 基准 (449ms)
+  ok 32 [visual-chromium] › ..\..\tests\visual\components\c13.spec.ts:23:5 › C13 readonly dark 基准 (491ms)
+  ok 33 [visual-chromium] › ..\..\tests\visual\components\c14.spec.ts:20:5 › C14 remote light 基准 (419ms)
+  ok 34 [visual-chromium] › ..\..\tests\visual\components\c14.spec.ts:20:5 › C14 readonly light 基准 (405ms)
+  ok 35 [visual-chromium] › ..\..\tests\visual\components\c14.spec.ts:20:5 › C14 virtual light 基准 (414ms)
+  ok 36 [visual-chromium] › ..\..\tests\visual\components\c14.spec.ts:20:5 › C14 custom light 基准 (434ms)
+  ok 37 [visual-chromium] › ..\..\tests\visual\components\c14.spec.ts:20:5 › C14 tags light 基准 (396ms)
+  ok 38 [visual-chromium] › ..\..\tests\visual\components\c14.spec.ts:20:5 › C14 remote dark 基准 (396ms)
+  ok 39 [visual-chromium] › ..\..\tests\visual\components\c14.spec.ts:20:5 › C14 readonly dark 基准 (407ms)
+  ok 40 [visual-chromium] › ..\..\tests\visual\components\c14.spec.ts:20:5 › C14 virtual dark 基准 (410ms)
+  ok 41 [visual-chromium] › ..\..\tests\visual\components\c14.spec.ts:20:5 › C14 custom dark 基准 (414ms)
+  ok 42 [visual-chromium] › ..\..\tests\visual\components\c14.spec.ts:20:5 › C14 tags dark 基准 (415ms)
+  ok 43 [visual-chromium] › ..\..\tests\visual\components\gallery.spec.ts:12:1 › 画廊亮色基准 (1.7s)
+  ok 44 [visual-chromium] › ..\..\tests\visual\components\gallery.spec.ts:19:1 › 画廊暗色基准 (2.9s)
+
+  44 passed (38.7s)

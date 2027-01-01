@@ -22,6 +22,9 @@ const aiWorkspaceURL = `http://localhost:${aiWorkspacePort}`
 // 1.x → 2.0 迁移参考应用（R05）；migration-example 侧 spec 用 test.use({ baseURL: migrationURL }) 覆盖。
 const migrationPort = Number(process.env.FIT_MIGRATION_TEST_PORT ?? 5153)
 const migrationURL = `http://localhost:${migrationPort}`
+// AI 本地 HTTP 模拟服务端口（M5 A13）；N00 仅落地变量与默认值，完整消费接线随 A13 实现。
+const aiMockPort = Number(process.env.FIT_AI_MOCK_PORT ?? 5508)
+export { aiMockPort }
 
 /** 任务卡约定的四档视口。 */
 const viewports = [

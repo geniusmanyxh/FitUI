@@ -1,0 +1,42 @@
+[WebServer] (node:42720) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:32852) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:39608) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:36056) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:29068) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:32832) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:25320) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:30440) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:13188) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] The `runner` config loader is deprecated and will be removed in Vite 9. Use `bundle` or `native` instead.
+[WebServer] (node:31312) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] docs 构建完成，用时 6.3s
+(node:3980) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+Running 10 tests using 1 worker
+
+(node:17600) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:17600) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+  ok  1 [chromium-desktop-1440] › ..\..\tests\e2e\docs\docs.spec.ts:113:1 › 布局尺寸：顶栏 64 / 侧栏 248 / 大纲 200 / 正文 ≤960 (482ms)
+  ok  2 [chromium-desktop-1440] › ..\..\tests\e2e\docs\docs.spec.ts:132:1 › 响应式：<1280 隐藏大纲，<960 侧栏变抽屉，390 无横向溢出 (907ms)
+  ok  3 [chromium-desktop-1440] › ..\..\tests\e2e\docs\docs.spec.ts:154:1 › 导航隔离：基础侧栏无 AI 项，AI 侧栏无基础项 (636ms)
+  ok  4 [chromium-desktop-1440] › ..\..\tests\e2e\docs\docs.spec.ts:175:1 › 分区搜索：基础分区搜不到 AI 独有内容，AI 分区可以 (1.4s)
+  ok  5 [chromium-desktop-1440] › ..\..\tests\e2e\docs\docs.spec.ts:191:1 › DemoFrame：ready 定高、resize 跟随、源码与独立打开 (676ms)
+  ok  6 [chromium-desktop-1440] › ..\..\tests\e2e\docs\docs.spec.ts:222:1 › DemoPanel：属性命令与重置命令按协议下发 (520ms)
+  ok  7 [chromium-desktop-1440] › ..\..\tests\e2e\docs\docs.spec.ts:239:1 › 主题联动：站点切换暗色同步 data-fit-theme 与 iframe 命令 (510ms)
+  ok  8 [chromium-desktop-1440] › ..\..\tests\e2e\docs\docs.spec.ts:264:1 › DemoFrame：demo:error 进入错误态并可重试恢复 (492ms)
+  ok  9 [chromium-desktop-1440] › ..\..\tests\e2e\docs\docs.spec.ts:282:1 › DemoFrame：clipboard 拒绝时复制按钮短暂显示「复制失败」 (2.4s)
+  ok 10 [chromium-desktop-1440] › ..\..\tests\e2e\docs\docs.spec.ts:302:1 › DemoFrame：无 ready 超时进入错误态（__FIT_DEMO_BASE__ 注入） (10.7s)
+
+  10 passed (35.2s)

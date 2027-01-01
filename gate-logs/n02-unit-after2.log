@@ -1,0 +1,13 @@
+
+ RUN  v4.1.12 H:/MyCodeSpace/FitUI/.worktrees/n02
+
+ ✓ |unit| tests/unit/admin-example/app-source.test.ts (10 tests) 17ms
+ ✓ |unit| tests/unit/admin-example/ux.test.ts (7 tests) 57ms
+ ✓ |unit| tests/unit/admin-example/store.test.ts (16 tests) 32ms
+ ✓ |unit| tests/unit/admin-example/mock-api.test.ts (15 tests) 847ms
+
+ Test Files  4 passed (4)
+      Tests  48 passed (48)
+   Start at  08:15:52
+   Duration  2.70s (transform 417ms, setup 0ms, import 724ms, tests 952ms, environment 2.62s)
+

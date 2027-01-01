@@ -164,6 +164,7 @@ function handleCompositionEnd(event: CompositionEvent) {
 }
 
 function clear() {
+  if (disabled.value || readonly.value) return
   emit('update:modelValue', '')
   emit('input', '')
   emit('change', '')
@@ -189,7 +190,7 @@ defineExpose({
   blur: () => inputRef.value?.blur(),
   /** 全选输入内容。 */
   select: () => inputRef.value?.select(),
-  /** 清空值并发出 input/change/clear 事件。 */
+  /** 清空值并发出 input/change/clear 事件（禁用/只读时忽略）。 */
   clear,
 })
 </script>

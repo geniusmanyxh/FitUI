@@ -53,9 +53,10 @@ const disabled = computed(() => disabledProp ?? formItem?.disabled.value ?? fals
 const readonly = computed(() => readonlyProp ?? formItem?.readonly.value ?? false)
 const status = computed(() => statusProp ?? formItem?.status.value)
 
-// 模块级计数器生成稳定 id（禁实例 UID）
-const inputId = id ?? `fit-textarea-${++textareaSeed}`
-const countId = `${inputId}-count`
+// 模块级计数器生成稳定 id（禁实例 UID）；显式 id 响应式优先（与 Input O-2 一致）
+const textareaFallbackId = `fit-textarea-${++textareaSeed}`
+const inputId = computed(() => id ?? textareaFallbackId)
+const countId = computed(() => `${inputId.value}-count`)
 
 const textareaRef = useTemplateRef<HTMLTextAreaElement>('textarea')
 const isComposing = ref(false)
@@ -86,7 +87,7 @@ const rootClass = computed(() => [
 
 const describedByValue = computed(
   () =>
-    [describedBy, showCount.value ? countId : undefined, formItem?.describedBy.value]
+    [describedBy, showCount.value ? countId.value : undefined, formItem?.describedBy.value]
       .filter(Boolean)
       .join(' ') || undefined,
 )

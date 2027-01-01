@@ -8,7 +8,7 @@ import { expect, test } from '../../../internal/testing/src/playwright/index'
 // 预览端口 5379 为 R01 自选（任务卡未分配 docs preview 端口，避开 AGENTS.md 全部已分配端口）。
 
 const repoRoot = fileURLToPath(new URL('../../..', import.meta.url))
-const DOCS_PORT = 5379
+const DOCS_PORT = Number(process.env.FIT_DOCS_PREVIEW_PORT ?? 5379)
 const DOCS_URL = `http://localhost:${DOCS_PORT}`
 const MIGRATION_PATH = '/guide/migration.html'
 const CHANGELOG_PATH = '/changelog/'

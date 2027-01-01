@@ -1429,10 +1429,17 @@ defineExpose({
               :style="{ height: `${bottomSpacerHeight}px` }"
             ></td>
           </tr>
-          <tr v-if="displayData.length === 0" class="fit-table__empty-row">
+          <tr v-if="displayData.length === 0 && !loading" class="fit-table__empty-row">
             <td class="fit-table__empty" :colspan="visibleCols.length">
               <slot name="empty"><FitEmpty :description="resolvedEmptyText" /></slot>
             </td>
+          </tr>
+          <tr
+            v-else-if="displayData.length === 0 && loading"
+            aria-hidden="true"
+            class="fit-table__loading-row"
+          >
+            <td class="fit-table__loading-cell" :colspan="visibleCols.length"></td>
           </tr>
         </tbody>
         <tfoot v-if="showSummary && displayData.length > 0" class="fit-table__foot">

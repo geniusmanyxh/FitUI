@@ -282,6 +282,12 @@
   padding: var(--fit-space-24) var(--fit-space-16);
   text-align: center;
 }
+/* 加载占位行：loading + 空数据时仅承载加载指示器高度，不含空态内容 */
+.fit-table__loading-row > .fit-table__loading-cell {
+  height: calc(var(--fit-space-24) * 4);
+  padding: 0;
+  border: 0;
+}
 .fit-table__summary-row > .fit-table__cell {
   background: var(--fit-color-bg-page);
   font-weight: var(--fit-font-weight-semibold);

@@ -151,6 +151,44 @@ Beta.3 串行顺序：A04 → A05 → A06 → A07 → A08 → A09（设备 worke
 端口分配：A04 5158/5450/5460（docs 5399）、A05 5159/5451/5461（5400）、A06 5160/5452/5462（5401）、A07 5161/5453/5463（5402）、A08 5162/5454/5464（5403）、A09 5163/5455/5465（5404）。
 Beta.3 阶段验收通过：`reports/beta3-acceptance.md`（2026-12-31，验收 tip `24d5464`；A04–A09 全部 ACCEPTED；AI 组件 6→14、公开示例 148→174、视觉套件 166）。`fit2/beta3-integration` 已合并入 `fit2/rc-integration`（本地，合并 `07cafd0`、顺序断言修正 `b6e3887`、基线刷新 `d73bbc1`），Lead 已刷新 API 冻结基线，RC.1 继续 R03–R05、R07–R09。
 
+## 下一阶段：FitUI 2.0 全面优化升级与多智能体协同（N00 起，2027-01-01）
+
+> 契约与依据：方案 `docs/superpowers/plans/fitui-2.0-next-stage-upgrade-plan.md`（N00 已归档）；
+> 阶段决策 ADR-013～ADR-018（`docs/superpowers/decisions/`）。
+> 状态机沿用 BACKLOG → READY → IN_PROGRESS → READY_FOR_REVIEW → 双轮评审 → ACCEPTED；阻塞记 BLOCKED。
+> 任务卡详情：本目录 `N01.md`–`N05.md`（N06 为 Lead 集成验收，不设卡）。分支前缀 `fit2/`。
+
+### N00 集成初始化（Lead）
+
+| ID  | 标题 | 分支 | Worktree | 依赖 | 阶段 | 状态 |
+| --- | --- | --- | --- | --- | --- | --- |
+| N00 | Lead 初始化与契约冻结（基准核对/方案归档/门禁复跑/端口接线/ADR-013..018/API 审批清单/任务卡） | fit2/n00-integration | .worktrees/integration | — | M0 | READY_FOR_REVIEW |
+
+### N01–N06（M1：RC.2 质量提升，公开 API 冻结）
+
+| ID  | 标题 | 分支 | Worktree | 依赖 | 阶段 | 状态 |
+| --- | --- | --- | --- | --- | --- | --- |
+| N01 | 表格加载状态契约修复 | fit2/n01-table-loading | .worktrees/n01 | N00 | M1 | ACCEPTED（合并 d089da5） |
+| N02 | 订单管理应用体验与移动端修复 | fit2/n02-admin-ux | .worktrees/n02 | N00 | M1 | ACCEPTED（合并 d680d07） |
+| N03 | AI 工作台首屏与移动交互修复 | fit2/n03-ai-mobile | .worktrees/n03 | N00 | M1 | ACCEPTED（合并 8e7541e） |
+| N04 | 表单与弹层一致性专项 | fit2/n04-form-overlay | .worktrees/n04 | N00 | M1 | ACCEPTED（合并 1074590） |
+| N05 | 测试稳定性与发布文档修复 | fit2/n05-stability-docs | .worktrees/n05 | N00 | M1 | ACCEPTED（合并 eb0398b） |
+| N06 | RC.2 集成验收（Lead） | fit2/n00-integration | .worktrees/integration | N01–N05 | M1 | ACCEPTED（2.0.0-rc.2 形成，见 m1-rc2-acceptance.md） |
+
+派发顺序（方案第十三章，每批 ≤3）：01 批 N01｜N02｜N03 并行（Agent A/B/C）；02 批 N04｜N05（A/B）+ 评审（C）；03 批 N06 Lead 验收。基准与端口见 ADR-013；任务卡 `base` 字段在派发时由 Lead 填实际集成 SHA。
+
+### M2–M8 里程碑任务（BACKLOG，派发时由 Lead 建卡）
+
+| 里程碑 | 任务编号 | 状态 |
+| --- | --- | --- |
+| M2 Design 2.1 视觉 | V01–V07 | BACKLOG |
+| M3 企业基础组件 | B07–B12 | BACKLOG |
+| M4 高级表格与表单 | T01–T08 | BACKLOG |
+| M5 AI 工作台 | A10–A16 | BACKLOG |
+| M6 业务场景与文档 | NX-P01–NX-P04、DX01、DX02 | BACKLOG |
+| M7 兼容性与质量 | Q10–Q15 | BACKLOG |
+| M8 正式候选交付 | S01–S03 | BACKLOG |
+
 ## 交付报告归档
 
 `docs/superpowers/reports/<ID>-report.md`（开发智能体在自己 worktree 提交，随合并进入集成分支）；

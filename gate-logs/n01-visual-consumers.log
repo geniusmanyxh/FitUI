@@ -1,0 +1,37 @@
+[WebServer] (node:22188) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:43072) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:41976) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:29156) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:23112) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:12840) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:23756) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:28456) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:35740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] The `runner` config loader is deprecated and will be removed in Vite 9. Use `bundle` or `native` instead.
+[WebServer] (node:13396) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] 未选中 e2e 项目，跳过 docs 构建
+
+Running 6 tests using 1 worker
+
+(node:39640) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [visual-chromium] › ..\..\tests\visual\admin-example\admin-example.spec.ts:25:1 › admin-example 亮色基准 (794ms)
+  ok 2 [visual-chromium] › ..\..\tests\visual\admin-example\admin-example.spec.ts:31:1 › admin-example 暗色基准 (644ms)
+admin-example 明暗基准差异像素数: 1296000
+  ok 3 [visual-chromium] › ..\..\tests\visual\admin-example\admin-example.spec.ts:37:1 › admin-example 明暗基准确为不同渲染结果（差异像素数 > 0） (101ms)
+  ok 4 [visual-chromium] › ..\..\tests\visual\migration-example\migration-example.spec.ts:26:1 › migration-example 亮色基准 (460ms)
+  ok 5 [visual-chromium] › ..\..\tests\visual\migration-example\migration-example.spec.ts:32:1 › migration-example 暗色基准 (444ms)
+migration-example 明暗基准差异像素数: 1296000
+  ok 6 [visual-chromium] › ..\..\tests\visual\migration-example\migration-example.spec.ts:38:1 › migration-example 明暗基准确为不同渲染结果（差异像素数 > 0） (102ms)
+
+  6 passed (9.5s)

@@ -1,0 +1,4 @@
+
+> fitui@ typecheck H:\MyCodeSpace\FitUI\.worktrees\integration
+> vue-tsc --noEmit -p tsconfig.json
+

@@ -1,0 +1,50 @@
+
+ RUN  v4.1.12 H:/MyCodeSpace/FitUI/.worktrees/n01
+
+ ❯ |unit| packages/ui/src/table/__tests__/table-loading-state.test.ts (13 tests | 2 failed) 142ms
+     ✓ 契约① loading=true + 空 data：仅显示加载状态，无空态行/文案/插槽内容 38ms
+     ✓ 契约② loading=true + 非空 data：显示刷新状态，保留行内容与选中状态 15ms
+     ✓ 契约③ loading=false + 空 data：显示默认空态（FitEmpty + 字典文案） 14ms
+     ✓ 契约③ 变体 loading=false + 空 data：empty 插槽完全自定义（含重置按钮） 9ms
+     ✓ 契约④ loading=false + 非空 data：正常渲染数据行 10ms
+     ✓ 首屏加载（空数据）结束后：零条记录恢复显示 empty 插槽 15ms
+     ✓ 空态展示中重新发起请求：空态（含重置按钮）退场，回到仅加载状态 5ms
+     ✓ 已有数据刷新期间保持行内容与选中状态；同主键刷新不发 selection-change 9ms
+     ✓ loading 反复切换不产生任何事件（重复事件防护） 9ms
+     ✓ aria-busy 语义保留：加载态标注、非加载态移除（空数据场景） 5ms
+     × 加载占位行：loading + 空数据时渲染无内容占位行承载加载指示器高度 6ms
+     ✓ 加载占位行：loading + 非空数据时不渲染占位行 3ms
+     × 加载占位行：加载结束后零条数据移除占位行并恢复空态 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-loading-state.test.ts > FitTable 加载状态迁移（N01 必测行为） > 加载占位行：loading + 空数据时渲染无内容占位行承载加载指示器高度
+AssertionError: expected null not to be null
+ ❯ packages/ui/src/table/__tests__/table-loading-state.test.ts:192:21
+    190|     })
+    191|     const row = h.container.querySelector('.fit-table__loading-row')
+    192|     expect(row).not.toBeNull()
+       |                     ^
+    193|     // 占位行对辅助技术不可见，且不含任何空态文案
+    194|     expect(row?.getAttribute('aria-hidden')).toBe('true')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-loading-state.test.ts > FitTable 加载状态迁移（N01 必测行为） > 加载占位行：加载结束后零条数据移除占位行并恢复空态
+AssertionError: expected null not to be null
+ ❯ packages/ui/src/table/__tests__/table-loading-state.test.ts:210:70
+    208|   it('加载占位行：加载结束后零条数据移除占位行并恢复空态', async () => {
+    209|     const h = mountVapor(FitTable, { props: { data: [], columns, rowKe…
+    210|     expect(h.container.querySelector('.fit-table__loading-row')).not.t…
+       |                                                                      ^
+    211|     await h.setProps({ loading: false })
+    212|     expect(h.container.querySelector('.fit-table__loading-row')).toBeN…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 11 passed (13)
+   Start at  08:11:55
+   Duration  2.56s (transform 935ms, setup 0ms, import 1.48s, tests 142ms, environment 747ms)
+

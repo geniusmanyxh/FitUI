@@ -513,6 +513,15 @@ describe('FitSelect', () => {
     h.unmount()
   })
 
+  it('id 属性响应式更新（与 Input 显式 id 优先 O-2 行为一致）', async () => {
+    const h = mountVapor(FitSelect, { props: { id: 'sel-a', options } })
+    expect(combobox(h).id).toBe('sel-a')
+    await h.setProps({ id: 'sel-b' })
+    await nextTick()
+    expect(combobox(h).id).toBe('sel-b')
+    h.unmount()
+  })
+
   it('外部点击关闭；Tab 关闭', async () => {
     const h = mountVapor(FitSelect, { props: { modelValue: '', options } })
     const cb = combobox(h)
@@ -971,6 +980,16 @@ describe('FitSelect 键盘/搜索/异步状态（补充）', () => {
     click(f.container.querySelector('.blur-trigger') as HTMLElement)
     expect(document.activeElement).not.toBe(input)
     f.unmount()
+  })
+
+  it('defineExpose clear：禁用（含 FormItem 上下文禁用）时忽略，与 DatePicker/TimePicker locked 防护一致', async () => {
+    const h = mountVapor(SelectExposeHost, {
+      props: { modelValue: '1', options, disabled: true },
+    })
+    click(h.container.querySelector('.clear-trigger') as HTMLElement)
+    expect(h.emitted()['update:modelValue']).toBeUndefined()
+    expect(h.emitted().clear).toBeUndefined()
+    h.unmount()
   })
 
   it('焦点还原：焦点在浮层内时关闭还原到打开前元素；activeElement 非 HTMLElement 不报错', async () => {

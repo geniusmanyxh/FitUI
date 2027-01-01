@@ -13,10 +13,21 @@ const ADMIN_URL = 'http://localhost:' + (process.env.FIT_ADMIN_TEST_PORT ?? 5148
 
 test.use({ baseURL: ADMIN_URL })
 
+function isMobile(page: Page): boolean {
+  return (page.viewportSize()?.width ?? 1440) < 768
+}
+
 async function openApp(page: Page, theme: 'light' | 'dark' = 'light'): Promise<void> {
   await page.goto(`/?theme=${theme}`)
-  await expect(page.locator('[data-testid="admin-table"] .fit-table__row')).toHaveCount(5)
-  await expect(page.locator('[data-testid="admin-table"] .fit-loading--cover')).toHaveCount(0)
+  // 桌面视口为表格行；<768px 视口为 N02 订单摘要卡片（等价业务布局）
+  const recordItems = isMobile(page)
+    ? page.locator('[data-testid="admin-order-card"]')
+    : page.locator('[data-testid="admin-table"] .fit-table__row')
+  await expect(recordItems).toHaveCount(5)
+  const loadingCover = isMobile(page)
+    ? page.locator('[data-testid="admin-mobile-list"] .fit-loading--cover')
+    : page.locator('[data-testid="admin-table"] .fit-loading--cover')
+  await expect(loadingCover).toHaveCount(0)
 }
 
 for (const theme of ['light', 'dark'] as const) {

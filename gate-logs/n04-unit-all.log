@@ -1,0 +1,25 @@
+
+ RUN  v4.1.12 H:/MyCodeSpace/FitUI/.worktrees/n04
+
+ ✓ |unit| packages/ui/src/select/__tests__/select-virtual.test.ts (14 tests) 1448ms
+ ✓ |unit| packages/ui/src/time-picker/__tests__/time-picker.test.ts (58 tests) 1507ms
+ ✓ |unit| packages/ui/src/select/__tests__/select.test.ts (50 tests) 388ms
+ ✓ |unit| packages/ui/src/date-picker/__tests__/date-picker.test.ts (56 tests) 1051ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-slots-cache-tags.test.ts (18 tests) 235ms
+ ✓ |unit| packages/ui/src/dialog/__tests__/dialog.test.ts (22 tests) 213ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-remote.test.ts (16 tests) 209ms
+ ✓ |unit| packages/ui/src/drawer/__tests__/drawer.test.ts (21 tests) 197ms
+ ✓ |unit| packages/ui/src/textarea/__tests__/textarea.test.ts (23 tests) 121ms
+ ✓ |unit| packages/ui/src/tooltip/__tests__/tooltip.test.ts (16 tests) 147ms
+ ✓ |unit| packages/ui/src/popover/__tests__/popover.test.ts (18 tests) 151ms
+ ✓ |unit| packages/ui/src/input/__tests__/input.test.ts (31 tests) 165ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-readonly.test.ts (7 tests) 128ms
+ ✓ |unit| packages/ui/src/popover/__tests__/use-outside-close.test.ts (6 tests) 102ms
+ ✓ |unit| packages/ui/src/select/__tests__/select-perf-regression.test.ts (3 tests) 94ms
+ ✓ |unit| packages/ui/src/dialog/__tests__/use-overlay.test.ts (9 tests) 51ms
+
+ Test Files  16 passed (16)
+      Tests  368 passed (368)
+   Start at  10:20:23
+   Duration  12.90s (transform 2.25s, setup 0ms, import 4.82s, tests 6.21s, environment 11.12s)
+

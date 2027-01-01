@@ -11,7 +11,7 @@ import { expect, test } from '../../../internal/testing/src/playwright/index'
 // 为避免远期互撞改用未分配的 5356。详见 D03-report.md。
 
 const repoRoot = fileURLToPath(new URL('../../..', import.meta.url))
-const DOCS_PORT = 5356
+const DOCS_PORT = Number(process.env.FIT_DOCS_PREVIEW_PORT ?? 5356)
 const DOCS_URL = `http://localhost:${DOCS_PORT}`
 
 // 期望清单直接消费生成产物 manifest.json（禁手写重复清单）。

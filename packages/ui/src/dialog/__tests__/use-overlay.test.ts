@@ -194,4 +194,31 @@ describe('useFocusTrap', () => {
     scope.stop()
     container.remove()
   })
+
+  it('Tab 圈定：type=hidden 输入不算可聚焦元素（Dialog 正文含 Select name 隐藏域场景）', () => {
+    const container = document.createElement('div')
+    container.tabIndex = -1
+    const first = document.createElement('button')
+    const last = document.createElement('button')
+    // FitSelect(name=...) 会在组件根内渲染 <input type="hidden">
+    const hidden = document.createElement('input')
+    hidden.type = 'hidden'
+    hidden.name = 'probe'
+    container.append(first, last, hidden)
+    document.body.appendChild(container)
+    const scope = effectScope(true)
+    const trap = scope.run(() => useFocusTrap(() => container))!
+    const tab = () => {
+      const event = new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true })
+      trap.onKeydown(event)
+      return event
+    }
+    // 末位真实可聚焦元素是 last button；隐藏 input 不能成为圈定末元素
+    last.focus()
+    const event = tab()
+    expect(event.defaultPrevented).toBe(true)
+    expect(document.activeElement).toBe(first)
+    scope.stop()
+    container.remove()
+  })
 })

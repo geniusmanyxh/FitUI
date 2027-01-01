@@ -1,0 +1,4 @@
+b17e3cbc3dc7f7164aac4d0d79f66693fbb88fc2c197980ff7b416c07168348b *gate-logs/n06-rc2-dist/geniusmanyxh-fit-ai-1.0.0-rc.1.tgz
+46a421ebfae47ca9ea320b295f1c6284f0a0b658f3508c4bac348648864677e4 *gate-logs/n06-rc2-dist/geniusmanyxh-fit-ui-2.0.0-rc.2.tgz
+68	gate-logs/n06-rc2-dist/geniusmanyxh-fit-ai-1.0.0-rc.1.tgz
+240	gate-logs/n06-rc2-dist/geniusmanyxh-fit-ui-2.0.0-rc.2.tgz

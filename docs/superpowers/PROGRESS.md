@@ -1,5 +1,20 @@
 # PROGRESS — FitUI 2.0 开发进度（Lead 维护）
 
+## 当前阶段（M1 RC.2 质量提升，2027-01-01 完成验收；本地候选 2.0.0-rc.2 / 1.0.0-rc.1）
+
+- N01–N05 全部 ACCEPTED 并串行 `--no-ff` 合并入 `fit2/n00-integration`（N01 `d089da5`、N03 `8e7541e`、N02 `d680d07`、N04 `1074590`、N05 `eb0398b`）；每任务双轮评审记录见 `docs/superpowers/reports/N0x-review.md`。
+- N06 集成验收通过（Lead 亲执，12 项门禁全绿，`reports/N06-review.md`）：单测 158/2229、覆盖率 98.37/94.26/98.94/99.57（公共工具 100%）、消费 107+37+38、视觉 169（零基准改动）、无障碍 **521/0 失败**（RC.1 的 2 项环境失败归零）、三引擎×四视口 E2E **4788 例 0 失败**（chromium 段 1596 + firefox/webkit 段 3120，分段执行）。
+- 集成期缺陷修复（Lead）：`MediaQueryListener` 未声明类型（N03 引入，消费门禁捕获）+ 根 tsconfig 补齐 ai-workspace/migration 应用覆盖（`670c8c0`、`5dfd615`）；应用测试文件 6 处历史类型债记账后补。
+- Changesets：`.changeset/pre/rc-2-release.md` → `changeset version` → `@geniusmanyxh/fit-ui` **2.0.0-rc.2**；`@geniusmanyxh/fit-ai` 无源码变更保持 1.0.0-rc.1（差异证据见 N06-review §版本说明，M8 冻结时对齐）。候选 tarball 与 SHA256 见 `reports/m1-rc2-acceptance.md`。
+- 遗留移交：应用测试类型债 6 处；真机软键盘待验证（N02/N03）；N04 两个观察项归 V05；N02 `:deep()` 类名依赖归 V 阶段。
+- 下一阶段：M2 设计系统精修（V01 设计样板先行，Lead 评审冻结规范后铺开 V02–V07）；A10 可与 M2 并行。
+
+## 前一阶段（M0 工程准备，2027-01-01 验收通过）
+
+- 方案归档 `docs/superpowers/plans/fitui-2.0-next-stage-upgrade-plan.md`；集成分支 `fit2/n00-integration`（worktree `.worktrees/integration`；基准 `dev-vite8` @ `53fe7db`）。
+- 契约 ADR-013～018 冻结（`docs/superpowers/decisions/`）；端口环境变量接线完成（`FIT_DOCS_PREVIEW_PORT` 统一覆盖、`FIT_AI_MOCK_PORT` 新增默认 5508）；新增 API 审批清单 `docs/superpowers/api/new-api-review.md`；N00/N01–N06/M2–M8 登记见 `docs/superpowers/tasks/TASKS.md`。
+- N00 门禁复跑全绿（lint/format:check/typecheck/check:api-freeze/unit 155 文件 2189 用例）；基线核对 41 基础组件组 / 14 AI 组件组 / 174 公开示例一致。详见 `docs/superpowers/reports/N00-report.md`。
+
 ## 当前阶段（RC.1 发布候选，2026-12-30 起；2027-01-01 验收通过，本地候选 2.0.0-rc.1 / 1.0.0-rc.1）
 
 **RC.1 启动**：Beta.2 验收通过后，负责人指示合并 `fit2/c00-integration` 至 `dev-vite8` 并推送（不合并 master）、清理不需要的 worktree 与本地分支，然后启动 RC 阶段或本地候选版本。

@@ -71,6 +71,12 @@ axe-core 4.14.1 · @changesets/cli 3.2.0。Node 24 / pnpm 10.27.0。
 环境变量 `FIT_PLAYGROUND_PORT` / `FIT_DOCS_PORT` / `FIT_TEST_PORT`，strictPort。
 开发智能体 Vitest maxWorkers=2、Playwright workers=1；完整浏览器矩阵由 Lead 串行执行。
 
+下一阶段（ADR-013）端口环境变量：`FIT_PLAYGROUND_PORT`、`FIT_DOCS_PORT`、`FIT_TEST_PORT`、
+`FIT_GALLERY_TEST_PORT`、`FIT_ADMIN_TEST_PORT`、`FIT_AI_WORKSPACE_TEST_PORT`、`FIT_MIGRATION_TEST_PORT`、
+`FIT_DOCS_PREVIEW_PORT`（未设置时 d03/d04/d05/docs/r01/q04 各 spec 保留各自历史默认 5356/5358/5359/5335/5379/5379）、
+`FIT_AI_MOCK_PORT`（默认 5508，完整消费接线随 M5 A13）。
+各变量未设置时维持仓库现行默认端口；会话按 ADR-013 冻结的 5500–5539 端口组表由 Lead 导出覆盖。
+
 阶段 2 起按任务卡分配端口（ADR-003 第 5 节）：C01 dev 5104 / 测试 5314+5324；
 D01 dev 5105 / 测试 5315+5325 / docs preview 5335；D02 dev 5106 / 测试 5316+5326。
 Playwright 双 webServer（playground + component-gallery），画廊端口变量

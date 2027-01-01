@@ -1,0 +1,52 @@
+
+ RUN  v4.1.12 H:/MyCodeSpace/FitUI/.worktrees/n04
+
+ ❯ |unit| packages/ui/src/textarea/__tests__/textarea.test.ts (23 tests | 1 failed) 139ms
+     ✓ 默认渲染：md 尺寸 + rows=2 29ms
+     ✓ v-model：输入发出 update:modelValue，回流后展示同步 5ms
+     ✓ change 事件：原生 change 发出值 2ms
+     ✓ size：sm/lg 修饰类 3ms
+     ✓ disabled：is-disabled + 原生 disabled + aria-disabled 2ms
+     ✓ readonly：is-readonly + 原生 readonly + aria-readonly 2ms
+     ✓ maxlength + showWordLimit：计数（旧格式 "4/100"）+ describedBy 关联 4ms
+     × id 属性响应式更新（与 Input 显式 id 优先 O-2 行为一致） 7ms
+     ✓ maxlength/minlength 绑定原生 textarea（与旧版硬限制语义一致） 5ms
+     ✓ 超长/不足：is-invalid + aria-invalid 4ms
+     ✓ resize：行内 resize 样式 4ms
+     ✓ autosize=true：is-autosize + 挂载后按行高计算高度 32ms
+     ✓ autosize：minRows/maxRows 高度截断 + 溢出滚动 4ms
+     ✓ rows 属性透传 1ms
+     ✓ placeholder/name/form/autofocus 落原生 textarea 1ms
+     ✓ focus/blur 事件透传 FocusEvent 2ms
+     ✓ label → aria-label；稳定 id 显式优先且缺省唯一 7ms
+     ✓ IME：composition 期间不更新 model，compositionend 一次性提交 3ms
+     ✓ FormItem 上下文：size/status/disabled 继承 + describedBy 合并 + 校验回报 5ms
+     ✓ validateEvent=false：不回报 FormItem 校验 2ms
+     ✓ ConfigProvider 上下文：size 回退 sm 1ms
+     ✓ describedBy 合并计数 id 与 FormItem 错误 id 2ms
+     ✓ expose：focus/blur/select/resizeTextarea 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| packages/ui/src/textarea/__tests__/textarea.test.ts > FitTextarea > id 属性响应式更新（与 Input 显式 id 优先 O-2 行为一致）
+AssertionError: expected 'ta-a' to be 'ta-b' // Object.is equality
+
+Expected: "ta-b"
+Received: "ta-a"
+
+ ❯ packages/ui/src/textarea/__tests__/textarea.test.ts:107:35
+    105|     await h.setProps({ id: 'ta-b' })
+    106|     await nextTick()
+    107|     expect(inner(h.container).id).toBe('ta-b')
+       |                                   ^
+    108|     h.unmount()
+    109|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 22 passed (23)
+   Start at  10:02:08
+   Duration  2.18s (transform 821ms, setup 0ms, import 1.11s, tests 139ms, environment 746ms)
+

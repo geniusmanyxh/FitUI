@@ -16,7 +16,7 @@ import {
 // 跨源 iframe 不在 axe 扫描范围内，壳层 ready/error 态纳入扫描。
 
 const repoRoot = fileURLToPath(new URL('../../..', import.meta.url))
-const DOCS_PORT = 5379
+const DOCS_PORT = Number(process.env.FIT_DOCS_PREVIEW_PORT ?? 5379)
 const DOCS_URL = `http://localhost:${DOCS_PORT}`
 const PLAYGROUND_URL = `http://localhost:${Number(process.env.FIT_TEST_PORT ?? 5303)}`
 

@@ -1,0 +1,346 @@
+[WebServer] (node:43308) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:31440) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:41020) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:33524) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:20012) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:40848) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:15148) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:9308) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:33168) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] The `runner` config loader is deprecated and will be removed in Vite 9. Use `bundle` or `native` instead.
+[WebServer] (node:43352) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] docs 构建完成，用时 14.1s
+(node:41744) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+Running 8 tests using 1 worker
+
+(node:41596) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [chromium-desktop-1440] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:941:3 › 移动端抽屉交互（390×844） › 会话抽屉：切换与新建会话、选择后自动关闭、关闭后焦点恢复触发元素 (6.0s)
+(node:39548) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 [chromium-desktop-1440] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:979:3 › 移动端抽屉交互（390×844） › 低频操作收入「更多」菜单：清空与删除会话仍可经确认弹窗完成 (6.0s)
+(node:14152) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  3 [chromium-desktop-1440] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:1002:3 › 移动端抽屉交互（390×844） › 检查器抽屉：开合交互与焦点恢复，聊天区高度不被压缩 (5.7s)
+(node:43304) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  4 [chromium-desktop-1440] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:1026:3 › 检查器可收起（768–1199 两栏） › 900px：会话列常驻两栏、检查器抽屉可开合 (5.6s)
+(node:39408) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  5 [chromium-mobile-390] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:941:3 › 移动端抽屉交互（390×844） › 会话抽屉：切换与新建会话、选择后自动关闭、关闭后焦点恢复触发元素 (5.6s)
+(node:41544) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  6 [chromium-mobile-390] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:979:3 › 移动端抽屉交互（390×844） › 低频操作收入「更多」菜单：清空与删除会话仍可经确认弹窗完成 (5.8s)
+(node:37824) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  7 [chromium-mobile-390] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:1002:3 › 移动端抽屉交互（390×844） › 检查器抽屉：开合交互与焦点恢复，聊天区高度不被压缩 (5.8s)
+(node:42456) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  8 [chromium-mobile-390] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:1026:3 › 检查器可收起（768–1199 两栏） › 900px：会话列常驻两栏、检查器抽屉可开合 (783ms)
+
+
+  1) [chromium-desktop-1440] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:941:3 › 移动端抽屉交互（390×844） › 会话抽屉：切换与新建会话、选择后自动关闭、关闭后焦点恢复触发元素 
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  locator('[data-testid="aiw-sidebar"]')
+    Expected: hidden
+    Received: visible
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeHidden" locator('[data-testid="aiw-sidebar"]') with timeout 5000ms
+      - waiting for locator('[data-testid="aiw-sidebar"]')
+        13 × locator resolved to <div data-v-a1427fe5="" class="aiw-sidebar" data-testid="aiw-sidebar">…</div>
+           - unexpected value "visible"
+
+
+      943 |     const sidebar = page.locator('[data-testid="aiw-sidebar"]')
+      944 |     const sessionsTrigger = page.locator('[data-testid="aiw-open-sessions"]')
+    > 945 |     await expect(sidebar).toBeHidden()
+          |                           ^
+      946 |
+      947 |     // 打开抽屉切换会话
+      948 |     await sessionsTrigger.click()
+        at H:\MyCodeSpace\FitUI\.worktrees\n03\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:945:27
+
+    Error Context: ..\..\test-results\e2e-ai-workspace-example-a-b045b-切换与新建会话、选择后自动关闭、关闭后焦点恢复触发元素-chromium-desktop-1440\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-ai-workspace-example-a-b045b-切换与新建会话、选择后自动关闭、关闭后焦点恢复触发元素-chromium-desktop-1440\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-ai-workspace-example-a-b045b-切换与新建会话、选择后自动关闭、关闭后焦点恢复触发元素-chromium-desktop-1440\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium-desktop-1440] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:979:3 › 移动端抽屉交互（390×844） › 低频操作收入「更多」菜单：清空与删除会话仍可经确认弹窗完成 
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  locator('[data-testid="aiw-clear-conversation"]')
+    Expected: hidden
+    Received: visible
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeHidden" locator('[data-testid="aiw-clear-conversation"]') with timeout 5000ms
+      - waiting for locator('[data-testid="aiw-clear-conversation"]')
+        14 × locator resolved to <button type="button" data-v-793d21d5="" data-testid="aiw-clear-conversation" class="fit-button fit-button--neutral fit-button--outline fit-button--sm">…</button>
+           - unexpected value "visible"
+
+
+      979 |   test('低频操作收入「更多」菜单：清空与删除会话仍可经确认弹窗完成', async ({ page }) => {
+      980 |     await openApp(page)
+    > 981 |     await expect(page.locator('[data-testid="aiw-clear-conversation"]')).toBeHidden()
+          |                                                                          ^
+      982 |     await expect(page.locator('[data-testid="aiw-delete-conversation"]')).toBeHidden()
+      983 |
+      984 |     const moreTrigger = page.locator('[data-testid="aiw-more-actions"]')
+        at H:\MyCodeSpace\FitUI\.worktrees\n03\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:981:74
+
+    Error Context: ..\..\test-results\e2e-ai-workspace-example-a-7aa07-操作收入「更多」菜单：清空与删除会话仍可经确认弹窗完成-chromium-desktop-1440\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-ai-workspace-example-a-7aa07-操作收入「更多」菜单：清空与删除会话仍可经确认弹窗完成-chromium-desktop-1440\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-ai-workspace-example-a-7aa07-操作收入「更多」菜单：清空与删除会话仍可经确认弹窗完成-chromium-desktop-1440\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium-desktop-1440] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:1002:3 › 移动端抽屉交互（390×844） › 检查器抽屉：开合交互与焦点恢复，聊天区高度不被压缩 
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  locator('[data-testid="aiw-inspector"]')
+    Expected: hidden
+    Received: visible
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeHidden" locator('[data-testid="aiw-inspector"]') with timeout 5000ms
+      - waiting for locator('[data-testid="aiw-inspector"]')
+        14 × locator resolved to <aside aria-label="回答检查器与模拟控制" data-testid="aiw-inspector" class="aiw-layout__inspector">…</aside>
+           - unexpected value "visible"
+
+
+      1004 |     const inspector = page.locator('[data-testid="aiw-inspector"]')
+      1005 |     const inspectorTrigger = page.locator('[data-testid="aiw-open-inspector"]')
+    > 1006 |     await expect(inspector).toBeHidden()
+           |                             ^
+      1007 |
+      1008 |     await inspectorTrigger.click()
+      1009 |     await expect(inspector).toBeVisible()
+        at H:\MyCodeSpace\FitUI\.worktrees\n03\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:1006:29
+
+    Error Context: ..\..\test-results\e2e-ai-workspace-example-a-36ac2-）-检查器抽屉：开合交互与焦点恢复，聊天区高度不被压缩-chromium-desktop-1440\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-ai-workspace-example-a-36ac2-）-检查器抽屉：开合交互与焦点恢复，聊天区高度不被压缩-chromium-desktop-1440\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-ai-workspace-example-a-36ac2-）-检查器抽屉：开合交互与焦点恢复，聊天区高度不被压缩-chromium-desktop-1440\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [chromium-desktop-1440] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:1026:3 › 检查器可收起（768–1199 两栏） › 900px：会话列常驻两栏、检查器抽屉可开合 
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  locator('[data-testid="aiw-inspector"]')
+    Expected: hidden
+    Received: visible
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeHidden" locator('[data-testid="aiw-inspector"]') with timeout 5000ms
+      - waiting for locator('[data-testid="aiw-inspector"]')
+        14 × locator resolved to <aside aria-label="回答检查器与模拟控制" data-testid="aiw-inspector" class="aiw-layout__inspector">…</aside>
+           - unexpected value "visible"
+
+
+      1028 |     await expect(page.locator('[data-testid="aiw-sidebar"]')).toBeVisible()
+      1029 |     await expect(page.locator('[data-testid="aiw-open-sessions"]')).toBeHidden()
+    > 1030 |     await expect(page.locator('[data-testid="aiw-inspector"]')).toBeHidden()
+           |                                                                 ^
+      1031 |     await expect(page.locator('[data-testid="aiw-open-inspector"]')).toBeVisible()
+      1032 |
+      1033 |     const inspectorTrigger = page.locator('[data-testid="aiw-open-inspector"]')
+        at H:\MyCodeSpace\FitUI\.worktrees\n03\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:1030:65
+
+    Error Context: ..\..\test-results\e2e-ai-workspace-example-a-12b42--两栏）-900px：会话列常驻两栏、检查器抽屉可开合-chromium-desktop-1440\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-ai-workspace-example-a-12b42--两栏）-900px：会话列常驻两栏、检查器抽屉可开合-chromium-desktop-1440\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-ai-workspace-example-a-12b42--两栏）-900px：会话列常驻两栏、检查器抽屉可开合-chromium-desktop-1440\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [chromium-mobile-390] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:941:3 › 移动端抽屉交互（390×844） › 会话抽屉：切换与新建会话、选择后自动关闭、关闭后焦点恢复触发元素 
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  locator('[data-testid="aiw-sidebar"]')
+    Expected: hidden
+    Received: visible
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeHidden" locator('[data-testid="aiw-sidebar"]') with timeout 5000ms
+      - waiting for locator('[data-testid="aiw-sidebar"]')
+        14 × locator resolved to <div data-v-a1427fe5="" class="aiw-sidebar" data-testid="aiw-sidebar">…</div>
+           - unexpected value "visible"
+
+
+      943 |     const sidebar = page.locator('[data-testid="aiw-sidebar"]')
+      944 |     const sessionsTrigger = page.locator('[data-testid="aiw-open-sessions"]')
+    > 945 |     await expect(sidebar).toBeHidden()
+          |                           ^
+      946 |
+      947 |     // 打开抽屉切换会话
+      948 |     await sessionsTrigger.click()
+        at H:\MyCodeSpace\FitUI\.worktrees\n03\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:945:27
+
+    Error Context: ..\..\test-results\e2e-ai-workspace-example-a-b045b-切换与新建会话、选择后自动关闭、关闭后焦点恢复触发元素-chromium-mobile-390\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-ai-workspace-example-a-b045b-切换与新建会话、选择后自动关闭、关闭后焦点恢复触发元素-chromium-mobile-390\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-ai-workspace-example-a-b045b-切换与新建会话、选择后自动关闭、关闭后焦点恢复触发元素-chromium-mobile-390\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [chromium-mobile-390] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:979:3 › 移动端抽屉交互（390×844） › 低频操作收入「更多」菜单：清空与删除会话仍可经确认弹窗完成 
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  locator('[data-testid="aiw-clear-conversation"]')
+    Expected: hidden
+    Received: visible
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeHidden" locator('[data-testid="aiw-clear-conversation"]') with timeout 5000ms
+      - waiting for locator('[data-testid="aiw-clear-conversation"]')
+        14 × locator resolved to <button type="button" data-v-793d21d5="" data-testid="aiw-clear-conversation" class="fit-button fit-button--neutral fit-button--outline fit-button--sm">…</button>
+           - unexpected value "visible"
+
+
+      979 |   test('低频操作收入「更多」菜单：清空与删除会话仍可经确认弹窗完成', async ({ page }) => {
+      980 |     await openApp(page)
+    > 981 |     await expect(page.locator('[data-testid="aiw-clear-conversation"]')).toBeHidden()
+          |                                                                          ^
+      982 |     await expect(page.locator('[data-testid="aiw-delete-conversation"]')).toBeHidden()
+      983 |
+      984 |     const moreTrigger = page.locator('[data-testid="aiw-more-actions"]')
+        at H:\MyCodeSpace\FitUI\.worktrees\n03\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:981:74
+
+    Error Context: ..\..\test-results\e2e-ai-workspace-example-a-7aa07-操作收入「更多」菜单：清空与删除会话仍可经确认弹窗完成-chromium-mobile-390\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-ai-workspace-example-a-7aa07-操作收入「更多」菜单：清空与删除会话仍可经确认弹窗完成-chromium-mobile-390\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-ai-workspace-example-a-7aa07-操作收入「更多」菜单：清空与删除会话仍可经确认弹窗完成-chromium-mobile-390\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [chromium-mobile-390] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:1002:3 › 移动端抽屉交互（390×844） › 检查器抽屉：开合交互与焦点恢复，聊天区高度不被压缩 
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  locator('[data-testid="aiw-inspector"]')
+    Expected: hidden
+    Received: visible
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeHidden" locator('[data-testid="aiw-inspector"]') with timeout 5000ms
+      - waiting for locator('[data-testid="aiw-inspector"]')
+        13 × locator resolved to <aside aria-label="回答检查器与模拟控制" data-testid="aiw-inspector" class="aiw-layout__inspector">…</aside>
+           - unexpected value "visible"
+        - locator resolved to <aside tabindex="-1" aria-label="回答检查器与模拟控制" data-testid="aiw-inspector" class="aiw-layout__inspector">…</aside>
+        - unexpected value "visible"
+
+
+      1004 |     const inspector = page.locator('[data-testid="aiw-inspector"]')
+      1005 |     const inspectorTrigger = page.locator('[data-testid="aiw-open-inspector"]')
+    > 1006 |     await expect(inspector).toBeHidden()
+           |                             ^
+      1007 |
+      1008 |     await inspectorTrigger.click()
+      1009 |     await expect(inspector).toBeVisible()
+        at H:\MyCodeSpace\FitUI\.worktrees\n03\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:1006:29
+
+    Error Context: ..\..\test-results\e2e-ai-workspace-example-a-36ac2-）-检查器抽屉：开合交互与焦点恢复，聊天区高度不被压缩-chromium-mobile-390\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-ai-workspace-example-a-36ac2-）-检查器抽屉：开合交互与焦点恢复，聊天区高度不被压缩-chromium-mobile-390\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-ai-workspace-example-a-36ac2-）-检查器抽屉：开合交互与焦点恢复，聊天区高度不被压缩-chromium-mobile-390\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [chromium-mobile-390] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:1026:3 › 检查器可收起（768–1199 两栏） › 900px：会话列常驻两栏、检查器抽屉可开合 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-testid="aiw-sidebar"]')
+    Expected: visible
+    Error: strict mode violation: locator('[data-testid="aiw-sidebar"]') resolved to 2 elements:
+        1) <div tabindex="-1" data-testid="aiw-sidebar" class="aiw-layout__sidebar">…</div> aka getByTestId('aiw-sidebar').first()
+        2) <div data-v-a1427fe5="" class="aiw-sidebar" data-testid="aiw-sidebar">…</div> aka getByTestId('aiw-sidebar').nth(1)
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-testid="aiw-sidebar"]') with timeout 5000ms
+      - waiting for locator('[data-testid="aiw-sidebar"]')
+
+
+      1026 |   test('900px：会话列常驻两栏、检查器抽屉可开合', async ({ page }) => {
+      1027 |     await openApp(page)
+    > 1028 |     await expect(page.locator('[data-testid="aiw-sidebar"]')).toBeVisible()
+           |                                                               ^
+      1029 |     await expect(page.locator('[data-testid="aiw-open-sessions"]')).toBeHidden()
+      1030 |     await expect(page.locator('[data-testid="aiw-inspector"]')).toBeHidden()
+      1031 |     await expect(page.locator('[data-testid="aiw-open-inspector"]')).toBeVisible()
+        at H:\MyCodeSpace\FitUI\.worktrees\n03\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:1028:63
+
+    Error Context: ..\..\test-results\e2e-ai-workspace-example-a-12b42--两栏）-900px：会话列常驻两栏、检查器抽屉可开合-chromium-mobile-390\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-ai-workspace-example-a-12b42--两栏）-900px：会话列常驻两栏、检查器抽屉可开合-chromium-mobile-390\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-ai-workspace-example-a-12b42--两栏）-900px：会话列常驻两栏、检查器抽屉可开合-chromium-mobile-390\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8 failed
+    [chromium-desktop-1440] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:941:3 › 移动端抽屉交互（390×844） › 会话抽屉：切换与新建会话、选择后自动关闭、关闭后焦点恢复触发元素 
+    [chromium-desktop-1440] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:979:3 › 移动端抽屉交互（390×844） › 低频操作收入「更多」菜单：清空与删除会话仍可经确认弹窗完成 
+    [chromium-desktop-1440] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:1002:3 › 移动端抽屉交互（390×844） › 检查器抽屉：开合交互与焦点恢复，聊天区高度不被压缩 
+    [chromium-desktop-1440] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:1026:3 › 检查器可收起（768–1199 两栏） › 900px：会话列常驻两栏、检查器抽屉可开合 
+    [chromium-mobile-390] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:941:3 › 移动端抽屉交互（390×844） › 会话抽屉：切换与新建会话、选择后自动关闭、关闭后焦点恢复触发元素 
+    [chromium-mobile-390] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:979:3 › 移动端抽屉交互（390×844） › 低频操作收入「更多」菜单：清空与删除会话仍可经确认弹窗完成 
+    [chromium-mobile-390] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:1002:3 › 移动端抽屉交互（390×844） › 检查器抽屉：开合交互与焦点恢复，聊天区高度不被压缩 
+    [chromium-mobile-390] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:1026:3 › 检查器可收起（768–1199 两栏） › 900px：会话列常驻两栏、检查器抽屉可开合 
+undefined
+H:\MyCodeSpace\FitUI\.worktrees\n03\internal\testing:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command "playwright" not found

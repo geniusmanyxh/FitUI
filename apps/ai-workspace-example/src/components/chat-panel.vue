@@ -7,6 +7,7 @@ import { FitAiPrompts } from '@geniusmanyxh/fit-ai/prompts'
 import { FitAiWelcome } from '@geniusmanyxh/fit-ai/welcome'
 import { FitButton } from '@geniusmanyxh/fit-ui/button'
 import { FitDialog } from '@geniusmanyxh/fit-ui/dialog'
+import { FitDropdown, FitDropdownItem, FitDropdownMenu } from '@geniusmanyxh/fit-ui/dropdown'
 import { useMessage } from '@geniusmanyxh/fit-ui/message'
 import { FitTag } from '@geniusmanyxh/fit-ui/tag'
 import { RENDER_BATCH_SIZE, SEED_PROMPTS, SYSTEM_NOTICE_MESSAGE } from '../data/seed'
@@ -15,6 +16,11 @@ import { workspaceStore } from '../store'
 const store = workspaceStore
 const prompts: FitAiPrompt[] = SEED_PROMPTS
 const { success } = useMessage()
+
+const emit = defineEmits<{
+  'toggle-sessions': [trigger: HTMLElement | null]
+  'toggle-inspector': [trigger: HTMLElement | null]
+}>()
 
 type ConfirmMode = 'clear' | 'delete'
 const confirmMode = ref<ConfirmMode | null>(null)
@@ -37,6 +43,22 @@ function askClear(): void {
 function askDelete(): void {
   if (!store.activeConversation) return
   confirmMode.value = 'delete'
+}
+
+// 「更多」菜单（移动端收纳低频操作）：命令分发到与桌面按钮一致的确认弹窗
+function onMoreCommand(command: string | number): void {
+  if (command === 'clear') askClear()
+  else if (command === 'delete') askDelete()
+}
+
+function toggleSessions(event: MouseEvent): void {
+  const trigger = event.currentTarget
+  emit('toggle-sessions', trigger instanceof HTMLElement ? trigger : null)
+}
+
+function toggleInspector(event: MouseEvent): void {
+  const trigger = event.currentTarget
+  emit('toggle-inspector', trigger instanceof HTMLElement ? trigger : null)
 }
 
 function onDialogOpen(open: boolean): void {
@@ -62,6 +84,16 @@ function confirmAction(): void {
   <section class="aiw-chat" data-testid="aiw-chat">
     <div class="aiw-chat__toolbar" data-testid="aiw-chat-toolbar">
       <div class="aiw-chat__heading">
+        <FitButton
+          size="sm"
+          variant="outline"
+          class="aiw-viewport-toggle is-mobile-only"
+          data-testid="aiw-open-sessions"
+          aria-label="打开会话列表"
+          @click="toggleSessions"
+        >
+          会话
+        </FitButton>
         <h2 class="aiw-chat__title" data-testid="aiw-conversation-title">
           {{ store.activeConversation?.title ?? '未选择会话' }}
         </h2>
@@ -84,6 +116,17 @@ function confirmAction(): void {
       <div class="aiw-chat__actions">
         <FitButton
           size="sm"
+          variant="outline"
+          class="aiw-viewport-toggle is-compact-only"
+          data-testid="aiw-open-inspector"
+          aria-label="打开回答检查器"
+          @click="toggleInspector"
+        >
+          检查器
+        </FitButton>
+        <FitButton
+          size="sm"
+          class="aiw-viewport-toggle is-wide-only"
           data-testid="aiw-clear-conversation"
           :disabled="!store.activeConversation"
           @click="askClear"
@@ -94,12 +137,46 @@ function confirmAction(): void {
           size="sm"
           color="danger"
           variant="outline"
+          class="aiw-viewport-toggle is-wide-only"
           data-testid="aiw-delete-conversation"
           :disabled="!store.activeConversation"
           @click="askDelete"
         >
           删除会话
         </FitButton>
+        <div class="aiw-viewport-toggle is-mobile-only aiw-chat__more">
+          <FitDropdown placement="bottom-end" trigger="click" @command="onMoreCommand">
+            <!-- 触发器本体即按钮（role=button）：插槽内禁止再放交互控件，避免 axe nested-interactive -->
+            <template #trigger>
+              <span
+                class="aiw-chat__more-trigger"
+                data-testid="aiw-more-actions"
+                aria-label="更多操作"
+              >
+                更多
+              </span>
+            </template>
+            <template #menu>
+              <FitDropdownMenu>
+                <FitDropdownItem
+                  command="clear"
+                  data-testid="aiw-more-clear"
+                  :disabled="!store.activeConversation"
+                >
+                  清空会话
+                </FitDropdownItem>
+                <FitDropdownItem
+                  command="delete"
+                  divided
+                  data-testid="aiw-more-delete"
+                  :disabled="!store.activeConversation"
+                >
+                  删除会话
+                </FitDropdownItem>
+              </FitDropdownMenu>
+            </template>
+          </FitDropdown>
+        </div>
       </div>
     </div>
 
@@ -260,14 +337,37 @@ function confirmAction(): void {
   overflow-wrap: anywhere;
 }
 
+/* 视口收纳（N03）：≥1200 全部常驻；768–1199 增加「检查器」触发；
+   <768 清空/删除收入「更多」菜单，会话/检查器经触发按钮开抽屉 */
+.aiw-chat .aiw-viewport-toggle {
+  display: none;
+}
+
+.aiw-chat .aiw-viewport-toggle.is-wide-only {
+  display: inline-flex;
+}
+
+@media (max-width: 1199px) {
+  .aiw-chat .aiw-viewport-toggle.is-compact-only {
+    display: inline-flex;
+  }
+}
+
 @media (max-width: 767px) {
-  .aiw-chat {
-    flex: none;
+  .aiw-chat .aiw-viewport-toggle.is-wide-only {
+    display: none;
   }
 
-  .aiw-chat__body {
-    height: 420px;
-    flex: none;
+  .aiw-chat .aiw-viewport-toggle.is-mobile-only {
+    display: inline-flex;
   }
+}
+
+/* 「更多」触发器（FitDropdown 默认 md 高度）对齐工具栏 sm 按钮尺寸 */
+.aiw-chat__more-trigger {
+  height: var(--fit-control-height-sm);
+  padding: 0 var(--fit-space-8);
+  font-size: var(--fit-text-aux-size);
+  line-height: var(--fit-text-aux-line-height);
 }
 </style>

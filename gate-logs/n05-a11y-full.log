@@ -1,0 +1,11 @@
+$ N05 全量无障碍回归（a11y-chromium，修复后）
+$ 命令：
+$ export FIT_PLAYGROUND_PORT=5520 FIT_DOCS_PORT=5521 FIT_TEST_PORT=5522 FIT_GALLERY_TEST_PORT=5523 FIT_ADMIN_TEST_PORT=5524 FIT_AI_WORKSPACE_TEST_PORT=5525 FIT_MIGRATION_TEST_PORT=5526 FIT_DOCS_PREVIEW_PORT=5527 FIT_AI_MOCK_PORT=5528
+$ pnpm --filter @fit-internal/testing exec playwright test --config=../../playwright.config.ts --project=a11y-chromium --workers=1 --reporter=line
+$ 输出（末尾，节选）：
+[521/521] [a11y-chromium] › ..\..\tests\accessibility\playground.spec.ts:14:3 › playground dark 主题标题与背景对比度满足 WCAG AA
+  521 passed (6.9m)
+$ 退出码：0
+$ 对比：rc1-acceptance.md 记录 518 passed / 2 failed（2 项为 q04-core avatar/fallback 明暗外部 URL 环境问题）；
+$       本次 521 passed / 0 failed —— 既有 2 项环境失败归零（+1 例为 N05 之外既有分支新增用例，基线由 520 → 521）。
+$ 依赖 q04-core 夹具的用例：avatar/fallback 明 / 暗 2 例经同源 route.fulfill 404 完成，serious/critical=0。
