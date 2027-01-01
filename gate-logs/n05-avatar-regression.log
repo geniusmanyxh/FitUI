@@ -1,0 +1,25 @@
+$ N05 Avatar 相关回归：单测 / e2e / visual（基准零改动）
+$ 命令 1（avatar 单元测试）：
+$ pnpm exec vitest run --maxWorkers=2 packages/ui/src/avatar/
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  10:23:36
+   Duration  1.82s
+$ 退出码：0
+
+$ 命令 2（c02 Avatar e2e，chromium-desktop-1440）：
+$ export FIT_PLAYGROUND_PORT=5520 FIT_DOCS_PORT=5521 FIT_TEST_PORT=5522 FIT_GALLERY_TEST_PORT=5523 FIT_ADMIN_TEST_PORT=5524 FIT_AI_WORKSPACE_TEST_PORT=5525 FIT_MIGRATION_TEST_PORT=5526 FIT_DOCS_PREVIEW_PORT=5527 FIT_AI_MOCK_PORT=5528
+$ pnpm --filter @fit-internal/testing exec playwright test --config=../../playwright.config.ts --project=chromium-desktop-1440 --workers=1 tests/e2e/components/c02.spec.ts --grep "Avatar" --reporter=line
+[1/1] [chromium-desktop-1440] › ..\..\tests\e2e\components\c02.spec.ts:68:1 › Avatar 加载失败回退链：文字 / 图标
+  1 passed (15.2s)
+$ 退出码：0
+$ 说明：c02 画廊 404 头像使用同源不存在路径 /c02-broken-avatar.png（画廊 dev 服务器天然 404），
+$       与本任务改动无关，回归通过。
+
+$ 命令 3（c02 视觉基准，visual-chromium）：
+$ pnpm --filter @fit-internal/testing exec playwright test --config=../../playwright.config.ts --project=visual-chromium --workers=1 tests/visual/components/c02.spec.ts --reporter=line
+[1/2] [visual-chromium] › ..\..\tests\visual\components\c02.spec.ts:15:3 › C02 展示组件亮色基准
+[2/2] [visual-chromium] › ..\..\tests\visual\components\c02.spec.ts:15:3 › C02 展示组件暗色基准
+  2 passed (15.6s)
+$ 退出码：0
+$ 基准核对：git status --short -- tests/visual/__snapshots__/ 为空（PNG 基准零改动）。
