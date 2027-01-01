@@ -1,0 +1,12 @@
+$ N05 pnpm test:package（apps/docs/**/*.md 改动必跑，R04 制度）
+$ 命令：
+$ pnpm test:package
+$ 输出（末尾）：
+ Test Files  12 passed (12)
+      Tests  107 passed (107)
+   Start at  10:46:22
+   Duration  145.00s (transform 679ms, setup 0ms, import 3.22s, tests 138.28s, environment 1ms)
+TEST_PACKAGE_EXIT=0
+$ 说明：test:package 经 ensurePacked 重新构建并再生 packages/ui/src/generated/examples.json，
+$       再生后 git status 与再生前一致（tracked 文件零额外变化，管道不变量成立）；
+$       examples.json 相对基线的差异见 N05-report.md（avatar/fallback 本任务改动 + table/advanced 既有漂移追平）。

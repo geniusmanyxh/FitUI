@@ -1,0 +1,35 @@
+$ N05 静态门禁（提交前全量）
+$ 命令与输出（Windows 11 / Node v24.12.0 / pnpm 10.27.0）：
+
+$ pnpm lint
+Found 0 warnings and 0 errors.
+Finished in 613ms on 1145 files with 96 rules using 20 threads.
+LINT_EXIT=0
+
+$ pnpm format:check
+All matched files use the correct format.
+Finished in 83ms on 1377 files using 20 threads.
+FMT_EXIT=0
+
+$ pnpm typecheck
+> vue-tsc --noEmit -p tsconfig.json
+TYPECHECK_EXIT=0
+
+$ pnpm check:api-freeze
+[api-freeze] 公开 API 冻结基线一致（差异 0 条）：@geniusmanyxh/fit-ai（15 组件 / 37 类型 / 35 导出子路径 / 19 公开值）；@geniusmanyxh/fit-ui（55 组件 / 179 类型 / 89 导出子路径 / 80 公开值）
+API_FREEZE_EXIT=0
+
+$ git diff --check
+DIFF_CHECK_OK（无空白错误）
+
+$ git status --short（提交前工作区，含全部改动文件清单）：
+ M README.md
+ M apps/docs/changelog/index.md
+ M apps/docs/guide/faq.md
+ M apps/docs/guide/installation.md
+ M apps/docs/guide/known-limitations.md
+ M apps/docs/guide/quick-start.md
+ M packages/ui/src/avatar/examples/fallback.vue
+ M packages/ui/src/generated/examples.json
+ M tests/accessibility/components/q04-core.spec.ts
+?? tests/e2e/fixtures/avatar-missing-404.ts

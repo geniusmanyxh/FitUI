@@ -1,0 +1,56 @@
+$ N05 tarball 安装说明实测（完全独立临时目录，仓库外 H:/tmp/fitui-n05-install-test）
+$ 全部步骤实跑记录（Windows 11 / Node v24.12.0 / pnpm 10.27.0）：
+
+$ 步骤 0：仓库内构建两个公开包
+$ cd H:/MyCodeSpace/FitUI/.worktrees/n05 && pnpm build
+> node internal/build/bin/build.mjs ui
+[build] @geniusmanyxh/fit-ui: 生成 41 个组件入口并构建完成
+> node internal/build/bin/build.mjs ai
+[build] @geniusmanyxh/fit-ai: 构建（14 个组件）
+BUILD_EXIT=0
+
+$ 步骤 1：pnpm pack（tarball 产出至仓库外目录）
+$ pnpm --filter @geniusmanyxh/fit-ui pack --pack-destination H:/tmp/fitui-n05-tarballs
+H:\tmp\fitui-n05-tarballs\geniusmanyxh-fit-ui-2.0.0-rc.1.tgz
+$ pnpm --filter @geniusmanyxh/fit-ai pack --pack-destination H:/tmp/fitui-n05-tarballs
+H:\tmp\fitui-n05-tarballs\geniusmanyxh-fit-ai-1.0.0-rc.1.tgz
+$ ls -la H:/tmp/fitui-n05-tarballs/
+geniusmanyxh-fit-ai-1.0.0-rc.1.tgz   69073 bytes
+geniusmanyxh-fit-ui-2.0.0-rc.1.tgz  245020 bytes
+$ 退出码：0 / 0
+
+$ 步骤 2：独立临时目录消费项目（package.json：name=fitui-tarball-consumer-demo, type=module）
+$ pnpm add vue@^3.6.0-rc.20
++ vue 3.6.0-rc.21
+Done in 1.5s using pnpm v10.27.0
+STEP_VUE_EXIT=0
+$ pnpm add H:/tmp/fitui-n05-tarballs/geniusmanyxh-fit-ui-2.0.0-rc.1.tgz
++ @geniusmanyxh/fit-ui 2.0.0-rc.1
+Done in 1.7s using pnpm v10.27.0
+STEP_UI_EXIT=0
+$ pnpm add H:/tmp/fitui-n05-tarballs/geniusmanyxh-fit-ai-1.0.0-rc.1.tgz
++ @geniusmanyxh/fit-ai 1.0.0-rc.1
+Done in 2.5s using pnpm v10.27.0
+STEP_AI_EXIT=0
+$ package.json dependencies 核对：
+  "@geniusmanyxh/fit-ai": "file:H:/tmp/fitui-n05-tarballs/geniusmanyxh-fit-ai-1.0.0-rc.1.tgz",
+  "@geniusmanyxh/fit-ui": "file:H:/tmp/fitui-n05-tarballs/geniusmanyxh-fit-ui-2.0.0-rc.1.tgz",
+  "vue": "3.6.0-rc.21"
+
+$ 步骤 3：写入最小 Vapor 应用（App.vue：FitButton + FitAiWelcome；main.ts：createVaporApp；vite.config.ts：plugin-vue）
+$ pnpm add -D vite@^8.4.5 @vitejs/plugin-vue@^6.1.2
++ @vitejs/plugin-vue 6.1.2
++ vite 8.4.6
+Done in 1.8s using pnpm v10.27.0
+STEP_DEVDEPS_EXIT=0
+$ pnpm exec vite build
+vite v8.4.6 building client environment for production...
+✓ 23 modules transformed.
+dist/index.html                  0.22 kB │ gzip:  0.17 kB
+dist/assets/index-yFQVKYJh.css  16.07 kB │ gzip:  2.77 kB
+dist/assets/index-H_ObagFQ.js   54.21 kB │ gzip: 21.07 kB
+✓ built in 575ms
+BUILD_EXIT=0
+$ 样式消费核对：dist CSS 含 fit-button=1 处、fit-ai=1 处（组件子路径自动加载样式生效）。
+
+$ 结论：pnpm pack → 独立目录安装 → vite 生产构建全链成功（退出码全 0）；临时目录用后已清理。

@@ -1,0 +1,19 @@
+$ N05 Avatar fallback 稳定性专项：修复前 RED 证据
+$ 修复前状态：packages/ui/src/avatar/examples/fallback.vue src = https://invalid.example.com/broken.png（外部 URL）
+$ 命令：
+$ export FIT_PLAYGROUND_PORT=5520 FIT_DOCS_PORT=5521 FIT_TEST_PORT=5522 FIT_GALLERY_TEST_PORT=5523 FIT_ADMIN_TEST_PORT=5524 FIT_AI_WORKSPACE_TEST_PORT=5525 FIT_MIGRATION_TEST_PORT=5526 FIT_DOCS_PREVIEW_PORT=5527 FIT_AI_MOCK_PORT=5528
+$ pnpm --filter @fit-internal/testing exec playwright test --config=../../playwright.config.ts --project=a11y-chromium --workers=1 tests/accessibility/components/q04-core.spec.ts --grep "avatar/fallback" --reporter=line
+$ 输出（节选，报告器关键行）：
+      66 |         // 两个 404 头像均完成回退（img 消失）后再采样，避免扫到加载中间态（c02 先例）
+    > 67 |         await expect(main.locator('img')).toHaveCount(0)
+         |                                           ^
+      68 |         // 失败资源确实经同源夹具返回（外部 URL 请求不会进入该列表）
+      69 |         expect(missingRequests.length).toBeGreaterThan(0)
+      70 |         for (const url of missingRequests) {
+        at H:\MyCodeSpace\FitUI\.worktrees\n05\tests\accessibility\components\q04-core.spec.ts:67:43
+
+  2 failed
+    [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:50:5 › avatar/fallback light 无 serious/critical 无障碍违规
+    [a11y-chromium] › ..\..\tests\accessibility\components\q04-core.spec.ts:50:5 › avatar/fallback dark 无 serious/critical 无障碍违规
+
+$ 结果：2 failed（明 / 暗），失败点 q04-core.spec.ts:67 img 未在 5s 内归零；与 beta2/R07/rc1 验收记录一致。
