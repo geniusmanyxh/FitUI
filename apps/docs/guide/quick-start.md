@@ -2,9 +2,25 @@
 
 ## 1. 安装
 
+FitUI 2.0 当前为 RC 本地候选（Core `2.0.0-rc.1` / AI `1.0.0-rc.1`），**尚未发布 npm**，
+请以 tarball 本地安装（在 FitUI 仓库根产出 tarball，再于目标项目安装）：
+
 ```sh
-pnpm add @geniusmanyxh/fit-ui
+# FitUI 仓库根：构建并产出 tarball
+pnpm install
+pnpm build
+pnpm --filter @geniusmanyxh/fit-ui pack --pack-destination ../fitui-tarballs
+pnpm --filter @geniusmanyxh/fit-ai pack --pack-destination ../fitui-tarballs
+
+# 目标项目（package.json 使用 ESM，即 "type": "module"）
+pnpm add vue@^3.6.0-rc.20
+pnpm add -D vite@^8.4.5 @vitejs/plugin-vue@^6.1.2
+pnpm add <fitui-tarballs 路径>/geniusmanyxh-fit-ui-2.0.0-rc.1.tgz
+# AI 组件（可选，独立包）
+pnpm add <fitui-tarballs 路径>/geniusmanyxh-fit-ai-1.0.0-rc.1.tgz
 ```
+
+完整步骤与已验证消费边界（Vapor / 普通 Vue 宿主 / SSR）见[安装](/guide/installation)。
 
 ## 2. 创建 Vapor 应用入口
 

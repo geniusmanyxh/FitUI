@@ -23,17 +23,49 @@
 
 ## 版本说明
 
-FitUI 2.0 目前处于 **alpha 预发布阶段**：上游 Vue 3.6 仍为预发布版本
-（`vue: ^3.6.0-rc.20`），现阶段仅交付本地候选版本，**尚未发布 npm**。
+FitUI 2.0 处于 **RC 本地候选阶段**：Core `@geniusmanyxh/fit-ui@2.0.0-rc.1`、
+AI `@geniusmanyxh/fit-ai@1.0.0-rc.1` 均为本地候选版本，**尚未发布到 npm**；
+Vue 3.6 仍为预发布版本（`vue: ^3.6.0-rc.20`），正式公开发布由项目负责人另行决定。
+本地安装请从仓库构建产物以 tarball 安装（见下方「快速开始」与文档站
+[安装](apps/docs/guide/installation.md)）；版本线与各版本变更见文档站[更新日志](apps/docs/changelog/index.md)。
+
+已验证消费边界（证据见 `docs/superpowers/reports/rc1-acceptance.md` 与
+`docs/superpowers/reports/RC-compatibility-matrix.md`）：
+
+- **Vapor 宿主**：Vapor 探针构建与 6 个参考应用（全部 Vapor 应用）e2e / 视觉 / 无障碍验证通过。
+- **普通 Vue（VDOM）宿主**：真实 tarball 在独立 Vite + `@vitejs/plugin-vue` 项目中对全部公开示例
+  完成生产构建与严格类型检查（`pnpm test:package`）。
+- **SSR**：未在 RC.1 提供或验证完整 SSR 渲染方案，详见文档站[常见问题](apps/docs/guide/faq.md)。
+
 1.x 稳定版文档见 <http://fitui.itbooks.work>；1.x 源码保留在 Git 历史中（参考提交 `7959d1f`，可用 `git show 7959d1f:<path>` 或 `git worktree add` 检出查阅）。
 
 ## 快速开始
 
+两个包尚未发布 npm，请以 tarball 本地安装（在 FitUI 仓库根执行）：
+
 ```bash
-pnpm add @geniusmanyxh/fit-ui
-# AI 组件（可选，独立包）
-pnpm add @geniusmanyxh/fit-ai
+pnpm install            # 仓库根安装依赖（首次）
+pnpm build              # 构建两个公开包（生成 dist 与生成文件）
+
+# 产出 tarball 到仓库外目录（目录可自定）
+pnpm --filter @geniusmanyxh/fit-ui pack --pack-destination ../fitui-tarballs
+pnpm --filter @geniusmanyxh/fit-ai pack --pack-destination ../fitui-tarballs
+# 产出 ../fitui-tarballs/geniusmanyxh-fit-ui-2.0.0-rc.1.tgz 与
+#      ../fitui-tarballs/geniusmanyxh-fit-ai-1.0.0-rc.1.tgz
 ```
+
+在目标项目（`package.json` 使用 ESM，即 `"type": "module"`）中安装：
+
+```bash
+pnpm add vue@^3.6.0-rc.20
+pnpm add -D vite@^8.4.5 @vitejs/plugin-vue@^6.1.2
+pnpm add <fitui-tarballs 路径>/geniusmanyxh-fit-ui-2.0.0-rc.1.tgz
+# AI 组件（可选，独立包）
+pnpm add <fitui-tarballs 路径>/geniusmanyxh-fit-ai-1.0.0-rc.1.tgz
+```
+
+完整安装步骤、独立项目实测流程与常见问题见文档站[安装](apps/docs/guide/installation.md)与
+[常见问题](apps/docs/guide/faq.md)。
 
 ```vue
 <script setup lang="ts" vapor>
@@ -71,7 +103,7 @@ import { FitButton } from '@geniusmanyxh/fit-ui'
 import '@geniusmanyxh/fit-ui/style'
 ```
 
-完整安装与自动导入配置见文档站「安装」与「快速开始」。
+完整安装（含 tarball 本地安装与样式消费方式）见文档站「安装」与「快速开始」。
 
 ## 从 1.x 迁移
 

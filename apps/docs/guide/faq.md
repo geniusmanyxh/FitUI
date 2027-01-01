@@ -8,11 +8,20 @@
 **Q：两个包是什么关系？需要一起安装吗？**
 
 `@geniusmanyxh/fit-ui`（基础组件）与 `@geniusmanyxh/fit-ai`（AI 组件）是两个独立发布、
-独立版本线的包，可按需分别安装，也可同时安装：
+独立版本线的包，可按需分别安装，也可同时安装。当前版本为 **RC 本地候选
+（`2.0.0-rc.1` / `1.0.0-rc.1`），尚未发布 npm**，请以 tarball 本地安装：
 
 ```sh
-pnpm add @geniusmanyxh/fit-ui
-pnpm add @geniusmanyxh/fit-ai
+# FitUI 仓库根产出 tarball（详见安装页「tarball 本地安装」）
+pnpm build
+pnpm --filter @geniusmanyxh/fit-ui pack --pack-destination ../fitui-tarballs
+pnpm --filter @geniusmanyxh/fit-ai pack --pack-destination ../fitui-tarballs
+
+# 目标项目安装
+pnpm add vue@^3.6.0-rc.20
+pnpm add -D vite@^8.4.5 @vitejs/plugin-vue@^6.1.2
+pnpm add <fitui-tarballs 路径>/geniusmanyxh-fit-ui-2.0.0-rc.1.tgz
+pnpm add <fitui-tarballs 路径>/geniusmanyxh-fit-ai-1.0.0-rc.1.tgz   # 可选
 ```
 
 两个包都声明 `vue: ^3.6.0-rc.20` 为 peerDependency，要求 Node.js 24+ 与 Vite 8
@@ -104,12 +113,12 @@ Vapor 下 `defineModel()` 赋值后同步读回仍是旧值（ADR-001 陷阱 1�
 **Q：`table.sort()` 为什么不触发 `sort` 事件？**
 
 expose 的 `sort()` / `clearSort()` 只改变排序状态，不 emit `sort`（1.x 也是如此）；表头点击
-emit `sort`，C12 起命令式或受控排序状态变化发出 `sort-change`。远程排序使用 `remoteSort` +
+emit `sort`，命令式或受控排序状态变化发出 `sort-change`。远程排序使用 `remoteSort` +
 `sort-change`，详见 [FitTable 表格](/components/table)与[从 1.x 迁移](/guide/migration#rc-1-核对结论与-r01-勘误)。
 
 ## Form / Select 增强能力如何启用
 
-**Q：Beta.2 的 Form 增强能力（嵌套路径、数组字段、动态规则等）要额外配置吗？**
+**Q：Form 增强能力（嵌套路径、数组字段、动态规则等）要额外配置吗？**
 
 不需要开关，全部为增量能力且向后兼容：`prop` 支持点路径与数组下标（`user.address.city`、
 `items.0.name`），`rules` 支持函数形式、`dependencies` 关联校验、异步 `validator` 竞态保护，
@@ -120,7 +129,7 @@ emit `sort`，C12 起命令式或受控排序状态变化发出 `sort-change`。
 
 **Q：Select 的远程搜索、加载 / 错误态、虚拟滚动怎么开启？**
 
-C14 为 `FitSelect` 增量提供以下能力（默认关闭，按需传入 props / 监听事件即可）：
+`FitSelect` 增量提供以下能力（默认关闭，按需传入 props / 监听事件即可）：
 
 - 远程搜索：`remote` 启用内嵌搜索输入并关闭本地过滤，输入变化发出 `search(query)`
   （IME 组合期间不发出，重置为空时发出 `search('')`）；请求、取消与迟到响应判断由业务层负责。
@@ -189,8 +198,9 @@ AI 包也不引入核心包的运行时代码。两包共存时仅共享 `--fit-
 
 版本线规划为：`@geniusmanyxh/fit-ui` `2.0.0-alpha.1 → 2.0.0-alpha.N → 2.0.0-beta.1 →
 2.0.0-rc.1 → 2.0.0`；`@geniusmanyxh/fit-ai` `1.0.0-alpha.1 → 1.0.0-alpha.N → 1.0.0-beta.1 →
-1.0.0-rc.1 → 1.0.0`。RC.1 为**本地发布候选**
-（候选版本号 `2.0.0-rc.1` / `1.0.0-rc.1`，由 changesets 落盘），**未发布 npm、不打正式 tag**；
+1.0.0-rc.1 → 1.0.0`。当前为**本地发布候选**
+（候选版本号 `2.0.0-rc.1` / `1.0.0-rc.1`，由 changesets 落盘），**未发布 npm、不打正式 tag**，
+安装方式见[安装](/guide/installation)（tarball 本地安装）；
 Vue 3.6 仍为预发布版本（`vue: ^3.6.0-rc.20`），正式公开发布由项目负责人另行决定。各版本变更见
 [更新日志](/changelog/)，当前已知边界见[已知限制](/guide/known-limitations)。
 

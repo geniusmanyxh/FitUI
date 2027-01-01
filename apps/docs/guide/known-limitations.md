@@ -42,10 +42,10 @@ WebKit 27.2；12 项目 = Chromium / Firefox / WebKit × 四档视口）：
 
 已知问题与未覆盖项：
 
-- **无障碍既有环境失败 2 项**：`q04-core` 的 `avatar/fallback` 明暗 2 例依赖外部 URL
+- **无障碍既有环境失败 2 项（已修复）**：`q04-core` 的 `avatar/fallback` 明暗 2 例曾依赖外部 URL
   （`https://invalid.example.com/broken.png`）在 5s 内 404 回退；本机网络环境下 5s 内未失败，
-  `img` 数量未归零导致超时。Beta.2 验收已记录为既有环境问题，不修改测试；`q04-core`
-  其余 57 例通过。
+  `img` 数量未归零导致超时。现示例已改用同源确定性失败资源 `/fit-avatar-missing.png`
+  （Playwright 同源 `route.fulfill` 404 夹具），不再依赖外部 DNS，明暗两例复跑通过。
 - **Firefox / WebKit 不覆盖视觉与无障碍**：Playwright 配置仅定义 `visual-chromium` 与
   `a11y-chromium` 两个项目；CI `fit2-nightly` 的 `test:visual` / `test:a11y` 同样只跑 Chromium。
   因此 Firefox / WebKit 的截图基准与 axe 扫描属于「本机与 CI 均未覆盖」的范围边界。
