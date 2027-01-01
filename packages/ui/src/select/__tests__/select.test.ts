@@ -982,6 +982,16 @@ describe('FitSelect 键盘/搜索/异步状态（补充）', () => {
     f.unmount()
   })
 
+  it('defineExpose clear：禁用（含 FormItem 上下文禁用）时忽略，与 DatePicker/TimePicker locked 防护一致', async () => {
+    const h = mountVapor(SelectExposeHost, {
+      props: { modelValue: '1', options, disabled: true },
+    })
+    click(h.container.querySelector('.clear-trigger') as HTMLElement)
+    expect(h.emitted()['update:modelValue']).toBeUndefined()
+    expect(h.emitted().clear).toBeUndefined()
+    h.unmount()
+  })
+
   it('焦点还原：焦点在浮层内时关闭还原到打开前元素；activeElement 非 HTMLElement 不报错', async () => {
     const h = mountVapor(FitSelect, { props: { modelValue: '', options } })
     const cb = combobox(h)

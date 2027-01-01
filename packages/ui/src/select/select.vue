@@ -485,7 +485,7 @@ const showClear = computed(
 )
 
 function clear(): void {
-  if (readonly.value) return
+  if (disabled.value || readonly.value) return
   const empty = multiple ? [] : ''
   emit('update:modelValue', empty)
   emit('change', empty)
@@ -748,7 +748,7 @@ defineExpose({
   focus: focusCombobox,
   /** 失焦组合框。 */
   blur: () => (searchable.value ? inputRef.value?.blur() : controlRef.value?.blur()),
-  /** 清空值并发出 change/clear 事件（只读时不生效）。 */
+  /** 清空值并发出 change/clear 事件（禁用/只读时不生效）。 */
   clear,
 })
 </script>
