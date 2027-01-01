@@ -1,0 +1,5 @@
+
+> fitui@ check:api-freeze H:\MyCodeSpace\FitUI\.worktrees\n04
+> node scripts/check-api-freeze.mjs
+
+[api-freeze] 公开 API 冻结基线一致（差异 0 条）：@geniusmanyxh/fit-ai（15 组件 / 37 类型 / 35 导出子路径 / 19 公开值）；@geniusmanyxh/fit-ui（55 组件 / 179 类型 / 89 导出子路径 / 80 公开值）
