@@ -11,11 +11,21 @@
     "apps/playground/src/**/*.vue",
     "apps/admin-example/src/**/*.ts",
     "apps/admin-example/src/**/*.vue",
+    "apps/ai-workspace-example/src/**/*.ts",
+    "apps/ai-workspace-example/src/**/*.vue",
+    "apps/migration-example/src/**/*.ts",
+    "apps/migration-example/src/**/*.vue",
     "apps/benchmark/src/**/*.ts",
     "tests/fixtures/*/src/**/*.ts",
     "tests/fixtures/*/src/**/*.vue",
     "tests/unit/**/*.ts",
     "*.ts"
   ],
-  "exclude": ["**/dist", "**/node_modules", "apps/docs"]
+  "exclude": [
+    "**/dist",
+    "**/node_modules",
+    "apps/docs",
+    "apps/ai-workspace-example/src/**/__tests__",
+    "apps/migration-example/src/**/__tests__"
+  ]
 }
