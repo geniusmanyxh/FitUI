@@ -111,6 +111,83 @@ test('Table+Pagination：受控切片组合与 sizes 切换不重置页码', asy
   await expect(table.locator('tbody tr').first()).toContainText('记录 11')
 })
 
+// N01 表格加载状态契约 e2e：慢请求（虚拟时钟 3s）期间仅显示加载状态，
+// 空态插槽（含重置按钮）整体退场不进入 Tab 序列；结束后零条记录恢复 empty 插槽。
+test('Table：慢请求期间仅显示加载状态，空态与重置按钮不进入 Tab 序列', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-01-01T00:00:00Z') })
+  await page.goto('/demo/core/table/advanced?theme=light')
+  const table = page.getByTestId('table-advanced-loading')
+  const reset = page.getByTestId('table-advanced-load-reset')
+
+  // 初始空数据：空态插槽（FitEmpty + 重置按钮）可见，且重置按钮可聚焦
+  await expect(table.locator('.fit-empty')).toBeVisible()
+  await expect(reset).toBeVisible()
+  await reset.focus()
+
+  // 模拟慢请求（虚拟时钟 3000ms 不推进）：仅显示加载状态
+  await page.getByTestId('table-advanced-load-empty').click()
+  await expect(table.locator('.fit-loading--cover')).toBeVisible()
+  await expect(table.locator('.fit-table__empty')).toHaveCount(0)
+  await expect(reset).toHaveCount(0)
+  await expect(table).not.toContainText('没有符合条件的记录')
+
+  // 重置按钮不进入 Tab 序列：连续 Tab 焦点不落在重置按钮（元素已不在 DOM）
+  for (let i = 0; i < 8; i++) {
+    await page.keyboard.press('Tab')
+    const focused = await page.evaluate(
+      () => (document.activeElement as HTMLElement | null)?.dataset.testid ?? '',
+    )
+    expect(focused).not.toBe('table-advanced-load-reset')
+  }
+
+  // 推进 3s：请求结束且结果为 0 条 → 恢复显示 empty 插槽（重置按钮回到 Tab 序列）
+  await page.clock.runFor(3000)
+  await expect(table.locator('.fit-loading--cover')).toHaveCount(0)
+  await expect(table.locator('.fit-empty')).toBeVisible()
+  await expect(reset).toBeVisible()
+  await reset.focus()
+})
+
+// N01：数据刷新期间保持行内容与选中状态；loading 切换与同键刷新不重复发 selection-change。
+test('Table：数据刷新期间保持行内容与选中状态，不重复发 selection-change', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-01-01T00:00:00Z') })
+  await page.goto('/demo/core/table/advanced?theme=light')
+  const table = page.getByTestId('table-advanced-loading')
+  const rows = table.locator('tbody tr.fit-table__row')
+  const events = page.getByTestId('table-advanced-load-events')
+
+  // 首次请求返回数据：结束后渲染两行，尚无选中事件
+  await page.getByTestId('table-advanced-load-data').click()
+  await expect(table.locator('.fit-loading--cover')).toBeVisible()
+  await expect(table.locator('.fit-table__empty')).toHaveCount(0)
+  await page.clock.runFor(3000)
+  await expect(table.locator('.fit-loading--cover')).toHaveCount(0)
+  await expect(rows).toHaveCount(2)
+  await expect(events).toHaveText('selection ×0')
+
+  // 勾选第一行：selection ×1
+  await rows.first().locator('.fit-checkbox').click()
+  await expect(events).toHaveText('selection ×1')
+  await expect(rows.first().locator('input[type="checkbox"]')).toBeChecked()
+
+  // 再次请求（同键刷新，3s）：加载期间行内容与选中保持，无空态行
+  await page.getByTestId('table-advanced-load-data').click()
+  await expect(table.locator('.fit-loading--cover')).toBeVisible()
+  await expect(rows).toHaveCount(2)
+  await expect(rows.first()).toContainText('陈立')
+  await expect(rows.first().locator('input[type="checkbox"]')).toBeChecked()
+  await expect(table.locator('.fit-table__empty')).toHaveCount(0)
+  await expect(events).toHaveText('selection ×1')
+
+  // 请求结束（同主键替换引用）：选中保持且不重复发 selection-change
+  await page.clock.runFor(3000)
+  await expect(table.locator('.fit-loading--cover')).toHaveCount(0)
+  await expect(rows).toHaveCount(2)
+  await expect(rows.first()).toContainText('陈立')
+  await expect(rows.first().locator('input[type="checkbox"]')).toBeChecked()
+  await expect(events).toHaveText('selection ×1')
+})
+
 test('Pagination：页码/prev/next 边界与键盘可达', async ({ page }) => {
   await page.goto('/demo/core/pagination/basic?theme=light')
   const nav = page.getByTestId('pagination-basic')

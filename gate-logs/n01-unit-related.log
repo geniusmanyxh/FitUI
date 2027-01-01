@@ -1,0 +1,13 @@
+
+ RUN  v4.1.12 H:/MyCodeSpace/FitUI/.worktrees/n01
+
+ ✓ |unit| tests/unit/table-types.test.ts (1 test) 3ms
+ ✓ |unit| tests/unit/theme/state-matrix.test.ts (9 tests) 14ms
+ ✓ |unit| tests/unit/scripts/api-freeze.test.ts (16 tests) 3915ms
+     ✓ 临时副本修改默认值：快照检出 prop-default 且 CLI 非零退出  2100ms
+
+ Test Files  3 passed (3)
+      Tests  26 passed (26)
+   Start at  08:10:29
+   Duration  5.02s (transform 225ms, setup 0ms, import 427ms, tests 3.93s, environment 2.13s)
+

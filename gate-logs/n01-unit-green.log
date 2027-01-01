@@ -1,0 +1,10 @@
+
+ RUN  v4.1.12 H:/MyCodeSpace/FitUI/.worktrees/n01
+
+ ✓ |unit| packages/ui/src/table/__tests__/table-loading-state.test.ts (10 tests) 105ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  08:02:58
+   Duration  2.07s (transform 892ms, setup 0ms, import 1.26s, tests 105ms, environment 552ms)
+

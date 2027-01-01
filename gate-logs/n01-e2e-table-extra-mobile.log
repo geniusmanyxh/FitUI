@@ -1,0 +1,50 @@
+[WebServer] (node:17428) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:40480) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:36620) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:43652) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:16792) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:42968) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:29124) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:18168) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:32048) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] The `runner` config loader is deprecated and will be removed in Vite 9. Use `bundle` or `native` instead.
+[WebServer] (node:42140) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] docs 构建完成，用时 8.9s
+(node:22852) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+Running 19 tests using 1 worker
+
+(node:28264) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium-mobile-390] › ..\..\tests\e2e\components\c12.spec.ts:6:1 › Table：remoteSort 仅通知业务、sort-change 取消传 null 且 sort 保持旧契约 (902ms)
+  ok  2 [chromium-mobile-390] › ..\..\tests\e2e\components\c12.spec.ts:46:1 › Table：受控 selectedRowKeys 跨页保持与外部更新 (974ms)
+  ok  3 [chromium-mobile-390] › ..\..\tests\e2e\components\c12.spec.ts:85:1 › Table：固定列 sticky 偏移、边缘阴影与横向滚动对齐 (662ms)
+  ok  4 [chromium-mobile-390] › ..\..\tests\e2e\components\c12.spec.ts:137:1 › Table：列宽调整拖动、键盘、minWidth 钳制与 column-resize 事件 (647ms)
+  ok  5 [chromium-mobile-390] › ..\..\tests\e2e\components\c12.spec.ts:175:1 › Table：树形展开/收起、缩进、懒加载加载态与可见行选择 (957ms)
+  ok  6 [chromium-mobile-390] › ..\..\tests\e2e\components\c12.spec.ts:216:1 › Table：虚拟滚动仅渲染可视区、键盘滚动、选择/排序/固定列正确 (964ms)
+  ok  7 [chromium-mobile-390] › ..\..\tests\e2e\components\c12.spec.ts:274:1 › Table：行展开 #expand 插槽、rowExpandable 禁用与受控展开键 (630ms)
+  ok  8 [chromium-mobile-390] › ..\..\tests\e2e\components\c12.spec.ts:307:1 › Table：列配置显示隐藏、顺序调整与 localStorage 持久化 (1.1s)
+  ok  9 [chromium-mobile-390] › ..\..\tests\e2e\components\e04-i18n.spec.ts:11:3 › E04 国际化体系 › 核心组件：默认 zh-CN 文案与 ARIA 标签 (1.4s)
+  ok 10 [chromium-mobile-390] › ..\..\tests\e2e\components\e04-i18n.spec.ts:118:3 › E04 国际化体系 › 核心组件：运行时切换 en-US 与显式 props 优先 (1.3s)
+  ok 11 [chromium-mobile-390] › ..\..\tests\e2e\components\e04-i18n.spec.ts:231:3 › E04 国际化体系 › 核心组件：嵌套 Provider 隔离与未知语言回退 zh-CN (756ms)
+  ok 12 [chromium-mobile-390] › ..\..\tests\e2e\components\e04-i18n.spec.ts:264:3 › E04 国际化体系 › 核心组件：表单校验错误随语言切换响应式重算 (744ms)
+  ok 13 [chromium-mobile-390] › ..\..\tests\e2e\components\e04-i18n.spec.ts:285:3 › E04 国际化体系 › 长文案布局：分页 / 对话框 / 代码块 / AI 输入区不溢出且关键操作可见 (1.4s)
+  ok 14 [chromium-mobile-390] › ..\..\tests\e2e\components\e04-i18n.spec.ts:378:3 › E04 国际化体系 › 核心组件：中英文页面 axe 无 serious/critical 违规 (1.2s)
+  ok 15 [chromium-mobile-390] › ..\..\tests\e2e\components\e04-i18n.spec.ts:387:3 › E04 国际化体系 › AI 组件：独立语言配置、运行时切换与嵌套 Provider (961ms)
+  ok 16 [chromium-mobile-390] › ..\..\tests\e2e\components\e04-i18n.spec.ts:464:3 › E04 国际化体系 › AI 组件：中英文页面 axe 无 serious/critical 违规 (1.1s)
+  ok 17 [chromium-mobile-390] › ..\..\tests\e2e\integration\table-pagination.spec.ts:10:1 › Table+Pagination 受控组合：跨页排序、跨页选择保留、sizes 重算切片 (777ms)
+  ok 18 [chromium-mobile-390] › ..\..\tests\e2e\integration\table-pagination.spec.ts:60:1 › Table+Pagination 跨页全选：当前页全选合并、取消全选保留其他页选择 (743ms)
+  ok 19 [chromium-mobile-390] › ..\..\tests\e2e\integration\table-pagination.spec.ts:103:1 › Table+Pagination 排序后选择：选中态随行移动保持，取消排序保持静默 (773ms)
+
+  19 passed (39.1s)

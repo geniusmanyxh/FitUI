@@ -1,0 +1,40 @@
+[WebServer] (node:5872) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:24196) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:30576) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:40240) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:43836) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:42148) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:8552) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:15084) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:36468) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] The `runner` config loader is deprecated and will be removed in Vite 9. Use `bundle` or `native` instead.
+[WebServer] (node:10716) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] docs 构建完成，用时 5.8s
+(node:40300) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+Running 9 tests using 1 worker
+
+(node:31964) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chromium-mobile-390] › ..\..\tests\e2e\components\c09.spec.ts:7:1 › Table：th 整格排序循环 desc→取消→asc→desc 与 aria-sort，按钮路径不双发 (623ms)
+  ok 2 [chromium-mobile-390] › ..\..\tests\e2e\components\c09.spec.ts:43:1 › Table：多选/全选半选/不可选行与单选替换 (582ms)
+  ok 3 [chromium-mobile-390] › ..\..\tests\e2e\components\c09.spec.ts:73:1 › Table：空态文案与合并单元格/合计行 (324ms)
+  ok 4 [chromium-mobile-390] › ..\..\tests\e2e\components\c09.spec.ts:92:1 › Table+Pagination：受控切片组合与 sizes 切换不重置页码 (342ms)
+  ok 5 [chromium-mobile-390] › ..\..\tests\e2e\components\c09.spec.ts:116:1 › Table：慢请求期间仅显示加载状态，空态与重置按钮不进入 Tab 序列 (413ms)
+  ok 6 [chromium-mobile-390] › ..\..\tests\e2e\components\c09.spec.ts:152:1 › Table：数据刷新期间保持行内容与选中状态，不重复发 selection-change (470ms)
+  ok 7 [chromium-mobile-390] › ..\..\tests\e2e\components\c09.spec.ts:191:1 › Pagination：页码/prev/next 边界与键盘可达 (368ms)
+  ok 8 [chromium-mobile-390] › ..\..\tests\e2e\components\c09.spec.ts:211:1 › Pagination：jumper 钳制/Enter 单次提交与 sizes 联动页数 (352ms)
+  ok 9 [chromium-mobile-390] › ..\..\tests\e2e\components\c09.spec.ts:244:3 › 画廊 C09 分片 › 排序/选择半选/合并/空态/分页矩阵与暗色切换 (1.2s)
+
+  9 passed (18.4s)

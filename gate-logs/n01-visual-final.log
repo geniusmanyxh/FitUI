@@ -1,0 +1,96 @@
+[WebServer] (node:36860) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:34492) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:38168) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:6784) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:37252) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:41312) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:33428) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:12384) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:31896) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] The `runner` config loader is deprecated and will be removed in Vite 9. Use `bundle` or `native` instead.
+[WebServer] (node:7708) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] 未选中 e2e 项目，跳过 docs 构建
+
+Running 64 tests using 1 worker
+
+(node:24404) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [visual-chromium] › ..\..\tests\visual\admin-example\admin-example.spec.ts:25:1 › admin-example 亮色基准 (715ms)
+  ok  2 [visual-chromium] › ..\..\tests\visual\admin-example\admin-example.spec.ts:31:1 › admin-example 暗色基准 (652ms)
+admin-example 明暗基准差异像素数: 1296000
+  ok  3 [visual-chromium] › ..\..\tests\visual\admin-example\admin-example.spec.ts:37:1 › admin-example 明暗基准确为不同渲染结果（差异像素数 > 0） (116ms)
+  ok  4 [visual-chromium] › ..\..\tests\visual\components\c09.spec.ts:12:1 › C09 画廊亮色基准 (1.3s)
+  ok  5 [visual-chromium] › ..\..\tests\visual\components\c09.spec.ts:23:1 › C09 画廊暗色基准 (1.2s)
+  ok  6 [visual-chromium] › ..\..\tests\visual\components\c12.spec.ts:23:5 › C12 remote-sort light 基准 (407ms)
+  ok  7 [visual-chromium] › ..\..\tests\visual\components\c12.spec.ts:23:5 › C12 controlled-selection light 基准 (415ms)
+  ok  8 [visual-chromium] › ..\..\tests\visual\components\c12.spec.ts:23:5 › C12 fixed-columns light 基准 (435ms)
+  ok  9 [visual-chromium] › ..\..\tests\visual\components\c12.spec.ts:23:5 › C12 column-resize light 基准 (378ms)
+  ok 10 [visual-chromium] › ..\..\tests\visual\components\c12.spec.ts:23:5 › C12 tree light 基准 (379ms)
+  ok 11 [visual-chromium] › ..\..\tests\visual\components\c12.spec.ts:23:5 › C12 virtual light 基准 (479ms)
+  ok 12 [visual-chromium] › ..\..\tests\visual\components\c12.spec.ts:23:5 › C12 expand light 基准 (381ms)
+  ok 13 [visual-chromium] › ..\..\tests\visual\components\c12.spec.ts:23:5 › C12 column-config light 基准 (399ms)
+  ok 14 [visual-chromium] › ..\..\tests\visual\components\c12.spec.ts:23:5 › C12 remote-sort dark 基准 (379ms)
+  ok 15 [visual-chromium] › ..\..\tests\visual\components\c12.spec.ts:23:5 › C12 controlled-selection dark 基准 (380ms)
+  ok 16 [visual-chromium] › ..\..\tests\visual\components\c12.spec.ts:23:5 › C12 fixed-columns dark 基准 (400ms)
+  ok 17 [visual-chromium] › ..\..\tests\visual\components\c12.spec.ts:23:5 › C12 column-resize dark 基准 (365ms)
+  ok 18 [visual-chromium] › ..\..\tests\visual\components\c12.spec.ts:23:5 › C12 tree dark 基准 (399ms)
+  ok 19 [visual-chromium] › ..\..\tests\visual\components\c12.spec.ts:23:5 › C12 virtual dark 基准 (464ms)
+  ok 20 [visual-chromium] › ..\..\tests\visual\components\c12.spec.ts:23:5 › C12 expand dark 基准 (380ms)
+  ok 21 [visual-chromium] › ..\..\tests\visual\components\c12.spec.ts:23:5 › C12 column-config dark 基准 (364ms)
+  ok 22 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:46:5 › 状态矩阵 UI buttons light 基准 (466ms)
+  ok 23 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:46:5 › 状态矩阵 UI inputs light 基准 (463ms)
+  ok 24 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:46:5 › 状态矩阵 UI choices light 基准 (466ms)
+  ok 25 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:46:5 › 状态矩阵 UI selection light 基准 (483ms)
+  ok 26 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:46:5 › 状态矩阵 UI feedback light 基准 (452ms)
+  ok 27 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:46:5 › 状态矩阵 UI overlays light 基准 (455ms)
+  ok 28 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:46:5 › 状态矩阵 UI table-form light 基准 (443ms)
+  ok 29 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:61:5 › 状态矩阵 AI sender light 基准 (452ms)
+  ok 30 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:61:5 › 状态矩阵 AI prompts light 基准 (416ms)
+  ok 31 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:61:5 › 状态矩阵 AI bubble light 基准 (458ms)
+  ok 32 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:61:5 › 状态矩阵 AI chat light 基准 (425ms)
+  ok 33 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:46:5 › 状态矩阵 UI buttons dark 基准 (460ms)
+  ok 34 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:46:5 › 状态矩阵 UI inputs dark 基准 (438ms)
+  ok 35 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:46:5 › 状态矩阵 UI choices dark 基准 (464ms)
+  ok 36 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:46:5 › 状态矩阵 UI selection dark 基准 (459ms)
+  ok 37 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:46:5 › 状态矩阵 UI feedback dark 基准 (477ms)
+  ok 38 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:46:5 › 状态矩阵 UI overlays dark 基准 (459ms)
+  ok 39 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:46:5 › 状态矩阵 UI table-form dark 基准 (482ms)
+  ok 40 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:61:5 › 状态矩阵 AI sender dark 基准 (510ms)
+  ok 41 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:61:5 › 状态矩阵 AI prompts dark 基准 (496ms)
+  ok 42 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:61:5 › 状态矩阵 AI bubble dark 基准 (452ms)
+  ok 43 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:61:5 › 状态矩阵 AI chat dark 基准 (425ms)
+  ok 44 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:143:5 › 状态矩阵交互 button-hover light 基准 (545ms)
+  ok 45 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:143:5 › 状态矩阵交互 button-focus light 基准 (499ms)
+  ok 46 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:143:5 › 状态矩阵交互 input-hover light 基准 (566ms)
+  ok 47 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:143:5 › 状态矩阵交互 input-focus light 基准 (532ms)
+  ok 48 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:143:5 › 状态矩阵交互 select-focus light 基准 (514ms)
+  ok 49 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:143:5 › 状态矩阵交互 ai-sender-focus light 基准 (496ms)
+  ok 50 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:143:5 › 状态矩阵交互 button-hover dark 基准 (585ms)
+  ok 51 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:143:5 › 状态矩阵交互 button-focus dark 基准 (625ms)
+  ok 52 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:143:5 › 状态矩阵交互 input-hover dark 基准 (554ms)
+  ok 53 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:143:5 › 状态矩阵交互 input-focus dark 基准 (543ms)
+  ok 54 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:143:5 › 状态矩阵交互 select-focus dark 基准 (497ms)
+  ok 55 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:143:5 › 状态矩阵交互 ai-sender-focus dark 基准 (446ms)
+  ok 56 [visual-chromium] › ..\..\tests\visual\components\e05-state-matrix.spec.ts:163:1 › 矩阵数据源覆盖的组件均在示例页有对应单元格 (452ms)
+  ok 57 [visual-chromium] › ..\..\tests\visual\components\gallery.spec.ts:12:1 › 画廊亮色基准 (1.8s)
+  ok 58 [visual-chromium] › ..\..\tests\visual\components\gallery.spec.ts:19:1 › 画廊暗色基准 (2.9s)
+  ok 59 [visual-chromium] › ..\..\tests\visual\migration-example\migration-example.spec.ts:26:1 › migration-example 亮色基准 (547ms)
+  ok 60 [visual-chromium] › ..\..\tests\visual\migration-example\migration-example.spec.ts:32:1 › migration-example 暗色基准 (438ms)
+migration-example 明暗基准差异像素数: 1296000
+  ok 61 [visual-chromium] › ..\..\tests\visual\migration-example\migration-example.spec.ts:38:1 › migration-example 明暗基准确为不同渲染结果（差异像素数 > 0） (92ms)
+  ok 62 [visual-chromium] › ..\..\tests\visual\theme-baseline.spec.ts:14:1 › playground 亮色基准 (413ms)
+  ok 63 [visual-chromium] › ..\..\tests\visual\theme-baseline.spec.ts:21:1 › playground 暗色基准 (504ms)
+明暗基准差异像素数: 8388000
+  ok 64 [visual-chromium] › ..\..\tests\visual\theme-baseline.spec.ts:28:1 › 明暗基准确为不同渲染结果（差异像素数 > 0） (208ms)
+
+  64 passed (41.2s)

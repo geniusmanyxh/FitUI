@@ -1,5 +1,7 @@
 <script setup lang="ts" vapor>
-import { shallowRef } from 'vue'
+import { onUnmounted, shallowRef } from 'vue'
+import { FitButton } from '../../button/index'
+import { FitEmpty } from '../../empty/index'
 import { FitTable } from '../index'
 import type { FitTableColumn, FitTableRow, FitTableSpan } from '../types'
 
@@ -34,6 +36,40 @@ function summaryMethod({ data: rows }: { data: FitTableRow[] }) {
   const total = rows.reduce((sum, row) => sum + Number(row.score ?? 0), 0)
   return ['', '', '平均分', (total / rows.length).toFixed(1)]
 }
+
+// 加载×空态互斥演示（N01）：慢请求（3s）期间仅显示加载状态，结束后按结果
+// 回到数据行或 empty 插槽（含重置按钮，仅非加载态存在并可聚焦）
+const loadRows = shallowRef<FitTableRow[]>([])
+const loadLoading = shallowRef(false)
+const loadSelectionCount = shallowRef(0)
+const loadColumns: FitTableColumn[] = [
+  { key: 'sel', type: 'selection', width: 44 },
+  { key: 'name', label: '姓名', minWidth: 110 },
+  { key: 'score', label: '绩效分', width: 110, align: 'right' },
+]
+const loadSeedRows: FitTableRow[] = [
+  { id: 1, name: '陈立', score: 92 },
+  { id: 2, name: '林晚', score: 88 },
+]
+let loadTimer: ReturnType<typeof setTimeout> | null = null
+function clearLoadTimer() {
+  if (loadTimer !== null) {
+    clearTimeout(loadTimer)
+    loadTimer = null
+  }
+}
+onUnmounted(clearLoadTimer)
+
+// withResult=true 返回两行数据（已有数据时再次点击等价同键刷新），false 返回空结果
+function simulateRequest(withResult: boolean) {
+  clearLoadTimer()
+  loadLoading.value = true
+  loadTimer = setTimeout(() => {
+    loadTimer = null
+    loadRows.value = withResult ? loadSeedRows.map((row) => ({ ...row })) : []
+    loadLoading.value = false
+  }, 3000)
+}
 </script>
 
 <template>
@@ -66,6 +102,38 @@ function summaryMethod({ data: rows }: { data: FitTableRow[] }) {
       empty-text="没有符合条件的记录"
       data-testid="table-advanced-empty"
     />
+    <div class="table-advanced-load-controls">
+      <FitButton size="sm" data-testid="table-advanced-load-empty" @click="simulateRequest(false)">
+        模拟慢请求（空结果）
+      </FitButton>
+      <FitButton size="sm" data-testid="table-advanced-load-data" @click="simulateRequest(true)">
+        模拟慢请求（返回数据）
+      </FitButton>
+      <span data-testid="table-advanced-load-events">selection ×{{ loadSelectionCount }}</span>
+    </div>
+    <FitTable
+      :data="loadRows"
+      :columns="loadColumns"
+      row-key="id"
+      :loading="loadLoading"
+      loading-text="加载中"
+      empty-text="没有符合条件的记录"
+      data-testid="table-advanced-loading"
+      @selection-change="loadSelectionCount++"
+    >
+      <template #empty>
+        <div class="table-advanced-load-empty">
+          <FitEmpty description="没有符合条件的记录" />
+          <FitButton
+            size="sm"
+            data-testid="table-advanced-load-reset"
+            @click="simulateRequest(false)"
+          >
+            重置筛选
+          </FitButton>
+        </div>
+      </template>
+    </FitTable>
   </div>
 </template>
 
@@ -74,5 +142,16 @@ function summaryMethod({ data: rows }: { data: FitTableRow[] }) {
   display: flex;
   flex-direction: column;
   gap: var(--fit-space-16);
+}
+.table-advanced-load-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--fit-space-8);
+}
+.table-advanced-load-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--fit-space-8);
 }
 </style>

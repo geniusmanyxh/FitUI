@@ -1,0 +1,122 @@
+
+ RUN  v4.1.12 H:/MyCodeSpace/FitUI/.worktrees/n01
+
+stderr | packages/ui/src/table/__tests__/table-loading-state.test.ts > FitTable 加载状态契约（N01 四态矩阵） > 契约④ loading=false + 非空 data：正常渲染数据行
+[FitTable] 未设置 row-key，回退为对象身份键（WeakMap）；建议提供稳定主键字段以保证跨数据更新的选中/当前行语义。
+
+ ❯ |unit| packages/ui/src/table/__tests__/table-loading-state.test.ts (10 tests | 3 failed) 85ms
+     × 契约① loading=true + 空 data：仅显示加载状态，无空态行/文案/插槽内容 34ms
+     ✓ 契约② loading=true + 非空 data：显示刷新状态，保留行内容与选中状态 13ms
+     ✓ 契约③ loading=false + 空 data：显示默认空态（FitEmpty + 字典文案） 5ms
+     ✓ 契约③ 变体 loading=false + 空 data：empty 插槽完全自定义（含重置按钮） 4ms
+     ✓ 契约④ loading=false + 非空 data：正常渲染数据行 3ms
+     × 首屏加载（空数据）结束后：零条记录恢复显示 empty 插槽 3ms
+     × 空态展示中重新发起请求：空态（含重置按钮）退场，回到仅加载状态 4ms
+     ✓ 已有数据刷新期间保持行内容与选中状态；同主键刷新不发 selection-change 7ms
+     ✓ loading 反复切换不产生任何事件（重复事件防护） 6ms
+     ✓ aria-busy 语义保留：加载态标注、非加载态移除（空数据场景） 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-loading-state.test.ts > FitTable 加载状态契约（N01 四态矩阵） > 契约① loading=true + 空 data：仅显示加载状态，无空态行/文案/插槽内容
+AssertionError: expected <td class="fit-table__empty" …(1)>…(1)</td> to be null
+
+- Expected:
+null
+
++ Received:
+<td
+  class="fit-table__empty"
+  colspan="2"
+>
+  <div>
+    没有符合条件的记录
+    <button
+      data-testid="n01-empty-reset"
+      type="button"
+    >
+      重置筛选
+    </button>
+  </div>
+</td>
+
+ ❯ packages/ui/src/table/__tests__/table-loading-state.test.ts:59:37
+     57|     expect(coverOf(h.container)).not.toBeNull()
+     58|     // 慢请求期间不存在空状态文案（自定义 emptyText 与默认字典均不可见）
+     59|     expect(emptyRowOf(h.container)).toBeNull()
+       |                                     ^
+     60|     expect(h.container.textContent).not.toContain(EMPTY_TEXT)
+     61|     expect(h.container.textContent).not.toContain('暂无数据')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-loading-state.test.ts > FitTable 加载状态迁移（N01 必测行为） > 首屏加载（空数据）结束后：零条记录恢复显示 empty 插槽
+AssertionError: expected <td class="fit-table__empty" …(1)>…(1)</td> to be null
+
+- Expected:
+null
+
++ Received:
+<td
+  class="fit-table__empty"
+  colspan="2"
+>
+  <div>
+    没有符合条件的记录
+    <button
+      data-testid="n01-empty-reset"
+      type="button"
+    >
+      重置筛选
+    </button>
+  </div>
+</td>
+
+ ❯ packages/ui/src/table/__tests__/table-loading-state.test.ts:117:37
+    115|     })
+    116|     expect(coverOf(h.container)).not.toBeNull()
+    117|     expect(emptyRowOf(h.container)).toBeNull()
+       |                                     ^
+    118|     await h.setProps({ loading: false })
+    119|     const empty = emptyRowOf(h.container)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |unit| packages/ui/src/table/__tests__/table-loading-state.test.ts > FitTable 加载状态迁移（N01 必测行为） > 空态展示中重新发起请求：空态（含重置按钮）退场，回到仅加载状态
+AssertionError: expected <td class="fit-table__empty" …(1)>…(1)</td> to be null
+
+- Expected:
+null
+
++ Received:
+<td
+  class="fit-table__empty"
+  colspan="2"
+>
+  <div>
+    没有符合条件的记录
+    <button
+      data-testid="n01-empty-reset"
+      type="button"
+    >
+      重置筛选
+    </button>
+  </div>
+</td>
+
+ ❯ packages/ui/src/table/__tests__/table-loading-state.test.ts:134:37
+    132|     await h.setProps({ loading: true })
+    133|     expect(coverOf(h.container)).not.toBeNull()
+    134|     expect(emptyRowOf(h.container)).toBeNull()
+       |                                     ^
+    135|     expect(resetButtonOf(h.container)).toBeNull()
+    136|     h.unmount()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 7 passed (10)
+   Start at  08:02:42
+   Duration  2.10s (transform 780ms, setup 0ms, import 1.35s, tests 85ms, environment 513ms)
+

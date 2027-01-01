@@ -1,0 +1,53 @@
+[WebServer] (node:28676) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:19864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:36292) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:4376) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:37736) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:29084) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:21076) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:17020) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:28644) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] The `runner` config loader is deprecated and will be removed in Vite 9. Use `bundle` or `native` instead.
+[WebServer] (node:17524) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] 未选中 e2e 项目，跳过 docs 构建
+
+Running 24 tests using 1 worker
+
+(node:22076) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [a11y-chromium] › ..\..\tests\accessibility\components\c12.spec.ts:23:5 › table/remote-sort light 无 serious/critical 无障碍违规 (486ms)
+  ok  2 [a11y-chromium] › ..\..\tests\accessibility\components\c12.spec.ts:23:5 › table/controlled-selection light 无 serious/critical 无障碍违规 (436ms)
+  ok  3 [a11y-chromium] › ..\..\tests\accessibility\components\c12.spec.ts:23:5 › table/fixed-columns light 无 serious/critical 无障碍违规 (431ms)
+  ok  4 [a11y-chromium] › ..\..\tests\accessibility\components\c12.spec.ts:23:5 › table/column-resize light 无 serious/critical 无障碍违规 (373ms)
+  ok  5 [a11y-chromium] › ..\..\tests\accessibility\components\c12.spec.ts:23:5 › table/tree light 无 serious/critical 无障碍违规 (380ms)
+  ok  6 [a11y-chromium] › ..\..\tests\accessibility\components\c12.spec.ts:23:5 › table/virtual light 无 serious/critical 无障碍违规 (457ms)
+  ok  7 [a11y-chromium] › ..\..\tests\accessibility\components\c12.spec.ts:23:5 › table/expand light 无 serious/critical 无障碍违规 (384ms)
+  ok  8 [a11y-chromium] › ..\..\tests\accessibility\components\c12.spec.ts:23:5 › table/column-config light 无 serious/critical 无障碍违规 (380ms)
+  ok  9 [a11y-chromium] › ..\..\tests\accessibility\components\c12.spec.ts:23:5 › table/remote-sort dark 无 serious/critical 无障碍违规 (372ms)
+  ok 10 [a11y-chromium] › ..\..\tests\accessibility\components\c12.spec.ts:23:5 › table/controlled-selection dark 无 serious/critical 无障碍违规 (372ms)
+  ok 11 [a11y-chromium] › ..\..\tests\accessibility\components\c12.spec.ts:23:5 › table/fixed-columns dark 无 serious/critical 无障碍违规 (395ms)
+  ok 12 [a11y-chromium] › ..\..\tests\accessibility\components\c12.spec.ts:23:5 › table/column-resize dark 无 serious/critical 无障碍违规 (392ms)
+  ok 13 [a11y-chromium] › ..\..\tests\accessibility\components\c12.spec.ts:23:5 › table/tree dark 无 serious/critical 无障碍违规 (393ms)
+  ok 14 [a11y-chromium] › ..\..\tests\accessibility\components\c12.spec.ts:23:5 › table/virtual dark 无 serious/critical 无障碍违规 (471ms)
+  ok 15 [a11y-chromium] › ..\..\tests\accessibility\components\c12.spec.ts:23:5 › table/expand dark 无 serious/critical 无障碍违规 (394ms)
+  ok 16 [a11y-chromium] › ..\..\tests\accessibility\components\c12.spec.ts:23:5 › table/column-config dark 无 serious/critical 无障碍违规 (400ms)
+  ok 17 [a11y-chromium] › ..\..\tests\accessibility\components\c12.spec.ts:33:3 › 动态交互态 › 远程排序 loading 态无障碍违规为零 (439ms)
+  ok 18 [a11y-chromium] › ..\..\tests\accessibility\components\c12.spec.ts:40:3 › 动态交互态 › 树形展开与懒加载加载态无障碍违规为零 (825ms)
+  ok 19 [a11y-chromium] › ..\..\tests\accessibility\components\c12.spec.ts:59:3 › 动态交互态 › 虚拟滚动滚动后无障碍违规为零 (505ms)
+  ok 20 [a11y-chromium] › ..\..\tests\accessibility\components\c12.spec.ts:70:3 › 动态交互态 › 行展开态无障碍违规为零 (445ms)
+  ok 21 [a11y-chromium] › ..\..\tests\accessibility\components\c12.spec.ts:78:3 › 动态交互态 › 列配置切换显隐与顺序后无障碍违规为零 (540ms)
+  ok 22 [a11y-chromium] › ..\..\tests\accessibility\components\c12.spec.ts:88:3 › 动态交互态 › 列宽手柄键盘聚焦态无障碍违规为零 (473ms)
+  ok 23 [a11y-chromium] › ..\..\tests\accessibility\components\c12.spec.ts:106:5 › 画廊 C12 回归 › 画廊 light 无 serious/critical 无障碍违规 (2.5s)
+  ok 24 [a11y-chromium] › ..\..\tests\accessibility\components\c12.spec.ts:106:5 › 画廊 C12 回归 › 画廊 dark 无 serious/critical 无障碍违规 (3.1s)
+
+  24 passed (27.2s)
