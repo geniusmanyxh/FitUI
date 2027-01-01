@@ -173,7 +173,7 @@ Beta.3 阶段验收通过：`reports/beta3-acceptance.md`（2026-12-31，验收 
 | N03 | AI 工作台首屏与移动交互修复 | fit2/n03-ai-mobile | .worktrees/n03 | N00 | M1 | ACCEPTED（合并 8e7541e） |
 | N04 | 表单与弹层一致性专项 | fit2/n04-form-overlay | .worktrees/n04 | N00 | M1 | ACCEPTED（合并 1074590） |
 | N05 | 测试稳定性与发布文档修复 | fit2/n05-stability-docs | .worktrees/n05 | N00 | M1 | ACCEPTED（合并 eb0398b） |
-| N06 | RC.2 集成验收（Lead） | fit2/n00-integration | .worktrees/integration | N01–N05 | M1 | READY |
+| N06 | RC.2 集成验收（Lead） | fit2/n00-integration | .worktrees/integration | N01–N05 | M1 | ACCEPTED（2.0.0-rc.2 形成，见 m1-rc2-acceptance.md） |
 
 派发顺序（方案第十三章，每批 ≤3）：01 批 N01｜N02｜N03 并行（Agent A/B/C）；02 批 N04｜N05（A/B）+ 评审（C）；03 批 N06 Lead 验收。基准与端口见 ADR-013；任务卡 `base` 字段在派发时由 Lead 填实际集成 SHA。
 
