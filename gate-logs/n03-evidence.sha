@@ -1,0 +1,13 @@
+84b9bbd8e1fda91092379bb1ce4b55c39eb186ef46ad2832fb3b801c2d974f56 *apps/ai-workspace-example/index.html
+7f4771c681232aaabe107b73e7a86e0ff58cf10a178a33544d15ca13baffc038 *apps/ai-workspace-example/src/app.vue
+e223831a02f589f00e4a02d4cee0ffdf8bc783f92447488c9e74898d56617b61 *apps/ai-workspace-example/src/styles.css
+ed882159a30a8647df449ce28e6eaa0d62a2bd7f50c81b1dbb46621575b7aca0 *apps/ai-workspace-example/src/components/app-header.vue
+02d88b05d3225638d437989a89e3e09526ac7785462e1d1b4fada78b1b8aea10 *apps/ai-workspace-example/src/components/chat-panel.vue
+3159a689b564bd05452ed57d7a937ea299296a93a6f317574097ab38894e2925 *apps/ai-workspace-example/src/components/composer-panel.vue
+2a56e07f64cf03323b1035421c4502f73bf2d4833d26ea24de23e2340f6e1695 *apps/ai-workspace-example/src/components/conversation-sidebar.vue
+dc76067856cd67b0a5f80c50217fbcc624e83a67b5249ec9a42692f24acd4ca1 *apps/ai-workspace-example/src/composables/responsive-layout.ts
+ceef0dae81ce08c866865c6da25a37fee8e98095cf7d1693d32a7c64316f66ab *apps/ai-workspace-example/src/__tests__/app-source.test.ts
+1ab9bddc89703f60c899d6c3897ef4cb6eaa9648de8bb0c212c65abf987ad665 *apps/ai-workspace-example/src/__tests__/responsive-layout.test.ts
+7ea40977d97fb9e2edae9730041623df6cb367282ecabd1f2765874c99792958 *tests/e2e/ai-workspace-example/ai-workspace-example.spec.ts
+866b04163edc94708a18de52c422f0cbd9e479f65ea117b332b25cd16c0659cf *tests/accessibility/ai-workspace-example/ai-workspace-example.spec.ts
+c7580930c739bf3bd1832dc66544d70ae12800dfaf08c1267dd445f230a63a54 *docs/superpowers/reports/N03-report.md

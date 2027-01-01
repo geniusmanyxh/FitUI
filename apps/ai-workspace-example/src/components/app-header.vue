@@ -42,7 +42,9 @@ const emit = defineEmits<{
   align-items: center;
   justify-content: space-between;
   gap: var(--fit-space-12);
-  padding: var(--fit-space-12) var(--fit-space-24);
+  /* 顶部安全区（刘海屏）：env 小于常规内边距时不额外撑高 */
+  padding: max(var(--fit-space-12), env(safe-area-inset-top)) var(--fit-space-24)
+    var(--fit-space-12);
   border-bottom: var(--fit-border-width) solid var(--fit-color-border);
   background: var(--fit-color-bg-surface);
 }
@@ -96,7 +98,18 @@ const emit = defineEmits<{
 
 @media (max-width: 767px) {
   .aiw-header {
-    padding: var(--fit-space-12);
+    padding: max(var(--fit-space-8), env(safe-area-inset-top)) var(--fit-space-12)
+      var(--fit-space-8);
+  }
+
+  /* 移动端压缩首屏垂直占用：隐藏品牌副标题 */
+  .aiw-header__subtitle {
+    display: none;
+  }
+
+  .aiw-header__logo {
+    width: 28px;
+    height: 28px;
   }
 }
 </style>

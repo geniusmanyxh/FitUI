@@ -4,16 +4,31 @@ import { FitButton } from '@geniusmanyxh/fit-ui/button'
 import { workspaceStore } from '../store'
 
 const store = workspaceStore
+
+// 用户在会话列表中完成一次切换/新建（供移动端抽屉自动收起使用）
+const emit = defineEmits<{
+  selected: []
+}>()
+
+function onSelect(id: string): void {
+  store.switchConversation(id)
+  emit('selected')
+}
+
+function onCreate(): void {
+  store.createConversation()
+  emit('selected')
+}
 </script>
 
 <template>
-  <div class="aiw-sidebar" data-testid="aiw-sidebar">
+  <div class="aiw-sidebar">
     <FitAiConversations
       :items="store.conversations"
       :model-value="store.activeConversationId"
       renameable
       label="历史会话"
-      @update:model-value="store.switchConversation($event)"
+      @update:model-value="onSelect"
       @rename="store.renameConversation($event.id, $event.title)"
     >
       <template #header>
@@ -24,7 +39,7 @@ const store = workspaceStore
             color="primary"
             variant="soft"
             data-testid="aiw-new-conversation"
-            @click="store.createConversation()"
+            @click="onCreate"
           >
             新建会话
           </FitButton>
