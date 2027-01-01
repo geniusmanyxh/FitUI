@@ -13,6 +13,7 @@ const ALLOWED_FIT_UI_SUBPATHS = new Set([
   '@geniusmanyxh/fit-ui/alert',
   '@geniusmanyxh/fit-ui/button',
   '@geniusmanyxh/fit-ui/card',
+  '@geniusmanyxh/fit-ui/checkbox',
   '@geniusmanyxh/fit-ui/config-provider',
   '@geniusmanyxh/fit-ui/date-picker',
   '@geniusmanyxh/fit-ui/date-range-picker',
@@ -175,6 +176,7 @@ describe('admin-example 源码约束', () => {
       'src/components/customer-select.vue',
       'src/components/order-drawer.vue',
       'src/components/debug-view.vue',
+      'src/utils/error-focus.ts',
     ]) {
       expect(existsSync(resolve(APP_DIR, file)), file).toBe(true)
     }
@@ -184,5 +186,28 @@ describe('admin-example 源码约束', () => {
     expect(app).toContain('OrdersView')
     expect(app).toContain('DebugView')
     expect(app).toContain('OrderDrawer')
+  })
+
+  it('N02 移动摘要布局：订单卡片、可展开详情、排序控件与筛选折叠', () => {
+    const orders = readAppFile('src/components/orders-view.vue')
+    expect(orders).toContain('admin-order-card')
+    expect(orders).toContain('admin-card-toggle-')
+    expect(orders).toContain('admin-card-detail-')
+    expect(orders).toContain('admin-mobile-sort')
+    expect(orders).toContain('admin-filter-toggle')
+    expect(orders).toContain('admin-mobile-list')
+    expect(orders).toContain('FitLoading')
+    expect(orders).toContain('FitCheckbox')
+    expect(orders).toContain('priorityDisplay')
+    expect(orders).toContain('admin-priority-plain')
+  })
+
+  it('N02 编辑抽屉：内容占满、错误聚焦、保存防重复与失败重试入口', () => {
+    const drawer = readAppFile('src/components/order-drawer.vue')
+    expect(drawer).toContain('align-items: stretch')
+    expect(drawer).toContain('focusFirstErrorField')
+    expect(drawer).toContain('admin-save-retry')
+    expect(drawer).toContain('store.saving')
+    expect(drawer).toContain('order-drawer__save')
   })
 })

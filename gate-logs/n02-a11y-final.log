@@ -1,0 +1,33 @@
+[WebServer] (node:24908) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:33964) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:13740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:35660) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:36716) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:11192) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:41912) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] The `runner` config loader is deprecated and will be removed in Vite 9. Use `bundle` or `native` instead.
+[WebServer] (node:29900) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] 未选中 e2e 项目，跳过 docs 构建
+
+Running 8 tests using 1 worker
+
+(node:33992) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [a11y-chromium] › ..\..\tests\accessibility\admin-example\admin-example.spec.ts:34:3 › admin-example light 主视图无 serious/critical 无障碍违规 (1.3s)
+  ok 2 [a11y-chromium] › ..\..\tests\accessibility\admin-example\admin-example.spec.ts:34:3 › admin-example dark 主视图无 serious/critical 无障碍违规 (1.0s)
+  ok 3 [a11y-chromium] › ..\..\tests\accessibility\admin-example\admin-example.spec.ts:41:1 › admin-example 编辑抽屉打开态无 serious/critical 无障碍违规 (1.2s)
+  ok 4 [a11y-chromium] › ..\..\tests\accessibility\admin-example\admin-example.spec.ts:49:1 › admin-example 模拟与日志视图无 serious/critical 无障碍违规 (923ms)
+  ok 5 [a11y-chromium] › ..\..\tests\accessibility\admin-example\admin-example.spec.ts:57:1 › admin-example 列表错误态无 serious/critical 无障碍违规 (1.5s)
+  ok 6 [a11y-chromium] › ..\..\tests\accessibility\admin-example\admin-example.spec.ts:68:1 › admin-example 空数据态无 serious/critical 无障碍违规 (1.3s)
+  ok 7 [a11y-chromium] › ..\..\tests\accessibility\admin-example\admin-example.spec.ts:79:1 › admin-example 批量取消确认弹窗无 serious/critical 无障碍违规 (1.2s)
+  ok 8 [a11y-chromium] › ..\..\tests\accessibility\admin-example\admin-example.spec.ts:95:3 › mobile-390 › admin-example 移动端主视图与抽屉无 serious/critical 无障碍违规 (1.3s)
+
+  8 passed (17.9s)

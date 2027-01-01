@@ -62,3 +62,26 @@ export function isOrderStatus(value: unknown): value is OrderStatus {
 export function isOrderPriority(value: unknown): value is OrderPriority {
   return typeof value === 'string' && value in PRIORITY_LABELS
 }
+
+/** 优先级展示模式：highlight 突出（danger 标签）、plain 次级文本、anomaly 异常值突出（warning 标签）。 */
+export interface PriorityDisplay {
+  mode: 'highlight' | 'plain' | 'anomaly'
+  label: string
+}
+
+/**
+ * 优先级展示规则：仅高优先级与异常值突出。
+ * 高优先级 → 突出标签；普通/低 → 次级文本；无法识别的值视为异常值 → 突出并保留原始文本。
+ */
+export function priorityDisplay(value: unknown): PriorityDisplay {
+  if (isOrderPriority(value)) {
+    return value === 'high'
+      ? { mode: 'highlight', label: PRIORITY_LABELS[value] }
+      : { mode: 'plain', label: PRIORITY_LABELS[value] }
+  }
+  if (typeof value === 'number' && Number.isFinite(value)) {
+    return { mode: 'anomaly', label: String(value) }
+  }
+  const label = typeof value === 'string' && value.trim() !== '' ? value.trim() : '未知'
+  return { mode: 'anomaly', label }
+}

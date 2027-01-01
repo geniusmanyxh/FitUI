@@ -1,0 +1,18 @@
+
+> fitui@ admin-example:build H:\MyCodeSpace\FitUI\.worktrees\n02
+> pnpm --filter @fit-apps/admin-example build
+
+
+> @fit-apps/admin-example@0.0.0 build H:\MyCodeSpace\FitUI\.worktrees\n02\apps\admin-example
+> vite build
+
+vite v8.4.5 building client environment for production...
+transforming...
+✓ 199 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   1.14 kB │ gzip:  0.65 kB
+dist/assets/index-BKXrroQ7.css  180.85 kB │ gzip: 21.55 kB
+dist/assets/index-B4bYeMUp.js   275.48 kB │ gzip: 88.86 kB
+
+✓ built in 671ms

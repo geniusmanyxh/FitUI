@@ -2,14 +2,22 @@ import type { Page } from '@playwright/test'
 import { expect, test } from '../../../internal/testing/src/playwright/index'
 
 // C15 订单管理参考应用 e2e：完整业务流程、异常态、乱序丢弃、主题与视口适配。
+// N02 起 <768px 视口渲染订单摘要卡片（无表格 DOM）：桌面视口保留原表格断言，
+// 移动视口断言等价业务行为（卡片/选择/批量/排序/分页），不删除任何既有测试。
 // 应用 dev server 由 Playwright webServer 启动（FIT_ADMIN_PORT，默认 5148）。
 
 const ADMIN_URL = 'http://localhost:' + (process.env.FIT_ADMIN_TEST_PORT ?? 5148)
 
 test.use({ baseURL: ADMIN_URL })
 
+function isMobile(page: Page): boolean {
+  return (page.viewportSize()?.width ?? 1440) < 768
+}
+
 function rows(page: Page) {
-  return page.locator('[data-testid="admin-table"] .fit-table__row')
+  return isMobile(page)
+    ? page.locator('[data-testid="admin-order-card"]')
+    : page.locator('[data-testid="admin-table"] .fit-table__row')
 }
 
 function rowCheckbox(page: Page, index: number) {
@@ -19,7 +27,21 @@ function rowCheckbox(page: Page, index: number) {
 async function openApp(page: Page, theme: 'light' | 'dark' = 'light'): Promise<void> {
   await page.goto(`/?theme=${theme}`)
   await expect(rows(page)).toHaveCount(5)
-  await expect(page.locator('[data-testid="admin-table"] .fit-loading--cover')).toHaveCount(0)
+  const loadingCover = isMobile(page)
+    ? page.locator('[data-testid="admin-mobile-list"] .fit-loading--cover')
+    : page.locator('[data-testid="admin-table"] .fit-loading--cover')
+  await expect(loadingCover).toHaveCount(0)
+}
+
+// 移动端筛选区默认折叠：与日期/客户/刷新/重置交互前需展开（桌面视口空操作）。
+async function ensureFiltersVisible(page: Page): Promise<void> {
+  if (!isMobile(page)) return
+  const toggle = page.locator('[data-testid="admin-filter-toggle"]')
+  if ((await toggle.count()) === 0) return
+  if ((await toggle.getAttribute('aria-expanded')) !== 'true') {
+    await toggle.click()
+  }
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true')
 }
 
 async function openDebug(page: Page): Promise<void> {
@@ -48,15 +70,18 @@ test('完整流程：筛选 → 编辑 → 校验 → 上传 → 保存 → 刷�
   await expect(rows(page)).toHaveCount(3)
   await expect(rows(page).first()).toContainText('ORD-2026-1001')
 
+  await ensureFiltersVisible(page)
   await page.locator('[data-testid="admin-date-range"] button').first().click()
   await page.getByRole('button', { name: '12 月上旬' }).click()
   await expect(rows(page)).toHaveCount(1)
   await expect(rows(page).first()).toContainText('ORD-2026-1015')
 
+  await ensureFiltersVisible(page)
   await page.click('[data-testid="admin-reset-filters"]')
   await expect(rows(page)).toHaveCount(5)
   await expect(keyword).toHaveValue('')
 
+  await ensureFiltersVisible(page)
   const customerInput = page.locator('[data-testid="admin-customer-filter"] input')
   const dropdown = page.locator('.fit-select__dropdown:visible')
   await customerInput.click()
@@ -105,6 +130,7 @@ test('完整流程：筛选 → 编辑 → 校验 → 上传 → 保存 → 刷�
   await expect(rows(page).first()).toContainText('¥3,600.00')
   await expect(page.locator('[data-testid="admin-status-ORD-2026-1001"]')).toHaveText('已付款')
 
+  await ensureFiltersVisible(page)
   await page.click('[data-testid="admin-refresh"]')
   await expect(rows(page).first()).toContainText('智能温控器 Pro 升级版')
   await expect(page.locator('[data-testid="admin-status-ORD-2026-1001"]')).toHaveText('已付款')
@@ -116,6 +142,26 @@ test('完整流程：筛选 → 编辑 → 校验 → 上传 → 保存 → 刷�
 
 test('服务端排序及取消排序', async ({ page }) => {
   await openApp(page)
+  if (isMobile(page)) {
+    // 移动端无表头排序触发器：排序控件承载等价业务能力
+    const sortSelect = page.locator('[data-testid="admin-mobile-sort"]')
+    const dropdown = page.locator('.fit-select__dropdown:visible')
+    await sortSelect.click()
+    await dropdown.getByRole('option', { name: '金额升序' }).click()
+    await expect(rows(page).first()).toContainText('ORD-2026-1009')
+    await expect(rows(page).first()).toContainText('¥760.00')
+    await sortSelect.click()
+    await dropdown.getByRole('option', { name: '金额降序' }).click()
+    await expect(rows(page).first()).toContainText('ORD-2026-1010')
+    await expect(rows(page).first()).toContainText('¥6,800.00')
+    await sortSelect.click()
+    await dropdown.getByRole('option', { name: '默认排序' }).click()
+    await expect(rows(page).first()).toContainText('ORD-2026-1001')
+    await sortSelect.click()
+    await dropdown.getByRole('option', { name: '订单号降序' }).click()
+    await expect(rows(page).first()).toContainText('ORD-2026-1023')
+    return
+  }
   const amountSort = page.locator('.fit-table__sort-trigger[aria-label="按金额排序"]')
   await amountSort.click()
   await expect(rows(page).first()).toContainText('ORD-2026-1009')
@@ -184,6 +230,7 @@ test('分页、跨页勾选与批量操作', async ({ page }) => {
 test('空数据态与重置筛选恢复', async ({ page }) => {
   await openApp(page)
   await toggleSim(page, 'admin-sim-empty')
+  await ensureFiltersVisible(page)
   await page.click('[data-testid="admin-refresh"]')
   await expect(page.locator('[data-testid="admin-empty"]')).toBeVisible()
   await expect(rows(page)).toHaveCount(0)
@@ -201,9 +248,13 @@ test('加载中状态与延迟模拟', async ({ page }) => {
     .getByRole('option', { name: '1200 ms（很慢）' })
     .click()
   await openOrders(page)
+  await ensureFiltersVisible(page)
   await page.click('[data-testid="admin-refresh"]')
-  await expect(page.locator('[data-testid="admin-table"] .fit-loading--cover')).toBeVisible()
-  await expect(page.locator('[data-testid="admin-table"] .fit-loading--cover')).toHaveCount(0, {
+  const loadingCover = isMobile(page)
+    ? page.locator('[data-testid="admin-mobile-list"] .fit-loading--cover')
+    : page.locator('[data-testid="admin-table"] .fit-loading--cover')
+  await expect(loadingCover).toBeVisible()
+  await expect(loadingCover).toHaveCount(0, {
     timeout: 5000,
   })
   await expect(rows(page)).toHaveCount(5)
@@ -212,6 +263,7 @@ test('加载中状态与延迟模拟', async ({ page }) => {
 test('列表失败与重试', async ({ page }) => {
   await openApp(page)
   await toggleSim(page, 'admin-sim-fail-list')
+  await ensureFiltersVisible(page)
   await page.click('[data-testid="admin-refresh"]')
   await expect(page.locator('[data-testid="admin-list-error"]')).toBeVisible()
   await expect(page.locator('[data-testid="admin-list-error"]')).toContainText(
@@ -243,6 +295,7 @@ test('保存失败与重试', async ({ page }) => {
 test('请求乱序：迟到响应被丢弃', async ({ page }) => {
   await openApp(page)
   await toggleSim(page, 'admin-sim-out-of-order')
+  await ensureFiltersVisible(page)
   await page.click('[data-testid="admin-refresh"]')
   await page.getByRole('button', { name: '第 2 页' }).click()
   await expect(rows(page).first()).toContainText('ORD-2026-1006')
@@ -274,6 +327,7 @@ test('亮暗主题切换与持久化', async ({ page }) => {
 test('远程客户选择失败与重试', async ({ page }) => {
   await openApp(page)
   await toggleSim(page, 'admin-sim-fail-customer')
+  await ensureFiltersVisible(page)
   const customerInput = page.locator('[data-testid="admin-customer-filter"] input')
   await customerInput.click()
   await customerInput.fill('星河')
@@ -287,6 +341,7 @@ test('远程客户选择失败与重试', async ({ page }) => {
 
 test('远程客户搜索输入后立即选择，防抖结果不覆盖已选客户', async ({ page }) => {
   await openApp(page)
+  await ensureFiltersVisible(page)
   const customerInput = page.locator('[data-testid="admin-customer-filter"] input')
   await customerInput.click()
   await customerInput.fill('白')

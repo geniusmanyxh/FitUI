@@ -14,6 +14,7 @@ import CustomerSelect from './customer-select.vue'
 import { useViewportWidth } from '../composables/use-viewport'
 import { findCustomer } from '../data/seed'
 import { adminStore } from '../store'
+import { focusFirstErrorField } from '../utils/error-focus'
 import type { Order, OrderDraft, OrderUpdate } from '../types'
 import { isOrderPriority, isOrderStatus, PRIORITY_OPTIONS, STATUS_OPTIONS } from '../utils/format'
 
@@ -23,6 +24,7 @@ interface FormHandle {
 
 const store = adminStore
 const formRef = useTemplateRef<FormHandle>('form')
+const drawerBodyRef = useTemplateRef<HTMLElement>('drawerBody')
 const viewportWidth = useViewportWidth()
 const drawerSize = computed(() => Math.min(680, Math.max(320, viewportWidth.value)))
 const maxUploadSize = 5 * 1024 * 1024
@@ -157,11 +159,17 @@ function cancel(): void {
 }
 
 async function handleSave(): Promise<void> {
+  // 保存期间防重复提交：进行中直接忽略后续触发
+  if (store.saving) return
   const form = formRef.value
   const editing = store.editingOrder
   if (!form || !editing) return
   const ok = await form.validate()
-  if (!ok) return
+  if (!ok) {
+    // 校验失败后焦点回到首个错误字段
+    focusFirstErrorField(drawerBodyRef.value)
+    return
+  }
   const amount = draft.amount
   const createdAt = draft.createdAt
   if (amount === null || !createdAt) return
@@ -193,7 +201,7 @@ async function handleSave(): Promise<void> {
     :before-close="handleBeforeClose"
     @close="onDrawerClose"
   >
-    <div class="order-drawer" data-testid="admin-drawer">
+    <div ref="drawerBody" class="order-drawer" data-testid="admin-drawer">
       <FitAlert
         v-if="store.saveError"
         type="danger"
@@ -201,7 +209,19 @@ async function handleSave(): Promise<void> {
         show-icon
         data-testid="admin-save-error"
       >
-        {{ store.saveError }}
+        <div class="order-drawer__error-body">
+          <span>{{ store.saveError }}</span>
+          <FitButton
+            size="sm"
+            color="primary"
+            variant="solid"
+            :disabled="store.saving"
+            data-testid="admin-save-retry"
+            @click="handleSave"
+          >
+            重试
+          </FitButton>
+        </div>
       </FitAlert>
       <FitForm
         ref="form"
@@ -331,6 +351,8 @@ async function handleSave(): Promise<void> {
         <FitButton
           color="primary"
           variant="solid"
+          class="order-drawer__save"
+          :disabled="store.saving"
           :loading="store.saving"
           data-testid="admin-drawer-save"
           @click="handleSave"
@@ -349,9 +371,31 @@ async function handleSave(): Promise<void> {
   gap: var(--fit-space-16);
 }
 
+/* 顶置标签模式下表单项与内容均占满分配宽度（商品/地址/备注/附件等独占整行，
+   成对字段占满各自网格列），修复内容收缩为控件自然宽的问题。 */
+.order-drawer :deep(.fit-form--top .fit-form-item) {
+  align-items: stretch;
+}
+
+.order-drawer :deep(.fit-form-item__content) {
+  align-items: stretch;
+}
+
+/* 金额输入默认 150px 固定宽，在抽屉网格内需占满分配列以保持双列对齐 */
+.order-drawer :deep(.fit-input-number) {
+  width: 100%;
+}
+
 .order-drawer__row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--fit-space-12);
+}
+
+.order-drawer__error-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: var(--fit-space-12);
 }
 
@@ -362,6 +406,11 @@ async function handleSave(): Promise<void> {
   justify-content: flex-end;
   gap: var(--fit-space-8);
   width: 100%;
+}
+
+/* 主要操作位置稳定：保存按钮宽度不随 loading 态（含旋转图标）变化 */
+.order-drawer__save {
+  min-width: 88px;
 }
 
 @media (max-width: 559px) {

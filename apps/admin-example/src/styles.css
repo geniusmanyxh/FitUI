@@ -39,7 +39,7 @@ body {
   padding: var(--fit-space-16);
 }
 
-.admin-table-card .fit-card__body {
+.admin-list-card .fit-card__body {
   padding: var(--fit-space-12);
 }
 
@@ -49,7 +49,7 @@ body {
   }
 
   .admin-panel .fit-card__body,
-  .admin-table-card .fit-card__body {
+  .admin-list-card .fit-card__body {
     padding: var(--fit-space-12);
   }
 }
