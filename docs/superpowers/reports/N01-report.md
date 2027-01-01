@@ -115,7 +115,13 @@
 
 ## 十、Git 提交记录
 
-（提交后由 `git log --oneline a52e956..HEAD` 回填）
+`git log --oneline a52e956..HEAD`：
+
+| SHA | 类型 | 说明 |
+| --- | --- | --- |
+| `a532665` | fix(table) | 加载期间隐藏空态行与空态插槽，新增无内容加载占位行（含 13 条单测） |
+| `a0139aa` | test(table) | 新增加载状态契约 e2e 与 advanced 加载×空态演示 |
+| 877156f | docs(report) | 本报告与 gate-logs/n01-* 证据（本提交；其后如无追加提交即为分支 tip） |
 
 ## 十一、风险与未决问题
 
