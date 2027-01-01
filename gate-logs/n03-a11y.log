@@ -1,0 +1,37 @@
+[WebServer] (node:5572) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:42516) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:39492) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:30136) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:7608) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:32740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:5720) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:38632) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:33336) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] The `runner` config loader is deprecated and will be removed in Vite 9. Use `bundle` or `native` instead.
+[WebServer] (node:17960) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] 未选中 e2e 项目，跳过 docs 构建
+
+Running 8 tests using 1 worker
+
+(node:13924) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [a11y-chromium] › ..\..\tests\accessibility\ai-workspace-example\ai-workspace-example.spec.ts:23:3 › ai-workspace-example light 主视图无 serious/critical 无障碍违规 (746ms)
+  ok 2 [a11y-chromium] › ..\..\tests\accessibility\ai-workspace-example\ai-workspace-example.spec.ts:23:3 › ai-workspace-example dark 主视图无 serious/critical 无障碍违规 (622ms)
+  ok 3 [a11y-chromium] › ..\..\tests\accessibility\ai-workspace-example\ai-workspace-example.spec.ts:30:1 › ai-workspace-example 空会话欢迎区无 serious/critical 无障碍违规 (668ms)
+  ok 4 [a11y-chromium] › ..\..\tests\accessibility\ai-workspace-example\ai-workspace-example.spec.ts:39:1 › ai-workspace-example 历史会话与来源/操作检查器无 serious/critical 无障碍违规 (671ms)
+  ok 5 [a11y-chromium] › ..\..\tests\accessibility\ai-workspace-example\ai-workspace-example.spec.ts:50:1 › ai-workspace-example 失败错误态无 serious/critical 无障碍违规 (1.0s)
+  ok 6 [a11y-chromium] › ..\..\tests\accessibility\ai-workspace-example\ai-workspace-example.spec.ts:65:1 › ai-workspace-example 清空确认弹窗无 serious/critical 无障碍违规 (724ms)
+  ok 7 [a11y-chromium] › ..\..\tests\accessibility\ai-workspace-example\ai-workspace-example.spec.ts:78:3 › mobile-390 › ai-workspace-example 移动端主视图/会话抽屉/欢迎区无 serious/critical 无障碍违规 (807ms)
+  ok 8 [a11y-chromium] › ..\..\tests\accessibility\ai-workspace-example\ai-workspace-example.spec.ts:100:3 › mobile-390 › ai-workspace-example 移动端检查器抽屉无 serious/critical 无障碍违规 (671ms)
+
+  8 passed (12.3s)

@@ -1,0 +1,63 @@
+[WebServer] (node:19128) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:41036) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:41476) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:41576) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:42412) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:42844) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:27924) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:42548) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:42972) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] The `runner` config loader is deprecated and will be removed in Vite 9. Use `bundle` or `native` instead.
+[WebServer] (node:42272) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] docs 构建完成，用时 11.2s
+(node:23784) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:34492) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [chromium-mobile-390] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:874:3 › 移动端冷启动（390×844，不主动滚动） › 冷启动首屏：输入区与发送按钮完整可见、会话列表不占首屏、历史可滚动、无横向溢出 (1.0s)
+
+
+  1) [chromium-mobile-390] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:874:3 › 移动端冷启动（390×844，不主动滚动） › 冷启动首屏：输入区与发送按钮完整可见、会话列表不占首屏、历史可滚动、无横向溢出 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      910 |     expect(metrics.viewportHeight).toBe(844)
+      911 |     // 首屏不被会话列表占满：会话与检查器默认收起为抽屉
+    > 912 |     expect(metrics.sidebarShown).toBe(false)
+          |                                  ^
+      913 |     expect(metrics.inspectorShown).toBe(false)
+      914 |
+      915 |     // 消息输入完整位于可视区域
+        at H:\MyCodeSpace\FitUI\.worktrees\n03\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:912:34
+
+    Error Context: ..\..\test-results\e2e-ai-workspace-example-a-32441-按钮完整可见、会话列表不占首屏、历史可滚动、无横向溢出-chromium-mobile-390\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\e2e-ai-workspace-example-a-32441-按钮完整可见、会话列表不占首屏、历史可滚动、无横向溢出-chromium-mobile-390\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\e2e-ai-workspace-example-a-32441-按钮完整可见、会话列表不占首屏、历史可滚动、无横向溢出-chromium-mobile-390\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium-mobile-390] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:874:3 › 移动端冷启动（390×844，不主动滚动） › 冷启动首屏：输入区与发送按钮完整可见、会话列表不占首屏、历史可滚动、无横向溢出 
+undefined
+H:\MyCodeSpace\FitUI\.worktrees\n03\internal\testing:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command "playwright" not found

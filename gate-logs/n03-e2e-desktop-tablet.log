@@ -1,0 +1,83 @@
+[WebServer] (node:12072) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:2720) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:27848) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:34088) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:16228) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:28088) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:28356) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:35504) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:36784) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] The `runner` config loader is deprecated and will be removed in Vite 9. Use `bundle` or `native` instead.
+[WebServer] (node:42380) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[global-setup] docs 构建完成，用时 7.2s
+(node:41560) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+Running 48 tests using 1 worker
+
+(node:41124) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium-desktop-1440] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:152:1 › 完整流程：会话切换/分组/新建/重命名 → 提示词 → 流式回答 → Markdown/来源/操作/后续问题 (7.5s)
+  ok  2 [chromium-desktop-1440] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:346:1 › 清空与删除会话：确认弹窗、消息提示、空会话与无会话禁用态 (2.9s)
+  ok  3 [chromium-desktop-1440] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:412:1 › 停止生成保留已有内容，流式与上传中的输入区状态切换 (2.3s)
+  ok  4 [chromium-desktop-1440] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:500:1 › 失败与重试：错误态、工具调用重试、操作条重试与统计 (4.4s)
+  ok  5 [chromium-desktop-1440] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:552:1 › 复制失败态：剪贴板拒绝时提示复制失败并记录日志 (466ms)
+  ok  6 [chromium-desktop-1440] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:571:1 › 附件：上传失败移除、图片与文件上传完成并随消息发送 (4.9s)
+  ok  7 [chromium-desktop-1440] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:651:1 › 历史消息分页、阅读位置保持、暂停跟随与新消息回底 (4.1s)
+  ok  8 [chromium-desktop-1440] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:726:1 › 历史加载失败与重试恢复 (2.4s)
+  ok  9 [chromium-desktop-1440] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:756:1 › 会话切换与新建会话取消旧请求，乱序/迟到分片被丢弃 (7.2s)
+  ok 10 [chromium-desktop-1440] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:830:1 › 亮暗主题切换与持久化 (1.0s)
+  ok 11 [chromium-desktop-1440] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:849:1 › 当前视口无横向溢出且布局可用 (2.1s)
+  ok 12 [chromium-desktop-1440] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:913:3 › 移动端冷启动（390×844，不主动滚动） › 冷启动首屏：输入区与发送按钮完整可见、会话列表不占首屏、历史可滚动、无横向溢出 (631ms)
+  ok 13 [chromium-desktop-1440] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:980:3 › 移动端抽屉交互（390×844） › 会话抽屉：切换与新建会话、选择后自动关闭、关闭后焦点恢复触发元素 (840ms)
+  ok 14 [chromium-desktop-1440] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:1018:3 › 移动端抽屉交互（390×844） › 低频操作收入「更多」菜单：清空与删除会话仍可经确认弹窗完成 (1.4s)
+  ok 15 [chromium-desktop-1440] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:1041:3 › 移动端抽屉交互（390×844） › 检查器抽屉：开合交互与焦点恢复，聊天区高度不被压缩 (597ms)
+  ok 16 [chromium-desktop-1440] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:1065:3 › 检查器可收起（768–1199 两栏） › 900px：会话列常驻两栏、检查器抽屉可开合 (655ms)
+(node:32144) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 17 [chromium-laptop-1280] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:152:1 › 完整流程：会话切换/分组/新建/重命名 → 提示词 → 流式回答 → Markdown/来源/操作/后续问题 (7.1s)
+  ok 18 [chromium-laptop-1280] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:346:1 › 清空与删除会话：确认弹窗、消息提示、空会话与无会话禁用态 (2.8s)
+  ok 19 [chromium-laptop-1280] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:412:1 › 停止生成保留已有内容，流式与上传中的输入区状态切换 (2.3s)
+  ok 20 [chromium-laptop-1280] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:500:1 › 失败与重试：错误态、工具调用重试、操作条重试与统计 (4.4s)
+  ok 21 [chromium-laptop-1280] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:552:1 › 复制失败态：剪贴板拒绝时提示复制失败并记录日志 (588ms)
+  ok 22 [chromium-laptop-1280] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:571:1 › 附件：上传失败移除、图片与文件上传完成并随消息发送 (4.9s)
+  ok 23 [chromium-laptop-1280] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:651:1 › 历史消息分页、阅读位置保持、暂停跟随与新消息回底 (4.0s)
+  ok 24 [chromium-laptop-1280] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:726:1 › 历史加载失败与重试恢复 (2.6s)
+  ok 25 [chromium-laptop-1280] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:756:1 › 会话切换与新建会话取消旧请求，乱序/迟到分片被丢弃 (7.1s)
+  ok 26 [chromium-laptop-1280] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:830:1 › 亮暗主题切换与持久化 (915ms)
+  ok 27 [chromium-laptop-1280] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:849:1 › 当前视口无横向溢出且布局可用 (2.1s)
+  ok 28 [chromium-laptop-1280] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:913:3 › 移动端冷启动（390×844，不主动滚动） › 冷启动首屏：输入区与发送按钮完整可见、会话列表不占首屏、历史可滚动、无横向溢出 (526ms)
+  ok 29 [chromium-laptop-1280] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:980:3 › 移动端抽屉交互（390×844） › 会话抽屉：切换与新建会话、选择后自动关闭、关闭后焦点恢复触发元素 (770ms)
+  ok 30 [chromium-laptop-1280] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:1018:3 › 移动端抽屉交互（390×844） › 低频操作收入「更多」菜单：清空与删除会话仍可经确认弹窗完成 (1.3s)
+  ok 31 [chromium-laptop-1280] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:1041:3 › 移动端抽屉交互（390×844） › 检查器抽屉：开合交互与焦点恢复，聊天区高度不被压缩 (565ms)
+  ok 32 [chromium-laptop-1280] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:1065:3 › 检查器可收起（768–1199 两栏） › 900px：会话列常驻两栏、检查器抽屉可开合 (596ms)
+(node:20124) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 33 [chromium-tablet-768] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:152:1 › 完整流程：会话切换/分组/新建/重命名 → 提示词 → 流式回答 → Markdown/来源/操作/后续问题 (6.9s)
+  ok 34 [chromium-tablet-768] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:346:1 › 清空与删除会话：确认弹窗、消息提示、空会话与无会话禁用态 (2.7s)
+  ok 35 [chromium-tablet-768] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:412:1 › 停止生成保留已有内容，流式与上传中的输入区状态切换 (2.5s)
+  ok 36 [chromium-tablet-768] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:500:1 › 失败与重试：错误态、工具调用重试、操作条重试与统计 (4.4s)
+  ok 37 [chromium-tablet-768] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:552:1 › 复制失败态：剪贴板拒绝时提示复制失败并记录日志 (534ms)
+  ok 38 [chromium-tablet-768] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:571:1 › 附件：上传失败移除、图片与文件上传完成并随消息发送 (4.9s)
+  ok 39 [chromium-tablet-768] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:651:1 › 历史消息分页、阅读位置保持、暂停跟随与新消息回底 (4.0s)
+  ok 40 [chromium-tablet-768] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:726:1 › 历史加载失败与重试恢复 (2.4s)
+  ok 41 [chromium-tablet-768] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:756:1 › 会话切换与新建会话取消旧请求，乱序/迟到分片被丢弃 (7.1s)
+  ok 42 [chromium-tablet-768] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:830:1 › 亮暗主题切换与持久化 (754ms)
+  ok 43 [chromium-tablet-768] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:849:1 › 当前视口无横向溢出且布局可用 (2.0s)
+  ok 44 [chromium-tablet-768] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:913:3 › 移动端冷启动（390×844，不主动滚动） › 冷启动首屏：输入区与发送按钮完整可见、会话列表不占首屏、历史可滚动、无横向溢出 (422ms)
+  ok 45 [chromium-tablet-768] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:980:3 › 移动端抽屉交互（390×844） › 会话抽屉：切换与新建会话、选择后自动关闭、关闭后焦点恢复触发元素 (784ms)
+  ok 46 [chromium-tablet-768] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:1018:3 › 移动端抽屉交互（390×844） › 低频操作收入「更多」菜单：清空与删除会话仍可经确认弹窗完成 (1.3s)
+  ok 47 [chromium-tablet-768] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:1041:3 › 移动端抽屉交互（390×844） › 检查器抽屉：开合交互与焦点恢复，聊天区高度不被压缩 (476ms)
+  ok 48 [chromium-tablet-768] › ..\..\tests\e2e\ai-workspace-example\ai-workspace-example.spec.ts:1065:3 › 检查器可收起（768–1199 两栏） › 900px：会话列常驻两栏、检查器抽屉可开合 (645ms)
+
+  48 passed (2.4m)

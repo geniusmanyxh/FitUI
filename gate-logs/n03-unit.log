@@ -1,0 +1,14 @@
+
+ RUN  v4.1.12 H:/MyCodeSpace/FitUI/.worktrees/n03
+
+ ✓ |unit| apps/ai-workspace-example/src/__tests__/app-source.test.ts (10 tests) 15ms
+ ✓ |unit| apps/ai-workspace-example/src/__tests__/workspace-store.test.ts (32 tests) 30ms
+ ✓ |unit| apps/ai-workspace-example/src/__tests__/mock-stream.test.ts (9 tests) 10ms
+ ✓ |unit| apps/ai-workspace-example/src/__tests__/builders.test.ts (12 tests) 6ms
+ ✓ |unit| apps/ai-workspace-example/src/__tests__/responsive-layout.test.ts (13 tests) 267ms
+
+ Test Files  5 passed (5)
+      Tests  76 passed (76)
+   Start at  08:30:46
+   Duration  2.30s (transform 455ms, setup 0ms, import 843ms, tests 328ms, environment 2.58s)
+
