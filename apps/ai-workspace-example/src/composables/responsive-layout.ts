@@ -13,10 +13,12 @@ const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
 /** 测试可注入的 MediaQueryList 最小契约（jsdom 与真实浏览器均可）。 */
+export type MediaQueryListener = (event: MediaQueryListEvent) => void
+
 export interface MediaQueryLike {
   matches: boolean
-  addEventListener(type: 'change', listener: (event: MediaQueryListEvent) => void): void
-  removeEventListener(type: 'change', listener: (event: MediaQueryListEvent) => void): void
+  addEventListener(type: 'change', listener: MediaQueryListener): void
+  removeEventListener(type: 'change', listener: MediaQueryListener): void
 }
 
 export type MediaResolver = (query: string) => MediaQueryLike
